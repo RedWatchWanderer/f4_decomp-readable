@@ -25,15 +25,19 @@ EACH = re.compile(r'(?<=[;{\n])\s*([^{};]*?\b([A-Za-z_]\w*)\s*(?:\([^;{}]*\)[^;{
 SKIP = re.compile(r'(?:void|int|char|bool|float|double|long|short|throw|noexcept|__\w*|_Interlocked\w*|_ReadWrite\w*|_mm\w*|u?int(?:8|16|32|64|ptr)_t|errno_t|size_t)$')
 
 CLANG = shutil.which('clang-cl') or shutil.which('clang') or 'C:/Program Files/LLVM/bin/clang-cl.exe'
-# What the original compiler left alone and Clang would use to drop code: signed overflow, checks of a pointer already used, functions without a return, types read as others
-SAFE = ['-fwrapv', '-fno-delete-null-pointer-checks', '-fno-strict-return', '-fno-strict-aliasing', '-fno-finite-loops']
+# What the original compiler left alone and Clang would use to drop code: signed overflow, checks of a pointer already used, functions without a return, types read as others;
+# and a placement new into a null pointer, which the original compiler skips
+SAFE = ['-fwrapv', '-fno-delete-null-pointer-checks', '-fno-strict-return', '-fno-strict-aliasing', '-fno-finite-loops', '-fcheck-new']
+ARRAY = re.compile(r'\b(?:extern|static)\b[^;(){}=]*\[[^;(){}=]*\]\s*(?=;)')
 LINE = re.compile(r'(?m)^[ \t]*#[ \t]*line\b')
 CLASH = re.compile(r"(?:conflicting types for|(?:re)?declaration of|redefinition of|functions that differ only in their return type cannot be overloaded) ?'(\w+)'")   # part() did not see it: the other one is in a header, or data
 
 
 def adapt(t):
     """Clang's vector types have no member arrays, and shifting -1 is not a constant expression for it. It drops the functions of an unnamed namespace that the
-    file does not call, so the namespace gets a name; clang/link_check.py and f4_decomp_exe know it."""
+    file does not call, so the namespace gets a name; clang/link_check.py and f4_decomp_exe know it. It takes any array of 16 bytes or more to lie at a multiple of 16,
+    which is not so in the game."""
+    t = ARRAY.sub(lambda m: m.group() if 'align' in m.group() and re.search(r'\balign\(|\baligned\(', m.group()) else m.group() + ' __attribute__((aligned(1)))', t)
     t = re.sub(r'\bnamespace(\s*)\{', r'inline namespace f4_unnamed\1{', t)
     t = MEMBER.sub(lambda m: '((%s*)&%s)' % (KIND[m.group(2)], m.group(1)) if m.group(2) in KIND else m.group(), t)
     t = RESULT.sub(lambda m: '((%s __attribute__((__vector_size__(16))))%s)' % (KIND[m.group(2)], m.group(1)) if m.group(2) in KIND else m.group(), t)
