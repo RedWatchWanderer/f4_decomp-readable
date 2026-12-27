@@ -14,7 +14,7 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('folder'); a.add_argument('--source', default=str(ROOT)); a = a.parse_args()
     root = Path(a.source); sys.path.insert(0, str(root / 'tools')); from build_and_match import Obj
     units = [u for p in sorted((root / 'build/units').glob('*.json')) for u in json.loads(p.read_text(encoding='utf-8'))['units']]
-    code = {f['address'].lower() for u in units for f in u['functions']}; c = collections.Counter(); unknown = collections.Counter(); games = set(); short = lambda n: re.sub(r'__\d+(?=@|$)', '', n).replace('f4_unnamed@', '?A0x@')
+    code = {f['address'].lower() for u in units for f in u['functions']}; c = collections.Counter(); unknown = collections.Counter(); games = set(); short = lambda n: re.sub(r'__\d+(?=@|$)', '', n.removeprefix('f4fit$')).replace('f4_unnamed@', '?A0x@')
     for u in units:
         p = Path(a.folder) / (u['source'].replace('/', '__') + '.obj')
         if not p.exists(): continue
@@ -22,7 +22,8 @@ def main():
         for f in u['functions']: c['functions found' if f['symbol'] in have else 'functions missing'] += 1
         for n, v, s, k in o.symbols.values():
             if s != 0 or k != 2 or v: continue
-            x = know.get(n) or know.get(short(n)); c['names needed'] += 1
+            x = know.get(n) or know.get(short(n)) or (n.startswith('f4at$') and '0x' + n[5:]) or None;   # both from calls.py
+            c['names needed'] += 1
             if x is None: c['  nothing known'] += 1; unknown[n] += 1; continue
             x = x if isinstance(x, str) else x[0]
             if x.lower() in code: c['  function with source'] += 1

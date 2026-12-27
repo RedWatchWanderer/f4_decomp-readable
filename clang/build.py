@@ -13,7 +13,7 @@ import argparse, collections, hashlib, json, os, random, re, shutil, subprocess,
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / 'tools'))
+ROOT = Path(__file__).resolve().parents[1]; sys.path[:0] = [str(ROOT / 'clang'), str(ROOT / 'tools')]
 KIND = {'m128_f32': 'float', 'm128d_f64': 'double', 'm128_u8': 'unsigned char', 'm128_i32': 'int', 'm128_u32': 'unsigned int', 'm128_u64': 'unsigned __int64',
         'm128i_i8': 'char', 'm128i_u8': 'unsigned char', 'm128i_i16': 'short', 'm128i_u16': 'unsigned short', 'm128i_i32': 'int', 'm128i_u32': 'unsigned int',
         'm128i_i64': '__int64', 'm128i_u64': 'unsigned __int64'}
@@ -277,7 +277,8 @@ def overlay(folders, to):
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('--target', choices=('windows', 'linux'), default='windows'); a.add_argument('--clang', default=CLANG); a.add_argument('--only'); a.add_argument('--sample', type=int); a.add_argument('--list', metavar='FILE', help='only the source files named in this file, one a line'); a.add_argument('--again', metavar='REPORT', help='only the files that had failures in this earlier report')
-    a.add_argument('--jobs', type=int, default=os.cpu_count() or 4); a.add_argument('--out'); a.add_argument('--source', default=str(ROOT)); a.add_argument('--report', default='clang.json'); a = a.parse_args()
+    a.add_argument('--jobs', type=int, default=os.cpu_count() or 4); a.add_argument('--out'); a.add_argument('--source', default=str(ROOT)); a.add_argument('--report', default='clang.json')
+    a.add_argument('--registers', default=str(ROOT / 'clang/registers.json'), help=argparse.SUPPRESS); a = a.parse_args(); import calls; told = {}; facts = json.loads(Path(a.registers).read_text()) if a.target == 'windows' and Path(a.registers).exists() else {}
     import msvc; root = Path(a.source).resolve(); var, folder, _, sdk = msvc.COMPILERS['vs2012']; native = a.target == 'linux'; system = []
     ahead = {n for p in (root / 'include').rglob('*') if p.is_file() for n in FORWARD.findall(p.read_bytes().decode('latin-1'))} if native else set()
     def tails(t):
@@ -325,6 +326,14 @@ def main():
                         try: r = subprocess.run(c, env=env, capture_output=True, text=True, errors='replace', timeout=300, cwd=d)
                         except subprocess.TimeoutExpired: lost.update({i: 'timeout' for i in group if i not in lost}); break
                         if not r.returncode and not real: real = True; continue   # #line moves the errors, so it goes back in only when there are none
+                        if not r.returncode and u['source'] in facts:   # calls without their arguments: mended in the intermediate code
+                            w = [x for x in c if not x.startswith('/Fo')]; k = w.index('--'); said = set(); ll = d / 'u.ll'
+                            r = subprocess.run(w[:k] + ['-Xclang', '-emit-llvm', '-Xclang', '-disable-llvm-passes', '/clang:-fno-discard-value-names', '/Fo' + str(ll)] + w[k:], env=env, capture_output=True, text=True, errors='replace', cwd=d)
+                            if not r.returncode:
+                                ll.write_bytes(calls.fix(ll.read_bytes().decode('latin-1'), u, facts[u['source']], lambda *x: said.add(x)).encode('latin-1')); told.setdefault(u['source'], set()).update(said)
+                                r = subprocess.run([a.clang, '--driver-mode=cl', '--target=x86_64-pc-windows-msvc', '/c', '/nologo', '-Wno-everything', '/Gy', *[x for x in u['flags'] if x[:2] in ('/O', '/f')], '/Fo' + str(o), '--', str(ll)], env=env, capture_output=True, text=True, errors='replace', cwd=d)
+                            if r.returncode:
+                                x = re.search(r'error: ([^\n]*)', r.stderr + r.stdout); lost.update({i: 'calls.py: ' + (x.group(1)[:180] if x else 'failed') for i in group if i not in lost}); header = True; break
                         if not r.returncode:
                             if a.out: q = Path(a.out) / (u['source'].replace('/', '__') + ('.%d' % turn if turn else '') + '.obj'); q.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(o, q)
                             break
@@ -365,7 +374,7 @@ def main():
                 if n % 1000 == 0: print('%d of %d files, %d of %d functions, %d s' % (n, len(units), good, total, time.time() - t0), flush=True)
     print('%d of %d functions compile (%.1f%%); %d of %d files compile whole; %d s' % (good, total, 100 * good / max(1, total), whole, len(units), time.time() - t0))
     for k, v in why.most_common(15): print('%6d  %s' % (v, k))
-    Path(a.report).write_text(json.dumps(dict(functions=total, compiled=good, files=len(units), whole=whole, failed=failed), indent=1), encoding='utf-8')
+    Path(a.report).write_text(json.dumps(dict(functions=total, compiled=good, files=len(units), whole=whole, failed=failed, mended={k: sorted(v, key=str) for k, v in told.items() if v}), indent=1), encoding='utf-8')
 
 
 if __name__ == '__main__':

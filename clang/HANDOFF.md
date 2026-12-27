@@ -39,7 +39,7 @@ unpacks it; set `F4_MSVC_ROOT` to that folder. Running the result needs the owne
     python3 clang/link_check.py /tmp/objs
     python3 clang/build.py --target linux --report /tmp/linux.json    # native Linux
 
-## What is known (26 December 2026)
+## What is known (27 December 2026)
 
 Full runs, Clang 21.1.8 on Linux, all 15,037 files and 269,826 functions:
 
@@ -89,10 +89,16 @@ operators for `XMVECTOR` are taken out, since Clang has its own. Both targets ar
 `aligned(1)`, since Clang takes any array of 16 bytes or more to be aligned to 16 and the game's are not. `-msse4.1 -mpopcnt` let Clang use those instructions
 anywhere, so the result needs a processor that has them.
 
+**Calls that leave something out.** The source declares what it calls anew in each file, and thousands of declarations miss arguments that are in their registers anyway, or a
+result the caller reads. The original compiler's code is right all the same; Clang's would not be. `registers.py` compiles the source with the original compiler and reads from that code
+which registers each function reads and what they hold at each call: mostly what the caller received itself. `registers.json` holds what matters (3,918 files); nothing in it
+comes from the game's executable. `build.py` compiles those files to LLVM's intermediate code first, where `calls.py` adds the missing arguments and results, so the
+source stays as it is. A mended call goes to `f4fit$NAME`, one that could not be mended to `f4bad$NAME`: whoever links the objects has to know both. Only for the Windows target; native Linux still has
+the wrong calls. The functions of the 2005, 2008 and 2010 compilers were not analysed. Run `registers.py` again when the source changes much (it needs `iced-x86` from pip).
+
 **Linking.** `tools/clang_exe.py` of f4_decomp_exe (branch `clang`) links the Windows objects by address and puts them into a copy of the game's executable:
-252,907 of 269,826 functions are used. A function that is not used keeps the game's code: 90 do not compile, about 1,900 need a name with no known address, and about
-14,100 sit at a call that does not fit the function it leads to (`tools/declarations.py` there): the source declares what it calls anew in each file, and some
-declarations miss arguments or expect a result that the function does not return. The old compiler's code hid that; Clang's would crash.
+265,541 of 269,826 functions are used. A function that is not used keeps the game's code: 90 do not compile, 2,096 need a name with no known address, 843 sit at a call that
+lacks something, 452 leave a result that could not be given, 444 use data that is less aligned in the game, and about 310 have other reasons.
 With `--link` it does not patch: `tools/link_exe.py` turns the owner's executable into one object file with the data and the remaining code, and `lld-link` links
 that with an object file per source file.
 A small program that stands in for the game (calls, globals, thread-local variables, imports,
@@ -100,9 +106,9 @@ exceptions, virtual calls, jump tables) runs correctly with its functions replac
 **It has not been started in the game yet.**
 
 **Comparison without the game.** `tools/compare_run.py` there runs each function in the game's version and in Clang's with the same made-up memory and arguments.
-Of the 252,907 functions 129,435 can be tested so; the others stop early without the running game. 540 behaved differently, 51 of them by a crash. With those left to the game
-(`--keep`) one difference remains, a loop that does not end on made-up input. The largest causes found this way were placement `new` into a null pointer and arrays taken to be
-aligned (both cured in `build.py`), and calls that do not fit (left out by the linker). Made-up input is not what the game passes, so this is a help and no proof.
+Of the 265,541 functions 134,436 can be tested so; the others stop early without the running game. 567 behaved differently, 57 of them by a crash. With those left to the game
+(`--keep`) 264,974 are used and 3 differences remain, loops that do not end on made-up input. The largest causes found this way were placement `new` into a null pointer and arrays taken to be
+aligned (both cured in `build.py`). Made-up input is not what the game passes, so this is a help and no proof.
 
 ## How the source is built up, and why it matters for linking
 
@@ -121,7 +127,7 @@ aligned (both cured in `build.py`), and calls that do not fit (left out by the l
 1. Done: compile and link the Windows target (see above).
 2. Test the executable `clang_exe.py` builds in a full installation of the game, under Proton and on Windows. The building is done, the test is not. `--half`, `--only` and `--skip` switch functions over in groups:
    that is how to find the one that breaks.
-3. Correct the declarations that do not fit (`declarations.py` in f4_decomp_exe finds them): that is most of what still keeps the game's code. Then the rest: the reasons are in `.local/clang/clang.json` there and in the report of `build.py`.
+3. The rest of what keeps the game's code: the reasons are in `.local/clang/clang.json` there and in the report of `build.py`.
 4. Only then native Linux: `x86_64-pc-windows-msvc-elf` (above) keeps Windows' types, class layout and calls, so the data in `game.obj` and the game's remaining code would fit
    without a conversion. What the game asks Windows for (Direct3D 11, XAudio2, windows, files, the closed DLLs) is the larger part.
 
