@@ -39,7 +39,7 @@ unpacks it; set `F4_MSVC_ROOT` to that folder. Running the result needs the owne
     python3 clang/link_check.py /tmp/objs
     python3 clang/build.py --target linux --report /tmp/linux.json    # native Linux
 
-## What is known (24 December 2026)
+## What is known (26 December 2026)
 
 Full runs, Clang 21.1.8 on Linux, all 15,037 files and 269,826 functions:
 
@@ -84,13 +84,25 @@ change only the temporary copy, and only code that the original compiler took:
 
 An error inside a header is put down to the function that led there. Files with `#line` are read without it first, because it moves the line numbers. DirectXMath's
 operators for `XMVECTOR` are taken out, since Clang has its own. Both targets are compiled with `-fwrapv`, `-fno-delete-null-pointer-checks`,
-`-fno-strict-return` and the like (`SAFE`), because the source relies on what the old compiler left alone. `-msse4.1 -mpopcnt` let Clang use those instructions
+`-fno-strict-return` and the like (`SAFE`), because the source relies on what the old compiler left alone.
+`-fcheck-new` is one of them: the old compiler skips a placement `new` into a null pointer, and the game's containers count on it. Arrays that are only declared get
+`aligned(1)`, since Clang takes any array of 16 bytes or more to be aligned to 16 and the game's are not. `-msse4.1 -mpopcnt` let Clang use those instructions
 anywhere, so the result needs a processor that has them.
 
 **Linking.** `tools/clang_exe.py` of f4_decomp_exe (branch `clang`) links the Windows objects by address and puts them into a copy of the game's executable:
-267,376 of 269,826 functions (99.1%) link. Of the others 90 do not compile, about 190 are missing from their object under their name, and the rest need a
-name with no known address (often a destructor that the source only declares). A function that does not link keeps the game's code. A small program that stands in for the game (calls, globals, thread-local variables, imports,
-exceptions, virtual calls, jump tables) runs correctly with its functions replaced this way. **It has not been tried with the game yet.**
+252,907 of 269,826 functions are used. A function that is not used keeps the game's code: 90 do not compile, about 1,900 need a name with no known address, and about
+14,100 sit at a call that does not fit the function it leads to (`tools/declarations.py` there): the source declares what it calls anew in each file, and some
+declarations miss arguments or expect a result that the function does not return. The old compiler's code hid that; Clang's would crash.
+With `--link` it does not patch: `tools/link_exe.py` turns the owner's executable into one object file with the data and the remaining code, and `lld-link` links
+that with an object file per source file.
+A small program that stands in for the game (calls, globals, thread-local variables, imports,
+exceptions, virtual calls, jump tables) runs correctly with its functions replaced this way. 
+**It has not been started in the game yet.**
+
+**Comparison without the game.** `tools/compare_run.py` there runs each function in the game's version and in Clang's with the same made-up memory and arguments.
+Of the 252,907 functions 129,435 can be tested so; the others stop early without the running game. 540 behaved differently, 51 of them by a crash. With those left to the game
+(`--keep`) one difference remains, a loop that does not end on made-up input. The largest causes found this way were placement `new` into a null pointer and arrays taken to be
+aligned (both cured in `build.py`), and calls that do not fit (left out by the linker). Made-up input is not what the game passes, so this is a help and no proof.
 
 ## How the source is built up, and why it matters for linking
 
@@ -100,24 +112,27 @@ exceptions, virtual calls, jump tables) runs correctly with its functions replac
 - `name__N` from `part()` stands for `name`; `link_check.py` already undoes that.
 - The source has code, **not data**. Global variables, constants, vtables and strings mostly live in the owner's executable. The 96 objects needed 510 different
   addresses that only the executable has.
-- `f4_decomp_exe` (https://github.com/Yeet-Masta/f4_decomp_exe) already links the original compiler's objects by address and patches jumps into a copy of the
-  executable, and compares every function with the game. Its `clang_exe.py` does the same for Clang's objects without that comparison, so errors that the
-  comparison would catch only show when the game runs.
+- `f4_decomp_exe` (https://github.com/Yeet-Masta/f4_decomp_exe) links the original compiler's objects by address and patches jumps into a copy of the
+  executable, and compares every function with the game. Its `clang_exe.py` does the same for Clang's objects. A byte comparison is impossible there; `compare_run.py`
+  runs the functions in both versions instead.
 
 ## Suggested order
 
 1. Done: compile and link the Windows target (see above).
-2. Build an executable from the owner's own `Fallout4.exe` with `clang_exe.py` and test it under Proton. `--half`, `--only` and `--skip` switch functions over in groups:
+2. Test the executable `clang_exe.py` builds in a full installation of the game, under Proton and on Windows. The building is done, the test is not. `--half`, `--only` and `--skip` switch functions over in groups:
    that is how to find the one that breaks.
-3. Fix the rest: the reasons are in `.local/clang/clang.json` there and in the report of `build.py`.
-4. Only then native Linux.
+3. Correct the declarations that do not fit (`declarations.py` in f4_decomp_exe finds them): that is most of what still keeps the game's code. Then the rest: the reasons are in `.local/clang/clang.json` there and in the report of `build.py`.
+4. Only then native Linux: `x86_64-pc-windows-msvc-elf` (above) keeps Windows' types, class layout and calls, so the data in `game.obj` and the game's remaining code would fit
+   without a conversion. What the game asks Windows for (Direct3D 11, XAudio2, windows, files, the closed DLLs) is the larger part.
 
 Watch for these when it runs:
 
 - **Exceptions:** the game's code uses `__CxxFrameHandler3`. Clang's Windows target writes compatible tables; throwing and catching across both works in the stand-in program.
 - **Floating point:** many files use `/fp:fast`. Clang's version is not the same as Microsoft's.
 - **Undefined behaviour** that the old compiler left alone. See `SAFE` in `build.py`; try `/Od` or `/O1` for a function that breaks.
-- **Hand-written types** give only the fields a function needs. Sizes and offsets can be wrong where the function did not depend on them.
+- **Hand-written types** give only the fields a function needs. Sizes and offsets can be wrong where the function did not depend on them. A type that is too small
+  and lies on the stack is the worst case: a callee writes past it, and Clang's stack has less spare room.
+- **`bool` fields** that hold more than 0 and 1 in the game. Clang relies on the two values, the old compiler tests for zero.
 - **Thread-local variables** (`etMemContextS` and others) have to use the game's slot. `clang_exe.py` reads the offset from the game's own code and leaves a function out when that is not clear.
 
 For native Linux, more has to be decided, and it is a much larger job:
