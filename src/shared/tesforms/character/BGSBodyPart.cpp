@@ -15,6 +15,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "BSFixedString.h"
 
 // @f4 0x14055b7d0
 namespace ns_BGSBodyPart_lambda_3763db3e_ctor {
@@ -627,7 +628,6 @@ void BGSBodyPart_HideShowMeatcap(Target* self, uint32_t a, uint32_t b, uint8_t c
 namespace ns_BGSBodyPart_QueueModels {
 typedef void vcall_t(uint8_t *, uint8_t *, uint32_t, uint8_t *, uint8_t *);
 
-class BSFixedString;
 class TESModel;
 namespace BSModelDB {
 namespace DBTraits {
@@ -644,10 +644,6 @@ public:
     void AddRequest(TESModel *, BSModelDB::DBTraits::ArgsType const &);
 };
 }
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-};
 
 uint8_t * BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(uint8_t *);
 

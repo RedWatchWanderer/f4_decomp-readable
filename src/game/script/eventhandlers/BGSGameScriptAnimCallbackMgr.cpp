@@ -3527,12 +3527,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A string from the global string pool.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSFixedString {
-public:
-    const char* data;
-};
-
 // The reference count policy of a smart pointer.  src: modding community (Buffout 4 PDB, name)
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount;

@@ -36,6 +36,7 @@
 #include "shared/BGSEquipIndex.h"
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "shared/BSTIteratorBase.h"
+#include "BSFixedString.h"
 
 // @f4 0x140fc8380
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -2256,11 +2257,6 @@ namespace ns_Projectile_Initialize {
 class IntrusiveSharedObject : public NiRefObject {};
 
 class NiAVObject : public IntrusiveSharedObject {};
-
-class BSFixedString {
-public:
-    const char* pString;
-};
 
 class BSUtilities {
 public:
@@ -9378,13 +9374,6 @@ public:
     MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
-};
-
-class BSFixedString
-{
-public:
-    uint32_t QLength() const;
-    void* pData;
 };
 
 class TESModel

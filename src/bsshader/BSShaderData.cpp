@@ -2293,7 +2293,6 @@ extern "C" void ApplyMaterialFileFromPropertyName(Cls* self)
 // @f4 0x1427c4550
 namespace ns_BSShaderData_ApplyMaterialData {
 class BSEffectShaderProperty;
-class BSFixedString;
 class BSGeometry;
 class BSLightingShaderProperty;
 class BSShaderData;
@@ -2304,10 +2303,6 @@ void * AllocateDefaultAlignedBytes(unsigned __int64);
 class BSEffectShaderProperty {
 public:
     void LoadTextures(bool);
-};
-class BSFixedString {
-public:
-    unsigned int QLength() const;
 };
 class BSLightingShaderProperty {
 public:
@@ -4801,15 +4796,6 @@ namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_BSFixedStri
 // src: PC_PDB_2019 0x1427c9e60
 // Writes a fixed string to the stream as a 32-bit length (including the terminator)
 // followed by the characters and their terminating zero.
-
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-    const char* QString() const;
-
-    const char* data;
-};
 
 namespace BSStreamer
 {

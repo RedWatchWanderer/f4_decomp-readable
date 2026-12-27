@@ -439,11 +439,6 @@ void BGSProcedureFindExecState_Unk2(State* self)
 
 // @f4 0x1406d28d0
 namespace ns_BGSProcedureFindExecState_SaveGame {
-class BSFixedString {
-public:
-    const char* QString() const;
-};
-
 class BGSSaveGameBuffer {
 public:
     virtual ~BGSSaveGameBuffer();

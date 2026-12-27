@@ -10,6 +10,12 @@
 
 // @f4 0x142af5c70
 namespace ns_init_NVHBAO_bBackgroundAOEnable {
+// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
+struct SettingLifetime
+{
+    ~SettingLifetime();
+};
+
 // Dynamic initializer of NVHBAO::bBackgroundAOEnable: files the allocation under context 99 and adds the
 // setting to its INI preference collection.
 // src: PDB 1.10.155 (0x142af5c70; object at 0x14384f850)
@@ -466,6 +472,10 @@ struct ContextScope {
     uint32_t previous;
     ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
     ~ContextScope() { etMemContextS = previous; }
+};
+
+struct SettingLifetime {
+    ~SettingLifetime();   // Setting::~Setting
 };
 
 struct SettingInit : SettingLifetime {

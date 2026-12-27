@@ -2463,10 +2463,6 @@ namespace ns_TerminalMenu_lambda_a6a7630a_operator_call {
 extern const char* TerminalMenuUtils_pTerminalCullObjNames[2];
 
 // src: PC_PDB_2019 0x140bce2b0 -- callees bound by the shared symbol map
-class BSFixedString {
-public:
-    const char* QString() const;
-};
 bool BSstrempty(const char* name);
 const char* BSstristr(const char* name, const char* candidate);
 

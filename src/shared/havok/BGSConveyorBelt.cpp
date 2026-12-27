@@ -2366,15 +2366,6 @@ public:
     TESForm* pForm;         // 28
 };
 
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
-
 // src: Havok (hkVector4f)
 class hkVector4f
 {

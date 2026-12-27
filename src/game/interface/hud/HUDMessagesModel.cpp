@@ -356,10 +356,6 @@ struct QueueLock {
       unlock(*mutex);
   }
 };
-
-struct BSFixedString {
-  const char *text;
-};
 extern void BSFixedString_dtor(BSFixedString *);
 struct Message {
   BSFixedString text;

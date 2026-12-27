@@ -89,11 +89,6 @@ public:
 };
 
 class NiCloningProcess;
-class BSFixedString
-{
-public:
-    const char* QString() const;
-};
 extern const BSFixedString BSPSysHavokUpdateModifier_HavokUpdateModTagS;
 
 class NiPSysModifier : public NiObject
@@ -317,11 +312,6 @@ public:
 };
 
 class NiCloningProcess;
-class BSFixedString
-{
-public:
-    const char* QString() const;
-};
 extern const BSFixedString BSPSysHavokUpdateModifier_HavokUpdateModTagS;
 
 class NiPSysModifier : public NiObject

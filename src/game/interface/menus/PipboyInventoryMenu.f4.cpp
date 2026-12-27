@@ -1491,13 +1491,6 @@ class BGSListForm : public TESForm {
 public:
     int GetItemIndex(const TESForm*) const;
 };
-class BSFixedString {
-public:
-    const char* QString() const;
-
-private:
-    const char* entry;
-};
 class Actor;
 class BGSEquipSlot;
 

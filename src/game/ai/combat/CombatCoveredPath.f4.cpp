@@ -21,6 +21,7 @@
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/CombatPathingGoalPolicyStandard.h"
 #include "shared/IPathBuilderFactoryBase.h"
+#include "BSFixedString.h"
 
 // @f4 0x1408ab830
 namespace ns_CombatCoveredPath_GetPathDistance {
@@ -815,15 +816,6 @@ class BGSLoadGameBuffer;
 class CombatCoverSearchDebugData;
 class BSTSmartPointerIntrusiveRefCount { };
 
-// A counted string the game keeps in a fixed-string cache.
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    void* pData;                    // 0x00
-};
-
 // The raw save block a save game buffer writes into.
 class BGSSaveLoadBuffer
 {
@@ -987,12 +979,6 @@ void CombatCoveredPathDebugData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) c
 
 // @f4 0x1408af0f0
 namespace ns_CombatCoveredPathDebugData_LoadGame {
-// The engine's pooled string handle.  src: f4decomp_symbols.json
-class BSFixedString {
-public:
-    void* pHandle;
-};
-
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 class BGSLoadGameBuffer {
 public:

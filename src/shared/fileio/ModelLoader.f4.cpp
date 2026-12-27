@@ -16,6 +16,7 @@
 #include <stdint.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400e1500
 namespace ns_QueuedReference_GetRequestedHandle3D {
@@ -1129,12 +1130,6 @@ class BSStringPool
 {
 public:
     struct Entry;
-};
-
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;
 };
 
 // The heap block of a BSTArray that keeps up to N bytes of elements inside the array object.

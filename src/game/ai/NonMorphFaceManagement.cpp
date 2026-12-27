@@ -619,11 +619,6 @@ struct RefCountedOwner
 
 namespace {
 
-struct BSFixedString
-{
-    void* data;
-};
-
 struct NMFM_InternalInstanceData
 {
     char pad00[8];

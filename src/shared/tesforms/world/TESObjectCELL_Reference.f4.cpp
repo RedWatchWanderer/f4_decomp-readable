@@ -3189,12 +3189,6 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-class BSFixedString
-{
-public:
-    const char* pString;
-};
-
 extern const BSFixedString NodeChildLockTag;   // the extra data's name
 
 class NiObject

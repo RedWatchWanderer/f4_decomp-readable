@@ -2055,15 +2055,6 @@ class BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol
 {
 };
 
-// src: modding community (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    void* pData;
-};
-
 namespace FilePathUtilities
 {
     bool SplitExt(const char* apPath, BSStaticStringT<260>& arsName, BSStaticStringT<260>& arsExtension);
@@ -4493,14 +4484,6 @@ void BSTBTreePolicy_DeleteNode_SubgraphIdentifier(void* apArg1, void* apArg2, ui
 
 // @f4 0x140806710
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_DestructItems {
-// The game's reference-counted string handle.
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    void* handle;
-};
-
 // Destroys the fixed string at `item`.
 void BSFixedString_dtor(BSFixedString* item);
 

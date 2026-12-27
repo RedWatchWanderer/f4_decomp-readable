@@ -11258,12 +11258,6 @@ void BSTScatterTableKernel_ConstructEntry_SavedLayerGeneratorData(ChainTarget* t
 // @f4 0x1416400d0
 namespace ns_BSTScatterTableKernel_ConstructEntry_SavedManualSelectorGeneratorData {
 // src: PC_PDB_2019 0x1416400d0
-class BSFixedString
-{
-public:
-	void* pData;
-};
-
 namespace BShkbUtils
 {
 	// src: PC_PDB_2019 0x1416400d0
@@ -12807,9 +12801,6 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 // @f4 0x1416419b0
 namespace ns_BSTScatterTableKernel_GetNewEntry_SavedLookAtModifierData {
 namespace BSStringPool { class Entry; }
-class BSFixedString {
-    BSStringPool::Entry* pData;
-};
 
 class ScrapHeap;
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
@@ -12957,9 +12948,6 @@ ScatterEntry* BSTScatterTableKernel_GetNewEntry_SavedPoseMatchingGenData(Scatter
 // @f4 0x141641ac0
 namespace ns_BSTScatterTableKernel_GetNewEntry_SavedStateMachineData {
 namespace BSStringPool { class Entry; }
-class BSFixedString {
-    BSStringPool::Entry* pData;
-};
 
 namespace BShkbUtils {
 struct SavedStateMachineData {

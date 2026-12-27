@@ -3,6 +3,7 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include <xmmintrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x14287c1b0
 namespace ns_BSSkyShaderProperty_PostLinkObject {
@@ -30,14 +31,6 @@ template <class T>
 class NiPointer {
 public:
     T* m_pObject;
-};
-
-class BSFixedString {
-public:
-    const char* QString() const;
-    uint32_t QLength() const;
-
-    void* pData;
 };
 
 class NiObjectNET {

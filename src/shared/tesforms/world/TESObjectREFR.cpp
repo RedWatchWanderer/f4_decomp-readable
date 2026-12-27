@@ -8084,13 +8084,6 @@ struct NiRTTI
 
 extern NiRTTI BSValueNode_ms_RTTI;
 
-class BSFixedString
-{
-public:
-    const char* pData;
-    uint32_t QLength() const;
-};
-
 class NiNode;
 
 class NiAVObject
@@ -8574,12 +8567,6 @@ public:
 
 class NiLight : public NiAVObject {};
 class BSLight;
-
-class BSFixedString {
-public:
-  const char *pData;
-  unsigned int QLength() const throw();
-};
 
 class TESObjectREFR;
 class TESObjectLIGH {
@@ -19387,14 +19374,6 @@ private:
 };
 
 class TESBoundObject : public TESForm {};
-
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-
-private:
-    const char* data;
-};
 
 namespace BSResource {
 struct ID;

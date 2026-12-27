@@ -1123,12 +1123,6 @@ bool BSScript::LinkerProcessor::TypeCheckParents(const ObjectTypeInfo& aObjectTy
 
 // @f4 0x14279bdb0
 namespace ns_BSScript_LinkerProcessor_InheritedFunctionMatch {
-class BSFixedString
-{
-public:
-    const char* m_pData;
-};
-
 extern "C" const BSFixedString sEmptyStateNameC_BSScriptLinkerProcessor;
 
 struct BSIntrusiveRefCounted

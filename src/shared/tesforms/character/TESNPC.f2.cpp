@@ -189,15 +189,6 @@ namespace ns_TESNPC_GetMorphNameForSlider {
 // TESNPC::GetMorphNameForSlider
 // src: PDB 1.10.155
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-private:
-    void* m_data;
-};
-
 struct Owner;
 
 void* ScatterTableFindValue(Owner* owner, unsigned int id);
@@ -1086,17 +1077,12 @@ void NPCAutoCalc::DistributePoints(TESNPC* apActor, int aiLevel, AVWeightPairLis
 
 // @f4 0x1405c1fa0
 namespace ns_TESNPC_lambda_7372973e_operator_call {
-class BSFixedString;
 class TESNPC;
 class TESRace;
 namespace BGSCharacterMorph {
 struct Preset;
 }
 uint64_t TESNPC_lambda_7372973e_operator_call(uint64_t *a1,uint32_t a2,float a3);
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-};
 class TESNPC {
 public:
     float GetMorphSliderValue(unsigned int) const;

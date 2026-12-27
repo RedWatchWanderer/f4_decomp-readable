@@ -2467,6 +2467,26 @@ extern "C" {
     bool bnet_impl_OnAssertFail(const char* cond, const char* file, const char* func, int line);
 }
 
+struct CallbackMove {
+    void* m_ctx;
+    void (*m_fn)(void*);
+
+    CallbackMove() : m_ctx(0), m_fn(0) {}
+    void Take(void*& ctx, void (*&fn)(void*)) {
+        void (*tmp_fn)(void*) = fn;
+        fn = 0;
+        m_fn = tmp_fn;
+        void* tmp_ctx = ctx;
+        ctx = 0;
+        m_ctx = tmp_ctx;
+    }
+    ~CallbackMove() {
+        if (m_fn) {
+            m_fn(0);
+        }
+    }
+};
+
 struct CallbackBind {
     void* vftable;
     long long m_id;
@@ -10802,6 +10822,10 @@ struct ContextScope {
     uint32_t previous;
     ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
     ~ContextScope() { etMemContextS = previous; }
+};
+
+struct SettingLifetime {
+    ~SettingLifetime();   // Setting::~Setting
 };
 
 struct SettingInit : SettingLifetime {

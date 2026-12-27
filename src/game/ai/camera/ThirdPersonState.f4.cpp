@@ -118,14 +118,6 @@ class NiAVObject : public NiRefObject
 
 class NiNode;
 
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-
-    const char* pString;   // name is a guess
-};
-
 class BSUtilities
 {
 public:

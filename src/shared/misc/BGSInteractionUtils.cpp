@@ -4884,13 +4884,6 @@ uint32_t SubgraphIdentifierArrayScrap::AddUninitialized()
 
 // @f4 0x1401a17c0
 namespace ns_InteractionCombatDataCollectFunctor_AnimationEventDataOperator {
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    const char* pData;
-};
-
 namespace BSContainer {
 enum ForEachResult { kContinue = 1, kStop = 0 };
 }
@@ -5389,7 +5382,6 @@ void EntryList::BSTArray_ConstructDefaultItems_InteractionUtils(uint32_t index, 
 
 // @f4 0x1401a1d50
 namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_DestructItems {
-class BSFixedString { const void* entry; };
 struct BGSBehaviorRootData {
     BSFixedString idleManagerRootToUse;
     BSFixedString behaviorRootFilename;

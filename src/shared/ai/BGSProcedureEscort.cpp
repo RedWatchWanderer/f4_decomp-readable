@@ -19,6 +19,7 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/RefObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x1406cd2f0
 namespace ns_BGSProcedureEscort_lambda_3763db3e_ctor {
@@ -1150,15 +1151,6 @@ inline ActorPointer LookupActor(const ActorHandle& h)
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, actor.m_pointer);
     return actor;
 }
-
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
 
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer

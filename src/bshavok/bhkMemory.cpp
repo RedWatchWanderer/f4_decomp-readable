@@ -12,6 +12,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "shared/DispatchObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x141dd62b0
 namespace ns_bhkThreadMemoryRouter_ctor {
@@ -582,15 +583,6 @@ extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(
     size_t dwSize,
     unsigned long flAllocationType,
     unsigned long flProtect);
-
-// Interned string handle used for memory allocation tags.
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    void* pData;
-};
 
 extern BSFixedString AllocNameC_bhkMemory;
 

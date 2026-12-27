@@ -20,6 +20,7 @@
 #include "shared/SortList.h"
 #include "shared/SortedRange.h"
 #include "shared/Sorter.h"
+#include "BSFixedString.h"
 
 // @f4 0x1412965f0
 namespace ns_LoadingMenu_lambda_3917b636_operator_call {
@@ -1033,12 +1034,6 @@ struct NodeWrapper;
 namespace BSResource {
     enum ErrorCode { ERR_NONE };
 }
-
-class BSFixedString {
-public:
-    const char* QString() const;
-    const char* data;
-};
 
 class BaseFormComponent {
 public:

@@ -4077,13 +4077,6 @@ class ScrapHeap;
 
 namespace BSStringPool { struct Entry; }
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
-
 // The scrap-heap block of a BSScrapArray.  src: RTTI (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
 class BSScrapArrayAllocator {
 public:

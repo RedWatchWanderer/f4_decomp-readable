@@ -3018,11 +3018,6 @@ namespace ns_Actor_SetupGraphTweener {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
-class BSFixedString {
-public:
-  const char *pString;
-};
-
 class NiPoint3 {
 public:
   float x, y, z;

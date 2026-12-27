@@ -80,20 +80,21 @@ namespace ns_NiPSysEmitterDeclinationCtlr_RegisterStreamables {
 // src: PC_PDB_2019 0x141c70390
 class NiObject;
 
+// src: PC_PDB_2019 0x141c7ffc0
 class NiPSysModifierFloatCtlr
 {
 public:
-    virtual bool NiPSysModifierFloatCtlr_RegisterStreamables(NiObject* pkObject);
+    virtual bool NiPSysModifierFloatCtlr_RegisterStreamables(NiObject& pkObject);
 };
 
 class NiPSysEmitterDeclinationCtlr : public NiPSysModifierFloatCtlr
 {
 public:
-    virtual bool IsEqual(NiObject* pkObject);
+    virtual bool NiPSysModifierFloatCtlr_RegisterStreamables(NiObject& pkObject) override;
 };
 
 // src: PC_PDB_2019 0x141c70390
-bool NiPSysEmitterDeclinationCtlr::IsEqual(NiObject* pkObject)
+bool NiPSysEmitterDeclinationCtlr::NiPSysModifierFloatCtlr_RegisterStreamables(NiObject& pkObject)
 {
     return NiPSysModifierFloatCtlr::NiPSysModifierFloatCtlr_RegisterStreamables(pkObject);
 }

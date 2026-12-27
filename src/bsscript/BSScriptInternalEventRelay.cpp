@@ -467,11 +467,6 @@ uint32_t BSScript_Internal_EventRelay_PreSaveRelayFunctor_operator_call(Source**
 
 // @f4 0x142796100
 namespace ns_BSScript_Internal_EventRelay_SaveRelayFunctor_operator_call {
-class BSFixedString {
-public:
-  const char *data;
-};
-
 namespace BSStorageDefs {
 enum ErrorCode { kNone = 0 };
 }

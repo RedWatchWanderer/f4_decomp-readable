@@ -5547,15 +5547,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// Private copy (the kit header does not declare QString yet).
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
-
 namespace BSContainer
 {
     enum ForEachResult

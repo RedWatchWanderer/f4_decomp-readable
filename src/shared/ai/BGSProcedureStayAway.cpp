@@ -14,6 +14,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/Resource.h"
 #include "shared/ResourceSlot.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400275f0
 namespace ns_BGSProcedureStayAway_lambda_3917b636_operator_call {
@@ -466,15 +467,6 @@ inline ObjectRefPointer LookupRef(const ObjectRefHandle& h)
     return ref;
 }
 
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
-
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
 {
@@ -704,16 +696,6 @@ void BGSProcedureStayAwayExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
 
 // @f4 0x140027f50
 namespace ns_BGSProcedureStayAwayExecState_LoadGame {
-// src: symbol map (BSFixedString); constructor and destructor are out of line
-class BSFixedString
-{
-public:
-    void BSFixedString_ctor();       // constructor (empty string)
-    void BSFixedString_dtor();       // destructor
-
-    const char* m_data;
-};
-
 // src: symbol map (BSCRC32::GenerateCRC)
 namespace BSCRC32
 {

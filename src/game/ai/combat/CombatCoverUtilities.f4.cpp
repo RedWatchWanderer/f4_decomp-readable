@@ -14,6 +14,7 @@
 #include "shared/CombatPathRequestGeneric.h"
 #include "shared/CombatPathT.h"
 #include "shared/CombatPathingGoalPolicyStandard.h"
+#include "BSFixedString.h"
 
 // @f4 0x141009a60
 namespace ns_CombatCoverSearchData_dtor {
@@ -1140,12 +1141,6 @@ class BSPointerHandleManagerInterface
 {
 public:
     static __declspec(noalias) bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arspPointer);
-};
-
-class BSFixedString
-{
-public:
-    const char* pData;
 };
 
 class IAnimationGraphManagerHolder

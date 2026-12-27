@@ -9509,6 +9509,14 @@ template class BSTArray<bnet::VCCS::Fulfillment::EntitlementId, BSTArrayHeapAllo
 
 // @f4 0x1425d3730
 namespace ns_bnet_Callback_dtor_Balance {
+struct CallbackBase {
+    char unk08[0x10];
+    void* m_ctx;
+    void (*m_fn)(void*);
+
+    virtual ~CallbackBase() {}
+};
+
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -12080,6 +12088,26 @@ extern "C" {
     extern const char str_this_GetOperationId_INVALID_OPERATION_ID[];
     bool bnet_impl_OnAssertFail(const char* cond, const char* file, const char* func, int line);
 }
+
+struct CallbackMove {
+    void* m_ctx;
+    void (*m_fn)(void*);
+
+    CallbackMove() : m_ctx(0), m_fn(0) {}
+    void Take(void*& ctx, void (*&fn)(void*)) {
+        void (*tmp_fn)(void*) = fn;
+        fn = 0;
+        m_fn = tmp_fn;
+        void* tmp_ctx = ctx;
+        ctx = 0;
+        m_ctx = tmp_ctx;
+    }
+    ~CallbackMove() {
+        if (m_fn) {
+            m_fn(0);
+        }
+    }
+};
 
 struct CallbackBind {
     void* vftable;

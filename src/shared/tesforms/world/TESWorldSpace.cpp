@@ -1749,14 +1749,6 @@ namespace ns_TESWorldSpace_GetWorldMapTextureName {
 // Returns the world-map texture name, using the parent when map data is inherited.
 
 // Q5: private types the shared headers lack.
-class BSFixedString {
-public:
-	const char* QString() const;
-
-private:
-	void* _data;
-};
-
 class TESWorldSpace {
 public:
 	enum PARENT_USE_FLAG {

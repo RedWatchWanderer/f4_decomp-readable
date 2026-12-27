@@ -27,11 +27,6 @@ namespace ns_BGSAnimationSubGraphDataSingleton_AddSubGraphData {
 
 namespace BSStringPool { class Entry; }
 
-class BSFixedString {
-public:
-    BSStringPool::Entry* pData;
-};
-
 class BGSKeyword;
 struct BSTObjectArenaScrapAlloc;
 

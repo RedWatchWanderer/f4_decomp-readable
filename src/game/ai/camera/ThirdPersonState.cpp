@@ -19,6 +19,7 @@
 #include "shared/NiQuaternion.h"
 #include "shared/NiRefObj.h"
 #include "shared/Point3.h"
+#include "BSFixedString.h"
 
 // @f4 0x1412509a0
 namespace ns_ThirdPersonState_lambda_3763db3e_ctor {
@@ -1221,6 +1222,7 @@ public:
     uint32_t m_size;        // 14
 };
 
+
 // src: PC_PDB_2019 (BGSSaveFormBuffer)
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
@@ -1236,13 +1238,10 @@ struct NiPoint2
     float y;
 };
 
-// src: symbol map (BSFixedString)
-class BSFixedString
+// src: PC_PDB_2019 (NiQuaternion)
+struct NiQuaternion
 {
-public:
-    const char* QString() const;
-
-    const char* m_data;
+    float w, x, y, z;
 };
 
 // src: RTTI (TESCameraState)

@@ -1136,12 +1136,6 @@ public:
     struct Entry;
 };
 
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;
-};
-
 class NiAVObject;
 class bhkWorld;
 class AIProcessData;
@@ -1895,12 +1889,6 @@ class BSStringPool
 {
 public:
     struct Entry;
-};
-
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;
 };
 
 class NiAVObject;

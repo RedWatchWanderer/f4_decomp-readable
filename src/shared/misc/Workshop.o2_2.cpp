@@ -11490,15 +11490,6 @@ private:
 };
 
 // src: PC_PDB_2019 (scene graph accessor declarations), reasoned partial layout for Parents
-class BSFixedString {
-public:
-    BSFixedString(char const* text);
-    ~BSFixedString();
-
-private:
-    char const* data;
-};
-
 namespace BSConnectPoint {
 class Parent;
 class Parents : public NiExtraData {

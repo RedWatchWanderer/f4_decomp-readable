@@ -17,6 +17,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "BSFixedString.h"
 
 // @f4 0x140c85120
 namespace ns_SummonCreatureEffect_lambda_3917b636_operator_call {
@@ -1823,7 +1824,6 @@ namespace ns_SummonPlacementEffect_ProcessEvent {
 typedef uint64_t vfunc_t(...);
 
 class BSAudioManager;
-class BSFixedString;
 class BSSoundHandle;
 class NiAVObject;
 class NiPoint3;
@@ -1836,11 +1836,6 @@ class BSAudioManager {
 public:
     void GetSoundHandleByName(BSSoundHandle &, char const *, float, unsigned int, BSISoundDescriptor::ExtraResolutionData *);
     float GetListenerDistance(NiPoint3 const &) const;
-};
-class BSFixedString {
-public:
-    char const * QString() const;
-    unsigned int QLength() const;
 };
 class BSSoundHandle {
 public:

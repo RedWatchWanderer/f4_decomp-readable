@@ -4407,18 +4407,6 @@ void ApplyFlagOverrides(Holder* holder, Package* package)
 
 // @f4 0x140708100
 namespace ns_UnitTestBGSProcedureTreeFactory {
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    // src: symbol map (BSFixedString::BSFixedString(const char*)); out of line
-    BSFixedString* BSFixedString_ctor_char(const char* apString);
-    // src: symbol map (BSFixedString::~BSFixedString); out of line
-    void BSFixedString_dtor();
-
-    const char* m_data;
-};
-
 // src: symbol map (BSCRC32::GenerateCRC)
 namespace BSCRC32
 {
@@ -4450,13 +4438,13 @@ public:
     Entry* Find(const Key& key) const
     {
         uint32_t hash;
-        BSCRC32::GenerateCRC(hash, (uint64_t)key.m_data, 0);
+        BSCRC32::GenerateCRC(hash, (uint64_t)key.pData, 0);
         Entry* result = 0;
         if (m_entries) {
             Entry* entry = &m_entries[hash & (m_capacity - 1)];
             if (entry && entry->next) {
                 do {
-                    if (entry->key.m_data == key.m_data) {
+                    if (entry->key.pData == key.pData) {
                         result = entry;
                         break;
                     }
@@ -4491,6 +4479,13 @@ class BSTSingletonImplicit
 {
 public:
     static T& QInstance();
+};
+
+// src: symbol map (IProcedureTreeItem)
+class IProcedureTreeItem
+{
+public:
+    virtual ~IProcedureTreeItem();
 };
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedureTreeItem>, 32, BSTSingletonImplicit> ProcedureTreeItemFactory;

@@ -20,6 +20,7 @@
 #include "shared/InstancePool.h"
 #include "shared/ManagedObject.h"
 #include "shared/PoolState.h"
+#include "BSFixedString.h"
 
 // @f4 0x140335c80
 namespace ns_TESObjectBOOK_lambda_3917b636_operator_call {
@@ -300,7 +301,6 @@ struct BGSPreviewTransform;
 struct BGSSoundDescriptorForm;
 struct BGSSoundTagComponent;
 struct BGSTransform;
-struct BSFixedString;
 struct BSFixedStringCS;
 struct BSResource__ID;
 struct BSStringPool__Entry;
@@ -354,9 +354,6 @@ static_assert(sizeof(BGSLocalizedString) == 8, "size of BGSLocalizedString");
 static_assert(offsetof(BGSLocalizedString, StringData) == 0, "StringData offset");
 static_assert(sizeof(BGSLocalizedStringDL) == 4, "size of BGSLocalizedStringDL");
 static_assert(offsetof(BGSLocalizedStringDL, uiID) == 0, "uiID offset");
-struct BSFixedString {
-    BSStringPool__Entry *pData;
-};
 static_assert(sizeof(BSFixedString) == 8, "size of BSFixedString");
 static_assert(offsetof(BSFixedString, pData) == 0, "pData offset");
 struct TESIcon {

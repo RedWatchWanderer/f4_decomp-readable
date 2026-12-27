@@ -262,13 +262,6 @@ void HUDNotificationsModel::UpdateHUDModel() {
 namespace ns_HUDNotificationsModel_UpdateQuestVignette_QuestAdded {
 // src: PC_PDB_2019 0x140a65c20
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    const char* pData;
-};
-
 class BSFixedStringCS
 {
 public:
@@ -470,13 +463,6 @@ void HUDNotificationsModel::UpdateQuestVignette_QuestAdded()
 // @f4 0x140a65ea0
 namespace ns_HUDNotificationsModel_UpdateQuestVignette_QuestFailed {
 // src: PC_PDB_2019 0x140a65ea0
-
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    const char* pData;
-};
 
 class BSFixedStringCS
 {

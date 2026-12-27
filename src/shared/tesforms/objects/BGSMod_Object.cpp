@@ -2053,14 +2053,6 @@ class TESObjectMISC;
 
 void SetDwordBitAt10Mask8(uint32_t* a_object, bool a_set);
 
-class BSFixedString  // src: RTTI
-{
-public:
-	uint32_t QLength() const;
-
-	const char* data;  // 00
-};
-
 class TESForm  // src: RTTI
 {
 public:
@@ -2700,13 +2692,6 @@ int BGSMod_Attachment_Mod_Queue_BGSMod_Object(BGSModAttachmentMod* this_, void* 
 
 // @f4 0x1402f2df0
 namespace ns_BGSMod_Attachment_Mod_Queue_BSAutoQueuedResourceCollection {
-class BSFixedString
-{
-public:
-    unsigned int QLength() const throw();
-    const char* pData;
-};
-
 class QueuedFile
 {
 public:
@@ -2850,13 +2835,6 @@ unsigned int Mod::Queue(BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHand
 
 // @f4 0x1402f3290
 namespace ns_BGSMod_Attachment_Mod_Attach3D_LoadData {
-class BSFixedString
-{
-public:
-    uint32_t QLength() const;
-    const char* data;
-};
-
 class NiNode;
 class NiAVObject;
 

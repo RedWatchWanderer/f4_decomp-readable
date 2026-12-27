@@ -5242,14 +5242,6 @@ protected:
     static unsigned int MemoryManager_Instance_uiinitFence;
 };
 
-// A string kept once in the game's string pool.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    const char* QString() const;
-    void* data;
-};
-
 class NiNode;
 
 // A Gamebryo object with a name and extra data.  src: PC_PDB_2019 (class name); layout src: modding community
@@ -5415,14 +5407,6 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 
 // MemoryManager::UpdateInitState.  src: f4decomp_symbols.json
 void MemoryManager_UpdateInitState(MemoryManager* apManager, uint32_t* apState);
-
-// The engine's pooled string handle.  src: f4decomp_symbols.json
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    const char* data;
-};
 
 class NiNode;
 class NiRTTI;

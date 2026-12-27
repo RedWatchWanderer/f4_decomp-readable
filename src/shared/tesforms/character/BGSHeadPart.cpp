@@ -10,6 +10,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/VtableObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x140566000
 namespace ns_BGSHeadPart_lambda_3917b636_operator_call {
@@ -185,7 +186,6 @@ public:
     virtual void InitializeData();
     virtual void ClearData();
 };
-class BSFixedString { public: const char* data; };
 namespace BSResource { struct ID; }
 class TESModel : public BaseFormComponent {
 public:
@@ -249,14 +249,6 @@ public:
     uint32_t iFormFlags;        // 0x10
     uint32_t iFormID;           // 0x14
     uint8_t pad18[0x20 - 0x18];
-};
-
-class BSFixedString
-{
-public:
-    uint32_t QLength() const;   // 0x141b42170
-
-    const char* m_data;
 };
 
 class TESFullName : public BaseFormComponent

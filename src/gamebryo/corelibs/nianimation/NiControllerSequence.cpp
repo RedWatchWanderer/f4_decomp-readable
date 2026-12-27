@@ -502,14 +502,6 @@ uint8_t NiControllerSequence_CreateAllSequencesFromFile_char(uint64_t arg1,uint6
 
 // @f4 0x141c136f0
 namespace ns_NiControllerSequence_SetPhase {
-// src: PC_PDB_2019 (class name and member)
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    void* pData;
-};
-
 // src: PC_PDB_2019 (class name).  Reasoned field.
 class NiInterpolator {
 public:
@@ -1856,14 +1848,6 @@ void NiControllerSequence_ClearTargets(Object* seq, void* extra1, void* extra2, 
 
 // @f4 0x141c15670
 namespace ns_NiControllerSequence_Activate {
-// src: PC_PDB_2019 (class name and member)
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    void* pData;
-};
-
 // src: PC_PDB_2019 (class name).  Reasoned field.
 class NiInterpolator {
 public:

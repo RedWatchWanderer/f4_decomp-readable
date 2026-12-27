@@ -12,6 +12,7 @@
 #include "Setting.h"
 #include <type_traits>
 #include "shared/BSFixedString_dtor_.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c938f0
 namespace ns_BSUtilities_SetAlwaysDraw {
@@ -52,11 +53,6 @@ extern "C" void BSUtilities_SetAlwaysDraw(NiAVObject* obj)
 // @f4 0x141c93980
 namespace ns_BSUtilities_GetObjectByName {
 // src: PC_PDB_2019 0x141c93980
-
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-};
 
 extern "C" const BSFixedString BSBoneMap_TagS;
 extern "C" const void* BSFlattenedBoneTree_ms_RTTI;
@@ -335,13 +331,6 @@ struct NiRTTI
 	NiRTTI*     baseRTTI; // 08
 };
 
-// Fallout 4 fixed string: a pointer to an interned pool entry.  // src: PDB 1.10.155
-class BSFixedString
-{
-public:
-	void* m_pData;               // 00
-};
-
 class NiTexture : public NiRefObject
 {
 public:
@@ -430,13 +419,6 @@ void Object::BSUtilities_SetSequenceFileName(const char* name)
 
 // @f4 0x141c94100
 namespace ns_BSUtilities_GetSequenceFileName {
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    void* pData;
-};
-
 class NiControllerSequence
 {
 public:

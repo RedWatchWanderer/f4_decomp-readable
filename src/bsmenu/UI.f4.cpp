@@ -1168,10 +1168,6 @@ void UI::ProcessMessages() // src: PC_PDB_2019 0x142042430
 namespace ns_UI_AdvanceMenus {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSFixedString {
-    const void* pData;
-};
-
 namespace InterfaceStrings { const BSFixedString& QPauseMenu(); }
 
 namespace Scaleform {

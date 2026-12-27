@@ -1448,12 +1448,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BSFixedString_char(void*, void* blo
 namespace ns_NiDefaultAVObjectPalette_GetAVObject {
 class NiAVObject;
 namespace BSStringPool { struct Entry; }
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;
-    const char* QString() const;
-};
 namespace BSCRC32 { void GenerateCRC(uint32_t&, uint64_t, uint32_t); }
 
 struct PaletteEntry

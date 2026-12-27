@@ -2139,14 +2139,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& asOther);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
-
 extern __declspec(thread) unsigned int etMemContextS;
 
 class AutoMemContext {

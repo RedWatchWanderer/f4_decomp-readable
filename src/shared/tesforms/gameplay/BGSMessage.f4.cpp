@@ -5,6 +5,7 @@
 #include <new>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "BSFixedString.h"
 
 // @f4 0x1404b59f0
 namespace ns_BGSMessage_GetConvertedDescription {
@@ -16,15 +17,6 @@ struct MESSAGEBOX_BUTTON;
 namespace BSStringPool {
 class Entry;
 }
-
-// src: PC_PDB_2019 0x141b41e70
-class BSFixedString {
-public:
-    BSFixedString& operator<<(const char* text);
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 // src: PC_PDB_2019 0x141b42740
 class BSFixedStringCS {

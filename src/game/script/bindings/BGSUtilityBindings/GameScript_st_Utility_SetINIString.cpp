@@ -1,13 +1,9 @@
 #include "f4_common.h"
+#include "BSFixedString.h"
 typedef uint64_t vfunc_t(...);
 
-class BSFixedString;
 int BSsprintf(char *, unsigned __int64, char const *, ...);
 void GameScript_st_Utility_SetINIString(int64_t *a1,uint32_t a2,uint64_t a3,uint8_t *a4, uint8_t *a5);
-class BSFixedString {
-public:
-    char const * QString() const;
-};
 
 extern uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
 extern uint8_t * SettingT_INIPrefSettingCollection_pCollection;

@@ -865,13 +865,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
-
 class NiObjectNET : public NiObject {
 public:
     NiExtraData* GetExtraData(const BSFixedString& arKey) const;

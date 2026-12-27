@@ -20,6 +20,7 @@
 #include "shared/IMovementPlannerAgent.h"
 #include "shared/LookupKey.h"
 #include "shared/MovementAgent.h"
+#include "BSFixedString.h"
 
 // @f4 0x142503a80
 namespace ns_IMovementSelectIdle_dtor {
@@ -3678,12 +3679,6 @@ struct BSPathingLocation
     unsigned __int16 usTriangle;    // 0x28
     unsigned __int8 uiFlags;        // 0x2a
     unsigned __int8 uiClientData;   // 0x2b
-};
-
-// src: PDB 1.10.155
-struct BSFixedString
-{
-    const char* pcString;
 };
 
 // src: PDB 1.10.155

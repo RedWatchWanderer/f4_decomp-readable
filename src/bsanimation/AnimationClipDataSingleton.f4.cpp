@@ -25,13 +25,6 @@ struct _FILETIME
     unsigned long dwHighDateTime;
 };
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    void* pData;   // name is a guess
-};
-
 namespace BSStringUtilities
 {
     char* Rstrip(char* apString);
@@ -1042,13 +1035,6 @@ inline MemoryManager& GetMemoryManager()
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
-
-class BSFixedString {
-public:
-    uint32_t QLength() const;
-
-    void* pData;
-};
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& auiCRC, uint64_t auiData, uint32_t auiSeed);

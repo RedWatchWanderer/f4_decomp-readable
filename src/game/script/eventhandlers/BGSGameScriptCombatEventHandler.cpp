@@ -5708,11 +5708,6 @@ struct NamedObject
     const char* m_pName;  // +0x00
 };
 
-struct BSFixedString
-{
-    void* m_pData;  // +0x00
-};
-
 extern "C" void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FixedString* apString, const char* apFormat, ...);
 extern "C" BSFixedString* BSFixedString_operator_shl(BSFixedString* apDest, const char* apString);
 extern "C" char str_empty[];

@@ -812,14 +812,6 @@ void TESNPC_ScaleFaceBones_NiAVObject(Object* object, Target* target, bool flag)
 
 // @f4 0x1405b1850
 namespace ns_TESNPC_ScaleFaceBones_BSSkin {
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_pData;
-};
-
 class NiAVObject : public NiObject
 {
 public:

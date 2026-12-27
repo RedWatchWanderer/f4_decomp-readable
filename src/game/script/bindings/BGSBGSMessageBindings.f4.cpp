@@ -9,6 +9,7 @@
 #include <new>
 #include <intrin.h>
 #include "shared/VMRefHandle.h"
+#include "BSFixedString.h"
 
 // @f4 0x1413af080
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -287,12 +288,6 @@ bool latentMem_Message_Show(BSScript::IVirtualMachine* apVM, unsigned int auiSta
 // @f4 0x1413b0820
 namespace ns_BSScript_NativeFunction9_StubHandler_CallStub_BGSMessage {
 // src: PC_PDB_2019 0x1414398b0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

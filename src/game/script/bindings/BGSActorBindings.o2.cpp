@@ -9,6 +9,7 @@
 #include "shared/BSScriptStackFrame.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "BSFixedString.h"
 
 // @f4 0x1413a0200
 namespace ns_BSScript_TypeTraits_BGSKeyword_GetFromStackFrame_BGSActorBindings {
@@ -2974,10 +2975,6 @@ bool BSScript::NativeFunction1<Actor, TESObjectWEAP*, unsigned int>::MarshallAnd
 
 // @f4 0x1413a1430
 namespace ns_BSScript_NativeFunction1_Actor_void_BSFixedString_MarshallAndDispatch {
-struct BSFixedString {
-    uint64_t field_00;
-};
-
 struct NativeFunctionOwner {
     uint64_t field_00;
     uint64_t field_08;
@@ -3907,9 +3904,6 @@ template bool NativeFunction1<Actor, void, bool>::MarshallAndDispatch(
 // @f4 0x1413a1ca0
 namespace ns_BSScript_NativeFunction1_Actor_bool_BSFixedString_MarshallAndDispatch {
 
-struct BSFixedString {
-    uint64_t field_00;
-};
 
 struct NativeFunctionOwner {
     uint64_t field_00;

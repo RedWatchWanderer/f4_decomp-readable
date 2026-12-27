@@ -47,12 +47,6 @@ bool BGSUtilityBindings_lambda_322960b9_operator_call(Holder* holder, void* valu
 
 // @f4 0x141451c80
 namespace ns_BGSUtilityBindings_lambda_2c634954_operator_call {
-// Stand-in for an interned string handle: one pointer, assigned from a text pointer.
-struct BSFixedString
-{
-    const char* handle;
-};
-
 // Stand-in for the owner: two object pointers, each resolved through the same lookup.
 struct Owner
 {
@@ -142,13 +136,8 @@ void GameScript_GetSetting(void* object)
 namespace ns_GameScript_st_Utility_SetINIFloat {
 typedef uint64_t vfunc_t(...);
 
-class BSFixedString;
 int BSsprintf(char *, unsigned __int64, char const *, ...);
 void GameScript_st_Utility_SetINIFloat(int64_t *a1,uint32_t a2,uint64_t a3,uint8_t *a4, float a5);
-class BSFixedString {
-public:
-    char const * QString() const;
-};
 
 extern uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
 extern uint8_t * SettingT_INIPrefSettingCollection_pCollection;
@@ -2925,10 +2914,6 @@ bool CallStub(
 
 // @f4 0x141455ae0
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_BSFixedString_BGSUtilityBindings {
-struct BSFixedString {
-    const char* text;
-};
-
 void BSFixedString_dtor(BSFixedString* s) throw();
 
 struct TypeInfo
@@ -2974,10 +2959,6 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_BSFixedStri
 
 // @f4 0x141455b80
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BSFixedString_float {
-struct BSFixedString {
-    const char* text;
-};
-
 void BSFixedString_dtor(BSFixedString* s) throw();
 
 struct TypeInfo
@@ -3918,11 +3899,6 @@ namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSUtilityBindings {
 // wraps with them.  A name the caller left out reads as the shared empty name, not as null.
 class StringTable;    // the caller's interned-string table; only passed to the accessors
 class ScriptValue;    // one argument slot; this function only ever moves the pointer around
-
-struct BSFixedString
-{
-    const char* text;             // 0x00
-};
 
 struct CallArguments
 {

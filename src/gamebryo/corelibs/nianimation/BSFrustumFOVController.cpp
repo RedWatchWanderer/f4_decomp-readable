@@ -59,24 +59,23 @@ namespace ns_BSFrustumFOVController_LoadBinary {
 // src: PC_PDB_2019 0x141c4a800
 class NiStream;
 
+// src: PC_PDB_2019 0x141c56420
 class NiFloatInterpController
 {
 public:
-    virtual bool RegisterStreamables(NiStream& kStream);
+    virtual void LoadBinary(NiStream& kStream);
 };
 
 class BSFrustumFOVController : public NiFloatInterpController
 {
 public:
-    virtual bool RegisterStreamables(NiStream& kStream);
+    virtual void LoadBinary(NiStream& kStream) override;
 };
 
-extern "C" bool NiFloatInterpController_LoadBinary(NiFloatInterpController* controller, NiStream& kStream);
-
 // src: PC_PDB_2019 0x141c4a800
-bool BSFrustumFOVController::RegisterStreamables(NiStream& kStream)
+void BSFrustumFOVController::LoadBinary(NiStream& kStream)
 {
-    return NiFloatInterpController_LoadBinary(this, kStream);
+    NiFloatInterpController::LoadBinary(kStream);
 }
 }   // namespace ns_BSFrustumFOVController_LoadBinary
 

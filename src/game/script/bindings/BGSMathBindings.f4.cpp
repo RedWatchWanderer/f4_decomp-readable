@@ -3,16 +3,11 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "shared/VMRefHandle.h"
+#include "BSFixedString.h"
 
 // @f4 0x1413d61d0
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings {
 // src: PC_PDB_2019 0x1414398b0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -466,12 +461,6 @@ template bool NativeFunction1<StaticFunctionTag, float, float>::StubHandler<floa
 // @f4 0x1413d6260
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSMathBindings {
 // src: PC_PDB_2019 0x1414398b0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

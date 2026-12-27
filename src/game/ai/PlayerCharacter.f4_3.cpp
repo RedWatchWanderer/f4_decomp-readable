@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140ea1400
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -650,13 +651,6 @@ bool PlayerCharacter::InitiateSitSleepPackage(TESObjectREFR* apCurrentFurniture)
 namespace ns_PlayerCharacter_SwitchBehaviorGraph {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
-
-class BSFixedString {
-public:
-    BSFixedString(const char* apStr);  // 0x141b41d40
-    ~BSFixedString();
-    void* pData;
-};
 
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {

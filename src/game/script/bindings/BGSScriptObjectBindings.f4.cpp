@@ -9380,12 +9380,6 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BSTSmartPointer(Unknown_Self*
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_Object_bool {
 // src: PC_PDB_2019 0x1413e2b40
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -9837,12 +9831,6 @@ template bool NativeFunction0<BSScript::Object, bool>::StubHandler<bool, false, 
 // @f4 0x1413e2c00
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Object_bool_BSFixedString {
 // src: PC_PDB_2019 0x1413e2c00
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -10296,12 +10284,6 @@ template bool NativeFunction1<BSScript::Object, bool, BSFixedString const &>::St
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_BSFixedString_ArrayWrapper {
 // src: PC_PDB_2019 0x1413e2cd0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -10753,12 +10735,6 @@ template bool NativeFunction2<BSScript::Object, bool, BSFixedString const &, BSS
 // @f4 0x1413e2df0
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_BSFixedString_BGSScriptObjectBindings {
 // src: PC_PDB_2019 0x1413e2df0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -11212,12 +11188,6 @@ template bool NativeFunction2<BSScript::Object, bool, BSFixedString const &, BSS
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_BSFixedString_BGSScriptObjectBindings_2 {
 // src: PC_PDB_2019 0x1413e2f00
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -11669,12 +11639,6 @@ template bool NativeFunction2<BSScript::Object, bool, BSScript::Object *, BSFixe
 // @f4 0x1413e2fe0
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_TESObjectREFR_BSFixedString {
 // src: PC_PDB_2019 0x1413e2fe0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

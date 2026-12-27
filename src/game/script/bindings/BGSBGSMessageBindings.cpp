@@ -1716,10 +1716,6 @@ template bool NativeFunction0<BGSMessage, void>::MarshallAndDispatch(
 
 // @f4 0x1413b0b50
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSMessageBindings {
-struct BSFixedString {
-    uint64_t field_00;
-};
-
 struct NativeFunctionOwner {
     uint64_t field_00;
     uint64_t field_08;

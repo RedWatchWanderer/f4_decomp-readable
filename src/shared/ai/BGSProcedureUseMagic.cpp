@@ -21,6 +21,7 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/ReadWriteLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x14070b820
 namespace ns_BGSProcedureUseMagic_lambda_3763db3e_ctor {
@@ -959,15 +960,6 @@ inline ObjectRefPointer LookupRef(const ObjectRefHandle& h)
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, ref.m_pointer);
     return ref;
 }
-
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
 
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer

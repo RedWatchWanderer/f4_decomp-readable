@@ -1,16 +1,11 @@
 // Functions of game/script/bindings/BGSIngredientItemBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/VMRefHandle.h"
+#include "BSFixedString.h"
 
 // @f4 0x1413cf680
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_IngredientItem_0_BGSIngredientItemBindings {
 // src: PC_PDB_2019 0x1413cf680
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

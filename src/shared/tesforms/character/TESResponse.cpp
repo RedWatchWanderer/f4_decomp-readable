@@ -30,6 +30,7 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
+#include "BSFixedString.h"
 
 // @f4 0x140611a00
 namespace ns_TESResponse_lambda_3917b636_operator_call {
@@ -285,12 +286,6 @@ void RESPONSE_DATA_FILE::LoadFrom(const BSStreamer::ScrapStreamer& stream)
 
 // @f4 0x140611d80
 namespace ns_TESResponse_ctor {
-class BSFixedString
-{
-public:
-    const void* entry;
-};
-
 class BSFixedStringCS
 {
 public:

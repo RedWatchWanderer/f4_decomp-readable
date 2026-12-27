@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "BSFixedString.h"
 
 // @f4 0x141e21b10
 namespace ns_bhkThreadMemorySource_ctor {
@@ -20,12 +21,6 @@ class BSCriticalSection {
 public:
   BSCriticalSection() { InitializeCriticalSection(&CriticalSection_); }
   CriticalSection CriticalSection_;
-};
-
-class BSFixedString {
-public:
-  const char *QString() const;
-  const char *pString;
 };
 
 struct IMemoryStore;

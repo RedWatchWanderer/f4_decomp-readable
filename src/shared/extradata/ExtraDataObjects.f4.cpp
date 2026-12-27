@@ -2488,15 +2488,6 @@ TESPackage* ExtraAliasInstanceArray::FindCurrentPackage(Actor* apActor)
 
 // @f4 0x1400bfb40
 namespace ns_ExtraAliasInstanceArray_PrinttoDebugtxtPackageList {
-// src: modding community (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const throw();
-
-    const char* pData;
-};
-
 // src: modding community (BSTArray<T, Allocator>, reduced to what this function reads)
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -7059,15 +7050,6 @@ void BSTArray<MarkerUsedData, BSTArrayHeapAllocator>::ConstructItems<unsigned, A
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTScatterTableBase_ForEachImpl_BGSMaterialType {
 #define BSTARRAY_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 (8 bytes: pData); members bound in the shared symbol map
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-
-    void* pData;
-};
 
 class BSMagicShaderParticles;
 

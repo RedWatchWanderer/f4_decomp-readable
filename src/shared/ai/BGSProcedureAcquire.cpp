@@ -746,15 +746,6 @@ inline ObjectRefPointer LookupRef(const ObjectRefHandle& h)
     return ref;
 }
 
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
-
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
 {
@@ -885,6 +876,13 @@ public:
     // src: reasoned name (slot 23, the type name saved before the location)
     virtual const BSFixedString& GetSaveTypeName() const;
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
+};
+
+// src: RTTI (IPackageData)
+class IPackageData
+{
+public:
+    virtual ~IPackageData();
 };
 
 // src: PC_PDB_2019 (IProcedureTreeExecState)

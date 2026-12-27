@@ -25,6 +25,7 @@
 #include "shared/BSAudioManager.h"
 #include "shared/BSISoundCategory.h"
 #include "shared/BSTArrayIteratorBase.h"
+#include "BSFixedString.h"
 
 // @f4 0x140c8be90
 namespace ns_TESAudio_InitSDM {
@@ -939,16 +940,6 @@ public:
     void Leave() { etMemContextS = iOldMemContext; }
 
     MEM_CONTEXT iOldMemContext;
-};
-
-// src: PC_PDB_2019 0x141b41d70, 0x141b41e60 (the copy constructor and the destructor); src: PDB 1.10.155 (its member)
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
 };
 
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)

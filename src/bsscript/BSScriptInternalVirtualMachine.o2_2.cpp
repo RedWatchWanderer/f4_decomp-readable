@@ -2714,10 +2714,6 @@ template <class T, unsigned int Capacity>
 class BSTCommonStaticMessageQueue;
 
 // src: PC_PDB_2019 0x14273cc00
-class BSFixedString {
-    const char* entry;
-};
-
 namespace BSScript {
 class ErrorLogger;
 class IMemoryPagePolicy;

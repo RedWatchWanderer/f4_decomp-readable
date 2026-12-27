@@ -6496,12 +6496,6 @@ struct TextureHeader {
 };
 }
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 namespace BSTextureStreamer {
 class Pager;
 struct TextureDescHeader {
@@ -7013,12 +7007,6 @@ struct TextureHeader {
     uint64_t ui64;
 };
 }
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureStreamer {
 class Pager;
@@ -8199,12 +8187,6 @@ struct TextureHeader {
 };
 }
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 namespace BSTextureStreamer {
 class Pager;
 struct TextureDescHeader {
@@ -8924,12 +8906,6 @@ struct TextureHeader {
     uint64_t ui64;
 };
 }
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureStreamer {
 class Pager;

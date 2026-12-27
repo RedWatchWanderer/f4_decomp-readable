@@ -2573,12 +2573,6 @@ public:
   const char *c_str() const { return pString ? pString : ""; }
 };
 
-class BSFixedString {
-public:
-  const char *QString() const;
-  void *data;
-};
-
 struct FixedStringArray : BSTArrayHeapAllocator, BSTArrayBase {
   struct iterator {
     BSFixedString *current;

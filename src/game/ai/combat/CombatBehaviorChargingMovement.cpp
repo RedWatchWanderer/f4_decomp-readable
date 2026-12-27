@@ -6965,16 +6965,7 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 extern const char str_ValueNode_s[];     // "ValueNode - %s"
 
-// src: symbol map (??0BSFixedString@@QEAA@PEBD@Z)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* string) throw();
-
-    const char* data;
-};
-
-// A temporary BSFixedString; the destructor is BSFixedString_dtor.
+// A temporary BSFixedString; the destructor is FUN_141b41e60.
 class BSFixedString_dtor_;
 BSFixedString_dtor_* BSFixedString_ctor_char(BSFixedString_dtor_* self, const char* s) throw();
 class BSFixedString_dtor_
@@ -6985,7 +6976,7 @@ public:
 };
 
 class BSFixedString_dtor_;
-// A stored BSFixedString; its assignment is BSFixedString_operator_assign_2.
+// A stored BSFixedString; its assignment is FUN_141b41fc0.
 class StoredName_BSFixedString_operator_assign_2
 {
 public:
@@ -6994,7 +6985,7 @@ public:
     const char* data;
 };
 
-// Stand-in for CombatBehaviorTreeCreateContextNodeBase (src: RTTI); its default constructor is CombatBehaviorTreeNode_ctor.
+// Stand-in for CombatBehaviorTreeCreateContextNodeBase (src: RTTI); its default constructor is FUN_1410cb900.
 class CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor
 {
 public:
@@ -7055,7 +7046,7 @@ public:
     Value value;                        // 0x30
 };
 
-// The registration entry for a named node; its constructor is CombatBehaviorTree_AddNode.
+// The registration entry for a named node; its constructor is FUN_1410c95a0.
 class NodeEntry_CombatBehaviorTree_AddNode
 {
 public:

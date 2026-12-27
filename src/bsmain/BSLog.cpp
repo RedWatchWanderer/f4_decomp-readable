@@ -102,13 +102,6 @@ void BSLog_MakeLogPath(const char* suffix, FixedString* output)
 
 // @f4 0x141cf4060
 namespace ns_BSLog_MakeLogFilename {
-// src: symbol map
-class BSFixedString {
-public:
-    unsigned long long unk00;
-    unsigned long long unk08;
-};
-
 int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 BSFixedString& BSFixedString_operator_shl(BSFixedString* self, const char* text);
 

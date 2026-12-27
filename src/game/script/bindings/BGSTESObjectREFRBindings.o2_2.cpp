@@ -17,6 +17,7 @@
 #include "shared/HandlePolicy.h"
 #include "shared/PapyrusVariable.h"
 #include "shared/ScriptObjectRef.h"
+#include "BSFixedString.h"
 
 // @f4 0x141436a90
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_TESForm_0_BGSTESObjectREFRBindings_2 {
@@ -10349,10 +10350,6 @@ template bool NativeFunction1<GameScript::RefrOrInventoryObj, bool, bool>::Marsh
 
 // @f4 0x14143df10
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESObjectREFR_int_BSFixedString {
-struct BSFixedString {
-    uint64_t field_00;
-};
-
 struct NativeFunctionOwner {
     uint64_t field_00;
     uint64_t field_08;
@@ -10527,10 +10524,6 @@ template bool NativeFunction1<TESObjectREFR, unsigned int, TESForm*>::MarshallAn
 
 // @f4 0x14143e130
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESObjectREFR_float_BSFixedString {
-struct BSFixedString {
-    uint64_t field_00;
-};
-
 struct NativeFunctionOwner {
     uint64_t field_00;
     uint64_t field_08;
@@ -11505,10 +11498,6 @@ template bool NativeFunction1<TESObjectREFR, void, bool>::MarshallAndDispatch(
 
 // @f4 0x14143ea40
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESObjectREFR_bool_BSFixedString {
-struct BSFixedString {
-    uint64_t field_00;
-};
-
 struct NativeFunctionOwner {
     uint64_t field_00;
     uint64_t field_08;
@@ -13333,11 +13322,6 @@ namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_BSFixedS
 class StringTable;    // the caller's interned-string table; only passed to the accessors
 class ScriptValue;    // one argument slot; this function only ever moves the pointer around
 
-struct BSFixedString
-{
-    const char* text;             // 0x00
-};
-
 struct CallArguments
 {
     StringTable* strings;         // 0x00
@@ -13501,30 +13485,23 @@ uint64_t BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_int(Source* 
 
 // @f4 0x14143ff60
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BSFixedString_float {
-// src: symbol map
-class BSFixedString
-{
-public:
-    void* unk00;
-};
-
 struct Source
 {
-    uint8_t unk00[0x50];
-    void* unk50;
+    uint8_t unk00[0x50];     
+    void* unk50;             
 };
 
 struct Record
 {
-    void* reader;
-    uint8_t unk08[0x30];
-    uint32_t count;
+    void* reader;            
+    uint8_t unk08[0x30];     
+    uint32_t count;          
 };
 
 struct ValueEntry
 {
-    uint64_t unk00;
-    float number;
+    uint64_t unk00;          
+    float number;            
 };
 
 extern "C" BSFixedString BSFixedString_QEmptyString_empty;
@@ -14562,11 +14539,6 @@ namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_bool_BSFixedString {
 // wraps with them.  A name the caller left out reads as the shared empty name, not as null.
 class StringTable;    // the caller's interned-string table; only passed to the accessors
 class ScriptValue;    // one argument slot; this function only ever moves the pointer around
-
-struct BSFixedString
-{
-    const char* text;             // 0x00
-};
 
 struct CallArguments
 {

@@ -733,13 +733,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;   // 0x0
-    const char* QString() const;
-};
-
 class BSFixedStringCS
 {
 public:

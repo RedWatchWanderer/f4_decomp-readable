@@ -1,15 +1,10 @@
 // Functions of bsresource/BSResourceLooseFiles in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 // @f4 0x141b87280
 namespace ns_BSResource_LooseFileStreamBase_OpenFile {
 // src: PC_PDB_2019 0x141b87280
-
-class BSFixedString {
-public:
-    const char* QString() const;
-    const char* data;
-};
 
 class BSSystemFile {
 public:

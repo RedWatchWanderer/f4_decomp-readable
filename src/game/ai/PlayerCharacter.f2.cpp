@@ -786,11 +786,6 @@ bool PlayerCharacter_UpdateLowHealthIMod(void* object, float value)
 namespace ns_PlayerCharacter_CloseEnoughForPlayerToActivate {
 extern float fActivatePickLength_G_uValue_str;
 
-struct BSFixedString
-{
-    uint8_t data[0x10];
-};
-
 struct UI
 {
     bool GetMenuOpen(const BSFixedString& name);
@@ -2524,9 +2519,6 @@ struct NiNode;
 struct NiAVObject;
 struct BSGeometry;
 struct BSShaderMaterial;
-struct BSFixedString {
-  const void *entry;
-};
 extern const char *BSFixedString_QString(const BSFixedString *);
 
 struct NiObjectMethods {
@@ -2762,15 +2754,6 @@ extern SettingT<INIPrefSettingCollection> fPipboyEffectColorB;
 extern SettingT<INISettingCollection> bPipboyEffectColorOnLight;
 extern SettingT<INISettingCollection> fPipboyEffectColorSaturationMesh;
 extern SettingT<INISettingCollection> strPipboyScreenGlowEffect;
-
-
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* data;
-};
 
 class BSShaderMaterial
 {

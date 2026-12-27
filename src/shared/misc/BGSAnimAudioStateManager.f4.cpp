@@ -838,15 +838,6 @@ class BGSSoundDescriptorForm;
 class TESActorBase;
 class EquippedItem;
 
-// src: PC_PDB_2019 (BSFixedString, 8 bytes)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    void* pData;
-};
-
 // src: PC_PDB_2019 (TESBoundObject: GetSoundForTag in vtable slot 93)
 class TESBoundObject : public TESForm
 {

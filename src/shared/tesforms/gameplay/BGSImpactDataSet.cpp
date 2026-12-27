@@ -31,6 +31,7 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/TableEntry.h"
 #include "shared/TreeBlock.h"
+#include "BSFixedString.h"
 
 // @f4 0x1404ac700
 namespace ns_BGSImpactDataSet_lambda_3917b636_ctor {
@@ -728,13 +729,6 @@ void BGSImpactDataSet_GetImpactData_uint(void* param_rcx, int32_t param_edx) {
 // @f4 0x1404acea0
 namespace ns_BGSImpactDataSet_TestHavokLayer {
 // src: PC_PDB_2019 0x1404acea0
-
-class BSFixedString
-{
-public:
-	unsigned int QLength() const;
-	const char* pData;
-};
 
 class TESModel
 {

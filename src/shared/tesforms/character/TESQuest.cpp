@@ -9575,10 +9575,6 @@ protected:
     BGSStoryManagerTreeForm* parent;
 };
 
-class BSFixedString {
-    const char* text;
-};
-
 class TESFullName {
 protected:
     virtual ~TESFullName();

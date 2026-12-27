@@ -129,14 +129,6 @@ namespace ns_Actor_InitLightingPropertyPtr {
 class NiNode;
 class BSLightingShaderProperty;
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-private:
-    const char* entry;
-};
-
 class NiAVObject {
 public:
     virtual ~NiAVObject();
@@ -243,14 +235,6 @@ namespace ns_Actor_SetHeading_float {
 // when the actor's animation state allows a free turn and the movement
 // controller is not already running an animation on the actor. The requested
 // angle is wrapped into one full turn before it is handed to the reference.
-
-
-// A game string handle: points at interned text.
-class BSFixedString
-{
-public:
-    const char* m_pData;    // 0x00
-};
 
 // A node of the animation graph.
 class AnimNode

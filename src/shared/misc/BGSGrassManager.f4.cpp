@@ -2290,13 +2290,6 @@ found:
 namespace ns_BSResource_Streamer_Request_NiNode {
 namespace BSStringPool { class Entry; }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arOther);
-    BSStringPool::Entry* pData;
-};
-
 class NiNode;
 template<class T> class NiPointer {
 public:

@@ -652,12 +652,6 @@ void BSFixedString_ctor_char(void*, const char*);
 int atexit_atonexit(void (*func)());
 
 class NiAVObject;
-
-class BSFixedString
-{
-public:
-    const char* m_pch;
-};
 extern BSFixedString stbeamEnd;
 
 class BeamProjectileBase

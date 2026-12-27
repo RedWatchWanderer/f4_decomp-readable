@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "NiTransform.h"
 #include "hkPlanarPrelude.h"
+#include "BSFixedString.h"
 
 // @f4 0x1401fe310
 namespace ns_Workshop_lambda_2bee5597_operator_call {
@@ -455,11 +456,6 @@ void __fastcall ComputeBodyTransf_Workshop(const NiTransform* arCurTransf,
 namespace ns_ConnectPointNamesMatch {
 // FUN_ placeholder not needed: real name is in an anonymous namespace.
 class BSStringPoolEntry;
-class BSFixedString {
-public:
-    const char* QString() const;
-    char* pData;
-};
 extern const char str_Dif2[];
 extern const char str_Dif[];
 const char* BSstristr(const char* a, const char* b);

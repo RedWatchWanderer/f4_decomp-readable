@@ -1741,13 +1741,6 @@ int BSResource_CacheDrive_CreateStreamInternal(EntryList* list, void* key, void*
 
 // @f4 0x141b8a740
 namespace ns_BSResource_MakeDirectoryTree {
-class BSFixedString {
-public:
-    const char* pData;
-    const char* QString() const;
-    unsigned int QLength() const;
-};
-
 namespace BSSystemFile {
     enum ErrorCode {};
 }
@@ -1808,8 +1801,6 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     T& operator[](unsigned index) { return static_cast<T*>(this->data)[index]; }
 };
-
-class BSFixedString { const char* entry; };
 namespace BSResource {
 class AsyncStream;
 class Stream;
@@ -1925,29 +1916,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-// src: PDB 1.10.155 (class, member, QString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString&);
-    BSFixedString(BSFixedString&&);
-    BSFixedString(const char*);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString&);
-    BSFixedString& operator=(BSFixedString&&);
-    BSFixedString& operator<<(const char*);
-    const char* QString() const;
-    operator const char*() const;
-    bool operator!() const;
-    unsigned int QLength() const;
-    bool QEmpty() const;
-    static const BSFixedString& QEmptyString();
-    int Compare(const BSFixedString&) const;
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (the reference-count policy of the smart pointer)
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
@@ -2860,7 +2828,6 @@ LockedLists141B8B0D0::LockedLists141B8B0D0() : flag(false)
 
 // @f4 0x141b8b280
 namespace ns_BSResource_CacheDrive_CacheContext_ctor {
-class BSFixedString;
 namespace BSResource {
 namespace CacheDrive {
 struct CacheContext;
@@ -2876,10 +2843,6 @@ public:
 };
 }
 }
-class BSFixedString {
-public:
-    char const * QString() const;
-};
 
 extern int BSResource_CachePauseEvent_uiCount;
 extern int BSResource_PauseBlockMutex_uiCount;

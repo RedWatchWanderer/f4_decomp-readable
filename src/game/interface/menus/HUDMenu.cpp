@@ -610,10 +610,6 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStat
 extern void* BSTSingletonSDMOpStaticBuffer_cBuffer_ColorUpdateEvent;
 extern float fHUDOpacity_uValue_str;
 
-struct BSFixedString {
-    uint8_t pad00[0x10];
-};
-
 struct HUDDataBase {
     uint8_t pad00[0x18];
     void* MessageType;
@@ -2026,13 +2022,6 @@ public:
 
 private:
     T* pointer;
-};
-
-// src: PC_PDB_2019 0x141b41d40
-class BSFixedString {
-public:
-private:
-    const void* data;
 };
 
 // src: PC_PDB_2019 0x140ae59b0

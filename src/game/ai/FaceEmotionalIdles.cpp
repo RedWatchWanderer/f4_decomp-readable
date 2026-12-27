@@ -1190,12 +1190,6 @@ extern "C" void FreeRawData()
 
 // @f4 0x1409c28e0
 namespace ns_FaceEmotionalIdles_ReplaceStateValues {
-class BSFixedString {
-public:
-  const char *QString() const;
-  const char *pData;
-};
-
 extern unsigned int state_uiNumStates;   // state count
 extern BSFixedString *state_pStateNamesA; // state names
 extern float *state_pStateDataA;         // state data, 54 floats per state
@@ -1218,12 +1212,6 @@ void FaceEmotionalIdles::ReplaceStateValues(const char *apStateName, float *afVa
 
 // @f4 0x1409c2a40
 namespace ns_FaceEmotionalIdles_FillPhonemesAndModifiersFromStates {
-class BSFixedString {
-public:
-  const char *QString() const;
-  const char *pData;
-};
-
 enum SEX { SEX_MALE = 0, SEX_FEMALE = 1, SEX_COUNT = 2 };
 
 extern void LipSynchUtility_UpdateOldPhoneme(unsigned int auiPhoneme, const float *apData,

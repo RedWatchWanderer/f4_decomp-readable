@@ -1932,14 +1932,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    const char* QString() const;
-    const char* data;
-};
-
 // The names of the game's menus.  src: PC_PDB_2019 (namespace name)
 namespace InterfaceStrings {
     // src: PC_PDB_2019 (bound name)

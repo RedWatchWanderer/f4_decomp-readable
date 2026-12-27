@@ -604,12 +604,6 @@ public:
     virtual const NiRTTI* GetRTTI() const;
 };
 
-class BSFixedString {
-public:
-    const char* data;
-    unsigned int QLength() const;
-};
-
 class NiTimeController;
 class NiExtraDataContainer;
 

@@ -18,6 +18,7 @@
 #include "shared/NiFrustum.h"
 #include "shared/RefBase.h"
 #include "shared/Texture.h"
+#include "BSFixedString.h"
 
 // @f4 0x140ae5890
 namespace ns_Interface3D_Renderer_KillSDM {
@@ -2388,14 +2389,6 @@ namespace BSStringPool
 {
     struct Entry;
 }
-
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-
-    BSStringPool::Entry* pData;
-};
 
 class BSReadWriteLock
 {

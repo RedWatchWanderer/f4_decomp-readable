@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402945a0
 namespace ns_TESRegionObject_AddToSaveArray {
@@ -486,13 +487,6 @@ void TESRegionObject_ConstrainData(Unk295140* self)
 
 // @f4 0x140295550
 namespace ns_TESRegionObject_ValidObject {
-class BSFixedString
-{
-public:
-    uint32_t QLength() const;
-    const char* pData;
-};
-
 class BaseFormComponent
 {
 public:

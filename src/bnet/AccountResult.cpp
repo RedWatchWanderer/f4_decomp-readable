@@ -21,7 +21,7 @@ struct Holder
 {
     __forceinline ~Holder() {}
 
-    OwnedPointer a;
+    OwnedPointer pointer;
     OwnedPointer b;
 };
 

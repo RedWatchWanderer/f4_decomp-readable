@@ -41,6 +41,7 @@
 #include "shared/ReferenceHandle.h"
 #include "shared/SavedContext.h"
 #include "shared/Vector3.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400b7040
 namespace ns_ExtraDataObjects_lambda_3917b636_operator_call {
@@ -10937,15 +10938,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-// src: PDB 1.10.155 (class, member, QString and its parameter)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
-
 // src: PDB 1.10.155 (struct template, members at their offsets, the size, 0x10)
 template <class TFirst, class TSecond>
 struct BSTTuple
@@ -13485,15 +13477,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 public:
     uint8_t Header[0x10];   // 18
     TESForm* pForm;         // 28
-};
-
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
 };
 
 // src: RTTI (BSExtraData)
@@ -16584,13 +16567,6 @@ struct CollisionVtbl
 struct CollisionObject
 {
     CollisionVtbl* vtbl;
-};
-
-class BSFixedString
-{
-public:
-    void* pData;
-    BSFixedString(const char* text);
 };
 
 struct NiAVObject;

@@ -704,17 +704,6 @@ class Actor;
 class ActorValueInfo;
 class TESFile;
 
-// src: PC_PDB_2019 (fixed string constructor and destructor)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    const char* data;
-};
-
 // src: modding community (localized string storage)
 class BGSLocalizedString
 {

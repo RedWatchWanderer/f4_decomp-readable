@@ -197,13 +197,6 @@ bool GameScript::LoadSuspendedScriptArray(const BSStorage& akStorage, BSTArray<S
 
 // @f4 0x141359590
 namespace ns_GameScript_TranslateAndDispatchStoryEvent {
-// A pooled string handle.
-class BSFixedString
-{
-public:
-    const void* data;
-};
-
 // An intrusive reference to a counted object.
 template <class T>
 class BSTSmartPointer

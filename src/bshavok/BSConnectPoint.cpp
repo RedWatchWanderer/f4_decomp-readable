@@ -520,12 +520,6 @@ void BSConnectPoint_Children_IsEqual(void)
 
 // @f4 0x141d66970
 namespace ns_BSConnectPoint_Children_CreateObject {
-class BSFixedString {
-public:
-    BSFixedString(const char* text);       // 0x141b41d40
-    const char* data;
-};
-
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 

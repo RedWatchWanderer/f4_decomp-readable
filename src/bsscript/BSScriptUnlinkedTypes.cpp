@@ -18,6 +18,7 @@
 #include "shared/SetEntry.h"
 #include "shared/SetTable.h"
 #include "shared/StringHandle.h"
+#include "BSFixedString.h"
 
 // @f4 0x14278aa00
 namespace ns_BSScript_UnlinkedTypes_InstructionStream_ctor_uint {
@@ -2352,12 +2353,6 @@ int BSScript_UnlinkedTypes_CollectStringsFunctor_operator_call_Opcode()
 
 // @f4 0x14278f8f0
 namespace ns_BSScript_UnlinkedTypes_CollectStringsFunctor_operator_call_Argument {
-// src: RTTI
-struct BSFixedString
-{
-    char* data;
-};
-
 struct Value
 {
     uint32_t kind;

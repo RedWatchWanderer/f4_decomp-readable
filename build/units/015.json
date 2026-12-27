@@ -138454,7 +138454,8 @@
 "__real@7f7fffff":"0x142c48d68",
 "__xmm@7fffffff7fffffff7fffffff7fffffff":"0x142c48f30",
 "_tls_index":"0x1467347b4",
-"atexit":"0x142936bcc"
+"atexit":"0x142936bcc",
+"?QString@BSFixedString@@QEBAPEBDXZ":"0x141b41fe0"
 }
 },
 {
@@ -147429,7 +147430,7 @@
 },
 {
 "address":"0x1406aab00",
-"symbol":"?BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData@ScatterTable@ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData@@QEAAXAEBVBSFixedString@2@AEB_KAEA_N@Z",
+"symbol":"?BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData@ScatterTable@ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData@@QEAAXAEBVBSFixedString@@AEB_KAEA_N@Z",
 "size":148
 },
 {
@@ -149695,7 +149696,8 @@
 "kPackageDataRef2TypeName_2":"0x145a03020",
 "kPackageDataRefTypeName_2":"0x145a02fa8",
 "kPackageDataTargetSelectorTypeName_2":"0x145a02fd0",
-"str_Wrapped_location_s":"0x142ceec70"
+"str_Wrapped_location_s":"0x142ceec70",
+"?BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData@ScatterTable@ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData@@QEAA_NPEAUEntry@12@IAEBVBSFixedString@@AEB_KAEA_N@Z":"0x1406aa990"
 }
 },
 {
@@ -167375,7 +167377,8 @@
 "autoRegBGSProcedureActivate":"0x145a05040",
 "autoRegBGSProcedureDialogue":"0x145a050a0",
 "kProcedureAcquireParamTypes_0_pTypeCheck":"0x14373b9e8",
-"kProcedureActivateParamTypes_0_pTypeCheck":"0x14373bdb8"
+"kProcedureActivateParamTypes_0_pTypeCheck":"0x14373bdb8",
+"?QString@BSFixedString@@QEBAPEBDXZ":"0x141b41fe0"
 }
 },
 {
@@ -170927,7 +170930,8 @@
 "kProcedureDialogueActivateParamTypes_0_pTypeCheck":"0x14373c4b8",
 "kProcedureDialogueParamTypes_0_pTypeCheck":"0x14373c168",
 "real_3f800000":"0x142c48d60",
-"str_Eat":"0x142cf0d10"
+"str_Eat":"0x142cf0d10",
+"?QString@BSFixedString@@QEBAPEBDXZ":"0x141b41fe0"
 }
 },
 {
@@ -174129,7 +174133,8 @@
 "atexit_BGSProcedureEscort_InitSDM_autoRegBGSProcedureEscort":"0x142bb9be0",
 "atexit_atonexit":"0x142936bcc",
 "autoRegBGSProcedureEscort":"0x145a05220",
-"kProcedureEatParamTypes_0_pTypeCheck":"0x14373c8b8"
+"kProcedureEatParamTypes_0_pTypeCheck":"0x14373c8b8",
+"?QString@BSFixedString@@QEBAPEBDXZ":"0x141b41fe0"
 }
 },
 {
@@ -176245,7 +176250,8 @@
 "atexit_atonexit":"0x142936bcc",
 "autoRegBGSProcedureFind":"0x145a05280",
 "autoRegBGSProcedureFlee":"0x145a05300",
-"kProcedureFindParamTypes_0_pTypeCheck":"0x14373d028"
+"kProcedureFindParamTypes_0_pTypeCheck":"0x14373d028",
+"?QString@BSFixedString@@QEBAPEBDXZ":"0x141b41fe0"
 }
 },
 {
@@ -178102,7 +178108,8 @@
 "autoRegBGSProcedureFlee":"0x145a05300",
 "autoRegBGSProcedureFlightGrab":"0x145a05360",
 "kProcedureFindParamTypes_0_pTypeCheck":"0x14373d028",
-"kProcedureFleeParamTypes_0_pTypeCheck":"0x14373d378"
+"kProcedureFleeParamTypes_0_pTypeCheck":"0x14373d378",
+"?QString@BSFixedString@@QEBAPEBDXZ":"0x141b41fe0"
 }
 },
 {
@@ -186692,7 +186699,7 @@
 },
 {
 "address":"0x140012080",
-"symbol":"?QInstance@?$BSTSingletonImplicit@V?$BSTFactoryManager@VBSFixedString@ns_BSTSingletonImplicit_QInstance_IProcedure@@U?$IBSTCreator@VIProcedure@ns_BSTSingletonImplicit_QInstance_IProcedure@@@@$0BAA@VBSTSingletonImplicit@2@@ns_BSTSingletonImplicit_QInstance_IProcedure@@@ns_BSTSingletonImplicit_QInstance_IProcedure@@SAAEAV?$BSTFactoryManager@VBSFixedString@ns_BSTSingletonImplicit_QInstance_IProcedure@@U?$IBSTCreator@VIProcedure@ns_BSTSingletonImplicit_QInstance_IProcedure@@@@$0BAA@VBSTSingletonImplicit@2@@2@XZ",
+"symbol":"?QInstance@?$BSTSingletonImplicit@V?$BSTFactoryManager@VBSFixedString@@U?$IBSTCreator@VIProcedure@ns_BSTSingletonImplicit_QInstance_IProcedure@@@@$0BAA@VBSTSingletonImplicit@ns_BSTSingletonImplicit_QInstance_IProcedure@@@ns_BSTSingletonImplicit_QInstance_IProcedure@@@ns_BSTSingletonImplicit_QInstance_IProcedure@@SAAEAV?$BSTFactoryManager@VBSFixedString@@U?$IBSTCreator@VIProcedure@ns_BSTSingletonImplicit_QInstance_IProcedure@@@@$0BAA@VBSTSingletonImplicit@ns_BSTSingletonImplicit_QInstance_IProcedure@@@2@XZ",
 "size":210
 },
 {
@@ -186762,7 +186769,7 @@
 },
 {
 "address":"0x140012400",
-"symbol":"?Rehash@?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedString@ns_BSTScatterTableBase_Rehash_IProcedure@@PEBU?$IBSTCreator@VIProcedure@ns_BSTScatterTableBase_Rehash_IProcedure@@@2@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@ns_BSTScatterTableBase_Rehash_IProcedure@@@2@U?$Allocator@U?$BSTScatterTableEntry@VBSFixedString@ns_BSTScatterTableBase_Rehash_IProcedure@@PEBU?$IBSTCreator@VIProcedure@ns_BSTScatterTableBase_Rehash_IProcedure@@@2@UBSTScatterTableDefaultKVStorage@@@ns_BSTScatterTableBase_Rehash_IProcedure@@@?$BSTStaticHashMapBase@VBSFixedString@ns_BSTScatterTableBase_Rehash_IProcedure@@PEBU?$IBSTCreator@VIProcedure@ns_BSTScatterTableBase_Rehash_IProcedure@@@2@$0BAA@UBSTScatterTableDefaultHashPolicy@2@@2@$0BAA@@ns_BSTScatterTableBase_Rehash_IProcedure@@@ns_BSTScatterTableBase_Rehash_IProcedure@@AEAAXXZ",
+"symbol":"?Rehash@?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@ns_BSTScatterTableBase_Rehash_IProcedure@@@ns_BSTScatterTableBase_Rehash_IProcedure@@UBSTScatterTableDefaultKVStorage@3@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@3@U?$Allocator@U?$BSTScatterTableEntry@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@ns_BSTScatterTableBase_Rehash_IProcedure@@@ns_BSTScatterTableBase_Rehash_IProcedure@@UBSTScatterTableDefaultKVStorage@3@@ns_BSTScatterTableBase_Rehash_IProcedure@@@?$BSTStaticHashMapBase@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@ns_BSTScatterTableBase_Rehash_IProcedure@@@ns_BSTScatterTableBase_Rehash_IProcedure@@$0BAA@UBSTScatterTableDefaultHashPolicy@3@@3@$0BAA@@ns_BSTScatterTableBase_Rehash_IProcedure@@@ns_BSTScatterTableBase_Rehash_IProcedure@@AEAAXXZ",
 "size":172
 },
 {
@@ -188031,7 +188038,9 @@
 "vHk2BSScaleSC_m128_f32_1_BGSProcedureHeadtrack":"0x1458cd104",
 "vHk2BSScaleSC_m128_f32_1_BGSProcedurePlayIdle":"0x1458cea44",
 "vHk2BSScaleSC_m128_f32_2_BGSProcedureHeadtrack":"0x1458cd108",
-"vHk2BSScaleSC_m128_f32_2_BGSProcedurePlayIdle":"0x1458cea48"
+"vHk2BSScaleSC_m128_f32_2_BGSProcedurePlayIdle":"0x1458cea48",
+"?BSTSingletonImplicit_instance_IProcedure@ns_BSTSingletonImplicit_QInstance_IProcedure@@3V?$BSTFactoryManager@VBSFixedString@@U?$IBSTCreator@VIProcedure@ns_BSTSingletonImplicit_QInstance_IProcedure@@@@$0BAA@VBSTSingletonImplicit@ns_BSTSingletonImplicit_QInstance_IProcedure@@@1@A":"0x1458cd1e0",
+"?SetAt@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@ns_BSTScatterTableBase_Rehash_IProcedure@@@ns_BSTScatterTableBase_Rehash_IProcedure@@UBSTScatterTableDefaultKVStorage@3@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@3@U?$Allocator@U?$BSTScatterTableEntry@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@ns_BSTScatterTableBase_Rehash_IProcedure@@@ns_BSTScatterTableBase_Rehash_IProcedure@@UBSTScatterTableDefaultKVStorage@3@@ns_BSTScatterTableBase_Rehash_IProcedure@@@?$BSTStaticHashMapBase@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@ns_BSTScatterTableBase_Rehash_IProcedure@@@ns_BSTScatterTableBase_Rehash_IProcedure@@$0BAA@UBSTScatterTableDefaultHashPolicy@3@@3@$0BAA@@ns_BSTScatterTableBase_Rehash_IProcedure@@@ns_BSTScatterTableBase_Rehash_IProcedure@@QEAA_NPEAU?$BSTScatterTableEntry@VBSFixedString@@PEBU?$IBSTCreator@VIProcedure@ns_BSTScatterTableBase_Rehash_IProcedure@@@ns_BSTScatterTableBase_Rehash_IProcedure@@UBSTScatterTableDefaultKVStorage@3@@2@I0@Z":"0x1400126d0"
 }
 },
 {
@@ -189536,7 +189545,8 @@
 "autoRegBGSProcedureHover":"0x145a05570",
 "kProcedureGuardAreaParamTypes_0_pTypeCheck":"0x14373e698",
 "kProcedureGuardParamTypes_0_pTypeCheck":"0x14373e618",
-"kProcedureHoldPositionParamTypes_0_pTypeCheck":"0x14373ec68"
+"kProcedureHoldPositionParamTypes_0_pTypeCheck":"0x14373ec68",
+"?QString@BSFixedString@@QEBAPEBDXZ":"0x141b41fe0"
 }
 },
 {
@@ -190878,7 +190888,8 @@
 "atexit_atonexit":"0x142936bcc",
 "autoRegBGSProcedureHover":"0x145a05570",
 "kProcedureHoldPositionParamTypes_0_pTypeCheck":"0x14373ec68",
-"kProcedureHoverParamTypes_0_pTypeCheck":"0x14373ef38"
+"kProcedureHoverParamTypes_0_pTypeCheck":"0x14373ef38",
+"?QString@BSFixedString@@QEBAPEBDXZ":"0x141b41fe0"
 }
 },
 {
@@ -192765,7 +192776,8 @@
 "autoRegBGSProcedureLock":"0x145a05630",
 "autoRegBGSProcedureUnlock":"0x145a05640",
 "kProcedureHoverParamTypes_0_pTypeCheck":"0x14373ef38",
-"kProcedureKeepAnEyeOnParamTypes_0_pTypeCheck":"0x14373f278"
+"kProcedureKeepAnEyeOnParamTypes_0_pTypeCheck":"0x14373f278",
+"?QString@BSFixedString@@QEBAPEBDXZ":"0x141b41fe0"
 }
 },
 {
@@ -194712,7 +194724,8 @@
 "autoRegBGSProcedureUnlock":"0x145a05640",
 "kProcedureKeepAnEyeOnParamTypes_0_pTypeCheck":"0x14373f278",
 "kProcedureLockParamTypes_0_pTypeCheck":"0x14373f548",
-"kProcedureUnlockParamTypes_0_pTypeCheck":"0x14373f578"
+"kProcedureUnlockParamTypes_0_pTypeCheck":"0x14373f578",
+"?QString@BSFixedString@@QEBAPEBDXZ":"0x141b41fe0"
 }
 },
 {
@@ -198800,7 +198813,8 @@
 "__real@43340000":"0x142c54434",
 "_tls_index":"0x1467347b4",
 "atexit":"0x142936bcc",
-"fAIPatrolHysteresisWidth_uValue_str":"0x14371c458"
+"fAIPatrolHysteresisWidth_uValue_str":"0x14371c458",
+"??0?$BGSPackageDataPointerTemplate@VIAITarget@ns_BGSProcedurePatrolExecState_ctor@@VPackageTarget@2@$E?kPackageDataRef2TypeName@2@3VBSFixedString@@B@ns_BGSProcedurePatrolExecState_ctor@@QEAA@XZ":"0x1406b1ce0"
 }
 },
 {
@@ -204797,7 +204811,10 @@
 "kProcedurePlayIdleParamTypes_0_bRequired":"0x1436cbc58",
 "pPlayer_2":"0x145aa4388",
 "real_34000000":"0x142c4b18c",
-"real_40a00000":"0x142c4b1b8"
+"real_40a00000":"0x142c4b1b8",
+"?BSFixedString_ctor_char@ns_SettingCollectionMap_Setting_Remove@@YAPEAVBSFixedString@@PEAV2@PEBD@Z":"0x141b41d40",
+"?BSTBTreePolicy_RemoveImpl_Setting@ns_SettingCollectionMap_Setting_Remove@@YA_NPEAUSettingTreeState@1@PEBVBSFixedString@@@Z":"0x140025cc0",
+"?BSFixedString_dtor@ns_SettingCollectionMap_Setting_Remove@@YAXPEAVBSFixedString@@@Z":"0x141b41e60"
 }
 },
 {
@@ -210259,7 +210276,8 @@
 "atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureSandbox":"0x142bbb5f0",
 "atexit_atonexit":"0x142936bcc",
 "autoRegBGSProcedureSandbox":"0x145a057d0",
-"kProcedurePursueParamTypes_0_pTypeCheck":"0x143740268"
+"kProcedurePursueParamTypes_0_pTypeCheck":"0x143740268",
+"?QString@BSFixedString@@QEBAPEBDXZ":"0x141b41fe0"
 }
 },
 {

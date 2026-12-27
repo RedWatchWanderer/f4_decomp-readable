@@ -10,13 +10,6 @@
 namespace ns_BSStream_RegisterSaveObject {
 // src: PC_PDB_2019 0x141cdff60
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    const char* pData;
-};
-
 struct NiRTTI
 {
     const char* pcName;

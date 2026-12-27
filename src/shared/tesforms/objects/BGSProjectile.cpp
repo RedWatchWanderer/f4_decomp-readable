@@ -9,6 +9,7 @@
 #include "shared/HandleRefObject.h"
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402f9580
 namespace ns_BGSProjectile_lambda_3763db3e_ctor {
@@ -283,11 +284,6 @@ uint64_t BGSProjectile_dtor(uint64_t arg1)
 // @f4 0x1402fa050
 namespace ns_BGSProjectile_InitializeData {
 struct BSResource_ID;
-
-struct BSFixedString {
-    uint32_t hash;
-    uint32_t padding;
-};
 
 struct BaseFormComponent {
     void *__vftable;

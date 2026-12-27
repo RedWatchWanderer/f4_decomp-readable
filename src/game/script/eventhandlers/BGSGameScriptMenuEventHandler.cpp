@@ -1842,15 +1842,6 @@ namespace ns_GameScript_LoadGameHelper_LoadListeners {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
-
 namespace BSStorageDefs
 {
     enum ErrorCode
@@ -2879,11 +2870,6 @@ enum ForEachResult {
     kContinue = 1
 };
 }
-
-class BSFixedString {
-public:
-    const char* QString() const;
-};
 
 class BSStorage {
 public:
@@ -4585,14 +4571,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_4cddb4c3(Target* target, 
 
 // @f4 0x14133c370
 namespace ns_GameScript_SaveMap_EventRegistrationObjectList {
-class BSFixedString
-{
-public:
-    const char* QString() const throw();
-
-    const void* pData;
-};
-
 namespace BSStorageDefs
 {
     enum ErrorCode

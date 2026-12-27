@@ -512,14 +512,6 @@ namespace BSFaceGenUtils
     bool VerifyFileOkay(const char* apPath, bool abCheckPath);
 }
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;  // 0x00
-};
-
 class FixedLengthMemoryManagementPol
 {
 public:

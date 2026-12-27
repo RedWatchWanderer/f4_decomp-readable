@@ -35,6 +35,17 @@
 
 // @f4 0x1425a8fe0
 namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_ctor {
+// src: PC_PDB_2019 0x1425a8fe0
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -199,6 +210,17 @@ void bnet_impl_FixedString_2000_1_1_bnet_impl_StdAllocator_char_dtor(Object* apA
 
 // @f4 0x1425e2780
 namespace ns_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_ctor {
+// src: PC_PDB_2019 0x1425e2780
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -220,6 +242,17 @@ FixedVectorImpl2::FixedVectorImpl2()
 
 // @f4 0x1425e8ca0
 namespace ns_bnet_impl_FixedString_256_1_0_bnet_impl_StdAllocator_char_ctor {
+// src: PC_PDB_2019 0x1425e8ca0
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -374,6 +407,17 @@ void bnet_impl_FixedString_2048_1_1_bnet_impl_StdAllocator_char_dtor(Object* apA
 
 // @f4 0x1425f9390
 namespace ns_bnet_impl_FixedString_4_1_1_bnet_impl_StdAllocator_char_ctor {
+// src: PC_PDB_2019 0x1425f9390
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -912,6 +956,17 @@ void* bnet_impl_FixedString_1500_1_1_bnet_impl_StdAllocator_char_ctor(void* apTh
 
 // @f4 0x14260a8d0
 namespace ns_bnet_impl_FixedString_2000_1_1_bnet_impl_StdAllocator_char_ctor_uint64 {
+// src: PC_PDB_2019 0x14260a8d0
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -1157,6 +1212,21 @@ void bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char_dtor(Object* apArg
 
 // @f4 0x14261ad70
 namespace ns_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_ctor_2 {
+
+// The growing part of the string. Only this has a destructor, so only this is undone when a
+// constructor fails.
+struct TextBuffer
+{
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
+
+    void Clear() { last = first; }
+
+    char* first;
+    char* last;
+    char* end;
+};
+
 namespace bnet {
 namespace _impl {
 template <class T> class StdAllocator {};
@@ -1171,7 +1241,7 @@ public:
         m_data.Clear();
         Append(other.c_str(), other.length());
     }
-    size_t capacity() const { return m_data.end - m_data.first; }
+    uint64_t capacity() const { return m_data.end - m_data.first; }
     const char* c_str() const { return capacity() ? &m_data.first[0] : m_buffer; }
     uint64_t length() const { return m_length; }
     void Append(const char* text, uint64_t length);
@@ -1371,6 +1441,17 @@ void bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char_dtor(Buffer* buff
 
 // @f4 0x142627ba0
 namespace ns_bnet_impl_FixedString_4048_1_1_bnet_impl_StdAllocator_char_ctor {
+// src: PC_PDB_2019 0x142627ba0
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -1472,6 +1553,17 @@ SmallBufferArray* bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_opera
 
 // @f4 0x1426338c0
 namespace ns_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_ctor_uint64 {
+// src: PC_PDB_2019 0x1426338c0
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -1853,6 +1945,17 @@ bnet_impl_FixedString_operator_assign_256_0::bnet_impl_FixedString_operator_assi
 
 // @f4 0x142647f50
 namespace ns_bnet_impl_FixedString_49_1_1_bnet_impl_StdAllocator_char_ctor {
+// src: PC_PDB_2019 0x142647f50
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -2216,6 +2319,17 @@ TextBuffer* TextBuffer::bnet_impl_FixedString_operator_assign_200_1(const TextBu
 
 // @f4 0x142674a90
 namespace ns_bnet_impl_FixedString_4096_1_1_bnet_impl_StdAllocator_char_ctor {
+// src: PC_PDB_2019 0x142674a90
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -2325,6 +2439,17 @@ bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char_ctor_uint64::bnet_impl_F
 
 // @f4 0x142681800
 namespace ns_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_ctor_uint64 {
+// src: PC_PDB_2019 0x142681800
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -2506,6 +2631,17 @@ DynFixedString::DynFixedString(const DynFixedString& other)
 
 // @f4 0x142684000
 namespace ns_bnet_impl_FixedString_4000_1_0_bnet_impl_StdAllocator_char_ctor_3 {
+// src: PC_PDB_2019 0x142684000
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -2616,6 +2752,17 @@ void* bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_ctor(void* apThis
 
 // @f4 0x1426885b0
 namespace ns_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_ctor_2 {
+// src: PC_PDB_2019 0x1426885b0
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -2916,6 +3063,17 @@ void* bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_ctor(void* apThi
 
 // @f4 0x14269a350
 namespace ns_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_ctor_2 {
+// src: PC_PDB_2019 0x14269a350
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -2937,6 +3095,17 @@ FixedVectorImpl2::FixedVectorImpl2()
 
 // @f4 0x14269e2a0
 namespace ns_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_ctor_uint64 {
+// src: PC_PDB_2019 0x14269e2a0
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -2958,6 +3127,17 @@ FixedVectorImpl2::FixedVectorImpl2()
 
 // @f4 0x1426a8c20
 namespace ns_bnet_impl_FixedString_16_1_1_bnet_impl_StdAllocator_char_ctor {
+// src: PC_PDB_2019 0x1426a8c20
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -3012,6 +3192,21 @@ void* bnet_impl_FixedString_512_1_0_bnet_impl_StdAllocator_char_ctor(void* apThi
 
 // @f4 0x1426a8cc0
 namespace ns_bnet_impl_FixedString_512_1_0_bnet_impl_StdAllocator_char_ctor_2 {
+
+// The growing part of the string. Only this has a destructor, so only this is undone when a
+// constructor fails.
+struct TextBuffer
+{
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
+
+    void Clear() { last = first; }
+
+    char* first;
+    char* last;
+    char* end;
+};
+
 namespace bnet {
 namespace _impl {
 template <class T> class StdAllocator {};
@@ -3026,7 +3221,7 @@ public:
         m_data.Clear();
         Append(other.c_str(), other.length());
     }
-    size_t capacity() const { return m_data.end - m_data.first; }
+    uint64_t capacity() const { return m_data.end - m_data.first; }
     const char* c_str() const { return capacity() ? &m_data.first[0] : m_buffer; }
     uint64_t length() const { return m_length; }
     void Append(const char* text, uint64_t length);
@@ -3288,6 +3483,17 @@ SmallBufferArray* bnet_impl_FixedString_operator_assign_1800_1(SmallBufferArray*
 
 // @f4 0x1426cd970
 namespace ns_bnet_impl_FixedString_6000_1_0_bnet_impl_StdAllocator_char_ctor {
+// src: PC_PDB_2019 0x1426cd970
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;
@@ -3337,6 +3543,17 @@ LocalFixedString::LocalFixedString(const LocalFixedString& that) : m_length(0)
 
 // @f4 0x1426d19b0
 namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_ctor_uint64 {
+// src: PC_PDB_2019 0x1426d19b0
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
 struct FixedVectorImpl2 : FixedVectorBase
 {
 	void* m_p3;

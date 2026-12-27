@@ -16,6 +16,7 @@
 #include "shared/IAIWorldLocation.h"
 #include "shared/IAIWorldLocationHandle.h"
 #include "shared/IPackageData.h"
+#include "BSFixedString.h"
 
 // @f4 0x1406aef50
 namespace ns_BGSPackageDataObjectList_GetDescription {
@@ -425,9 +426,6 @@ public:
 };
 class IAITarget : public IAIWorldLocationHandle, public IPackageData {};
 struct BSStringPool { struct Entry; };
-class BSFixedString {
-    BSStringPool::Entry* pData;
-};
 template<class T>
 class BGSNamedPackageData : public T {
     BSFixedString name; // name inferred

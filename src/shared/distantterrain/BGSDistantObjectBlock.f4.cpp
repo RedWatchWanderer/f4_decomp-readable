@@ -11,6 +11,7 @@
 #include "NiObject.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x1407a7010
 namespace ns_BGSBtoDB_DBTraits_Create {
@@ -2858,13 +2859,6 @@ void BSResource::Streamer<BSResource::TargetHandle, 512>::ReleaseRequestList(
 // @f4 0x1407ae7c0
 namespace ns_BSResource_Streamer_Request_BGSDistantObjectBlock {
 namespace BSStringPool { class Entry; }
-
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arOther);
-    BSStringPool::Entry* pData;
-};
 
 class BGSDistantObjectBlock;
 

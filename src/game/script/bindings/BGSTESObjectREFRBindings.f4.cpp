@@ -1220,13 +1220,6 @@ namespace GameScript
 namespace ns_GameScript_MoveObjectTo {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    void* pData;
-};
-
 // src: PC_PDB_2019 (NiPoint4)
 class NiPoint4
 {
@@ -1776,15 +1769,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSScript
 {
@@ -10710,15 +10694,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
-
 class BSIntrusiveRefCounted
 {
 public:
@@ -11095,15 +11070,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
-
 class BSIntrusiveRefCounted
 {
 public:
@@ -11414,15 +11380,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 class BSIntrusiveRefCounted
 {
@@ -15615,15 +15572,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
-
 class BSIntrusiveRefCounted
 {
 public:
@@ -16093,15 +16041,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 class BSIntrusiveRefCounted
 {
@@ -30314,11 +30253,6 @@ template NativeFunction2<TESObjectREFR, ArrayWrapper<TESObjectREFR*>, BGSKeyword
 namespace ns_BSScript_NativeFunction2_ctor_TESObjectREFR_ArrayWrapper_BGSKeyword_BGSTESObjectREFRBindings_2 {
 extern __declspec(thread) int32_t etMemContextS;
 
-class BSFixedString {
-public:
-    const char* m_data;
-};
-
 class TESObjectREFR;
 class BGSKeyword;
 
@@ -38602,12 +38536,6 @@ BSScript::Variable GameScript::SetScaleFunctor::operator()()
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_int {
 // src: PC_PDB_2019 0x141432870
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -39059,12 +38987,6 @@ template bool NativeFunction0<TESObjectREFR, int>::StubHandler<int, false, Nativ
 // @f4 0x141432930
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_int_BSFixedString {
 // src: PC_PDB_2019 0x141432930
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -39518,12 +39440,6 @@ template bool NativeFunction1<TESObjectREFR, int, BSFixedString const &>::StubHa
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_int_BGSKeyword {
 // src: PC_PDB_2019 0x1414329f0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -39975,12 +39891,6 @@ template bool NativeFunction2<TESObjectREFR, int, BGSKeyword *, BGSKeyword *>::S
 // @f4 0x141432ac0
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_0_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x141432ac0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -40434,12 +40344,6 @@ template bool NativeFunction0<TESObjectREFR, unsigned int>::StubHandler<unsigned
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_0_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x141432b80
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -40891,12 +40795,6 @@ template bool NativeFunction1<TESObjectREFR, unsigned int, unsigned int>::StubHa
 // @f4 0x141432c40
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_BGSKeyword_0_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x141432c40
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -41350,12 +41248,6 @@ template bool NativeFunction2<TESObjectREFR, unsigned int, BGSKeyword *, unsigne
 namespace ns_BSScript_NativeFunction10_StubHandler_CallStub_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x141432d10
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -41807,12 +41699,6 @@ template bool NativeFunction10<TESObjectREFR, unsigned int, BGSKeyword *, BGSMes
 // @f4 0x141432e50
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_TESForm_0_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x141432e50
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -42266,12 +42152,6 @@ template bool NativeFunction1<TESObjectREFR, unsigned int, TESForm *>::StubHandl
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_float {
 // src: PC_PDB_2019 0x141432f10
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -42723,12 +42603,6 @@ template bool NativeFunction0<TESObjectREFR, float>::StubHandler<float, false, N
 // @f4 0x141432fd0
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_float_BSFixedString {
 // src: PC_PDB_2019 0x141432fd0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -43182,12 +43056,6 @@ template bool NativeFunction1<TESObjectREFR, float, BSFixedString const &>::Stub
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_float_0_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x1414330a0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -43640,12 +43508,6 @@ template bool NativeFunction1<TESObjectREFR, float, TESObjectREFR *>::StubHandle
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_ActorValueInfo {
 // src: PC_PDB_2019 0x141433170
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -44097,12 +43959,6 @@ template bool NativeFunction1<TESObjectREFR, float, ActorValueInfo const *>::Stu
 // @f4 0x141433240
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_RefrOrInventoryObj_Actor {
 // src: PC_PDB_2019 0x141433240
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -44557,12 +44413,6 @@ template bool NativeFunction0<GameScript::RefrOrInventoryObj, Actor *>::StubHand
 // @f4 0x141433390
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESNPC {
 // src: PC_PDB_2019 0x141433390
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -45290,12 +45140,6 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BGSVoiceType(Variable_1414336
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_TESFaction {
 // src: PC_PDB_2019 0x141433770
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -45749,12 +45593,6 @@ template bool NativeFunction0<GameScript::RefrOrInventoryObj, TESFaction *>::Stu
 // @f4 0x1414338c0
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_TESForm {
 // src: PC_PDB_2019 0x1414338c0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -46278,12 +46116,6 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESKey(Variable_141433a10& ar
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_RefrOrInventoryObj_TESNPC {
 // src: PC_PDB_2019 0x141433ab0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -46806,12 +46638,6 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_TESObjectCELL(V
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_RefrOrInventoryObj_TESObjectREFR {
 // src: PC_PDB_2019 0x141433ca0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -47266,12 +47092,6 @@ template bool NativeFunction0<GameScript::RefrOrInventoryObj, TESObjectREFR *>::
 namespace ns_BSScript_NativeFunction7_StubHandler_CallStub {
 // src: PC_PDB_2019 0x141433df0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -47723,12 +47543,6 @@ template bool NativeFunction7<TESObjectREFR, TESObjectREFR *, BSFixedString cons
 // @f4 0x141433ee0
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_BGSKeyword_0_BGSTESObjectREFRBindings_2 {
 // src: PC_PDB_2019 0x141433ee0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -48182,12 +47996,6 @@ template bool NativeFunction2<TESObjectREFR, TESObjectREFR *, unsigned int, BGSK
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_BGSKeyword_0 {
 // src: PC_PDB_2019 0x141433f90
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -48639,12 +48447,6 @@ template bool NativeFunction1<TESObjectREFR, TESObjectREFR *, BGSKeyword *>::Stu
 // @f4 0x141434030
 namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_GameScript_RefrOrInventoryObj_TESForm {
 // src: PC_PDB_2019 0x141434030
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -49168,12 +48970,6 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESWorldSpace(Variable_141434
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ArrayWrapper_float {
 // src: PC_PDB_2019 0x141434250
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -49625,12 +49421,6 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<float>, floa
 // @f4 0x141434350
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ArrayWrapper_Actor_BGSKeyword {
 // src: PC_PDB_2019 0x141434350
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -50084,12 +49874,6 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<Actor * >, B
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSLocationRefType {
 // src: PC_PDB_2019 0x141434450
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -50541,12 +50325,6 @@ template bool NativeFunction0<TESObjectREFR, BSScript::ArrayWrapper<BGSLocationR
 // @f4 0x141434530
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_ArrayWrapper {
 // src: PC_PDB_2019 0x141434530
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -51000,12 +50778,6 @@ template bool NativeFunction1<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_ArrayWrapper_BGSKeyword {
 // src: PC_PDB_2019 0x141434620
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -51457,12 +51229,6 @@ template bool NativeFunction1<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 // @f4 0x141434710
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_ArrayWrapper_BGSKeyword_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x141434710
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -51916,12 +51682,6 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_ArrayWrapper_BGSKeyword_BGSTESObjectREFRBindings_2 {
 // src: PC_PDB_2019 0x141434800
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -52373,12 +52133,6 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 // @f4 0x141434900
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ArrayWrapper_TESForm {
 // src: PC_PDB_2019 0x141434900
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -52832,12 +52586,6 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ArrayWrapper_ActorValueInfo {
 // src: PC_PDB_2019 0x141434a00
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -53289,12 +53037,6 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 // @f4 0x141437d00
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_RefrOrInventoryObj_bool {
 // src: PC_PDB_2019 0x141437d00
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -53750,12 +53492,6 @@ template bool NativeFunction0<GameScript::RefrOrInventoryObj, bool>::StubHandler
 namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_bool_BSFixedString {
 // src: PC_PDB_2019 0x1414380c0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -54207,12 +53943,6 @@ template bool NativeFunction5<TESObjectREFR, bool, BSFixedString const &, BSFixe
 // @f4 0x1414381c0
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x1414381c0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -54666,12 +54396,6 @@ template bool NativeFunction3<TESObjectREFR, bool, BSFixedString const &, TESObj
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_BSFixedString_float {
 // src: PC_PDB_2019 0x1414382a0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -55123,12 +54847,6 @@ template bool NativeFunction3<TESObjectREFR, bool, BSFixedString const &, bool, 
 // @f4 0x141438380
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings_3 {
 // src: PC_PDB_2019 0x141438380
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -55582,12 +55300,6 @@ template bool NativeFunction2<TESObjectREFR, bool, unsigned int, bool>::StubHand
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_bool_float {
 // src: PC_PDB_2019 0x141438460
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -56039,12 +55751,6 @@ template bool NativeFunction1<TESObjectREFR, bool, float>::StubHandler<bool, flo
 // @f4 0x141438530
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_GameScript_RefrOrInventoryObj_float {
 // src: PC_PDB_2019 0x141438530
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -56500,12 +56206,6 @@ template bool NativeFunction3<GameScript::RefrOrInventoryObj, bool, float, float
 namespace ns_BSScript_NativeFunction4_StubHandler_CallStub_TESObjectREFR_bool_float {
 // src: PC_PDB_2019 0x1414386d0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -56957,12 +56657,6 @@ template bool NativeFunction4<TESObjectREFR, bool, float, float, float, float>::
 // @f4 0x1414388a0
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_BGSComponent {
 // src: PC_PDB_2019 0x1414388a0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -57416,12 +57110,6 @@ template bool NativeFunction3<TESObjectREFR, bool, BGSComponent *, unsigned int,
 namespace ns_BSScript_NativeFunction8_StubHandler_CallStub_bool {
 // src: PC_PDB_2019 0x141438980
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -57873,12 +57561,6 @@ template bool NativeFunction8<TESObjectREFR, bool, BGSImpactDataSet *, BSFixedSt
 // @f4 0x141438ab0
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_GameScript_RefrOrInventoryObj_bool_BGSKeyword {
 // src: PC_PDB_2019 0x141438ab0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -58334,12 +58016,6 @@ template bool NativeFunction1<GameScript::RefrOrInventoryObj, bool, BGSKeyword *
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_BGSKeyword {
 // src: PC_PDB_2019 0x141438cf0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -58792,12 +58468,6 @@ template bool NativeFunction3<TESObjectREFR, bool, BGSKeyword *, BGSMessage *, B
 namespace ns_BSScript_NativeFunction10_StubHandler_CallStub_BGSTESObjectREFRBindings_2 {
 // src: PC_PDB_2019 0x141438dd0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -59249,12 +58919,6 @@ template bool NativeFunction10<TESObjectREFR, bool, BGSKeyword *, BGSMessage *, 
 // @f4 0x141438f20
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_GameScript_RefrOrInventoryObj_BGSListForm {
 // src: PC_PDB_2019 0x141438f20
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -59710,12 +59374,6 @@ template bool NativeFunction1<GameScript::RefrOrInventoryObj, bool, BGSListForm 
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_GameScript_BGSMod_Attachment_Mod {
 // src: PC_PDB_2019 0x141439160
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -60170,12 +59828,6 @@ template bool NativeFunction2<GameScript::RefrOrInventoryObj, bool, BGSMod::Atta
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_bool_TESForm {
 // src: PC_PDB_2019 0x1414392e0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -60628,12 +60280,6 @@ template bool NativeFunction2<TESObjectREFR, bool, TESForm *, unsigned int>::Stu
 namespace ns_BSScript_NativeFunction4_StubHandler_CallStub_TESObjectREFR_TESForm {
 // src: PC_PDB_2019 0x1414393b0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -61085,12 +60731,6 @@ template bool NativeFunction4<TESObjectREFR, bool, TESForm *, unsigned int, bool
 // @f4 0x141439640
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_GameScript_RefrOrInventoryObj_BSFixedString {
 // src: PC_PDB_2019 0x141439640
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -61546,12 +61186,6 @@ template bool NativeFunction3<GameScript::RefrOrInventoryObj, bool, TESObjectREF
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2 {
 // src: PC_PDB_2019 0x1414397d0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -62003,12 +61637,6 @@ template bool NativeFunction3<TESObjectREFR, bool, TESObjectREFR *, BSFixedStrin
 // @f4 0x1414398b0
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings_4 {
 // src: PC_PDB_2019 0x1414398b0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -62462,12 +62090,6 @@ template bool NativeFunction2<TESObjectREFR, bool, TESObjectREFR *, bool>::StubH
 namespace ns_BSScript_NativeFunction4_StubHandler_CallStub_GameScript {
 // src: PC_PDB_2019 0x141439990
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -62920,12 +62542,6 @@ template bool NativeFunction4<TESObjectREFR, bool, GameScript::FormOrInventoryOb
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_FormOrInventoryObj {
 // src: PC_PDB_2019 0x141439a90
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -63377,12 +62993,6 @@ template bool NativeFunction3<TESObjectREFR, bool, GameScript::FormOrInventoryOb
 // @f4 0x141439b80
 namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_GameScript_RefrOrInventoryObj_bool {
 // src: PC_PDB_2019 0x141439b80
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -63838,12 +63448,6 @@ template bool NativeFunction5<GameScript::RefrOrInventoryObj, bool, GameScript::
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_GameScript_RefrOrInventoryObj_bool_BGSTESObjectREFRBindings_2 {
 // src: PC_PDB_2019 0x141439d20
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -64297,12 +63901,6 @@ template bool NativeFunction1<GameScript::RefrOrInventoryObj, bool, bool>::StubH
 // @f4 0x141439e90
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings_3 {
 // src: PC_PDB_2019 0x141439e90
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

@@ -3010,11 +3010,6 @@ public:
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 };
 
-class BSFixedString {
-public:
-    void* m_data;
-};
-
 struct InventoryTableEntry {
     unsigned int key;
     unsigned int value;

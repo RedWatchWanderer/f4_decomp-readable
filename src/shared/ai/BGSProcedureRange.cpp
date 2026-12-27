@@ -39,6 +39,7 @@
 #include "shared/QueueNode.h"
 #include "shared/RefCounted.h"
 #include "shared/ValueChainNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x140014a00
 namespace ns_BGSProcedureRange_lambda_3763db3e_ctor {
@@ -11199,10 +11200,6 @@ void SettingCollectionList_Setting_Remove(void* self, void* arg)
 
 // @f4 0x140025720
 namespace ns_SettingCollectionMap_Setting_Remove {
-struct BSFixedString {
-    const void* entry;
-};
-
 struct Setting {
     const void* dispatch;
     union {

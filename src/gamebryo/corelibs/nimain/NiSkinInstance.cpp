@@ -685,14 +685,6 @@ bool NiSkinInstance::NiSkinInstance_IsEqual(NiObject* object)
 
 // @f4 0x141bcdfd0
 namespace ns_NiSkinInstance_ctor_NiCloningProcess {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
-
 class NiCloningProcess;
 
 extern const void* BSTScatterTableKernel_deadbeef_uint_BSFixedString;

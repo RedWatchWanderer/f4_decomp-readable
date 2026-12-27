@@ -1966,12 +1966,6 @@ class NiRefObject;
 
 class BSStringPoolEntry;
 
-class BSFixedString
-{
-public:
-    BSStringPoolEntry* pData;
-};
-
 struct BSTSmartPointerIntrusiveRefCount
 {
 };

@@ -2448,13 +2448,6 @@ namespace ns_BGSObjectInstanceExtra_lambda_ce141185_operator_call {
 // sub-segments of the current segment according to the health threshold encoded in each sub-segment's user index
 // (or hides damaged decal sub-segments), recording what changed.
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    const char* data;
-};
-
 class NiExtraData {
 public:
     uint8_t unknown00[0x28];

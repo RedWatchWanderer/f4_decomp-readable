@@ -2146,10 +2146,6 @@ bool BGSProcedurePatrol::StartUsingQueuedBuiltPath(BGSProcessContext& arContext,
 
 // @f4 0x1406f0150
 namespace ns_BGSProcedurePatrolExecState_ctor {
-class BSFixedString {
-public:
-    char data[8];
-};
 extern const BSFixedString kPackageDataRef2TypeName;
 class IAITarget;
 class PackageTarget;

@@ -18,6 +18,7 @@
 #include "BSPointerHandle.h"
 #include "BSHandleRefObject.h"
 #include "shared/IAnimationStreamWrite.h"
+#include "BSFixedString.h"
 
 // @f4 0x1405186b0
 namespace ns_Script_TriggerPipboyEffect {
@@ -2394,13 +2395,6 @@ bool Script_ShowMenu(void* params,void* data,void* object,void* containing,void*
 // @f4 0x14052a300
 namespace ns_Script_DumpInputEnableLayers {
 extern const char str_Force_enabled_controls[], str_NONE[], str_Layer_disabled_controls[];
-
-class BSFixedString {
-public:
-    ~BSFixedString() throw();
-private:
-    const char* text;
-};
 
 struct DiagnosticRecord {
     uint32_t id;

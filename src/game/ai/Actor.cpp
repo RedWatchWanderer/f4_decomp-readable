@@ -26604,14 +26604,6 @@ public:
     float z;   // 08
 };
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    const char* pString;   // 00
-};
-
 namespace BGSBodyPartDefs {
     // src: PC_PDB_2019 (BGSBodyPartDefs::LIMB_ENUM)
     enum LIMB_ENUM {

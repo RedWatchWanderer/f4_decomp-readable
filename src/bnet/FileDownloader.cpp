@@ -109,6 +109,7 @@ namespace ns_bnet_FileDownloader_dtor {
 extern void bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy(void*);
 extern void bnet_HttpConnection_Close(void*);
 extern void bnet_HttpConnection_dtor(void*);
+extern void FUN_14269e660(void*);
 struct JobStorage {virtual ~JobStorage(); __int64 field08; unsigned __int64 field10;};
 struct JobCollectionStorage {virtual ~JobCollectionStorage(); unsigned __int64 field020[32];};
 struct OperationStorage {virtual ~OperationStorage(); unsigned __int64 field128,field130,field138,field140;};

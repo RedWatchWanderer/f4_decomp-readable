@@ -1102,11 +1102,6 @@ namespace ns_ControlMap_SetMappings {
 
 enum INPUT_DEVICE {};
 
-class BSFixedString {
-public:
-    const char* pData;   // name is a guess
-};
-
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:

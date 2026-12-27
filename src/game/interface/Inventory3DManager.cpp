@@ -1722,11 +1722,6 @@ void Inventory3DManager_EnableRendering(Inventory3DManager* pThis, const BSFixed
 
 // @f4 0x14128b720
 namespace ns_Inventory3DManager_DisableRendering {
-class BSFixedString {
-public:
-    const void* pData;
-};
-
 struct BSTSetKeyValuePolicy;
 template <class K> struct BSTScatterTableDefaultHashPolicy;
 template <class K, class V, class P> struct BSTScatterTableEntry;
@@ -2620,12 +2615,6 @@ class BSLines;
 class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
-
-class BSFixedString {
-public:
-    void* pData;
-    const char* QString() const;
-};
 
 class NiRefObject {
 public:
@@ -7777,11 +7766,6 @@ uint32_t Unknown_Array::BSTArray_BSTTuple_BSFixedString_bool_BSTArrayHeapAllocat
 namespace ns_BSTArray_Add_BSMaterialDB_24 {
 extern const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];  // BSTArrayBase::IAllocatorFunctor vftable  // src: PDB 1.10.155
 extern const unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable[];  // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<24>> vftable  // src: PDB 1.10.155
-
-// An interned string: one pointer to the shared pool entry.  // src: PDB 1.10.155
-struct BSFixedString {
-    const void* pData;
-};
 
 // BSFixedString's copy constructor holds a reference to the pool entry.  // src: PDB 1.10.155
 void BSFixedString_ctor_3(BSFixedString* aDestination, const BSFixedString* aSource);

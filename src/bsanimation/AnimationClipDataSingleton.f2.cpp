@@ -3,6 +3,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x141611750
 namespace ns_AddDataToBoundAnimArray {
@@ -23,13 +24,6 @@ public:
 
 extern const NiPoint3 NiPoint3_ZERO;      // NiPoint3::ZERO
 extern const NiQuaternion NiQuaternion_IDENTITY;  // NiQuaternion::IDENTITY
-
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    void* pData;
-};
 
 template <class T1, class T2>
 struct BSTTuple {

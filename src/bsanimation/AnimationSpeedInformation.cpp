@@ -358,11 +358,6 @@ float AnimationSpeedContour::CompareSpeedToContour(
 
 // @f4 0x1416eb7d0
 namespace ns_AnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirection {
-struct BSFixedString
-{
-    uint8_t pad0[8];
-};
-
 struct AnimationSpeedInformationTypes_RequestedSpeed
 {
     float fRequestedSpeed;

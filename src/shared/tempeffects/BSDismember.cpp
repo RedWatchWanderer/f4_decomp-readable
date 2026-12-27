@@ -10271,10 +10271,6 @@ uint64_t BSDismembermentExtraData_ctor(uint64_t arg1)
 namespace ns_BSShaderMaterialExtraData_ctor {
 struct StringPoolEntry;
 
-struct BSFixedString {
-    StringPoolEntry* entry;
-};
-
 struct NiExtraData {
     const void* dispatch;
     uint32_t refCount;

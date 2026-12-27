@@ -16,6 +16,7 @@
 #include "shared/IFormFactory.h"
 #include "shared/ListNode.h"
 #include "shared/VtableObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x14048bd70
 namespace ns_WeatherUtils_AverageColors {
@@ -2138,15 +2139,6 @@ void init_TESWeather_kImageSpaceBaseData()
 // @f4 0x1429ce970
 namespace ns_init_TESWeather_kImageSpaceLUTData {
 class NiTexture;
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* m_data;
-};
 
 template <class T>
 class NiPointer

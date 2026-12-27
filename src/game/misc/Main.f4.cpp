@@ -3904,15 +3904,6 @@ template void BSTSingletonSDM<PlayerRegionState, BSTSingletonSDMOpStaticBuffer>:
 
 // @f4 0x140d478b0
 namespace ns_BSTValueEventSource_HUDSubtitleDisplayEvent_dtor {
-// BSFixedString: a pooled engine string, one pointer wide (the game's own destructor is called).
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	const char* m_data;
-};
-
 void BSFixedStringCS_dtor(void* a_string);
 
 // The other one-pointer string kind the value holds; its destructor is the routine at 0x141b427e0.
@@ -4304,19 +4295,6 @@ struct BSTValueRequestEvent;
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueEventValue;
-// A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
-
-    // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
-
-    void* data;
-};
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:

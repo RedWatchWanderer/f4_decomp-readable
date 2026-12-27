@@ -16,6 +16,7 @@
 #include "NiRefObject.h"
 #include <stddef.h>
 #include "shared/IOTask.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400f4420
 namespace ns_AddCellGrassTask_CreateGrassLoadTaskForCell {
@@ -1397,13 +1398,6 @@ struct MemoryContextTracker
     ~MemoryContextTracker() { etMemContextS = uiSavedContext; }
 
     uint32_t uiSavedContext;
-};
-
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    void* pData;
 };
 
 namespace InterfaceStrings

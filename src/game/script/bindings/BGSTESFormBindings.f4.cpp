@@ -843,12 +843,6 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESForm_b
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESForm_int {
 // src: PC_PDB_2019 0x1413ef600
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -1300,12 +1294,6 @@ template bool NativeFunction0<TESForm, int>::StubHandler<int, false, NativeFunct
 // @f4 0x1413ef6c0
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESForm_0_BGSTESFormBindings {
 // src: PC_PDB_2019 0x1413ef6c0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

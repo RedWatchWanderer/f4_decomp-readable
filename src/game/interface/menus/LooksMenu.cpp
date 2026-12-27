@@ -21,6 +21,7 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/SetEntry.h"
 #include "shared/SetTable.h"
+#include "BSFixedString.h"
 
 // @f4 0x140b3bab0
 namespace ns_LooksMenu_lambda_3763db3e_ctor {
@@ -276,15 +277,6 @@ Handler* LooksInputRepeatHandler_ctor(Handler* handler)
 
 // @f4 0x140b3be60
 namespace ns_LooksInputRepeatHandler_ShouldHandleEvent {
-// src: PDB 1.10.155
-class BSFixedString
-{
-public:
-    const char *pData;
-
-    unsigned int QLength() const; // 0x141b42170
-};
-
 // src: PDB 1.10.155
 enum INPUT_EVENT_TYPE
 {

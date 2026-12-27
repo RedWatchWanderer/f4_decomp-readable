@@ -1365,6 +1365,12 @@ extern "C" void BSGraphics_ReleaseStateObjects()
 
 // @f4 0x142af7290
 namespace ns_init_BSGraphics_iMaxAnisotropy {
+// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
+struct SettingLifetime
+{
+    ~SettingLifetime();
+};
+
 // src: placeholder name init_BSGraphics_iMaxAnisotropy (dynamic initializer for 'iMaxAnisotropy', PC_PDB_2019 0x142af7290)
 
 extern SettingT<INIPrefSettingCollection> BSGraphics_iMaxAnisotropy;

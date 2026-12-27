@@ -13983,6 +13983,14 @@ void BSPlatform_BSAsyncRequest_dtor_char(BSPlatform::BSAsyncRequestDerived *self
 
 // @f4 0x1425902e0
 namespace ns_bnet_Callback_dtor_10_16 {
+struct CallbackBase {
+    char unk08[0x10];
+    void* m_ctx;
+    void (*m_fn)(void*);
+
+    virtual ~CallbackBase() {}
+};
+
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };

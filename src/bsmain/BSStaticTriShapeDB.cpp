@@ -26,6 +26,7 @@
 #include "shared/SlotBlock.h"
 #include "shared/SourceStruct.h"
 #include "shared/VolInt.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c81450
 namespace ns_BSStaticTriShapeDB_CpuBuffer_ctor_uint64 {
@@ -1999,12 +2000,6 @@ struct TextureHeader {
     uint64_t ui64;
 };
 }
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureStreamer {
 class Pager;
@@ -9390,11 +9385,6 @@ bool BSResource_EntryQueue_Pop_BSStaticTriShapeDB(LockedQueue* queue, QueueNode*
 
 // @f4 0x141c8b7a0
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSStaticTriShapeDB {
-struct BSFixedString
-{
-    void* m0;
-};
-
 struct EntryDBTraits
 {
     uint8_t pad[0x18];
@@ -10675,12 +10665,6 @@ struct TextureHeader {
     uint64_t ui64;
 };
 }
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureStreamer {
 class Pager;

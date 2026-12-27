@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include "shared/BSFixedString_dtor_.h"
 #include "shared/FixedString.h"
+#include "BSFixedString.h"
 
 // @f4 0x140f30bb0
 namespace ns_LoadedSetForHighActorDescription_ctor {
@@ -2892,13 +2893,6 @@ void DestroySmallArrayElements(SmallBufferArray* array, uint32_t index, uint32_t
 
 // @f4 0x140f37770
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_DestructItems {
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    void* handle;
-};
-
 void BSFixedString_dtor(BSFixedString* item);
 
 class BSFixedStringArray {
@@ -2932,13 +2926,6 @@ void BSFixedStringArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_De
 
 // @f4 0x140f377c0
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_DestructItems {
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    void* handle;
-};
-
 void BSFixedString_dtor(BSFixedString* item);
 
 class BSFixedStringArray {
@@ -3052,12 +3039,6 @@ bool BSPathingStream_Trait_Write_BSFixedString_16(SaveStream* stream, ItemArray*
 
 // @f4 0x140f379c0
 namespace ns_BSPathingStream_Trait_Write_BSFixedString_24 {
-class BSFixedString
-{
-public:
-    const char* data;
-};
-
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator
 {

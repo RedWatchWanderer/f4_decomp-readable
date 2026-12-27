@@ -7,16 +7,12 @@
 #include <intrin.h>
 #include <new>
 #include "shared/NiTMapItem.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c3b1f0
 namespace ns_NiKeyframeManager_LoadBinary {
 void* NiMalloc(size_t stSizeInBytes);
 void NiFree(void* pvMem);
-
-class BSFixedString {
-public:
-    void* pData;
-};
 
 template <class T>
 class NiPointer {

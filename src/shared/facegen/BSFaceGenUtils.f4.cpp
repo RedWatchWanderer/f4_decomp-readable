@@ -2780,12 +2780,6 @@ void BSFaceGenUtils::PrepareHeadGeometry(const TESNPC* apNPC, NiAVObject* apHead
 // @f4 0x14068bfc0
 namespace ns_BSFaceGenUtils_PrepareHeadPartForShaders {
 // src: PDB 1.10.155 (class layouts and virtual methods)
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-    const void* pData;
-};
-
 struct NiRTTI;
 class NiNode;
 class NiSwitchNode;
@@ -4157,13 +4151,6 @@ public:
     operator T*() const { return m_pObject; }
 
     T* m_pObject;
-};
-
-// src: PC_PDB_2019 (BSFixedString, 8 bytes)
-class BSFixedString
-{
-public:
-    void* pData;
 };
 
 // src: PC_PDB_2019 (NiExtraData)

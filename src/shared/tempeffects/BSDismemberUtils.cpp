@@ -1255,15 +1255,6 @@ void BSDismember_StoreTriData(LocalVertex* first, LocalVertex* second, LocalVert
 
 // @f4 0x14029c1f0
 namespace ns_BSDismember_GetReferencePoseForBone_TESRace {
-class BSFixedString
-{
-public:
-    unsigned int QLength() const throw();
-    const char* QString() const throw();
-
-    void* pData;
-};
-
 class NiPoint4
 {
 public:

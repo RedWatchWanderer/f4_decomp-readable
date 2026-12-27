@@ -931,11 +931,6 @@ bool BGSDismembermentManager::DismemberStateRing::TryPush(const DISMEMBERMENT_CR
 namespace ns_BGSDismembermentManager_HandleLimbReplacement {
 // src: PC_PDB_2019 0x1402b0280
 
-class BSFixedString {
-public:
-    void* pData;
-};
-
 class NiExtraData;
 class NiNode;
 class BGSBodyPart;

@@ -22,9 +22,11 @@
 namespace ns_LockpickingMenu_ctor {
 class BGSReverbParameters;
 class BGSSoundDescriptorForm;
-class BSFixedString;
+class BSAudio;
+class BSAudioManager;
 class BSGFxShaderFXTarget;
 class BSISoundDescriptor;
+class BSISoundOutputModel;
 class BSScaleformManager;
 class BSSoundHandle;
 
@@ -123,9 +125,6 @@ class BSInputEventUser {
 public:
   virtual ~BSInputEventUser();
 };
-class BSFixedString {
-  const char *value;
-};
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 protected:
   Value menuObj;
@@ -204,6 +203,10 @@ public:
   }
 };
 class BSISoundDescriptor {};
+class BSISoundOutputModel {
+public:
+  virtual ~BSISoundOutputModel();
+};
 struct SoundForm {
   virtual ~SoundForm();
   char data[24];
@@ -214,6 +217,8 @@ public:
   BSISoundDescriptor sound;
 };
 class BGSReverbParameters : public SoundForm, public BSISoundOutputModel {};
+class BSAudioManager {};
+class BSAudio : public BSAudioManager {};
 struct NiNodePtr {
   NiNode *ptr;
   NiNodePtr() : ptr(0) {}

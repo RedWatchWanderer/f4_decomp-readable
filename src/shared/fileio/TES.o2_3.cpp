@@ -11,6 +11,7 @@
 #include "MemoryManager.h"
 #include "shared/ArrayCount.h"
 #include "shared/OwnedRef.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400f70a0
 namespace ns_TES_PurgeBufferedCells {
@@ -352,11 +353,6 @@ void* TES_GetWorldSpace(Object* obj)
 
 // @f4 0x1400f7a90
 namespace ns_TES_SetWorldSpace {
-struct BSFixedString
-{
-    void* __restrict data;
-};
-
 struct TESWorldSpace;
 struct TESObjectCELL;
 struct NiNode;

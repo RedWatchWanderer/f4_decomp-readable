@@ -7637,12 +7637,6 @@ public:
     operator T*() const { return ptr; }
 };
 
-class BSFixedString {
-public:
-    unsigned QLength() const throw();
-    const char* data;
-};
-
 class VatsEffectTarget {
 public:
     VatsEffectTarget(NiAVObject* object) throw();

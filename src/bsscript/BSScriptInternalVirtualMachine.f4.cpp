@@ -56,14 +56,6 @@ public:
     }
 };
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* pString;
-};
-
 class BSIntrusiveRefCounted
 {
 public:
@@ -4442,15 +4434,6 @@ void BSScript::Internal::VirtualMachine::ForEachBoundObject(unsigned __int64 aCO
 
 // @f4 0x142734770
 namespace ns_BSScript_Internal_VirtualMachine_CastObject {
-// src: PC_PDB_2019 (BSFixedString: the pooled string entry, 8 bytes)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* pData;   // 0x00
-};
-
 // src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount<T>: static Acquire/Release, kept copies e.g. 0x1400b3fa0)
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount
@@ -5468,10 +5451,6 @@ void UnkManager::BSScript_Internal_VirtualMachine_RemoveAllEventRelays(UnkEntry*
 // @f4 0x1427369d0
 namespace ns_BSScript_Internal_VirtualMachine_DispatchUnboundMethodCall {
 typedef unsigned __int64 Handle;
-class BSFixedString {
-public:
-  void *entry;
-};
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class P = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
@@ -5674,7 +5653,7 @@ bool VirtualMachine::DispatchUnboundMethodCall(
       for (auto &entry : kQueuedUnbinds) {
         if (entry.object.ptr && entry.object.ptr->GetHandle() == aCObjHandle) {
           BSTSmartPointer<ObjectTypeInfo> type = entry.object.ptr->GetType();
-          if (type.ptr->sName.entry == aspScript.ptr->sType.entry) {
+          if (type.ptr->sName.pData == aspScript.ptr->sType.pData) {
             spnewObj.Set(entry.object.ptr);
             ++entry.count;
             break;

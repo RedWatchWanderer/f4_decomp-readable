@@ -17,6 +17,7 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PointerList.h"
 #include "shared/PolymorphicObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x140702040
 namespace ns_BGSProcedureTravel_lambda_3763db3e_ctor {
@@ -916,15 +917,6 @@ public:
     virtual ~TESForm();
 
     uint8_t pad08[0x20 - 0x08];
-};
-
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
 };
 
 // src: symbol map (BGSSaveGameBuffer)

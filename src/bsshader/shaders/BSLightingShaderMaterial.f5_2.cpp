@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include "BSNonReentrantSpinLock.h"
 #include "shared/NiColor.h"
+#include "BSFixedString.h"
 
 // @f4 0x142826350
 namespace ns_BSLightingShaderMaterialBase_ReceiveValuesFromRootMaterial {
@@ -11,19 +12,19 @@ namespace ns_BSLightingShaderMaterialBase_ReceiveValuesFromRootMaterial {
 // their unset value, then lets this material receive the root values it uses.
 // src: PC_PDB_2019 0x142826350
 
+
 namespace BSStringPool
 {
     class Entry;
 }
 
-// src: PDB 1.10.155 (class, member, methods)
-class BSFixedString
+// src: PDB 1.10.155 (class and members)
+class NiColor
 {
 public:
-    unsigned int QLength() const;
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
+    float r;
+    float g;
+    float b;
 };
 
 class NiTexture;

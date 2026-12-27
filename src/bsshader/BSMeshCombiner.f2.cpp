@@ -6,14 +6,10 @@
 #include <intrin.h>
 #include <math.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14283b090
 namespace ns_BSMeshCombiner_AddTriShape {
-// src: PDB 1.10.155
-class BSFixedString {
-    const void* entry;
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();

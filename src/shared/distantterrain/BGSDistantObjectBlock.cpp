@@ -33,6 +33,7 @@
 #include "shared/Token.h"
 #include "shared/TreeNode.h"
 #include "shared/VolInt.h"
+#include "BSFixedString.h"
 
 // @f4 0x1407a6dc0
 namespace ns_BGSBtoDB_DBTraits_ArgsType_ctor {
@@ -5814,11 +5815,6 @@ void BSResource_EntryDBBase_Demand_BGSBtoDB_char_BGSDistantObjectBlock(void* tar
 
 // @f4 0x1407ac610
 namespace ns_BSResource_EntryDBBase_DemandEntry_BGSBtoDB {
-// Handle string used as a local; its constructor and destructor are engine functions.
-struct BSFixedString {
-    uint64_t handle;
-};
-
 // Reference-counted object (count word at +0xc, release through slot 0).
 struct RefCountedObject {
     virtual ~RefCountedObject();

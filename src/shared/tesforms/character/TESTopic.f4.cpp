@@ -838,15 +838,10 @@ bool Object::TESTopic_SetFormEditorID(const char* text)
 
 // @f4 0x14061ad70
 namespace ns_TESTopic_InitSDM {
-class BSFixedString;
 class BSString;
 class MemoryManager;
 class TESTopic;
 int FormatBSString(BSString *, char const *, ...);
-class BSFixedString {
-public:
-    char const * QString() const;
-};
 class MemoryManager {
     friend class TESTopic;
 public:

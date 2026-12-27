@@ -4732,15 +4732,6 @@ namespace BSContainer
     };
 }
 
-// src: PDB 1.10.155 (class, member, QString); a private stand-in because the shared header declares no member
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;   // 0x0
-};
-
 // src: PDB 1.10.155 (class, PrintLine and its parameters)
 class ConsoleLog
 {
@@ -5870,11 +5861,13 @@ public:
     uint8_t unknown008[0x8];
 };
 
-// src: PDB 1.10.155 (the member)
-class BSFixedString
+// src: PDB 1.10.155 (struct QUEST_DATA: the members)
+struct QUEST_DATA
 {
-public:
-    BSStringPoolEntry* pData;
+    float fQuestDelayTime;
+    unsigned short usFlags;
+    unsigned char ucPriority;
+    unsigned char ucQuestType;
 };
 
 // src: PDB 1.10.155 (class TESCondition: the member)

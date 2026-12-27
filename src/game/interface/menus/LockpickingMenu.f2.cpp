@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "NiTransform.h"
 #include <xmmintrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x14129c770
 namespace ns_LockpickingMenu_AdvanceMovie {
@@ -795,9 +796,6 @@ class BSInputEventUser {
 
 public:
   virtual ~BSInputEventUser();
-};
-class BSFixedString {
-  const char *value;
 };
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 protected:

@@ -125,7 +125,7 @@ struct HttpRequestLayout
     Connection connection;
     Text text1A0;
     TailBuffer tail;
-    Headers headers;
+    Headers storage;
 };
 
 // src: PDB 1.10.155 bnet::BaseHttpRequest::~BaseHttpRequest

@@ -516,14 +516,6 @@ class NiTimeController;
 class NiCollisionObject;
 class NiExtraDataContainer;
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-private:
-    const char* m_data;
-};
-
 class NiObject : public NiRefObject {
 public:
     virtual const NiRTTI* GetRTTI() const;
@@ -649,12 +641,6 @@ namespace ns_GetGeometryCountInSceneGraph {
 class NiNode;
 class BSGeometry;
 class NiRTTI;
-
-class BSFixedString {
-public:
-    const char* QString() const;
-    void* pData;
-};
 
 class NiObject : public NiRefObject {
 public:
@@ -1607,13 +1593,6 @@ public:
     T* m_pObject;
 };
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    void* pData;
-};
-
 class NiAVObject {
 public:
     virtual ~NiAVObject();
@@ -1707,13 +1686,6 @@ bool RecurseAndGetObjectIndexInSceneGraph(NiAVObject* object, NiAVObject* target
 // @f4 0x1401d00b0
 namespace ns_RecurseAndGetObjectByIndexInSceneGraph {
 // src: PC_PDB_2019 0x1401d00b0
-
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    void* pData;   // +0x00
-};
 
 class NiNode;
 
@@ -1873,12 +1845,6 @@ class NiRTTI;
 class NiNode;
 class BSGeometry;
 class BSShaderProperty;
-
-class BSFixedString {
-public:
-  const char *data;
-  const char *QString() const;
-};
 
 class NiObject {
 public:

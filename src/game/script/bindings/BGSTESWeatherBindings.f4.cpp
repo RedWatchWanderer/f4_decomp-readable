@@ -292,12 +292,6 @@ template NativeFunction1<StaticFunctionTag, TESWeather*, unsigned int>::NativeFu
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESWeather_int {
 // src: PC_PDB_2019 0x141450d40
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };

@@ -3892,12 +3892,6 @@ namespace BGSHavokGeometryAttach
 // @f4 0x140175a40
 namespace ns_BGSNamedNodeAttach_DetachPolicy_Process {
 class NiNode;
-class BSFixedString
-{
-public:
-    uint32_t QLength() const throw();
-    const char* data;
-};
 
 class NiAVObject
 {

@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "BSFixedString.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_BShkbUtils[16*4]; }
 
 // @f4 0x141704940
@@ -102,11 +103,6 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     uint32_t GetSize() const { return size; }
     const T& operator[](uint32_t i) const { return ((const T*)this->data)[i]; }
-};
-
-class BSFixedString {
-public:
-    void* pData;
 };
 
 extern bool bIgnoreNIFFlagsS_uValue_str;

@@ -21,6 +21,7 @@
 #include <cmath>
 #include "Actor.h"
 #include "shared/CombatRange.h"
+#include "BSFixedString.h"
 
 // @f4 0x1410aebd0
 namespace ns_CombatUtilities_GetAngleToTarget {
@@ -638,13 +639,6 @@ class Projectile;
 class SpellItem;
 class BGSKeyword;
 class Actor;
-
-// src: modding community
-class BSFixedString
-{
-    const char* data;
-};
-
 
 // src: PC_PDB_2019 0x140db8e40
 class ActorStance

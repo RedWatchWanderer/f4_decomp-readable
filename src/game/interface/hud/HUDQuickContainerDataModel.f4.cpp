@@ -108,7 +108,6 @@ void HUDQuickContainerDataModel::ProcessInputEventQueue(const InputEvent* apQueu
 
 // @f4 0x140a91630
 namespace ns_HUDQuickContainerDataModel_ProcessEvent_OpenContainerMenuEventData {
-class BSFixedString;
 class TESObjectREFR;
 
 template <unsigned int IndexBits, unsigned int AgeBits>
@@ -197,10 +196,6 @@ protected:
 
 public:
     void* Allocate(size_t size, unsigned int alignment, bool aligned);
-};
-
-class BSFixedString {
-    const char* entry;
 };
 
 class UIMessage {

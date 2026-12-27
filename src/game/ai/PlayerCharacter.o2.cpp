@@ -5842,10 +5842,6 @@ extern const unsigned char BSAnimationGraphChannel_vftable[];
 extern "C" void PlayerPitchDeltaSmoothedChannel_Actor_float_dtor(void* pChannel);
 extern "C" void BSFixedString_dtor(void* pString);
 
-struct BSFixedString {
-	const void* pData;
-};
-
 struct PlayerPitchDeltaChannel {
 	char data[8];
 };

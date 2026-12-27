@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include "Setting.h"
 
 // The memory contexts the game files allocations under; their names are not known here.
@@ -56,11 +57,6 @@ public:
 
 // Opaque black (0, 0, 0, 1); the real symbol name is not in the map.
 extern const NiColorA NiColorA_BLACK;
-
-class BSFixedString
-{
-    const char* pString;
-};
 
 class NiRefObject
 {

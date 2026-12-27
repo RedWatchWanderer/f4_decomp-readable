@@ -15913,13 +15913,6 @@ extern "C" bool AIProcess_GetCachedMovementType(Cls* self, void* arg)
 
 // @f4 0x140e479e0
 namespace ns_AIProcess_GetCachedMovementSpeeds {
-class BSFixedString {
-public:
-    uint32_t QLength() const;
-
-    const char* pData;
-};
-
 namespace Movement {
 struct MaxSpeeds {
     MaxSpeeds& operator=(const MaxSpeeds& arSpeeds) {

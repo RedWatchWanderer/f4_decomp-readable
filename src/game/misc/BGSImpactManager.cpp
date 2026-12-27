@@ -1618,14 +1618,6 @@ void BGSImpactManager_SoundHandlePool_dtor(Arr* self)
 namespace ns_FindImpactEffectFunctor_operator_call {
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* _Str1, const char* _Str2);
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* pData;
-};
-
 // src: PC_PDB_2019 (TESForm vtable slot 58 is GetFormEditorID). Only the slot this function calls is named;
 // the earlier slots keep the layout.
 class TESForm

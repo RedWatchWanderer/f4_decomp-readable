@@ -3475,12 +3475,6 @@ void* BSTObjectArena_Reserve_short(BSTObjectArenaScrapAlloc* self)
 
 // @f4 0x141733f90
 namespace ns_BSTObjectArena_Reserve_ClipGeneratorSaveData {
-class BSFixedString
-{
-public:
-    const char* pString;
-};
-
 namespace BShkbUtils {
 struct ClipGeneratorSaveData
 {
@@ -3743,12 +3737,6 @@ void* BSTObjectArena_Reserve_SavedLookAtModifierData(BSTObjectArenaScrapAlloc* s
 
 // @f4 0x1417341d0
 namespace ns_BSTObjectArena_Reserve_SavedManualSelectorGeneratorData {
-class BSFixedString
-{
-public:
-    const char* data;
-};
-
 namespace BShkbUtils
 {
     struct SavedManualSelectorGeneratorData

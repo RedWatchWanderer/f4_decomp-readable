@@ -1610,14 +1610,6 @@ void SmallArray::BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_C
 
 // @f4 0x1402cc9f0
 namespace ns_BSTArray_ConstructDefaultItems_BSISoundDescriptor {
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
-
 namespace BSResource
 {
     struct ID

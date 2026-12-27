@@ -8,6 +8,7 @@
 #include "shared/ScriptTypeInfo.h"
 #include "shared/ScriptVirtualMachine.h"
 #include "shared/VMRefHandle.h"
+#include "BSFixedString.h"
 
 // @f4 0x1413ea350
 namespace ns_GameScript_mem_Faction_SendAssaultAlarm {
@@ -648,12 +649,6 @@ ScriptNativeFunction3* ScriptNativeFunction3::BSScript_NativeFunction3_TESFactio
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_0_BGSTESFactionBindings {
 // src: PC_PDB_2019 0x1413ec980
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -1105,12 +1100,6 @@ template bool NativeFunction0<TESFaction, unsigned int>::StubHandler<unsigned in
 // @f4 0x1413eca40
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_Actor {
 // src: PC_PDB_2019 0x1413eca40
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

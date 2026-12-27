@@ -9,6 +9,7 @@
 // @f4 0x142652b00
 namespace ns_bnet_AccountQuickCreateFlow_dtor {
 extern void bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy(void*);
+extern void FUN_1426befa0(void*);
 struct JobStorage { virtual ~JobStorage(); __int64 field08; unsigned __int64 field10; };
 struct JobCollectionStorage { virtual ~JobCollectionStorage(); unsigned __int64 field020[32]; };
 struct OperationStorage { virtual ~OperationStorage(); unsigned __int64 field08, field10, field18, field20; };

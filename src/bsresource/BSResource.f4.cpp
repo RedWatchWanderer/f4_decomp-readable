@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <new>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x141b7d350
 namespace ns_BSResource_RegisterDBForExtension {
@@ -268,11 +269,6 @@ namespace BSResource {
 
 // @f4 0x141b7d750
 namespace ns_BSResource_ReplicateAt {
-class BSFixedString {
-public:
-    const char* QString() const;
-};
-
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {

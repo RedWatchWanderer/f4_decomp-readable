@@ -6628,9 +6628,6 @@ void BSTArray_EquipSlotData_BSTArrayHeapAllocator_ConstructItems_BGSEquipSlot(Sl
 
 // @f4 0x140609970
 namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems_char_TESRace {
-class BSFixedString {
-    const char* data;
-};
 extern BSFixedString* BSFixedString_ctor_char(BSFixedString*, const char*);
 
 template<class T, class Allocator>

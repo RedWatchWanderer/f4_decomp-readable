@@ -196,12 +196,6 @@ namespace ns_BGSAttackData_Compare {
 
 int memcmp_2(const void* first, const void* second, uint64_t count);
 
-class BSFixedString
-{
-public:
-    uint8_t unknown000[0x8];
-};
-
 class BGSEquipSlot
 {
 };

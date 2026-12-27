@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "shared/FormFactoryBase.h"
 #include "shared/SaveSource.h"
+#include "BSFixedString.h"
 
 // @f4 0x14048c2f0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -218,11 +219,6 @@ public:
   unsigned int iFormID;
   unsigned short sInGameFormFlags;
   unsigned char cFormType;
-};
-
-class BSFixedString {
-public:
-  void *pData;
 };
 
 class TESTexture {

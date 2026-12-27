@@ -2681,13 +2681,6 @@ inline MemoryManager& MemoryManager::GetSingleton() {
     return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    const char* pData;
-};
-
 enum IO_TASK_PRIORITY {
     IO_TASK_PRIORITY_CRITICAL,
     IO_TASK_PRIORITY_VERY_HIGH,

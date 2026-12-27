@@ -1,6 +1,7 @@
 // Functions of game/interface/PipboyLogData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140c1d900
 namespace ns_PipboyLogData_PopulateStatsVisitor_Visit {
@@ -23,14 +24,6 @@ inline void* AllocateFromHeap(size_t size)
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
 }
-
-class BSFixedString
-{
-public:
-	const char* QString() const;
-
-	void* pData;
-};
 
 class BSFixedStringCS
 {

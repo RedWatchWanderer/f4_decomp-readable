@@ -1889,11 +1889,6 @@ void TESObjectREFR::AddAnimSound(const BSFixedString& arSoundKey, const BSFixedS
 
 // @f4 0x14047e290
 namespace ns_TESObjectREFR_StartSavedAnimSounds {
-class BSFixedString {
-public:
-    const void* data;
-};
-
 class BSReadWriteLock {
 public:
     void LockForRead();

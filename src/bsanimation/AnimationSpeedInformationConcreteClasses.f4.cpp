@@ -4,6 +4,7 @@
 #include <new>
 #include <stdlib.h>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1416eecb0
 namespace ns_AnimationSpeedInformationConcreteClasses_InitSDM {
@@ -15,13 +16,6 @@ namespace ns_AnimationSpeedInformationConcreteClasses_InitSDM {
 struct BSStringPool
 {
     struct Entry;
-};
-
-// src: PDB 1.10.155 (member); a private stand-in: only the pool entry is read here
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;
 };
 
 // src: PDB 1.10.155 (namespace and function names)

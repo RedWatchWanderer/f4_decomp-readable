@@ -7,6 +7,7 @@
 #include <string.h>
 #include <math.h>
 #include <cmath>
+#include "BSFixedString.h"
 
 // @f4 0x141c12a70
 namespace ns_NiControllerSequence_IsEqual {
@@ -266,11 +267,6 @@ float NiControllerSequence_GetKeyTimeAtDivFreq(uint64_t arg1)
 
 // @f4 0x141c14c80
 namespace ns_NiControllerSequence_Update {
-class BSFixedString {
-public:
-    void* pData;
-};
-
 template <class T>
 class NiPointer {
 public:

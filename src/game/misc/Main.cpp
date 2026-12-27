@@ -19,6 +19,7 @@
 #include "shared/NodeQueue.h"
 #include "shared/PoolBlock.h"
 #include "shared/QueueNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x140d4aed0
 namespace ns_BSTArray_AddUninitialized_MainStatus {
@@ -1789,13 +1790,6 @@ template void BSTArray<BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrus
 
 // @f4 0x140d4cd60
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_DestructItems {
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    void* handle;
-};
-
 void BSFixedString_dtor(BSFixedString* item);
 
 class BSFixedStringArray {
@@ -1829,13 +1823,6 @@ void BSFixedStringArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_D
 
 // @f4 0x140d4cdb0
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_DestructItems {
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    void* handle;
-};
-
 void BSFixedString_dtor(BSFixedString* item);
 
 class BSFixedStringArray {

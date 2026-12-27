@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <type_traits>
 #include "shared/VirtualObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c6a790
 namespace ns_NiPSysBombModifier_CopyMembers {
@@ -227,20 +228,12 @@ uint64_t NiPSysBombModifier_SaveBinary(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141c6ab60
 namespace ns_NiPSysBombModifier_ctor_char {
-class BSFixedString;
 class NiAVObject;
 class NiPSysModifier;
 
 BSFixedString* BSFixedString_ctor_char(BSFixedString* str, const char* text);
 void BSFixedString_dtor(BSFixedString* str) throw();
 void NiPSysModifier_ctor_BSFixedString(NiPSysModifier* modifier, const BSFixedString& name, uint32_t order) throw();
-
-// The engine's interned string handle.
-class BSFixedString
-{
-public:
-    const char* data;
-};
 
 struct NiPoint3 {
     NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}

@@ -9484,6 +9484,10 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
+struct SettingLifetime {
+    ~SettingLifetime();   // Setting::~Setting
+};
+
 struct SettingInit : SettingLifetime {
     __forceinline SettingInit()
     {

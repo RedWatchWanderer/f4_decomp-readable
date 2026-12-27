@@ -9,51 +9,116 @@
 
 // @f4 0x141c55660
 namespace ns_NiBoolInterpController_CopyMembers {
-void NiSingleInterpController_CopyMembers();
-
-void NiBoolInterpController_CopyMembers(void)
+// src: PC_PDB_2019 0x141c1f7e0
+class NiSingleInterpController
 {
-    NiSingleInterpController_CopyMembers();
-    return;
+public:
+    void NiSingleInterpController_CopyMembers(NiSingleInterpController* pkDest, NiCloningProcess& kCloning);
+};
+
+class NiBoolInterpController : public NiSingleInterpController
+{
+public:
+    void NiSingleInterpController_CopyMembers(NiBoolInterpController* pkDest, NiCloningProcess& kCloning);
+};
+
+// src: PC_PDB_2019 0x141c55660
+void NiBoolInterpController::NiSingleInterpController_CopyMembers(NiBoolInterpController* pkDest, NiCloningProcess& kCloning)
+{
+    NiSingleInterpController::NiSingleInterpController_CopyMembers(pkDest, kCloning);
 }
 }   // namespace ns_NiBoolInterpController_CopyMembers
 
 // @f4 0x141c55670
 namespace ns_NiBoolInterpController_LoadBinary {
-void NiSingleInterpController_LoadBinary();
-
-void NiBoolInterpController_LoadBinary(void)
+// src: PC_PDB_2019 0x141c1f850
+class NiSingleInterpController
 {
-    NiSingleInterpController_LoadBinary();
-    return;
+public:
+    virtual void NiSingleInterpController_LoadBinary(NiStream& kStream);
+};
+
+class NiBoolInterpController : public NiSingleInterpController
+{
+public:
+    virtual void NiSingleInterpController_LoadBinary(NiStream& kStream) override;
+};
+
+// src: PC_PDB_2019 0x141c55670
+void NiBoolInterpController::NiSingleInterpController_LoadBinary(NiStream& kStream)
+{
+    NiSingleInterpController::NiSingleInterpController_LoadBinary(kStream);
 }
 }   // namespace ns_NiBoolInterpController_LoadBinary
 
 // @f4 0x141c55680
 namespace ns_NiBoolInterpController_LinkObject {
-void NiSingleInterpController_LinkObject();
-
-void NiBoolInterpController_LinkObject(void)
+// src: PC_PDB_2019 0x141c1f8b0
+class NiSingleInterpController
 {
-    NiSingleInterpController_LinkObject();
-    return;
+public:
+    virtual void NiSingleInterpController_LinkObject(NiStream& kStream);
+};
+
+class NiBoolInterpController : public NiSingleInterpController
+{
+public:
+    virtual void NiSingleInterpController_LinkObject(NiStream& kStream) override;
+};
+
+// src: PC_PDB_2019 0x141c55680
+void NiBoolInterpController::NiSingleInterpController_LinkObject(NiStream& kStream)
+{
+    NiSingleInterpController::NiSingleInterpController_LinkObject(kStream);
 }
 }   // namespace ns_NiBoolInterpController_LinkObject
 
 // @f4 0x141c55690
 namespace ns_NiBoolInterpController_RegisterStreamables {
-void NiSingleInterpController_RegisterStreamables();
-
-void NiBoolInterpController_RegisterStreamables(void)
+// src: PC_PDB_2019 0x141c1f8c0
+class NiSingleInterpController
 {
-    NiSingleInterpController_RegisterStreamables();
-    return;
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);
+};
+
+class NiBoolInterpController : public NiSingleInterpController
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream) override;
+};
+
+// src: PC_PDB_2019 0x141c55690
+bool NiBoolInterpController::RegisterStreamables(NiStream& kStream)
+{
+    return NiSingleInterpController::RegisterStreamables(kStream);
 }
 }   // namespace ns_NiBoolInterpController_RegisterStreamables
 
 // @f4 0x141c556a0
 namespace ns_NiBoolInterpController_SaveBinary {
+// src: PC_PDB_2019 0x141c1f910
+class NiSingleInterpController
+{
+public:
+    virtual void SaveBinary(NiStream& kStream);
+};
 
+class NiBoolInterpController : public NiSingleInterpController
+{
+public:
+    virtual void SaveBinary(NiStream& kStream) override;
+};
+
+// src: PC_PDB_2019 0x141c556a0
+void NiBoolInterpController::SaveBinary(NiStream& kStream)
+{
+    NiSingleInterpController::SaveBinary(kStream);
+}
+}   // namespace ns_NiBoolInterpController_SaveBinary
+
+// @f4 0x141c556b0
+namespace ns_NiBoolInterpController_IsEqual {
 // src: PC_PDB_2019 0x141c1f950
 class NiSingleInterpController
 {
@@ -67,24 +132,10 @@ public:
     virtual bool IsEqual(NiObject* pkObject) override;
 };
 
-// The symbol map labels the forwarding destination as SaveBinary.
-extern bool NiSingleInterpController_SaveBinary(NiSingleInterpController* controller, NiObject* pkObject);
-
-// src: PC_PDB_2019 0x141c556a0
+// src: PC_PDB_2019 0x141c556b0
 bool NiBoolInterpController::IsEqual(NiObject* pkObject)
 {
-    return NiSingleInterpController_SaveBinary(this, pkObject);
-}
-}   // namespace ns_NiBoolInterpController_SaveBinary
-
-// @f4 0x141c556b0
-namespace ns_NiBoolInterpController_IsEqual {
-void NiSingleInterpController_IsEqual();
-
-void NiBoolInterpController_IsEqual(void)
-{
-    NiSingleInterpController_IsEqual();
-    return;
+    return NiSingleInterpController::IsEqual(pkObject);
 }
 }   // namespace ns_NiBoolInterpController_IsEqual
 

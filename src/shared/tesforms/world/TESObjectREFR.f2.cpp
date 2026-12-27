@@ -260,15 +260,6 @@ class NiObjectGroup;
 class NiControllerManager;
 class NiCamera;
 
-// The engine's interned string handle.  src: PC_PDB_2019 (BSFixedString)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 0x141b41fe0
-    const char* QString() const;
-
-    void* pData;
-};
-
 // The root of the scene-graph classes.  src: RTTI (NiObject); virtual function names: modding community
 // src: PC_PDB_2019 (NiUpdateData)
 class NiUpdateData {
@@ -565,7 +556,6 @@ class BGSScene;
 class BGSSoundOutput;
 class BSAudio;
 class BSAudioManager;
-class BSFixedString;
 class BSISoundDescriptor;
 class BSSoundHandle;
 class DialogueItem;
@@ -654,10 +644,6 @@ struct SoundFormBase {
   char form[32];
 };
 struct SoundForm : SoundFormBase, BSISoundDescriptor {};
-class BSFixedString {
-public:
-  const char *data;
-};
 class BSSoundHandle {
 public:
   unsigned iSoundID;

@@ -20,6 +20,7 @@
 #include "shared/MatchContext.h"
 #include "shared/Member8_Object.h"
 #include "shared/PointerList.h"
+#include "BSFixedString.h"
 
 // @f4 0x14115e6c0
 namespace ns_CombatBehaviorMagic_lambda_3763db3e_ctor {
@@ -2220,11 +2221,6 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextMagic(void* result, 
 
 // @f4 0x141161b20
 namespace ns_CombatBehaviorTree_AddValueNodeT_unsigned_int_MagicSystem_CastingType {
-// BSFixedString // src: PDB 1.10.155
-struct BSFixedString {
-    char* pData;
-};
-
 // CombatBehaviorTreeNode base (8 bytes: vftable pointer) // src: PDB 1.10.155
 // The allocated block is 0x38 bytes: node at offset 0, then a second struct at offset 0x8
 // with vtable slot at +0x28 (offset 0x28 from node base = offset 0x20 from second struct)

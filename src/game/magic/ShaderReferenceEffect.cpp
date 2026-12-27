@@ -18,6 +18,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/SourceStruct.h"
+#include "BSFixedString.h"
 
 // @f4 0x140c7ff10
 namespace ns_ShaderReferenceEffect_lambda_3917b636_operator_call {
@@ -1370,16 +1371,6 @@ template <class T>
 class SRE1830_Pointer {
 public:
 	T* m_pObject;
-};
-
-// src: PDB 1.10.155
-class BSFixedString {
-public:
-	uint32_t QLength() const;
-	const char* QString() const;
-
-private:
-	const char* m_pData;
 };
 
 namespace {

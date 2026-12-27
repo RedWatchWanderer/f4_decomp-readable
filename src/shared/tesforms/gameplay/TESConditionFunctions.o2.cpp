@@ -27,6 +27,7 @@
 #include "shared/ReadWriteLock.h"
 #include "shared/RefStub.h"
 #include "shared/SearchValue.h"
+#include "BSFixedString.h"
 
 // @f4 0x1404da680
 namespace ns_TESConditionFunctions_lambda_151a48a7_operator_call {
@@ -2340,7 +2341,6 @@ unsigned int CheckIfItemIsEquippedFunctor_operator_call(Object* apThis, Arg1* ap
 
 // @f4 0x1404dd760
 namespace ns_FindAliasWithScript_operator_call {
-class BSFixedString;
 class MemoryManager;
 namespace BSScript {
 class Object;
@@ -2352,11 +2352,6 @@ public:
     unsigned int DecRef();
 };
 }
-class BSFixedString {
-public:
-    char const * QString() const;
-    unsigned int QLength() const;
-};
 class MemoryManager {
     friend int FindAliasWithScript_operator_call(int64_t a1,int64_t a2);
 public:

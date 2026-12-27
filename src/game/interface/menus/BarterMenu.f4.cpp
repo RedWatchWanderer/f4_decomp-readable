@@ -157,14 +157,6 @@ bool BarterMenuTentativeInventoryUIInterface::RemoveEntry(const BGSInventoryItem
 
 // @f4 0x140af9b70
 namespace ns_BarterMenu_ctor {
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    const char* QString() const;
-    const char* data;
-};
-
 // The names of the game's menus.  src: PC_PDB_2019 (namespace name)
 namespace InterfaceStrings {
     // src: PC_PDB_2019 (bound name)
@@ -767,16 +759,6 @@ public:
 
 }  // namespace GFx
 }  // namespace Scaleform
-
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    const char* QString() const;
-    unsigned int QLength() const;
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
-};
 
 // What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {

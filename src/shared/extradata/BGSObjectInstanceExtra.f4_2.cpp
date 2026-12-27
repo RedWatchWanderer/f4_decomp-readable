@@ -10,6 +10,7 @@
 #include "Actor.h"
 #include "Setting.h"
 #include <emmintrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x14003b5c0
 namespace ns_BGSObjectInstanceExtra_ctor_BGSMod {
@@ -659,11 +660,6 @@ public:
 };
 
 class BGSKeyword : public TESForm {};
-
-class BSFixedString {
-public:
-    const char* text;
-};
 
 struct NiPoint3 {
     NiPoint3() {}

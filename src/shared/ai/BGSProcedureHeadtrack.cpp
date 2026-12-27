@@ -18,6 +18,7 @@
 #include "shared/IProcedure.h"
 #include "shared/ManagedObject.h"
 #include "shared/PolymorphicObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x14000f410
 namespace ns_BGSProcedureHeadtrack_lambda_3917b636_operator_call {
@@ -3384,7 +3385,6 @@ namespace ns_BSTSingletonImplicit_QInstance_IProcedure {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class IProcedure;
-class BSFixedString { const char* m_data; };
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_IProcedure;
@@ -3698,16 +3698,14 @@ bool BSTFactoryManager_RegisterFactory_IProcedure(uint64_t* object, uint64_t sou
 namespace ns_BSTScatterTableBase_Rehash_IProcedure {
 // src: PC_PDB_2019 0x140012400
 
-class BSFixedString
-{
-public:
-    const char* data;  // +0x00
-};
-
 class IProcedure;
 
 template <class T>
 struct IBSTCreator
+{
+};
+
+struct BSTScatterTableDefaultKVStorage
 {
 };
 
@@ -3812,7 +3810,7 @@ void BSTScatterTableBase<Traits>::Rehash()
             if (pOldTable->next != nullptr)
             {
                 unsigned int hash;
-                BSCRC32::GenerateCRC(hash, (unsigned __int64)pOldTable->key.data, 0);
+                BSCRC32::GenerateCRC(hash, (unsigned __int64)pOldTable->key.pData, 0);
                 this->SetAt(m_pTable, hash, pOldTable);
             }
             ++pOldTable;

@@ -19,6 +19,7 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/Part.h"
 #include "shared/RegisteredObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a89ff0
 namespace ns_HUDQuickContainer_lambda_3917b636_operator_call {
@@ -311,13 +312,7 @@ public:
 
 }} // namespace Scaleform::GFx
 
-// ---- BSFixedString / BSFixedStringCS (private stand-ins)
-class BSFixedString {
-public:
-    const char* QString() const;
-    void* m_data;
-};
-
+// ---- BSFixedStringCS (private stand-in)
 class BSFixedStringCS {
 public:
     unsigned QLength() const;

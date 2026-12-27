@@ -3115,11 +3115,6 @@ namespace ns_AIProcess_High_lambda_2b9d4475_operator_call {
 // An animation-event sink: forward "*.something" events to the animation
 // system's sinks when the actor's graph manager is available.
 
-struct BSFixedString {
-    const char* QString() const;   // 0x141b41fe0
-    unsigned int QLength() const;  // 0x141b42170
-};
-
 extern BSFixedString FixedStrings_strAnimObjLoad;
 extern BSFixedString FixedStrings_strAnimObjDraw;
 

@@ -6983,14 +6983,6 @@ bool Owner::GameScript_mem_ObjectReference_GetAnimationVariableBool(int arg, Con
 
 // @f4 0x141406620
 namespace ns_GameScript_mem_ObjectReference_GetAnimationVariableInt {
-class BSFixedString
-{
-public:
-	const char* QString() const;
-
-	struct Entry* pData;
-};
-
 int FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
 
 class BSHandleRefObject
@@ -8640,11 +8632,6 @@ uint32_t BGSTESObjectREFRBindings_lambda_547439b2_operator_call(char* arg0, char
 
 // @f4 0x141408a30
 namespace ns_GameScript_mem_ObjectReference_HasSharedPowerGrid {
-struct BSFixedString
-{
-    void* entry; // +0x0
-};
-
 struct ICachedErrorMessage
 {
     void* vftable; // +0x0
@@ -10683,12 +10670,6 @@ struct RefrOrInventoryObj
     TESObjectREFR* pRef;
     TESObjectREFR* pContainer;
     unsigned short usUniqueID;
-};
-
-// src: PDB 1.10.155
-struct BSFixedString
-{
-    unsigned __int64 data;
 };
 
 // src: PDB 1.10.155

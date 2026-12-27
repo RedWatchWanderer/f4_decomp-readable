@@ -939,12 +939,6 @@ ScriptNativeFunction1_14144b610* ScriptNativeFunction1_14144b610::BSScript_Nativ
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESQuest_0_BGSTESQuestBindings {
 // src: PC_PDB_2019 0x14144be70
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -1469,12 +1463,6 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBaseAlias(Variable_14144bf
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_int {
 // src: PC_PDB_2019 0x14144c460
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -1926,12 +1914,6 @@ template bool NativeFunction1<TESQuest, bool, int>::StubHandler<bool, int, false
 // @f4 0x14144c530
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_bool_0_BGSTESQuestBindings_2 {
 // src: PC_PDB_2019 0x14144c530
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

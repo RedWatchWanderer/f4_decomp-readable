@@ -14,6 +14,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "BSFixedString.h"
 
 // @f4 0x140ad99d0
 namespace ns_HUDTargetHealthModel_lambda_3917b636_operator_call {
@@ -2755,13 +2756,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-// src: PDB 1.10.155 (class, member)
-class BSFixedString
-{
-private:
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (struct, members)
 struct HUDEnemyHealthDisplayData

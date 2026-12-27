@@ -1856,14 +1856,8 @@ int BuildABot_lambda_8f819832_operator_call(LambdaCtx* ctx, ModNode* node)
 
 // @f4 0x1409e9960
 namespace ns_BuildABot_lambda_f1e3f634_operator_call {
-class BSFixedString;
 class MemoryManager;
 uint64_t BuildABot_lambda_f1e3f634_operator_call(uint64_t *a1,int64_t *a2);
-class BSFixedString {
-public:
-    char const * QString() const;
-    unsigned int QLength() const;
-};
 class MemoryManager {
     friend uint64_t BuildABot_lambda_f1e3f634_operator_call(uint64_t *a1,int64_t *a2);
 public:
@@ -2090,11 +2084,6 @@ class BGSKeyword {
 public:
   enum KeywordType { KT_ATTACH_POINT = 2 };
   static BGSKeyword *GetTypedKeywordByIndex(KeywordType aeType, unsigned short aIndex);
-};
-
-class BSFixedString {
-public:
-  const char *pData;
 };
 
 namespace BuildABot {

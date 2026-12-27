@@ -53,15 +53,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    const char* QString() const;
-    BSFixedString& operator=(const BSFixedString& other);
-    const char* data;
-};
-
 // The colours of the HUD.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum HUDColorTypes {
     kNoColorMultiplier = 0,
@@ -3049,15 +3040,6 @@ public:
     HUDComponentBase(const Scaleform::GFx::Value& value, const char* name, const HUDModeInitParams& params);
 
     uint8_t padB0[0x48];
-};
-
-// The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // BSFixedString::QString  src: PC_PDB_2019 (bound name)
-    const char* QString() const;
-
-    void* data;
 };
 
 // Changes a display object's display info and writes it back when it goes out of scope.  src: PC_PDB_2019 (class

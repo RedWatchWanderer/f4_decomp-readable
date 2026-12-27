@@ -17,6 +17,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x1406e5060
 namespace ns_BGSProcedureHover_lambda_3763db3e_ctor {
@@ -718,13 +719,6 @@ class BGSSaveFormBuffer;
 class CustomActorPackageData;
 class PathingRequest;
 class BSTSmartPointerIntrusiveRefCount;
-
-// src: PC_PDB_2019 0x141b41fe0
-class BSFixedString
-{
-public:
-    const char* QString() const;
-};
 
 // src: RTTI
 class BGSSaveGameBuffer
