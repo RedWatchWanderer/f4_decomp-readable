@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141ba0000_1_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <math.h>
@@ -8,15 +9,6 @@
 
 // @f4 0x141ba1910
 namespace f4m_141ba1910 {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &other) {
-    x = other.x;
-    y = other.y;
-    z = other.z;
-    return *this;
-  }
-};
 struct __declspec(align(16)) NiRow {
   float x, y, z, w;
   void Set(float newX, float newY, float newZ, float newW) {

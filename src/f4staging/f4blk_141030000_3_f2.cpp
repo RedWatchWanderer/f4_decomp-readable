@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141030000_3_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <math.h>
@@ -9,11 +10,6 @@
 namespace f4m_1410334c0 {
 class ScrapHeap;
 class TESForm;
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-};
 
 class BGSWorldLocation {
 public:

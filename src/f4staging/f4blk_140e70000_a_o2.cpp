@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e70000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "TESObjectREFR.h"
 #include <intrin.h>
@@ -9,13 +10,6 @@
 namespace f4m_140e7a360 {
 // src: PC_PDB_2019 0x140e7a360  AIProcess::LoadCharController (Game/AI/AIProcess_MiddleHigh.cpp)
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
-};
 class CCVec4 {  // src: reasoned (stand-in for hkVector4f)
 public:
     __m128 m_quad;

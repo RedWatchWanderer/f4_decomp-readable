@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141d00000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include <new>
 #include <xmmintrin.h>
@@ -75,12 +76,6 @@ bool FUN_141d01100(void* apArg)
 
 // @f4 0x141d01160
 namespace f4m_141d01160 {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-};
-
 class NiBound {
     NiPoint3 m_kCenter;
     union { float m_fRadius; int m_iRadiusAsInt; };

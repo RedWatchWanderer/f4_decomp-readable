@@ -1,25 +1,12 @@
 // src/f4staging/f4blk_141c20000_6_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <float.h>
 #include <math.h>
 
 // @f4 0x141c26390
 namespace f4m_141c26390 {
-// src: PC_PDB_2019 (class names)
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-    NiPoint3& operator=(const NiPoint3& kPt)
-    {
-        x = kPt.x;
-        y = kPt.y;
-        z = kPt.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 class NiMatrix3 {
 public:
     float m_pEntry[3][4];

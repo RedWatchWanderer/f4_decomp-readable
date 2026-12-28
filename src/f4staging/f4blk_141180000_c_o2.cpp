@@ -171,7 +171,6 @@ class CombatBehaviorContextAction : public CombatBehaviorContextChild<Context, C
 };
 
 class CombatPath;
-struct NiPoint3 { float fX; float fY; float fZ; };
 template <class T> class NiPointer { public: T* m_pObject; };
 
 class CombatBehaviorMaintainOptimalRange : public CombatBehaviorContextAction<CombatBehaviorContextRangedMovement>

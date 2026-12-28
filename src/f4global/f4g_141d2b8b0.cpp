@@ -2,6 +2,7 @@
 // src: PDB 1.10.155 (class, member, method and local names, layouts; PrepareSkinningData, ReleaseSkinningData and
 // their parameters)
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 
 // The game is a release build: its units were compiled with NDEBUG, so the SDK's inline asserts are not in its code.
@@ -14,14 +15,6 @@
 #include <DirectXPackedVector.h>
 
 // Private stand-ins until include/ has the types.
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (members)
 class NiTransform

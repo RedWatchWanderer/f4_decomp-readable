@@ -357,12 +357,6 @@ void TESObjectLAND::GetVertex(int aiblock, int index, NiPoint3& vert) const
 
 // @f4 0x1403a6f20
 namespace f4m_1403a6f20 {
-class NiPoint3 {
-public:
-    float x, y, z;
-    void Unitize();
-};
-
 struct NormalTriplet {
     int8_t x, y, z;
 };

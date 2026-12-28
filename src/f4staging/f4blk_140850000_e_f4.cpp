@@ -8,12 +8,6 @@
 // @f4 0x14085eb20
 namespace f4m_14085eb20 {
 class CombatNavmeshSearch; class CombatPathBuilder; class CombatNavmeshSearchNode; class BSFastNavmeshEdgeHandle;
-class NiPoint3 {
-public:
-    float x,y,z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
 struct NiPoint2 { float x,y; };
 template<class T> struct RequestPointer { T* pObject; };
 void FUN_141b10fd0(BSTArrayHeapAllocator*);

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141000000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 
 // @f4 0x141003080
@@ -733,17 +734,6 @@ public:
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
-};
-
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& kPoint) : x(kPoint.x), y(kPoint.y), z(kPoint.z) {}
-
-    float x;
-    float y;
-    float z;
 };
 
 class BSNavmesh;

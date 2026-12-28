@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141190000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
@@ -377,16 +378,6 @@ uint32_t PointerArray::FUN_141190710(void* item)
 // @f4 0x141190770
 namespace f4m_141190770 {
 // src: PC_PDB_2019 0x141190770
-
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& aSrc) : x(aSrc.x), y(aSrc.y), z(aSrc.z) {}
-
-    float x;    // 0x00
-    float y;    // 0x04
-    float z;    // 0x08
-};
 
 template <class T, class U>
 struct BSTTuple
@@ -1034,13 +1025,6 @@ Iter_141190f50 Arr_141190f50::FUN_141190f50() {
 // @f4 0x141190fa0
 namespace f4m_141190fa0 {
 // src: PC_PDB_2019 0x141190fa0
-
-class NiPoint3 {
-public:
-	float x;
-	float y;
-	float z;
-};
 
 template <class T1, class T2>
 struct BSTTuple {

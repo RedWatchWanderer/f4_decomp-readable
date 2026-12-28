@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -137,14 +138,6 @@ class TESBoundObject;
 class LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {

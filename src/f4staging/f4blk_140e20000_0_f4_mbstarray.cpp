@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
@@ -221,12 +222,6 @@ class AIProcess
 {
 public:
     void ClearEquippedItem(Actor* apActor, TESForm* apItem, const BGSEquipSlot* apSlot);
-};
-
-class NiPoint3
-{
-public:
-    float x, y, z;
 };
 
 class TESObjectREFR : public TESForm

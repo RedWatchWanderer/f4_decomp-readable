@@ -10,6 +10,7 @@
 // weapon's form and equip index, primed with the weapon's fire time and at least the minimum
 // range the item allows, and updated at once when its update timer has run out.
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 
@@ -427,15 +428,6 @@ class CombatRange
 public:
     float fMinRange;
     float fMaxRange;
-};
-
-// src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
 };
 
 class NiAVObject;

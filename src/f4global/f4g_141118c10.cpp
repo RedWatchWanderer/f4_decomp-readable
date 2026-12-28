@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -422,14 +423,6 @@ class CombatAimControllerBase : public NiRefObject
 {
 };
 
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 class TESObjectREFR;
 

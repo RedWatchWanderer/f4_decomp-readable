@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
 
@@ -87,7 +88,6 @@ public:
     T* m_pObject;
 };
 
-class NiPoint3 { public: float x, y, z; };
 class __declspec(align(16)) NiPoint4 { public: float x, y, z, w; };
 class NiMatrix3
 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c70000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <intrin.h>
@@ -586,12 +587,6 @@ bool FUN_140c7c700(const ReferenceEffect*)
 // @f4 0x140c7c710
 namespace f4m_140c7c710 {
 // src: PC_PDB_2019 0x140c7c710
-class NiPoint3
-{
-public:
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& p) { x = p.x; y = p.y; z = p.z; return *this; }
-};
 
 extern const float DAT_142c4b1a0; // 0.5f
 

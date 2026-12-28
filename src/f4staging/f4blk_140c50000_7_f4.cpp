@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c50000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -39,14 +40,6 @@ enum Delivery { kDeliveryCloak = 5 };
 }
 class Actor;
 
-struct NiPoint3 {
-  float x, y, z;
-  void operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-  }
-};
 extern NiPoint3 DAT_145c08da0;
 extern float DAT_142d2dc28;
 extern float DAT_143786758;

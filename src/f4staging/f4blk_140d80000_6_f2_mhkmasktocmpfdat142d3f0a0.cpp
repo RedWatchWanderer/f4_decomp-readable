@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define HK_MASKTOCMP_F DAT_142d3f0a0
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
 extern "C" __declspec(align(16)) const int DAT_142d3f0a0[64];
 
@@ -10,11 +11,6 @@ extern "C" __declspec(align(16)) const int DAT_142d3f0a0[64];
 namespace f4m_140d866a0 {
 #define HK_MASKTOCMP_F DAT_142d3f0a0
 
-
-class NiPoint3 {
-public:
-    float x, y, z;
-};
 
 extern "C" const float DAT_143792610;
 

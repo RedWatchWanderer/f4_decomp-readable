@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142560000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <new>
@@ -87,16 +88,6 @@ struct Unknown142566140Functor {
 // src: f4decomp_symbols.json (BSTArrayBase::BSTArrayBase, BSTArrayBase::InitialReserve)
 void FUN_141b10d00(BSTArrayBase* base) throw();
 bool FUN_141b10d50(BSTArrayBase* base, Unknown142566140Functor& functor, uint32_t count, uint32_t itemSize);
-
-// A point in 3D.  src: PC_PDB_2019 NiPoint3
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& aCopy) : x(aCopy.x), y(aCopy.y), z(aCopy.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // A BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120> >.  src: PC_PDB_2019 BSTArray<NiPoint3,BSTSmallArrayHeapAllocator<120> >
 class Unknown142566140Array {

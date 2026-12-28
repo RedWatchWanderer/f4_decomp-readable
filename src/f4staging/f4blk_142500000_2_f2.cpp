@@ -9,7 +9,6 @@
 namespace f4m_142502ca0 {
 extern float DAT_142c49dd8,DAT_142c49ddc,DAT_142c54430,DAT_1438a5db0,DAT_1438a5d70;
 extern unsigned char DAT_1465948e0;
-class NiPoint3 { public: float x,y,z; float GetZAngleFromVector() const; };
 struct IMovementState { bool CanStrafe() const; bool CanMoveBackwards() const; };
 class BSPathingFaceTarget { public: char target[28]; void ComputeTargetAngle(const IMovementState&,NiPoint3&) const; bool HasFaceTarget() const; };
 class MovementPlannerAgent { public: virtual ~MovementPlannerAgent(); void* controller; IMovementState* state; void* path; };

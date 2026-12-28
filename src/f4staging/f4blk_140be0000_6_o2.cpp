@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140be0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include <memory>
 #include <windows.h>
@@ -915,18 +916,6 @@ extern __declspec(align(16)) const __m128 DAT_145a68fd0;
 extern __declspec(align(16)) const __m128 DAT_142c49380;
 extern float DAT_145a68f88;
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3& operator=(const NiPoint3& p) {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-};
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {
     NiPoint3A() {}
     hkVector4f ToHavok() const {

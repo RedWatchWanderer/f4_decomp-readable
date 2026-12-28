@@ -1,20 +1,12 @@
 // src/f4staging/f4blk_142500000_8_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 
 // @f4 0x142508810
 namespace f4m_142508810 {
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    float GetZAngleFromVector() const;
-
-    float x, y, z;
-};
-
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:
     explicit NiPoint3A(const NiPoint3& point) : NiPoint3(point) {}
@@ -176,15 +168,6 @@ extern float DAT_1438487e8;
 struct PathFollowerStateUpdateData {
     uint8_t unk_00[0x18];
     float angle;  // +0x18
-};
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    float GetZAngleFromVector() const;
 };
 
 // The engine's aligned point sits at a 16-byte boundary.

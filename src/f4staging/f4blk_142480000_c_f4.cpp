@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142480000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <emmintrin.h>
@@ -324,22 +325,6 @@ namespace f4m_14248ce70 {
 
 struct BSNavmesh;
 struct BSNavmeshTriangle;
-
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(NiPoint3 const& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 class BSTSmartPointerIntrusiveRefCount {};
 

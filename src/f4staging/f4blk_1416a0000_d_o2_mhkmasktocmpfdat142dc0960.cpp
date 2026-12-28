@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define HK_MASKTOCMP_F DAT_142dc0960
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 extern "C" __declspec(align(16)) const int HK_MASKTOCMP_F[16 * 4];
@@ -36,12 +37,6 @@ public:
     ConstIterator end() const {
         return this->size ? static_cast<const T*>(this->data) + this->size : nullptr;
     }
-};
-
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
 };
 
 struct NiQuaternion {

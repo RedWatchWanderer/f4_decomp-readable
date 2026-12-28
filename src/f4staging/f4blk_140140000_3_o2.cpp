@@ -423,14 +423,6 @@ public:
         return *this;
     }
 };
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& rhs) {
-        x = rhs.x; y = rhs.y; z = rhs.z;
-        return *this;
-    }
-};
 class __declspec(align(16)) NiTransform {
 public:
     NiPoint4 m_Rotate[3];
