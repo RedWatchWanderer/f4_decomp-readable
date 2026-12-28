@@ -28,10 +28,11 @@ def body(image, x):
 
 
 def whole(ins):
-    """Whether every way to a return sets all of eax. Ways that end in a call or a jump out are passed over, but there has to be another."""
+    """Whether every way to a return sets all of eax. A result that comes from a call or a jump out may be more than eax, so that does not count."""
     at = {i.address: k for k, i in enumerate(ins)}; before = collections.defaultdict(list); ends = []; found = False
     for k, i in enumerate(ins):
         if i.group(C.CS_GRP_RET): ends.append(k); continue
+        if i.id == X.X86_INS_JMP and not (i.operands[0].type == X.X86_OP_IMM and i.operands[0].imm in at): return False
         jump = i.group(C.CS_GRP_JUMP); to = i.operands[0].imm if jump and i.operands[0].type == X.X86_OP_IMM else None
         if to in at: before[at[to]].append(k)
         if i.id not in (X.X86_INS_JMP, X.X86_INS_INT3): before[k + 1].append(k)
@@ -41,9 +42,7 @@ def whole(ins):
         while todo:
             if todo[-1] in seen: todo.pop(); continue
             k, low = todo.pop(); seen.add((k, low)); i = ins[k]
-            if i.group(C.CS_GRP_CALL):
-                if low: return False
-                continue
+            if i.group(C.CS_GRP_CALL): return False
             n = max([RAX.get(r, 0) for r in i.regs_access()[1]], default=0)
             if n >= 4: found = True; continue
             if not before[k]: return False

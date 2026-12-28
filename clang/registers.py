@@ -84,7 +84,13 @@ def function(at, code):
             sp = st.get(R.RSP); held = {p: st.get(r) for r, p in PLACE.items()}
             if sp and sp[0] == 'sp':
                 for k in range(8): held[str(4 + k)] = value(('sp', sp[1] + (0x28 if jump else 0x20) + 8 * k), 8) if jump else st.get(('sp', sp[1] + 0x20 + 8 * k))
+            if to is None and (d := slot(ins[ip])) is not None: held['slot'] = ('slot', d)
             sites[ip] = (to, held)
+
+        def slot(i):   # the place in its table of what a call through one leads to
+            if i.op0_kind == K.MEMORY: return None if i.memory_base in (R.RIP, R.NONE) or i.memory_index or i.segment_prefix else signed(i.memory_displacement)
+            v = st.get(i.op0_register) if i.op0_kind == K.REGISTER else None
+            return split(v[1])[1] if v and v[0] == 'load' and v[2] == 8 and split(v[1])[0][0] != 'at' else None
 
         while ip in ins:
             i = ins[ip]; m = i.mnemonic; kind = i.flow_control; uses = info.info(i).used_registers(); same = i.op_count >= 2 and i.op0_kind == i.op1_kind == K.REGISTER and i.op0_register == i.op1_register

@@ -31,6 +31,22 @@ class ArgumentRepair(unittest.TestCase):
         self.assertRegex(fixed, r"define i64 @own")
         self.assertRegex(fixed, r"zext i1 %value to i64\n  ret i64")
 
+    def test_call_through_a_table_gets_its_argument(self):
+        unit = {"functions": [{"address": "1", "symbol": "own"}], "symbols": {}}
+        ir = """define i32 @own(ptr %this) {
+  %vtable = load ptr, ptr %this, align 8
+  %vfn = getelementptr inbounds ptr, ptr %vtable, i64 4
+  %f = load ptr, ptr %vfn, align 8
+  %r = call i32 %f(ptr %this)
+  ret i32 %r
+}"""
+        facts = {"needs": {}, "calls": {}, "results": {}, "tables": {"1": {"32": {"1": ["load", ["add", ["in", "0"], 96], 4]}}}}
+        fixed = calls.fix(ir, unit, facts)
+        self.assertRegex(fixed, r"call i32 %f\(ptr %this, i64 %f4v\d+\)")
+        self.assertIn("load i32, ptr", fixed)
+        facts["tables"]["1"] = {"40": {"1": ["const", 7]}, "48": {"1": ["const", 7]}}   # other places: nothing to do
+        self.assertIn("call i32 %f(ptr %this)", calls.fix(ir, unit, facts))
+
 
 if __name__ == "__main__":
     unittest.main()

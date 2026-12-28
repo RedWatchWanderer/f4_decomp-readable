@@ -379,10 +379,12 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('--target', choices=('windows', 'linux'), default='windows'); a.add_argument('--clang', default=CLANG); a.add_argument('--only'); a.add_argument('--sample', type=int); a.add_argument('--list', metavar='FILE', help='only the source files named in this file, one a line'); a.add_argument('--again', metavar='REPORT', help='only the files that had failures in this earlier report')
     a.add_argument('--jobs', type=int, default=os.cpu_count() or 4); a.add_argument('--out'); a.add_argument('--source', default=str(ROOT)); a.add_argument('--report', default='clang.json')
-    a.add_argument('--registers', default=str(ROOT / 'clang/registers.json'), help=argparse.SUPPRESS); a = a.parse_args(); import calls; told = {}; facts = json.loads(Path(a.registers).read_text()) if a.target == 'windows' and Path(a.registers).exists() else {}
+    a.add_argument('--registers', default=str(ROOT / 'clang/registers.json'), help=argparse.SUPPRESS); a.add_argument('--tables', default=str(ROOT / 'clang/tables.json'), help=argparse.SUPPRESS); a = a.parse_args(); import calls; told = {}; facts = json.loads(Path(a.registers).read_text()) if a.target == 'windows' and Path(a.registers).exists() else {}
     if a.target == 'windows' and (ROOT / 'clang/wide.json').exists():   # wide.py: functions whose narrow result has to fill the register
         for source, own in json.loads((ROOT / 'clang/wide.json').read_text()).items():
             for x in own: facts.setdefault(source, dict(needs={}, calls={}, results={}))['results'].setdefault(x, ['ret', 4, None])
+    if a.target == 'windows' and Path(a.tables).exists():   # tables.py: arguments of calls through tables
+        for source, own in json.loads(Path(a.tables).read_text()).items(): facts.setdefault(source, dict(needs={}, calls={}, results={}))['tables'] = own
     shapes = json.loads((ROOT / 'clang/layouts.json').read_text()) if (ROOT / 'clang/layouts.json').exists() else {}
     import msvc; root = Path(a.source).resolve(); var, folder, _, sdk = msvc.COMPILERS['vs2012']; native = a.target == 'linux'; system = []
     ahead = {n for p in (root / 'include').rglob('*') if p.is_file() for n in FORWARD.findall(p.read_bytes().decode('latin-1'))} if native else set()

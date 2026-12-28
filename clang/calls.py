@@ -5,7 +5,8 @@ constant, a value loaded from memory, or the result of an earlier call. The call
 whose result can't be given is itself called f4bad$NAME: a linker must leave those out (f4_decomp_exe keeps the game's code there)."""
 import collections, re
 
-NAME = r'(?:"(?:[^"\\]|\\.)*"|[-\w$.]+)'; CALL = re.compile(r'^(\s*(?:%s = )?)((?:tail |notail |musttail )?)(call|invoke) (.*?)@(%s)\(' % ('%' + NAME, NAME)); DEFINE = re.compile(r'^define (.*?)@(%s)\(' % NAME)
+NAME = r'(?:"(?:[^"\\]|\\.)*"|[-\w$.]+)'; CALL = re.compile(r'^(\s*(?:%s = )?)((?:tail |notail |musttail )?)(call|invoke) (.*?)@(%s)\(' % ('%' + NAME, NAME)); THROUGH = re.compile(r'^(\s*(?:%s = )?)((?:tail |notail |musttail )?)(call|invoke) ([^@]*?)(%s)\(' % ('%' + NAME, '%' + NAME))
+ENTRY = re.compile(r'^\s*(%s) = (?:load ptr, ptr (%s)|getelementptr (?:inbounds )?(?:nuw )?(ptr|i8), ptr (%s), i64 (\d+))(?=,|$)' % (('%' + NAME,) * 3)); DEFINE = re.compile(r'^define (.*?)@(%s)\(' % NAME)
 RENAMED = re.compile(r'(?:__\d+)+(?=@|$)'); ATTRIBUTE = re.compile(r'"[^"]*"(?:="[^"]*")?|\w+\([^()]*(?:\([^()]*\)[^()]*)*\)|align \d+')
 
 
@@ -122,18 +123,46 @@ def function(lines, at, facts, names, told):
             args[k] = ('double ' if f and k < 4 else 'i64 ') + x
         return args if changed else None
 
-    body = []; calls = []
+    body = []; calls = []; mended = False; tables = facts.get('tables', {}).get(at) if at else None; entries = {}
+    if tables:   # tables.py: what the original has in the registers at calls through a table
+        for x in lines[1:]:
+            if d := ENTRY.match(x): entries[d.group(1)] = d.groups()[1:]
+        through = [c.group(5) for x in lines[1:] if (c := THROUGH.match(x))]
+
+    def place(callee):
+        """The place in its table, in bytes, of what is called"""
+        d = entries.get(callee); g = entries.get(d[0]) if d and d[0] else None
+        if g and g[1]: return str(int(g[3]) * (8 if g[1] == 'ptr' else 1))
+        return next(iter(tables)) if len(through) == len(tables) == 1 else None
+
+    def state(): return dict(extra), dict(new), dict(wide), dict(slots), list(entry), set(incoming.done)
+
+    def back(saved):
+        for x, y in zip((extra, new, wide, slots), saved): x.clear(); x.update(y)
+        entry[:] = saved[4]; incoming.done = saved[5]
     for line in lines[1:]:
         c = CALL.match(line) if '@' in line else None
+        if tables and not c and (c := THROUGH.match(line)):
+            row = tables.get(place(c.group(5)), {}); e = close(line, c.end()); args = pieces(line[c.end():e])
+            if not c.group(4).rstrip().endswith(')') and '...' not in args:
+                for p, v in sorted(row.items()):   # each by itself: one that can't be had does not matter to the others
+                    k = int(p.rstrip('f'))
+                    if k < len(args): continue
+                    own = int(v[1].rstrip('f')) if v[0] == 'in' else len(params); saved = state(); out = []
+                    try: more = arguments(args, {p: 4 if own < len(params) and 0 < kinds[own] <= 32 else 8}, {p: v}, out)
+                    except Bad: back(saved); continue
+                    args = more; body += out; mended = True; told('table', at, place(c.group(5)))
+                line = '%s%s%s %s%s(%s%s' % (c.group(1), c.group(2).replace('musttail', 'tail'), c.group(3), c.group(4), c.group(5), ', '.join(args), line[e:])
+            body.append(line); continue
         if not c or c.group(5).startswith('llvm.') or ' asm ' in c.group(4): body.append(line); continue
         e = close(line, c.end()); to = names.get(bare(c.group(5))) or []; body.append(None); calls.append((len(body) - 1, line, c, e, to))
     for i, line, c, e, to in calls:   # the arguments
         need = next((facts['needs'][t] for t in to if t in facts['needs']), None); out = []; args = pieces(line[c.end():e]); t = next((t for t in to if t in rows), to[0] if to else None); body[i] = [out, line, c, e, args, t, None]
         if not need or '...' in args or c.group(4).rstrip().endswith(')'): continue
-        saved = dict(extra), dict(new), dict(wide), dict(slots), list(entry), set(incoming.done)
+        saved = state()
         try: body[i][6] = arguments(args, need, rows.get(t) if at else None, out)
         except Bad as x:
-            out.clear(); body[i][6] = x; new.clear(); extra.clear(); wide.clear(); slots.clear(); extra.update(saved[0]); new.update(saved[1]); wide.update(saved[2]); slots.update(saved[3]); entry[:] = saved[4]; incoming.done = saved[5]
+            out.clear(); body[i][6] = x; back(saved)
         if body[i][6] is not None: told('call', at, t)
         if isinstance(body[i][6], Bad): told('bad', at, '%s: %s %s' % (body[i][6], t, [(p, n, (rows.get(t) or {}).get(p)) for p, n in need.items()]))
     want = facts['results'].get(at) if at else None; mine = result(m.group(1)); gives = None; wrong = None   # the function's own result
@@ -147,7 +176,7 @@ def function(lines, at, facts, names, told):
     if gives and gives[2] and len(gives[2]) > 1:   # the last call counts, whichever it was
         first = gives[1][0]
         for s in gives[2]: slots[s, gives[0] == 'double'] = first
-    done = set(); out = [head]; changed = bool(gives)
+    done = set(); out = [head]; changed = bool(gives) or mended
     for x in body:
         if not isinstance(x, list): out.append(x); continue
         before, line, c, e, args, t, fixed = x; callee = c.group(5); plain = callee.strip('"'); tail = line[e:]; start = c.group(1); returns = c.group(4); keep = [(s, f) for (s, f) in slots if t == s]; after = []
@@ -198,7 +227,7 @@ def function(lines, at, facts, names, told):
 
 
 def fix(ir, unit, facts, told=lambda *x: None):
-    """The code of one file with its calls mended. facts: this file's part of registers.json. told(what, function, called) hears about every place that needed it."""
+    """The code of one file with its calls mended. facts: this file's part of registers.json, and of tables.json as 'tables'. told(what, function, called) hears about every place that needed it."""
     names = {k: ([v] if isinstance(v, str) else v) for k, v in unit['symbols'].items()}; names.update({f['symbol']: [f['address']] for f in unit['functions']}); own = {f['symbol']: f['address'] for f in unit['functions']}
     lines = ir.split('\n'); out = []; declare = {}; i = 0; moved = set()
     while i < len(lines):
