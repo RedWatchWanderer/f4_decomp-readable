@@ -1,6 +1,8 @@
 // Functions of shared/tesforms/world/TESObjectCELL in the original source (src: PDB 1.10.155).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "NiPoint3.h"
 #include <float.h>
 #include <math.h>
@@ -1552,20 +1554,7 @@ struct AnimatedRefJobData
     unsigned char bAllowTransformUpdates;
 };
 
-// src: PDB 1.10.155 - NiTransform (rotation matrix, translation, scale).
-struct NiTransform
-{
-    float m_Rotate[12];
-    float m_Translate[3];
-    float m_fScale;
-};
 
-// src: PDB 1.10.155 - NiBound.
-struct NiBound
-{
-    float m_Center[3];
-    float m_fRadius;
-};
 
 // src: PDB 1.10.155 - NiTFlags<unsigned __int64, NiAVObject>.
 struct NiTFlags

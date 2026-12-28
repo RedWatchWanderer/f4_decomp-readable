@@ -1,5 +1,6 @@
 // Functions of bshavok/BSConnectPoint in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include <math.h>
 #include "MemoryManager.h"
 #include "NiPoint3.h"
@@ -94,12 +95,6 @@ public:
     float z;
 };
 
-class NiBound
-{
-public:
-    NiPoint3 center;      // name is a guess
-    float fRadius;        // name is a guess
-};
 
 class NiCamera;
 

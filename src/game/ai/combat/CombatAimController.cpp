@@ -2106,10 +2106,6 @@ struct NiPoint3
     float x, y, z;
 };
 
-struct NiPoint2
-{
-    float x, y;
-};
 
 struct CombatRange
 {
@@ -2572,7 +2568,6 @@ class AITimeStamp {
 public:
     void SaveGame(BGSSaveGameBuffer *) const;
 };
-struct NiPoint2 { float x, y; };
 class NiAVObject;
 class CombatAimController {
 public:
@@ -8953,12 +8948,6 @@ unsigned int CombatState_QTargetSuspected(UnkObject* self) {
 
 // @f4 0x140ff92f0
 namespace ns_BGSSaveGameBuffer_SaveData_NiPoint2 {
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 // src: PC_PDB_2019 0x140ff92f0
 class BGSSaveGameBuffer

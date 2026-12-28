@@ -167,20 +167,23 @@ namespace ns_NiPSysDragFieldModifier_LinkObject {
 // src: PC_PDB_2019 0x141c6e260
 class NiStream;
 
-class NiPSysDragFieldModifier
+// src: PC_PDB_2019 0x141c80410
+class NiPSysFieldModifier
 {
 public:
-    virtual bool RegisterStreamables(NiStream& kStream);
+    virtual void LinkObject(NiStream& kStream);
 };
 
-// The destination is labeled NiPSysFieldModifier::LinkObject, whose declared
-// return type conflicts with the registration override.
-extern "C" bool NiPSysFieldModifier_LinkObject(NiPSysDragFieldModifier* modifier, NiStream& kStream);
+class NiPSysDragFieldModifier : public NiPSysFieldModifier
+{
+public:
+    virtual void LinkObject(NiStream& kStream) override;
+};
 
 // src: PC_PDB_2019 0x141c6e260
-bool NiPSysDragFieldModifier::RegisterStreamables(NiStream& kStream)
+void NiPSysDragFieldModifier::LinkObject(NiStream& kStream)
 {
-    return NiPSysFieldModifier_LinkObject(this, kStream);
+    NiPSysFieldModifier::LinkObject(kStream);
 }
 }   // namespace ns_NiPSysDragFieldModifier_LinkObject
 

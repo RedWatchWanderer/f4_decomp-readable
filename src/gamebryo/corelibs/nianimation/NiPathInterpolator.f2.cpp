@@ -1,6 +1,8 @@
 // Functions of gamebryo/corelibs/nianimation/NiPathInterpolator in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiRefObject.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <float.h>
@@ -15,13 +17,6 @@ namespace ns_NiPathInterpolator_IsEqual {
 // path and percentage data objects, the cached partial-length table, the length
 // and curve parameters and the state flags must all agree.
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    unsigned int m_uiRefCount;      // 0x08
-    unsigned int m_uiUnk0C;         // 0x0c
-};
 
 template <class T>
 class NiPointer
@@ -156,9 +151,6 @@ struct NiPoint3 {
   bool operator==(const NiPoint3 &p) const {
     return x == p.x && y == p.y && z == p.z;
   }
-};
-struct __declspec(align(16)) NiMatrix3 {
-  float entry[3][4];
 };
 struct NiQuaternion {
   float w, x, y, z;

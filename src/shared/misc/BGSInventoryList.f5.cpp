@@ -1,5 +1,6 @@
 // Functions of shared/misc/BGSInventoryList in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -200,10 +201,6 @@ public:
     const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(data)[auiIndex]; }
 };
 
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event> {
 protected:

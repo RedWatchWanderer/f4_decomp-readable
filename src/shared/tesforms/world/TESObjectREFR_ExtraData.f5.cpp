@@ -1,5 +1,10 @@
 // Functions of shared/tesforms/world/TESObjectREFR_ExtraData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
@@ -13,18 +18,6 @@
 
 // @f4 0x14047d4e0
 namespace ns_TESObjectREFR_MakeReceiver {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -356,11 +349,6 @@ public:
     bool bNotifying;                                    // +50 guess
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class BSHandleRefObject : public NiRefObject
 {
@@ -372,17 +360,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -588,13 +566,6 @@ public:
     unsigned char* pPresenceBits;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -611,10 +582,6 @@ struct BSAutoLockWriteLockPolicy {
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> ReadGuard;
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> WriteGuard;
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
@@ -673,18 +640,6 @@ bool TESObjectREFR::SetReceiverActive(bool abActive)
 
 // @f4 0x14047d9f0
 namespace ns_TESObjectREFR_SetReceiverFrequency {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -903,18 +858,6 @@ bool TESObjectREFR::SetReceiverFrequency(float afFrequency)
 
 // @f4 0x14047dcd0
 namespace ns_TESObjectREFR_SetReceiverVolume {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock

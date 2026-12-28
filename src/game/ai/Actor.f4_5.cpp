@@ -1,6 +1,12 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BSExtraData.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BaseFormComponent.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -120,15 +126,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 class TESObjectREFR
     : public TESForm
@@ -411,10 +409,6 @@ private:
     T* m_pObject;
 };
 
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -474,15 +468,6 @@ public:
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiOwningThread;   // name is a guess
-    long iLockCount;           // name is a guess
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -491,14 +476,6 @@ struct BSAutoLockReadLockPolicy
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 class Actor;
 
@@ -649,11 +626,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -699,14 +671,6 @@ public:
     bool bPredestroyed;
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 
 class ActorState
 {
@@ -863,16 +827,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock

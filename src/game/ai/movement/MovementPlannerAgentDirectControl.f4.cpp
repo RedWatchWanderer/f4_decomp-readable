@@ -1,6 +1,7 @@
 // Functions of game/ai/movement/MovementPlannerAgentDirectControl in the original source (src: PDB 1.10.155).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include <float.h>
 #include <xmmintrin.h>
@@ -124,15 +125,6 @@ public:
     float fPad;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

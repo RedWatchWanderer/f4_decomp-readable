@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/world/TESWeather in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include <stdint.h>
@@ -16,6 +17,7 @@
 #include "shared/IFormFactory.h"
 #include "shared/ListNode.h"
 #include "shared/VtableObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x14048bd70
 namespace ns_WeatherUtils_AverageColors {
@@ -579,15 +581,6 @@ struct WeatherFog {
 };
 
 struct TESForm;
-struct BaseFormComponent {
-    virtual ~BaseFormComponent();
-    virtual unsigned GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-};
 
 struct TESForm : BaseFormComponent {
     virtual void InitializeData();
@@ -2138,15 +2131,6 @@ void init_TESWeather_kImageSpaceBaseData()
 // @f4 0x1429ce970
 namespace ns_init_TESWeather_kImageSpaceLUTData {
 class NiTexture;
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* m_data;
-};
 
 template <class T>
 class NiPointer

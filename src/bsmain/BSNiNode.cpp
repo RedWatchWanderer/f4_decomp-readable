@@ -149,11 +149,6 @@ void BSNiNode_dtor(DispatchObject* self)
 
 // @f4 0x141cd4a40
 namespace ns_BSNiNode_SetNewName {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    unsigned int m_uiRefCount;
-};
 class NiObject : public NiRefObject {};
 class NiTimeController;
 class NiExtraDataContainer;

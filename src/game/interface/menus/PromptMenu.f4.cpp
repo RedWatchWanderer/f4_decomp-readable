@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/PromptMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <memory>
 #include <new>
@@ -44,15 +45,6 @@ public:
 };
 }  // namespace GFx
 }  // namespace Scaleform
-
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    const char* QString() const;
-    BSFixedString& operator=(const BSFixedString& other);
-    const char* data;
-};
 
 // The colours of the HUD.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum HUDColorTypes {
@@ -1028,10 +1020,6 @@ enum UI_MESSAGE_TYPE {
     UI_MESSAGE_SHOW = 1
 };
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 class IPromptMenuRequest {
 public:

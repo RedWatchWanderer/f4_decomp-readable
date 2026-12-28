@@ -1,5 +1,8 @@
 // Functions of shared/misc/VatsEffectControl in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -1138,23 +1141,8 @@ class NiNode;
 class NiSwitchNode;
 class BSGeometry;
 
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
-class NiTransform {
-public:
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
-};
 
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiObject : public NiRefObject {
 public:
@@ -4940,20 +4928,6 @@ void BSTScatterTableHeapAllocator_Deallocate_uint_BSFixedString(void*, void* blo
 
 // @f4 0x1401ed100
 namespace ns_BSTArray_DestructItems_GeometrySegmentState {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
-    long refCount;
-
-    long DecRefCount()
-    {
-        long remaining = _InterlockedDecrement(&refCount);
-        if (remaining == 0)
-            DeleteThis();
-        return remaining;
-    }
-};
 
 template <class T>
 struct NiPointer {

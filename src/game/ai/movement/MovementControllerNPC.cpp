@@ -1,5 +1,6 @@
 // Functions of game/ai/movement/MovementControllerNPC in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
@@ -3585,11 +3586,6 @@ public:
     char pad50[0xC0];
 };
 
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-    char pad08[0x10];
-};
 
 class IMovementState {
 public:

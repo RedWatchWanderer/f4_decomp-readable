@@ -49,7 +49,7 @@ uint32_t IsNonwritableInCurrentImage(uint8_t *argument1)
     }
     uint32_t flags = *(uint32_t *)(value2 + 0x24);
     return (flags & 0x80000000) == 0;
-  } __except (GetExceptionCode() == 0xC0000005 ? EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH) {
+  } __except (GetExceptionCode() == STATUS_ACCESS_VIOLATION) {
     return 0;
   }
 }

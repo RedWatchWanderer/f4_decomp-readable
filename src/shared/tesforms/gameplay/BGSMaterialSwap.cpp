@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/gameplay/BGSMaterialSwap in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "TESForm.h"
 #include <float.h>
@@ -25,10 +26,6 @@ namespace ns_BGSMaterialSwap_ctor {
 class BSFixedString;
 class TESFileArray;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 struct TESFileContainer {
     const TESFileArray* files;

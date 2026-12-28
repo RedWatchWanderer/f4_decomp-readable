@@ -1,5 +1,8 @@
 // Functions of game/ai/combat/ChainExplosion in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiMatrix3.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -46,14 +49,6 @@ struct BeamProjectileImpactEvent;
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 class Projectile;
@@ -281,11 +276,6 @@ public:
     float x;
     float y;
     float z;
-};
-// A rotation.  src: PC_PDB_2019 (class name)
-class NiMatrix3 {
-public:
-    float entry[3][4];
 };
 
 // The magic system's types.  src: PC_PDB_2019 (namespace name)

@@ -2886,11 +2886,6 @@ namespace BSStorageDefs
 	};
 }
 
-// The engine's intrusively refcounted base.  src: PDB 1.10.155
-struct BSIntrusiveRefCounted
-{
-	unsigned int uiRefCount;
-};
 
 // A VM byte stream; save data is written through it.  src: PDB 1.10.155
 class BSStorage : public BSIntrusiveRefCounted
@@ -5706,11 +5701,6 @@ struct FixedString
 struct NamedObject
 {
     const char* m_pName;  // +0x00
-};
-
-struct BSFixedString
-{
-    void* m_pData;  // +0x00
 };
 
 extern "C" void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FixedString* apString, const char* apFormat, ...);

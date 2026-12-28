@@ -3,6 +3,8 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -1688,17 +1690,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -1799,12 +1791,6 @@ public:
     BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spStackData;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -2007,17 +1993,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -2118,12 +2094,6 @@ public:
     BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spStackData;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -2614,14 +2584,6 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 
 // @f4 0x140af6110
 namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_232f0e82 {
-struct BSReadWriteLock
-{
-    void LockForRead();
-    void UnlockRead();
-
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLockValue;
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase

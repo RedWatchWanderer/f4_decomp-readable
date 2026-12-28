@@ -2,6 +2,7 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <math.h>
 #include <stdint.h>
 #include "NiPoint3.h"
@@ -788,12 +789,6 @@ public:
   virtual ~IMovementSetPathFollowing();
   virtual STOP_MOVING_RESULT StopMoving(STOP_MOVING_PREFERENCE) throw();
 };
-class BSReadWriteLock {
-public:
-  unsigned owner, state;
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-};
 struct WriteGuard {
   BSReadWriteLock *lock;
   WriteGuard(BSReadWriteLock &l) : lock(&l) { l.LockForWrite(); }
@@ -1136,14 +1131,6 @@ bool MovementAgentPathFollowerStandard::EndIdleIsValid() {
 
 // @f4 0x142508810
 namespace ns_MovementAgentPathFollowerStandard_StartRotateTowardsPathState {
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    float GetZAngleFromVector() const;
-
-    float x, y, z;
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:
@@ -1229,10 +1216,6 @@ struct IMovementPlayIdleResult { virtual ~IMovementPlayIdleResult(); };
 struct IMovementHandlerAgent { virtual ~IMovementHandlerAgent(); };
 struct IMovementTweenerAgent { virtual ~IMovementTweenerAgent(); };
 
-class BSReadWriteLock {
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
@@ -1303,14 +1286,6 @@ struct PathFollowerStateUpdateData {
     float angle;  // +0x18
 };
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    float GetZAngleFromVector() const;
-};
 
 // The engine's aligned point sits at a 16-byte boundary.
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {

@@ -586,14 +586,6 @@ void NiMeshPSysData::SetActiveVertexCount(unsigned short usActive)
 
 // @f4 0x141c672f0
 namespace ns_NiMeshPSysData_AddToPool {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long DecRefCount() { long c = _InterlockedDecrement(&m_uiRefCount); if (c == 0) DeleteThis(); return c; }
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject
 {

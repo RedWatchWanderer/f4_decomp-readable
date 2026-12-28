@@ -1,6 +1,7 @@
 // Functions of game/interface/Inventory3DManager in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -20,10 +21,6 @@ public:
     IOTask** ppRoot;
     unsigned __int64 uiParentAndBlack;
     long iRefCount;
-};
-class NiMatrix3 {
-public:
-    float m_pEntry[3][4];
 };
 class NiQuaternion {
 public:

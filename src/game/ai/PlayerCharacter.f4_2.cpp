@@ -1,5 +1,12 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "NiMatrix3.h"
+#include "BSSoundHandle.h"
+#include "BSIntrusiveRefCounted.h"
+#include "AITimeStamp.h"
 #include "Setting.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -769,7 +776,6 @@ class BSTArray : public A, public BSTArrayBase
 {
 };
 
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 class NiPoint3
 {
@@ -800,7 +806,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 __declspec(align(16)) class NiPoint3A : public NiPoint3 {};
 class TESBoundObject;
@@ -868,13 +873,6 @@ template<class T, class Owner> struct NiTFlags
     T flags; // name is a guess
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 class ActorState
 {
 public:
@@ -895,7 +893,6 @@ class BGSLocation; class AIProcess; class ActorMover; class BGSKeyword; class TE
 class TESFaction; class BGSDialogueBranch; class ActorMagicCaster; class MagicItem; class CastPowerItem; class TESRace;
 class Perks;
 struct Modifiers { float fModifiers[3]; };
-struct AITimeStamp { float fTimeStamp; };
 
 class TESWorldSpace;
 class NiCamera;
@@ -939,7 +936,6 @@ public:
     unsigned int FadeNodeDepth;
 };
 
-struct NiMatrix3 { NiPoint3A entry[3]; };
 struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 
 // Layout not modelled before +0x30.
@@ -1157,7 +1153,6 @@ struct PLAYER_TARGET_LOC
     bool bUnknown57;   // meaning unknown
     bool bUnknown58;   // meaning unknown
 };
-struct BSSoundHandle { uint64_t uiUnknown00; };   // layout not modelled
 enum PLAYER_ACTION {};
 enum DEFAULT_OBJECT {};
 class MenuOpenCloseEvent; struct PositionPlayerEvent;
@@ -1866,10 +1861,6 @@ public:
     hkbFootIkDriver* pFootIkDriver;   // +0x58, name guessed from the call made on it
 };
 
-struct BSIntrusiveRefCounted
-{
-    volatile uint32_t uiRefCount;
-};
 
 // BSTEventSource layout: lock, sinks, pending registers, pending unregisters, notifying flag.
 template <class Event>

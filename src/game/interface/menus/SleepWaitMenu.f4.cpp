@@ -52,15 +52,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    const char* QString() const;
-    BSFixedString& operator=(const BSFixedString& other);
-    const char* data;
-};
-
 // The colours of the HUD.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum HUDColorTypes {
     kNoColorMultiplier = 0,
@@ -485,15 +476,6 @@ SleepWaitMenu::~SleepWaitMenu() {
 
 // @f4 0x1412b0f40
 namespace ns_SleepWaitMenu_ProcessMessage {
-class BSFixedString
-{
-    class Entry;
-    const Entry* entry;
-
-public:
-    const char* QString() const;
-};
-
 namespace InterfaceStrings
 {
 const BSFixedString& QSleepWaitMenu();

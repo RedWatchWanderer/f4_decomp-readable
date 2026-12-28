@@ -5,6 +5,9 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include <string.h>
 #include "BSTArray.h"
 #include <new>
@@ -1076,15 +1079,6 @@ public:
     BSSimpleList* pNext;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    volatile int iLock;
-};
 
 class BSAutoReadLock
 {
@@ -1099,14 +1093,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned char ucType;
-};
 
 // The extra data (type 0xb3) that lists the form IDs of further parents: a small array of 8-byte entries.
 struct ParentFormIDEntry
@@ -1220,13 +1206,6 @@ namespace GameScript
 namespace ns_GameScript_MoveObjectTo {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    void* pData;
-};
-
 // src: PC_PDB_2019 (NiPoint4)
 class NiPoint4
 {
@@ -1339,16 +1318,6 @@ public:
     float w;
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -1776,15 +1745,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSScript
 {
@@ -9279,10 +9239,6 @@ BSScript::ArrayWrapper<float> mem_ObjectReference_GetSafePosition(BSScript::IVir
 namespace ns_GameScript_mem_ObjectReference_GetTransmitterDistance {
 // src: PC_PDB_2019 0x141408030
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-};
 
 template <class T>
 struct BSAutoReadLockPolicy {
@@ -9591,13 +9547,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -10554,9 +10503,6 @@ bool mem_ObjectReference_HasLocRefType(BSScript::IVirtualMachine* apVM, unsigned
 
 // @f4 0x141408b00
 namespace ns_GameScript_mem_ObjectReference_InterruptCast {
-struct BSReadWriteLock {
-    uint8_t unk[8];
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -10612,10 +10558,6 @@ void LocalFn(void* a1, void* a2, Obj1408b00* arg3) {
 namespace ns_GameScript_mem_ObjectReference_MakeTransmitterRepeater {
 // src: PC_PDB_2019 0x141409580
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-};
 
 template <class T>
 struct BSAutoReadLockPolicy {
@@ -10709,15 +10651,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 class BSIntrusiveRefCounted
 {
@@ -11095,15 +11028,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
-
 class BSIntrusiveRefCounted
 {
 public:
@@ -11415,15 +11339,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
-
 class BSIntrusiveRefCounted
 {
 public:
@@ -11730,11 +11645,6 @@ namespace ns_GameScript_latentMem_ObjectReference_OpenWorkshopSettlementMenuEx {
 // latentMem_ObjectReference_OpenWorkshopSettlementMenuEx: the latentMem recipe (0x14138a4e0, 0x141389f30) with the
 // hand-written noneVar static (BSScript_Variable_QNoneValue_noneVar / guard BSScript_Variable_QNoneValue_local_static_guard / atexit stub atexit_BSScript_Variable_QNoneValue_noneVar).
 
-struct BSIntrusiveRefCounted
-{
-    BSIntrusiveRefCounted() : uiRefCount(0) {}
-    long uiRefCount;
-};
 
 // as verified 0x140b65510, with the buffer read once in the destructor
 template <class T, int N, class P>
@@ -12912,22 +12822,6 @@ public:
     void* pData;
 };
 
-// src: PC_PDB_2019 (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement((long*)&uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement((long*)&uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    unsigned int uiRefCount;
-};
 
 class NiAVObject : public NiRefObject
 {
@@ -13459,11 +13353,6 @@ public:
     uint8_t unknown044[0xc];
 };
 
-// src: PDB 1.10.155 (member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 namespace BSScript
 {
@@ -14619,12 +14508,6 @@ namespace GameScript
 namespace ns_GameScript_mem_ObjectReference_RemoveMod {
 // src: PC_PDB_2019 0x14140d9c0
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-    long unk00;
-    long unk04;
-};
 
 template <class T>
 struct BSAutoReadLockPolicy {
@@ -14634,7 +14517,6 @@ struct BSAutoReadLockPolicy {
 
 class TESBoundObject {};
 class TBO_InstanceData {};
-class BSExtraData {};
 
 class BaseExtraList {
 public:
@@ -15615,15 +15497,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
-
 class BSIntrusiveRefCounted
 {
 public:
@@ -16094,15 +15967,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
-
 class BSIntrusiveRefCounted
 {
 public:
@@ -16462,16 +16326,6 @@ struct OBJ_REFR
     void* pObjectReference;
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -16945,16 +16799,6 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arOut);
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-    uint32_t uiThreadID;
-    volatile uint32_t uiLockCount;
-};
 
 class BSAutoReadLock {
 public:
@@ -19072,11 +18916,6 @@ namespace BSStorageDefs
 	};
 }
 
-class BSIntrusiveRefCounted
-{
-public:
-	volatile long uiRefCount;
-};
 
 class BSStorage : public BSIntrusiveRefCounted
 {
@@ -21421,15 +21260,6 @@ enum EXTRA_DATA_TYPE
 class BGSKeyword;
 class HandleManager;
 
-// src: PDB 1.10.155 (members, virtual slots 0 and 1)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    unsigned int m_uiRefCount;
-};
 
 // src: PDB 1.10.155 (base, IncRefCount, DecRefCount, QHandleEntryIndex)
 class BSHandleRefObject : public NiRefObject
@@ -21761,16 +21591,6 @@ unsigned int AddUnique(BSTArray<Item, BlockAllocator>& arArray, const Item& arVa
     return index;
 }
 
-// src: PDB 1.10.155 (LockForRead and UnlockRead); a private stand-in until include/ has it
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint8_t unknown000[0x8];
-};
 
 // src: PDB 1.10.155 (Lock and Unlock with their parameter): the read-lock policy of the shared header's BSAutoLock
 template <class T>
@@ -21780,15 +21600,6 @@ struct BSAutoLockReadLockPolicy
     static void Unlock(T& aLock) { aLock.UnlockRead(); }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-private:
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (members, GetExtraData and its parameter); a private stand-in until include/ has it
 class BaseExtraList
@@ -21801,11 +21612,6 @@ public:
     unsigned char* pFlags;
 };
 
-// src: PDB 1.10.155 (member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (base, members, the nested child type with its members); a private stand-in until include/ has it
 class ExtraLinkedRefChildren : public BSExtraData
@@ -22740,16 +22546,6 @@ namespace ns_GameScript_ReadExtraData_lambda_fc5a5468 {
 // GameScript::(anonymous)::ReadExtraData<lambda>: runs a functor on the extra data of a script object, either the
 // reference's own list or, for an item inside a container, the list of the matching inventory stack.
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;            // 00
-    volatile uint32_t uiLockValue;      // 04
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -22888,16 +22684,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -23129,16 +22915,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -23358,16 +23134,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -30313,11 +30079,6 @@ template NativeFunction2<TESObjectREFR, ArrayWrapper<TESObjectREFR*>, BGSKeyword
 // @f4 0x141426110
 namespace ns_BSScript_NativeFunction2_ctor_TESObjectREFR_ArrayWrapper_BGSKeyword_BGSTESObjectREFRBindings_2 {
 extern __declspec(thread) int32_t etMemContextS;
-
-class BSFixedString {
-public:
-    const char* m_data;
-};
 
 class TESObjectREFR;
 class BGSKeyword;
@@ -38602,15 +38363,6 @@ BSScript::Variable GameScript::SetScaleFunctor::operator()()
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_int {
 // src: PC_PDB_2019 0x141432870
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -39060,15 +38812,6 @@ template bool NativeFunction0<TESObjectREFR, int>::StubHandler<int, false, Nativ
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_int_BSFixedString {
 // src: PC_PDB_2019 0x141432930
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -39518,15 +39261,6 @@ template bool NativeFunction1<TESObjectREFR, int, BSFixedString const &>::StubHa
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_int_BGSKeyword {
 // src: PC_PDB_2019 0x1414329f0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -39976,15 +39710,6 @@ template bool NativeFunction2<TESObjectREFR, int, BGSKeyword *, BGSKeyword *>::S
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_0_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x141432ac0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -40434,15 +40159,6 @@ template bool NativeFunction0<TESObjectREFR, unsigned int>::StubHandler<unsigned
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_0_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x141432b80
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -40892,15 +40608,6 @@ template bool NativeFunction1<TESObjectREFR, unsigned int, unsigned int>::StubHa
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_BGSKeyword_0_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x141432c40
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -41350,15 +41057,6 @@ template bool NativeFunction2<TESObjectREFR, unsigned int, BGSKeyword *, unsigne
 namespace ns_BSScript_NativeFunction10_StubHandler_CallStub_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x141432d10
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -41808,15 +41506,6 @@ template bool NativeFunction10<TESObjectREFR, unsigned int, BGSKeyword *, BGSMes
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_TESForm_0_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x141432e50
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -42266,15 +41955,6 @@ template bool NativeFunction1<TESObjectREFR, unsigned int, TESForm *>::StubHandl
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_float {
 // src: PC_PDB_2019 0x141432f10
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -42724,15 +42404,6 @@ template bool NativeFunction0<TESObjectREFR, float>::StubHandler<float, false, N
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_float_BSFixedString {
 // src: PC_PDB_2019 0x141432fd0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -43182,15 +42853,6 @@ template bool NativeFunction1<TESObjectREFR, float, BSFixedString const &>::Stub
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_float_0_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x1414330a0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -43640,15 +43302,6 @@ template bool NativeFunction1<TESObjectREFR, float, TESObjectREFR *>::StubHandle
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_ActorValueInfo {
 // src: PC_PDB_2019 0x141433170
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -44098,15 +43751,6 @@ template bool NativeFunction1<TESObjectREFR, float, ActorValueInfo const *>::Stu
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_RefrOrInventoryObj_Actor {
 // src: PC_PDB_2019 0x141433240
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -44558,15 +44202,6 @@ template bool NativeFunction0<GameScript::RefrOrInventoryObj, Actor *>::StubHand
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESNPC {
 // src: PC_PDB_2019 0x141433390
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -45290,15 +44925,6 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BGSVoiceType(Variable_1414336
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_TESFaction {
 // src: PC_PDB_2019 0x141433770
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -45750,15 +45376,6 @@ template bool NativeFunction0<GameScript::RefrOrInventoryObj, TESFaction *>::Stu
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_TESForm {
 // src: PC_PDB_2019 0x1414338c0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -46278,15 +45895,6 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESKey(Variable_141433a10& ar
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_RefrOrInventoryObj_TESNPC {
 // src: PC_PDB_2019 0x141433ab0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -46806,15 +46414,6 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_TESObjectCELL(V
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_RefrOrInventoryObj_TESObjectREFR {
 // src: PC_PDB_2019 0x141433ca0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -47266,15 +46865,6 @@ template bool NativeFunction0<GameScript::RefrOrInventoryObj, TESObjectREFR *>::
 namespace ns_BSScript_NativeFunction7_StubHandler_CallStub {
 // src: PC_PDB_2019 0x141433df0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -47724,15 +47314,6 @@ template bool NativeFunction7<TESObjectREFR, TESObjectREFR *, BSFixedString cons
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_BGSKeyword_0_BGSTESObjectREFRBindings_2 {
 // src: PC_PDB_2019 0x141433ee0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -48182,15 +47763,6 @@ template bool NativeFunction2<TESObjectREFR, TESObjectREFR *, unsigned int, BGSK
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_BGSKeyword_0 {
 // src: PC_PDB_2019 0x141433f90
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -48640,15 +48212,6 @@ template bool NativeFunction1<TESObjectREFR, TESObjectREFR *, BGSKeyword *>::Stu
 namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_GameScript_RefrOrInventoryObj_TESForm {
 // src: PC_PDB_2019 0x141434030
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -49168,15 +48731,6 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESWorldSpace(Variable_141434
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ArrayWrapper_float {
 // src: PC_PDB_2019 0x141434250
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -49626,15 +49180,6 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<float>, floa
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ArrayWrapper_Actor_BGSKeyword {
 // src: PC_PDB_2019 0x141434350
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -50084,15 +49629,6 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<Actor * >, B
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSLocationRefType {
 // src: PC_PDB_2019 0x141434450
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -50542,15 +50078,6 @@ template bool NativeFunction0<TESObjectREFR, BSScript::ArrayWrapper<BGSLocationR
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_ArrayWrapper {
 // src: PC_PDB_2019 0x141434530
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -51000,15 +50527,6 @@ template bool NativeFunction1<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_ArrayWrapper_BGSKeyword {
 // src: PC_PDB_2019 0x141434620
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -51458,15 +50976,6 @@ template bool NativeFunction1<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_ArrayWrapper_BGSKeyword_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x141434710
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -51916,15 +51425,6 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_ArrayWrapper_BGSKeyword_BGSTESObjectREFRBindings_2 {
 // src: PC_PDB_2019 0x141434800
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -52374,15 +51874,6 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ArrayWrapper_TESForm {
 // src: PC_PDB_2019 0x141434900
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -52832,15 +52323,6 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ArrayWrapper_ActorValueInfo {
 // src: PC_PDB_2019 0x141434a00
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -53290,15 +52772,6 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_RefrOrInventoryObj_bool {
 // src: PC_PDB_2019 0x141437d00
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -53750,15 +53223,6 @@ template bool NativeFunction0<GameScript::RefrOrInventoryObj, bool>::StubHandler
 namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_bool_BSFixedString {
 // src: PC_PDB_2019 0x1414380c0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -54208,15 +53672,6 @@ template bool NativeFunction5<TESObjectREFR, bool, BSFixedString const &, BSFixe
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x1414381c0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -54666,15 +54121,6 @@ template bool NativeFunction3<TESObjectREFR, bool, BSFixedString const &, TESObj
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_BSFixedString_float {
 // src: PC_PDB_2019 0x1414382a0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -55124,15 +54570,6 @@ template bool NativeFunction3<TESObjectREFR, bool, BSFixedString const &, bool, 
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings_3 {
 // src: PC_PDB_2019 0x141438380
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -55582,15 +55019,6 @@ template bool NativeFunction2<TESObjectREFR, bool, unsigned int, bool>::StubHand
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_bool_float {
 // src: PC_PDB_2019 0x141438460
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -56040,15 +55468,6 @@ template bool NativeFunction1<TESObjectREFR, bool, float>::StubHandler<bool, flo
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_GameScript_RefrOrInventoryObj_float {
 // src: PC_PDB_2019 0x141438530
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -56500,15 +55919,6 @@ template bool NativeFunction3<GameScript::RefrOrInventoryObj, bool, float, float
 namespace ns_BSScript_NativeFunction4_StubHandler_CallStub_TESObjectREFR_bool_float {
 // src: PC_PDB_2019 0x1414386d0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -56958,15 +56368,6 @@ template bool NativeFunction4<TESObjectREFR, bool, float, float, float, float>::
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_BGSComponent {
 // src: PC_PDB_2019 0x1414388a0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -57416,15 +56817,6 @@ template bool NativeFunction3<TESObjectREFR, bool, BGSComponent *, unsigned int,
 namespace ns_BSScript_NativeFunction8_StubHandler_CallStub_bool {
 // src: PC_PDB_2019 0x141438980
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -57874,15 +57266,6 @@ template bool NativeFunction8<TESObjectREFR, bool, BGSImpactDataSet *, BSFixedSt
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_GameScript_RefrOrInventoryObj_bool_BGSKeyword {
 // src: PC_PDB_2019 0x141438ab0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -58334,15 +57717,6 @@ template bool NativeFunction1<GameScript::RefrOrInventoryObj, bool, BGSKeyword *
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_BGSKeyword {
 // src: PC_PDB_2019 0x141438cf0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -58792,15 +58166,6 @@ template bool NativeFunction3<TESObjectREFR, bool, BGSKeyword *, BGSMessage *, B
 namespace ns_BSScript_NativeFunction10_StubHandler_CallStub_BGSTESObjectREFRBindings_2 {
 // src: PC_PDB_2019 0x141438dd0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -59250,15 +58615,6 @@ template bool NativeFunction10<TESObjectREFR, bool, BGSKeyword *, BGSMessage *, 
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_GameScript_RefrOrInventoryObj_BGSListForm {
 // src: PC_PDB_2019 0x141438f20
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -59710,15 +59066,6 @@ template bool NativeFunction1<GameScript::RefrOrInventoryObj, bool, BGSListForm 
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_GameScript_BGSMod_Attachment_Mod {
 // src: PC_PDB_2019 0x141439160
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -60170,15 +59517,6 @@ template bool NativeFunction2<GameScript::RefrOrInventoryObj, bool, BGSMod::Atta
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_bool_TESForm {
 // src: PC_PDB_2019 0x1414392e0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -60628,15 +59966,6 @@ template bool NativeFunction2<TESObjectREFR, bool, TESForm *, unsigned int>::Stu
 namespace ns_BSScript_NativeFunction4_StubHandler_CallStub_TESObjectREFR_TESForm {
 // src: PC_PDB_2019 0x1414393b0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -61086,15 +60415,6 @@ template bool NativeFunction4<TESObjectREFR, bool, TESForm *, unsigned int, bool
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_GameScript_RefrOrInventoryObj_BSFixedString {
 // src: PC_PDB_2019 0x141439640
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -61546,15 +60866,6 @@ template bool NativeFunction3<GameScript::RefrOrInventoryObj, bool, TESObjectREF
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2 {
 // src: PC_PDB_2019 0x1414397d0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -62004,15 +61315,6 @@ template bool NativeFunction3<TESObjectREFR, bool, TESObjectREFR *, BSFixedStrin
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings_4 {
 // src: PC_PDB_2019 0x1414398b0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -62462,15 +61764,6 @@ template bool NativeFunction2<TESObjectREFR, bool, TESObjectREFR *, bool>::StubH
 namespace ns_BSScript_NativeFunction4_StubHandler_CallStub_GameScript {
 // src: PC_PDB_2019 0x141439990
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -62920,15 +62213,6 @@ template bool NativeFunction4<TESObjectREFR, bool, GameScript::FormOrInventoryOb
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_FormOrInventoryObj {
 // src: PC_PDB_2019 0x141439a90
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -63378,15 +62662,6 @@ template bool NativeFunction3<TESObjectREFR, bool, GameScript::FormOrInventoryOb
 namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_GameScript_RefrOrInventoryObj_bool {
 // src: PC_PDB_2019 0x141439b80
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -63838,15 +63113,6 @@ template bool NativeFunction5<GameScript::RefrOrInventoryObj, bool, GameScript::
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_GameScript_RefrOrInventoryObj_bool_BGSTESObjectREFRBindings_2 {
 // src: PC_PDB_2019 0x141439d20
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -64298,15 +63564,6 @@ template bool NativeFunction1<GameScript::RefrOrInventoryObj, bool, bool>::StubH
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings_3 {
 // src: PC_PDB_2019 0x141439e90
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

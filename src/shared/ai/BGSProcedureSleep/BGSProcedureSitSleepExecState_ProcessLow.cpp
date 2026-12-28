@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include "BSPointerHandle.h"
@@ -117,10 +118,6 @@ public:
     T* pPtr;
 };
 
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 class BSNavmeshInfo;
 class BSPathingCell;

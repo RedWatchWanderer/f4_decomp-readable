@@ -1,5 +1,8 @@
 // Functions of game/interface/menus/CookingMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiPoint2.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
@@ -1258,11 +1261,6 @@ struct Unknown_HeapArray {
     BSTArrayBase base;
 };
 
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock (layout)
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // The input handler part of a menu.  src: PC_PDB_2019 BSInputEventUser (layout)
 class BSInputEventUser {
@@ -1313,16 +1311,7 @@ public:
     Unknown_HUDMode MenuHUDMode;
 };
 
-// A 2-float point.  src: PC_PDB_2019 NiPoint2
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
-// A 3x3 rotation.  src: PC_PDB_2019 NiMatrix3
-struct NiMatrix3 {
-    NiPoint3 entry[3];
-};
 
 // A rotation quaternion.  src: PC_PDB_2019 NiQuaternion
 struct NiQuaternion {
@@ -1871,11 +1860,6 @@ struct Unknown_HeapArray {
     BSTArrayBase base;
 };
 
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock (layout)
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // The input handler part of a menu.  src: PC_PDB_2019 BSInputEventUser (layout)
 class BSInputEventUser {
@@ -1926,16 +1910,7 @@ public:
     Unknown_HUDMode MenuHUDMode;
 };
 
-// A 2-float point.  src: PC_PDB_2019 NiPoint2
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
-// A 3x3 rotation.  src: PC_PDB_2019 NiMatrix3
-struct NiMatrix3 {
-    NiPoint3 entry[3];
-};
 
 // A rotation quaternion.  src: PC_PDB_2019 NiQuaternion
 struct NiQuaternion {

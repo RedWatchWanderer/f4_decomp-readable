@@ -1,6 +1,9 @@
 // Functions of game/interface/PipboyInventoryData in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
@@ -1840,15 +1843,6 @@ public:
     }
 };
 
-// A read/write lock.  src: f4decomp_symbols.json (BSReadWriteLock members)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // Holds a read lock for its scope.
 class Unknown_ReadLock {
@@ -2067,10 +2061,6 @@ void PipboyInventoryData::GetComparisonItems(ENUM_FORM_ID aItemTypeID, BSScrapAr
 
 // @f4 0x140c10240
 namespace ns_PipboyInventoryData_RetrievePipboyArrayFromItem {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 
@@ -2648,10 +2638,6 @@ void PipboyInventoryData::RepopulateItemCardOnSection(ENUM_FORM_ID aiItemtypeID)
 
 // @f4 0x140c11300
 namespace ns_PipboyInventoryData_RemoveItem {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 
@@ -3998,11 +3984,6 @@ public:
     }
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent {
     void* SourceFiles;  // TESFileContainer in the pdb; only its size matters here
@@ -4070,11 +4051,6 @@ public:
     BGSSoundTagComponent SoundTagComponent;     // +60
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {

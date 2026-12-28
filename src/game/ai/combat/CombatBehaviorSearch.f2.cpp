@@ -2,6 +2,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -261,9 +262,6 @@ class CombatUtilities {
 public:
   static float CalculateDistanceSquared(const TESObjectREFR *,
                                         const NiPoint3 &) throw();
-};
-struct AITimer {
-  float fStartTime, fTargetTime;
 };
 class CombatBehaviorSearch {
 public:
@@ -7331,15 +7329,6 @@ public:
     T* m_pObject;
 };
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arRhs) : x(arRhs.x), y(arRhs.y), z(arRhs.z) {}
-};
 
 template <class T>
 class CombatFlagsT {

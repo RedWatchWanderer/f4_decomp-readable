@@ -1,6 +1,11 @@
 // Functions of game/ai/combat/CombatBehaviorChargingMovement in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "AITimer.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include <float.h>
 #include <intrin.h>
@@ -315,17 +320,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
@@ -346,12 +341,6 @@ class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -385,14 +374,6 @@ public:
     bool bPredestroyed;                          // +10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pQueuedDispels;  // name inferred from DispelQueuedSpells
-    unsigned char uiUnknown10;  // meaning unknown
-};
 
 class ActorState
 {
@@ -704,13 +685,6 @@ private:
 };
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {
@@ -1528,12 +1502,6 @@ public:
     }
 };
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -1563,17 +1531,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
@@ -1626,14 +1584,6 @@ public:
     bool bPredestroyed;                          // +10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
 class ActorState
 {
@@ -1753,12 +1703,6 @@ public:
     T* pObject;             // +08
 };
 
-class AITimer
-{
-public:
-    float fStartTime;   // name is a guess
-    float fDuration;    // name is a guess
-};
 
 template <class T>
 class CombatFlagsT

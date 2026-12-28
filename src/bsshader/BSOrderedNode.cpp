@@ -1,6 +1,7 @@
 // Functions of bsshader/BSOrderedNode in the original source (src: PDB 1.10.155).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSFixedString.h"
@@ -104,7 +105,6 @@ extern "C" void BSOrderedNode_SaveBinary(Cls* self, Cls_arg* arg)
 
 // @f4 0x1428beb80
 namespace ns_BSOrderedNode_OnVisible {
-class NiBound { public: float x, y, z, r; };
 class NiCullingProcess;
 class NiAVObject
 {

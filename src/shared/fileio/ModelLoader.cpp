@@ -2773,11 +2773,6 @@ typedef volatile long interlocked_long;
 
 class NiAVObject;
 class TESObjectREFR;
-
-class BSFixedString {
-public:
-    const char* value;
-};
 extern BSFixedString FixedStrings_strRaceHeadSkinned;
 
 struct SmartPtr {

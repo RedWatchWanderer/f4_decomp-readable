@@ -1,10 +1,12 @@
 // Functions of shared/regions/TESRegionObject in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <stdint.h>
 #include "BSSimpleList.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402945a0
 namespace ns_TESRegionObject_AddToSaveArray {
@@ -486,18 +488,6 @@ void TESRegionObject_ConstrainData(Unk295140* self)
 
 // @f4 0x140295550
 namespace ns_TESRegionObject_ValidObject {
-class BSFixedString
-{
-public:
-    uint32_t QLength() const;
-    const char* pData;
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent() throw();
-};
 
 class TESModel : public BaseFormComponent
 {

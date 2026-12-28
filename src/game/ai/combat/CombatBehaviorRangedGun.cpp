@@ -1,5 +1,7 @@
 // Functions of game/ai/combat/CombatBehaviorRangedGun in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimer.h"
+#include "AITimeStamp.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "TESForm.h"
@@ -510,9 +512,6 @@ struct ActorRef {
   }
 };
 
-struct AITimeStamp {
-  float fTime;
-};
 class CombatState {
 public:
   void StartedRangedAttack() throw();
@@ -1242,23 +1241,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 
 class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>
@@ -2997,27 +2979,6 @@ class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 class CombatObjectSaveLoadManager;
 
-// The engine's reference-counted base: a private stand-in.
-// src: PDB 1.10.155 (class name, member names)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    uint32_t IncRefCount() { return _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    uint32_t DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-        {
-            DeleteThis();
-        }
-        return newRefCount;
-    }
-
-    uint32_t m_uiRefCount;
-};
 
 // The engine's counted pointer: a private stand-in. It releases its object through its own Release member.
 // src: PDB 1.10.155 (class name, member names, Acquire, Release and their parameter name)
@@ -9629,12 +9590,6 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunSuppr
 
 // @f4 0x140898c60
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunSuppressiveFireCharge {
-// src: PDB 1.10.155
-struct AITimer
-{
-    float fStartTime;
-    float fTargetTime;
-};
 
 // src: PDB 1.10.155
 struct CombatBehaviorStack

@@ -1,5 +1,6 @@
 // Functions of game/ai/movement/MovementPlannerAgentDirectControl in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include <math.h>
@@ -21,12 +22,6 @@ struct IMovementState {
     bool CanMoveBackwards() const;
 };
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-
-    uint8_t unk00[8];
-};
 
 struct BSPathingFaceTarget {
     bool HasFaceTarget() const;

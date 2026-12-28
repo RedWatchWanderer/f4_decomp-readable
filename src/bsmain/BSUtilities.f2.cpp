@@ -24,6 +24,12 @@ public:
   float m_fConstant;
 };
 
+class NiFrustum {
+public:
+  float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
+  bool m_bOrtho;
+};
+
 class NiCamera : public NiAVObject {
 public:
   float m_aafWorldToCam[4][4];

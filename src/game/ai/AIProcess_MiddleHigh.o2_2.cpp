@@ -1,6 +1,7 @@
 // Functions of game/ai/AIProcess_MiddleHigh in the original source (src: PDB 1.10.155).
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_AIProcess_MiddleHigh
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_AIProcess_MiddleHigh[64];
 
@@ -14,13 +15,6 @@ class Actor;
 class TESForm;
 class BGSSaveLoadFile;
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 class BGSSaveGameBuffer
 {

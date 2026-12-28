@@ -1,6 +1,7 @@
 // Functions of shared/facegen/BSFaceGenDB in the original source (src: PDB 1.10.155).
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <vector>
 #include <string.h>
 #include <string>
@@ -519,18 +520,6 @@ struct FffTriFileDataS {
     BSTArray<NiPoint3> Morphs;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject() throw();
-    virtual void DeleteThis() throw();
-    long m_uiRefCount;
-    void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() throw() {
-        unsigned int uiCount = _InterlockedDecrement(&m_uiRefCount);
-        if (uiCount == 0)
-            DeleteThis();
-    }
-};
 
 template<class T> class NiPointer {
 public:
@@ -5883,10 +5872,6 @@ struct FanFgFileDataS {
     unsigned int egtKey;
 };
 
-// Object with an intrusive reference count. // src: PDB 1.10.155
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;
-};
 
 namespace BSFaceGenDB {
     // Common header of the facegen database entries. // src: PDB 1.10.155

@@ -1,5 +1,6 @@
 // Functions of game/ai/camera/DialogueCameraState in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -261,9 +262,6 @@ void DialogueCameraState_dtor(DialogueCameraState* self)
 
 // @f4 0x1408392e0
 namespace ns_DialogueCameraState_Begin {
-struct NiPoint2 {
-    float x, y;
-};
 
 class TESForm {
 public:

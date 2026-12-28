@@ -84,13 +84,6 @@ namespace ns_BGSAnimationSequencer_EvaluateSequence {
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* a, const char* b, size_t n);
 extern const char str_NA[];
 
-class BSFixedString
-{
-public:
-    const char* QString() const throw();
-    const char* data;
-};
-
 class BGSAnimationSequencer;
 class BGSActionData;
 

@@ -1,5 +1,6 @@
 // Functions of shared/ai/Package in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <math.h>
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -349,15 +350,6 @@ public:
     bool bPredestroyed;                     // 10b
 };
 
-// src: RTTI (MagicTarget, the base sub-object of Actor at 110)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk08;             // 08
-    uint64_t unk10;             // 10
-};
 
 // src: PC_PDB_2019 (SIT_SLEEP_STATE, the type Actor::DoGetSitSleepState answers with)
 // src: modding-community layout (the two states asked about here; their names are reasoned)

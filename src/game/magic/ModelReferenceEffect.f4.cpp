@@ -7,26 +7,6 @@
 
 // @f4 0x140c74a20
 namespace ns_ModelReferenceEffect_dtor {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        CheckDelete(lCount);
-    }
-
-    void CheckDelete(const long& lCount)
-    {
-        if (lCount == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer

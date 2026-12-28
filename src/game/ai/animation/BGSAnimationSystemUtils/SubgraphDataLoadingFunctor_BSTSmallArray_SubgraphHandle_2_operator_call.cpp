@@ -1,4 +1,6 @@
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSFixedString.h"
 #include "hkPlanarPrelude.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
@@ -15,12 +17,6 @@ enum IO_TASK_PRIORITY
 };
 
 namespace BSStringPool { class Entry; }
-
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;
-};
 
 struct SubgraphHandle
 {
@@ -213,10 +209,6 @@ public:
     int m_effectiveCapabilities;
 };
 
-struct BSIntrusiveRefCounted
-{
-    volatile uint32_t uiRefCount;
-};
 
 class BSIRagdollDriver
 {

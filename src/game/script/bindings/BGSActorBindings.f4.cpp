@@ -2,6 +2,8 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include <new>
 #include <stdlib.h>
@@ -717,11 +719,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 class BSStorage;
 
-// Reference counting for objects shared by pointer.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 namespace GameScript {
 
@@ -7468,11 +7465,6 @@ public:
 class TESForm;
 class TESObjectREFR;
 
-// src: PC_PDB_2019 (class name)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: PC_PDB_2019 (class and member name)
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
@@ -17130,15 +17122,6 @@ template bool NativeFunction0<Actor, int>::StubHandler<int, false, NativeFunctio
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_int_0_BGSActorBindings {
 // src: PC_PDB_2019 0x14139b6d0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -19209,15 +19192,6 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_Actor_TESRace(Variable_14139c
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_Actor_ArrayWrapper {
 // src: PC_PDB_2019 0x141434450
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -19668,15 +19642,6 @@ template bool NativeFunction0<Actor, BSScript::ArrayWrapper<BGSLocationRefType *
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_bool_SpellItem {
 // src: PC_PDB_2019 0x1414398b0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -20127,15 +20092,6 @@ template bool NativeFunction2<Actor, bool, Actor *, bool>::StubHandler<bool, Act
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_bool_float {
 // src: PC_PDB_2019 0x1414398b0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

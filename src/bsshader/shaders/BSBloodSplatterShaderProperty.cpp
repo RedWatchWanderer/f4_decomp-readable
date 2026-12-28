@@ -11,19 +11,6 @@
 namespace ns_BSBloodSplatterShaderProperty_CopyMembers {
 class NiCloningProcess;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        long lNewCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lNewCount == 0)
-            DeleteThis();
-    }
-    long m_uiRefCount;
-};
 
 class NiSourceTexture : public NiRefObject {
 };

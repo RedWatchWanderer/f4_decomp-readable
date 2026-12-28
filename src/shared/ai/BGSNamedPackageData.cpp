@@ -1,5 +1,6 @@
 // Functions of shared/ai/BGSNamedPackageData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include <string.h>
 #include <stdint.h>
@@ -948,12 +949,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (BSIntrusiveRefCounted, 4 bytes: the reference count)
-class BSIntrusiveRefCounted
-{
-public:
-    volatile unsigned int uiRefCount;
-};
 
 // The names a package gives its data, by data index.  src: PC_PDB_2019 (BGSPackageDataNameMap, 32 bytes: NameMap at 0x8)
 class BGSPackageDataNameMap : public BSIntrusiveRefCounted
@@ -1042,12 +1037,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (BSIntrusiveRefCounted, 4 bytes)
-class BSIntrusiveRefCounted
-{
-public:
-    volatile unsigned int uiRefCount;
-};
 
 // src: PC_PDB_2019 (BGSPackageDataNameMap, 0x20 bytes)
 class BGSPackageDataNameMap : public BSIntrusiveRefCounted
@@ -1169,11 +1158,6 @@ public:
     }
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    uint32_t refCount;
-};
 
 class BGSPackageDataNameMap : public BSIntrusiveRefCounted
 {

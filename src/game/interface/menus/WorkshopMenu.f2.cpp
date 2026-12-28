@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <wchar.h>
+#include "BSFixedString.h"
 
 // @f4 0x140bf18c0
 namespace ns_WorkshopMenu_HandleEvent_MouseMoveEvent {
@@ -221,18 +222,6 @@ struct GFxValue
         unsigned int UIValue;
         void* pData;
     } mValue;                // 0x10
-};
-
-// src: PDB 1.10.155
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-
-    ~BSFixedString();
-
-private:
-    const char* pString;
 };
 
 // src: PDB 1.10.155

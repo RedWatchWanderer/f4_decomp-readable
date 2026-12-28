@@ -1,5 +1,7 @@
 // Functions of game/script/bindings/BGSTESObjectREFRBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include <string.h>
 #include "BSTArray.h"
 #include <new>
@@ -1220,15 +1222,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 struct OBJ_REFR {
     NiPoint3A Angle;
@@ -1671,15 +1665,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 // src: modding community
 template <class Event>

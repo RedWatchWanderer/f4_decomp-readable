@@ -1,3 +1,4 @@
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 
@@ -23,12 +24,6 @@ public:
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer;
 template<class T> class NiPointer;
-class BSReadWriteLock {
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-    unsigned int threadID, lockValue;
-};
 class BaseExtraList {
 public:
     bool HasExtra(unsigned char) const throw();

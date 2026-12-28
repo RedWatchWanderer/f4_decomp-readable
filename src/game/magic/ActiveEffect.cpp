@@ -1,5 +1,8 @@
 // Functions of game/magic/ActiveEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSSoundHandle.h"
+#include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <atomic>
@@ -69,25 +72,6 @@ bool ActiveEffect_lambda_4b841932_operator_call(void* context, Entry** item)
 
 // @f4 0x140c4e550
 namespace ns_ActiveEffect_dtor {
-// The base of intrusively reference-counted scene objects.  src: modding community
-class NiRefObject {
-public:
-    virtual ~NiRefObject() throw();
-    virtual void DeleteThis() throw();
-
-    void DecRefCount() throw()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (IsZero(count)) {
-            DeleteThis();
-        }
-    }
-
-    // Whether a reference count has run out.
-    static bool IsZero(const long& count) throw() { return count == 0; }
-
-    volatile long refCount;
-};
 
 // A counted reference to a scene object.  src: modding community
 template <class Type>
@@ -1650,10 +1634,6 @@ class MagicItem;
 class MagicTarget;
 class NiNode;
 
-// src: PC_PDB_2019 ActiveEffect layout
-class BSIntrusiveRefCounted {
-    uint32_t refCount;
-};
 
 // src: PC_PDB_2019 ActiveEffect layout
 class ActiveEffectReferenceEffectController {
@@ -1664,11 +1644,6 @@ class ActiveEffectReferenceEffectController {
     uint64_t : 64;
 };
 
-// src: modding community
-class BSSoundHandle {
-    uint32_t soundID;
-    uint32_t : 32;
-};
 
 // src: PC_PDB_2019 GetSmartPointer declaration
 template <int IndexBits, int AgeBits>

@@ -1,5 +1,9 @@
 // Functions of game/ai/combat/CombatCoverUtilities in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiPoint2.h"
+#include "BSReadWriteLock.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -2927,11 +2931,6 @@ public:
     uint8_t pad00[0x08];
 };
 
-// src: PC_PDB_2019 (NiPoint2)
-struct NiPoint2
-{
-    float x, y;
-};
 
 // src: PC_PDB_2019 (CombatCoverEdgeSegment)
 class CombatCoverEdgeSegment
@@ -3064,10 +3063,6 @@ struct BSNavmeshTriangle
     uint8_t flags;
 };
 
-struct BSIntrusiveRefCounted
-{
-    long refCount;
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -3781,11 +3776,6 @@ struct BSTArray
     uint32_t pad14;
 };
 
-struct BSPathingLocation
-{
-    NiPoint3 Location;
-    unsigned char pad10[0x20];
-};
 
 extern "C" bool CombatUtilities_CheckNavmeshLineOfSight(BSPathingLocation& arLocation, const NiPoint3& arTarget);
 
@@ -7843,18 +7833,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock
@@ -8353,18 +8331,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock
@@ -8685,18 +8651,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock
@@ -9255,16 +9209,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock
@@ -9516,16 +9460,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock

@@ -1,5 +1,6 @@
 // Functions of bssystem/BSBTar in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include <windows.h>
 #include "MemoryManager.h"
@@ -88,9 +89,6 @@ namespace BSStorageDefs {
     };
 }
 
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;
-};
 
 class BSStorage : public BSIntrusiveRefCounted {
 public:

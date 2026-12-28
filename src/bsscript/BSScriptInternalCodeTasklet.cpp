@@ -1,5 +1,6 @@
 // Functions of bsscript/BSScriptInternalCodeTasklet in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include <string.h>
@@ -12854,11 +12855,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// A count of references kept in the object.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 namespace BSScript {
 
@@ -13101,12 +13097,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 {
 };
 
-// src: PC_PDB_2019 (BSIntrusiveRefCounted)
-class BSIntrusiveRefCounted
-{
-public:
-    volatile unsigned int uiRefCount;   // 00
-};
 
 namespace BSScript {
 

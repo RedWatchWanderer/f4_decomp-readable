@@ -1,5 +1,6 @@
 // Functions of game/ai/AIProcess_High in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -7562,14 +7563,6 @@ class TESObjectREFR : public TESForm
     uint64_t pad020[(0x110 - 0x20) / sizeof(uint64_t)];
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-private:
-    uint64_t pad008[2];
-};
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
@@ -15913,13 +15906,6 @@ extern "C" bool AIProcess_GetCachedMovementType(Cls* self, void* arg)
 
 // @f4 0x140e479e0
 namespace ns_AIProcess_GetCachedMovementSpeeds {
-class BSFixedString {
-public:
-    uint32_t QLength() const;
-
-    const char* pData;
-};
-
 namespace Movement {
 struct MaxSpeeds {
     MaxSpeeds& operator=(const MaxSpeeds& arSpeeds) {

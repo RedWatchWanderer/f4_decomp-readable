@@ -4,6 +4,9 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiTransform.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
@@ -266,15 +269,6 @@ public:
     operator T*() const { return m_pObject; }
 };
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    bool operator==(const NiPoint3& arPt) const { return x == arPt.x && y == arPt.y && z == arPt.z; }
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -289,19 +283,7 @@ public:
     float w;
 };
 
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;      // +00
-    NiPoint3 m_Translate;    // +30
-    float m_fScale;          // +3C
-};
 
 class NiAVObject;
 
@@ -353,17 +335,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;

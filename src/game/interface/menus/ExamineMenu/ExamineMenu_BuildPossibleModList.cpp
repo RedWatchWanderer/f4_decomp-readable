@@ -1,5 +1,6 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
@@ -213,16 +214,6 @@ public:
     BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spStackData;
 };
 
-// src: PDB 1.10.155 (members, the read lock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (the two static lock calls)
 template <class T>

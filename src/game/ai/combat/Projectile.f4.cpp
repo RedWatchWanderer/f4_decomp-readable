@@ -7,6 +7,15 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiMatrix3.h"
+#include "BaseFormComponent.h"
+#include "BSSoundHandle.h"
+#include "NiBound.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiTransform.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
@@ -36,6 +45,7 @@
 #include "shared/BGSEquipIndex.h"
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "shared/BSTIteratorBase.h"
+#include "BSFixedString.h"
 
 // @f4 0x140fc8380
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1071,10 +1081,7 @@ struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-struct NiMatrix3
-{
-    NiPoint3A entry[3];  // Three rows of the rotation matrix.
-};
+
 
 struct NiTransform
 {
@@ -1116,11 +1123,6 @@ public:
 class TESFile;
 struct TESFileContainer { TESFile** files; };  // field name is a guess
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -1157,17 +1159,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -2257,11 +2249,6 @@ class IntrusiveSharedObject : public NiRefObject {};
 
 class NiAVObject : public IntrusiveSharedObject {};
 
-class BSFixedString {
-public:
-    const char* pString;
-};
-
 class BSUtilities {
 public:
     static NiAVObject* GetObjectByName(NiAVObject* apScene, const BSFixedString& aName, bool abTestScenegraph, bool abDefer);
@@ -3042,23 +3029,6 @@ NiAVObject* Projectile::Load3D(bool abBackgroundLoading)
 namespace ns_Projectile_Set3D {
 class NiNode;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    unsigned int DecRefCount()
-    {
-        unsigned int uiCount = _InterlockedDecrement(&m_uiRefCount);
-        if (!uiCount)
-            DeleteThis();
-        return uiCount;
-    }
-
-    volatile long m_uiRefCount;
-    unsigned char pad_000c[0x4];
-};
 
 class NiAVObject : public NiRefObject {
 public:
@@ -3339,14 +3309,6 @@ class IAnimationGraphManagerHolder {
 public:
   virtual ~IAnimationGraphManagerHolder();
 };
-class IKeywordFormBase {
-public:
-  virtual ~IKeywordFormBase();
-};
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner();
-};
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
                       public BSTEventSink<BSActiveGraphIfInactiveEvent>,
@@ -3484,7 +3446,6 @@ template <class T> struct BSTArray {
   BSTArrayHeapAllocator allocator;
   BSTArrayBase count;
 };
-class NiMatrix3 { float row[3][4]; };
 class __declspec(align(16)) NiTransform {
 public:
   NiMatrix3 rotation;
@@ -3493,10 +3454,6 @@ public:
 };
 template <class T> struct NiPointer {
   T *ptr;
-};
-struct BSSoundHandle {
-  unsigned soundID;
-  unsigned char assumeSuccess, state;
 };
 class BGSObjectInstance {
   void *object, *instanceData;
@@ -5312,25 +5269,6 @@ public:
     float z;
 };
 
-// src: RTTI (NiRefObject)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (adds one reference)
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    // src: reasoned name (drops one reference and deletes the object with the last one)
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: modding-community layout (NiTransform: a rotation of three 16-byte rows, the translation, the scale)
 class NiTransform
@@ -6397,16 +6335,6 @@ void Projectile::Move(const NiPoint3& arFrom, const NiPoint3& arTo)
 
 // @f4 0x140fd2b20
 namespace ns_Projectile_AimProjectile {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &v) {
-    x = v.x;
-    y = v.y;
-    z = v.z;
-    return *this;
-  }
-};
 struct __declspec(align(16)) NiPoint4 {
   float x, y, z, w;
   void Set(float a, float b, float c, float d) {
@@ -6577,16 +6505,6 @@ public:
     }
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
-};
 
 // Holds a read lock for its scope.
 class BSAutoReadLock {
@@ -7856,19 +7774,7 @@ public:
     float w;
 };
 
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;      // +00
-    NiPoint3 m_Translate;    // +30
-    float m_fScale;          // +3C
-};
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -7921,17 +7827,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -8164,13 +8060,6 @@ public:
     static bool CheckTargetValid(TESObjectREFR* apTarget, TESObjectREFR* apTrap);
 };
 
-class BSSoundHandle
-{
-public:
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 
 namespace MagicSystem { enum CastingSource { CS_LEFT_HAND = 0 }; }      // enumerator name is a guess
 namespace BGSBodyPartDefs { enum LIMB_ENUM { LIMB_NONE = -1 }; }        // enumerator name is a guess
@@ -8356,16 +8245,7 @@ struct NiTransform
     float m_fScale;
 };
 
-struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    unsigned int m_uiRefCount;
-};
 
 class NiTimeController;
 
@@ -8429,11 +8309,6 @@ public:
     T* m_pObject;
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;  // +08 in a class with a vtable
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -8666,17 +8541,7 @@ public:
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& arspGraphManager) const;
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 
 class TESObjectREFR : public TESForm,
@@ -8715,12 +8580,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-struct BSSoundHandle
-{
-    unsigned int uiSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 
 template <class T>
 struct BGSObjectInstanceT
@@ -8978,14 +8837,6 @@ class BGSProjectile;
 class HandleManager;
 class TESObjectCELL;
 
-// src: modding-community layout (NiTransform: a rotation of three 16-byte rows, the translation, the scale)
-class NiTransform
-{
-public:
-    float m_Rotate[12];         // 00
-    NiPoint3 m_Translate;       // 30
-    float m_fScale;             // 3c
-};
 
 // src: RTTI (NiAVObject)
 // src: modding-community layout (parent at 10, local transform at 30, world transform at 70)
@@ -9378,13 +9229,6 @@ public:
     MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
-};
-
-class BSFixedString
-{
-public:
-    uint32_t QLength() const;
-    void* pData;
 };
 
 class TESModel

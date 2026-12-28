@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiPathController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 
 // @f4 0x141c40e20
@@ -31,23 +32,6 @@ public:
     bool operator!=(const NiPoint3& pt) const { return !(*this == pt); }
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
-
-    volatile long m_uiRefCount;
-};
 
 class NiObject : public NiRefObject
 {

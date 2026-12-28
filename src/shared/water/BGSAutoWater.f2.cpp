@@ -2,6 +2,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
@@ -16,10 +17,6 @@ namespace ns_BGSAutoWater_GenerateMultibounds {
 #define NIPOINT3_SPECIAL_MEMBERS
 extern const float real_ff7fffff;
 
-class NiPoint2 {
-public:
-    float x, y;
-};
 class TESObjectCELL;
 class TESObjectLAND : public TESForm {
 public:

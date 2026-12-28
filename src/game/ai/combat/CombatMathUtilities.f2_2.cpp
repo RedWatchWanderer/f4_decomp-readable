@@ -1,6 +1,7 @@
 // Functions of game/ai/combat/CombatMathUtilities in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <math.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -12,10 +13,6 @@
 
 // @f4 0x1409380e0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_3 {
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiPoint3 {
 public:
@@ -185,10 +182,6 @@ NiPoint3 CalculateSupport<
 
 // @f4 0x140938de0
 namespace ns_CombatMathUtilities_CalculateSupport_AABB_SweptShape_Sphere {
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiPoint3 {
 public:
@@ -1116,10 +1109,6 @@ NiPoint3 CalculateSupport<
 
 // @f4 0x14093ff20
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Sphere {
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiPoint3 {
 public:

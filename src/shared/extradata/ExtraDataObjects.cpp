@@ -4,6 +4,9 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
@@ -41,6 +44,7 @@
 #include "shared/ReferenceHandle.h"
 #include "shared/SavedContext.h"
 #include "shared/Vector3.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400b7040
 namespace ns_ExtraDataObjects_lambda_3917b636_operator_call {
@@ -872,24 +876,6 @@ LocalExtraLight* LocalExtraLight::ExtraLight_ctor(const LightData& lightData)
 
 // @f4 0x1400b7c80
 namespace ns_ExtraLight_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -3043,9 +3029,6 @@ class BSUntypedPointerHandle {
 };
 template<class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {};
-class AITimeStamp {
-    float fTimeStamp;
-};
 struct MarkerUsedData {
     BSPointerHandle<Actor> hActorinMarker;
     unsigned uiMarkerId;
@@ -9556,15 +9539,6 @@ struct SpectatorOverrideMap {
 
 extern SpectatorOverrideMap BGSRefAlias_AllOverridePacksMap;
 
-class BSExtraData {
-public:
-    void* vtable;
-    BSExtraData* next;
-    uint8_t type;
-    uint8_t unk11;
-    uint16_t unk12;
-    uint32_t unk14;
-};
 
 class ExtraAliasInstanceArray : public BSExtraData {
 public:
@@ -9958,14 +9932,6 @@ EventTarget* EventDispatcher::ExtraAliasInstanceArray_FindEnterCombatOverrideInt
 
 // @f4 0x1400c0110
 namespace ns_ExtraAliasInstanceArray_HasQuestObject {
-struct BSReadWriteLock
-{
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct AliasForm
 {
@@ -10032,14 +9998,6 @@ bool ExtraAliasInstanceArray::HasQuestObject() const
 
 // @f4 0x1400c01b0
 namespace ns_ExtraAliasInstanceArray_HasNonStartsEnabledAlias {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 class BSAutoReadLock {
 public:
@@ -10123,13 +10081,6 @@ public:
     }
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint64_t unk010;
-};
 
 class ExtraAliasInstanceArray : public BSExtraData {
 public:
@@ -10157,14 +10108,6 @@ bool ExtraAliasInstanceArray::HasNonStartsEnabledAlias() const
 
 // @f4 0x1400c0260
 namespace ns_ExtraAliasInstanceArray_IsEssential {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 class BSAutoReadLock {
 public:
@@ -10214,13 +10157,6 @@ public:
     }
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint64_t unk010;
-};
 
 class ExtraAliasInstanceArray : public BSExtraData {
 public:
@@ -10246,14 +10182,6 @@ bool ExtraAliasInstanceArray::IsEssential() const
 
 // @f4 0x1400c0300
 namespace ns_ExtraAliasInstanceArray_IsProtected {
-struct BSReadWriteLock
-{
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct AliasForm
 {
@@ -10321,14 +10249,6 @@ bool ExtraAliasInstanceArray::IsProtected() const
 namespace ns_ExtraAliasInstanceArray_GetAliasID {
 class TESQuest;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t threadId;
-    uint32_t lockState;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -10357,13 +10277,6 @@ public:
     const T* end() const { return !size ? 0 : static_cast<const T*>(data) + size; }
 };
 
-class BSExtraData {
-public:
-    void* vtable;
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class ExtraAliasInstanceArray : public BSExtraData {
 public:
@@ -10534,15 +10447,6 @@ bool ExtraLightData_CompareImpl(S_0880* a, S_0880* b)
 
 // @f4 0x1400c08b0
 namespace ns_ExtraSceneData_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class BGSGodRays;
 
@@ -10650,9 +10554,6 @@ struct __declspec(align(8)) BSStringT : DynamicMemoryManagementPol {  // src: PD
     unsigned __int16 sMaxLen;
 };
 
-struct BSExtraData {  // src: PDB 1.10.155
-    char pad0[0x18];
-};
 struct BGSMessage {};  // src: PDB 1.10.155
 struct TESQuest {};  // src: PDB 1.10.155
 struct TESBoundObject {};  // src: PDB 1.10.155
@@ -10933,15 +10834,6 @@ public:
     unsigned int QLength() const;
     const char* QString() const;
     BSFixedStringCS& operator<<(const char* apString);
-
-    BSStringPool::Entry* pData;
-};
-
-// src: PDB 1.10.155 (class, member, QString and its parameter)
-class BSFixedString
-{
-public:
-    const char* QString() const;
 
     BSStringPool::Entry* pData;
 };
@@ -11623,23 +11515,6 @@ struct MemoryContextScope
     uint32_t saved;
 };
 
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;   // 08
-};
 
 class NiNode;
 
@@ -12446,14 +12321,6 @@ bool ExtraAttachedArrows3D::DataItem::GetTreeIndex(NiAVObject* ap3DRoot, unsigne
 
 // @f4 0x1400c2550
 namespace ns_ExtraAttachedArrows3D_CompareImpl {
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t cEtype;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -13485,15 +13352,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 public:
     uint8_t Header[0x10];   // 18
     TESForm* pForm;         // 28
-};
-
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
 };
 
 // src: RTTI (BSExtraData)
@@ -14635,15 +14493,6 @@ namespace ns_ExtraKeywords_LoadGame {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 // holds a write lock for a scope
 class BSAutoWriteLock
@@ -14752,11 +14601,6 @@ inline void ArrayQuickSort(BSTArray<T, Allocator>& arArray, const Compare& aComp
     }
 }
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -14785,14 +14629,6 @@ public:
     }
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;     // 08
-    uint64_t uiUnk10;       // 10
-};
 
 typedef BSTTuple<const BGSKeyword*, bool> KeywordOverride;
 
@@ -16584,13 +16420,6 @@ struct CollisionVtbl
 struct CollisionObject
 {
     CollisionVtbl* vtbl;
-};
-
-class BSFixedString
-{
-public:
-    void* pData;
-    BSFixedString(const char* text);
 };
 
 struct NiAVObject;

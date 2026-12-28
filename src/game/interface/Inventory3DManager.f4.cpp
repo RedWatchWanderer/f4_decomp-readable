@@ -4,6 +4,8 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
@@ -319,15 +321,6 @@ public:
     NiCamera* pCamera;
     unsigned int Flags,RenderObjects,FadeNodeDepth;
 };
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount() { unsigned int newRefCount=_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));if(newRefCount==0) DeleteThis(); }
-    unsigned int m_uiRefCount;
-};
 template<class T> class NiPointer
 {
 public:
@@ -365,7 +358,6 @@ public:
     float fFadeAmount;
     unsigned char eMultType,cMeshLODFadingLevel,ucCurrentMeshLODLevel,ucPreviousMeshLODLevel;
 };
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 class TESFileContainer { public: const TESFileArray* pArray; };
 class TESForm : public BaseFormComponent
@@ -792,22 +784,6 @@ public:
     void SetExtra(BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra);
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        uint32_t uiNewRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (uiNewRefCount == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject
 {
@@ -898,8 +874,6 @@ struct LoadedInventoryModel : public BaseLoadedInventoryModel
     void* pRenderCamera;
 };
 
-struct NiPoint2 { float x, y; };
-struct NiMatrix3 { float entry[3][4]; };
 
 class BSInputEventUser
 {
@@ -2952,11 +2926,6 @@ public:
     T* m_pObject;
 };
 
-// src: PDB 1.10.155 (member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (base, the member at 0x1d0; the size, 0x1e0)
 class BSShaderData : public BSIntrusiveRefCounted

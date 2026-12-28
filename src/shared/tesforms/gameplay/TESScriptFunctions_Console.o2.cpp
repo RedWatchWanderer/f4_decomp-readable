@@ -8859,13 +8859,6 @@ public:
     volatile long m_uiRefCount;   // 0x08
 };
 
-// The engine's immutable string.
-class BSFixedString
-{
-public:
-    void* m_data;
-};
-
 // A reference-counted pointer to a RefObject.
 struct RefPtr
 {
@@ -12788,15 +12781,6 @@ enum ForEachResult
 };
 }
 
-// src: PC_PDB_2019 (BSFixedString: the pooled string entry)
-class BSFixedString
-{
-public:
-    const char* QString() const;   // 0x141b41fe0
-
-    void* pData;
-};
-
 // src: PC_PDB_2019 (NiBinaryStream)
 class NiBinaryStream
 {
@@ -13940,10 +13924,6 @@ void ListedObjectOwner::TESQuest_ForEachStage_lambda_d9673309(ObjectTarget* cons
 // @f4 0x1405408c0
 namespace ns_BSScript_ObjectTypeInfo_ForEachVariable_lambda_388d309d {
 // src: PC_PDB_2019 0x1405408c0 (script variable name collector and array types)
-class BSFixedString {
-    const void* entry;
-};
-
 class BSScrapArrayAllocator;
 
 template <class T, class Allocator>
@@ -14071,10 +14051,6 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
 // @f4 0x1405409e0
 namespace ns_BSScript_ObjectTypeInfo_ForEachVariable_lambda_cf608e62 {
 // src: PC_PDB_2019 0x1405408c0 (script variable name collector and array types)
-class BSFixedString {
-    const void* entry;
-};
-
 class BSScrapArrayAllocator;
 
 template <class T, class Allocator>
@@ -14202,10 +14178,6 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
 // @f4 0x140540b00
 namespace ns_BSScript_ObjectTypeInfo_ForEachVariable_lambda_e89ee0c7 {
 // src: PC_PDB_2019 0x1405408c0 (script variable name collector and array types)
-class BSFixedString {
-    const void* entry;
-};
-
 class BSScrapArrayAllocator;
 
 template <class T, class Allocator>
@@ -14333,10 +14305,6 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
 // @f4 0x140540c20
 namespace ns_BSScript_ObjectTypeInfo_ForEachVariable_lambda_a65754cf {
 // src: PC_PDB_2019 0x1405408c0 (script variable name collector and array types)
-class BSFixedString {
-    const void* entry;
-};
-
 class BSScrapArrayAllocator;
 
 template <class T, class Allocator>
@@ -14464,10 +14432,6 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
 // @f4 0x140540d40
 namespace ns_BSScript_ObjectTypeInfo_ForEachVariable_lambda_2fa34c86 {
 // src: PC_PDB_2019 0x1405408c0 (script variable name collector and array types)
-class BSFixedString {
-    const void* entry;
-};
-
 class BSScrapArrayAllocator;
 
 template <class T, class Allocator>

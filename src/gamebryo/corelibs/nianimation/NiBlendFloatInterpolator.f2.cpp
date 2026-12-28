@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiBlendFloatInterpolator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <stdint.h>
 #include <emmintrin.h>
 #include <stddef.h>
@@ -199,22 +200,6 @@ namespace ns_NiBlendFloatInterpolator_BlendValues {
 extern const float NiBlendInterpolator_INVALID_TIME;
 extern const float NiInterpolator_INVALID_FLOAT;
 
-// src: PC_PDB_2019 (class name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
 
 // Intrusive reference-counted pointer.  src: PC_PDB_2019 (class name)
 template <class T>

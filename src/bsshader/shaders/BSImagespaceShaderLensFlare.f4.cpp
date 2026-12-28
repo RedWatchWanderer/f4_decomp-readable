@@ -1,5 +1,6 @@
 // Functions of bsshader/shaders/BSImagespaceShaderLensFlare in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include <new>
@@ -281,29 +282,7 @@ void BSImagespaceShaderLensFlare::RenderLensFlare(const NiCamera& arCamera)
 
 // @f4 0x1428192e0
 namespace ns_BSImagespaceShaderLensFlare_InitLensFlare {
-class NiPoint2 {
-public:
-    float x;
-    float y;
-};
 
-// src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (lCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t m_uiRefCount;
-};
 
 // src: RTTI (BSTriShape)
 class BSTriShape : public NiRefObject {

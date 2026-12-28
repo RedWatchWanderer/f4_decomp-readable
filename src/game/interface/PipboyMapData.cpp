@@ -2913,11 +2913,6 @@ struct BSStringPool {
 	struct Entry;
 };
 
-class BSFixedString {
-public:
-	BSStringPool::Entry* pData;
-};
-
 template <class T, int N>
 class DynamicMemoryManagementPol {};
 

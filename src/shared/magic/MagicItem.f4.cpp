@@ -1,5 +1,6 @@
 // Functions of shared/magic/MagicItem in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSTArray.h"
 #include <intrin.h>
 
@@ -125,11 +126,6 @@ public:
     BSFixedStringCS sFullName;  // src: reasoned name
 };
 
-// src: PC_PDB_2019 (class name)
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase() {}
-};
 
 // src: PC_PDB_2019 (class name)
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {

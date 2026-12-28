@@ -1,5 +1,6 @@
 // Functions of bsmain/BSProceduralGeometry in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <stdint.h>
 #include <intrin.h>
 #include <stddef.h>
@@ -483,10 +484,6 @@ uint64_t BSProceduralGeometry_Lightning_ProcessParams_LoadBinary(uint64_t arg1, 
 
 // @f4 0x141cdae80
 namespace ns_BSProceduralGeometry_Lightning_CreateInstance {
-class NiPoint2 {
-public:
-  float x, y;
-};
 class NiColorA {
 public:
   float r, g, b, a;

@@ -204,11 +204,6 @@ public:
 	bool CanUseIdle(TESIdleForm* apIdle) const;
 };
 
-class BaseFormComponent
-{
-public:
-	virtual ~BaseFormComponent();
-};
 
 class BGSIdleCollection : public BaseFormComponent
 {

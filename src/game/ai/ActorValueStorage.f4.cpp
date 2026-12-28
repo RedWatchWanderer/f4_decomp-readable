@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -98,16 +99,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped write lock.  src: PC_PDB_2019 (BSAutoWriteLock)
 class BSAutoWriteLock
@@ -166,11 +157,6 @@ void ActorValueStorage::RemoveBaseActorValue(const ActorValueInfo& arInfo)
 
 // @f4 0x140e25e30
 namespace ns_ActorValueStorage_ClearBaseValues {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -223,13 +209,6 @@ struct MemoryContextScope {
     uint32_t uiPrevious;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 class BSAutoWriteLock {
 public:
@@ -375,17 +354,6 @@ public:
 
 };
 
-// src: PC_PDB_2019, lock type and method names
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    // src: reasoned names for the lock's owner and state
-    uint32_t writerThread;
-    uint32_t lockState;
-};
 
 // src: PC_PDB_2019, read-lock policy
 template <class T>
@@ -472,11 +440,6 @@ void ActorValueStorage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
 
 // @f4 0x140e266b0
 namespace ns_ActorValueStorage_ClearData {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 

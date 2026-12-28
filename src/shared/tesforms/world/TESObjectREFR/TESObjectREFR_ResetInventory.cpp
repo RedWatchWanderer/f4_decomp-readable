@@ -1,3 +1,4 @@
+#include "BSReadWriteLock.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -19,12 +20,6 @@ struct BGSSaveLoadGame {
   bool IsLoading() const { return ((flags >> 1) & 1) != 0; }
 };
 extern BGSSaveLoadGame *pSaveLoadGame;
-class BSReadWriteLock {
-public:
-  unsigned uiWriterThread, uiLock;
-  void LockForRead() throw();
-  void UnlockRead() throw();
-};
 struct ReadGuard {
   BSReadWriteLock *lock;
   explicit ReadGuard(BSReadWriteLock &l) throw() : lock(&l) { l.LockForRead(); }

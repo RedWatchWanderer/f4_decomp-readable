@@ -1,5 +1,6 @@
 // Functions of game/script/BGSGameScriptStore in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "Setting.h"
 #include <new>
@@ -469,11 +470,6 @@ public:
     BSResource::Stream* pPtr;       // 0x00
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;        // 0x08
-};
 
 // What BSScript stores read from and write to.
 class BSStorage : public BSIntrusiveRefCounted

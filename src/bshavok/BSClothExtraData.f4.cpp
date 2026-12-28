@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "hkPlanarPrelude.h"
 #include "NiExtraData.h"
 #include "Setting.h"
@@ -661,10 +662,6 @@ namespace ns_BSClothExtraData_CreateInstance {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 class NiAVObject;
-class NiMatrix3 {
-public:
-  __m128 rows[3];
-};
 class NiTransform {
 public:
   NiMatrix3 rotate;
@@ -1001,7 +998,6 @@ public:
     unsigned char unknown050[0x10];
 };
 
-// src: PDB 1.10.155 (the size, 0x18, a gap named by its offset)
 // src: PDB 1.10.155 (base, the destructor, the constructors, the members used, at their offsets, static members, the size, 0x80, gaps named by their offset)
 class BSClothExtraData : public NiExtraData
 {

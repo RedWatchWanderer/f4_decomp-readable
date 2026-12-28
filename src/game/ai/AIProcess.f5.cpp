@@ -1,5 +1,6 @@
 // Functions of game/ai/AIProcess in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -207,14 +208,6 @@ public:
     uint32_t uiFlags;               // 2c
 };
 
-// src: PC_PDB_2019 (AITimer; 8 bytes)
-// src: reasoned name (the members: the time the timer was started and the time it runs out)
-class AITimer
-{
-public:
-    float fStartTime;               // 00
-    float fTargetTime;              // 04
-};
 
 class AIProcess;
 

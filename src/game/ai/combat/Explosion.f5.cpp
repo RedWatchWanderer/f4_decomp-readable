@@ -5,6 +5,11 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
+#include "BSSoundHandle.h"
+#include "NiTransform.h"
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -142,13 +147,6 @@ class BSTArray<T, BSTSmallArrayHeapAllocator<Bytes>> : public BSTSmallArrayHeapA
 template <class T, unsigned int N> class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N>>
 {
 };
-class BSSoundHandle
-{
-  public:
-    unsigned int soundID;
-    bool assumeSuccess;
-    signed char state;
-};
 template <class T> class __declspec(novtable) BSTEventSink
 {
   public:
@@ -177,16 +175,6 @@ class __declspec(novtable) IAnimationGraphManagerHolder
 {
   public:
     virtual ~IAnimationGraphManagerHolder();
-};
-class __declspec(novtable) IKeywordFormBase
-{
-  public:
-    virtual ~IKeywordFormBase();
-};
-class __declspec(novtable) ActorValueOwner
-{
-  public:
-    virtual ~ActorValueOwner();
 };
 
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
@@ -518,11 +506,6 @@ class TESObjectCELL
   public:
     void AddReference(TESObjectREFR *, bool);
 };
-class __declspec(novtable) BaseFormComponent
-{
-  public:
-    virtual ~BaseFormComponent();
-};
 class TESObject : public TESForm
 {
 };
@@ -712,13 +695,6 @@ class ProjectileLaunchData
     bool alwaysHit, noDamageOutsideCombat, autoAim, useOrigin, deferInitialization, tracer, forceConeOfFire,
         intentionalMiss, allow3D, penetrates, ignoreNearCollisions;
     ProjectileLaunchData();
-};
-class NiTransform
-{
-  public:
-    NiMatrix3 rotation;
-    NiPoint3 translation;
-    float scale;
 };
 class Projectile : public TESObjectREFR
 {

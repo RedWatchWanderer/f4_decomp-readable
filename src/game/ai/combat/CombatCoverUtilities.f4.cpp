@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatCoverUtilities in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -14,6 +15,7 @@
 #include "shared/CombatPathRequestGeneric.h"
 #include "shared/CombatPathT.h"
 #include "shared/CombatPathingGoalPolicyStandard.h"
+#include "BSFixedString.h"
 
 // @f4 0x141009a60
 namespace ns_CombatCoverSearchData_dtor {
@@ -36,22 +38,6 @@ struct HeapArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// The base of Gamebryo's reference-counted objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -1030,22 +1016,6 @@ struct HeapArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// The base of Gamebryo's reference-counted objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -1140,12 +1110,6 @@ class BSPointerHandleManagerInterface
 {
 public:
     static __declspec(noalias) bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arspPointer);
-};
-
-class BSFixedString
-{
-public:
-    const char* pData;
 };
 
 class IAnimationGraphManagerHolder
@@ -2163,10 +2127,6 @@ class __declspec(novtable) CombatObjectBase {
 public:
     virtual ~CombatObjectBase();
     unsigned refCount;
-};
-struct AITimer {
-    float fStartTime;
-    float fTargetTime;
 };
 class __declspec(novtable) CombatPath : public CombatObjectBase {
     unsigned hActor, eState, eLastState, eSpeed;

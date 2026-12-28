@@ -1,5 +1,6 @@
 // Functions of bsmain/BSGeometryConstructor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <math.h>
 #include "shared/NiColorA.h"
 
@@ -25,10 +26,6 @@ public:
     float w;
 };
 
-class NiMatrix3 {
-public:
-    float entry[3][3];
-};
 
 class BSUtilities {
 public:
@@ -91,10 +88,6 @@ public:
     float w;
 };
 
-class NiMatrix3 {
-public:
-    float entry[3][3];
-};
 
 class BSUtilities {
 public:
@@ -157,10 +150,6 @@ public:
     float w;
 };
 
-class NiMatrix3 {
-public:
-    float entry[3][3];
-};
 
 class BSUtilities {
 public:

@@ -1638,12 +1638,6 @@ template NativeFunction2<BGSEncounterZone, ArrayWrapper<Actor*>, BGSKeyword*, BG
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSEncounterZone_int {
 // src: PC_PDB_2019 0x1413a7c00
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };
@@ -2095,12 +2089,6 @@ template bool NativeFunction2<BGSEncounterZone, int, BGSKeyword *, BGSKeyword *>
 // @f4 0x1413a7cd0
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSEncounterZone_ArrayWrapper {
 // src: PC_PDB_2019 0x1413a7cd0
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

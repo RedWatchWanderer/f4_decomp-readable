@@ -7181,14 +7181,6 @@ public:
     NiPoint3 operator-(const NiPoint3& p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
 };
 
-struct NiMatrix3 {
-    __m128 rows[3];
-    NiMatrix3(const NiMatrix3& m) {
-        rows[0] = m.rows[0];
-        rows[1] = m.rows[1];
-        rows[2] = m.rows[2];
-    }
-};
 
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
 
@@ -7811,14 +7803,6 @@ public:
     NiPoint3 operator-(const NiPoint3& p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
 };
 
-struct NiMatrix3 {
-    __m128 rows[3];
-    NiMatrix3(const NiMatrix3& m) {
-        rows[0] = m.rows[0];
-        rows[1] = m.rows[1];
-        rows[2] = m.rows[2];
-    }
-};
 
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
 

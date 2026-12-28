@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/objects/BGSDebris in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSSimpleList.h"
 #include <xmmintrin.h>
 #include <math.h>
@@ -26,10 +27,6 @@ public:
             x = 0; y = 0; z = 0;
         }
     }
-};
-class NiMatrix3 {
-public:
-    __m128 rows[3];
 };
 struct BGSDebrisData {
     char modelData[72];

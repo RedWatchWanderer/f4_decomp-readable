@@ -6,6 +6,9 @@
 #define NIPOINT4_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSSoundHandle.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <xmmintrin.h>
@@ -503,21 +506,6 @@ public:
     void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    volatile long uiRefCount;
-};
 
 class NiNode;
 
@@ -1463,13 +1451,6 @@ struct __declspec(align(16)) NiMatrix3
     NiPoint3A row2;
 };
 
-class NiBound
-{
-public:
-    NiPoint3 center;
-    float radius;
-};
-
 class NiRefObject
 {
 public:
@@ -2015,7 +1996,6 @@ public:
 };
 
 class NiPoint4 { public: float x, y, z, w; };
-class NiMatrix3 { public: NiPoint4 m_pEntry[3]; };
 class BGSParticleObjectCloneTask;
 class BSTempEffectParticle : public BSTempEffect {
 public:
@@ -2136,22 +2116,6 @@ class BGSImpactData;
 class BGSDecalEmitter;
 class BGSParticleObjectCloneTask;
 
-// Gamebryo's reference-counted base (after CommonLibF4 NiRefObject.h).  src: RTTI (vtable)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    uint32_t m_uiRefCount;
-};
 
 // Gamebryo's reference-counting pointer (after CommonLibF4 NiSmartPointer.h).
 template <class T>
@@ -2188,24 +2152,8 @@ class NiAVObject : public NiObject {
 class NiNode : public NiAVObject {
 };
 
-// src: PC_PDB_2019 NiMatrix3 / NiPoint3 / NiTransform
-class NiMatrix3 {
-public:
-    float m_pEntry[3][4];
-};
 
-class NiTransform {
-public:
-    NiMatrix3 Rotate;
-    NiPoint3 Translate;
-    float fScale;
-};
 
-class BSSoundHandle {
-public:
-    uint32_t uiID;
-    bool bAssumeSuccess;
-};
 
 // src: PC_PDB_2019 BSTempEffect
 class BSTempEffect : public NiObject {
@@ -2414,21 +2362,6 @@ namespace BSContainer
     };
 }
 
-// Reference count at +0x08; slot 1 of the vtable frees the object when the count reaches zero.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 class BSTempEffect : public NiRefObject
 {
@@ -2667,7 +2600,6 @@ public:
 };
 
 class NiPoint4 { public: float x, y, z, w; };
-class NiMatrix3 { public: NiPoint4 m_pEntry[3]; };
 class BGSParticleObjectCloneTask;
 class BSTempEffectParticle : public BSTempEffect {
 public:
@@ -2787,7 +2719,6 @@ public:
     static MemoryManager& GetSingleton(){if(MemoryManager_Instance_uiinitFence!=2)UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer;}
     void Deallocate(void*,bool);
 };
-class NiRefObject {public: virtual ~NiRefObject();virtual void DeleteThis();long m_uiRefCount;void IncRefCount(){_InterlockedIncrement(&m_uiRefCount);}void DecRefCount(){const unsigned int count=_InterlockedDecrement(&m_uiRefCount);if(count==0)DeleteThis();}};
 template<class T> class NiPointer {
     T* m_pObject;
 public:

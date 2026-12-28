@@ -1,5 +1,9 @@
 // Functions of game/ai/combat/CombatBehaviorChargingMovement in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
+#include "BSIntrusiveRefCounted.h"
+#include "AITimeStamp.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -1778,32 +1782,6 @@ namespace ns_CombatBehaviorChargePast_Update {
 // without hitting it for less than the charging go-close time; once the target has moved further
 // than the two actors' widths allow, a new path is built.
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    // src: PC_PDB_2019 0x1400118f0 (NiRefObject::DecRefCount returns the new count)
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if (uiCount == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // The reference counted object behind a pointer handle: the low ten bits of the count are the
 // count, the rest belongs to the handle manager.
@@ -1994,20 +1972,7 @@ public:
     T Flags;
 };
 
-// src: PC_PDB_2019 AITimer  (game/ai/aitimer.h)
-class AITimer
-{
-public:
-    float fStartTime;
-    float fTargetTime;
-};
 
-// src: PC_PDB_2019 AITimeStamp  (game/ai/aitimer.h)
-class AITimeStamp
-{
-public:
-    float fTime;
-};
 
 class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
@@ -5079,19 +5044,6 @@ inline long AtomicDecrement(volatile long* v)
     return count;
 }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    void DecRefCount()
-    {
-        if (AtomicDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;     // 0x08
-};
 
 template <class T>
 class NiPointer
@@ -5231,13 +5183,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
 // @f4 0x14085eb20
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge {
 class CombatNavmeshSearch; class CombatPathBuilder; class CombatNavmeshSearchNode; class BSFastNavmeshEdgeHandle;
-class NiPoint3 {
-public:
-    float x,y,z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
-struct NiPoint2 { float x,y; };
 template<class T> struct RequestPointer { T* pObject; };
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 void BSTArrayBase_ctor(BSTArrayBase*);
@@ -5249,14 +5194,6 @@ public:
 };
 class BSNavmeshInfo;
 class BSPathingCell;
-struct BSPathingLocation {
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const RequestArray<const BSNavmeshInfo*>* pNavMeshes;
-    RequestPointer<BSPathingCell> spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags, uiClientData;
-};
 struct BSPathingStart { BSPathingLocation Location; float Tangent; };
 struct BSPathingGoal {
     NiPoint3 TargetPoint;
@@ -5278,7 +5215,6 @@ struct RequestSmallArray { RequestSmallArrayAllocator allocator; BSTArrayBase ba
 struct MovementActorAvoidanceParameters { RequestSmallArray Actors; unsigned int uiFlags; };
 struct MeanderSettingsData { enum MeanderType { NONE=0 } eType; NiPoint2 AmplitudeRange, WavelengthRange; };
 class IMovementParameters;
-struct BSIntrusiveRefCounted { unsigned int m_refCount; };
 class BSPathingRequest : public BSIntrusiveRefCounted {
 public:
     virtual ~BSPathingRequest();
@@ -5360,10 +5296,6 @@ struct BSFastNavmeshTriHandle { BSNavmesh* pNavMesh;unsigned short usTriangle; }
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle { NiPoint3 Location; };
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy { public: BSFastNavmeshTriLocation Goal; };
 class CombatPathingGoalPolicyStandard : public CombatPathingGoalPolicyLocation {};
-class NiRefObject {
-public: virtual ~NiRefObject();virtual void DeleteThis();long m_uiRefCount;
- void DecRefCount() { unsigned int newRefCount=_InterlockedDecrement(&m_uiRefCount);if(newRefCount==0) DeleteThis(); }
-};
 class CombatObject : public NiRefObject {};
 class CombatTargetLocationSearch : public CombatObject {};
 template<class T> class NiPointer {
@@ -7430,22 +7362,6 @@ void CombatBehaviorTreeNodeObject<CombatBehaviorWithdraw>::Enter(CombatBehaviorT
 
 // @f4 0x14086fea0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_Exit {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -7785,23 +7701,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 
 class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>
@@ -8651,11 +8550,6 @@ public:
   BGSLoadGameBuffer *pBuffer;
 };
 
-class AITimer {
-public:
-  float fStart;
-  float fEnd;
-};
 template <class T> class CombatFlagsT {
 public:
   T iFlags;
@@ -8795,11 +8689,6 @@ public:
   BGSLoadGameBuffer *pBuffer;
 };
 
-class AITimer {
-public:
-  float fStart;
-  float fEnd;
-};
 template <class T> class CombatFlagsT {
 public:
   T iFlags;

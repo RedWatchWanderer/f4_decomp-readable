@@ -1,5 +1,9 @@
 // Functions of bsmain/BSSceneGraph in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -127,12 +131,6 @@ class bhkRigidBody; class bhkLimitedHingeConstraint; class bhkNPCollisionObject;
 class NiStream; class NiObjectGroup; class NiControllerManager; class NiTimeController; class NiExtraDataContainer;
 class PerformOpFunc; class NiAlphaProperty; class NiCullingProcess; class NiCollisionObject; class NiCamera;
 class NiUpdateData;
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    unsigned int m_uiRefCount;
-};
 template<class T> struct NiPointer { T* m_pObject; };
 class NiObjectNET : public NiObject {
 public:
@@ -141,9 +139,6 @@ public:
     NiExtraDataContainer* pExtra;
 };
 struct NiPoint4 { float x, y, z, w; };
-struct NiMatrix3 { NiPoint4 m_pEntry[3]; };
-struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
-struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 template<class T, class Owner> struct NiTFlags { T Flags; };
 class NiAVObject : public NiObjectNET {
 public:

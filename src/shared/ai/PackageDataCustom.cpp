@@ -1,5 +1,6 @@
 // Functions of shared/ai/PackageDataCustom in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "MemoryManager.h"
@@ -349,11 +350,6 @@ class TESFile;
 class TESCustomPackageData;
 class IProcedureTreeVisitor;
 
-// src: PC_PDB_2019 (layout); virtual functions: modding community
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: PC_PDB_2019
 class TESForm : public BaseFormComponent {

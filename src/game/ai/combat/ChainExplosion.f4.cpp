@@ -2,6 +2,9 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -65,17 +68,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
     public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,
@@ -100,11 +93,6 @@ public:
     char pad110[0x600 - 0x110];
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
-};
 
 class TBO_InstanceData : public BSIntrusiveRefCounted
 {

@@ -2498,13 +2498,6 @@ int32_t BSResource_GlobalLocations_Traverse_BSResource_DeleteFunctor(ListOwner* 
 
 // @f4 0x141b7f400
 namespace ns_BSResource_GlobalPaths_Traverse_BSResource_DeleteFunctor {
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    const char* data;
-};
-
 namespace BSResource
 {
     enum ErrorCode

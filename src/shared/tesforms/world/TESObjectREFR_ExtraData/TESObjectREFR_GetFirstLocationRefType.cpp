@@ -4,6 +4,9 @@
 // layouts from the PC_PDB_2019 class facts.
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "ActorValueOwner.h"
@@ -33,14 +36,6 @@ namespace BGSInventoryListEvent {
 class TESBoundObject : public TESForm {
 };
 
-// BSReadWriteLock.h layout plus the members this function calls (Q5 debt: flag-only).
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;   // 0x4
-};
 
 // src: PC_PDB_2019 BSAutoReadLock (struct key as in the map's decorated names); members src: reasoned from the
 // disassembly (lock on entry, null-checked unlock on exit)
@@ -50,20 +45,7 @@ struct BSAutoReadLock {
     BSReadWriteLock* pLock;   // src: reasoned (the lock the destructor releases)
 };
 
-// src: PC_PDB_2019 BSIntrusiveRefCounted (size 0x4)
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;   // 0x0
-};
 
-// src: PC_PDB_2019 BSExtraData (size 0x18)
-class BSExtraData {
-public:
-    virtual ~BSExtraData();   // slot 0 of ??_7BSExtraData@@6B@ is ??_GBSExtraData@@UEAAPEAXI@Z (PC_PDB_2019 0x140042e90)
-    BSExtraData* pNext;   // 0x8
-    unsigned short usFlags;   // 0x10
-    unsigned char cEtype;   // 0x12
-};
 
 // src: PC_PDB_2019 ExtraLocationRefType (size 0x30)
 class ExtraLocationRefType : public BSExtraData {

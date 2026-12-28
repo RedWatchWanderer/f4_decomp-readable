@@ -4,6 +4,8 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -330,13 +332,6 @@ private:
 };
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {
@@ -881,13 +876,6 @@ private:
 };
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {
@@ -1044,10 +1032,6 @@ extern float fCombatChargingGoCloseIfNotHittingTime_uValue_str;
 class BSNavmeshInfo;
 class BSPathingCell;
 
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
@@ -1497,13 +1481,6 @@ private:
 };
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {
@@ -1660,10 +1637,6 @@ extern float fCombatChargingGoCloseIfNotHittingTime_uValue_str;
 class BSNavmeshInfo;
 class BSPathingCell;
 
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
@@ -2119,30 +2092,6 @@ namespace ns_CombatBehaviorSideswipe_Update {
 // (the unreachable distance of its destination is then recorded on the combat state) or when the
 // path is no longer moving the actor close enough to its target.
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    // src: PC_PDB_2019 0x1400118f0 (NiRefObject::DecRefCount returns the new count)
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount =
-            static_cast<unsigned int>(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-        if (uiCount == 0)
-            DeleteThis();
-        return uiCount;
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // The handled objects keep the free-list bits of their handle in the low bits of the count.
 class BSHandleRefObject : public NiRefObject

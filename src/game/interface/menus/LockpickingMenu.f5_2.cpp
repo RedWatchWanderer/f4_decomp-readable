@@ -1,5 +1,10 @@
 // Functions of game/interface/menus/LockpickingMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "NiMatrix3.h"
+#include "BSSoundHandle.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -31,9 +36,6 @@ public:
 template <class T, class TAllocator = BSTArrayHeapAllocator>
 class BSTArray : public TAllocator, public BSTArrayBase {};
 
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;
-};
 
 template <class T>
 struct BSTSingletonImplicit {
@@ -101,10 +103,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner {
 public:
@@ -296,10 +294,6 @@ public:
     int eInputContext;
 };
 
-struct BSReadWriteLock {
-    unsigned int uiThreadID;
-    unsigned int uiLock;
-};
 
 struct HUDModeType {
     BSFixedString Name;
@@ -329,16 +323,7 @@ struct NiPoint4 {
     float w;
 };
 
-class NiMatrix3 {
-public:
-    NiPoint4 m_pEntry[3];
-};
 
-struct BSSoundHandle {
-    unsigned int uiSoundID;
-    bool bAssumeSuccess;
-    signed char cState;
-};
 
 struct LockModelHandle {
     void* pEntry;

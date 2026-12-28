@@ -1,5 +1,6 @@
 // Functions of shared/facegen/BSFaceGenModelMap in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include <intrin.h>
@@ -27,15 +28,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile unsigned int uiWriterThread;
-    volatile unsigned int uiLockValue;
-};
 
 class BSAutoReadLock
 {

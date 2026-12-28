@@ -622,10 +622,6 @@ struct NiPoint4
     } v;
 };
 
-struct NiMatrix3
-{
-    NiPoint4 m_pEntry[3];
-};
 
 // NiMatrix3::GetRow  // src: PDB 1.10.155
 void NiMatrix3_GetRow_BSOcclusionPlane(NiMatrix3* pThis, unsigned int uiRow, float* pRow)

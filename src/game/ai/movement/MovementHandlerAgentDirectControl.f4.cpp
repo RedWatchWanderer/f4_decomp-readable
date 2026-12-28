@@ -1,5 +1,6 @@
 // Functions of game/ai/movement/MovementHandlerAgentDirectControl in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 #include <math.h>
@@ -59,12 +60,6 @@ public:
 class IMovementHandlerAgent {
 public:
   virtual void UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta &) = 0;
-};
-class BSReadWriteLock {
-public:
-  unsigned owner, lock;
-  void LockForRead();
-  void UnlockRead();
 };
 class MovementHandlerAgent : public MovementAgent,
                              public IMovementHandlerAgent {};
@@ -157,11 +152,6 @@ struct NiPoint3 {
     }
 };
 
-class BSReadWriteLock {
-public:
-    void UnlockWrite();
-    uint32_t writer, state;
-};
 void BSReadWriteLock_LockForWrite(BSReadWriteLock*);
 struct WriteGuard {
     BSReadWriteLock* lock;
@@ -210,11 +200,6 @@ void SetRotationTarget(RotationState& rotation, const NiPoint3& requested, float
 
 // @f4 0x140f384c0
 namespace ns_MovementHandlerAgentDirectControl_RampToMovementSpeed {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 

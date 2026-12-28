@@ -1,5 +1,6 @@
 // Functions of shared/ai/PackageLocation in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
@@ -1378,11 +1379,6 @@ public:
     long m_uiRefCount;          // 08
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {

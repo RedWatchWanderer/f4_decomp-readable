@@ -1,5 +1,6 @@
 // Functions of game/script/eventhandlers/BGSGameScriptFragmentEventHandler in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <functional>
 #include <intrin.h>
 #include <memory>
@@ -1349,11 +1350,6 @@ public:
     const void* pEntry;
 };
 
-// The reference counted base of script objects (count after the vtable pointer).
-class BSIntrusiveRefCounted {
-public:
-    volatile long uiRefCount;
-};
 
 template <class T>
 class BSTSmartPointer {

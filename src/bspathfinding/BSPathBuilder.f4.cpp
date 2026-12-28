@@ -2081,7 +2081,6 @@ struct TriangleFilters : FilterStorage, BSTArrayBase {
         }
     }
 };
-class BSPathingLocation {public: float position[3]; const void* navMesh; const void* navMeshes; void* cell; unsigned short triangle; unsigned char flags, clientData;};
 class BSPathingRequest;
 struct RequestPtr { BSPathingRequest* request; void CreateFilters(TriangleFilters&) const; };
 class BSPathingSolution;

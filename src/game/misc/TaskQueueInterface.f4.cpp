@@ -1,6 +1,7 @@
 // Functions of game/misc/TaskQueueInterface in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "NiObject.h"
@@ -2265,11 +2266,6 @@ public:
     BSExtraData* GetExtraData(unsigned char type) const;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 struct ReadLockGuard {
     BSReadWriteLock* target;

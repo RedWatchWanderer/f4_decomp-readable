@@ -1,5 +1,6 @@
 // Functions of game/script/bindings/BGSBGSRefCollectionAliasBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "Setting.h"
@@ -692,9 +693,6 @@ public:
     ~BSFixedString();
 };
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

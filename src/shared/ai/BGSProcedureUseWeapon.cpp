@@ -1,5 +1,7 @@
 // Functions of shared/ai/BGSProcedureUseWeapon in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "AITimeStamp.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
@@ -1505,13 +1507,6 @@ struct PathingStreamLoadGame
     BGSLoadGameBuffer* m_buffer;    // 08
 };
 
-// src: PC_PDB_2019 (AITimeStamp)
-struct AITimeStamp
-{
-    void LoadGame(BGSLoadGameBuffer* buffer);
-
-    float m_time;
-};
 
 // src: PC_PDB_2019 (IProcedureTreeExecState)
 class IProcedureTreeExecState
@@ -3034,27 +3029,6 @@ OwnedRef** NiPointer_EquippedItemData_operator_assign_BGSProcedureUseWeapon(Owne
 
 // @f4 0x1407135c0
 namespace ns_EquippedItem_operator_assign {
-// The engine's reference-counted base: a private stand-in.
-// src: PDB 1.10.155 (class name, member names)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    uint32_t IncRefCount() { return _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    uint32_t DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-        {
-            DeleteThis();
-        }
-        return newRefCount;
-    }
-
-    uint32_t m_uiRefCount;
-};
 
 // The engine's counted pointer: a private stand-in. It releases its object through its own Release member.
 // src: PDB 1.10.155 (class name, member names, Acquire, Release and their parameter name)
@@ -3159,27 +3133,6 @@ EquippedItem& EquippedItem::operator=(const EquippedItem& rhs)
 
 // @f4 0x140713620
 namespace ns_EquippedWeapon_operator_assign {
-// The engine's reference-counted base: a private stand-in.
-// src: PDB 1.10.155 (class name, member names)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    uint32_t IncRefCount() { return _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    uint32_t DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-        {
-            DeleteThis();
-        }
-        return newRefCount;
-    }
-
-    uint32_t m_uiRefCount;
-};
 
 // The engine's counted pointer: a private stand-in. It releases its object through its own Release member.
 // src: PDB 1.10.155 (class name, member names, Acquire, Release and their parameter name)
@@ -3595,23 +3548,6 @@ uint32_t BSTTupleNiPointerBGSAttackDataFloatArrayScrap::AddUninitialized()
 
 // @f4 0x140713a60
 namespace ns_BSTArray_Clear_BGSAttackData {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -3701,19 +3637,6 @@ void BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_Destroy(void*, IProcedur
 namespace ns_BSTArray_DestructItems_BGSAttackData {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 template <class T> class NiPointer {
 public:
@@ -4072,20 +3995,6 @@ void* BGSProcedureTyped_BGSProcedureBase_kProcedureUseWeaponParamTypes_QTypeS()
 namespace ns_BSTArray_RemoveFast_BGSAttackData {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 template <class T> class NiPointer {
 public:

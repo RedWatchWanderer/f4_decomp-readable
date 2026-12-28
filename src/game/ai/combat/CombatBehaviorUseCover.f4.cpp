@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorUseCover in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
@@ -140,11 +141,6 @@ extern float fCombatCoverUpdateTime_uValue_str;
 extern float fCombatCoverSearchFailedDelayMin_uValue_str;
 extern ActorHandle BSUntypedPointerHandle_21_5_hNull;
 
-class AITimeStamp
-{
-public:
-    float fTimeStamp;
-};
 
 class AITimer
 {
@@ -1330,10 +1326,6 @@ public:
     float fDuration;
 };
 
-class AITimeStamp {
-public:
-    float fTime;
-};
 
 class CombatAIFormulas {
 public:

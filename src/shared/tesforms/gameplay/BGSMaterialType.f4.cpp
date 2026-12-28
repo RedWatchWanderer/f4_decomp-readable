@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/gameplay/BGSMaterialType in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
@@ -27,15 +28,6 @@ public:
     const char* pData;   // 00
 };
 
-// src: PC_PDB_2019 (BaseFormComponent: slot 3 is ClearDataComponent)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual void VirtualSlot01();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-};
 
 // src: PC_PDB_2019 (TESModel)
 class TESModel : public BaseFormComponent

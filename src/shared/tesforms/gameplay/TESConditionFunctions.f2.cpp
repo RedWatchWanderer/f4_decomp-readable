@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/gameplay/TESConditionFunctions in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include <math.h>
 #include <string.h>
 #include "NiPoint3.h"
@@ -1786,10 +1787,6 @@ private:
     uint64_t : 64;
 };
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 class MagicTarget {
 public:

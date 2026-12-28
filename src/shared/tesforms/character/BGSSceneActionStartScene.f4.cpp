@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/character/BGSSceneActionStartScene in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
@@ -680,7 +681,6 @@ extern TESObjectREFR* pPlayer_2;
 extern const float real_3f800000;
 bool BGSScene_QPlayerDialogueScene(BGSScene* apScene);
 
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 template <class T, class Owner> class NiTFlags {
 public:
     void SetBit(T mask) { m_uFlags |= mask; }

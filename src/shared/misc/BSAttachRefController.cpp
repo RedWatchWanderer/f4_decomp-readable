@@ -1,5 +1,6 @@
 // Functions of shared/misc/BSAttachRefController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
@@ -135,11 +136,6 @@ public:
     float scale;
 };
 
-struct NiBound
-{
-    NiPoint3 center;
-    float radius;
-};
 
 class NiUpdateData
 {

@@ -10398,22 +10398,6 @@ float CombatPathingSearchPolicyTunnel_CalculateCost_CombatPathingSearchPolicySta
 
 // @f4 0x1408b6e00
 namespace ns_BSTArray_Clear_CombatCoverSearchDebugData {
-// Reference-counted base: vtable, then the count.  src: modding community (CommonLibF4 NiRefObject)
-class NiRefObject {
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void DecRefCount()
-	{
-		const uint32_t newRefCount = static_cast<uint32_t>(_InterlockedDecrement(&refCount));
-		if (newRefCount == 0) {
-			DeleteThis();
-		}
-	}
-
-	long refCount;
-};
 
 // Smart pointer that releases its object.  src: modding community (CommonLibF4 NiPointer)
 template <class T>
@@ -11533,19 +11517,6 @@ void ObjectDeleter::BSTDerivedCreator_CombatPathingRequestCovered_BSPathingReque
 namespace ns_BSTArray_DestructItems_NiPointer_CombatCoverSearchDebugData {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 template <class T> class NiPointer {
 public:

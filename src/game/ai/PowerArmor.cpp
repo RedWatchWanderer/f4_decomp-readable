@@ -1,5 +1,8 @@
 // Functions of game/ai/PowerArmor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -659,12 +662,6 @@ public:
   bool SetMarkerReserved(unsigned int aiMarkerIndex, Actor *apActor, bool abVal, bool abAllowOverwriting) throw();
 };
 
-class BSReadWriteLock {
-public:
-  unsigned state[2];
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-};
 struct BSAutoWriteLock {
   BSReadWriteLock *lock;
   explicit BSAutoWriteLock(BSReadWriteLock &arLock) throw() : lock(&arLock) { lock->LockForWrite(); }
@@ -929,14 +926,6 @@ public:
     bool bInBorderRegion;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 struct ExitBlockedFunctor
 {
@@ -1536,10 +1525,6 @@ struct RemoveItemData {
       : object(apObject), count(aiCount), reason(aeReason), otherContainer(apOther), dropLoc(0), rotate(0) {}
 };
 
-class BSReadWriteLock {
-public:
-  unsigned state[2];
-};
 class BaseExtraList {
 public:
   void *entries[3];
@@ -4527,11 +4512,6 @@ int64_t GetPowerArmorConditionProtectedByArmor(int64_t *argument1,uint64_t argum
 
 // @f4 0x1409d3650
 namespace ns_UnloadPowerArmorPreloadData {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -8040,11 +8020,6 @@ public:
     BGSMaterialType* pAltBlockMaterialType;
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {
@@ -10865,10 +10840,6 @@ template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileContainer {
 public:
@@ -11038,10 +11009,6 @@ BGSKeyword* PowerArmor_GetArmorKeyword();  // PowerArmor::GetFrameKeyword
 // BSTArray<TESObjectARMO::ArmorAddon,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::SetAddonTextureDegradeFunctor>
 void BSTArray_ForEach_SetAddonTextureDegradeFunctor(BSTArray<TESObjectARMO::ArmorAddon, BSTArrayHeapAllocator>* apArray, const SetAddonTextureDegradeFunctor& arFunctor);
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 class BGSInventoryItem {
 public:
@@ -11555,10 +11522,6 @@ template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileContainer {
 public:
@@ -11728,10 +11691,6 @@ BGSKeyword* PowerArmor_GetArmorKeyword();  // PowerArmor::GetFrameKeyword
 // BSTArray<TESObjectARMO::ArmorAddon,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::QueueAddonsFunctor>
 void BSTArray_ForEach_QueueAddonsFunctor(BSTArray<TESObjectARMO::ArmorAddon, BSTArrayHeapAllocator>* apArray, const QueueAddonsFunctor& arFunctor);
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 class BGSInventoryItem {
 public:
@@ -11896,10 +11855,8 @@ uint32_t TESContainer_ForEachContainerObject_lambda_c3f739a5(RecordList* list, H
 // @f4 0x1409d9a50
 namespace ns_TESContainer_ForEachContainerObject_lambda_c8ab5a56 {
 namespace BSContainer {enum ForEachResult {kStop,kContinue};}
-class BaseFormComponent {public:virtual ~BaseFormComponent();};
 class TESForm:public BaseFormComponent {public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;};
 class TESBoundObject:public TESForm {};
-class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Policy=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* get()const{return pPtr;}T* operator->()const{return pPtr;}};
 class ExtraDataList;
@@ -12962,17 +12919,6 @@ public:
     const_iterator end() const { return const_iterator(size == 0 ? 0 : (const T*)data + size); }
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(class TESForm* apForm);
-    virtual void CopyComponent(BaseFormComponent* apComponent, class TESForm* apForm);
-    virtual void CopyComponent(BaseFormComponent* apComponent);
-};
 
 class IKeywordFormBase
 {
@@ -13815,12 +13761,6 @@ public:
 class BGSKeyword;
 class TBO_InstanceData;
 
-// src: PDB 1.10.155 (the virtual destructor)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: PDB 1.10.155 (the virtual destructor and HasKeyword in their slots)
 class IKeywordFormBase
@@ -14117,12 +14057,6 @@ public:
 class BGSKeyword;
 class TBO_InstanceData;
 
-// src: PDB 1.10.155 (the virtual destructor)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: PDB 1.10.155 (the virtual destructor and HasKeyword in their slots)
 class IKeywordFormBase
@@ -14328,14 +14262,6 @@ class BSExtraData;
 class TBO_InstanceData;
 class BGSMod;
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiWriterThread;
-    int32_t iLock;
-};
 
 class BSAutoReadLock
 {
@@ -15560,15 +15486,6 @@ void NiCamera::BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocato
 
 // @f4 0x1409dcc40
 namespace ns_LoadedReferenceMap_GetCount {
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 class BSAutoReadLock
 {

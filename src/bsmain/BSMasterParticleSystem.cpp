@@ -1630,22 +1630,6 @@ uint16_t Object::BSPSysMultiTargetEmitterCtlr_QMaxEmitters()
 
 // @f4 0x141cfb3a0
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Remove {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class NiAVObject : public NiRefObject {

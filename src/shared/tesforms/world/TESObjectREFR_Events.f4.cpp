@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/world/TESObjectREFR_Events in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include <memory>
@@ -1808,10 +1809,6 @@ void TESObjectREFR_Events_SendOnSpeechChallengeAvailable(const ObjectRef* refere
 
 // @f4 0x1404666e0
 namespace ns_BSStorage_ReadString_BSFixedStringCS {
-struct BSIntrusiveRefCounted
-{
-    mutable unsigned int refCount;
-};
 
 class MemoryManager
 {

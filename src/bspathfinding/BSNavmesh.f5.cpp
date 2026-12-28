@@ -108,10 +108,6 @@ struct MemoryContextScope {
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
 };
 
-class BSIntrusiveRefCounted {
-public:
-    long iRefCount;
-};
 
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:

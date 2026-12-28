@@ -1,5 +1,8 @@
 // Functions of bsshader/shaders/BSWaterShaderProperty in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
@@ -686,29 +689,7 @@ namespace ns_BSWaterShaderProperty_GetDebugRenderPasses {
 // src: PC_PDB_2019 0x1428321d0
 
 struct NiPoint4 { float x, y, z, w; };
-struct NiMatrix3 { NiPoint4 m_pEntry[3]; };
-struct NiTransform {
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount() {
-        long c = _InterlockedDecrement(&m_uiRefCount);
-        if (c == 0) DeleteThis();
-        return c;
-    }
-};
 
 struct TextureHeader {
     unsigned int uiBits0;

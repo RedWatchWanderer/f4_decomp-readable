@@ -1,19 +1,12 @@
 // Functions of shared/facegen/BGShkPhonemeController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 // @f4 0x140666820
 namespace ns_BGShkPhonemeController_Sync {
 class hkbGeneratorOutput;
 
 struct NiAVObject;
-
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
 
 class BShkFloatController
 {

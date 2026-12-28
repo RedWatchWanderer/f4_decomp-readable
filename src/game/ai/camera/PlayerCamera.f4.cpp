@@ -1,5 +1,7 @@
 // Functions of game/ai/camera/PlayerCamera in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "Setting.h"
@@ -536,12 +538,6 @@ public:
     float m_pt[4];
 };
 
-// src: PDB 1.10.155 (member)
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
 
 // src: PDB 1.10.155 (members)
 class NiTransform
@@ -739,15 +735,6 @@ public:
 // TESObjectREFR::pPlayerRefr (src: PDB 1.10.155), a static member the shared map does not name
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-private:
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (enumerator)
 enum SIT_SLEEP_STATE

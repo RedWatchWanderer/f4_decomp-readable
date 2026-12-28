@@ -1,5 +1,7 @@
 // Functions of game/interface/menus/VATSMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
 #include <string.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -1654,23 +1656,6 @@ private:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-// src: reasoned names for the reference count and its release operation
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 class NiAVObject : public NiRefObject {};
 
@@ -1738,9 +1723,6 @@ private:
 };
 
 // src: PC_PDB_2019 0x140bd5bf0
-struct BSIntrusiveRefCounted {
-    unsigned int refCount;
-};
 
 class VATSCommand : public BSIntrusiveRefCounted {
 public:
@@ -2658,11 +2640,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData);
 };
 
-// The base form component.  src: PC_PDB_2019 (BaseFormComponent)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 // The keywords of a form.  src: PC_PDB_2019 (BGSKeywordForm)
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
@@ -7637,12 +7614,6 @@ public:
     operator T*() const { return ptr; }
 };
 
-class BSFixedString {
-public:
-    unsigned QLength() const throw();
-    const char* data;
-};
-
 class VatsEffectTarget {
 public:
     VatsEffectTarget(NiAVObject* object) throw();
@@ -12008,20 +11979,6 @@ public:
     }
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 template <class T> class NiPointer {
 public:
@@ -12299,18 +12256,6 @@ extern __declspec(align(16)) const __m128 vBS2HkScaleSC_VATSMenu;
 extern __declspec(align(16)) const __m128 DirectX_g_XMMask3;
 extern float fBS2HkScaleSC_VATSMenu;
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3& operator=(const NiPoint3& p) {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-};
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {
     NiPoint3A() {}
     hkVector4f ToHavok() const {

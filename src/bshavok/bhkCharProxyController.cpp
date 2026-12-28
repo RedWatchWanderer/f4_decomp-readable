@@ -4766,23 +4766,6 @@ protected:
     unsigned int uiAllocSize;
 };
 
-// src: PDB 1.10.155 (members, virtual slots 0 and 1, DecRefCount); the decremented count in a named local
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-protected:
-    unsigned int m_uiRefCount;
-};
 
 // src: PDB 1.10.155 (the first base's size, 0x10; its members are not used here)
 class hknpCharacterProxyListener

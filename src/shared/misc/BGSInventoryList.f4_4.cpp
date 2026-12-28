@@ -156,16 +156,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     return arspPointer.get() != 0;
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    unsigned int m_uiWriterThread;
-    unsigned int m_uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

@@ -4,6 +4,10 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 #include <stdlib.h>
@@ -57,11 +61,6 @@ public:
     TESBoundAnimObject();
     virtual ~TESBoundAnimObject();
 };
-// The base of the forms' parts.  src: PC_PDB_2019 (class name)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 // A form's name.  src: PC_PDB_2019 (class name and field name)
 class TESFullName : public BaseFormComponent {
 public:
@@ -83,11 +82,6 @@ public:
     BGSDestructibleObjectForm();
     virtual ~BGSDestructibleObjectForm();
     void* data;
-};
-// The keyword lookups of a form.  src: PC_PDB_2019 (class name)
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 // A form with keywords.  src: PC_PDB_2019 (class name)
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
@@ -196,11 +190,6 @@ public:
     void SetConfidence(unsigned char confidence, bool modified);
     void SetEnergyLevel(unsigned char energyLevel, bool modified);
     uint8_t pad08[0x20];
-};
-// Something that has actor values.  src: PC_PDB_2019 (class name)
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 // The base of the actor forms.  src: PC_PDB_2019 (class name); bases src: the game's vtables
@@ -1521,11 +1510,6 @@ public:
     }
 };
 
-// src: RTTI, lock type
-class BSReadWriteLock {
-public:
-    void UnlockWrite();
-};
 
 // src: reasoned name, chained bucket with a key and mapped form
 struct FormEditorIDEntry {
@@ -2041,14 +2025,12 @@ public:
     virtual void CopyComponent(BaseFormComponent* source);
     BSFixedStringCS fullName;
 };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 class BGSDestructibleObjectForm : public BaseFormComponent {
 public:
     virtual void CopyComponent(BaseFormComponent* source);
     uint64_t destructionData;
 };
 class BGSSkinForm : public BaseFormComponent { public: TESObjectARMO* skin; };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:
     virtual void CopyComponent(BaseFormComponent* source);

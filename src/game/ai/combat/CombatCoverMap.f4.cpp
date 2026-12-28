@@ -2,6 +2,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
@@ -230,16 +231,6 @@ bool CombatCoverReservation::ReserveCover(CombatCoverLocation *apCoverLocation) 
 
 // @f4 0x1410050f0
 namespace ns_CombatCoverMap_ReserveCover_CombatCoverEdge {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 class BSAutoReadLock {
 public:
@@ -536,12 +527,6 @@ CombatCoverLocation* CombatCoverMap::ReserveCover(const CombatCoverEdge& arCover
 
 // @f4 0x1410052a0
 namespace ns_CombatCoverMap_UnreserveCover {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy
@@ -777,16 +762,6 @@ void CombatCoverMap::UnreserveCover(CombatCoverLocation* apCoverLocation)
 
 // @f4 0x141005410
 namespace ns_CombatCoverMap_ReserveCover_CombatCoverLocation {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 class BSAutoReadLock {
 public:
@@ -1090,14 +1065,6 @@ namespace BSCRC32 {
     void GenerateCRC(uint32_t& aruiCRC, uint32_t auiData, uint32_t auiSeed);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

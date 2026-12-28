@@ -1,5 +1,6 @@
 // Functions of shared/misc/BGSKeywordFunc in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <string.h>
 #include <new>
@@ -310,20 +311,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 class NiNode : public NiObject
 {

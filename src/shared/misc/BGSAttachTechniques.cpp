@@ -1,5 +1,6 @@
 // Functions of shared/misc/BGSAttachTechniques in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <cstring>
 #include <new>
 #include "BSTArray.h"
@@ -906,24 +907,6 @@ bool BGSAttachTechniques_lambda_e5f51dd1_helper_func_cdecl(void** handle)
 
 // @f4 0x140172780
 namespace ns_AddUnique_NiPointer_NiAVObject_BSTArrayHeapAllocator {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -3892,12 +3875,6 @@ namespace BGSHavokGeometryAttach
 // @f4 0x140175a40
 namespace ns_BGSNamedNodeAttach_DetachPolicy_Process {
 class NiNode;
-class BSFixedString
-{
-public:
-    uint32_t QLength() const throw();
-    const char* data;
-};
 
 class NiAVObject
 {
@@ -4404,22 +4381,6 @@ public:
 
 protected:
     static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
-
-    long m_uiRefCount;   // +0x08
 };
 
 class NiAVObject : public NiRefObject {};

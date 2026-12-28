@@ -1,5 +1,6 @@
 // Functions of bsshader/shaders/BSParticleShaderEmitter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -127,23 +128,6 @@ void EntryArray::BSTArray_ConstructDefaultItems_BSParticleShaderGeometryEmitter(
 
 // @f4 0x14284c530
 namespace ns_NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetSize {
-// The base of Gamebryo's reference-counted objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class NiNode : public NiRefObject {

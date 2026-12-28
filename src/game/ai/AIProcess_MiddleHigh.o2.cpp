@@ -1,5 +1,7 @@
 // Functions of game/ai/AIProcess_MiddleHigh in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BaseFormComponent.h"
@@ -175,18 +177,7 @@ public:
 };
 
 // src: Gamebryo transform and bound layouts
-struct NiTransform
-{
-    float m_kRotate[3][4];
-    NiPoint3 m_kTranslate;
-    float m_fScale;
-};
 
-struct NiBound
-{
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 // src: PC_PDB_2019 NiAVObject layout
 class NiAVObject : public NiObjectNET
@@ -1257,24 +1248,6 @@ void AIPerkData_dtor(uint64_t arg1)
 
 // @f4 0x140e8c090
 namespace ns_DeferredHideLimb_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

@@ -3455,14 +3455,6 @@ inline void Scaleform::GFx::Movie::CreateObject(Value* value, const char* classN
     Scaleform_GFx_Movie_CreateObject(this, value, className, args, count);
 }
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-private:
-    const char* data;
-};
-
 namespace BGSCharacterMorph {
 enum Axis {
     kTranslateX,

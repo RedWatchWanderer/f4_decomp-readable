@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/MultiActivateMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -9,6 +10,7 @@
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/IMenu.h"
 #include "shared/SWFToCodeFunctionHandler.h"
+#include "BSFixedString.h"
 
 // @f4 0x140b7a8a0
 namespace ns_MultiActivateManager_ctor {
@@ -538,10 +540,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -955,15 +953,6 @@ public:
 };
 }  // namespace GFx
 }  // namespace Scaleform
-
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    const char* QString() const;
-    BSFixedString& operator=(const BSFixedString& other);
-    const char* data;
-};
 
 // The colours of the HUD.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum HUDColorTypes {
@@ -1452,11 +1441,6 @@ public:
 
 class BGSEntryPointFunctionDataActivateChoice;
 
-class BSIntrusiveRefCounted
-{
-public:
-    volatile unsigned int uiRefCount;
-};
 
 class IMultiActivateUser : public BSIntrusiveRefCounted
 {

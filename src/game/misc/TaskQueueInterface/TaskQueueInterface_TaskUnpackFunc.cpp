@@ -360,7 +360,6 @@ void BSShaderProperty_MakeUnique(Obj);  // MakeUnique@BSShaderProperty
 Obj NiPointer_BSTextureSet_operator_assign_TaskQueueInterface(Obj, Obj);  // 4?$NiPointer@VBSTextureSet
 void BSLightingShaderProperty_LoadTextureSet(Obj, U32);  // LoadTextureSet@BSLightingShaderProperty
 void BSLightingShaderProperty_MakeValidForRendering(Obj, Obj);  // MakeValidForRendering@BSLightingShaderProperty
-// Only the primary reference-counting base is used here.
 // src: PC_PDB_2019 VatsEffectControl members, destructor at 0x1401ec4d0.
 // Only the target owner, not the target, is one pointer.
 class VatsEffectTarget;

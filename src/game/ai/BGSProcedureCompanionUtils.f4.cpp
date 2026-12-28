@@ -1,5 +1,6 @@
 // Functions of game/ai/BGSProcedureCompanionUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -163,12 +164,6 @@ public:
     unsigned __int64 unk108;
 };
 
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-};
 
 struct IMovementState {
     virtual ~IMovementState();

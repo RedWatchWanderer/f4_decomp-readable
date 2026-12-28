@@ -1,3 +1,4 @@
+#include "BSSoundHandle.h"
 #include "BSPointerHandle.h"
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
@@ -24,12 +25,6 @@ extern bool BSSoundHandle_Play(BSSoundHandle *self);
 extern float BSRandom_Float(float aMin, float aMax);
 extern bool BSSoundHandle_FadeOutAndRelease(BSSoundHandle *self, unsigned short ausMilliseconds);
 
-class BSSoundHandle {
-public:
-  unsigned iSoundID;
-  bool bAssumeSuccess;
-  unsigned char eState;
-};
 class BSISoundDescriptor {
 public:
   virtual ~BSISoundDescriptor();

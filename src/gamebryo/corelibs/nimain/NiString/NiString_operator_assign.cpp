@@ -1,14 +1,10 @@
 #include "f4_common.h"
+#include "BSFixedString.h"
 #include <intrin.h>
 
-class BSFixedString;
 class NiString;
 void NiFree(void *);
 uint8_t * NiString_operator_assign_BSFixedString(uint8_t *self,uint8_t *a1);
-class BSFixedString {
-public:
-    char const * QString() const;
-};
 class NiString {
     friend uint8_t * ::NiString_operator_assign_BSFixedString(uint8_t *self,uint8_t *a1);
 protected:

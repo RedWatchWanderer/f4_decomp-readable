@@ -1,5 +1,6 @@
 // Functions of game/savegame/buffers/BGSSaveGameBuffer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <cstring>
 #include "TESObjectREFR.h"
 #include <stddef.h>
@@ -530,10 +531,6 @@ public:
     float w;
 };
 
-class NiMatrix3 {
-public:
-    NiPoint4 m_pEntry[3];
-};
 
 class NiQuaternion {
 public:

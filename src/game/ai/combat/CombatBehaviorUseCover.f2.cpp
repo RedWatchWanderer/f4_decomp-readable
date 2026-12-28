@@ -3,6 +3,9 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "AITimer.h"
+#include "AITimeStamp.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "Setting.h"
@@ -88,12 +91,6 @@ public:
     float fTargetTime;
 };
 
-// src: PC_PDB_2019 AITimeStamp
-class AITimeStamp
-{
-public:
-    float fTimeStamp;
-};
 
 // src: PC_PDB_2019 ActorStance  (shared/ai/actordefshared.h)
 class ActorStance
@@ -767,31 +764,8 @@ public:
     T* m_pObject;
 };
 
-// src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)
-class NiPoint3
-{
-public:
-    NiPoint3() { }
 
-    float x;
-    float y;
-    float z;
-};
 
-// src: PC_PDB_2019 AITimer  (game/ai/aitimer.h)
-class AITimer
-{
-public:
-    float fStartTime;
-    float fTargetTime;
-};
-
-// src: PC_PDB_2019 AITimeStamp  (game/ai/aitimer.h)
-class AITimeStamp
-{
-public:
-    float fTimeStamp;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -1214,30 +1188,6 @@ namespace ns_CombatBehaviorFindCover_Update {
 // location this behaviour already has is re-checked every so often: cover that no longer holds,
 // or a target that has moved out of the angle the cover was chosen for, fails the action.
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    // src: PC_PDB_2019 0x1400118f0 (NiRefObject::DecRefCount returns the new count)
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount =
-            static_cast<unsigned int>(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-        if (uiCount == 0)
-            DeleteThis();
-        return uiCount;
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // The handled objects keep the free-list bits of their handle in the low bits of the count.
 class BSHandleRefObject : public NiRefObject
@@ -1407,14 +1357,6 @@ public:
     uint64_t unk108;
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk008;
-    uint64_t unk010;
-};
 
 class IMovementState
 {
@@ -2015,28 +1957,6 @@ namespace ns_CombatBehaviorAttackFromCover_Update {
 // timer armed the behaviour ends when the wait timer is up, and arms the attack timer once the last
 // attack is no older than the wait.
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    // src: PC_PDB_2019 0x1400118f0
-    __forceinline void DecRefCount()
-    {
-        if (static_cast<unsigned int>(
-                _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount))) == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // The reference counted object behind a pointer handle: the low bits of the count are the count,
 // the rest belongs to the handle manager.
@@ -2180,14 +2100,6 @@ public:
     uint64_t unk108;
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk008;
-    uint64_t unk010;
-};
 
 class IMovementState
 {
@@ -2919,32 +2831,6 @@ namespace ns_CombatBehaviorAttackFromCover_ProcessEvent_CombatActorHitEvent {
 // time, it may decide to stop attacking.  If it does, it either blind fires once more (and pushes
 // the attack out by a random time) or lets whichever timer is still running expire now.
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    // src: PC_PDB_2019 0x1400118f0 (NiRefObject::DecRefCount returns the new count)
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if (uiCount == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // The reference counted object behind a pointer handle: the low bits of the count are the count,
 // the rest belongs to the handle manager.
@@ -3021,14 +2907,6 @@ public:
     uint64_t unk108;
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk008;
-    uint64_t unk010;
-};
 
 class IMovementState
 {
@@ -3141,12 +3019,6 @@ public:
     float fTargetTime;
 };
 
-// src: PC_PDB_2019 AITimeStamp  (game/ai/aitimer.h)
-class AITimeStamp
-{
-public:
-    float fTimeStamp;
-};
 
 class CombatInventory;
 class CombatState;
@@ -3519,9 +3391,6 @@ struct Actor {
 
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const unsigned &, Actor *&);
 
-struct AITimeStamp {
-  float fTimeStamp;
-};
 struct CombatState {
   char targetInformation[0x48];
   AITimeStamp fTargetLastSeenTimeStamp;
@@ -5033,7 +4902,6 @@ class CombatBehaviorContextCover;
 class CombatBehaviorAttackFromCover;
 extern void CombatBehaviorContextCover_SetAttackFromCoverResult(CombatBehaviorContextCover*, bool);
 extern void CombatBehaviorAttackFromCover_dtor(CombatBehaviorAttackFromCover*);
-struct AITimer { float fStartTime, fTargetTime; };
 class CombatBehaviorAttackFromCover {
 public:
     unsigned eventSinks;
@@ -5773,15 +5641,6 @@ public:
     T* m_pObject;
 };
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arRhs) : x(arRhs.x), y(arRhs.y), z(arRhs.z) {}
-};
 
 template <class T>
 class CombatFlagsT {
@@ -6166,15 +6025,6 @@ public:
     T* m_pObject;
 };
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arRhs) : x(arRhs.x), y(arRhs.y), z(arRhs.z) {}
-};
 
 template <class T>
 class CombatFlagsT {

@@ -1,3 +1,4 @@
+#include "ActorValueOwner.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "TESForm.h"
@@ -17,11 +18,6 @@ bool operator!=(const BSFixedStringCS &, const char *);
 class ActorValueInfo {
 public:
   const char *GetActorValueName() const;
-};
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner();
-  virtual float GetActorValue(const ActorValueInfo &) const;
 };
 class TESObjectREFR : public TESForm {
 public:

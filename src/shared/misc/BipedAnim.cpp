@@ -1,5 +1,6 @@
 // Functions of shared/misc/BipedAnim in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -821,18 +822,7 @@ namespace ns_BipedAnim_FadeNodeOrParentCulled {
 class BSFadeNode;
 class NiNode;
 
-struct NiTransform
-{
-    float m_kRotate[3][4];
-    float m_kTranslate[3];
-    float m_fScale;
-};
 
-struct NiBound
-{
-    float m_kCenter[3];
-    float m_fRadius;
-};
 
 class NiAVObject
 {
@@ -3967,11 +3957,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A bounding sphere.  src: RTTI (NiBound); layout src: reasoned
-struct NiBound {
-    float center[3];
-    float radius;
-};
 
 // The collision object of a scene-graph object.  src: RTTI
 class NiCollisionObject;
@@ -4139,12 +4124,6 @@ public:
     float m_fScale;
 };
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -6507,13 +6486,6 @@ struct NiTransform {
     float scale;
 };
 
-struct NiBound {
-    NiPoint3 center;
-    union {
-        float fRadius;
-        int32_t iRadius;
-    };
-};
 
 template <class T, class Owner> struct NiTFlags {
     T flags;

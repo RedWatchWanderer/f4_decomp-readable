@@ -1,5 +1,6 @@
 // Functions of bsanimation/AnimationClipDataSingleton in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include <float.h>
 #include "MemoryManager.h"
@@ -511,16 +512,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
 }
 
-// the lock's member functions, which the shared header does not declare yet
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 class BSWriteLocker
 {

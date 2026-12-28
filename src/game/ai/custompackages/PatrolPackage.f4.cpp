@@ -6,6 +6,7 @@
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
+#include "BSFixedString.h"
 
 // @f4 0x140f57660
 namespace ns_PatrolActorPackageData_SetNextReferenceForPatrol {
@@ -171,7 +172,6 @@ bool PatrolActorPackageData::SetNextReferenceForPatrol(bool abRepeatable, bool a
 namespace ns_PatrolActorPackageData_GetInitialReferenceForSetup {
 struct BGSInventoryList;
 struct BGSKeyword;
-struct BSFixedString;
 struct BSStringPool__Entry;
 struct BSTArray_BSTEventSink_ActorValueEvents__ActorValueChangedEvent____BSTArrayHeapAllocator_;
 struct BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCount_;
@@ -191,9 +191,6 @@ struct TESFileContainer {
 };
 static_assert(sizeof(TESFileContainer) == 8, "size of TESFileContainer");
 static_assert(offsetof(TESFileContainer, pArray) == 0, "pArray offset");
-struct BSFixedString {
-    BSStringPool__Entry *pData;
-};
 static_assert(sizeof(BSFixedString) == 8, "size of BSFixedString");
 static_assert(offsetof(BSFixedString, pData) == 0, "pData offset");
 struct BGSKeyword {

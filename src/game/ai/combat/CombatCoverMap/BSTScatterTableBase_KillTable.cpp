@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiPoint3.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
 
@@ -41,13 +42,6 @@ public:
     }
 };
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 // Layout not used here; the pdb gives only its size (24 bytes).
 class BSNavmeshEdgeHandle

@@ -1,5 +1,6 @@
 // Functions of bsscript/BSScriptInternalEventRelay in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include <stdint.h>
 #include <atomic>
@@ -146,10 +147,6 @@ struct StreamBuffer {
   char *pCurrent;
 };
 } // namespace BSStorageDefs
-class BSIntrusiveRefCounted {
-public:
-  unsigned int uiRefCount;
-};
 class BSStorage {
 public:
   virtual ~BSStorage();
@@ -467,11 +464,6 @@ uint32_t BSScript_Internal_EventRelay_PreSaveRelayFunctor_operator_call(Source**
 
 // @f4 0x142796100
 namespace ns_BSScript_Internal_EventRelay_SaveRelayFunctor_operator_call {
-class BSFixedString {
-public:
-  const char *data;
-};
-
 namespace BSStorageDefs {
 enum ErrorCode { kNone = 0 };
 }

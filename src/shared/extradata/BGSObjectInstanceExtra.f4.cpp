@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
@@ -662,17 +663,6 @@ namespace BGSMod { namespace Attachment { class Mod; } }
 
 enum IO_TASK_PRIORITY {};
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    volatile int32_t iWriterThread;
-    volatile uint32_t uiLockValue;
-};
 
 class BSAutoReadLock
 {
@@ -1020,10 +1010,6 @@ struct BaseExtraList {
     BSExtraData* tail;
     uint8_t* presence;
 };
-struct BSReadWriteLock {
-    uint32_t writeThread;
-    uint32_t lockState;
-};
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 extern BSExtraData* BaseExtraList_GetExtraData(BaseExtraList* list, uint8_t type);
@@ -1085,17 +1071,6 @@ namespace ns_ExtraDataList_RemoveExtra_uchar {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);   // __imp_Sleep 0x142c175b8
 
-// 8 bytes: the writing thread's id, then the reader count with the write flag 0x80000000. All four are calls.
-class BSReadWriteLock {
-public:
-    void LockForRead();     // 0x141b10930
-    void LockForWrite();    // 0x141b109b0
-    void UnlockRead();      // 0x141b10bf0
-    void UnlockWrite();     // 0x141b10c00
-
-    uint32_t writerThread;
-    uint32_t lockState;
-};
 
 // 4 bytes, one word: 0 free, 1 taken. Both halves are inline in the game; Lock below is byte for byte the
 // out-of-line copy at 0x140004c90.

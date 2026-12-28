@@ -1,5 +1,6 @@
 // Functions of shared/magic/EnchantmentItem in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <stddef.h>
 #include <stdint.h>
 #include "BSSimpleList.h"
@@ -703,10 +704,6 @@ public:
     };
 };
 
-// src: RTTI (refcount base)
-struct BSIntrusiveRefCounted {
-    uint32_t refCount;
-};
 
 // src: PC_PDB_2019 (class and base); enchantment methods named for their effects
 class TBO_InstanceData : public BSIntrusiveRefCounted {

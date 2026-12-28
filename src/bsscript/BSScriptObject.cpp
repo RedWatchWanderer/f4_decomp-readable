@@ -510,14 +510,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-private:
-    BSStringPool::Entry* entry;
-};
-
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -1693,10 +1685,6 @@ extern unsigned BSFixedString_QEmptyString_local_static_guard;
 extern "C" void BSFixedString_ctor_char(void*, const void*);
 extern "C" void atexit_atonexit(void (*)());
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
-
-struct BSFixedString {
-	char data[8];
-};
 
 // Private layout: BSScript::ObjectTypeInfo is not in the shared headers.
 // src: PDB 1.10.155 - bitfields packed into three 32-bit words.

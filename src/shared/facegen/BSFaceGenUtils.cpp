@@ -2,6 +2,8 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -591,15 +593,6 @@ class NiExtraData : public NiObject {};
 class BSFaceGenAnimationData : public NiExtraData {};
 extern "C" const NiRTTI BSFaceGenAnimationData_ms_RTTI; // BSFaceGenAnimationData RTTI.
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -7061,11 +7054,6 @@ class BSGeometry : public NiAVObject {};
 
 extern const NiRTTI BSFaceGenNiNode_ms_RTTI;  // src: RTTI for BSFaceGenNiNode
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {

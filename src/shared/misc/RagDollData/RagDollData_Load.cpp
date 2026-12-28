@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiPoint3.h"
 
 // The engine heap.  src: f4decomp_symbols.json (MemoryManager members)
 class MemoryManager {
@@ -80,12 +81,6 @@ public:
     uint32_t m_actualChunkSize;
 };
 
-// A point.  src: PC_PDB_2019 NiPoint3
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 // One bone of a stored ragdoll pose.  src: PC_PDB_2019 RagDollBone
 struct RagDollBone {

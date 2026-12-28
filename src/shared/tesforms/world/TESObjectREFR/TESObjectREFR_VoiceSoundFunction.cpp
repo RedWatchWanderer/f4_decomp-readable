@@ -1,3 +1,4 @@
+#include "BSReadWriteLock.h"
 extern const char str_sound[];
 #include "Setting.h"
 extern SettingT<GameSettingCollection> fSubtitleSpeechDelay;
@@ -98,9 +99,6 @@ public:
   BSISoundCategory category;
 };
 class BGSScene : public TESForm {};
-class BSReadWriteLock {
-  unsigned data[2];
-};
 struct BSReadLockGuard {
   BSReadWriteLock *lock;
   BSReadLockGuard(BSReadWriteLock *p) : lock(p) { BSReadWriteLock_LockForRead(lock); }

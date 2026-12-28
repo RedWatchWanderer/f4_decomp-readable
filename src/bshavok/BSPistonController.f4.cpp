@@ -1,5 +1,8 @@
 // Functions of bshavok/BSPistonController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
@@ -26,9 +29,6 @@ public:
     void* pExtra;
 };
 
-struct NiMatrix3 { float m_pEntry[3][4]; }; // Three rows of four floats.
-struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
-struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
 class NiAVObject : public NiObjectNET
 {

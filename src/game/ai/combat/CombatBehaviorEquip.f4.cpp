@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorEquip in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -678,13 +679,6 @@ public:
     void* pUnknown108;
 };
 
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-    void* pUnknown08;
-    void* pUnknown10;
-};
 
 class IMovementState {
 public:

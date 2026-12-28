@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
 #include <string.h>
 #include "BSScrapArray.h"
@@ -1174,11 +1175,6 @@ namespace BSStorageDefs
     };
 }
 
-// src: PDB 1.10.155 (class BSIntrusiveRefCounted and its member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;                                             // 00
-};
 
 // src: PDB 1.10.155 (class BSStorage, its base, virtual slots 0 to 5, the member template Write and its members upStreamBuffer and UseStreamBuffer)
 class BSStorage : public BSIntrusiveRefCounted

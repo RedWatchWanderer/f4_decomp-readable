@@ -182,11 +182,6 @@ public:
 class BGSKeyword;
 struct AttachParentGroups;
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class BGSAttachParentArray : public BaseFormComponent
 {

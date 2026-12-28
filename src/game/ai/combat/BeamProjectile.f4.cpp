@@ -1,5 +1,7 @@
 // Functions of game/ai/combat/BeamProjectile in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "hkPlanarPrelude.h"
@@ -30,14 +32,6 @@ struct Event;
 class IAnimationGraphManagerHolder {
 public:
   virtual ~IAnimationGraphManagerHolder();
-};
-class IKeywordFormBase {
-public:
-  virtual ~IKeywordFormBase();
-};
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner();
 };
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -143,14 +137,6 @@ struct Event;
 class IAnimationGraphManagerHolder {
 public:
   virtual ~IAnimationGraphManagerHolder();
-};
-class IKeywordFormBase {
-public:
-  virtual ~IKeywordFormBase();
-};
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner();
 };
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,

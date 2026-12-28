@@ -1,6 +1,7 @@
 // Functions of game/ai/combat/CombatMathUtilities in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 #include <limits.h>
@@ -1754,10 +1755,6 @@ extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_address;
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Point;
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-class __declspec(align(16)) NiMatrix3 {
-public:
-    __m128 row[3];
-};
 
 class NiPoint3 {
 public:
@@ -7179,10 +7176,6 @@ extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Capsule;
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Point_address;
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-class __declspec(align(16)) NiMatrix3 {
-public:
-    __m128 row[3];
-};
 
 class NiPoint3 {
 public:
@@ -7509,10 +7502,6 @@ extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Capsule;
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Point_address;
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-class __declspec(align(16)) NiMatrix3 {
-public:
-    __m128 row[3];
-};
 
 class NiPoint3 {
 public:
@@ -8343,10 +8332,6 @@ extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Capsule;
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Point_address;
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-class __declspec(align(16)) NiMatrix3 {
-public:
-    __m128 row[3];
-};
 
 class NiPoint3 {
 public:
@@ -8736,10 +8721,6 @@ extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Capsule;
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Point;
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-class __declspec(align(16)) NiMatrix3 {
-public:
-    __m128 row[3];
-};
 
 class NiPoint3 {
 public:
@@ -8982,10 +8963,6 @@ extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Capsule;
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Point;
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-class __declspec(align(16)) NiMatrix3 {
-public:
-    __m128 row[3];
-};
 
 class NiPoint3 {
 public:
@@ -9233,10 +9210,6 @@ extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Capsule;
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Point;
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-class __declspec(align(16)) NiMatrix3 {
-public:
-    __m128 row[3];
-};
 
 class NiPoint3 {
 public:
@@ -9484,10 +9457,6 @@ extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Capsule;
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Point;
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-class __declspec(align(16)) NiMatrix3 {
-public:
-    __m128 row[3];
-};
 
 class NiPoint3 {
 public:

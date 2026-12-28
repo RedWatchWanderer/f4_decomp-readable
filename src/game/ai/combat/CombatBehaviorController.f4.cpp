@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
@@ -302,21 +303,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement((long*)&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 template <class T>
 class NiPointer

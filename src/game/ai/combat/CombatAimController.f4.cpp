@@ -4,6 +4,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <intrin.h>
 #include <float.h>
 #include "BSHandleRefObject.h"
@@ -1235,11 +1236,6 @@ class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
 
-class AITimer
-{
-public:
-    float fStartTime, fDuration;  // names inferred
-};
 
 class CombatEventSource
 {
@@ -1399,12 +1395,6 @@ class NiAVObject : public NiObjectNET
 {
 };
 
-class NiPoint2
-{
-public:
-    float x;   // 0x00
-    float y;   // 0x04
-};
 
 extern const NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 extern const NiPoint2 NiPoint2_ZERO;   // NiPoint2::ZERO
@@ -2304,11 +2294,6 @@ class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
 
-class AITimer
-{
-public:
-    float fStartTime, fDuration;  // names inferred
-};
 
 class CombatEventSource
 {
@@ -2461,7 +2446,6 @@ class CombatBehaviorTree;
 class CombatDelegateBase;
 class BGSProjectile;
 class NiAVObject;
-class NiPoint2 { public: float x; float y; };   // src: PC_PDB_2019 NiPoint2 (x, y)
 template<class T0, int V1> class BSTSmallArray;
 
 // src: PC_PDB_2019 NiPointer<Actor>
@@ -3212,11 +3196,6 @@ class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
 
-class AITimer
-{
-public:
-    float fStartTime, fDuration;  // names inferred
-};
 
 class CombatEventSource
 {
@@ -3749,10 +3728,6 @@ public:
   }
 };
 
-class NiPoint2 {
-public:
-  float x, y;
-};
 class NiPoint3 {
 public:
   float x, y, z;
@@ -4235,12 +4210,6 @@ public:
     float fTime;
 };
 
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 class TESObjectREFR;
 

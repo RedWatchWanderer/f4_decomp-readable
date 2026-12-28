@@ -1,5 +1,6 @@
 // Functions of game/magic/MagicUtilities in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -862,7 +863,6 @@ extern "C" void* MagicUtilities_GetSpellResistance(void* self)
 
 // @f4 0x140c73c90
 namespace ns_MagicItemDataCollector_ctor {
-class BaseFormComponent {public:virtual ~BaseFormComponent();};
 class TESForm:public BaseFormComponent {
 public:
     void* SourceFiles;

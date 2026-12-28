@@ -26,6 +26,7 @@
 #include "shared/StreamRequest.h"
 #include "shared/StreamRequestKey.h"
 #include "shared/TreeNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x140001060
 namespace ns_BGSAIWorldLocation_dtor {
@@ -294,16 +295,6 @@ protected:
 // src: PDB 1.10.155 (base)
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
-};
-
-// src: PDB 1.10.155 (QString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-private:
-    void* pData;
 };
 
 // src: PDB 1.10.155 (the virtual destructor, slots 1 to 22, QType and SaveGame in slots 23 and 24)

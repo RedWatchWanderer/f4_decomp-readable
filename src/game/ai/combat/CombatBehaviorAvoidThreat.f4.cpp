@@ -1059,15 +1059,6 @@ namespace ns_CombatBehaviorAvoidThreatCover_Enter {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    unsigned int m_uiRefCount;
-};
 
 // The reference counted object behind a pointer handle: the low bits of the count are the count,
 // the rest belongs to the handle manager.
@@ -2309,10 +2300,6 @@ public:
     virtual ~CombatObjectBase();
     unsigned refCount;
 };
-struct AITimer {
-    float fStartTime;
-    float fTargetTime;
-};
 class __declspec(novtable) CombatPath : public CombatObjectBase {
     unsigned hActor, eState, eLastState, eSpeed;
     AITimer RetryTimer, WaitTimer;
@@ -2399,10 +2386,6 @@ class __declspec(novtable) CombatObjectBase {
 public:
     virtual ~CombatObjectBase();
     unsigned refCount;
-};
-struct AITimer {
-    float fStartTime;
-    float fTargetTime;
 };
 class __declspec(novtable) CombatPath : public CombatObjectBase {
     unsigned hActor, eState, eLastState, eSpeed;
@@ -2785,23 +2768,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 
 class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>

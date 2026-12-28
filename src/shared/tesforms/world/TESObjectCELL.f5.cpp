@@ -5,6 +5,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSScrapArray.h"
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
@@ -1086,7 +1087,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (base, member; the size, 0x18)
 // src: PDB 1.10.155 (member, GetBit and SetBit and their parameters)
 template <class T, class TOwner>
 class NiTFlags
@@ -1104,13 +1104,6 @@ public:
     T Flags;
 };
 
-// src: PDB 1.10.155 (members m_kCenter and m_fRadius; the size, 0x10)
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 // src: PDB 1.10.155 (members, the default constructor; the size, 0x20)
 class NiUpdateData

@@ -2730,7 +2730,7 @@ struct FixedVectorMediaLink
     uint64_t count;
 };
 
-void bnet_impl_FixedVector_dtor_MediaLink(FixedVectorMediaLink* self)
+void bnet_impl_FixedVector_ClearStaticBuffer_MediaLink(FixedVectorMediaLink* self)
 {
     self->~FixedVectorMediaLink();
 }

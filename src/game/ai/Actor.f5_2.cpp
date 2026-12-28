@@ -7,6 +7,10 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "BSSoundHandle.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -40,13 +44,6 @@ namespace ns_Actor_CanRun {
 class ActorValueInfo;
 class ActorValue { public: ActorValueInfo* unk00; ActorValueInfo* unk08; };
 template <class T> class BSTSingletonImplicit { public: static T& QInstance(); };
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
-};
 class BaseExtraList {
 public:
     bool HasExtra(uint8_t type) const;
@@ -732,13 +729,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;   // 0x0
-    const char* QString() const;
-};
 
 class BSFixedStringCS
 {
@@ -1725,12 +1715,6 @@ extern DialogueItem* ExtraDataList_GetExtraSayToTopicDialogueItem(ExtraDataList*
 extern void ExtraDataList_RemoveSayToInfoExtra(ExtraDataList* self);                       // RemoveSayToInfoExtra
 extern ExtraSayToTopicInfo* ExtraDataList_GetSayToExtra(const ExtraDataList* self); // GetSayToExtra
 
-class BSSoundHandle {
-public:
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 extern unsigned int BSSoundHandle_NullHandle; // BSSoundHandle's invalid id
 // Both GetSoundType tests read only the low byte of the result.
 extern unsigned int BSSoundHandle_IsValid(const BSSoundHandle* self);               // GetSoundType
@@ -2713,9 +2697,6 @@ public:
   virtual ~IAnimationGraphManagerHolder();
   bool HasAnimationGraphManager() const;
 };
-struct IKeywordFormBase {
-  virtual ~IKeywordFormBase();
-};
 class ActorValueOwner {
 public:
   virtual void OwnerMethod0();
@@ -2871,11 +2852,6 @@ public:
 };
 extern NiAVObject *TESObjectREFR_Get3D(TESObjectREFR const *self);
 
-class MagicTarget {
-public:
-  virtual ~MagicTarget();
-  char data[0x10];
-};
 
 class ActorState {
 public:
@@ -4140,15 +4116,6 @@ public:
     uint8_t unknown0F0[0x20];
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-private:
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (the destructor in slot 0, DoGetMovementSpeed in slot 5, DoGetSprinting in slot 31,
 // GetMovementSpeed, GetSprinting); the other slots by their offset
@@ -4552,7 +4519,6 @@ class TESObjectCELL;
 class bhkWorld;
 class hknpBSWorld;
 
-// The engine's scene-graph node: only the virtual that culls it is modelled.
 class NiNode : public NiAVObject {};
 
 // Actor values are kept in a singleton table of ActorValueInfo pointers.

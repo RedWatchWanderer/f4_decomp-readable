@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "Setting.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -101,11 +102,6 @@ public:
     iterator rend() { return iterator(size == 0 ? 0 : static_cast<T*>(data) - 1); }
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 extern BSReadWriteLock MenuStackRWLock;   // MenuStackRWLock
 extern BSReadWriteLock MenuMapRWLock;   // MenuMapRWLock

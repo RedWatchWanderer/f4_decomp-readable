@@ -5,6 +5,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include "BSUntypedPointerHandle_21_5.h"
@@ -931,11 +932,6 @@ bool BGSDismembermentManager::DismemberStateRing::TryPush(const DISMEMBERMENT_CR
 namespace ns_BGSDismembermentManager_HandleLimbReplacement {
 // src: PC_PDB_2019 0x1402b0280
 
-class BSFixedString {
-public:
-    void* pData;
-};
-
 class NiExtraData;
 class NiNode;
 class BGSBodyPart;
@@ -1191,10 +1187,6 @@ public:
     static NiAVObject* GetObjectByName(NiAVObject* apRoot, const BSFixedString& arName, bool abA, bool abB);
 };
 
-class NiTransform {
-public:
-    float m[16];
-};
 
 class NiAVObjectNamed {
 public:
@@ -2162,10 +2154,6 @@ BSContainer::ForEachResult Unknown_Lambda::operator()(Unknown_Decal& arDecal) co
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_d2df51ce {
 // src: PC_PDB_2019 0x1402b92d0
 
-struct BSReadWriteLock {
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 template <class T>
 struct BSAutoWriteLockPolicy {
@@ -2250,14 +2238,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
-class BSReadWriteLock
-{
-public:
-	void UnlockWrite();
-
-	volatile long writerThread;
-	volatile long lockCount;
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* a_lock);
 

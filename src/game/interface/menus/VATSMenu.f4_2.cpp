@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/VATSMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <intrin.h>
 #include "Setting.h"
 #include "BSTArray.h"
@@ -136,14 +137,6 @@ public:
     bool IsFlag42Set() const { return (uiUnknown108 >> 42) & 1; }   // name is a guess
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;      // +0x08
-    uint32_t uiUnknown10;    // meaning unknown
-};
 
 class ExtraRefractionProperty : public BSExtraData
 {

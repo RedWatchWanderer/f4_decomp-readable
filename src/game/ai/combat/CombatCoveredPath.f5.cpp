@@ -2,6 +2,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "NiRefObject.h"
 #include "Setting.h"
 #include "BSTArray.h"
@@ -256,16 +257,6 @@ public:
     unsigned int unknown00c;
 };
 
-// src: PDB 1.10.155 (members)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;   // 08
-    unsigned char ucFlags;         // 10
-    uint8_t unknown011[0x7];
-};
 
 class CombatController;
 

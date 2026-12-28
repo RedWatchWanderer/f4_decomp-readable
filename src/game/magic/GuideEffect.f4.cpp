@@ -1,5 +1,7 @@
 // Functions of game/magic/GuideEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
 #include <float.h>
 #include "BSHandleRefObject.h"
@@ -278,11 +280,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 class BGSLoadFormBuffer;
-// A reference count kept in the object.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 class ActiveEffect;
 
@@ -294,13 +291,6 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
 };
 
-// A playing sound.  src: PC_PDB_2019 BSSoundHandle
-class BSSoundHandle {
-public:
-    uint32_t iSoundID;
-    bool bAssumeSuccess;
-    uint8_t eState;
-};
 
 class NiNode;
 class MagicItem;

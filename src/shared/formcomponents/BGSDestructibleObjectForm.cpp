@@ -656,11 +656,6 @@ void PrioritizedEntryOwner::BGSDestructibleObjectForm_AddStage(PrioritizedEntry*
 namespace ns_BGSDestructibleObjectForm_RemoveStage {
 // src: PC_PDB_2019 0x14013a1a0
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class StageObject
 {

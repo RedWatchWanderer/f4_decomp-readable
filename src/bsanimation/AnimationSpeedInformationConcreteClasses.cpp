@@ -1,6 +1,7 @@
 // Functions of bsanimation/AnimationSpeedInformationConcreteClasses in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
@@ -1132,7 +1133,6 @@ unsigned int FindFirstGreaterEqualSorted(
 
 // @f4 0x1416f1520
 namespace ns_FindFirstGreaterEqualSorted_NiPoint2_AnimationSpeedInformationConcreteClasses {
-struct NiPoint2 { float x; float y; };
 
 namespace AnimationSpeedInformationTypes {
 struct RequestedSpeed { float fRequestedSpeed; };
@@ -1179,10 +1179,6 @@ unsigned int FindFirstGreaterEqualSorted_AnimationSpeedInformationConcreteClasse
 
 // @f4 0x1416f15b0
 namespace ns_FindFirstGreaterEqualSorted_NiPoint2_AnimationSpeedInformationTypes_RequestedSpeed_lambda_d2279a38_bool {
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 struct RequestedSpeed {
     float f;

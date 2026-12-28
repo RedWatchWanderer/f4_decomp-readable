@@ -6,7 +6,6 @@
 namespace ns_BGShkMatFadeController_Sync {
 class hkbGeneratorOutput;
 
-// src: RTTI. Only the application culling slot is identified here.
 class BSShaderUtil
 {
 public:

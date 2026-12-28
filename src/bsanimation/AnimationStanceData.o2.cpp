@@ -1,6 +1,7 @@
 // Functions of bsanimation/AnimationStanceData in the original source (src: PDB 1.10.155).
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_AnimationStanceData
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 extern "C" __declspec(align(16)) const int HK_MASKTOCMP_F[16 * 4];
@@ -37,11 +38,6 @@ public:
     }
 };
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 struct NiQuaternion {
     float w;

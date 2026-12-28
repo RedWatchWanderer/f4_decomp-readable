@@ -1,5 +1,6 @@
 // Functions of bsscript/BSScriptObjectBindPolicy in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -19,7 +20,6 @@ public:
 protected:static void UpdateInitState(char*,unsigned*);
 };
 class BSFixedString {public:const char* pData;~BSFixedString();};
-class BSIntrusiveRefCounted {public:unsigned uiRefCount;};
 namespace BSScript {
 // src: PC_PDB_2019 bsscript/bsscriptboundscript.h:31
 class BoundScript : public BSIntrusiveRefCounted {
@@ -132,11 +132,6 @@ namespace BSStorageDefs
 	};
 }
 
-class BSIntrusiveRefCounted
-{
-public:
-	volatile long uiRefCount;
-};
 
 class BSStorage : public BSIntrusiveRefCounted
 {

@@ -1,5 +1,6 @@
 // Functions of game/ai/AIProcess in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
@@ -224,12 +225,6 @@ public:
     void* unk28;
 };
 
-class AITimer
-{
-public:
-    float fStart;
-    float fTarget;
-};
 
 enum LOW_PROCESS_FLAGS
 {

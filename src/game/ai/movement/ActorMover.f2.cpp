@@ -1,5 +1,6 @@
 // Functions of game/ai/movement/ActorMover in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include <intrin.h>
 
 // @f4 0x140f1f0d0
@@ -46,10 +47,6 @@ struct BSPathingRequest
     uint8_t flags83;
 };
 
-struct BSPathingLocation
-{
-    uint8_t data[0x30];
-};
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];

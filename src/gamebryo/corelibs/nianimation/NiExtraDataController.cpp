@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiExtraDataController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <cstdint>
 #include <stdint.h>
 #include "BSFixedString.h"
@@ -146,8 +147,6 @@ public:
     size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
 };
 
-class BSFixedString;
-
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
 class NiStream
@@ -168,12 +167,6 @@ public:
 
     unsigned char unknown008[0x398];
     NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
-};
-
-class BSFixedString
-{
-public:
-    void* data;
 };
 
 // src: RTTI (NiSingleInterpController)
@@ -381,22 +374,6 @@ namespace BSCRC32
 void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long m_refCount;
-};
 
 class NiExtraData : public NiObject
 {

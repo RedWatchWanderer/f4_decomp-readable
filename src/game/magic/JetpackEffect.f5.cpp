@@ -1,6 +1,7 @@
 // Functions of game/magic/JetpackEffect in the original source (src: PDB 1.10.155).
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_JetpackEffect
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include "hkPlanarPrelude.h"
@@ -85,12 +86,6 @@ public:
         : BGSActionData(priority, source, action, target, data) {}
 };
 
-class BSSoundHandle {
-public:
-    unsigned uiID;
-    bool bAssumeSuccess;
-    char eState;
-};
 extern bool BSSoundHandle_Stop(BSSoundHandle* self);
 extern BSSoundHandle BSSoundHandle_NullHandle;
 

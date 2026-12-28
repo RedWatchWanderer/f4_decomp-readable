@@ -1,5 +1,8 @@
 // src: PC_PDB_2019 0x140dfeab0
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BaseFormComponent.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
@@ -94,16 +97,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apInstanceData) const;
-};
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 class MagicTarget {
 public:
@@ -183,9 +177,6 @@ public:
         NiPointer<TObject>& arOut);
 };
 
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

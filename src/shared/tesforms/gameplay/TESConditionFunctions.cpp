@@ -1,5 +1,7 @@
 // Functions of shared/tesforms/gameplay/TESConditionFunctions in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "BaseFormComponent.h"
 #include <intrin.h>
 #include <cstring>
 #include "NiPoint3.h"
@@ -12748,16 +12750,6 @@ class ActorState : public IMovementState
 {
 };
 
-// src: RTTI. Partial layout through the next Actor base.
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-private:
-
-    uintptr_t unresolvedDispelState;
-    uintptr_t unresolvedEffectState;
-};
 
 // src: RTTI. Partial declaration through the movement interface.
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
@@ -14939,11 +14931,6 @@ public:
     unsigned char unknown008[0x8];
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class IKeywordFormBase
 {

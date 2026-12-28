@@ -11,6 +11,7 @@
 #include <new>
 #include "shared/FixedString.h"
 #include "shared/Member10_Object.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c64e00
 namespace ns_NiPSysModifier_CopyMembers {
@@ -223,8 +224,6 @@ public:
     size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
 };
 
-class BSFixedString;
-
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
 class NiStream
@@ -245,12 +244,6 @@ public:
 
     unsigned char unknown008[0x398];
     NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
-};
-
-class BSFixedString
-{
-public:
-    void* data;
 };
 
 // src: RTTI (NiPSysModifier); the name field as the NIF format names it (NifTools nif.xml).

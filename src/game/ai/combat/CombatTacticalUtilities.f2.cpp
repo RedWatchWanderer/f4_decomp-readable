@@ -12,12 +12,6 @@
 
 // @f4 0x1409b5550
 namespace ns_CombatSuppressiveFireRequest_ctor {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 class Actor;
 
 class BSHandleRefObject {

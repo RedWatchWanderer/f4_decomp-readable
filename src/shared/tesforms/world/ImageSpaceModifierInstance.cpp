@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/world/ImageSpaceModifierInstance in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <stdint.h>
 #include <atomic>
 #include <intrin.h>
@@ -1116,10 +1117,6 @@ static inline void* Allocate(size_t size) throw() {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 0, false);
 }
-class NiPoint2 {
-public:
-    float x, y;
-};
 
 class NiObject {
 protected:
@@ -1260,10 +1257,6 @@ static inline void* Allocate(size_t size) throw() {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 0, false);
 }
-class NiPoint2 {
-public:
-    float x, y;
-};
 
 class NiObject {
 protected:

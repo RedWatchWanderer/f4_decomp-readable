@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatPathingRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <float.h>
@@ -54,13 +55,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
     uint8_t referenceData[0xe0];
 };
 
-class MagicTarget {
-protected:
-    virtual ~MagicTarget();
-
-private:
-    uint8_t magicTargetData[0x10];
-};
 
 template <class T>
 class NiPointer {

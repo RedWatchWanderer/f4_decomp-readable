@@ -1,5 +1,6 @@
 // Functions of shared/formulas/GamePlayFormulas in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <math.h>
 #include "Setting.h"
 
@@ -104,10 +105,6 @@ namespace ns_GamePlayFormulas_GetAdjustedScrapCount {
 class Actor;
 class PlayerCharacter;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent {
 public:

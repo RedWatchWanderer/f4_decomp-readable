@@ -1,5 +1,12 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiMatrix3.h"
+#include "BaseFormComponent.h"
+#include "BSExtraData.h"
+#include "BSSoundHandle.h"
+#include "BSReadWriteLock.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
@@ -1447,11 +1454,6 @@ class AIProcess;
 class hknpBSWorld;
 class bhkNPCollisionObject {};
 class bhkCharacterController : public bhkNPCollisionObject {};
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 class TESRace {
 public:
   char raceData[0x1a0];
@@ -1627,12 +1629,6 @@ enum TOPIC_INFO_RESULT_SCRIPT
     kEndResult = 1
 };
 
-class BSSoundHandle
-{
-public:
-    uint32_t soundID;
-    uint32_t playbackState;
-};
 
 extern "C" bool BSSoundHandle_IsValid(const BSSoundHandle* sound); // Sound handle validity.
 
@@ -2116,14 +2112,6 @@ public:
     }
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator
@@ -2195,14 +2183,6 @@ public:
     unsigned char* pPresenceBits;   // name is a guess
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiUnknown00;   // meaning unknown
-    uint32_t uiUnknown04;   // meaning unknown
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -2389,11 +2369,6 @@ public:
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -2405,17 +2380,7 @@ public:
     unsigned char cFormType;
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class TESObjectCELL;
 class BSActiveGraphIfInactiveEvent;
@@ -2455,13 +2420,6 @@ public:
     bool bPredestroyed;
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 
 class ActorState
 {
@@ -3018,20 +2976,7 @@ namespace ns_Actor_SetupGraphTweener {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
-class BSFixedString {
-public:
-  const char *pString;
-};
 
-class NiPoint3 {
-public:
-  float x, y, z;
-};
-
-class NiMatrix3 {
-public:
-  __m128 entry[3];
-};
 
 class NiQuaternion {
 public:

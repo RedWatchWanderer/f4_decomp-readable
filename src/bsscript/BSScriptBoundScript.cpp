@@ -1173,11 +1173,6 @@ void BSScript_MergedBoundScript_GetProperties(Object* object, void* argument)
 
 // @f4 0x1426ff680
 namespace ns_BSScript_MergedBoundScript_GetPropertyCount {
-// src: modding community
-class BSFixedString {
-    const char* entry;
-};
-
 // src: reasoned names based on the two inline tables and the temporary search tree
 struct ScriptTableEntry {
     const char* name;

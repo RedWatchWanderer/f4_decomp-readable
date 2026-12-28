@@ -1,6 +1,7 @@
 // Functions of game/interface/menus/LoadingMenu in the original source (src: PDB 1.10.155).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "Setting.h"
@@ -20,6 +21,7 @@
 #include "shared/SortList.h"
 #include "shared/SortedRange.h"
 #include "shared/Sorter.h"
+#include "BSFixedString.h"
 
 // @f4 0x1412965f0
 namespace ns_LoadingMenu_lambda_3917b636_operator_call {
@@ -913,10 +915,6 @@ void ConfigureLoadingMenuLights()
 
 // @f4 0x1412982d0
 namespace ns_LoadingMenu_InitializeSounds {
-class BSSoundHandle {
-public:
-    uint64_t handle;
-};
 
 class BSISoundDescriptor {
 public:
@@ -1033,12 +1031,6 @@ struct NodeWrapper;
 namespace BSResource {
     enum ErrorCode { ERR_NONE };
 }
-
-class BSFixedString {
-public:
-    const char* QString() const;
-    const char* data;
-};
 
 class BaseFormComponent {
 public:

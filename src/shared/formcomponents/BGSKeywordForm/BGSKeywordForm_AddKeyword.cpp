@@ -1,4 +1,6 @@
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "BaseFormComponent.h"
 #include "Setting.h"
 
 // src: PC_PDB_2019 0x1401416e0
@@ -6,17 +8,7 @@
 
 class BGSKeyword;
 
-class BaseFormComponent
-{
-public:
-    void* pVftable; // 0x00
-};
 
-class IKeywordFormBase
-{
-public:
-    void* pVftable; // 0x08
-};
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {

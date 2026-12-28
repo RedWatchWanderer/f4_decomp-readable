@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatInventoryItem in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <string.h>
 #include "BSTArray.h"
 #include <intrin.h>
@@ -614,18 +615,6 @@ namespace BGSMod
     }
 }
 
-// src: CommonLibF4 FormComponents.h
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                                                  // 00
-    virtual uint32_t GetFormComponentType() const;                                 // 01
-    virtual void InitializeDataComponent();                                        // 02
-    virtual void ClearDataComponent();                                             // 03
-    virtual void InitComponent();                                                  // 04
-    virtual void CopyComponent(BaseFormComponent* copy);                           // 06
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);           // 05
-};
 
 // src: RTTI (TESForm); slots and members after CommonLibF4 TESForms.h.
 class TESForm : public BaseFormComponent

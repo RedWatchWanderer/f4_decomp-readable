@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include <algorithm>
+#include "BSFixedString.h"
 
 // @f4 0x14064bf20
 namespace ns_SkySound_Play {
@@ -1842,13 +1843,6 @@ public:
 class BSEffectShaderProperty {
 public:
     static void SetBaseColorAlphaRecurse(NiAVObject* apObject, float afAlpha);
-};
-
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-
-    const char* pData;
 };
 
 class TESModel {

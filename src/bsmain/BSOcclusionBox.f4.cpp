@@ -43,11 +43,6 @@ public:
     unsigned int uiUnknown64; // meaning unknown
 };
 
-class NiMatrix3
-{
-public:
-    NiPoint3A rows[3]; // Aligned rotation axes.
-};
 
 class BSOcclusionShape : public NiObject
 {
@@ -86,7 +81,6 @@ BSOcclusionBox::BSOcclusionBox()
 
 // @f4 0x141cc7ca0
 namespace ns_BSOcclusionBox_ctor_NiPoint3 {
-class NiMatrix3 { public: float m[12]; };
 class NiPoint3A { public: NiPoint3A() {} NiPoint3A(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {} float x, y, z, w; };
 class NiPlane { public: NiPlane(); float v[4]; };
 class BSMultiBoundShape;

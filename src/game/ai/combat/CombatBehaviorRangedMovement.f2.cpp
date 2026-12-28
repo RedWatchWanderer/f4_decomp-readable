@@ -713,9 +713,6 @@ struct ActorRef {
   }
 };
 
-struct AITimer {
-  float fStartTime, fTargetTime;
-};
 class CombatPath : public NiRefObject {
 public:
   virtual void Initialize();

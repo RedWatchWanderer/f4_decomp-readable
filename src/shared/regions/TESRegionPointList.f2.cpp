@@ -1,5 +1,6 @@
 // Functions of shared/regions/TESRegionPointList in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSSimpleList.h"
 #include <math.h>
 #include <float.h>
@@ -109,11 +110,6 @@ bool TESRegionPointList::Add(TESRegionPoint *apPoint, float afMaxDelta) {
 // @f4 0x140297510
 namespace ns_TESRegionPointList_AddBetweenPoints {
 // src: PC_PDB_2019 (layouts of the classes this function touches)
-class NiPoint2 {
-public:
-    float x;
-    float y;
-};
 
 class TESRegionPoint {
 public:
@@ -211,11 +207,6 @@ namespace ns_TESRegionPointList_Move {
 // src: PC_PDB_2019 0x1402978f0
 // Shared/Regions/TESRegionPointList.cpp
 
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 class TESRegionPoint
 {
@@ -316,10 +307,6 @@ Point2* TESRegionPointList_Find(PointNode* list, Point2* point, float tolerance)
 
 // @f4 0x140297c10
 namespace ns_TESRegionPointList_IntersectsRect {
-class NiPoint2 {
-public:
-  float x, y;
-};
 class TESRegionPoint {
 public:
   NiPoint2 Point;
@@ -464,12 +451,6 @@ bool TESRegionPointList::IntersectsRect(const NiPoint2 &aRectMin,
 
 // @f4 0x1402982e0
 namespace ns_TESRegionPointList_IsInsideRegion {
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 class TESRegionPoint
 {
@@ -623,9 +604,6 @@ bool TESRegionPointList::IsInsideRegion(const TESRegionPoint* apTest) const
 
 // @f4 0x1402984f0
 namespace ns_TESRegionPointList_GetScaleBasedOnLocation {
-struct NiPoint2 {
-  float x, y;
-};
 class TESRegionPoint {
 public:
   NiPoint2 Point;

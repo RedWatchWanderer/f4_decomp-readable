@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorAcquire in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -167,13 +168,6 @@ public:
   }
 };
 
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  unsigned uiWriterThread;
-  volatile unsigned uiLock;
-};
 template <class T> struct BSAutoLockReadLockPolicy {
   static void Lock(T &lock) { lock.LockForRead(); }
   static void Unlock(T &lock) { lock.UnlockRead(); }

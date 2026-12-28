@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <string.h>
 #include "BSSimpleList.h"
@@ -812,14 +813,6 @@ void TESNPC_ScaleFaceBones_NiAVObject(Object* object, Target* target, bool flag)
 
 // @f4 0x1405b1850
 namespace ns_TESNPC_ScaleFaceBones_BSSkin {
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_pData;
-};
-
 class NiAVObject : public NiObject
 {
 public:
@@ -4841,16 +4834,6 @@ class TESForm;
 enum SEX : int;
 enum BIPED_OBJECT : int;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(TESForm* owner);
-    virtual void UnknownComponentOperation();
-    virtual void CopyComponent(BaseFormComponent* source);
-};
 
 class BGSBipedObjectForm : public BaseFormComponent {
 public:
@@ -9590,11 +9573,6 @@ public:
     uint8_t ucFormType;
 };
 
-// src: PC_PDB_2019 component layouts.
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 namespace BGSMod {
 namespace Template {

@@ -1124,10 +1124,6 @@ struct CachedErrorMessage {
     char* text;
 };
 
-struct BSFixedString {
-    void* handle;
-};
-
 struct StaticFunctionTag;
 
 struct VirtualMachine {
@@ -4205,10 +4201,6 @@ template bool NativeFunction1<BSScript::StaticFunctionTag, void, bool>::Marshall
 
 // @f4 0x1413be230
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_bool_BSFixedString {
-struct BSFixedString {
-    uint64_t field_00;
-};
-
 struct NativeFunctionOwner {
     uint64_t field_00;
     uint64_t field_08;

@@ -1,6 +1,7 @@
 // Functions of game/misc/BGSCreatedObjectManager in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <new>
@@ -1521,16 +1522,6 @@ public:
   void *data;
 };
 
-class BaseFormComponent {
-public:
-  virtual ~BaseFormComponent();
-  virtual unsigned int GetFormComponentType() const;
-  virtual void InitializeDataComponent();
-  virtual void ClearDataComponent();
-  virtual void InitComponent();
-  virtual void CopyComponent(BaseFormComponent *apCopy, TESForm *apOwner);
-  virtual void CopyComponent(BaseFormComponent *apCopy);
-};
 class TESFullName : public BaseFormComponent {
 public:
   virtual unsigned int GetFullNameLength() const;

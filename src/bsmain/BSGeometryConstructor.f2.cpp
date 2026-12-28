@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <xmmintrin.h>
 #include <math.h>
 #include "NiPoint3.h"
@@ -53,11 +54,6 @@ public:
     float r, g, b, a;
 };
 
-class __declspec(align(16)) NiMatrix3
-{
-public:
-    float entry[3][4];
-};
 
 class BSUtilities
 {

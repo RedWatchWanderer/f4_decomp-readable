@@ -1,5 +1,11 @@
 // Functions of shared/tesforms/objects/TESLight in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "NiRefObject.h"
+#include "NiMatrix3.h"
+#include "BaseFormComponent.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "BSTArray.h"
 #include <string.h>
 #include <intrin.h>
@@ -41,11 +47,6 @@ public:
     TESBoundAnimObject();
     virtual ~TESBoundAnimObject();
 };
-// The base of the forms' parts.  src: PC_PDB_2019 (class name)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 // A form's name.  src: PC_PDB_2019 (class name and field name)
 class TESFullName : public BaseFormComponent {
 public:
@@ -67,11 +68,6 @@ public:
     BGSDestructibleObjectForm();
     virtual ~BGSDestructibleObjectForm();
     void* data;
-};
-// The keyword lookups of a form.  src: PC_PDB_2019 (class name)
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 // A form with keywords.  src: PC_PDB_2019 (class name)
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
@@ -260,31 +256,7 @@ public:
     void* pData;
 };
 
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    float x;
-    float y;
-    float z;
-};
 
-class NiRefObject
-{
-public:
-    virtual void Unk000();
-    virtual void DeleteThis();
-    uint32_t DecRefCount()
-    {
-        uint32_t count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-        return count;
-    }
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    volatile long m_uiRefCount;
-};
 
 template<class T> class NiPointer
 {
@@ -680,17 +652,6 @@ struct NiNode
     virtual void AttachChild(NiNode* child, bool firstAvail) {}  // slot 58, +0x1d0
 };
 
-// BaseFormComponent  // src: PDB 1.10.155
-struct BaseFormComponent
-{
-    virtual void v00() {}
-    virtual void v01() {}
-    virtual void v02() {}
-    virtual void v03() {}
-    virtual void v04() {}
-    virtual void v05() {}
-    virtual void v06() {}
-};
 
 // TESModel  // src: PDB 1.10.155
 struct TESModel : BaseFormComponent
@@ -805,23 +766,6 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
-
-    long m_uiRefCount;   // +0x08
-};
 
 template <class T>
 class NiPointer
@@ -858,14 +802,6 @@ public:
     NiExtraDataContainer* m_pkExtraData;
 };
 
-struct NiMatrix3 { float m_pEntry[3][4]; };  // three four-float rows
-struct NiTransform
-{
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
 class NiAVObject : public NiObjectNET
 {

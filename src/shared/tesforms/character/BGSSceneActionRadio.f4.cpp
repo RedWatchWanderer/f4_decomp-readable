@@ -1,5 +1,7 @@
 // Functions of shared/tesforms/character/BGSSceneActionRadio in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "BSExtraData.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -141,15 +143,6 @@ private:
     BSScopedHandleRef& operator=(const BSScopedHandleRef&);
 };
 
-// src: RTTI (BSExtraData)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;         // 08
-    uint64_t unk10;             // 10
-};
 
 // src: RTTI (ExtraSayToTopicInfo)
 // src: reasoned layout (the topic at 18, the done flag at 51, the sound id at 54)
@@ -436,11 +429,6 @@ template <class T>
 struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // A scene of a quest.  src: PC_PDB_2019 BGSScene (layout)
 class BGSScene : public TESForm, public IKeywordFormBase {

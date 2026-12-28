@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/VATSMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <memory>
 #include <new>
@@ -52,15 +53,6 @@ public:
 };
 }  // namespace GFx
 }  // namespace Scaleform
-
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    const char* QString() const;
-    BSFixedString& operator=(const BSFixedString& other);
-    const char* data;
-};
 
 // The colours of the HUD.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum HUDColorTypes {
@@ -600,12 +592,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const;
 };
 
-// Partial declarations. Field names below describe inferred roles.
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -3051,15 +3037,6 @@ public:
     uint8_t padB0[0x48];
 };
 
-// The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // BSFixedString::QString  src: PC_PDB_2019 (bound name)
-    const char* QString() const;
-
-    void* data;
-};
-
 // Changes a display object's display info and writes it back when it goes out of scope.  src: PC_PDB_2019 (class
 // name); size src: reasoned (the frame)
 class BSGFxDisplayObjectScopedUpdate {
@@ -3281,22 +3258,6 @@ namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_
 // void BSTArray<VATSMenuPrivate::ActionInfo, BSTSmallArrayHeapAllocator<168> >::Clear(bool abFreeMemory)
 // (Game/Interface/Menus/VATSMenu.cpp): releases each action's references and, when asked, frees the storage.
 
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
 
 // src: modding community (NiPointer<T>)
 template <class T>
@@ -3495,20 +3456,6 @@ IMenu* TMenuFactory<VATSMenu, &VATSMenuPrivate::VATSMenuName>::CreateMenu(UIMess
 
 // @f4 0x140be6580
 namespace ns_BSTArray_DestructItems_3_2944 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-protected:
-    long refCount;
-};
 
 template <class T> class NiPointer {
 public:

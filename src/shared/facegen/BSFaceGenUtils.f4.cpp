@@ -3,6 +3,10 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiBound.h"
+#include "NiPoint2.h"
 #include "NiRefObject.h"
 #include <stddef.h>
 #include <string.h>
@@ -2780,12 +2784,6 @@ void BSFaceGenUtils::PrepareHeadGeometry(const TESNPC* apNPC, NiAVObject* apHead
 // @f4 0x14068bfc0
 namespace ns_BSFaceGenUtils_PrepareHeadPartForShaders {
 // src: PDB 1.10.155 (class layouts and virtual methods)
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-    const void* pData;
-};
-
 struct NiRTTI;
 class NiNode;
 class NiSwitchNode;
@@ -2894,9 +2892,6 @@ public:
     NiExtraDataContainer* pExtra;
 };
 
-struct NiPoint2 {
-    float x, y;
-};
 
 struct NiPoint4 {
     float x, y, z, w;
@@ -2919,11 +2914,6 @@ public:
     float m_fScale;
 };
 
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiAVObject : public NiObjectNET {
 public:
@@ -3033,10 +3023,6 @@ class NiTexture;
 class BSTextureSet;
 class BSShaderProperty;
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 class BSShaderMaterial : public BSIntrusiveRefCounted {
 public:
@@ -3150,16 +3136,6 @@ namespace BSResource {
 struct ID;
 }
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-    virtual void CopyComponent(BaseFormComponent*);
-};
 
 class TESForm : public BaseFormComponent {
 public:
@@ -3355,10 +3331,6 @@ public:
     BSSimpleList<TESPackage*> AIPackList;
 };
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BGSDestructibleObjectForm : public BaseFormComponent {
 public:
@@ -3370,10 +3342,6 @@ public:
     TESObjectARMO* pFormSkin;
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:
@@ -3971,21 +3939,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer {
@@ -4157,13 +4110,6 @@ public:
     operator T*() const { return m_pObject; }
 
     T* m_pObject;
-};
-
-// src: PC_PDB_2019 (BSFixedString, 8 bytes)
-class BSFixedString
-{
-public:
-    void* pData;
 };
 
 // src: PC_PDB_2019 (NiExtraData)

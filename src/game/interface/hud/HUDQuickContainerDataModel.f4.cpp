@@ -1,5 +1,8 @@
 // Functions of game/interface/hud/HUDQuickContainerDataModel in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include <memory>
 #include "BSFixedString.h"
@@ -108,7 +111,6 @@ void HUDQuickContainerDataModel::ProcessInputEventQueue(const InputEvent* apQueu
 
 // @f4 0x140a91630
 namespace ns_HUDQuickContainerDataModel_ProcessEvent_OpenContainerMenuEventData {
-class BSFixedString;
 class TESObjectREFR;
 
 template <unsigned int IndexBits, unsigned int AgeBits>
@@ -197,10 +199,6 @@ protected:
 
 public:
     void* Allocate(size_t size, unsigned int alignment, bool aligned);
-};
-
-class BSFixedString {
-    const char* entry;
 };
 
 class UIMessage {
@@ -1938,17 +1936,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -2049,12 +2037,6 @@ public:
     BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spStackData;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

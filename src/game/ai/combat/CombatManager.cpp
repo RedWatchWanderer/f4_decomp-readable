@@ -1,5 +1,7 @@
 // Functions of game/ai/combat/CombatManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimer.h"
+#include "AITimeStamp.h"
 #include "MemoryManager.h"
 #include <type_traits>
 #include <stdint.h>
@@ -404,8 +406,6 @@ struct LocalActorTargetingMap {
 };
 
 class CombatBlackboard;
-struct AITimeStamp { float fTime; };
-struct AITimer { float fStart, fEnd; };
 
 class CombatManager {
 public:

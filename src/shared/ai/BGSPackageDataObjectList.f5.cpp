@@ -1,5 +1,6 @@
 // Functions of shared/ai/BGSPackageDataObjectList in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "TESForm.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -198,10 +199,6 @@ const IAIWorldLocation* ObjectListItem::AllocateLocation(AIWorldLocationContext&
 
 // @f4 0x1406aea40
 namespace ns_ObjectListItem_operator_eq {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 class TESForm : public BaseFormComponent {

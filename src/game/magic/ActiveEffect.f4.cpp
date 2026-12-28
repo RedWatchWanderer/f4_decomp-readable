@@ -1,5 +1,7 @@
 // Functions of game/magic/ActiveEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "ActorValueOwner.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "Setting.h"
@@ -19,11 +21,6 @@ class MagicTarget;
 class TESBoundObject;
 class NiNode;
 
-class BSIntrusiveRefCounted
-{
-public:
-    volatile uint32_t uiRefCount;
-};
 
 class BSHandleRefObject
 {
@@ -66,10 +63,6 @@ public:
     uint64_t uiField50;
 };
 
-struct ActorValueOwner
-{
-    virtual ~ActorValueOwner();
-};
 
 class Actor : public TESObjectREFR, public ActorValueOwner
 {

@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
@@ -1878,15 +1879,6 @@ class TESForm;
 class TESBoundObject;
 class BGSEquipSlot;
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile int32_t iLock;
-};
 
 class BSAutoReadLock
 {

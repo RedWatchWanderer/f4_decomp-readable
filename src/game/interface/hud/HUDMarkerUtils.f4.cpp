@@ -4,6 +4,7 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -856,15 +857,6 @@ enum ACTOR_LIFE_STATE
     ACTOR_LIFE_STATE_UNCONSCIOUS = 3
 };
 
-// src: RTTI (MagicTarget: Actor base sub-object at 110, 0x18 bytes)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk08;                         // 08
-    uint64_t unk10;                         // 10
-};
 
 // src: RTTI (ActorState: Actor base sub-object at 128, 0x10 bytes)
 // src: modding-community layout (move mode in bits 0 to 13, fly state in 14 to 16, life state in 17 to 20)

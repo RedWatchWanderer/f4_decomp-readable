@@ -10999,13 +10999,6 @@ void* LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Next_TextureRequest() {
 
 // @f4 0x141cb82d0
 namespace ns_BSTextureIndex_Index_OnClearRegistry {
-class BSReadWriteLock {
-public:
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-  unsigned uiWriterThread;
-  volatile unsigned uiLockCount;
-};
 
 class BSAutoWriteLock {
 public:
@@ -12092,12 +12085,6 @@ struct TextureHeader {
     uint64_t ui64;
 };
 }
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureStreamer {
 class Pager;

@@ -19,6 +19,7 @@
 #include "shared/Part.h"
 #include "shared/RegisteredObject.h"
 #include "shared/ShowingPerkVaultBoyState.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a7ac80
 namespace ns_HUDPerkVaultBoyModel_ctor {
@@ -134,9 +135,6 @@ struct QueueLock {
         _InterlockedDecrement(count);
     }
   }
-};
-struct BSFixedString {
-  const char *text;
 };
 extern void BSFixedString_dtor(BSFixedString *);
 struct Message {

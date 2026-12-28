@@ -1,5 +1,6 @@
 // Functions of shared/ai/BGSProcedureEat in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -369,11 +370,6 @@ public:
 class BGSListForm : public TESForm {
 public:
   enum { FORM_ID = 0x5e };
-};
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
 };
 class BSReadLockGuard {
   BSReadWriteLock *lock;

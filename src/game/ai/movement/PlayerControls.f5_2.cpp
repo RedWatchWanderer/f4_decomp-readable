@@ -1,5 +1,6 @@
 // Functions of game/ai/movement/PlayerControls in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <stdlib.h>
 #include <new>
 #include "BSFixedString.h"
@@ -617,12 +618,6 @@ public:
     }
 };
 
-struct MagicTarget
-{
-    virtual ~MagicTarget();
-    void* postUpdateDispelList;
-    unsigned char ucFlags;
-};
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {

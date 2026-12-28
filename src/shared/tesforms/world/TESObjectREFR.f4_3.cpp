@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/world/TESObjectREFR in the original source (src: PDB 1.10.155).
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_TESObjectREFR
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_TESObjectREFR[16 * 4]; }
@@ -24,10 +25,6 @@ public:
   }
 };
 
-class NiMatrix3 {
-public:
-  float entry[3][4];
-};
 
 class NiTransform {
 public:

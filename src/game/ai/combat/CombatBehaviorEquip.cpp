@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorEquip in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <cstdint>
 #include <intrin.h>
 #include "BSTArray.h"
@@ -434,26 +435,6 @@ void Record::CombatBehaviorEquipContext_SaveGame(OutputStream* stream) throw()
 
 // @f4 0x1411062a0
 namespace ns_CombatBehaviorEquipContext_LoadGame {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

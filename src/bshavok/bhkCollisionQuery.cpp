@@ -1,6 +1,7 @@
 // Functions of bshavok/bhkCollisionQuery in the original source (src: PDB 1.10.155).
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -245,11 +246,6 @@ public:
     bhkCollisionQueryRequest& operator=(const bhkCollisionQueryRequest& arOther);
 };
 
-struct BSReadWriteLock
-{
-    void LockForRead();
-    void UnlockRead();
-};
 
 extern BSReadWriteLock RequestBufferALock;
 

@@ -1,5 +1,6 @@
 // Functions of shared/distantterrain/BGSTerrainNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -2207,13 +2208,6 @@ namespace ns_BGSTerrainNode_GetRangeSq {
 
 class BGSTerrainManager;
 
-// src: PC_PDB_2019 (NiPoint2, 8 bytes)
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 // The world size of one cell (a runtime-initialised float in .data).
 extern float BGSTerrainNode_fCellWidth;

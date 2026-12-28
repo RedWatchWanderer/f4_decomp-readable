@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorMisc in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <stddef.h>
@@ -396,26 +397,6 @@ void CombatBehaviorWatchTarget_SaveGame(TargetObject* self, void* param_rdx) {
 
 // @f4 0x14116d060
 namespace ns_CombatBehaviorWatchTarget_LoadGame {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -526,26 +507,6 @@ void CombatBehaviorFaceAngle_SaveGame(CombatBehaviorFaceAngle* aThis, BGSSaveGam
 
 // @f4 0x14116d430
 namespace ns_CombatBehaviorFaceAngle_LoadGame {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -2437,26 +2398,6 @@ uint64_t CombatPathingGoalPolicyReturnToCombatArea_SaveGame(uint64_t arg1, uint6
 
 // @f4 0x14116ff40
 namespace ns_CombatPathingGoalPolicyReturnToCombatArea_LoadGame {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -18414,21 +18355,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindValidLocation_Exit(void*
 
 // @f4 0x14117c310
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorFindValidLocationLargeActor {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -18498,21 +18424,6 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocationLargeActor>
 
 // @f4 0x14117c350
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorFindValidLocationOnNavmesh {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 template <class T>

@@ -1,5 +1,8 @@
 // Functions of shared/tesforms/world/TESObjectREFR_ExtraData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSSoundHandle.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include <new>
 #include "BSSpinLock.h"
@@ -305,11 +308,6 @@ bool TESObjectREFR_HasUsersOtherThan(const LocalTESObjectREFR* self, Actor* apOt
 
 // @f4 0x14047c910
 namespace ns_TESObjectREFR_FreeUpAllMarkers {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -1197,13 +1195,6 @@ void TESObjectREFR_RemoveAnimSound(Owner* owner, const uint64_t* key)
 
 // @f4 0x14047e380
 namespace ns_TESObjectREFR_PlayWeaponFireSounds {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-};
 
 // Holds a read lock for its scope.
 class BSAutoReadLock
@@ -1223,14 +1214,6 @@ class BSExtraData;
 class NiAVObject;
 class BGSSoundKeywordMapping;
 
-// src: PC_PDB_2019 (BSSoundHandle, 8 bytes)
-class BSSoundHandle
-{
-public:
-    unsigned int uiSoundID;
-    bool bAssumeSuccess;
-    unsigned char ucState;
-};
 
 // src: PC_PDB_2019 (BaseExtraList)
 class BaseExtraList
@@ -4347,10 +4330,6 @@ public:
     uint8_t formType;
 };
 class BGSLocationRefType;
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 class BGSForcedLocRefType : public BaseFormComponent {
 public:
     BGSLocationRefType* forcedType;
@@ -7468,12 +7447,6 @@ struct LEVELED_OBJECT
     signed char cChanceNone;    // 14
 };
 
-// src: PC_PDB_2019 (BaseFormComponent)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: PC_PDB_2019 (TESLeveledList)
 class TESLeveledList : public BaseFormComponent

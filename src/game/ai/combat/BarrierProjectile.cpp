@@ -1,5 +1,9 @@
 // Functions of game/ai/combat/BarrierProjectile in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiMatrix3.h"
+#include "BaseFormComponent.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "TESForm.h"
@@ -28,12 +32,6 @@ namespace ns_BarrierProjectile_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw();   // BSTArrayHeapAllocator::BSTArrayHeapAllocator
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();                 // BSTArrayBase::BSTArrayBase
 
-// src: RTTI (base classes and their subobject offsets in TESObjectREFR)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -73,17 +71,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 // src: RTTI (TESObjectREFR base order)
 class TESObjectREFR :
@@ -218,11 +206,6 @@ struct NiPoint4
     float w;
 };
 
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
 
 struct NiTransform
 {

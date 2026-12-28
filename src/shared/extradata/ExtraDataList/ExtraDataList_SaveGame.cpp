@@ -1,6 +1,8 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSimpleList.h"
@@ -12,7 +14,6 @@
 // Private stand-ins over include/ BSTArray.h and BSSimpleList.h until include/ has these types.
 
 class TESForm;
-class BSFixedString;
 class TESObjectREFR;
 class Actor;
 class TESModel;
@@ -350,15 +351,6 @@ class TESBoundObject : public TESForm
 {
 };
 
-// src: PDB 1.10.155 (members, slot 1 DeleteThis)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    unsigned int m_uiRefCount;
-};
 
 // src: PDB 1.10.155 (IncRefCount, DecRefCount, QHandleEntryIndex): the low ten bits of the count word are the
 // references, the bits from 11 up the object's handle entry
@@ -538,14 +530,6 @@ class BSTArray : public Heap, public BSTArrayBase
 public:
     T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
     uint32_t QSize() const { return size; }
-};
-
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    void* pData;
 };
 
 class TESPackage : public TESForm

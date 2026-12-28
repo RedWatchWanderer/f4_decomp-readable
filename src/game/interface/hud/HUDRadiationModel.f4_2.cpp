@@ -1,5 +1,6 @@
 // Functions of game/interface/hud/HUDRadiationModel in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
@@ -156,13 +157,6 @@ struct CountdownTimer
     char unk08[0x18 - 0x08];
 };
 
-// src: PC_PDB_2019 (BSSoundHandle)
-struct BSSoundHandle
-{
-    unsigned int uiID;       // 00
-    bool bAssumeSuccess;     // 04
-    unsigned char eState;    // 05
-};
 
 // src: PC_PDB_2019
 class HUDRadiationModel : public BSTEventSink<PlayerActiveEffectChanged::Event>, public BSTEventSink<EndLoadGameEvent>

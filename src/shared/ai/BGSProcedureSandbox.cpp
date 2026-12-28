@@ -1,5 +1,6 @@
 // Functions of shared/ai/BGSProcedureSandbox in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
@@ -1199,15 +1200,6 @@ inline ObjectRefPointer LookupRef(const ObjectRefHandle& h)
     return ref;
 }
 
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
-
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
 {
@@ -1275,13 +1267,6 @@ class PathingRequest : public BSPathingRequest
 {
 };
 
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>

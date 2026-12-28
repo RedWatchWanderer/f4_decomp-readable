@@ -1,6 +1,7 @@
 // Functions of game/ai/movement/CharacterCollisionHandler in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140f24590
 namespace ns_CharacterCollisionHandler_HandleCharacterCollision {
@@ -108,19 +109,6 @@ public:
     BSPointerHandle(const Handle& ahThat) : Handle(ahThat) {}
     BSPointerHandle(const BSPointerHandle& ahThat) : Handle(ahThat) {}
     BSPointerHandle(unsigned int aiVal) : Handle(aiVal) {}
-};
-
-// src: PDB 1.10.155 (members, the constructors and the assignment)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& arString);
-
-    BSStringPool::Entry* pData;
 };
 
 // IMovementMessageInterface::TypeString (src: PDB 1.10.155); a .data global with no name in the shared map

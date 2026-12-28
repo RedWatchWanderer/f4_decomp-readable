@@ -3,6 +3,13 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "AITimer.h"
+#include "BSExtraData.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSScrapArray.h"
@@ -381,17 +388,6 @@ enum ForEachResult
 };
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;   // 0x0
-    volatile unsigned int uiLock;  // 0x4
-};
 
 // Holds a lock for reading for its scope.
 class BSAutoReadLock
@@ -1109,15 +1105,6 @@ enum ForEachResult
 };
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    volatile unsigned int uiLock;  // 0x4
-};
 
 // Holds a lock for reading for its scope.
 class BSAutoReadLock
@@ -1745,14 +1732,6 @@ public:
     uint8_t cFormType;                    // +0x1a
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 class BSAutoWriteLock {
 public:
@@ -2325,13 +2304,6 @@ public:
     unsigned char cFormType;          // +1A
 };
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -2370,11 +2342,6 @@ public:
     virtual ~IKeywordFormBase();
 };
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -2444,14 +2411,6 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(const BSPointerHandle<TESObjec
     return spref;
 }
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;  // +08 guess
-    unsigned char ucFlags;        // +10 guess
-};
 
 class ActorState
 {
@@ -3393,23 +3352,7 @@ inline unsigned int BSMAX(unsigned int iA, unsigned int iB)
     return iA > iB ? iA : iB;
 }
 
-// src: PDB 1.10.155 (the reference-counted base: its member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
-// src: PC_PDB_2019 0x141b10930, 0x141b10bf0 (the two members); src: PDB 1.10.155 (its members): a private stand-in
-// because the shared header declares the fields only
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (the read-lock policy: its two static members)
 template <class T>
@@ -3491,18 +3434,6 @@ class TESObjectREFR;
 class ExtraDataList;
 struct QueueData;
 
-// src: PDB 1.10.155 (class, the virtual slots and the members; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    virtual bool CompareImpl(const BSExtraData&) const;
-    virtual bool CompareForUI(const BSExtraData*) const;
-
-    BSExtraData* pNext;        // 8
-    unsigned short usFlags;    // 10
-    unsigned char cEtype;      // 12
-};
 
 // src: PDB 1.10.155 (base; the size, 0x68)
 class TESBoundObject : public TESForm
@@ -3830,10 +3761,6 @@ public:
   unsigned formID;
   char formState[8];
 };
-class IKeywordFormBase {
-public:
-  virtual ~IKeywordFormBase();
-};
 class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -4139,15 +4066,6 @@ public:
     }
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;  // +00 guess
-    unsigned int uiLockCount;     // +04 guess
-};
 
 class BSAutoReadLock
 {
@@ -4162,15 +4080,6 @@ public:
     BSReadWriteLock* pLock;  // guess
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;      // +08
-    unsigned short usFlags;  // +10
-    unsigned char cEtype;    // +12
-};
 
 class BaseExtraList
 {
@@ -4182,11 +4091,6 @@ public:
     uint64_t uiUnknown10;    // meaning unknown
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;  // +00
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted
 {
@@ -4323,12 +4227,6 @@ public:
     unsigned char ucPreferredSpeed;                 // +2B
 };
 
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class Actor;
 class MiddleLowProcessData;
@@ -4480,17 +4378,7 @@ public:
     unsigned char cNotifying;
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -4657,14 +4545,6 @@ public:
     bool bPredestroyed;                          // +10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
 class ActorState
 {
@@ -5258,14 +5138,6 @@ public:
     ScopedInventoryChangeMessageContext(bool, bool);
     ~ScopedInventoryChangeMessageContext();
   };
-};
-class BSReadWriteLock {
-public:
-  unsigned state[2];
-  void LockForWrite();
-  void UnlockWrite();
-  void LockForRead();
-  void UnlockRead();
 };
 template <class L> struct WritePolicy {
   static void Lock(L &lock) { lock.LockForWrite(); }
@@ -6317,14 +6189,6 @@ class BSExtraData;
 class TBO_InstanceData;
 class BGSMod;
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiWriterThread;
-    int32_t iLock;
-};
 
 class BSAutoReadLock
 {
@@ -6459,16 +6323,6 @@ class Mod;
 }
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLockState;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

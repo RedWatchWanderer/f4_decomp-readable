@@ -1,5 +1,9 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
@@ -408,15 +412,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 struct BSTEventSourceLock : public BSSpinLock {
     __forceinline BSTEventSourceLock() {
@@ -633,15 +629,6 @@ class MagicItem;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-class BSReadWriteLock
-{
-public:
-	void LockForWrite();
-	void UnlockWrite();
-
-	volatile int32_t iWriterThread;
-	volatile int32_t iLockCount;
-};
 
 class BSAutoWriteLock
 {
@@ -3032,9 +3019,6 @@ template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 typedef BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionRanks;
 class ExtraDataList;
-class BSExtraData {
-  char linksAndFlags[24];
-};
 class ExtraFactionChanges : public BSExtraData {
 public:
   bool bRemoveCrimeFaction;
@@ -3589,13 +3573,6 @@ public:
     uint8_t ucFormType;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    volatile long lRefCount;
-};
 
 class BSHandleRefObject : public NiRefObject
 {
@@ -3808,16 +3785,6 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -5207,10 +5174,6 @@ void Actor::HandleDefaultAnimationsSwitch()
 
 // @f4 0x140d7eb20
 namespace ns_Actor_HandleItemEquip {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -5372,11 +5335,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PC_PDB_2019 ActorValueOwner
 class ActorValueOwner {
@@ -6602,17 +6560,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -6719,11 +6667,6 @@ public:
 };
 class TESBoundAnimObject : public TESBoundObject {};
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESActorBaseData : public BaseFormComponent
 {
@@ -6922,13 +6865,6 @@ public:
     T uFlags;   // name is a guess
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 
 class ActorState
 {
@@ -10722,11 +10658,6 @@ extern void Actor_AddFactionMinorCrime(Actor *self, int aiNum);
 extern void Actor_ClearCachedFactionFightReaction_bool(Actor *self, bool abClearOtherActors);
 
 
-class ActorValueOwner {
-public:
-  virtual float GetActorValueSlot0(const ActorValueInfo &arInfo) const;
-  virtual float GetActorValue(const ActorValueInfo &arInfo) const;
-};
 
 
 class TESFaction {
@@ -12002,10 +11933,6 @@ bool Actor::IsArrestingActor()
 
 // @f4 0x140d87950
 namespace ns_Actor_SetHasBeenEaten {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -13818,17 +13745,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-// src: PC_PDB_2019 ActorValueOwner
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 // src: PC_PDB_2019 ActorValueEvents
 namespace ActorValueEvents {
@@ -15574,10 +15491,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -15691,14 +15604,6 @@ public:
     void* spStackData;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -15776,15 +15681,7 @@ public:
     virtual ~IAnimationGraphManagerHolder() {}
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase() {}
-};
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner() {}
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 };
@@ -15945,16 +15842,6 @@ public:
     iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(data) + size); }
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -16195,15 +16082,6 @@ public:
 
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile long iLock;
-};
 
 class BSAutoReadLock
 {
@@ -16931,16 +16809,6 @@ class AIProcess;
 class TESPackage;
 class HandleManager;
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>: the read-lock policy of the scoped guard).
 template <class T>
@@ -17061,16 +16929,6 @@ public:
 	T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
 };
 
-// src: PC_PDB_2019 (class BSExtraData, 0x18 bytes)
-class BSExtraData
-{
-public:
-	virtual ~BSExtraData();
-
-	BSExtraData* pNext;
-	uint16_t usFlags;
-	uint8_t ucType;
-};
 
 // src: PC_PDB_2019 (class ExtraFollower: the actors following this reference)
 class ExtraFollower : public BSExtraData
@@ -17085,12 +16943,6 @@ public:
 	BSTArray<FollowerInfo> FollowerArray;
 };
 
-// src: PC_PDB_2019 (class BSIntrusiveRefCounted, 4 bytes: the reference count)
-class BSIntrusiveRefCounted
-{
-public:
-	volatile uint32_t uiRefCount;
-};
 
 // src: PC_PDB_2019 (class BaseExtraList, 0x18 bytes)
 class BaseExtraList
@@ -17463,23 +17315,7 @@ public:
     unsigned int : 10;
 };
 
-// src: PDB 1.10.155 (class MagicTarget; the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
 
-    uint8_t unknown008[0x10];
-};
-
-// src: PDB 1.10.155 (class IKeywordFormBase: the virtual slots)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apInstanceData) const = 0;
-    virtual void CollectAllKeywords(BSScrapArray<const BGSKeyword*>& arKeywords, const TBO_InstanceData* apInstanceData) const = 0;
-};
 
 // src: PDB 1.10.155 (class IPostAnimationChannelUpdateFunctor: the virtual destructor)
 class IPostAnimationChannelUpdateFunctor
@@ -18156,11 +17992,6 @@ public:
   char tail[8];
 };
 
-class MagicTarget {
-public:
-  virtual ~MagicTarget();
-  char data[0x10];
-};
 
 class ActorState {
 public:
@@ -18853,11 +18684,6 @@ public:
   char tail[8];
 };
 
-class MagicTarget {
-public:
-  virtual ~MagicTarget();
-  char data[0x10];
-};
 
 class ActorState {
 public:
@@ -19855,11 +19681,6 @@ public:
   char tail[8];
 };
 
-class MagicTarget {
-public:
-  virtual ~MagicTarget();
-  char data[0x10];
-};
 
 class ActorState {
 public:
@@ -21399,13 +21220,6 @@ template <class T> struct BSTSingletonImplicit {
   static T &QInstance();
 };
 
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  unsigned uiWriterThread;
-  volatile unsigned uiLock;
-};
 template <class T> struct BSAutoLockReadLockPolicy {
   static void Lock(T &lock) { lock.LockForRead(); }
   static void Unlock(T &lock) { lock.UnlockRead(); }
@@ -21664,9 +21478,6 @@ struct BSTEventSinkInventoryList {
 class IAnimationGraphManagerHolder {
 public:
   virtual ~IAnimationGraphManagerHolder();
-};
-struct IKeywordFormBase {
-  virtual ~IKeywordFormBase();
 };
 class ActorValueOwner {
 public:
@@ -22248,14 +22059,6 @@ public:
     static BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > CreateHandle(T* object);
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int owner;
-    unsigned int state;
-};
 
 template <class T>
 struct ReadLockPolicy {
@@ -23450,11 +23253,6 @@ extern TES* tes_2;   // TES singleton
 
 class ExtraDataList;
 
-class BSExtraData
-{
-public:
-    uint8_t pad00[0x18];
-};
 
 // stand-in: one dismembered limb record
 struct DismemberedLimb
@@ -24297,12 +24095,6 @@ namespace TESHavokUtilities
     bool Should3DRagDoll(const TESObjectREFR* apRef, NiAVObject* ap3D);
 }
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    char cPad08[0x18 - 0x08];
-};
 
 enum WEAPON_STATE
 {
@@ -24433,9 +24225,6 @@ template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 typedef BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionRanks;
 class ExtraDataList;
-class BSExtraData {
-  char linksAndFlags[24];
-};
 class ExtraFactionChanges : public BSExtraData {
 public:
   bool bRemoveCrimeFaction;
@@ -24651,9 +24440,6 @@ public:
     BSTArray<FACTION_RANK> factions;
 };
 
-class BSExtraData {
-    unsigned char extraDataHeader[0x18];
-};
 
 class ExtraFactionChanges : public BSExtraData {
     unsigned char beforeFactionChanges[8];
@@ -24803,9 +24589,6 @@ public:
     BSTArray<FACTION_RANK> factions;
 };
 
-class BSExtraData {
-    unsigned char extraDataHeader[0x18];
-};
 
 class ExtraFactionChanges : public BSExtraData {
     unsigned char beforeFactionChanges[8];
@@ -24959,7 +24742,6 @@ public:
     BSTArray<FACTION_RANK> factions;
 };
 
-class BSExtraData { unsigned char extraDataHeader[0x18]; };
 
 class ExtraFactionChanges : public BSExtraData {
     unsigned char beforeFactionChanges[8];
@@ -25051,15 +24833,6 @@ struct BSTTuple
     T2 second;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 class BSAutoReadLock
 {
@@ -25258,9 +25031,6 @@ public:
     BSTArray<FACTION_RANK> factions;
 };
 
-class BSExtraData {
-    unsigned char extraDataHeader[0x18];
-};
 
 class ExtraFactionChanges : public BSExtraData {
 public:
@@ -25681,9 +25451,6 @@ void Actor_ForEachPerk(Owner* self, void* value)
 
 // @f4 0x140da6400
 namespace ns_Actor_AddTemporaryPerk {
-struct BSReadWriteLock {
-    uint8_t unk[8];
-};
 
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockWrite(BSReadWriteLock* lock);
@@ -27724,10 +27491,6 @@ class Actor;
 class ActorMover;
 class TESFileArray;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent {
     const TESFileArray* sourceFiles;
@@ -29149,11 +28912,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
 
-class BSIntrusiveRefCounted
-{
-public:
-    volatile long uiRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -29782,13 +29540,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    long uiRefCount;
-};
 
 class BSHandleRefObject : public NiRefObject
 {
@@ -29824,11 +29575,6 @@ public:
     char cNotifying;                                       // +50
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
@@ -29852,11 +29598,6 @@ public:
     bool IAnimationGraphManagerHolder_SetGraphVariable_int(const BSFixedString& arName, int aiValue);
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -29894,14 +29635,6 @@ public:
     uint64_t uiUnknown108;   // meaning unknown
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 
 class ActorState
 {
@@ -30181,11 +29914,6 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;  // +08 in a class with a vtable
-};
 
 class RefrInteraction : public BSIntrusiveRefCounted
 {
@@ -30260,11 +29988,6 @@ public:
     virtual ~IKeywordFormBase();
 };
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -30303,14 +30026,6 @@ public:
     bool bPredestroyed;                          // +10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;  // +08 guess
-    unsigned char ucFlags;        // +10 guess
-};
 
 class ActorState
 {
@@ -31494,13 +31209,6 @@ void Unknown::Actor_InitiateClearPowerArmorExit()
 
 // @f4 0x140db5fd0
 namespace ns_Actor_RemoveExtraArrows3D {
-// src: Bethesda's BSReadWriteLock (UnlockWrite is a named function)
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-    uint8_t unk00[8];
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock); // LockForWrite
 void BaseExtraList_RemoveExtra_uchar(void* list, uint8_t flags);
@@ -31675,11 +31383,6 @@ public:
   char raceData[0x2e8 - 0x68];
   TESModel pBehaviorGraph[2];
 };
-class BSExtraData {
-public:
-  virtual ~BSExtraData();
-  char extraState[0x10];
-};
 class ExtraRaceData : public BSExtraData {
 public:
   BSTSmartPointer<QueuedFile, BSTSmartPointerGamebryoRefCount> spParent;
@@ -31687,12 +31390,6 @@ public:
   static void *operator new(size_t size) throw() {
     return MemoryManager::Instance().Allocate(size, 0, false);
   }
-};
-class BSReadWriteLock {
-public:
-  unsigned state[2];
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
 };
 struct BSAutoWriteLock {
   BSReadWriteLock *lock;
@@ -31783,13 +31480,6 @@ void Actor::PreloadRaceData(TESRace *apRace) {
 
 // @f4 0x140db6b50
 namespace ns_Actor_UnloadRaceData {
-// src: Bethesda's BSReadWriteLock (UnlockWrite is a named function)
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-    uint8_t unk00[8];
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock); // LockForWrite
 void BaseExtraList_RemoveExtra_uchar(void* list, uint8_t flags);
@@ -32796,15 +32486,6 @@ public:
     char cRefTail[0x110 - 0x108];
 };
 
-// src: PC_PDB_2019 (MagicTarget, 0x18 bytes)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;
-    unsigned char ucFlags;
-};
 
 // src: PC_PDB_2019 (AIProcess: its process level at 0xdf)
 class AIProcess
@@ -34675,15 +34356,6 @@ public:
     uint8_t cProcessLevel;                  // df  PROCESS_TYPE
 };
 
-// src: RTTI (MagicTarget: Actor base sub-object at 110, 0x18 bytes)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk08;                         // 08
-    uint64_t unk10;                         // 10
-};
 
 // src: RTTI (ActorState: Actor base sub-object at 128, 0x10 bytes)
 class ActorState
@@ -35197,12 +34869,6 @@ public:
     unsigned char pad50[0x110 - 0x50];
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    unsigned char pad08[0x10];
-};
 
 class ActorState
 {
@@ -35261,15 +34927,6 @@ namespace BSContainer
     };
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -35894,16 +35551,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -36569,31 +36216,8 @@ public:
     unsigned int : 10;
 };
 
-// src: PDB 1.10.155 (class MagicTarget; the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
 
-    uint8_t unknown008[0x10];
-};
 
-// src: PDB 1.10.155 (class IKeywordFormBase: the virtual destructor)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
-
-// src: PDB 1.10.155 (class ActorValueOwner: the virtual destructor)
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const class ActorValueInfo&) const;
-    virtual float GetPermanentActorValue(const class ActorValueInfo&) const;
-    virtual float GetBaseActorValue(const class ActorValueInfo&) const;
-};
 
 // src: PDB 1.10.155 (class IPostAnimationChannelUpdateFunctor: the virtual destructor)
 class IPostAnimationChannelUpdateFunctor
@@ -37636,15 +37260,6 @@ uint32_t RefrInteractionArray::BSTArray_ForEach_lambda_9a100de1(const Lambda& fu
 
 // @f4 0x140dd3b50
 namespace ns_BGSInventoryList_ForEach_lambda_c535e4f1 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLockValue;
-};
 
 class BSAutoReadLock
 {
@@ -37750,16 +37365,6 @@ public:
     const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size); }
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -39747,13 +39352,6 @@ public:
     iterator end() { return iterator(!size ? 0 : static_cast<T*>(data) + size); }
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short uiUnknown10; // meaning unknown
-    unsigned char cType;
-};
 
 typedef BSTSmartPointer<RefrInteraction> InteractionPtr;
 class ExtraInteraction : public BSExtraData {
@@ -42169,15 +41767,6 @@ void BGSInventoryItem::Unequip<UnequipObjectFunctor>(UnequipObjectFunctor& arPos
 
 // @f4 0x140dde9b0
 namespace ns_BGSInventoryList_UnequipAll_UnequipObjectFunctor {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLockValue;
-};
 
 class BSAutoReadLock
 {

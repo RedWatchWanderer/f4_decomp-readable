@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/character/BGSEquipSlot in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <stdint.h>
@@ -316,10 +317,6 @@ bool BGSEquipSlot::CheckForSlotConflict(const BGSEquipSlot* apCheckSlot) const
 
 // @f4 0x1405641b0
 namespace ns_BGSEquipSlot_UsesSlot {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* files; };
 class TESForm : public BaseFormComponent {

@@ -2,6 +2,10 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "NiTransform.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <string.h>
@@ -235,19 +239,7 @@ struct NiColorA
     float a;
 };
 
-// src: PC_PDB_2019 (NiMatrix3: three 16-byte rows)
-struct __declspec(align(16)) NiMatrix3
-{
-    float m_pEntry[3][4];
-};
 
-// src: PC_PDB_2019 (NiTransform)
-struct NiTransform
-{
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 // src: PC_PDB_2019 (NiFrustum)
 class NiFrustum
@@ -262,16 +254,6 @@ public:
     bool m_bOrtho;
 };
 
-// src: PC_PDB_2019 (NiBound)
-struct NiBound
-{
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
-};
 
 // src: PC_PDB_2019 (NiPlane)
 class NiPlane
@@ -1428,25 +1410,9 @@ public:
 template <class T>
 class NiTObjectArray : public NiTArray<T> {};
 
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
-struct NiMatrix3 {
-    float entry[3][4];
-};
 
-struct NiTransform {
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
-};
 
-struct NiBound {
-    NiPoint3 center;
-    float radius;
-};
 
 template <class TStorage, class TParent>
 struct NiTFlags {
@@ -1861,18 +1827,8 @@ namespace ns_TESWaterSystem_RemoveWater {
 class TESWaterObject; class TESWaterReflections; class TESWaterNormals; class TESWaterDisplacement;
 class TESWaterForm; class TESObjectCELL; class TESWorldSpace; class BSFixedString;
 class NiAVObject; class NiNode; class BSMultiBoundAABB;
-class NiPoint2 {public:float x,y;};
 class NiPlane {public:NiPoint3 m_kNormal;float m_fConstant;};
 
-class NiRefObject
-{
-public:
- virtual ~NiRefObject();
- virtual void DeleteThis();
- void IncRefCount(){_InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));}
- void DecRefCount(){const unsigned int newRefCount=_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));if(newRefCount==0)DeleteThis();}
- unsigned int m_uiRefCount;
-};
 template<class T>class NiPointer
 {
 public:

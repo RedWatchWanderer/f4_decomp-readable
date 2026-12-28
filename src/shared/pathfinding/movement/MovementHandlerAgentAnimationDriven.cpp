@@ -1,5 +1,6 @@
 // Functions of shared/pathfinding/movement/MovementHandlerAgentAnimationDriven in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -375,11 +376,6 @@ public:
     virtual Unknown_Interface* QueryInterface(const Unknown_InterfaceID& arID);
 };
 
-// A reference count kept in the object.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 class IMovementState;
 class TESObjectREFR;

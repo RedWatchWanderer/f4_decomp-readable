@@ -2670,15 +2670,6 @@ namespace ns_NiStream_SaveFixedStringTable {
 // src: PC_PDB_2019 0x141bbc2f0
 // Gamebryo/CoreLibs/NiMain/NiStream.cpp
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    unsigned int QLength() const;
-
-    const char* pString;
-};
-
 class NiBinaryStream
 {
 public:

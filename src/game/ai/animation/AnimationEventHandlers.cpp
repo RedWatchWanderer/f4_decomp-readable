@@ -1,5 +1,6 @@
 // Functions of game/ai/animation/AnimationEventHandlers in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -2399,15 +2400,6 @@ bool CameraOverrideStopHandler::executeHandler(void* event, void* source)
 
 // @f4 0x140f6b920
 namespace ns_HitFrameHandler_executeHandler {
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-    const char* QString() const;
-
-    const char* pString;
-};
-
 class TBO_InstanceData
 {
 public:
@@ -3217,12 +3209,6 @@ public:
     void SetSitSleepState(Actor* apActor, SIT_SLEEP_STATE aeState);
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    char pad08[0x18 - 0x08];
-};
 
 class ActorState
 {
@@ -5249,16 +5235,6 @@ LocalLAB:
 
 // @f4 0x140f6d250
 namespace ns_CameraShakeHandler_executeHandler {
-// src: PC_PDB_2019 (BSFixedString: the interned string's pool entry)
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-    const char* QString() const;
-
-    void* pData;   // 0x00
-};
-
 void ShakeCamera(float afStrength, const NiPoint3& arPosition, float afDuration, float afFrequency);
 
 extern const float real_3f800000;   // 1.0
@@ -8072,16 +8048,6 @@ bool HolotapeLoadedHandler_executeHandler()
 // @f4 0x140f6f450
 namespace ns_AwakeSoundFadeHandler_executeHandler {
 class Actor;
-
-class BSFixedString  // src: PDB 1.10.155
-{
-public:
-    unsigned int QLength() const;
-    const char* QString() const;
-
-private:
-    void* pData;
-};
 
 namespace ActorSounds  // src: PC_PDB_2019 0x140d6e4c0
 {
@@ -23884,10 +23850,6 @@ char AutoRegisterFactory_vftable_DoNotInterruptAnimationHandler[];
 void* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* manager, const void* name, void** factory);
 }
-
-struct BSFixedString {
-    const char* text;
-};
 
 struct AutoRegisterFactoryDoNotInterrupt {
     void* vftable;

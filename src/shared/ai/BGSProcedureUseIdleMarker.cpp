@@ -20,6 +20,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x140709450
 namespace ns_BGSProcedureUseIdleMarker_lambda_3917b636_operator_call {
@@ -852,15 +853,6 @@ inline ObjectRefPointer LookupRef(const ObjectRefHandle& h)
     return ref;
 }
 
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
-
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
 {
@@ -993,6 +985,13 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
 };
 
+// src: RTTI (IPackageData)
+class IPackageData
+{
+public:
+    virtual ~IPackageData();
+};
+
 // src: PC_PDB_2019 (IProcedureTreeExecState)
 class IProcedureTreeExecState
 {
@@ -1068,16 +1067,6 @@ void BGSProcedureUseIdleMarkerExecState::SaveGame(BGSSaveFormBuffer* apSaveGameB
 
 // @f4 0x140709d00
 namespace ns_BGSProcedureUseIdleMarkerExecState_LoadGame {
-// src: symbol map (BSFixedString); constructor and destructor are out of line
-class BSFixedString
-{
-public:
-    void BSFixedString_ctor();       // constructor (empty string)
-    void BSFixedString_dtor();       // destructor
-
-    const char* m_data;
-};
-
 // src: symbol map (BSCRC32::GenerateCRC)
 namespace BSCRC32
 {
@@ -1221,13 +1210,13 @@ public:
     Entry* Find(const Key& key) const
     {
         uint32_t hash;
-        BSCRC32::GenerateCRC(hash, (uint64_t)key.m_data, 0);
+        BSCRC32::GenerateCRC(hash, (uint64_t)key.pData, 0);
         Entry* result = 0;
         if (m_entries) {
             Entry* entry = &m_entries[hash & (m_capacity - 1)];
             if (entry && entry->next) {
                 do {
-                    if (entry->key.m_data == key.m_data) {
+                    if (entry->key.pData == key.pData) {
                         result = entry;
                         break;
                     }

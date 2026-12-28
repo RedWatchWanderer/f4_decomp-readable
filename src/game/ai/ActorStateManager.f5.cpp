@@ -1,5 +1,7 @@
 // Functions of game/ai/ActorStateManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
 #include "Setting.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
@@ -342,12 +344,6 @@ namespace BGSInventoryListEvent
     struct Event;
 }
 
-// src: PDB 1.10.155 (class, the virtual destructor in slot 0; the size, 0x8)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PDB 1.10.155 (the virtual destructor in slot 0, SetGraphVariable with its parameters; the size,
 // 0x8)
@@ -404,15 +400,6 @@ private:
     uint8_t unknown0c0[0x110 - 0xc0];
 };
 
-// src: PDB 1.10.155 (class, the virtual destructor in slot 0; the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-private:
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (class, the virtual destructor in slot 0, the state bitfields, SetWantBlocking with
 // its parameter; the size, 0x10)

@@ -1,5 +1,7 @@
 // Functions of game/ai/camera/VATSCamera in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiTransform.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
@@ -12,22 +14,6 @@
 
 // @f4 0x14083dc80
 namespace ns_VATSCamera_BaseCamera_InitCameraRoot {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        unsigned int uiNewRefCount = _InterlockedDecrement((long*)&m_uiRefCount);
-        if (uiNewRefCount == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -85,13 +71,6 @@ public:
     NiPoint4 m_pEntry[3];
 };
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 class NiNode : public NiRefObject
 {
@@ -698,13 +677,6 @@ public:
     NiPoint4 m_pEntry[3];
 };
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 class VATSCamera
 {

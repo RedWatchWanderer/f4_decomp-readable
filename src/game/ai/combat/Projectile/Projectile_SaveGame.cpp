@@ -3,7 +3,9 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BaseFormComponent.h"
+#include "BSFixedString.h"
 #include "TESFileContainer.h"
 #include "ENUM_FORM_ID.h"
 #include "NiRefObject.h"
@@ -22,18 +24,6 @@
 
 // src: PC_PDB_2019 0x140fcd580 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& arString);
-
-    void* pData;
-};
 
 // src: PDB 1.10.155 (base, IncRefCount, DecRefCount, QRefCount, IsHandleValid, QHandleEntryIndex, ClearHandleEntryIndex and
 // SetHandleEntryIndex; a private stand-in because the shared header declares no QRefCount)
@@ -138,7 +128,6 @@ class BGSLoadFormBuffer;
 class BGSPreviewTransform;
 class BGSSaveFormBuffer;
 class BGSSoundTagComponent;
-class BSFixedString;
 class BSReadWriteLock;
 class BaseFormComponent;
 enum CHUNK_ID;
@@ -824,15 +813,6 @@ class TESAmmo : public TESForm
     uint8_t unknown020[0x190];
 };
 
-// src: PDB 1.10.155 (class, members, the size, 0x8)
-class BSSoundHandle
-{
-public:
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-    unsigned char unknown006[2];
-};
 
 // src: PDB 1.10.155 (base, the destructor, the constructors, virtual slots 198 to 233 (overload groups in descending slot order), the overrides declared, methods GetShooter, GetDesiredTarget, IsFlagSet and its parameter, SaveGame and its parameter, parameter names, static members, the size, 0x270, gaps named by their offset)
 class Projectile : public TESObjectREFR

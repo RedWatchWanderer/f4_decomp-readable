@@ -1,5 +1,7 @@
 // Functions of game/ai/combat/CombatPathBuilder in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -1542,10 +1544,6 @@ public:
 template <class T, unsigned int N>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> > {};
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 // 0x20 bytes; only the flags byte at +0x1C is read here.
 class BSPathingActorAttributes {
@@ -2094,10 +2092,6 @@ public:
     }
 };
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator {
@@ -4870,14 +4864,6 @@ class BSNavmeshInfo;
 class BSVirtualPathingNode;
 extern void BSVirtualPathingNode_ctor_BSTSmartPointer(BSVirtualPathingNode*, const BSNavmeshInfo*, const NiPoint3&, const DoorPointer&) throw();
 
-class BSPathingLocation {
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const void* pNavMeshes;
-    class BSPathingCell* spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags, uiClientData;
-};
 
 class BSVirtualPathingNode {
     BSPathingLocation Location;

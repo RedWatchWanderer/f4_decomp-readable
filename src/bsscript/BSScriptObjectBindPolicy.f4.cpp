@@ -2440,11 +2440,6 @@ struct StreamBuffer
 };
 }
 
-class BSIntrusiveRefCounted
-{
-public:
-    volatile long uiRefCount;
-};
 
 class BSStorage : public BSIntrusiveRefCounted
 {
@@ -3594,10 +3589,6 @@ namespace BSStorageDefs {
     struct StreamBuffer;
 }
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 class BSStorage : public BSIntrusiveRefCounted {
 public:
@@ -4076,13 +4067,6 @@ namespace ns_BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_Calcula
 class ScrapHeap;
 
 namespace BSStringPool { struct Entry; }
-
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // The scrap-heap block of a BSScrapArray.  src: RTTI (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
 class BSScrapArrayAllocator {

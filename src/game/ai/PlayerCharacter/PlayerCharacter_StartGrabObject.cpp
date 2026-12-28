@@ -1,5 +1,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSTEventSink.h"
@@ -175,16 +177,6 @@ namespace TESHavokUtilities
     float GetSceneGraphMass(NiAVObject* apObject);
 }
 
-// src: PDB 1.10.155 (class BSReadWriteLock: LockForWrite and UnlockWrite, members)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (struct BSAutoLockWriteLockPolicy: Lock and Unlock)
 template <class T>
@@ -194,11 +186,6 @@ struct BSAutoLockWriteLockPolicy
     static void Unlock(T& arLock) { arLock.UnlockWrite(); }
 };
 
-// src: PDB 1.10.155 (member uiRefCount)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (members)
 struct BaseExtraList

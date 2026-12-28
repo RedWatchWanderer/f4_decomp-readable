@@ -1,5 +1,6 @@
 // Functions of game/ai/animation/BGSAnimationSystemUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <stdint.h>
 #include <new>
 #include <intrin.h>
@@ -1133,10 +1134,6 @@ struct __declspec(align(16)) XMVECTORI32 {
 extern const XMVECTORI32 g_XMMask3;
 } // namespace DirectX
 
-class NiMatrix3 {
-public:
-  __m128 entry[3];
-};
 
 class NiQuaternion {
 public:
@@ -1279,11 +1276,6 @@ namespace ns_BGSAnimationSystemUtils_TransformWorldSpacePoseToCharacterWorldSpac
 
 extern const hkQuadFloat32 DirectX_g_XMMask3; // XYZ lane mask
 
-class __declspec(align(16)) NiMatrix3
-{
-public:
-    float rows[3][4];
-};
 
 class NiTransform
 {
@@ -1468,11 +1460,6 @@ namespace ns_BGSAnimationSystemUtils_TransformCharacterWorldSpacePoseToWorldSpac
 
 extern "C" const __m128 DirectX_g_XMMask3;  // Mask for the three translation components.
 
-class NiMatrix3
-{
-public:
-    float entry[3][4];
-};
 
 class NiTransform
 {
@@ -1965,12 +1952,6 @@ class BSAnimationGraphManager;
 class NiRefObject;
 
 class BSStringPoolEntry;
-
-class BSFixedString
-{
-public:
-    BSStringPoolEntry* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {

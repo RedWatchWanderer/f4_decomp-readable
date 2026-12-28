@@ -1,5 +1,7 @@
 // Functions of game/interface/menus/Workshop_CaravanMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
@@ -99,10 +101,6 @@ class HUDModeType;
 namespace HUDMode { const HUDModeType& QWorkshopCaravanMode(); }
 extern void SendHUDMessage_PushHudMode(const HUDModeType& mode); // SendHUDMessage::PopHudMode
 
-class BSReadWriteLock {
-    unsigned writerThread;
-    unsigned lock;
-};
 template<unsigned Alignment>
 class BSTAlignedHeapArrayAllocator {
 public:
@@ -1119,12 +1117,6 @@ class BGSKeyword;
 class BGSLocation;
 class BGSListForm;
 
-// src: PC_PDB_2019 (BSIntrusiveRefCounted)
-class BSIntrusiveRefCounted
-{
-public:
-	volatile unsigned int uiRefCount;
-};
 
 namespace BSScript
 {

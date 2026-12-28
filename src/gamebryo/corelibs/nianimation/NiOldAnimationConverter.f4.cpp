@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <stddef.h>
+#include "BSFixedString.h"
 
 // @f4 0x141c30300
 namespace ns_NiOldAnimationConverter_ConvertLookAtController {
@@ -461,11 +462,6 @@ void NiOldAnimationConverter::ConvertLookAtController(NiLookAtController* pkCont
 
 // @f4 0x141c306f0
 namespace ns_NiOldAnimationConverter_ConvertRollController {
-class BSFixedString {
-public:
-    void* pData;
-};
-
 template <class T>
 class NiPointer {
 public:

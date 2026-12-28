@@ -1,5 +1,6 @@
 // Functions of bsshader/BSLight in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -1034,24 +1035,6 @@ void FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence(Manager_FadeNodeListT_N
 
 // @f4 0x14285f090
 namespace ns_NiTPointerListBase_DeleteItem_BSFadeNode {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -1466,22 +1449,6 @@ void BSTArray_BSLight_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first
 
 // @f4 0x14285f5a0
 namespace ns_NiTPointerListBase_RemoveAll_BSFadeNode {
-// Ref-counted object; the release path is the engine's
-// DecRefCount(): atomic decrement, DeleteThis() at zero.
-struct NiRefObject
-{
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;   // +0x08
-
-    void DecRefCount()
-    {
-        long refCount = _InterlockedDecrement(&m_uiRefCount);
-        if (refCount == 0)
-            DeleteThis();
-    }
-};
 
 struct NiTListItem
 {

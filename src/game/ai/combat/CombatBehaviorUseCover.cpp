@@ -1,6 +1,7 @@
 // Functions of game/ai/combat/CombatBehaviorUseCover in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
@@ -550,13 +551,6 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 // src: reasoned name (the zero point)
 extern const NiPoint3 NiPoint3_ZERO;
 
-// src: PC_PDB_2019 (AITimer; 8 bytes)
-class AITimer
-{
-public:
-    float fStartTime;           // 00
-    float fTargetTime;          // 04
-};
 
 // src: PC_PDB_2019 (AITimeStamp; 4 bytes)
 class AITimeStamp
@@ -679,11 +673,6 @@ struct NiPointer  // src: PDB 1.10.155
   T* m_pObject;
 };
 
-struct AITimer  // src: PDB 1.10.155
-{
-  float fStartTime;
-  float fTargetTime;
-};
 
 struct AITimeStamp  // src: PDB 1.10.155
 {
@@ -1171,7 +1160,6 @@ public:
     T* m_pObject;
 };
 
-struct AITimer { uint8_t data[8]; };
 struct AITimeStamp { float fTime; };
 
 class CombatBehaviorContextCover {
@@ -1386,20 +1374,6 @@ private:
     float time;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 template <class T> class NiPointer {
 public:
@@ -1584,23 +1558,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 
 class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>
@@ -1785,12 +1742,6 @@ class CombatSuppressiveFireBehavior : public NiRefObject {};
 extern const float real_ff7fffff;
 extern float AITimer_fTimer;
 
-class AITimer
-{
-public:
-    float fStartTime;
-    float fDuration;
-};
 
 class AITimeStamp
 {
@@ -2785,20 +2736,6 @@ void CombatBehaviorCoverRush::CombatBehaviorCoverPairedRush_StartPath() {
 
 // @f4 0x1411c08d0
 namespace ns_CombatBehaviorChangeCoverPosition_Exit {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer {
@@ -2926,11 +2863,6 @@ class CombatSuppressiveFireBehavior;
 // The AI clock the timers measure against (bss, runtime-updated).
 extern float AITimer_fTimer;
 
-class AITimer {
-public:
-    float fStartTime;
-    float fDuration;
-};
 
 class AITimeStamp {
 public:

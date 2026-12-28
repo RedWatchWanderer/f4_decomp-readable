@@ -805,11 +805,6 @@ public:
     T* m_pObject;
 };
 
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 struct tagPOINT
 {
@@ -1034,13 +1029,6 @@ bool TESObjectLAND::GetCoordData(COORD_DATA* cdata, const NiPoint3& coord, unsig
 
 // @f4 0x1403a3ab0
 namespace ns_TESObjectLAND_GetMinMaxBlockHeight {
-class NiPoint2
-{
-public:
-    NiPoint2() throw() {}
-    float x;
-    float y;
-};
 
 class TESWorldSpace
 {

@@ -1,6 +1,7 @@
 // Functions of bsmain/BSModelDB in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <new>
 #include "BSFixedString.h"
 #include "BSNonReentrantSpinLock.h"
@@ -275,20 +276,6 @@ namespace BSModelDB {
 
 // @f4 0x141c8e250
 namespace ns_BSModelDB_FindModel {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount() {
-        uint32_t newRefCount = _InterlockedDecrement((long*)&m_uiRefCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    uint32_t m_uiRefCount;
-};
 
 class NiNode : public NiRefObject {};
 

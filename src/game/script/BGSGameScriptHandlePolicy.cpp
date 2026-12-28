@@ -1,5 +1,6 @@
 // Functions of game/script/BGSGameScriptHandlePolicy in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
@@ -1359,10 +1360,6 @@ extern "C" bool GameScript_BaseHandleReaderWriter_ReadHandle(Cls* self, void* ar
 
 // @f4 0x1412e4690
 namespace ns_GameScript_BaseHandleReaderWriter_ReadHandleNoRemap {
-class BSIntrusiveRefCounted {
-public:
-    volatile uint32_t uiRefCount;
-};
 
 class BSStorage : public BSIntrusiveRefCounted {
 public:
@@ -1464,10 +1461,6 @@ char* GameScript_DataFileHandleReaderWriter_ctor(char* p0, char* p1, char* p2)
 
 // @f4 0x1412e4850
 namespace ns_GameScript_DataFileHandleReaderWriter_WriteFormID {
-struct BSIntrusiveRefCounted
-{
-    mutable unsigned int refCount;
-};
 
 class MemoryManager
 {

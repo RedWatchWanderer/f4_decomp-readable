@@ -1042,14 +1042,6 @@ void GameScript_mem_Actor_ClearLookAt(void* a, void* b, Obj* c)
 
 // @f4 0x141387f90
 namespace ns_GameScript_mem_Actor_Dismember {
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    void* pData;
-};
-
 extern "C" bool operator_eq_char_BSFixedString(const char* apString, const BSFixedString& arString);
 
 class Actor;
@@ -1550,11 +1542,6 @@ int32_t GameScript_mem_Actor_GetEquippedItemType(VirtualMachine* vm, uint32_t st
 
 // @f4 0x141388db0
 namespace ns_GameScript_mem_Actor_GetFactionReaction {
-struct BSFixedString
-{
-    void* entry;
-};
-
 struct ICachedErrorMessage
 {
     void* vftable;

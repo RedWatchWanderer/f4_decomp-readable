@@ -5,6 +5,8 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "BSSoundHandle.h"
 #include <math.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -14,6 +16,7 @@
 #include "NiPointer.h"
 #include "NiTransform.h"
 #include <xmmintrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x14129c770
 namespace ns_LockpickingMenu_AdvanceMovie {
@@ -441,9 +444,6 @@ class GameMenuBase : public IMenu {
 
 static_assert(sizeof(GameMenuBase) == 0xe0, "Game menu layout");
 
-class NiMatrix3 {
-    float rows[3][4];
-};
 
 // src: reasoned name for the sequence update slot
 class NiControllerSequence {
@@ -458,12 +458,6 @@ private:
     const uintptr_t* virtualFunctions;
 };
 
-// src: modding community
-class BSSoundHandle {
-public:
-    uint32_t soundID;
-    bool assumeSuccess;
-};
 
 void BSSoundHandle_Stop(BSSoundHandle*);
 
@@ -796,9 +790,6 @@ class BSInputEventUser {
 public:
   virtual ~BSInputEventUser();
 };
-class BSFixedString {
-  const char *value;
-};
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 protected:
   Value menuObj;
@@ -819,13 +810,6 @@ protected:
 };
 struct NiPoint4 {
   __declspec(align(16)) float q[4];
-};
-struct NiMatrix3 {
-  NiPoint4 row[3];
-};
-class BSSoundHandle {
-public:
-  unsigned id, state;
 };
 
 extern float fPickMaxAngle_uValue_str, LockpickingMenu_fPickHealth_S;
@@ -1061,13 +1045,6 @@ extern SettingT<INISettingCollection> fLockRotationSpeed;   // "fLockRotationSpe
 extern float appTimer_fRealTimeDelta;          // frame time in seconds
 extern unsigned int LockpickingMenu_uiPickDamageRumbleID_S;   // the lockpicking rumble handle
 
-// src: PC_PDB_2019 (BSSoundHandle)
-class BSSoundHandle
-{
-public:
-    unsigned int uiID;          // 00
-    bool         bAssumeSuccess;  // 04
-};
 
 // BSSoundHandle::Stop
 bool BSSoundHandle_Stop(BSSoundHandle* apHandle);

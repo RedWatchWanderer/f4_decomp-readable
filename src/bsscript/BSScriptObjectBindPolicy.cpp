@@ -2517,7 +2517,14 @@ void DestroyRange(Elem* first, Elem* last) {
 
 // @f4 0x14268b010
 namespace ns_std_Destroy_range_Fulfillment {
+
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* handle);
+
+struct Details {
+    ~Details();
+
+    char data[0x250];
+};
 
 struct HandleBuffer {
     ~HandleBuffer()
@@ -2739,7 +2746,14 @@ extern "C" void std_allocator_traits_destroy_Catalog(std_Wrap_alloc_destroy_Exte
 
 // @f4 0x14268b240
 namespace ns_std_Wrap_alloc_destroy_Fulfillment {
+
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* handle);
+
+struct Details {
+    ~Details();
+
+    char data[0x250];
+};
 
 struct HandleBuffer {
     ~HandleBuffer()
@@ -2784,7 +2798,14 @@ void std_Wrap_alloc_destroy_Fulfillment(void* unused, Element* object, uint64_t 
 
 // @f4 0x14268b2a0
 namespace ns_std_allocator_traits_destroy_Fulfillment {
+
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* handle);
+
+struct Details {
+    ~Details();
+
+    char data[0x250];
+};
 
 struct HandleBuffer {
     ~HandleBuffer()

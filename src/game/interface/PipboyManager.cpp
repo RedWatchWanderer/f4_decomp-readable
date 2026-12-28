@@ -1,6 +1,8 @@
 // Functions of game/interface/PipboyManager in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSSoundHandle.h"
 #include <new>
 #include <string.h>
 #include "BSSpinLock.h"
@@ -301,22 +303,6 @@ public:
 };
 }
 
-class NiRefObject { // src: RTTI
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis(); // src: modding community
-
-    void DecRefCount() { // src: modding community
-        const long remaining = _InterlockedDecrement(&refCount);
-        if (remaining != 0) {
-            return;
-        }
-        DeleteThis();
-    }
-
-private:
-    long refCount; // src: modding community
-};
 
 class BSTriShape : public NiRefObject {}; // src: RTTI
 
@@ -959,10 +945,6 @@ private:
 };
 
 // src: PC_PDB_2019 0x140c1f420
-struct BSSoundHandle {
-    uint32_t soundID;
-    uint32_t state;
-};
 
 // src: PC_PDB_2019 0x140c1f420
 template <class T>
@@ -3116,10 +3098,6 @@ int PipboyManager_lambda_3456f9d8_operator_call(Target** slot)
 
 // @f4 0x140c219a0
 namespace ns_PipboyManager_lambda_500049ae_operator_call {
-struct BSFixedString {
-    void* unk00;
-};
-
 const char* BSFixedString_QString(const BSFixedString* str);
 
 extern BSFixedString standardScreenGeomName;
@@ -3133,100 +3111,100 @@ struct BSShaderProperty {
 struct Geometry;
 
 struct GeometryVtable {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
-    void* unk78;
-    void* unk80;
-    void* unk88;
-    void* unk90;
-    void* unk98;
-    void* unka0;
-    void* unka8;
-    void* unkb0;
-    void* unkb8;
-    void* unkc0;
-    void* unkc8;
-    void* unkd0;
-    void* unkd8;
-    void* unke0;
-    void* unke8;
-    void* unkf0;
-    void* unkf8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
-    void* unk118;
-    void* unk120;
-    void* unk128;
-    void* unk130;
-    void* unk138;
-    void* unk140;
-    void* unk148;
-    void* unk150;
-    void* unk158;
-    void* unk160;
-    void (*unk168)(Geometry*, bool);
+    void* unk00;                               
+    void* unk08;                               
+    void* unk10;                               
+    void* unk18;                               
+    void* unk20;                               
+    void* unk28;                               
+    void* unk30;                               
+    void* unk38;                               
+    void* unk40;                               
+    void* unk48;                               
+    void* unk50;                               
+    void* unk58;                               
+    void* unk60;                               
+    void* unk68;                               
+    void* unk70;                               
+    void* unk78;                               
+    void* unk80;                               
+    void* unk88;                               
+    void* unk90;                               
+    void* unk98;                               
+    void* unka0;                               
+    void* unka8;                               
+    void* unkb0;                               
+    void* unkb8;                               
+    void* unkc0;                               
+    void* unkc8;                               
+    void* unkd0;                               
+    void* unkd8;                               
+    void* unke0;                               
+    void* unke8;                               
+    void* unkf0;                               
+    void* unkf8;                               
+    void* unk100;                              
+    void* unk108;                              
+    void* unk110;                              
+    void* unk118;                              
+    void* unk120;                              
+    void* unk128;                              
+    void* unk130;                              
+    void* unk138;                              
+    void* unk140;                              
+    void* unk148;                              
+    void* unk150;                              
+    void* unk158;                              
+    void* unk160;                              
+    void (*unk168)(Geometry*, bool); 
 };
 
 struct Geometry {
-    GeometryVtable* vtable;
-    void* unk08;
-    BSFixedString name;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    BSShaderProperty* property;
+    GeometryVtable* vtable;          
+    void* unk08;                               
+    BSFixedString name;                        
+    uint64_t unk18;                            
+    uint64_t unk20;                            
+    uint64_t unk28;                            
+    uint64_t unk30;                            
+    uint64_t unk38;                            
+    uint64_t unk40;                            
+    uint64_t unk48;                            
+    uint64_t unk50;                            
+    uint64_t unk58;                            
+    uint64_t unk60;                            
+    uint64_t unk68;                            
+    uint64_t unk70;                            
+    uint64_t unk78;                            
+    uint64_t unk80;                            
+    uint64_t unk88;                            
+    uint64_t unk90;                            
+    uint64_t unk98;                            
+    uint64_t unka0;                            
+    uint64_t unka8;                            
+    uint64_t unkb0;                            
+    uint64_t unkb8;                            
+    uint64_t unkc0;                            
+    uint64_t unkc8;                            
+    uint64_t unkd0;                            
+    uint64_t unkd8;                            
+    uint64_t unke0;                            
+    uint64_t unke8;                            
+    uint64_t unkf0;                            
+    uint64_t unkf8;                            
+    uint64_t unk100;                           
+    uint64_t unk108;                           
+    uint64_t unk110;                           
+    uint64_t unk118;                           
+    uint64_t unk120;                           
+    uint64_t unk128;                           
+    uint64_t unk130;                           
+    BSShaderProperty* property;                
 };
 
 struct Context {
-    const bool* source;
-    bool* output;
+    const bool* source;                        
+    bool* output;                              
 };
 
 uint32_t PipboyManager_lambda_500049ae_operator_call(Context* context, Geometry* geometry)

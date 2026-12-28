@@ -1,6 +1,7 @@
 // Functions of shared/radiant story/BGSStoryTeller in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include "BSSpinLock.h"
@@ -1119,10 +1120,6 @@ uint32_t BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::Add(const BGSStoryEvent
 
 // @f4 0x1407fd040
 namespace ns_GetRunningQuestTopicInfoFunctor_PickRandomTopic {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 struct TESFileContainer {
     const class TESFileArray* pSourceFiles;
 };

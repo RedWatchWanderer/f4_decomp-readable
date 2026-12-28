@@ -1,5 +1,6 @@
 // Functions of shared/distantterrain/BGSDistantTreeBlock in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -4777,22 +4778,6 @@ void BGSDistantTreeBlock_InstanceDataArray::Clear(bool freeMemory)
 
 // @f4 0x1407b4e30
 namespace ns_BSTArray_BGSDistantTreeBlock_TreeType_BSTArrayHeapAllocator_Clear {
-// The engine's reference-counted base: a vtable, then the count (layout inferred from how this function uses it).
-class NiRefObject {
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void DecRefCount()
-	{
-		uint32_t uiNewRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-		if (uiNewRefCount == 0) {
-			DeleteThis();
-		}
-	}
-
-	uint32_t m_uiRefCount;
-};
 
 // A smart pointer that drops its reference when it goes away (layout inferred from how this function uses it).
 template <class T>

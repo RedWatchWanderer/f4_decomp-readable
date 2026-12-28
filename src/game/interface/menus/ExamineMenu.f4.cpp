@@ -3,6 +3,12 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BSExtraData.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiPoint2.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -2563,12 +2569,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// A 2D point.  src: PC_PDB_2019 (class name)
-class NiPoint2 {
-public:
-    float x;
-    float y;
-};
 
 // What became of an input event.  src: modding community (CommonLibF4 HANDLED_RESULT)
 enum HANDLED_RESULT {
@@ -4720,10 +4720,6 @@ void ExamineMenu::AttachModToPreview(bool abStoreModelPosition) {
 
 // @f4 0x140b1c8c0
 namespace ns_ExamineMenu_GetObjectInstanceExtra {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -4863,23 +4859,6 @@ public:
 class NiNode;
 class NiRTTI;
 
-// The reference count of the Ni classes.  src: PC_PDB_2019 NiRefObject
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t m_uiRefCount;
-};
 
 // The base of the scene graph objects.  src: PC_PDB_2019 NiObject
 class NiObject : public NiRefObject {
@@ -5242,14 +5221,6 @@ protected:
     static unsigned int MemoryManager_Instance_uiinitFence;
 };
 
-// A string kept once in the game's string pool.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    const char* QString() const;
-    void* data;
-};
-
 class NiNode;
 
 // A Gamebryo object with a name and extra data.  src: PC_PDB_2019 (class name); layout src: modding community
@@ -5416,34 +5387,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 // MemoryManager::UpdateInitState.  src: f4decomp_symbols.json
 void MemoryManager_UpdateInitState(MemoryManager* apManager, uint32_t* apState);
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    const char* data;
-};
-
 class NiNode;
 class NiRTTI;
 
-// The reference count of the Ni classes.  src: PC_PDB_2019 NiRefObject
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t m_uiRefCount;
-};
 
 // The base of the scene graph objects.  src: PC_PDB_2019 NiObject, RTTI (vtable order)
 class NiObject : public NiRefObject {
@@ -5453,7 +5399,6 @@ public:
     virtual const NiNode* IsNode() const;
 };
 
-// Data attached to a scene graph object.  src: PC_PDB_2019 NiExtraData
 // The extra data that names the node a part was moved to.
 class Unknown_ParentExtra : public NiExtraData {
 public:
@@ -10655,16 +10600,6 @@ public:
     static const char* GetFullName(const TESForm* apForm);
 };
 
-// src: PC_PDB_2019 0x141b10930, 0x141b10bf0; src: PDB 1.10.155 (its members)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (the read-lock policy: its two static members)
 template <class T>
@@ -10990,10 +10925,6 @@ BSContainer::ForEachResult lambda_a53904bf36f58ee2e3a05f6d6e838a85::operator()(T
 namespace ns_ExamineMenu_lambda_10867f62_operator_call {
 // src: PC_PDB_2019 0x140b259a0
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-};
 
 template <class T>
 struct BSAutoReadLockPolicy {
@@ -11001,10 +10932,6 @@ struct BSAutoReadLockPolicy {
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
-class BSExtraData {
-public:
-    bool Compare(const BSExtraData* other) const;
-};
 
 class BaseExtraList {
 public:
@@ -11793,13 +11720,6 @@ public:
 
 extern FavoritesManager* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint64_t state;
-};
 
 class BSAutoReadLock {
 public:
@@ -12177,10 +12097,6 @@ public:
   TESForm *object;
 };
 
-class BaseFormComponent {
-public:
-  virtual void Unk_00();
-};
 
 struct BGSTypedKeywordValueArray {
   void *array;
@@ -12433,14 +12349,6 @@ public:
     }
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiThreadID;
-    volatile uint32_t uiSem;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -12995,17 +12903,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -13106,12 +13004,6 @@ public:
     BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spStackData;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -15423,11 +15315,6 @@ public:
     unsigned char* pPresenceBits;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy {
@@ -15435,10 +15322,6 @@ struct BSAutoLockWriteLockPolicy {
     static void Unlock(T& lock) { lock.UnlockWrite(); }
 };
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:

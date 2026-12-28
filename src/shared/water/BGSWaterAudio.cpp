@@ -1,5 +1,6 @@
 // Functions of shared/water/BGSWaterAudio in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <string.h>
 #include <new>
@@ -472,11 +473,6 @@ struct TESFileContainer
     TESFile** files;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -2121,13 +2117,6 @@ bool BSTScatterTableKernel_Remove_NiNode_BSSoundHandle(ScatterTable64* table, Sc
 
 // @f4 0x1407d60b0
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_RemoveAt {
-// An element of the array; its fields are not identified yet.  src: PC_PDB_2019 (class name)
-class NiPoint3
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-};
 
 // The block of a BSTArray that keeps up to N bytes of elements inside the object.  src: RTTI (class key)
 template <uint32_t N>
@@ -2183,10 +2172,6 @@ template BSTArrayIterator<NiPoint3> BSTArray<NiPoint3, BSTSmallArrayHeapAllocato
 
 // @f4 0x1407d6150
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_RemoveFast_BSTArrayIterator {
-class NiPoint3 {
-public:
-    float x, y, z;
-};
 
 template<unsigned Bytes> class BSTSmallArrayHeapAllocator {
 protected:

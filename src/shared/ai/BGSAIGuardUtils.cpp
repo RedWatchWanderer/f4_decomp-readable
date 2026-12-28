@@ -1,5 +1,6 @@
 // Functions of shared/ai/BGSAIGuardUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -104,11 +105,6 @@ struct TESFileContainer
     BSTArray<TESFile*>* array; // src: reasoned name for the source file array
 };
 
-class BaseFormComponent // src: RTTI
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: modding community (record type IDs)
 enum ENUM_FORM_ID : int

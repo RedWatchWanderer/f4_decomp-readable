@@ -6,6 +6,8 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "BSTArray.h"
@@ -333,7 +335,6 @@ uint64_t PackVertexData(unsigned int auiNumVertices, NiPoint3* apPositions, NiPo
 
 // @f4 0x141d26960
 namespace ns_BSGraphics_Utility_CreateTriShape {
-class NiPoint2 { public: float x, y; };
 class NiColorA { public: float r, g, b, a; };
 class ScrapHeap {
 public:
@@ -430,7 +431,6 @@ BSTriShape* CreateTriShape(unsigned int auiNumTriangles, unsigned short* apIndic
 
 // @f4 0x141d26d40
 namespace ns_BSGraphics_Utility_CreateDynamicTriShape {
-class NiPoint2 { public: float x, y; };
 class NiColorA { public: float r, g, b, a; };
 class ScrapHeap {
 public:
@@ -510,7 +510,6 @@ BSDynamicTriShape* CreateDynamicTriShape(unsigned int auiDynamicFlags, unsigned 
 
 // @f4 0x141d27060
 namespace ns_BSGraphics_Utility_CreateSubIndexTriShape {
-class NiPoint2 { public: float x, y; };
 class NiColorA { public: float r, g, b, a; };
 class ScrapHeap {
 public:
@@ -582,7 +581,6 @@ BSSubIndexTriShape* CreateSubIndexTriShape(unsigned int auiNumTriangles, unsigne
 
 // @f4 0x141d27340
 namespace ns_BSGraphics_Utility_CreateLineShape {
-class NiPoint2 { public: float x, y; };
 class NiColorA { public: float r, g, b, a; };
 class ScrapHeap {
 public:
@@ -1338,21 +1336,6 @@ class NiCollisionObject;
 class NiCullingProcess;
 class NiUpdateData;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long m_uiRefCount;
-};
 
 class NiObject : public NiRefObject {
 public:
@@ -1417,8 +1400,6 @@ private:
     NiExtraDataContainer* m_pExtraData;
 };
 
-struct NiTransform { float m_rotation[3][4]; NiPoint3 m_translation; float m_scale; };
-struct NiBound { NiPoint3 m_center; float m_radius; };
 
 class NiAVObject : public NiObjectNET {
 public:
@@ -2701,7 +2682,6 @@ namespace BSSkin
 extern BSFixedString CustomizationRemapNewBonesExtraDataKey;  // CustomizationRemapNewBonesExtraDataKey (src: PDB 1.10.155; no map name)
 
 // src: PDB 1.10.155 (base, members)
-// src: PDB 1.10.155 (base, members)
 class NiBinaryExtraData : public NiExtraData
 {
 public:
@@ -3523,6 +3503,7 @@ class BSMeshCombiner {
                      unsigned *);
     NiNode *DoCombine(const char *);
 };
+class FixedLengthMemoryManagementPol {};
 template <class C, int N, class Policy> class BSStringT {
   public:
     C storage[N];
@@ -3534,6 +3515,9 @@ template <class C, int N, class Policy> class BSStringT {
     ~BSStringT() { pString = 0; }
     BSStringT &operator+=(const C *);
 };
+// In 0x141d2c430 (as in sibling UndoCombinations 0x141d2c2d0 and CombineIntoCombinedTriShapes 0x141d2c9c0),
+// the N=128 string has an unwind entry while the N=10 suffix does not; dropping this empty specialization
+// adds an extra cleanup-table state for suffix.
 template <> inline BSStringT<char, 10, FixedLengthMemoryManagementPol>::~BSStringT() {}
 extern const float real_3f800000;
 extern const char str_empty[];
@@ -5403,10 +5387,6 @@ namespace ns_NiObjectNET_ForEachExtraData_lambda_4d91f0af {
 // as include/BSTArray.h, the lock at +0x18) and the visitor are private stand-ins; the lock scope after CommonLibF4
 // BSLock.h (BSAutoReadLock).
 
-struct BSReadWriteLock
-{
-    uint8_t unknown000[8];
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);  // BSReadWriteLock::LockForRead (src: F4SE 0.6.23 GameTypes.h)
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);  // BSReadWriteLock::UnlockRead (src: F4SE 0.6.23 GameTypes.h)

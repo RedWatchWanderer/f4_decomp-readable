@@ -1,5 +1,6 @@
 // Functions of game/interface/hud/HUDRolloverModel in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <emmintrin.h>
@@ -6779,12 +6780,6 @@ public:
     unsigned int : 10;
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint8_t unknown008[0x10];
-};
 
 class TESObjectREFR : public TESForm
 {

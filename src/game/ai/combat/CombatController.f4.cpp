@@ -3,6 +3,8 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
@@ -374,11 +376,6 @@ public:
     }
 };
 
-// src: RTTI (BaseFormComponent)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFile;
 
@@ -2946,14 +2943,6 @@ public:
     BSTArrayHeapAllocator animationGraphChannels;
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* postUpdateDispelList;
-    unsigned int flags;
-};
 
 class ActorState
 {
@@ -3010,12 +2999,6 @@ public:
     unsigned int nextDelegateID;
 };
 
-class AITimer
-{
-public:
-    float startTime;
-    float targetTime;
-};
 
 class BSFixedString
 {
@@ -3711,10 +3694,6 @@ public:
   char pad[0x40];
 };
 
-class AITimer {
-public:
-  char pad[8];
-};
 
 class CombatController : public CombatEventSource {
 public:
@@ -4212,12 +4191,6 @@ public:
     uint32_t uiModifiedCount;
 };
 
-// A timer of AI time.  src: PC_PDB_2019 AITimer
-class AITimer {
-public:
-    float fStartTime;
-    float fTargetTime;
-};
 
 // The combat state of one actor.  src: PC_PDB_2019 CombatController (layout)
 class CombatController : public CombatEventSource {
@@ -4500,12 +4473,6 @@ public:
     uint32_t uiModifiedCount;
 };
 
-// A timer of AI time.  src: PC_PDB_2019 AITimer
-class AITimer {
-public:
-    float fStartTime;
-    float fTargetTime;
-};
 
 // The combat state of one actor.  src: PC_PDB_2019 CombatController (layout)
 class CombatController : public CombatEventSource {
@@ -5912,12 +5879,6 @@ struct ActorRef {
   }
 };
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  volatile long refCount;
-};
 
 class CombatViewController : public NiRefObject {
 public:

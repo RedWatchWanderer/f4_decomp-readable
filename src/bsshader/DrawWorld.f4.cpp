@@ -5,6 +5,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSTAlignedHeapArrayAllocator_16.h"
@@ -52,11 +53,6 @@ struct MemoryContext {
     unsigned previous;
 };
 
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 // Overloaded virtuals appear in reverse order here. The non-const IsNode is slot 4 (+0x20).
 class NiObject : public NiRefObject {
@@ -547,11 +543,6 @@ namespace ns_DrawWorld_MainAccum {
 
 class NiCamera;
 class NiAccumulator;
-class NiBound {
-public:
-    NiPoint3 center;
-    float radius;
-};
 class NiFrustumPlanes;
 class BSCompoundFrustum {
 public:
@@ -960,20 +951,6 @@ public:
     float x, y, z;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&m_lRefCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    volatile long m_lRefCount;  // 08
-};
 
 template <class T>
 class NiPointer {

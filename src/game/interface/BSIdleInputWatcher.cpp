@@ -8,6 +8,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/EventSourceSpinLock.h"
 #include "shared/Member20_Object.h"
+#include "BSFixedString.h"
 
 // @f4 0x1409e6010
 namespace ns_BSIdleInputWatcher_ProcessEvent {
@@ -81,11 +82,6 @@ namespace ns_BSIdleInputWatcher_PerformInputProcessing {
 // src: PC_PDB_2019 0x1409e60c0
 
 extern "C" __declspec(dllimport) uint64_t __stdcall GetTickCount64();
-
-class BSFixedString {
-public:
-    uint32_t QLength() const;
-};
 
 class BSInputEnableManager {
 public:

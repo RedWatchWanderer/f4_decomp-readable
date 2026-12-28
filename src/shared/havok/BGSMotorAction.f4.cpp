@@ -1,5 +1,6 @@
 // Functions of shared/havok/BGSMotorAction in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "NiAVObject.h"
 #include "NiRefObject.h"
@@ -14,9 +15,6 @@
 
 // @f4 0x140059c20
 namespace ns_BGSMotorAction_GetVelForce {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -292,17 +290,6 @@ inline long AtomicDecrement(volatile long* v)
     return count;
 }
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void DecRefCount()
-    {
-        if (AtomicDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {
 };

@@ -1,5 +1,6 @@
 // Functions of game/savegame/BGSSaveLoadManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <windows.h>
 #include <string.h>
 #include <stdio.h>
@@ -8014,23 +8015,6 @@ void BGSSaveLoadFileEntryPtrArray::Clear(bool freeMemory)
 
 // @f4 0x140cf92d0
 namespace ns_BSTArray_NiPointer_bhkCharProxyController_BSScrapArrayAllocator_Clear {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -8302,20 +8286,6 @@ void BSTScatterTableKernel_DestructEntry_BSFixedString_BSTScatterTableHeapAlloca
 
 // @f4 0x140cf9710
 namespace ns_BSTArray_DestructItems_NiPointer_bhkCharProxyController {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long refCount;
-};
 
 class NiCollisionObject : public NiObject {};
 class bhkNPCollisionObjectBase : public NiCollisionObject {};

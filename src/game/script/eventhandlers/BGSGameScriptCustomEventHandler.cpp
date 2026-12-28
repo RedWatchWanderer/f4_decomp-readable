@@ -1,5 +1,6 @@
 // Functions of game/script/eventhandlers/BGSGameScriptCustomEventHandler in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
@@ -1105,10 +1106,6 @@ struct StreamBuffer {
   char *pCurrent;
 };
 } // namespace BSStorageDefs
-class BSIntrusiveRefCounted {
-public:
-  unsigned int uiRefCount;
-};
 class BSStorage {
 public:
   virtual ~BSStorage();

@@ -2,6 +2,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "Actor.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -317,12 +318,6 @@ public:
 
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  unsigned writer, count;
-};
 template <class T> struct ReadLockPolicy {
   static void Lock(T &lock) { lock.LockForRead(); }
   static void Unlock(T &lock) { lock.UnlockRead(); }

@@ -339,10 +339,6 @@ float RotationSpeedQuadraticSmoother(float afLastVal, float afCurrentVal, float&
 // @f4 0x140f639f0
 namespace ns_PlayerDirectionSmoothedChannel_Actor_float_operator_call {
 // src: PC_PDB_2019 0x140f639f0
-class BSFixedString
-{
-};
-
 class Actor
 {
 public:

@@ -1,5 +1,6 @@
 // Functions of game/script/BGSGameScriptObjectBindPolicy in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
@@ -3659,18 +3660,6 @@ void BSTArray<BoundScriptPtr, BSScrapArrayAllocator>::DestructItems(unsigned aiS
 
 // @f4 0x141326740
 namespace ns_GameScript_RemoveUniqueIDAndRefrFunctor_WriteDataImpl {
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock

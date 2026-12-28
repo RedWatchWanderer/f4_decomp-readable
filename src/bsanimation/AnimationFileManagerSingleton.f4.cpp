@@ -240,17 +240,6 @@ namespace ns_AnimationFileManagerSingleton_UpdateForManager {
 class BSAnimationGraphManager;
 class BShkbAnimationGraph;
 class BSAnimationDBData;
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-private:
-    unsigned int writerThread;
-    unsigned int lockState;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -370,14 +359,6 @@ struct MemoryContextScope {
     uint32_t uiPrevious;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile long iLock;
-};
 
 class BSAutoWriteLock {
 public:
@@ -518,11 +499,6 @@ unsigned int AddLoadedIdle(const BSFixedString& arAnimationName, const IdleHandl
 
 // @f4 0x1416a7d40
 namespace ns_AddIdleWaitForLoad {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -555,12 +531,6 @@ void Target::Fn(void* a, void* b, void* c, void* d) {
 
 // @f4 0x1416a7f00
 namespace ns_GetBindingWithTriggersAtIndex {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 class hkbAnimationBindingWithTriggers : public hkReferencedObject {};
 namespace BSStringPool { struct Entry; }
@@ -611,11 +581,6 @@ public:
     void* pData;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 class BSAutoReadLock {
 public:
@@ -774,16 +739,6 @@ public:
     const void* pOwner;               // 0x20
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped write lock.  src: PC_PDB_2019 (BSAutoWriteLock)
 class BSAutoWriteLock

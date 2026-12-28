@@ -1,5 +1,8 @@
 // Functions of shared/misc/Workshop in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiMatrix3.h"
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BSTArray.h"
@@ -302,14 +305,6 @@ struct RefArray {
     BSTArrayBase base;                // 10
 };
 
-class NiPoint3 {
-public:
-    NiPoint3() {}
-
-    float x;
-    float y;
-    float z;
-};
 
 struct hknpBodyId {
     hknpBodyId() : m_serialAndIndex(0x7fffffff) {}
@@ -1568,10 +1563,6 @@ Collector* Workshop_hknpCheckShelterHitsCollector_ctor(Collector* self)
 
 // @f4 0x140236ca0
 namespace ns_Workshop_hknpClosestConnectPointCollector_ctor {
-struct NiMatrix3 {
-    bool ToEulerAnglesZXY(float& z, float& x, float& y) const throw();
-    float entry[3][4];
-};
 
 struct NiTransform {
     NiTransform() throw() : m_fScale(1.0f) {}
@@ -8455,15 +8446,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 class TESObjectCELL;
 class TESBoundObject;

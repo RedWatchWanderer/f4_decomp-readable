@@ -1,5 +1,6 @@
 // Functions of game/script/bindings/BGSTESObjectREFRBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include <new>
 
@@ -9,10 +10,6 @@
 namespace ns_GameScript_AttachRefHelper {
 // src: PC_PDB_2019 0x141403c20
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-};
 
 template <class T>
 struct BSAutoReadLockPolicy {

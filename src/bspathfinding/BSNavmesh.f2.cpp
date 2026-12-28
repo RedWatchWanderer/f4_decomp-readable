@@ -36,10 +36,6 @@ public:
     const T& operator[](unsigned int i) const { return static_cast<const T*>(data)[i]; }
 };
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:

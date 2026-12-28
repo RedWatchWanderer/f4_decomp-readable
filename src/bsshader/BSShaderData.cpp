@@ -531,6 +531,7 @@ void BSShaderData_SetupWaterShaderFlags(FlagSource* source, FlagTarget* target)
 }   // namespace ns_BSShaderData_SetupWaterShaderFlags
 
 // @f4 0x1427be690
+// src: PC_PDB_2019 BSShaderData::SetupTexturesLightingShader (bsshaderdata.cpp:478)
 namespace ns_BSShaderData_SetupTexturesLightingShader {
 // src: BSShaderData::ApplyMaterialData calls this method by name in ns_BSShaderData_ApplyMaterialData.
 struct InterlockedWord4At8 {
@@ -2224,23 +2225,25 @@ void BSShaderData_SetupAlphaProperty(StateSource* pSource, StateTarget* pTarget)
 }   // namespace ns_BSShaderData_SetupAlphaProperty
 
 // @f4 0x1427c4470
+// src: PC_PDB_2019 BSShaderData::ApplyMaterials (bsshaderdata.cpp:2609)
 namespace ns_BSShaderData_ApplyMaterials {
-// src: Wraps ApplyMaterialFilesRecursive with a fresh visitor and returns its result.
+// src: Wraps TraverseScenegraphGeometries with a fresh visitor and returns its result.
 // The visitor is a private stand-in: it holds no state (its work is inlined in the walk).
 
 struct WalkVisitor
 {
 };
 
-int ApplyMaterialFilesRecursive(void* object, const WalkVisitor& visitor);   // the recursive walk
+int TraverseScenegraphGeometries(void* object, const WalkVisitor& visitor);   // the recursive walk
 
-int ApplyMaterialFilesToScene(void* object)
+int BSShaderData_ApplyMaterials(void* object)
 {
-    return ApplyMaterialFilesRecursive(object, WalkVisitor());
+    return TraverseScenegraphGeometries(object, WalkVisitor());
 }
 }   // namespace ns_BSShaderData_ApplyMaterials
 
 // @f4 0x1427c4490
+// src: PC_PDB_2019 BSShaderData::LoadAndApplyMaterialData (bsshaderdata.cpp:2454)
 namespace ns_BSShaderData_LoadAndApplyMaterialData {
 // src: Looks up the shader property name and applies the resulting BSShaderData to the geometry.
 extern "C" int BSFixedString_QLength(void* self);
@@ -2260,7 +2263,7 @@ struct Vtbl {
     int (*fn1b0)(void*);
 };
 
-extern "C" void ApplyMaterialFileFromPropertyName(Cls* self)
+extern "C" void BSShaderData_LoadAndApplyMaterialData(Cls* self)
 {
     if (self == nullptr) {
         return;
@@ -2293,7 +2296,6 @@ extern "C" void ApplyMaterialFileFromPropertyName(Cls* self)
 // @f4 0x1427c4550
 namespace ns_BSShaderData_ApplyMaterialData {
 class BSEffectShaderProperty;
-class BSFixedString;
 class BSGeometry;
 class BSLightingShaderProperty;
 class BSShaderData;
@@ -2304,10 +2306,6 @@ void * AllocateDefaultAlignedBytes(unsigned __int64);
 class BSEffectShaderProperty {
 public:
     void LoadTextures(bool);
-};
-class BSFixedString {
-public:
-    unsigned int QLength() const;
 };
 class BSLightingShaderProperty {
 public:
@@ -4334,23 +4332,25 @@ void* BSShaderData_lambda_5c5aac7f_helper_func_cdecl(void* apArg1, void* apArg2)
 }   // namespace ns_BSShaderData_lambda_5c5aac7f_helper_func_cdecl
 
 // @f4 0x1427c97c0
+// src: PC_PDB_2019 <lambda_7c49c534e887e60561c30b4c17d33e30>::operator() (bsshaderdata.cpp:2610)
 namespace ns_BSShaderData_lambda_7c49c534_operator_call {
-void ApplyMaterialFileFromPropertyName(void*, void*);
+void BSShaderData_LoadAndApplyMaterialData(void*, void*);
 
 int BSShaderData_lambda_7c49c534_operator_call(void* apArg1, void* apArg2)
 {
-    ApplyMaterialFileFromPropertyName(apArg2, apArg2);
+    BSShaderData_LoadAndApplyMaterialData(apArg2, apArg2);
     return 0;
 }
 }   // namespace ns_BSShaderData_lambda_7c49c534_operator_call
 
 // @f4 0x1427c97e0
+// src: PC_PDB_2019 <lambda_7c49c534e887e60561c30b4c17d33e30>::<helper_func_cdecl> (bsshaderdata.cpp:2610)
 namespace ns_BSShaderData_lambda_7c49c534_helper_func_cdecl {
-void ApplyMaterialFileFromPropertyName();
+void BSShaderData_LoadAndApplyMaterialData();
 
 int BSShaderData_lambda_7c49c534_helper_func_cdecl()
 {
-    ApplyMaterialFileFromPropertyName();
+    BSShaderData_LoadAndApplyMaterialData();
     return 0;
 }
 }   // namespace ns_BSShaderData_lambda_7c49c534_helper_func_cdecl
@@ -4609,6 +4609,7 @@ ByteWriter* BSStreamer_BaseT_operator_cast_enum_BSGraphics_TextureAddressMode(By
 }   // namespace ns_BSStreamer_BaseT_operator_cast_enum_BSGraphics_TextureAddressMode
 
 // @f4 0x1427c9c20
+// src: PC_PDB_2019 BSVisit::TraverseScenegraphGeometries<<lambda_7c49c534e887e60561c30b4c17d33e30> > (bsshaderdata.cpp)
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_7c49c534 {
 // src: Applies the named material at geometry leaves and visits each child of a node.
 struct Node;
@@ -4634,21 +4635,21 @@ struct Node {
     uint16_t count;
 };
 
-int ApplyMaterialFileFromPropertyName(Leaf* leaf);
+int BSShaderData_LoadAndApplyMaterialData(Leaf* leaf);
 
-int ApplyMaterialFilesRecursive(Object* object, void* visitor)
+int TraverseScenegraphGeometries(Object* object, void* visitor)
 {
     int result = 0;
     if (object) {
         if (Leaf* leaf = object->unk40()) {
-            ApplyMaterialFileFromPropertyName(leaf);
+            BSShaderData_LoadAndApplyMaterialData(leaf);
         } else if (Node* node = object->unk20()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
                 Object* child = node->children[i];
-                result = ApplyMaterialFilesRecursive(child, visitor);
+                result = TraverseScenegraphGeometries(child, visitor);
             }
         }
     }
@@ -4801,15 +4802,6 @@ namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_BSFixedStri
 // src: PC_PDB_2019 0x1427c9e60
 // Writes a fixed string to the stream as a 32-bit length (including the terminator)
 // followed by the characters and their terminating zero.
-
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-    const char* QString() const;
-
-    const char* data;
-};
 
 namespace BSStreamer
 {

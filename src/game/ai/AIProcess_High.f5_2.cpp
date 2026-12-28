@@ -6,6 +6,8 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "BSSoundHandle.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "Setting.h"
@@ -135,12 +137,6 @@ public:
     unsigned char ePackageType;   // 0x24
 };
 
-class BSSoundHandle {
-public:
-    unsigned int uiID;
-    bool bAssumeSuccess;
-    char eState;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -979,16 +975,6 @@ public:
     uint8_t unknown01b[0x5];
 };
 
-// src: PDB 1.10.155 (class, the member at its offset and the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint8_t unknown008[0x8];
-    unsigned char ucFlags; // 0x10
-    uint8_t unknown011[0x7];
-};
 
 // src: PDB 1.10.155 (the destructor in slot 0, DoGetSitSleepState in slot 36, GetSitSleepState, the bit-field
 // members; the size, 0x10); the other slots by their offset

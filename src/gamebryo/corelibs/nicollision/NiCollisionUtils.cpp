@@ -1,5 +1,7 @@
 // Functions of gamebryo/corelibs/nicollision/NiCollisionUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiTransform.h"
 #include "MemoryManager.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -188,19 +190,7 @@ bool NiCollisionUtils_BoundingVolumeFindIntersect(float maxTime, NiAVObject* fir
 namespace ns_NiCollisionUtils_TriTriTestIntersect {
 class NiAVObject;
 
-class NiMatrix3
-{
-public:
-    float m_pEntry[3][4];
-};
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;    // +0x00
-    NiPoint3 m_Translate;  // +0x30
-    float m_fScale;        // +0x3c
-};
 
 class NiBound
 {

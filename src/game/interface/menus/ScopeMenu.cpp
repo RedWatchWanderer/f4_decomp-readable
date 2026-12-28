@@ -14,6 +14,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/RefObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x140bb6d50
 namespace ns_ScopeMenu_lambda_3917b636_operator_call {
@@ -196,7 +197,6 @@ public:
 using Scaleform::GFx::Value;
 
 class BGSEquipIndex;
-class BSFixedString;
 class BSInputDeviceManager;
 class BSKeyboardDevice;
 class HUDModeType;
@@ -248,10 +248,6 @@ public:
   void AddMessage(const BSFixedString &, int) throw();
 };
 extern void ImageSpaceModifierInstance_Stop(class ImageSpaceModifierInstance *apInstance) throw();
-class BSFixedString {
-public:
-  const char *data;
-};
 enum UI_MESSAGE_RESULTS { kHandled, kIgnore, kPassOn };
 enum UI_MESSAGE_TYPE { kUpdate, kShow, kHide = 3 };
 struct ScopeMessageData {
@@ -380,7 +376,7 @@ public:
 // src: PC_PDB_2019 0x140bb7290
 UI_MESSAGE_RESULTS ScopeMenu::ProcessMessage(UIMessage &arMessage) throw() {
   UI_MESSAGE_RESULTS result = kPassOn;
-  if (arMessage.menu.data == InterfaceStrings_QScopeMenu().data) {
+  if (arMessage.menu.pData == InterfaceStrings_QScopeMenu().pData) {
     ScopeMessageData *data = arMessage.GetData() ? arMessage.GetData() : 0;
     switch (arMessage.type) {
     case kUpdate:

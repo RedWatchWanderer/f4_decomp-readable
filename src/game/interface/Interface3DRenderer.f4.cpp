@@ -4,6 +4,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -23,22 +24,6 @@
 
 // @f4 0x140ae57c0
 namespace ns_Interface3D_Renderer_InitSDM {
-// Reference-counted base of the renderer's objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        long lNewCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lNewCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
 
 class NiTexture : public NiRefObject {};
 
@@ -136,11 +121,6 @@ private:
     const char* data;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 class ReadLock {
 public:
@@ -957,19 +937,6 @@ public:
     typedef typename BSTAlignedHeapArrayAllocator<ByteAlignment>::AllocatorFunctor Functor;
 };
 
-// src: PDB 1.10.155 (class, members, the two lock methods, the size, 0x8); a private stand-in of the flag-only kit
-// class (the header declares no methods)
-class BSReadWriteLock
-{
-public:
-    BSReadWriteLock();
-
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
 template <class T>
@@ -1097,18 +1064,7 @@ public:
 
 class NiNode;
 
-class NiTransform {
-public:
-    float m_Rotate[3][4];
-    float m_Translate[3];
-    float m_fScale;
-};
 
-class NiBound {
-public:
-    float m_kCenter[3];
-    float m_fRadius;
-};
 
 class NiAVObject : public NiObjectNET {
 public:
@@ -1632,9 +1588,6 @@ void Interface3D::Renderer::RenderPrepassesAndMenus() {
 
 // @f4 0x140ae8c10
 namespace ns_Interface3D_Renderer_DrawPostFX {
-struct BSReadWriteLock {
-  unsigned owner, count;
-};
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *);
 class OldScreenEffectControl {
@@ -2611,22 +2564,6 @@ void Renderer::SetupDisplay(BSGeometry* apDisplay)
 
 // @f4 0x140aebf50
 namespace ns_BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Clear {
-// The engine's reference-counted base: a vtable, then the count (layout inferred from how this function uses it).
-class NiRefObject {
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void DecRefCount()
-	{
-		uint32_t uiNewRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-		if (uiNewRefCount == 0) {
-			DeleteThis();
-		}
-	}
-
-	uint32_t m_uiRefCount;
-};
 
 // A smart pointer that drops its reference when it goes away (layout inferred from how this function uses it).
 template <class T>

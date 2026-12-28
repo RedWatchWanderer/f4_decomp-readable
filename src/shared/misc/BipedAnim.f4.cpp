@@ -9,6 +9,9 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -3296,11 +3299,6 @@ void BipedAnim::QueueBipedParts(IO_TASK_PRIORITY aePriority,
 
 // @f4 0x1401bfdb0
 namespace ns_BipedAnim_LoadBipedAnimationGraphs {
-class BSIntrusiveRefCounted
-{
-public:
-    long iRefCount;
-};
 
 class NiNode;
 
@@ -4148,10 +4146,6 @@ struct BIPOBJECT
     unsigned char uiUnknown50; // meaning unknown
 };
 
-struct BSIntrusiveRefCounted
-{
-    long uiRefCount;
-};
 
 class BipedAnim : public BSIntrusiveRefCounted
 {
@@ -5230,11 +5224,6 @@ inline void operator delete(void* apPtr)
 class TESObjectREFR;
 class HandleManager;
 
-// src: PDB 1.10.155 (member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (struct template, the reference-count policy)
 template <class T>
@@ -5678,7 +5667,6 @@ public:
     NiPointer<NiAVObjectPalette> m_spObjectPalette;
 };
 
-// src: PDB 1.10.155 (base, the destructor, virtual slots 40 to 43 with their parameters; the size, 0x18)
 // BSBehaviorGraphExtraData::TagS (src: PDB 1.10.155), a static the shared map does not name
 extern const BSFixedString BSBehaviorGraphExtraData_TagS;
 
@@ -6437,11 +6425,6 @@ public:
     void* pExtra;   // 0x20
 };
 
-struct NiBound
-{
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -7464,17 +7447,7 @@ namespace BSContainer {
     };
 }
 
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
-class NiTransform {
-public:
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
-};
 
 extern const NiTransform NiTransform_IDENTITY;
 
@@ -7502,11 +7475,6 @@ public:
     void* m_spExtra;
 };
 
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiAVObject : public NiObjectNET {
 public:
@@ -7711,12 +7679,6 @@ public:
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
 };
 
-// src: PC_PDB_2019 (NiTransform: rotate, translate, scale; 0x40 bytes)
-class NiTransform
-{
-public:
-    float afData[16];
-};
 
 // src: reasoned (NiTransform::IDENTITY)
 extern const NiTransform NiTransform_IDENTITY;
@@ -8561,9 +8523,6 @@ BSVisit::BSVisitControl DoAdjustSkinComplexion::operator()(NiAVObject* apAVObjec
 
 // @f4 0x1401c7db0
 namespace ns_FindEquippedExtraDataFunctor_operator_call {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);

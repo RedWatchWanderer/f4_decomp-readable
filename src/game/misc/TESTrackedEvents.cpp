@@ -1,5 +1,6 @@
 // Functions of game/misc/TESTrackedEvents in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
@@ -614,11 +615,6 @@ struct TESFileContainer
     TESFile** files;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -3587,12 +3583,6 @@ namespace MiscStatManager
 
 class TESForm;
 
-// Base of all form components.  src: modding community
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 // Keyword interface of a form.  src: modding community
 class IKeywordFormBase

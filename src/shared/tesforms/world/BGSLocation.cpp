@@ -1,5 +1,7 @@
 // Functions of shared/tesforms/world/BGSLocation in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "BaseFormComponent.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -139,10 +141,6 @@ namespace ns_BGSLocation_ctor {
 extern void BSTArrayBase_ctor(BSTArrayBase *self) throw();
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *self) throw();
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent() throw() {}
-};
 
 class TESForm : public BaseFormComponent {
 public:
@@ -164,10 +162,6 @@ public:
     BGSLocalizedString fullName;
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase() throw();
-};
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:
@@ -1790,12 +1784,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& auiCRC, unsigned int auiKey, unsigned int uiSeed);
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 struct SpecialRefMetaData
 {
@@ -2826,11 +2814,6 @@ public:
     static void KillSDM();
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;

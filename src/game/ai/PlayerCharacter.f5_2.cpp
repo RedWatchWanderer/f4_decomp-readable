@@ -8,6 +8,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <new>
 #include "NiAVObject.h"
 #include "NiPoint3.h"
@@ -2251,13 +2252,6 @@ public:
     unsigned int bInSyncAnim : 1;
 };
 
-class MagicTarget {
-public:
-    virtual void unkvf000() = 0;
-
-    uint64_t unk008;
-    uint64_t unk010;
-};
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState {
 public:
@@ -3028,17 +3022,6 @@ public:
     };
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-};
 class NiAVObject : public NiRefObject {
 public:
     char pad10[0x60];

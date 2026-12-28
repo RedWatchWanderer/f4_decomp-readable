@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -776,7 +777,6 @@ extern const float fArrowWobblePeriod_uValue_str;
 extern const float TWOPI_Projectile;   // 2*pi
 
 class Projectile;
-struct NiMatrix3 { float entry[3][4]; };
 class Projectile {
 public:
     class WobbleControl {
@@ -3819,29 +3819,11 @@ bool SceneNode::Projectile_PickSceneGraph(NodeList* list, bool force, bool updat
 namespace ns_Projectile_FindBlastNodes {
 // src: PC_PDB_2019 0x140fcf5a0
 
-struct NiPoint3 {
-	float x, y, z;
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-	NiPoint3& operator=(const NiPoint3& o)
-	{
-		x = o.x;
-		y = o.y;
-		z = o.z;
-		return *this;
-	}
-};
 
 struct NiMatrix3 {
 	float m_pEntry[3][3];
 };
 
-struct NiTransform {
-	NiMatrix3 m_Rotate;
-	char _pad24[12];
-	NiPoint3 m_Translate;
-	float m_fScale;
-};
 
 struct NiRTTI {
 	const char* m_pcName;
@@ -5266,14 +5248,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
 
-// src: PC_PDB_2019
-class __declspec(align(16)) NiTransform {
-public:
-    void MakeIdentity();
-    float rotation[3][4];
-    NiPoint3 translation;
-    float scale;
-};
 
 // src: RTTI
 class EffectSetting;
@@ -5521,11 +5495,6 @@ class NiNode;
 class BSMagicShaderParticles;
 class NiAVObject;
 
-// src: PC_PDB_2019 layout
-struct BSSoundHandle {
-    unsigned int soundID;
-    unsigned int state;
-};
 
 // src: PC_PDB_2019 layout
 template <class T, class Allocator>

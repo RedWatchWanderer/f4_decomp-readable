@@ -1,5 +1,6 @@
 // Functions of game/ai/camera/FirstPersonState in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
@@ -1213,13 +1214,6 @@ public:
     uint64_t uiUnk108;   // 0x108
 };
 
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnk08;   // 0x8
-    uint64_t uiUnk10;   // 0x10
-};
 
 class ActorState {
 public:

@@ -2480,9 +2480,6 @@ uint32_t BSTScatterTableKernel_ConditionalRemoveAt_BSTScatterTableDefaultKVStora
 
 // @f4 0x140033dd0
 namespace ns_BSTArray_ConstructItems_BSFixedString_BSScrapArrayAllocator {
-class BSFixedString {
-    const char* data;
-};
 extern BSFixedString* BSFixedString_ctor_2(BSFixedString*, const BSFixedString&);
 
 template<class T, class Allocator>

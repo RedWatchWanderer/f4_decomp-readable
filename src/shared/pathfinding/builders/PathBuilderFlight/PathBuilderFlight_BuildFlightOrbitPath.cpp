@@ -9,6 +9,7 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
@@ -134,14 +135,6 @@ public:
     uint64_t unk108;
 };
 
-// src: PC_PDB_2019 MagicTarget (size 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 // src: PC_PDB_2019 PROCESS_TYPE
 enum PROCESS_TYPE { PROCESS_TYPE_NONE = -1, PROCESS_TYPE_HIGH = 0, PROCESS_TYPE_MIDDLE_HIGH = 1, PROCESS_TYPE_MIDDLE_LOW = 2, PROCESS_TYPE_LOW = 3 };

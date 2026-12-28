@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSTArray.h"
 #include <new>
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
@@ -15,10 +16,6 @@ extern bool BSTArrayBase_InitialReserve(BSTArrayBase* self, BSTArrayAllocatorFun
 
 inline void BSScrapArrayAllocator::Deallocate() throw() { BSScrapArrayAllocator_Deallocate(this); }
 
-struct BSSoundHandle {
-    uint32_t uiSoundID;
-    uint8_t unk04[4];
-};
 
 class BSISoundDescriptor {
 public:

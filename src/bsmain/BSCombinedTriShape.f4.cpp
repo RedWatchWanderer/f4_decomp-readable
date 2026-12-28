@@ -1,5 +1,8 @@
 // Functions of bsmain/BSCombinedTriShape in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -83,23 +86,8 @@ struct __declspec(align(16)) NiPoint4 {
     float w;
 };
 
-// src: PC_PDB_2019 NiMatrix3
-struct NiMatrix3 {
-    NiPoint4 m_pEntry[3];
-};
 
-// src: PC_PDB_2019 NiTransform
-struct NiTransform {
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
-// src: PC_PDB_2019 NiBound
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 namespace DirectX {
 // src: PC_PDB_2019 DirectX::XMFLOAT4
@@ -387,19 +375,6 @@ public:
     }
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject() throw();
-    virtual void DeleteThis() throw();
-    void DecRefCount() throw()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer

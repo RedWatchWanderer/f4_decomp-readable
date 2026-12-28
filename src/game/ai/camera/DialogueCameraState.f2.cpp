@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <math.h>
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
@@ -413,10 +414,6 @@ class BGSCameraPath;
 class ImageSpaceModifierInstanceForm;
 template <class T> class BSSimpleList;
 
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 class TESCameraState {
 public:

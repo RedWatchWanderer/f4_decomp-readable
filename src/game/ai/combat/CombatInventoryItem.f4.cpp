@@ -1,5 +1,8 @@
 // Functions of game/ai/combat/CombatInventoryItem in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSSpinLock.h"
@@ -511,18 +514,8 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -1345,11 +1338,6 @@ public:
     NiPointer<Actor> spCachedAttacker;
 };
 
-// An intrusive reference count.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 // The per-instance data of an object.  src: PC_PDB_2019 TBO_InstanceData
 class TBO_InstanceData : public BSIntrusiveRefCounted {
@@ -2023,11 +2011,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueInfo;
 

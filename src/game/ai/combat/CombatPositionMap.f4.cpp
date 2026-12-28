@@ -424,15 +424,6 @@ public:
     BSPointerHandle<Actor> GetActorHandle();
 };
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes; the field names are reasoned).
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 // The read-lock policy of the engine's scoped lock guard.  src: PC_PDB_2019 (BSAutoLockReadLockPolicy<BSReadWriteLock>)
 template <class T>
@@ -547,16 +538,6 @@ inline void CopyPoint(NiPoint3& arTo, const NiPoint3& arFrom)
     arTo = NiPoint3(arFrom.x, arFrom.y, arFrom.z);
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    long iLock;
-};
 
 // Holds a read lock for its scope.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -712,15 +693,6 @@ public:
 
 class Actor;
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes; the field names are reasoned).
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 // The write-lock policy of the engine's scoped lock guard.  src: PC_PDB_2019 (BSAutoLockWriteLockPolicy<BSReadWriteLock>)
 template <class T>
@@ -1040,14 +1012,6 @@ struct BSTSingletonSDM : public Policy<T>, public BSTSingletonSDMBase
 {
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock; 8 bytes)
-// src: modding-community layout (the writer thread and the lock count)
-class BSReadWriteLock
-{
-public:
-    uint32_t uiWriterThread;    // 00
-    uint32_t uiLockValue;       // 04
-};
 
 // src: PC_PDB_2019 (CombatPositionMap; 0x40 bytes, Map at 08, Lock at 38)
 class CombatPositionMap : public BSTSingletonSDM<CombatPositionMap, BSTSingletonSDMOpStaticBuffer>

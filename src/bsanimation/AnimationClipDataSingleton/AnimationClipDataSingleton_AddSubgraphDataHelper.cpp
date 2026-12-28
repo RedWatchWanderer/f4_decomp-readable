@@ -1,6 +1,8 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
+#include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -280,15 +282,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 {
 };
 
-// src: PDB 1.10.155 (class BSFixedString: the destructor and the member; the size, 0x8)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;    // 00
-};
-
 // src: PDB 1.10.155 (struct BSIntrusiveRefCounted: the member, the constructor, IncRef and DecRef)
 struct BSIntrusiveRefCounted
 {
@@ -408,18 +401,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (class BSReadWriteLock: LockForWrite, UnlockWrite and the other lock operations, the members; the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;    // 00
-    unsigned int uiLock;            // 04
-};
 
 // src: PDB 1.10.155 (struct SubgraphClipData: the constructors, the copy assignment, the members and the size, 0x58)
 struct SubgraphClipData

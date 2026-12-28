@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "BSFixedString.h"
 
 // @f4 0x1409e5c90
 namespace ns_BackgroundScreenModel_InitModels {
@@ -20,13 +21,6 @@ extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 
 extern "C" void MemoryManager_UpdateInitState(char* pInitState, unsigned int* pInitFence);
-
-// src: PDB 1.10.155
-class BSFixedString
-{
-public:
-    void* pData;
-};
 
 struct NiMatrix3
 {

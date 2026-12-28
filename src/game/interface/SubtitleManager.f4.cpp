@@ -383,16 +383,6 @@ struct MemoryContextScope
     uint32_t saved;
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock, reduced to what this function uses)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;   // 00
-    uint32_t uiLockCount;      // 04
-};
 
 // src: PC_PDB_2019 (BSAutoWriteLock)
 class BSAutoWriteLock
@@ -495,11 +485,6 @@ template<class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {}
 template<class T, template<class> class Storage>
 struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 extern BSReadWriteLock nsSubtitleMgr_SubtitleLock;
 
 class BGSWorldLocation {

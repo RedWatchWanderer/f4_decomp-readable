@@ -1,5 +1,6 @@
 // Functions of bspathfinding/MovementPlannerAgentNavmeshBounds in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include <type_traits>
 #include <new>
@@ -52,15 +53,6 @@ public:
 };
 
 // src: PC_PDB_2019, MovementPlannerAgentNavmeshBounds layout
-class BSReadWriteLock {
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-private:
-    unsigned int owningThread;
-    unsigned int lockCount;
-};
 
 // src: reasoned from the write-lock operations
 template <class T>

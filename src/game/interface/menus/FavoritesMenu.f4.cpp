@@ -1,6 +1,9 @@
 // Functions of game/interface/menus/FavoritesMenu in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -146,14 +149,6 @@ public:
     unsigned int : 10;
 };
 
-// src: PDB 1.10.155 (class, the second base; the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (class, the first base; the size, 0x110)
 class TESObjectREFR : public TESForm
@@ -525,10 +520,6 @@ class ActorValueInfo;
 class BGSEquipSlot;
 class Actor;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 class TESForm : public BaseFormComponent {
@@ -1353,16 +1344,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -1741,15 +1722,6 @@ public:
 };
 }  // namespace GFx
 }  // namespace Scaleform
-
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    const char* QString() const;
-    BSFixedString& operator=(const BSFixedString& other);
-    const char* data;
-};
 
 // The colours of the HUD.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum HUDColorTypes {
@@ -2328,11 +2300,6 @@ public:
 // src: PC_PDB_2019 UIShaderFXInfo
 struct UIShaderFXInfo;
 
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock (layout)
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // An optional HUD mode.  src: PC_PDB_2019 BSTOptional<HUDModeType> (layout)
 struct Unknown_HUDMode {

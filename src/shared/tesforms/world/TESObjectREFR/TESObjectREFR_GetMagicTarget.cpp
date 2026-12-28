@@ -1,4 +1,6 @@
 #include "f4_common.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 #include "ActorValueOwner.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
@@ -40,17 +42,6 @@ public:
     bool bPredestroyed;   // 0x10b
 };
 
-// BSReadWriteLock.h layout, plus its members (Q5 debt: flag-only).
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;   // 0x4
-};
 
 class BSAutoReadLock {
 public:
@@ -74,12 +65,6 @@ public:
     virtual ~TESMagicTargetForm();
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;   // 0x8
-    unsigned char ucType;   // 0x10
-};
 
 class BaseExtraList {
 public:

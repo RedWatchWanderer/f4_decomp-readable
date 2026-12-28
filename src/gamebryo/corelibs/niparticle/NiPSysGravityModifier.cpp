@@ -230,7 +230,6 @@ class bhkNPCollisionObject;
 class NiCloningProcess;
 class NiStream;
 
-// Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
 // Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
 class NiBinaryStream
 {
@@ -282,7 +281,6 @@ public:
     void LinkObject(NiStream& stream);   // NiPSysModifier::LinkObject, the base class's own
 };
 
-// src: RTTI (NiAVObject)
 // src: RTTI (NiPSysGravityModifier); the field as the NIF format names it (NifTools nif.xml).
 class NiPSysGravityModifier : public NiPSysModifier
 {

@@ -18,6 +18,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x1406e8250
 namespace ns_BGSProcedureLockUnlock_lambda_3763db3e_ctor {
@@ -880,13 +881,6 @@ extern "C" void BGSProcedureLockUnlockExecState_RecycleChildren(Obj* self)
 
 // @f4 0x1406e8c80
 namespace ns_BGSProcedureLockUnlockExecState_SaveGame {
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    const char* pData;
-};
-
 class BGSSaveGameBuffer
 {
 public:

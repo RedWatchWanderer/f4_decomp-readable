@@ -1,5 +1,7 @@
 // Functions of shared/ai/BGSProcedureUseMagic in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimeStamp.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
@@ -21,6 +23,7 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/ReadWriteLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x14070b820
 namespace ns_BGSProcedureUseMagic_lambda_3763db3e_ctor {
@@ -960,15 +963,6 @@ inline ObjectRefPointer LookupRef(const ObjectRefHandle& h)
     return ref;
 }
 
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
-
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
 {
@@ -1036,13 +1030,6 @@ class PathingRequest : public BSPathingRequest
 {
 };
 
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -1494,13 +1481,6 @@ struct PathingStreamLoadGame
     BGSLoadGameBuffer* m_buffer;    // 08
 };
 
-// src: PC_PDB_2019 (AITimeStamp)
-struct AITimeStamp
-{
-    void LoadGame(BGSLoadGameBuffer* buffer);
-
-    float m_time;
-};
 
 // src: PC_PDB_2019 (IProcedureTreeExecState)
 class IProcedureTreeExecState

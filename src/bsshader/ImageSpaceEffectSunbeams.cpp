@@ -1,5 +1,6 @@
 // Functions of bsshader/ImageSpaceEffectSunbeams in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <new>
@@ -131,9 +132,6 @@ struct CameraState {
 struct Target {
     unsigned width, height;
     char properties[24];
-};
-struct NiPoint2 {
-    float x, y;
 };
 struct NiColor {
     float r, g, b;

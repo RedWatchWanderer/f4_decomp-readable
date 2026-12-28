@@ -187,14 +187,6 @@ struct AllocContextGuard
     }
 };
 
-class BSFixedString
-{
-public:
-    const char* m_pData;
-
-    const char* QString() const;
-};
-
 class TESQuest;
 
 class BGSBaseAlias

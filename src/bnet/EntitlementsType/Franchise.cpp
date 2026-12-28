@@ -99,6 +99,21 @@ EntitlementData* EntitlementData::bnet_EntitlementsType_Franchise_operator_assig
 
 // @f4 0x1426cf240
 namespace ns_bnet_EntitlementsType_Franchise_ctor_2 {
+
+// The growing part of the string. Only this has a destructor, so only this is undone when a
+// constructor fails.
+struct TextBuffer
+{
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
+
+    void Clear() { last = first; }
+
+    char* first;
+    char* last;
+    char* end;
+};
+
 struct DynFixedString
 {
     __forceinline DynFixedString(const DynFixedString& other) : m_length(0)
@@ -107,7 +122,7 @@ struct DynFixedString
         m_data.Clear();
         Append(other.c_str(), other.length());
     }
-    size_t capacity() const { return m_data.end - m_data.first; }
+    uint64_t capacity() const { return m_data.end - m_data.first; }
     const char* c_str() const { return capacity() ? &m_data.first[0] : m_buffer; }
     uint64_t length() const { return m_length; }
     void Append(const char* text, uint64_t length);

@@ -1,6 +1,8 @@
 // Functions of game/ai/AIProcess_High in the original source (src: PDB 1.10.155).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSSoundHandle.h"
+#include "NiPoint2.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <string.h>
@@ -1999,12 +2001,6 @@ class Actor;
 class BSFixedString;
 class NiNode;
 
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 class NiRefObject
 {
@@ -2524,11 +2520,6 @@ class LipSynchAnim;
 class TESTopic;
 class TESIdleForm;
 class BGSSoundDescriptorForm;
-struct BSSoundHandle {
-  unsigned iSoundID;
-  bool bAssumeSuccess;
-  unsigned char eState;
-};
 class DialogueItem {
 public:
   char responseState[32];
@@ -3114,11 +3105,6 @@ namespace ns_AIProcess_High_lambda_2b9d4475_operator_call {
 // src: PC_PDB_2019 0x140e63c00
 // An animation-event sink: forward "*.something" events to the animation
 // system's sinks when the actor's graph manager is available.
-
-struct BSFixedString {
-    const char* QString() const;   // 0x141b41fe0
-    unsigned int QLength() const;  // 0x141b42170
-};
 
 extern BSFixedString FixedStrings_strAnimObjLoad;
 extern BSFixedString FixedStrings_strAnimObjDraw;
@@ -10643,19 +10629,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSKeyword_AITimeStamp(void*, void*
 namespace ns_BSTArray_DestructItems_ActorKnowledge {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 template <class T> class NiPointer {
 public:
@@ -11646,20 +11619,6 @@ void BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_Remove(void* storage, uin
 namespace ns_BSTArray_Remove_ActorKnowledge {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 template <class T> class NiPointer {
 public:
@@ -11793,20 +11752,6 @@ Iterator EntryArray::BSTArray_RemoveFast_BSTTuple_NiPointer_ActorKnowledge_BSTAr
 namespace ns_BSTArray_RemoveFast_BSTTuple_uint_NiPointer_ActorKnowledge {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 template <class T> class NiPointer {
 public:

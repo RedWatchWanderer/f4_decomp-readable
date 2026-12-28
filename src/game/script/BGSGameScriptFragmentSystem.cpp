@@ -10,6 +10,7 @@
 #include "shared/HashMap.h"
 #include "shared/RefCountedBlock.h"
 #include "shared/RemovedEntry.h"
+#include "BSFixedString.h"
 
 // @f4 0x1412d4f20
 namespace ns_GameScript_FragmentSystem_GetQuestFragment {
@@ -9400,12 +9401,6 @@ int init_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem()
 
 // @f4 0x142ad2660
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptFragmentSystem {
-class BSFixedString
-{
-public:
-    BSFixedString(const char *text);
-};
-
 extern BSFixedString sStateVarNameC_BGSGameScriptFragmentSystem;
 extern char atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptFragmentSystem;
 void BSFixedString_ctor_char(BSFixedString *string, const char *text);

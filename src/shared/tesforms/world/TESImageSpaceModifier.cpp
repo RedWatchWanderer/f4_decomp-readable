@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/world/TESImageSpaceModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -32,18 +33,6 @@ void TESImageSpaceModifier_ClearCachedModifiers()
 
 // @f4 0x14039a210
 namespace ns_TESImageSpaceModifier_dtor {
-struct NiRefObject {
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  volatile long refCount;
-
-  unsigned DecRefCount() {
-    unsigned count = static_cast<unsigned>(_InterlockedDecrement(&refCount));
-    if (count == 0)
-      DeleteThis();
-    return count;
-  }
-};
 struct NiInterpolator : NiRefObject {};
 struct NiFloatInterpolator : NiInterpolator {};
 struct NiColorInterpolator : NiInterpolator {};
@@ -222,17 +211,6 @@ void TESImageSpaceModifier_InitializeData(Self* self)
 
 // @f4 0x14039b2b0
 namespace ns_TESImageSpaceModifier_ClearData {
-struct NiRefObject {
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-
-    unsigned DecRefCount() {
-        unsigned count = static_cast<unsigned>(_InterlockedDecrement(&refCount));
-        if (count == 0) DeleteThis();
-        return count;
-    }
-};
 struct NiInterpolator : NiRefObject {};
 struct NiFloatInterpolator : NiInterpolator {};
 struct NiColorInterpolator : NiInterpolator {};

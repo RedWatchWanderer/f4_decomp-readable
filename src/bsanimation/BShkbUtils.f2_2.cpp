@@ -1,10 +1,12 @@
 // Functions of bsanimation/BShkbUtils in the original source (src: PDB 1.10.155).
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_BShkbUtils
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "BSFixedString.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_BShkbUtils[16*4]; }
 
 // @f4 0x141704940
@@ -16,10 +18,6 @@ namespace ns_BShkbUtils_SyncSceneGraphs {
 // src: PC_PDB_2019 0x141704940
 
 
-class NiMatrix3 {
-public:
-    float m_pEntry[3][4];
-};
 
 class NiTransform {
 public:
@@ -102,11 +100,6 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     uint32_t GetSize() const { return size; }
     const T& operator[](uint32_t i) const { return ((const T*)this->data)[i]; }
-};
-
-class BSFixedString {
-public:
-    void* pData;
 };
 
 extern bool bIgnoreNIFFlagsS_uValue_str;

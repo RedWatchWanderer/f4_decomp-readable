@@ -1213,10 +1213,6 @@ class MovementHandlerArbiter
 {
 };
 
-class BSFixedString
-{
-};
-
 template <class Derived, class Base>
 struct BSTDerivedCreator
 {

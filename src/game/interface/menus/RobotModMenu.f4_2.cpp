@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/RobotModMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <string.h>
@@ -287,15 +288,6 @@ public:
     T* m_pObject;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    long uiLock;
-};
 
 class BSAutoReadLock
 {

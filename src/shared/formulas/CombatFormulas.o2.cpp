@@ -1,5 +1,9 @@
 // Functions of shared/formulas/CombatFormulas in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
@@ -833,10 +837,6 @@ public:
     virtual TESActorBase* GetActorBase() throw();
 };
 
-class ActorValueOwner {
-public:
-    virtual void vfunc00();
-};
 
 class BGSEntryPoint {
 public:
@@ -933,13 +933,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-// src: PDB 1.10.155
-class NiRefObject
-{
-public:
-	virtual void dtr_NiRefObject();
-	long iRefCount;  // 08
-};
 
 // src: PDB 1.10.155
 struct AttackData
@@ -1527,10 +1520,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner {
 public:
@@ -1571,13 +1560,6 @@ public:
     void* pUnknown108;
 };
 
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-    void* pUnknown08;
-    void* pUnknown10;
-};
 
 class IMovementState {
 public:

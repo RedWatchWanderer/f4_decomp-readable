@@ -1,6 +1,10 @@
 // Functions of shared/tesforms/character/BGSSceneActionDialogue in the original source (src: PDB 1.10.155).
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -1471,17 +1475,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -1546,14 +1540,6 @@ public:
     bool bPredestroyed;                  // +10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* uiUnknown08; // meaning unknown
-    unsigned char uiUnknown10; // meaning unknown
-};
 
 class ActorState
 {
@@ -1712,11 +1698,6 @@ class BGSDialogueBranch;
 enum ACTOR_CRITICAL_STAGE : int;
 template<class A, class B> struct BSTTuple;
 struct Modifiers;
-class BSReadWriteLock {
-public:
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
-};
 class ActorValueStorage {
 public:
     BSTArray<BSTTuple<unsigned int, float> > BaseValuesA;
@@ -2013,11 +1994,6 @@ template <class T>
 struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // A scene of a quest.  src: PC_PDB_2019 BGSScene (layout)
 class BGSScene : public TESForm, public IKeywordFormBase {
@@ -2135,17 +2111,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -2210,14 +2176,6 @@ public:
     bool bPredestroyed;                  // +10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;  // +08 guess
-    unsigned char ucFlags;        // +10 guess
-};
 
 class ActorState
 {
@@ -2388,13 +2346,6 @@ public:
 class TESTopic;
 class BGSSoundOutput;
 class BGSSoundCategory;
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short uiFlags; // inferred
-    unsigned char cType; // inferred
-};
 class ExtraSayToTopicInfo : public BSExtraData {
 public:
     TESTopic* pTopic; // inferred

@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nimain/BSGeometrySegmentData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -81,7 +82,6 @@ public:
     template<class F> BSContainer::ForEachResult ForEach(const F& aFunctor) const;
 };
 
-class BSIntrusiveRefCounted { unsigned int uiRefCount; };
 namespace BSStringPool { class Entry; }
 class BSGeometrySegmentSharedData : public BSIntrusiveRefCounted {
 public:

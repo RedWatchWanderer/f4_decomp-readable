@@ -3959,13 +3959,6 @@ void PGFSEDL<ArchiveEntry, BSResource::ID, 4096>::InsertSplit(LeafNode* __restri
 namespace ns_BSResource_Archive2_Index_ProcessEvent_ClearRegistryEvent {
 extern "C" unsigned int BSTSmallIndexScatterTableUtil_uiInvalidTableA;
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t m_threadId;
-    uint32_t m_lock;
-};
 
 struct BSAutoWriteLock {
     BSReadWriteLock* m_lock;
@@ -4146,14 +4139,6 @@ struct Unknown_ContextScope {
     uint32_t saved;
 };
 
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock, f4decomp_symbols.json
-struct BSReadWriteLock {
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // Locks a BSReadWriteLock for writing through the engine's scoped guard.
 template <class T>
@@ -4357,7 +4342,6 @@ template<class T,class Policy=BSTSmartPointerIntrusiveRefCount>class BSTSmartPoi
 {
 public:T* p;
 };
-class BSReadWriteLock {public: void LockForWrite(); void UnlockWrite(); unsigned int uiWriterThread,uiLock;};
 namespace BSResource
 {
  enum ErrorCode:unsigned int {kNone=0,kNotExist=1,kInvalidPath=2,kFileError=3,kInvalidType=4,kMemoryError=5,kBusy=6,kInvalidParam=7,kUnsupported=8};

@@ -1,6 +1,8 @@
 // Functions of bsshader/shaders/BSDFLightShader in the original source (src: PDB 1.10.155).
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -69,9 +71,6 @@ struct BSDFLightShader {
   } header;
   GeometryPtr quad, sphere, cone, lightVolume;
 };
-struct NiPoint2 {
-  float u, v;
-};
 struct NiColorA {
   float r, g, b, a;
 };
@@ -131,24 +130,6 @@ BSDFLightShader *BSDFLightShader_ctor(BSDFLightShader *shader) {
 
 // @f4 0x1428c0430
 namespace ns_BSDFLightShader_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

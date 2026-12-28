@@ -1,5 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/NiSkinData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "MemoryManager.h"
 #include "NiObject.h"
 #include <string.h>
@@ -45,8 +47,6 @@ struct NiAllocator {
     }
 };
 
-struct NiTransform { float rotation[3][4], translate[3], scale; };
-struct NiBound { float center[3], radius; };
 
 void NiObject_LoadBinary(NiObject*, NiStream&);
 void NiTransform_LoadBinary(NiTransform*, NiStream&);

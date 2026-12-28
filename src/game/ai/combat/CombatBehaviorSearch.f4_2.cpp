@@ -1,6 +1,7 @@
 // Functions of game/ai/combat/CombatBehaviorSearch in the original source (src: PDB 1.10.155).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
@@ -584,14 +585,6 @@ public:
 
 class BSPathingLOSMap;
 
-// src: PC_PDB_2019 (BSPathingLocation)
-// src: reasoned layout (the point first; the rest is not used here)
-struct BSPathingLocation
-{
-    NiPoint3 Location;          // 00
-    uint32_t unkc;              // 0c
-    uint8_t unk10[0x20];    // 10
-};
 
 // src: PC_PDB_2019 (BSPathingLOSGridMap)
 // src: reasoned layout (its center at 40, its radius at 70)

@@ -2,6 +2,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -153,14 +154,6 @@ public:
     T* m_pObject;
 };
 
-// src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 class BSFixedString
 {
@@ -5103,15 +5096,6 @@ template struct NativeFunction0<StaticFunctionTag, float>::StubHandler<float, 1,
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_float_BSFixedString {
 // src: PC_PDB_2019 0x1413cabc0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -5567,9 +5551,6 @@ public:
     ~BSFixedString();
 };
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

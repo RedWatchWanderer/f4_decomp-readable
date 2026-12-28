@@ -637,9 +637,6 @@ public:
     const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
 };
 
-struct BSIntrusiveRefCounted {
-    volatile uint32_t uiRefCount;
-};
 
 class BSPathingSolution : public BSIntrusiveRefCounted {
 public:
@@ -874,10 +871,6 @@ public:
     float unk44;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 class BSPathingNodeArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -1228,13 +1221,6 @@ template bool BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112> >::
 
 // @f4 0x1424a1270
 namespace ns_BSPathingSolution_FindPointOnPathImpl_BSPathingSpline {
-class BSPathingLocation {
-public:
-    NiPoint3 Location;
-    uint32_t unk0C;
-    void* pNavMesh;
-    uint8_t unk18[0x18];
-};
 
 class BSPathingNode {
 public:
@@ -1444,13 +1430,6 @@ bool BSPathingSolution::FindPointOnPathImpl<BSPathingSpline::SqrLengthFromPointF
 
 // @f4 0x1424a16b0
 namespace ns_BSPathingSolution_FindPointOnPathImpl_SqrLengthFromVerticalSegmentFunctor {
-class BSPathingLocation {
-public:
-    NiPoint3 Location;
-    uint32_t unk0C;
-    void* pNavMesh;
-    uint8_t unk18[0x18];
-};
 
 class BSPathingNode {
 public:
@@ -3501,15 +3480,6 @@ class BSTSmartPointer {
 
 class BSNavmeshInfo;
 class BSPathingCell;
-class BSPathingLocation {
-    NiPoint3 position;
-    const BSNavmeshInfo* navmeshInfo;
-    const BSTArray<const BSNavmeshInfo*>* navmeshInfos;
-    BSTSmartPointer<BSPathingCell> cell;
-    uint16_t triangleIndex;
-    uint8_t flags;
-    uint8_t userData;
-};
 class MovementMessage;
 class BSVirtualPathingNode {
     // The copy constructor at 0x1424fb530 copies the location, then retains the message.

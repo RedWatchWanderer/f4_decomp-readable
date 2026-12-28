@@ -1,5 +1,7 @@
 // Functions of shared/havok/BGSMotorAction in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "TESObjectREFR.h"
@@ -15,7 +17,6 @@
 
 // @f4 0x1400599c0
 namespace ns_BGSMotorAction_Add {
-struct BSFixedString;
 struct ExtraInitActions;
 struct InitActionI;
 struct FanMotor;
@@ -25,11 +26,6 @@ struct ExtraData
 {
     uint8_t pad0[0x20];
     volatile uint8_t flags;
-};
-
-struct BSFixedString
-{
-    void* mData;
 };
 
 struct FanMotor
@@ -213,19 +209,7 @@ int32_t BGSMotorAction_Remove(Owner* owner)
 
 // @f4 0x140059bb0
 namespace ns_BGSMotorAction_HasMotorAction {
-class BSExtraData
-{
-public:
-    BSExtraData* pNext;
-    uint8_t eType;
-};
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 class BaseExtraList
 {
@@ -359,14 +343,6 @@ bool Owner::BGSMotorAction_SetVelForce(const __m128* value)
 
 // @f4 0x140059d50
 namespace ns_BGSMotorAction_SetOn {
-struct BSReadWriteLock
-{
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoReadLock
 {
@@ -380,11 +356,6 @@ struct BSAutoReadLock
     BSReadWriteLock* lock;
 };
 
-class BSExtraData
-{
-public:
-    char pad00[0x18];
-};
 
 class InitActionI
 {
@@ -1638,15 +1609,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 public:
     uint8_t Header[0x10];   // 18
     TESForm* pForm;         // 28
-};
-
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
 };
 
 // src: Havok (hkVector4f)

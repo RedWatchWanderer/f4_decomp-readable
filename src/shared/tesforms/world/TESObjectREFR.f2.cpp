@@ -4,6 +4,9 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
+#include "NiPoint2.h"
+#include "BSReadWriteLock.h"
 #include "Setting.h"
 #include "TESForm.h"
 #include "NiObject.h"
@@ -259,15 +262,6 @@ class NiStream;
 class NiObjectGroup;
 class NiControllerManager;
 class NiCamera;
-
-// The engine's interned string handle.  src: PC_PDB_2019 (BSFixedString)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 0x141b41fe0
-    const char* QString() const;
-
-    void* pData;
-};
 
 // The root of the scene-graph classes.  src: RTTI (NiObject); virtual function names: modding community
 // src: PC_PDB_2019 (NiUpdateData)
@@ -565,7 +559,6 @@ class BGSScene;
 class BGSSoundOutput;
 class BSAudio;
 class BSAudioManager;
-class BSFixedString;
 class BSISoundDescriptor;
 class BSSoundHandle;
 class DialogueItem;
@@ -654,10 +647,6 @@ struct SoundFormBase {
   char form[32];
 };
 struct SoundForm : SoundFormBase, BSISoundDescriptor {};
-class BSFixedString {
-public:
-  const char *data;
-};
 class BSSoundHandle {
 public:
   unsigned iSoundID;
@@ -1042,12 +1031,6 @@ void TESObjectREFR::PauseCurrentDialogue()
 
 // @f4 0x1403f84e0
 namespace ns_TESObjectREFR_ResumeCurrentDialogue {
-// src: RTTI
-class BSExtraData
-{
-public:
-    uint8_t unk00[0x18];
-};
 
 class ExtraDataList;
 
@@ -2866,10 +2849,6 @@ float WorldReference::TESObjectREFR_GetDistanceFromReference(const WorldReferenc
 #pragma push_macro("VPAD16")
 #pragma push_macro("VPAD4")
 namespace ns_TESObjectREFR_TransChangeCallback {
-class NiPoint2 {
-public:
-    float x, y;
-};
 
 class NiPoint3 {
 public:
@@ -2943,21 +2922,6 @@ struct NiUpdateData {
         : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiRenderObjects(0), uiFadeNodeDepth(0) {}
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-    void DeleteThisNoThrow() throw() { DeleteThis(); }
-    void DecRefCount() throw()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThisNoThrow();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer {
@@ -3887,15 +3851,7 @@ namespace ns_TESObjectREFR_CheckActorValueStorage {
 // src: PC_PDB_2019 0x140412400
 
 // Minimal declarations of the engine types this function touches.
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-};
 
-class BSExtraData {};
 
 class BaseExtraList {
 public:

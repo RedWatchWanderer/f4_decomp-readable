@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x141cfb6d0
 namespace ns_BSReference_LoadBinary {
@@ -405,14 +406,6 @@ public:
         }
         return false;
     }
-};
-
-class BSFixedString {
-public:
-    const char* QString() const;
-
-private:
-    const void* m_data;
 };
 
 class NiObjectNET : public NiObject {

@@ -6,6 +6,7 @@
 #include <new>
 #include <memory>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x14204cb10
 namespace ns_UIMessageQueue_ctor {
@@ -200,13 +201,6 @@ enum ForEachResult
     kForEachResultContinue = 1
 };
 }
-
-class BSFixedString
-{
-public:
-    void* pData;
-    unsigned int QLength() const;
-};
 
 // One queued message: its vtable, its name and the message type.
 struct QueuedMessage

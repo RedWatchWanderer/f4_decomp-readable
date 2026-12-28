@@ -956,13 +956,6 @@ ErrorCode LooseFileAsyncStream::DoOpen()
 
 // @f4 0x141b86c10
 namespace ns_BSResource_LooseFileStreamBase_GetFileInfo {
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    void* pData;    // string pool entry; type not needed here
-};
-
 class BSSystemFile {
 public:
     enum ErrorCode { kNone = 0 };

@@ -1,5 +1,6 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
@@ -3839,11 +3840,6 @@ unsigned int CombatManager_GetCombatGroupCount(UnkObject* self) {
 
 // @f4 0x140ee3020
 namespace ns_BSTInterpolator_GetCurrent_NiPoint2 {
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 struct EaseOutInterpolator
 {
@@ -3897,7 +3893,6 @@ void BSTInterpolatorNiPoint2EaseOutInterpolatorGetCurrentPositionFunctor::GetCur
 namespace ns_BSTInterpolator_GetInterpolationValue_NiPoint2 {
 extern uint64_t appTimer_uiLastTime;
 
-class NiPoint2 { public: float x, y; };
 class GetCurrentPositionFunctor {};
 class EaseOutInterpolator {
 public:

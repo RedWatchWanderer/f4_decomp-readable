@@ -1,5 +1,6 @@
 // Functions of bsshader/BSShaderDismembermentData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <xutility>
 #include "MemoryManager.h"
 #include <vector>
@@ -238,10 +239,6 @@ bool BSShaderDismembermentData_lambda_b4b30a1e_helper_func_cdecl(void* apArg)
 
 // @f4 0x14283a6d0
 namespace ns_BSTArray_ConstructItems_Blade {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-};
 struct NiMatrix3 {
     __declspec(align(16)) float rows[3][4];
     NiMatrix3(const NiMatrix3& rhs) {

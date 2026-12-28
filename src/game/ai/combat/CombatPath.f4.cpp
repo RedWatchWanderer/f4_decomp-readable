@@ -2,6 +2,10 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BSPathingLocation.h"
 #include <new>
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -35,14 +39,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& arCRC, uint64_t auiVal, unsigned int auiStart);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiThreadID;
-    volatile uint32_t uiLock;
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy {
@@ -72,10 +68,6 @@ class CombatObject : public CombatObjectBase {
 class CombatPathController : public CombatObject {
 };
 
-struct AITimer {
-    float fStartTime;
-    float fTargetTime;
-};
 
 class CombatPath;
 
@@ -311,17 +303,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -360,14 +342,6 @@ public:
     bool bPredestroyed;                          // +10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;  // +08 guess
-    unsigned char ucFlags;        // +10 guess
-};
 
 class ActorState
 {
@@ -563,12 +537,6 @@ class CombatObject : public NiRefObject
 {
 };
 
-class AITimer
-{
-public:
-    float fStartTime;  // inferred
-    float fDuration;   // inferred
-};
 
 template <class T>
 class CombatFlagsT
@@ -891,12 +859,6 @@ public:
 };
 
 extern char IMovementQueryPathingState_TypeString;
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  unsigned uiWriterThread, uiLock;
-};
 struct BSReadLockGuard {
   BSReadWriteLock *pLock;
   explicit BSReadLockGuard(BSReadWriteLock &lock) : pLock(&lock) { lock.LockForRead(); }
@@ -1624,12 +1586,6 @@ public:
 };
 
 extern char IMovementQueryPathingState_TypeString;
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  unsigned uiWriterThread, uiLock;
-};
 struct BSReadLockGuard {
   BSReadWriteLock *pLock;
   explicit BSReadLockGuard(BSReadWriteLock &lock) : pLock(&lock) { lock.LockForRead(); }
@@ -3016,31 +2972,6 @@ public:
     T* m_pObject;
 };
 
-// src: PDB 1.10.155 (members, the start and target times, the timer statics, QTimer, Check, Reset and IsSet
-// with their bodies as the game's own copies have them); a private stand-in because the shared header
-// declares data members only
-class AITimer
-{
-public:
-    static float QTimer() { return fTimer; }
-
-    bool Check() const { return QTimer() - fStartTime >= fTargetTime; }
-    bool IsSet() const { return -FLT_MAX < fTargetTime; }
-    bool IsStarted() const { return -FLT_MAX < fStartTime; }
-
-    void Reset(float afDuration)
-    {
-        fTargetTime = afDuration;
-        fStartTime = QTimer();
-    }
-    void Restart() { fStartTime = QTimer(); }
-
-    float fStartTime;  // 00
-    float fTargetTime; // 04
-
-    static float fTimer;
-    static float fLastTime;
-};
 
 // src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex): the low
 // ten bits of the count are the references, the bits from eleven up the object's handle entry; a private
@@ -3805,12 +3736,6 @@ public:
     T* pObject;             // +08
 };
 
-class AITimer
-{
-public:
-    float fStartTime;   // name is a guess
-    float fDuration;    // name is a guess
-};
 
 template <class T>
 class CombatFlagsT
@@ -4115,11 +4040,6 @@ public:
     T* pPtr;
 };
 
-class BSPathingLocation
-{
-public:
-    uint64_t uiUnknown00, uiUnknown08, uiUnknown10, uiUnknown18, uiUnknown20, uiUnknown28;   // meaning unknown
-};
 
 class BSPathingStart : public BSPathingLocation
 {

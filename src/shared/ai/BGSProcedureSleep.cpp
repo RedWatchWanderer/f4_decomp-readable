@@ -1,5 +1,6 @@
 // Functions of shared/ai/BGSProcedureSleep in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include <new>
 #include "BSTArray.h"
 #include "Actor.h"
@@ -20,6 +21,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x1406febf0
 namespace ns_BGSProcedureSleep_lambda_3763db3e_ctor {
@@ -1444,15 +1446,6 @@ public:
     uint8_t pad08[0x20 - 0x08];
 };
 
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
-
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
 {
@@ -1706,16 +1699,6 @@ void BGSProcedureSitSleepExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
 
 // @f4 0x140700260
 namespace ns_BGSProcedureSitSleepExecState_LoadGame {
-// src: symbol map (BSFixedString); constructor and destructor are out of line
-class BSFixedString
-{
-public:
-    void BSFixedString_ctor();       // constructor (empty string)
-    void BSFixedString_dtor();       // destructor
-
-    const char* m_data;
-};
-
 // src: symbol map (BSCRC32::GenerateCRC)
 namespace BSCRC32
 {
@@ -1768,6 +1751,13 @@ public:
 // src: PC_PDB_2019 (BGSLoadFormBuffer)
 class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
+};
+
+// src: RTTI (IPackageData)
+class IPackageData
+{
+public:
+    virtual ~IPackageData();
 };
 
 // stand-in: the base of IPackageDataAIWorldLocationHandle ahead of its IPackageData part
@@ -1870,13 +1860,13 @@ public:
     Entry* Find(const Key& key) const
     {
         uint32_t hash;
-        BSCRC32::GenerateCRC(hash, (uint64_t)key.m_data, 0);
+        BSCRC32::GenerateCRC(hash, (uint64_t)key.pData, 0);
         Entry* result = 0;
         if (m_entries) {
             Entry* entry = &m_entries[hash & (m_capacity - 1)];
             if (entry && entry->next) {
                 do {
-                    if (entry->key.m_data == key.m_data) {
+                    if (entry->key.pData == key.pData) {
                         result = entry;
                         break;
                     }
@@ -1977,13 +1967,6 @@ struct PathingStreamLoadGame
     BGSLoadGameBuffer* m_buffer;    // 08
 };
 
-// src: PC_PDB_2019 (AITimeStamp)
-struct AITimeStamp
-{
-    void LoadGame(BGSLoadGameBuffer* buffer);
-
-    float m_time;
-};
 
 // src: PC_PDB_2019 (IProcedureTreeExecState)
 class IProcedureTreeExecState

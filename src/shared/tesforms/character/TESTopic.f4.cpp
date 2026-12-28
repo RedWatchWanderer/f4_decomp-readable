@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/character/TESTopic in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSTArray.h"
 #include <string.h>
 #include "TESObjectREFR.h"
@@ -70,11 +71,6 @@ public:
     BGSDestructibleObjectForm();
     virtual ~BGSDestructibleObjectForm();
     void* data;
-};
-// The keyword lookups of a form.  src: PC_PDB_2019 (class name)
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 // A form with keywords.  src: PC_PDB_2019 (class name)
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
@@ -838,15 +834,10 @@ bool Object::TESTopic_SetFormEditorID(const char* text)
 
 // @f4 0x14061ad70
 namespace ns_TESTopic_InitSDM {
-class BSFixedString;
 class BSString;
 class MemoryManager;
 class TESTopic;
 int FormatBSString(BSString *, char const *, ...);
-class BSFixedString {
-public:
-    char const * QString() const;
-};
 class MemoryManager {
     friend class TESTopic;
 public:

@@ -5,6 +5,11 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiMatrix3.h"
+#include "BaseFormComponent.h"
+#include "NiBound.h"
 #include "Setting.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -1010,11 +1015,6 @@ struct PtrHolder {
     PtrHolder(NavMesh* p);
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 extern "C" void TESObjectCELL_CellRefLockEnter(void* self);
 extern "C" uint32_t NavMeshArray_AddNavMesh(void* self, PtrHolder* h, bool flag);
@@ -1473,13 +1473,6 @@ public:
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-    long uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -3185,15 +3178,6 @@ public:
 };
 
 
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock, f4decomp_symbols.json
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // Locks a BSReadWriteLock for reading.  src: PC_PDB_2019 (BSAutoLockReadLockPolicy)
 template <class T>
@@ -4462,17 +4446,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -4650,12 +4624,6 @@ public:
 
 extern DynamicNavmesh* BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;   // DynamicNavmesh::pinstanceS
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 extern BSReadWriteLock NavMeshArray_ArrayAccessLock;   // the lock taken around navmesh array walks
 
@@ -5445,10 +5413,6 @@ private:
     uint32_t previous;
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 class TESForm : public BaseFormComponent {
@@ -5510,15 +5474,6 @@ private:
     T* ptr;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -6166,12 +6121,6 @@ public:
     bool RemoveExtra(unsigned char aType);
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 class ExtraDataList
 {
@@ -6923,15 +6872,6 @@ public:
 
 extern NiNode* Main_spWorldRoot;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 extern BSReadWriteLock NavMeshArray_ArrayAccessLock;
 
@@ -7126,10 +7066,6 @@ public:
     unsigned __int64 (*size)(BSFile *);
   } *methods;
   unsigned __int64 position;
-};
-class NiMatrix3 {
-public:
-  __declspec(align(16)) float entry[3][4];
 };
 class TESObjectCELL : public TESForm {
 public:
@@ -7599,10 +7535,6 @@ NiNode* LocalTESObjectCELL::TESObjectCELL_CombinedObjectNode() const {
 
 // @f4 0x1403bfdd0
 namespace ns_TESObjectCELL_CullNonMarkerNodeMarkers {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 class TESForm : public BaseFormComponent {
@@ -8368,21 +8300,6 @@ inline long AtomicDecrement(volatile long* v)
     return count;
 }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (AtomicDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -13358,10 +13275,6 @@ class NiUpdateData;
 class PerformOpFunc;
 class NiAVObject;
 class NiCamera;
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 class BSShaderProperty {
   public:
     char propertyData[0x30];
@@ -13614,14 +13527,6 @@ namespace ns_TESObjectCELL_ForEachCombinedRef_lambda_30bdec80 {
 // src: PC_PDB_2019 0x1403cf570
 // TESObjectCELL::ForEachCombinedRef<lambda> (lambda template -> FUN_ name, functor struct).
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -13775,14 +13680,6 @@ namespace ns_TESObjectCELL_ForEachCombinedRef_lambda_b622a7c2 {
 // src: PC_PDB_2019 0x1403cf660
 // TESObjectCELL::ForEachCombinedRef<lambda> (lambda template -> FUN_ name, functor struct).
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -14130,15 +14027,6 @@ int TESObjectCELL_ForEachReference_lambda_e34f493e(LockedContainer* container, v
 
 // @f4 0x1403d05e0
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_d3d174a3 {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t threadID;      // 00
-    volatile int32_t lockCount; // 04
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -14227,22 +14115,6 @@ struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
     void Deallocate(void* block) const;
 };
 
-// The base of Gamebryo's reference-counted objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A pointer that holds a reference to a Gamebryo object.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -14463,23 +14335,6 @@ void BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_Clear(BSTObj
 
 // @f4 0x1403de4c0
 namespace ns_NiTArray_SetSize_NiAVObject_NiTNewInterface {
-// The base of Gamebryo's reference-counted objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class NiAVObject : public NiRefObject {

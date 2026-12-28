@@ -3,6 +3,11 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "AITimer.h"
+#include "BSSoundHandle.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -6051,14 +6056,6 @@ private:
 };
 
 class BSHandleRefObject : public BSIntrusiveRefCounted {};
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 // src: modding community
 class TESObjectREFR :
@@ -6086,14 +6083,6 @@ public:
     void* referenceAnimation;
 };
 
-// src: RTTI
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-    void* deferredEffects;
-    unsigned char flags;
-};
 
 // src: RTTI
 class ActorState {
@@ -10908,12 +10897,6 @@ struct BGSEquipIndex
     uint32_t uiIndex;
 };
 
-struct BSSoundHandle
-{
-    uint32_t iSoundID;
-    bool bAssumeSuccess;
-    uint8_t eState;
-};
 
 struct EquippedWeaponData
 {
@@ -12889,13 +12872,6 @@ extern "C" void AIProcess_ClearNodes(Cls* self)
 namespace ns_AIProcess_LoadCharController {
 // src: PC_PDB_2019 0x140e7a360  AIProcess::LoadCharController (Game/AI/AIProcess_MiddleHigh.cpp)
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
-};
 class CCVec4 {  // src: reasoned (stand-in for hkVector4f)
 public:
     __m128 m_quad;
@@ -13846,15 +13822,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -15320,14 +15288,6 @@ struct MiddleHighProcessData
     ObjectRefHandle hCurrentFurniture;
 };
 
-// src: PC_PDB_2019, Actor base names and positions.
-class MagicTarget
-{
-protected:
-    virtual ~MagicTarget();
-    uint64_t : 64;
-    uint64_t : 64;
-};
 
 class ActorState
 {
@@ -15625,7 +15585,6 @@ public:
 };
 
 struct ActorPackage { unsigned char unused000[0x30]; };
-struct AITimer { unsigned char unused000[8]; };
 
 class AIProcess
 {

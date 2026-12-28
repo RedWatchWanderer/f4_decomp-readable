@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nimain/NiAVObject in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -1092,11 +1093,6 @@ struct NiTransform
     float scale;
 };
 
-struct NiBound
-{
-    float center[3];
-    float radius;
-};
 
 struct NiAVObject
 {
@@ -1191,18 +1187,6 @@ public:
     uint32_t flags;
 };
 
-class NiBound
-{
-public:
-    void SetCenterAndRadius(const NiPoint3& newCenter, float newRadius)
-    {
-        center = newCenter;
-        radius = newRadius;
-    }
-
-    NiPoint3 center;
-    float radius;
-};
 
 class NiAlphaProperty;
 class PerformOpFunc;

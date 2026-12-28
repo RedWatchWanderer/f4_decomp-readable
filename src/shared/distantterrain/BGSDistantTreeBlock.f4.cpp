@@ -1,6 +1,7 @@
 // Functions of shared/distantterrain/BGSDistantTreeBlock in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -473,11 +474,6 @@ struct NiTransform
     float scale;
 };
 
-struct NiBound
-{
-    NiPoint3 center;
-    float radius;
-};
 
 // src: reasoned from the scene update calls and their initialization
 class NiUpdateData

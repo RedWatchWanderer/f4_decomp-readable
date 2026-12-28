@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "Setting.h"
 
 // The memory contexts the game files allocations under; their names are not known here.
@@ -62,14 +63,6 @@ public:
 // The point (1, 0, 0) in .data; likely the unit X axis constant (guess).
 extern const NiPoint3 NiPoint3_UNIT_X;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf(); // inferred name
-
-    long uiRefCount;
-};
 
 class NiNode;
 class NiRTTI;

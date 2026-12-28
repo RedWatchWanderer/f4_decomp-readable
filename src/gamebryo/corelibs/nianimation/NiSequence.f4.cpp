@@ -352,23 +352,6 @@ void NiSequence::CreateFromKFFile(const NiStream& kStream, unsigned int uiIndex,
 
 // @f4 0x141c460e0
 namespace ns_NiTArray_SetSize_NiTransformController {
-// The base of Gamebryo's reference-counted objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class NiTransformController : public NiRefObject {

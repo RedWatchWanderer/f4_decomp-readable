@@ -2,6 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include <stdint.h>
 #include "ActorState.h"
 #include <intrin.h>
@@ -903,9 +904,6 @@ static inline CombatController *GetCombatController() {
   return CombatBehaviorController_pCurrentThread->pController->pCombatController;
 }
 
-struct AITimer {
-  float fStartTime, fTargetTime;
-};
 class CombatAimController : public NiRefObject {
 public:
   CombatController *pCombatController;
@@ -11623,12 +11621,6 @@ struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
-class NiRefObject {
-public:
-    NiRefObject() : m_uiRefCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
-    virtual ~NiRefObject();
-    volatile long m_uiRefCount;
-};
 
 class CombatPath : public NiRefObject {
 public:

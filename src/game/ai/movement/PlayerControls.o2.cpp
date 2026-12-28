@@ -1,6 +1,7 @@
 // Functions of game/ai/movement/PlayerControls in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -43,9 +44,6 @@ extern PlayerControls *BSTSingletonSDMBase_pinstanceS_PlayerControls;
 template <class T> struct BSTSingletonSDM {
   char cPadding;
   BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_PlayerControls = static_cast<T *>(this); }
-};
-struct NiPoint2 {
-  float x, y;
 };
 namespace BSSpring {
 template <class T> struct SpringState {

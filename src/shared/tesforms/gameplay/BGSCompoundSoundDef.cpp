@@ -21,6 +21,7 @@
 #include "shared/ScatterGrowSlot.h"
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableCounts.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402cdff0
 namespace ns_BGSCompoundSoundDef_ctor {
@@ -867,10 +868,6 @@ extern unsigned BSFixedString_QEmptyString_local_static_guard;
 extern const unsigned char str_empty[];
 extern unsigned char atexit_BSFixedString_QEmptyString_empty[];
 extern const float real_3f800000;
-
-struct BSFixedString {
-    const char* text;
-};
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
 

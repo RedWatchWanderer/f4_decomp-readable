@@ -1,5 +1,11 @@
 // Functions of game/ai/combat/CombatAIFormulas_Ranged in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
+#include "AITimeStamp.h"
 #include "Setting.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -464,11 +470,6 @@ class BSPointerHandle : public Handle
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
@@ -501,8 +502,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 // Layout not modelled (48 bytes).
 struct OBJ_REFR
@@ -530,13 +529,6 @@ public:
     uint32_t uiUnknown10C;              // meaning unknown
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 class ActorState
 {
 public:
@@ -559,7 +551,6 @@ template <class T, class Owner> struct NiTFlags
 {
     T flags;   // name is a guess
 };
-struct AITimeStamp { float fTimeStamp; };
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState,
     public BSTEventSink<BSMovementDataChangedEvent>, public BSTEventSink<BSTransformDeltaEvent>,
@@ -1228,12 +1219,6 @@ class TESObjectREFR : public TESForm {
     uint64_t : 64; uint64_t : 64;
 };
 
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-    uint64_t : 64;
-    uint64_t : 64;
-};
 
 // src: PC_PDB_2019 (ActorState base extent)
 class ActorState {
@@ -1317,9 +1302,6 @@ public:
 };
 
 // src: RTTI (intrusive reference count and instance data types)
-struct BSIntrusiveRefCounted {
-    unsigned int refCount;
-};
 
 class TBO_InstanceData : public BSIntrusiveRefCounted {
 public:

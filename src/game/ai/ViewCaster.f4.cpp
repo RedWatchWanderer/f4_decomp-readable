@@ -1,5 +1,6 @@
 // Functions of game/ai/ViewCaster in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -17,16 +18,6 @@ namespace ns_ViewCasterBase_GetViewCasterData {
 // ViewCasterData ViewCasterBase::GetViewCasterData() const: copies the view caster's current data under its
 // read lock.
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 // Read-lock scope guard.  Reasoned name.
 struct BSReadLockGuard

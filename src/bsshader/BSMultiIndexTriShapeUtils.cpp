@@ -2,6 +2,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "BSTArray.h"
@@ -19,11 +20,6 @@ namespace ns_BSMultiIndexTriShapeUtils_ProcessMultiIndexProjection {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class __declspec(align(16)) NiMatrix3
-{
-public:
-    __m128 m_pEntry[3];
-};
 
 class NiTransform
 {

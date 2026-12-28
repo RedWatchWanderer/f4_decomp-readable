@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorMagic in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -20,6 +21,7 @@
 #include "shared/MatchContext.h"
 #include "shared/Member8_Object.h"
 #include "shared/PointerList.h"
+#include "BSFixedString.h"
 
 // @f4 0x14115e6c0
 namespace ns_CombatBehaviorMagic_lambda_3763db3e_ctor {
@@ -1115,11 +1117,6 @@ struct CombatBehaviorContextMagic
     NiPointer<void> spAimController;                  // 0x18
 };
 
-struct AITimer   // src: PDB 1.10.155
-{
-    float fStartTime;
-    float fTargetTime;
-};
 
 // src: PC_PDB_2019 0x14115fb80
 struct CombatBehaviorCastImmediateSpell
@@ -1348,12 +1345,6 @@ namespace ns_CombatBehaviorCastConcentrationSpell_Update {
 struct CombatController;
 struct CombatProjectileAimController;
 
-// src: PDB 1.10.155
-struct AITimer
-{
-    float fStartTime;   // 0x00
-    float fTargetTime;  // 0x04
-};
 
 // src: PDB 1.10.155
 template <class T>
@@ -2220,11 +2211,6 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextMagic(void* result, 
 
 // @f4 0x141161b20
 namespace ns_CombatBehaviorTree_AddValueNodeT_unsigned_int_MagicSystem_CastingType {
-// BSFixedString // src: PDB 1.10.155
-struct BSFixedString {
-    char* pData;
-};
-
 // CombatBehaviorTreeNode base (8 bytes: vftable pointer) // src: PDB 1.10.155
 // The allocated block is 0x38 bytes: node at offset 0, then a second struct at offset 0x8
 // with vtable slot at +0x28 (offset 0x28 from node base = offset 0x20 from second struct)

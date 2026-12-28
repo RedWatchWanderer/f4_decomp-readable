@@ -234,16 +234,6 @@ void UI::PreShutdown_ForceCloseAllMenus() {
 
 // @f4 0x142042340
 namespace ns_UI_GetTopMenu {
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -402,16 +392,6 @@ public:
 };
 namespace BSCRC32 { void GenerateCRC(unsigned& aiCRC, unsigned __int64 aiValue, unsigned aiSeed); }
 namespace InterfaceStrings { const BSFixedString& QTopMenu(); }
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-    unsigned uiWriterThread;
-    unsigned uiLock;
-};
 class BSAutoReadLock
 {
 public:
@@ -1168,10 +1148,6 @@ void UI::ProcessMessages() // src: PC_PDB_2019 0x142042430
 namespace ns_UI_AdvanceMenus {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSFixedString {
-    const void* pData;
-};
-
 namespace InterfaceStrings { const BSFixedString& QPauseMenu(); }
 
 namespace Scaleform {
@@ -1495,15 +1471,6 @@ private:
     uint32_t previous;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-private:
-    unsigned int writerThread;
-    unsigned int lockState;
-};
 
 extern BSReadWriteLock MenuMapRWLock;
 
@@ -1755,16 +1722,6 @@ void UI::DisplayLoadingText(const char* apFormat, ...)
 
 // @f4 0x1420447e0
 namespace ns_UI_OnMenuStackChanged {
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -2099,11 +2056,6 @@ public:
     iterator rend() { return iterator(size == 0 ? 0 : static_cast<T*>(data) - 1); }
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 extern BSReadWriteLock MenuStackRWLock;   // MenuStackRWLock
 extern BSSpinLock GFxStateChangeLock;        // GFxStateChangeLock
@@ -2205,14 +2157,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& aruiCRC, unsigned __int64 auiData, uint32_t auiSeed);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 class BSAutoReadLock {
 public:
@@ -2482,16 +2426,6 @@ void UI::RemoveMoviesQueuedForRemoval()
 
 // @f4 0x142045010
 namespace ns_UI_GetMenuOpen_BSTArrayIterator {
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -2931,15 +2865,6 @@ template void BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator>::ConstructI
 
 // @f4 0x142045cc0
 namespace ns_UI_EnumerateMenuStack_lambda_608bdc14 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();   // 0x141b10930
-    void UnlockRead();    // 0x141b10bf0
-
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 class BSAutoReadLock
 {
@@ -3155,16 +3080,6 @@ public:
     iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(data) + size); }
 };
 
-// BSReadWriteLock.h layout, plus its members LockForRead 0x141b10930 / UnlockRead 0x141b10bf0 (the shared header is flag-only and declares no members yet)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4 (volatile in the PDB; left out as in the shared header)
-};
 
 class BSAutoReadLock   // src: reasoned (scoped read lock: LockForRead in the constructor, null-tested UnlockRead at the end)
 {

@@ -1,5 +1,9 @@
 // Functions of shared/tempeffects/BSTempEffectParticle in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiRefObject.h"
+#include "BSSoundHandle.h"
+#include "NiTransform.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 
@@ -88,19 +92,6 @@ class BSTempEffect {
 public:
   virtual ~BSTempEffect();
   char effectState[40];
-};
-struct __declspec(align(16)) NiMatrix3 {
-  float m_pEntry[3][4];
-};
-struct NiTransform {
-  NiMatrix3 rotation;
-  NiPoint3 translation;
-  float scale;
-};
-struct BSSoundHandle {
-  unsigned soundID;
-  bool assumeSuccess;
-  char state;
 };
 class BGSImpactData;
 class BGSDecalEmitter;
@@ -304,18 +295,6 @@ void LocalBSResource::BSResource_Replicate_NiPointer(RHandle& arDest, const RHan
 
 // @f4 0x1407368e0
 namespace ns_BGSParticleObjectCloneTask_dtor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-
-    void DecRefCount() {
-        uint32_t newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-};
 
 class NiNode;
 class NiAVObject : public NiRefObject {};

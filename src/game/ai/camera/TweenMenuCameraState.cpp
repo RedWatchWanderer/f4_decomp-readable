@@ -1,15 +1,12 @@
 // Functions of game/ai/camera/TweenMenuCameraState in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "shared/TESCamera.h"
 
 // @f4 0x141255cf0
 namespace ns_TweenMenuCameraState_ctor {
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 struct NiQuaternion {
     float w;

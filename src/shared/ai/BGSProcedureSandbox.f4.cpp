@@ -1,5 +1,7 @@
 // Functions of shared/ai/BGSProcedureSandbox in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "BSPathingLocation.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -1560,14 +1562,6 @@ public:
   virtual void Slot11(); virtual void Slot12();
   virtual bool GetPathingShouldOrientAtEnd() const;
 };
-struct BSPathingLocation {
-  NiPoint3 Location;
-  const void *pNavMesh;
-  const void *pNavMeshes;
-  void *spCell;
-  unsigned short usTriangle;
-  unsigned char uiFlags, uiClientData;
-};
 struct BSPathingGoal {
   NiPoint3 TargetPoint;
   float fTargetAngleTolerance;
@@ -1978,15 +1972,6 @@ public:
     uint8_t padE0[0x110 - 0xe0];
 };
 
-// src: RTTI (MagicTarget, the base sub-object of Actor at 110)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;
-    uint64_t uiUnknown10;
-};
 
 // src: PC_PDB_2019 (FLY_STATE)
 enum FLY_STATE

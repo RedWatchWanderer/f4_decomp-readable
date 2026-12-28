@@ -1,5 +1,6 @@
 // Functions of game/savegame/BGSSaveLoadGlobalData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "TESObjectREFR.h"
 #include "NiPoint3.h"
 #include <stdlib.h>
@@ -2099,10 +2100,6 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType_RevertGlobalsFunctor<Rever
 // @f4 0x140ce7370
 namespace ns_TESDataHandler_ForEachFormOfType_SaveGlobalsFunctor {
 class TESFile;
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 struct TESFileContainer {
     TESFile** files;
 };

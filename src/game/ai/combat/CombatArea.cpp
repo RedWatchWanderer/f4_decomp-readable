@@ -1,5 +1,8 @@
 // Functions of game/ai/combat/CombatArea in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimer.h"
+#include "NiPoint2.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <cstdint>
@@ -429,12 +432,6 @@ public:
     float SqrLength() const { return x * x + y * y + z * z; }
 };
 
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 class TESForm;
 class CombatController;
@@ -442,11 +439,6 @@ class BSPathingLocation;
 class BGSWorldLocation;
 class BGSSaveGameBuffer;
 
-class AITimer
-{
-public:
-    float fStartTime, fDuration;  // names inferred
-};
 
 namespace CombatMathUtilities
 {
@@ -1555,11 +1547,6 @@ struct HoldArea // src: PDB 1.10.155
     char padB4[4];
 };
 
-struct AITimer // src: PDB 1.10.155
-{
-    float fStartTime;
-    float fTargetTime;
-};
 
 class CombatAreaHoldPosition : public CombatAreaShape // src: PDB 1.10.155
 {
@@ -2620,16 +2607,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock

@@ -1,5 +1,6 @@
 // Functions of bsmain/BSCullingProcess in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint3.h"
 
 // @f4 0x141ccdac0
 namespace ns_BSCullingGroup_ProcessNodeCuller {
@@ -159,15 +160,6 @@ void BSCullingGroup::ProcessNodeCuller(BSCuller& arNodeCuller, CullingJob::SubGr
 
 // @f4 0x141cce7a0
 namespace ns_BSCullingProcess_TestBaseVisibility_NiBound {
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
-};
 
 class NiPlane
 {

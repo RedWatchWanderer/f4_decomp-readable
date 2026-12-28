@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "Setting.h"
@@ -1631,18 +1632,6 @@ class TBO_InstanceData;
 class TESContainer;
 class HandleManager;
 
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3& operator=(const NiPoint3& point)
-    {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-};
 
 class __declspec(align(16)) NiMatrix3 {
     struct Row {
@@ -2335,14 +2324,6 @@ ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(NEW_REFR_DATA& data)
 
 // @f4 0x140114e60
 namespace ns_TESDataHandler_CreateProjectileAtLocation {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& p) {
-        x = p.x; y = p.y; z = p.z;
-        return *this;
-    }
-};
 class TESBoundObject {
 public:
     char formData[0x1a];
@@ -2571,12 +2552,6 @@ public:
   BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
   int SPrintF(const char *, ...);
   const char *c_str() const { return pString ? pString : ""; }
-};
-
-class BSFixedString {
-public:
-  const char *QString() const;
-  void *data;
 };
 
 struct FixedStringArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -4663,14 +4638,6 @@ public:
     BSContainer::ForEachResult ForEach(TFunctor& arFunctor) const;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
-};
 
 // Holds a lock for reading for its scope.
 class BSAutoReadLock {

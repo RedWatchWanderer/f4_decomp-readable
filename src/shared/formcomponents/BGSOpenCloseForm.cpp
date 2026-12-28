@@ -1,5 +1,8 @@
 // Functions of shared/formcomponents/BGSOpenCloseForm in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -822,14 +825,6 @@ public:
         return *this;
     }
 };
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& rhs) {
-        x = rhs.x; y = rhs.y; z = rhs.z;
-        return *this;
-    }
-};
 class __declspec(align(16)) NiTransform {
 public:
     NiPoint4 m_Rotate[3];
@@ -1212,15 +1207,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
@@ -2294,10 +2281,6 @@ void BSTScatterTableHeapAllocator_Deallocate_TESObjectREFR_bool(void*, void* blo
 
 // @f4 0x140144e00
 namespace ns_DequeueStateChange {
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lock;
-};
 
 extern BSReadWriteLock QueuedStateLock;
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -2782,14 +2765,6 @@ void* BSTScatterTableEntry_QValue_BGSOpenCloseForm(UnkObject* self) {
 namespace ns_QueueStateChange {
 class TESObjectREFR;
 
-struct BSReadWriteLock
-{
-    uint32_t uiThreadID;
-    uint32_t uiLockCount;
-
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 namespace BSCRC32
 {

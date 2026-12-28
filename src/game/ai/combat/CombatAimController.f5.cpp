@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -279,11 +280,6 @@ class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
 
-class AITimer
-{
-public:
-    float fStartTime, fDuration;  // names inferred
-};
 
 class CombatEventSource
 {
@@ -551,22 +547,7 @@ public:
     Actor* pActor;
 };
 
-// src: PDB 1.10.155 (class, members, IsSet from its PDB prototype, the size, 0x4)
-class AITimeStamp
-{
-public:
-    bool IsSet() const { return fTimeStamp > -FLT_MAX; }
 
-    float fTimeStamp;
-};
-
-// src: PDB 1.10.155 (class, members, the size, 0x8)
-class AITimer
-{
-public:
-    float fStartTime;
-    float fTargetTime;
-};
 
 // src: PDB 1.10.155 (class template, member, Set with its parameters, the size, 0x4)
 template <class T>

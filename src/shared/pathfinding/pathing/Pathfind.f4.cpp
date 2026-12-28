@@ -2675,15 +2675,6 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
 
 // @f4 0x140771420
 namespace ns_NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSScrapArrayAllocator {
-// The engine's reader/writer lock.  src: f4decomp_symbols.json (BSReadWriteLock::LockForRead, UnlockRead)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 // NavMeshArray::ArrayAccessLock.  src: PC_PDB_2019 (NavMeshArray static member)
 extern BSReadWriteLock NavMeshArray_ArrayAccessLock;
@@ -2852,15 +2843,6 @@ void NavMeshArray::ForEachNonDeleted(Unknown_Fetch& arFunctor)
 
 // @f4 0x140771570
 namespace ns_NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSTArrayHeapAllocator {
-// The engine's reader/writer lock.  src: f4decomp_symbols.json (BSReadWriteLock::LockForRead, UnlockRead)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 // NavMeshArray::ArrayAccessLock.  src: PC_PDB_2019 (NavMeshArray static member)
 extern BSReadWriteLock NavMeshArray_ArrayAccessLock;

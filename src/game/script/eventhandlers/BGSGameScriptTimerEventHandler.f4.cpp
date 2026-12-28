@@ -1,5 +1,6 @@
 // Functions of game/script/eventhandlers/BGSGameScriptTimerEventHandler in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <windows.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -10,10 +11,6 @@
 namespace ns_GameScript_TimerEventHandler_LoadGame {
 extern __declspec(thread) unsigned int etMemContextS;
 
-class BSIntrusiveRefCounted {
-public:
-    volatile uint32_t uiRefCount;
-};
 
 class BSStorage : public BSIntrusiveRefCounted {
 public:

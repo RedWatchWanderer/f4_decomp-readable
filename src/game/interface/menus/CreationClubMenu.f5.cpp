@@ -1095,13 +1095,6 @@ public:
 
 using Scaleform::GFx::Value;
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 class BSAutoWriteLock {
 public:

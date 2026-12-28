@@ -155,12 +155,6 @@ public:
     unsigned char unknown008[0x8];
 };
 
-class BSFixedString
-{
-public:
-    const char* _data;
-};
-
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
 class NiStream
@@ -801,16 +795,6 @@ extern "C" NiExtraData_141b970b0* NiExtraData_scalar_deleting_dtor(NiExtraData_1
 
 // @f4 0x141b97130
 namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class NiExtraData : public NiRefObject {
@@ -868,24 +852,6 @@ void NiPointerNiExtraDataArray::MoveItems(uint32_t destIndex, uint32_t srcIndex,
 
 // @f4 0x141b971e0
 namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

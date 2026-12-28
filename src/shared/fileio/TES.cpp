@@ -1,5 +1,6 @@
 // Functions of shared/fileio/TES in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "NiPoint3.h"
 #include <stdlib.h>
 #include <intrin.h>
@@ -1478,11 +1479,6 @@ public:
     virtual ~BSTEventSink();
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -3664,11 +3660,6 @@ class NiPointer {
     T* pointer;
 };
 
-// src: PC_PDB_2019 (form component names and world-space base classes)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent {
     struct SourceFiles;

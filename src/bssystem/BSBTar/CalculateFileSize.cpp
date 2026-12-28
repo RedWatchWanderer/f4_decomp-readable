@@ -1,12 +1,7 @@
 #include "f4_common.h"
+#include "BSFixedString.h"
 
-class BSFixedString;
 int64_t CalculateFileSize(uint8_t *a1);
-class BSFixedString {
-public:
-    char const * QString() const;
-    unsigned int QLength() const;
-};
 
 uint8_t BSSystemFile_ctor_char(uint8_t *, char *, uint32_t, uint32_t, bool, uint64_t, bool);
 void BSSystemFile_dtor(uint8_t *);

@@ -2,6 +2,8 @@
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSPathingLocation.h"
+#include "BSSoundHandle.h"
 #include <intrin.h>
 #include <type_traits>
 #include "MemoryManager.h"
@@ -2976,11 +2978,6 @@ void InitPipboyReceiver()
 namespace ns_RadioPathSearch {
 class TESObjectREFR;
 
-class BSPathingLocation
-{
- public:
-    unsigned char data[48];
-};
 
 class BSPathingLockData;
 
@@ -11316,11 +11313,6 @@ extern "C" void StaticObjectCache_RepeaterData_16_dtor(void* self)
 
 // @f4 0x140ccf3a0
 namespace ns_StaticObjectCache_SceneChannel_32_dtor {
-// Stand-ins for the game types used by this destructor.
-struct BSSoundHandle {
-    uint32_t soundId;
-    uint32_t reserved;
-};
 
 struct SoundPair {
     BSSoundHandle first;

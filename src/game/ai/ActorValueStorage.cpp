@@ -1,5 +1,6 @@
 // Functions of game/ai/ActorValueStorage in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -501,13 +502,6 @@ Modifiers const* ActorValueStorage::GetModifiers(ActorValueInfo const& arInfo) c
 
 // @f4 0x140e260a0
 namespace ns_ActorValueStorage_DeleteModifiers {
-// src: modding community (lock type)
-struct BSReadWriteLock {
-    __declspec(nothrow) void UnlockWrite();
-
-    uint32_t owningThread;
-    uint32_t lockState;
-};
 
 __declspec(nothrow) void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -665,14 +659,6 @@ extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void LoadActorValueData_float(void* context, void* object);
 extern "C" void LoadActorValueData_Modifiers(void* context, void* array);
 
-// The engine's read/write lock.  src: modding community
-struct BSReadWriteLock
-{
-    uint32_t m_uOwningThread;  // 0x00
-    uint32_t m_uLockCount;     // 0x04
-
-    void UnlockWrite();
-};
 
 // The object the write session touches.  src: reasoned name
 struct CacheObject
@@ -735,10 +721,6 @@ void ActorValueStorage_Revert(void)
 
 // @f4 0x140e26450
 namespace ns_ActorValueStorage_CopyFrom {
-// The write lock held while the two arrays are replaced.
-struct BSReadWriteLock {
-    void UnlockWrite();
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);   // acquire write lock
 void ActorValueStorage_ClearData(void* target);            // release the target's arrays

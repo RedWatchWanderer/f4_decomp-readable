@@ -5808,11 +5808,6 @@ void QuickSort_BSFixedString_lambda_02c80cdd_BSScrapArrayAllocator(SortList* lis
 
 // @f4 0x1427a31b0
 namespace ns_BSTBTreePolicy_RemoveEntry_BSFixedString_BSTScrapSet {
-class BSFixedString {
-public:
-	void* pData;
-};
-
 template <class T>
 class BSTScrapSet {
 public:
@@ -14211,11 +14206,6 @@ void BSTBTreePolicy_RemoveEntryFromNonLeaf_BSFixedString_BSTScrapSet(SearchTree*
 // @f4 0x1427aadd0
 namespace ns_BSTBTreePolicy_RemoveImpl_BSFixedString_BSTScrapSet {
 namespace BSStringPool { struct Entry; }
-
-class BSFixedString {
-public:
-    BSStringPool::Entry* pData;
-};
 
 template <class T> class BSTScrapSet { public: struct Entry; };
 

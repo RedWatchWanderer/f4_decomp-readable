@@ -1,3 +1,5 @@
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 
 class TESBoundObject : public TESForm {};
@@ -19,12 +21,6 @@ public:
   bool HasChange(unsigned bit) const { return ((iChangeFlags >> bit) & 1) != 0; }
 };
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {};
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  unsigned int state[2];
-};
 struct ReadGuard {
   BSReadWriteLock *lock;
   ReadGuard(BSReadWriteLock &l) : lock(&l) { lock->LockForRead(); }
@@ -32,10 +28,6 @@ struct ReadGuard {
     if (lock)
       lock->UnlockRead();
   }
-};
-class BSExtraData {
-public:
-  char header[0x18];
 };
 class ExtraReferenceHandles : public BSExtraData {
 public:

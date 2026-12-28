@@ -6,6 +6,10 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "BSExtraData.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiPoint2.h"
 #include <stdint.h>
 #include <string.h>
 #include <math.h>
@@ -129,14 +133,6 @@ namespace ns_Actor_InitLightingPropertyPtr {
 class NiNode;
 class BSLightingShaderProperty;
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-private:
-    const char* entry;
-};
-
 class NiAVObject {
 public:
     virtual ~NiAVObject();
@@ -244,14 +240,6 @@ namespace ns_Actor_SetHeading_float {
 // controller is not already running an animation on the actor. The requested
 // angle is wrapped into one full turn before it is handed to the reference.
 
-
-// A game string handle: points at interned text.
-class BSFixedString
-{
-public:
-    const char* m_pData;    // 0x00
-};
-
 // A node of the animation graph.
 class AnimNode
 {
@@ -303,14 +291,6 @@ public:
     char m_kReference[0x108];       // 0x08
 };
 
-// The target of the magic effects of a reference.
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    char m_kMagicTarget[0x10];      // 0x08
-};
 
 // A set of flags held in one word, read one bit at a time.
 class ActorFlags
@@ -460,14 +440,6 @@ public:
     float m_pt[4];
 };
 
-// src: PDB 1.10.155 (member, ToEulerAnglesZXY and its parameters)
-class NiMatrix3
-{
-public:
-    bool ToEulerAnglesZXY(float& rfZAngle, float& rfXAngle, float& rfYAngle) const;
-
-    NiPoint4 m_pEntry[3];
-};
 
 // src: PDB 1.10.155 (members)
 class NiTransform
@@ -2028,9 +2000,6 @@ template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 typedef BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionRanks;
 class ExtraDataList;
-class BSExtraData {
-  char linksAndFlags[24];
-};
 class ExtraFactionChanges : public BSExtraData {
 public:
   bool bRemoveCrimeFaction;
@@ -3195,7 +3164,6 @@ bool Actor::ShouldTalkTo(TESObjectREFR* target)
 namespace ns_Actor_GetEyeHeading {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (NiAVObject: only the world transform this function reads is known)
 // src: PC_PDB_2019 (TESRace: only the head-forward axis word this function reads is known)
 class TESRace
 {
@@ -3514,11 +3482,6 @@ struct NiBound {
     float radius;
 };
 
-struct __declspec(align(16)) NiTransform {
-    float rotation[3][4];
-    NiPoint3 translation;
-    float scale;
-};
 
 class NiAVObject : public NiObjectNET {
     NiNode* parent;
@@ -6425,13 +6388,6 @@ public:
   char loadedState[0x110 - 0xe8];
   float GetScale() const;
 };
-class MagicTarget {
-public:
-  virtual ~MagicTarget();
-  struct SpellDispelData;
-  SpellDispelData *pPostUpdateDispelList;
-  unsigned char ucFlags;
-};
 struct BSPathingLocation;
 class IMovementState {
 public:
@@ -6485,10 +6441,6 @@ public:
 protected:
   virtual bool
   InitializeAnimationGraphVariables(const GraphPtr &aspAnimGraph) const;
-};
-class NiPoint2 {
-public:
-  float x, y;
 };
 class TESNPC {
 public:
@@ -6745,11 +6697,6 @@ public:
   };
   NiAVObject* Get3D() { return (*reinterpret_cast<Methods**>(this))->Get3D(this); }
 };
-class MagicTarget {
-  public:
-  virtual ~MagicTarget();
-  char magicData[0x18 - 8];
-};
 class ActorState {
   public:
   virtual ~ActorState();
@@ -6888,10 +6835,6 @@ BSEventNotifyControl Actor::ProcessEvent(const bhkCharacterMoveFinishEvent& arEv
 
 // @f4 0x140dc25b0
 namespace ns_Actor_AdjustSpeedToSyncToFurnitureEntry {
-class BSIntrusiveRefCounted {
-public:
-  unsigned uiRefCount;
-};
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {

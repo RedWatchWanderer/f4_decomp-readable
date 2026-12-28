@@ -1,6 +1,8 @@
 // Functions of game/script/bindings/BGSDebugBindings in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -32,10 +34,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-struct BSIntrusiveRefCounted
-{
-    volatile unsigned int uiRefCount;
-};
 
 class TESObjectCELL;
 
@@ -655,16 +653,6 @@ namespace BSScript
 class IVirtualMachine;
 }
 
-// A read/write lock.  src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
-};
 
 // Holds a lock for reading for its scope.
 class BSAutoReadLock
@@ -1419,15 +1407,6 @@ public:
     void ClearDetectionState();
 };
 
-// src: PDB 1.10.155 (LockForRead, UnlockRead; the size); a private stand-in until include/ has it
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint8_t unknown000[0x8];
-};
 
 // src: PDB 1.10.155 (Lock and Unlock): the read-lock policy of the shared BSAutoLock; the parameter name is ours
 template <class T>

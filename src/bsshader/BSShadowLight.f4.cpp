@@ -1,5 +1,7 @@
 // Functions of bsshader/BSShadowLight in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -58,7 +60,6 @@ public:
     void SetUseExistingVis(bool use) { bUseExistingVis = use; }
 };
 
-class NiBound { float center[3], radius; };
 class NiAVObject {
 public:
     char objectAndTransforms[0xb0];
@@ -141,22 +142,6 @@ void BSShadowLight::AccumulateShadowMap(ShadowMapData& aData, BSCullingGroup* ap
 
 // @f4 0x1428c9e00
 namespace ns_BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_Clear {
-// The engine's reference-counted base: a vtable, then the count (layout inferred from how this function uses it).
-class NiRefObject {
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void DecRefCount()
-	{
-		uint32_t uiNewRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-		if (uiNewRefCount == 0) {
-			DeleteThis();
-		}
-	}
-
-	uint32_t m_uiRefCount;
-};
 
 // A smart pointer that drops its reference when it goes away (layout inferred from how this function uses it).
 template <class T>
@@ -291,22 +276,6 @@ void BSTArray<BSShadowLight::ShadowMapData, BSTArrayHeapAllocator>::ConstructDef
 
 // @f4 0x1428ca090
 namespace ns_BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_SetSize {
-// The engine's reference-counted base (layout inferred from the matched Clear sibling).
-class NiRefObject {
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void DecRefCount()
-	{
-		uint32_t uiNewRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-		if (uiNewRefCount == 0) {
-			DeleteThis();
-		}
-	}
-
-	uint32_t m_uiRefCount;
-};
 
 template <class T>
 class NiPointer {

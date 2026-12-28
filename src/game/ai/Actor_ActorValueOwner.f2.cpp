@@ -1,5 +1,8 @@
 // Functions of game/ai/Actor_ActorValueOwner in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "BaseFormComponent.h"
 #include <math.h>
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -624,11 +627,6 @@ public:
     ActorValueInfo* pFATIGUE_AP_MAX;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFile;
 class TESFileContainer
@@ -664,11 +662,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -1357,11 +1350,6 @@ public:
     unsigned char cFormType;          // +1A
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFullName : public BaseFormComponent
 {
@@ -1490,11 +1478,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -1532,14 +1515,6 @@ public:
     uint64_t uiUnknown108;  // meaning unknown
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
 class ActorState
 {

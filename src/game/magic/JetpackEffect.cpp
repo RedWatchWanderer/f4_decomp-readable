@@ -1,5 +1,6 @@
 // Functions of game/magic/JetpackEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "NiPoint3.h"
@@ -299,12 +300,6 @@ namespace JetpackUtils {
 BGSAction* GetActionPostJetpack() throw();
 }
 
-class BSSoundHandle {
-public:
-    unsigned uiID;
-    bool bAssumeSuccess;
-    char eState;
-};
 extern bool BSSoundHandle_Stop(BSSoundHandle* self) throw();  // BSSoundHandle::Stop (not in the symbol map)
 extern BSSoundHandle BSSoundHandle_NullHandle;
 

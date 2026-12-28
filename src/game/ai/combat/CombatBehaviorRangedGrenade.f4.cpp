@@ -2,6 +2,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
@@ -586,13 +587,6 @@ enum COMBAT_STANCE : int;
 // The AI clock the timers are stamped from (a static member of AITimer; not in the shared symbol map).
 extern float AITimer_fTimer;
 
-// src: PC_PDB_2019 AITimer
-class AITimer
-{
-public:
-    float fStartTime;
-    float fTargetTime;
-};
 
 // src: PC_PDB_2019 AITimeStamp
 class AITimeStamp

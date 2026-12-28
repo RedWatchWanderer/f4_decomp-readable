@@ -13,6 +13,7 @@
 #include "shared/HashMap.h"
 #include "shared/MapEntry.h"
 #include "shared/ScatterTable.h"
+#include "BSFixedString.h"
 
 // @f4 0x142719c50
 namespace ns_BSScript_StructTypeInfo_dtor {
@@ -2301,10 +2302,6 @@ namespace ns_BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_Ad
 struct Variable {
     void* unk0;
     void* unk8;
-};
-
-struct BSFixedString {
-    void* ptr;
 };
 
 struct StructVar {

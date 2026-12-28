@@ -1,5 +1,6 @@
 // Functions of game/ai/animation/BSRagdollContactListenerModifierInterface in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include <emmintrin.h>
 #include "NiPoint3.h"
@@ -2157,21 +2158,6 @@ void BSTScatterTableBase_ForEachImpl_bhkPhysicsSystem(const PhysicsSystemTable* 
 
 // @f4 0x140f9d940
 namespace ns_BSTScatterTableKernel_GetAt_bhkPhysicsSystem_BSTSetKeyValuePolicy {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 class bhkPhysicsSystem : public NiObject {};
 

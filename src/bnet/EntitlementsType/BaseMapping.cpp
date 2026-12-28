@@ -285,6 +285,7 @@ extern "C" void bnet_impl_detail_FixedString_Append_50_0(void*, const char*, uns
 extern "C" void bnet_impl_detail_FixedString_Append_40_uint64(void*, const char*, unsigned __int64) throw(...);
 extern "C" void bnet_impl_detail_FixedString_Append_33_uint64(void*, const char*, unsigned __int64) throw(...);
 extern "C" void bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(void*, const char*, unsigned __int64) throw(...);
+extern "C" void FUN_1426cef00(void*, const void*) throw(...);
 
 struct Entitlement
 {
@@ -437,7 +438,7 @@ struct Identifier
 struct Record
 {
     int field00;
-    int unk04;
+    int field04;
     Identifier id08;
     Entitlement entitlement68;
     DynStrB str538;
@@ -449,7 +450,7 @@ struct Record
     Record(Record& other);
 };
 
-// src: reasoned copy constructor matching bnet_EntitlementsType_BaseMapping_ctor_2 at 0x1426cec80
+// src: reasoned copy constructor matching FUN_1426cec80 at 0x1426cec80
 Record::Record(Record& other)
     : field00(other.field00),
       id08(other.id08),

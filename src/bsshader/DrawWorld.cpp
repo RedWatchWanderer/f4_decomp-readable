@@ -1,6 +1,7 @@
 // Functions of bsshader/DrawWorld in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include <intrin.h>
 #include "Setting.h"
 #include "NiPoint3.h"
@@ -101,22 +102,6 @@ void DrawWorld_InitShadowSceneNode(void* target)
 
 // @f4 0x14284d7d0
 namespace ns_DrawWorld_Shutdown {
-// src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 // src: PC_PDB_2019 (class name)
 template <class T>
@@ -579,11 +564,6 @@ namespace ns_DrawWorld_Add1stPersonGeomToCuller {
 class NiNode;
 class BSGeometry;
 class NiCamera;
-class NiBound {
-public:
-  NiPoint3 m_kCenter;
-  float m_fRadius;
-};
 class NiRTTI;
 class NiSwitchNode;
 class BSFadeNode;
@@ -3999,13 +3979,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (NiBound)
-class NiBound
-{
-public:
-    float fCenter[3];
-    float fRadius;
-};
 
 // src: PC_PDB_2019 (NiAVObject, reduced)
 class NiAVObject
@@ -4098,12 +4071,6 @@ enum ForEachResult
 };
 }
 
-class NiBound
-{
-public:
-    float Center[3];
-    float fRadius;
-};
 
 class NiAVObject
 {
@@ -4236,11 +4203,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A bounding sphere.  src: RTTI (NiBound); layout src: reasoned
-struct NiBound {
-    float center[3];
-    float radius;
-};
 
 // The collision object of a scene-graph object.  src: RTTI
 class NiCollisionObject;
@@ -5753,11 +5715,6 @@ struct NiTransform {
 
 };
 
-struct NiRefObject {
-	const void* vfptr;
-	unsigned int m_uiRefCount;
-	unsigned int unk0c;
-};
 
 struct NiObjectNET : NiRefObject {
 	const void* m_kName;

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -184,10 +185,6 @@ public:
     void ReadFromJson(const Json::Value&);
 };
 
-class BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 class BSGeometrySegmentSharedData : public BSIntrusiveRefCounted
 {

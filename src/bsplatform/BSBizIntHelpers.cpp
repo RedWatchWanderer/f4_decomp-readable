@@ -1508,6 +1508,12 @@ void init_DEG_90_BSBizIntHelpers()
 
 // @f4 0x142b41fe0
 namespace ns_init_uPersistentUuidData0 {
+// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
+struct SettingLifetime
+{
+    ~SettingLifetime();
+};
+
 // src: placeholder name init_uPersistentUuidData0 (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b41fe0)
 
 extern SettingT<INIPrefSettingCollection> uPersistentUuidData0;
@@ -1544,6 +1550,12 @@ int init_uPersistentUuidData0()
 
 // @f4 0x142b42050
 namespace ns_init_uPersistentUuidData1 {
+// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
+struct SettingLifetime
+{
+    ~SettingLifetime();
+};
+
 // src: placeholder name init_uPersistentUuidData1 (dynamic initializer for 'uPersistentUuidData1', PC_PDB_2019 0x142b42050)
 
 extern SettingT<INIPrefSettingCollection> uPersistentUuidData1;

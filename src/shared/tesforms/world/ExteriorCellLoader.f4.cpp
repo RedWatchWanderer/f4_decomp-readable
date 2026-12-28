@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/world/ExteriorCellLoader in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <new>
@@ -135,14 +136,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& aCRC, unsigned int auiData, unsigned int auiSeed);
 }  // namespace BSCRC32
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    int32_t iLock;
-};
 
 // Holds a read lock on a BSReadWriteLock for the lifetime of the scope.
 class BSAutoReadLock {
@@ -231,16 +224,6 @@ bool ExteriorCellLoader::CellIsQueued(TESObjectCELL* apInterior) const {
 
 // @f4 0x140391cc0
 namespace ns_ExteriorCellLoader_GetQueuedCell {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 class BSAutoReadLock {
 public:
@@ -565,8 +548,6 @@ enum MEM_CONTEXT : int {};
 
 // src: PC_PDB_2019 TESFileContainer
 class TESFileContainer { public: const TESFileArray *pArray; };
-// src: PC_PDB_2019 BaseFormComponent
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 // src: PC_PDB_2019 TESForm
 class TESForm : public BaseFormComponent
 {
@@ -699,17 +680,6 @@ public:
 class IOManager { public: bool AddTask(IOTask *); };
 extern IOManager *pIOManager_2;
 
-// src: PC_PDB_2019 BSReadWriteLock
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
 template<class T> struct BSAutoLockReadLockPolicy
 {
     static void Lock(T &lock) { lock.LockForRead(); }
@@ -976,17 +946,6 @@ class QueuedFile;
 class TESObjectCELL;
 class TESWorldSpace;
 
-// src: PC_PDB_2019 0x141b109b0, 0x141b10c00; src: PDB 1.10.155 (its members). The kit's BSReadWriteLock.h declares no methods, so this
-// private stand-in of that flag-only header carries the PDB's members and the two methods this function calls.
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (the write-lock policy: its two static members)
 template <class T>
@@ -1969,16 +1928,6 @@ void ExteriorCellLoader::PostProcessCompletedTasks() {
 namespace ns_ExteriorCellLoader_RemoveCell_short {
 extern __declspec(thread) bool bExteriorCellIteration;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 class BSAutoReadLock {
 public:
@@ -2262,13 +2211,6 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int&, unsigned int, unsigned int);
 }
 
-class BSReadWriteLock {
-    unsigned int owningThread;
-    unsigned int lockCount;
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 template<class LockType> struct BSAutoLockWriteLockPolicy {
     static void Lock(LockType& lock) { lock.LockForWrite(); }

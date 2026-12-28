@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -172,13 +173,6 @@ public:
     NiParticleInfo* m_pkParticleInfo;
 };
 
-class NiTransform
-{
-public:
-    float m_Rotate[3][4];   // NiMatrix3: three rows padded to four floats
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 class NiParticleSystem
 {

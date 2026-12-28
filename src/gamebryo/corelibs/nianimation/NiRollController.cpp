@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include <DirectXMath.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x141c44060
 namespace ns_NiRollController_CreateClone {
@@ -213,11 +214,6 @@ void* NiRollController_CreateObject()
 
 // @f4 0x141c44260
 namespace ns_NiRollController_Update {
-class BSFixedString {
-public:
-    void* pData;
-};
-
 template <class T>
 class NiPointer {
 public:

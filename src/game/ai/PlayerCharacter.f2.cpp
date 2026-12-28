@@ -2,6 +2,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSTArray.h"
 #include "ActorState.h"
 #include "NiPoint2.h"
@@ -785,11 +786,6 @@ bool PlayerCharacter_UpdateLowHealthIMod(void* object, float value)
 // @f4 0x140eb71f0
 namespace ns_PlayerCharacter_CloseEnoughForPlayerToActivate {
 extern float fActivatePickLength_G_uValue_str;
-
-struct BSFixedString
-{
-    uint8_t data[0x10];
-};
 
 struct UI
 {
@@ -2192,13 +2188,6 @@ public:
     uint64_t uiUnknownF8, uiUnknown100, uiUnknown108;
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown8, uiUnknown10;   // meaning unknown
-};
 
 struct IMovementState
 {
@@ -2524,9 +2513,6 @@ struct NiNode;
 struct NiAVObject;
 struct BSGeometry;
 struct BSShaderMaterial;
-struct BSFixedString {
-  const void *entry;
-};
 extern const char *BSFixedString_QString(const BSFixedString *);
 
 struct NiObjectMethods {
@@ -2762,15 +2748,6 @@ extern SettingT<INIPrefSettingCollection> fPipboyEffectColorB;
 extern SettingT<INISettingCollection> bPipboyEffectColorOnLight;
 extern SettingT<INISettingCollection> fPipboyEffectColorSaturationMesh;
 extern SettingT<INISettingCollection> strPipboyScreenGlowEffect;
-
-
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* data;
-};
 
 class BSShaderMaterial
 {

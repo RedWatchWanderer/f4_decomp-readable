@@ -1,5 +1,7 @@
 // Functions of game/magic/ReferenceEffectControllers in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
@@ -58,20 +60,7 @@ public:
     uint32_t uiRenderObjects;
 };
 
-class NiTransform
-{
-public:
-    float m_Rotate[12];
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiAVObject
 {

@@ -1,5 +1,7 @@
 // Functions of shared/ai/BGSProcedureActivate in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "AITimeStamp.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
@@ -26,6 +28,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x1406c38a0
 namespace ns_BGSProcedureActivate_lambda_3763db3e_ctor {
@@ -791,15 +794,6 @@ public:
     uint8_t pad08[0x20 - 0x08];
 };
 
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
-
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
 {
@@ -1323,13 +1317,6 @@ struct PathingStreamLoadGame
     BGSLoadGameBuffer* m_buffer;    // 08
 };
 
-// src: PC_PDB_2019 (AITimeStamp)
-struct AITimeStamp
-{
-    void LoadGame(BGSLoadGameBuffer* buffer);
-
-    float m_time;
-};
 
 // src: PC_PDB_2019 (IProcedureTreeExecState)
 class IProcedureTreeExecState
@@ -1725,11 +1712,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {

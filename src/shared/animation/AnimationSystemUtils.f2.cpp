@@ -1,6 +1,7 @@
 // Functions of shared/animation/AnimationSystemUtils in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <math.h>
 #include <float.h>
 #include <intrin.h>
@@ -656,11 +657,6 @@ public:
   NiQuaternion &operator*=(const NiQuaternion &);
   void ToRotation(class NiMatrix3 &) const;
   void FromEulerAnglesXYZ(float, float, float);
-};
-class NiMatrix3 {
-public:
-  float m_pEntry[3][3];
-  bool ToEulerAnglesZXY(float &, float &, float &) const;
 };
 template <class T> struct BSTInterpolatorData {
   uintptr_t taggedData;

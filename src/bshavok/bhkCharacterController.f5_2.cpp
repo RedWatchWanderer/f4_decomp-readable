@@ -175,12 +175,6 @@ public:
     bool operator==(const NiPoint3 &p) const { return x==p.x && y==p.y && z==p.z; }
 };
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
-class BSReadWriteLock {
-    unsigned m_writerThread, m_lockCount;
-public:
-    void LockForRead(); void UnlockRead();
-    void LockForWrite(); void UnlockWrite();
-};
 class BSReadLockGuard {
     BSReadWriteLock *m_lock;
 public:

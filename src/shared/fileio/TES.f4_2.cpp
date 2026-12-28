@@ -1,5 +1,6 @@
 // Functions of shared/fileio/TES in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -65,18 +66,6 @@ struct SharedPtr_TES_dtor {
     }
 };
 
-struct NiRefObject {
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    uint32_t DecRefCount()
-    {
-        uint32_t count = _InterlockedDecrement((long*)&refCount);
-        if (count == 0)
-            DeleteThis();
-        return count;
-    }
-    uint32_t refCount;
-};
 
 struct NiPtr_TES_dtor {
     NiRefObject* ptr;

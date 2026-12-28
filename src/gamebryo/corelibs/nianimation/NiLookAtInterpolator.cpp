@@ -259,8 +259,6 @@ public:
     size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
 };
 
-class BSFixedString;
-
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
 class NiStream
@@ -288,12 +286,6 @@ class NiInterpolator : public NiObject
 {
 public:
     bool NiInterpolator_RegisterStreamables(NiStream& stream);   // NiInterpolator::RegisterStreamables, the base class's own
-};
-
-class BSFixedString
-{
-public:
-    void* data;
 };
 
 // src: RTTI (NiLookAtInterpolator); a private stand-in until include/ has the type.

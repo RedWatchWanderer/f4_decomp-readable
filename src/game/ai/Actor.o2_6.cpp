@@ -1,5 +1,6 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
@@ -258,9 +259,6 @@ typedef BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionRanks;
 class ExtraDataList {
 public:
   void AddFactionChangesExtra() throw();
-};
-class BSExtraData {
-  char linksAndFlags[24];
 };
 class ExtraFactionChanges : public BSExtraData {
 public:

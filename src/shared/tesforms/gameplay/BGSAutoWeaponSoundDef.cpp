@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/gameplay/BGSAutoWeaponSoundDef in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <new>
@@ -343,7 +344,6 @@ public:
     virtual bool DoResolve(Resolution&, float, ExtraResolutionData*) const;
 };
 
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; }; // inferred member name
 class TESForm : public BaseFormComponent {
@@ -1610,14 +1610,6 @@ void SmallArray::BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_C
 
 // @f4 0x1402cc9f0
 namespace ns_BSTArray_ConstructDefaultItems_BSISoundDescriptor {
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
-
 namespace BSResource
 {
     struct ID

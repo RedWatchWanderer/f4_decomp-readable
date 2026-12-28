@@ -2,6 +2,9 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiPoint2.h"
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
@@ -1199,11 +1202,6 @@ public:
 class Unknown_RefArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
-// A 2-float point.  src: PC_PDB_2019 NiPoint2
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 // The singleton base.  src: PC_PDB_2019 BSTSingletonSDM<TESWaterSystem,BSTSingletonSDMOpStaticBuffer>
 struct Unknown_Singleton {
@@ -1649,11 +1647,6 @@ class NiVisibleArray;
 class BSMultiBoundRoom;
 class TESObjectCELL;
 
-class NiBound {
-public:
-    NiPoint3 center;
-    float radius;
-};
 
 class NiObject : public NiRefObject {
 public:
@@ -2468,17 +2461,6 @@ bool TESWaterSystem_EnableWaterSystem(Object* object)
 
 // @f4 0x1407e0260
 namespace ns_TESWaterSystem_DisableWaterSystem {
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  volatile long m_uiRefCount;
-  void DecRefCount() {
-    uint32_t newRefCount = _InterlockedDecrement(&m_uiRefCount);
-    if (newRefCount == 0)
-      DeleteThis();
-  }
-};
 
 template <class T> class NiPointer {
 public:
@@ -2781,21 +2763,6 @@ extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
                            unsigned auiAlignment,
                            bool abAlignmentRequired) throw();
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() throw() {
-    _InterlockedIncrement(reinterpret_cast<long *>(&m_uiRefCount));
-  }
-  void DecRefCount() throw() {
-    unsigned newRefCount =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (newRefCount == 0)
-      DeleteThis();
-  }
-  unsigned m_uiRefCount;
-};
 
 template <class T> class NiPointer {
 public:
@@ -4730,10 +4697,6 @@ public:
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;  // 120
 };
 
-// src: RTTI (BSIntrusiveRefCounted)
-struct BSIntrusiveRefCounted {
-    uint32_t refCount;  // 08
-};
 
 // src: RTTI (BSShaderMaterial)
 class BSShaderMaterial : public BSIntrusiveRefCounted {
@@ -8357,24 +8320,6 @@ bool WadingWaterMap::RemoveAt(ActorHandle key)
 
 // @f4 0x1407e5cd0
 namespace ns_BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator_RemoveFast {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -8411,24 +8356,6 @@ void PointerArray::BSTArray_NiPointer_TESWaterDisplacement_BSTArrayHeapAllocator
 
 // @f4 0x1407e5d70
 namespace ns_BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_RemoveFast {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -8465,24 +8392,6 @@ void PointerArray::BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_Remo
 
 // @f4 0x1407e5e10
 namespace ns_BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_RemoveFast {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -8519,24 +8428,6 @@ void PointerArray::BSTArray_NiPointer_TESWaterObject_BSTArrayHeapAllocator_Remov
 
 // @f4 0x1407e5eb0
 namespace ns_BSTArray_NiPointer_TESWaterReflections_BSTArrayHeapAllocator_RemoveFast {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

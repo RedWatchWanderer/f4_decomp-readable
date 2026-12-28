@@ -1,5 +1,7 @@
 // Functions of shared/misc/Workshop in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -1537,10 +1539,6 @@ bool Workshop_IsDamagedTurret()
 
 // @f4 0x1401fb180
 namespace ns_Workshop_IsDeadActor {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 class TESFileArray;
 class TESForm : public BaseFormComponent {
 public:
@@ -1568,7 +1566,6 @@ struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 template <class Event> class BSTEventSource {

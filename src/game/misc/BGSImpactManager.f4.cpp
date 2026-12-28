@@ -4,6 +4,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <float.h>
@@ -41,12 +42,6 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-class BSSoundHandle {
-public:
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

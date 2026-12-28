@@ -1,6 +1,7 @@
 // Functions of game/script/BGSGameVM in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -891,10 +892,6 @@ private:
     const void* entry;
 };
 
-struct BSIntrusiveRefCounted
-{
-    mutable unsigned int refCount;
-};
 
 namespace BSStorageDefs
 {
@@ -3632,11 +3629,6 @@ enum ForEachResult { Stop, Continue };
 namespace BSScript {
 class ErrorLogger;
 }
-
-class BSFixedString {
-public:
-  const char *data;
-};
 
 struct UserLogEntry {
   BSFixedString key;

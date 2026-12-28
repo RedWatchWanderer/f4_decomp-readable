@@ -1,4 +1,6 @@
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #define FTOK(a,b,c,d) ((unsigned int)(((a)) | ((b) << 8) | ((c) << 16) | ((d) << 24)))
 #include <new>
 #include <intrin.h>
@@ -334,11 +336,6 @@ enum REGION_DATA_ID : unsigned int;
 
 enum COL_LAYER : unsigned int;
 
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
-};
 
 class BaseExtraList
 {
@@ -348,12 +345,6 @@ public:
     unsigned char * pFlags;
 };
 
-class BSReadWriteLock
-{
-public:
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted
 {

@@ -2,6 +2,8 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiObject.h"
@@ -49,12 +51,6 @@ public:
     BSTArrayBase count;
 };
 
-struct NiTransform {
-    __declspec(align(16)) float rotation[3][4];
-    float translation[3];
-    float scale;
-};
-struct NiBound { float center[3], radius; };
 class NiObjectNET : public NiObject {
 public:
     const char* name;
@@ -204,11 +200,6 @@ public:
     uint32_t refCount;
 };
 
-struct NiTransform {
-    __declspec(align(16)) float rotation[3][4];
-    float translation[3];
-    float scale;
-};
 struct NiBound { float center[3], radius; };
 class NiObjectNET : public NiObject {
 public:
@@ -530,11 +521,6 @@ public:
     __declspec(align(16)) NiPoint3 center, halfExtents;
 };
 
-struct NiTransform {
-    __declspec(align(16)) float rotation[3][4];
-    float translation[3];
-    float scale;
-};
 struct NiBound { float center[3], radius; };
 class NiObjectNET : public NiObject {
 public:
@@ -713,11 +699,6 @@ public:
     __declspec(align(16)) NiPoint3 center, halfExtents;
 };
 
-struct NiTransform {
-    __declspec(align(16)) float rotation[3][4];
-    float translation[3];
-    float scale;
-};
 struct NiBound { float center[3], radius; };
 class NiObjectNET : public NiObject {
 public:
@@ -877,11 +858,6 @@ public:
     __declspec(align(16)) NiPoint3 center, halfExtents;
 };
 
-struct NiTransform {
-    __declspec(align(16)) float rotation[3][4];
-    float translation[3];
-    float scale;
-};
 struct NiBound { float center[3], radius; };
 class NiObjectNET : public NiObject {
 public:
@@ -1274,11 +1250,6 @@ public:
     __declspec(align(16)) NiPoint3 center, halfExtents;
 };
 
-struct NiTransform {
-    __declspec(align(16)) float rotation[3][4];
-    float translation[3];
-    float scale;
-};
 struct NiBound { float center[3], radius; };
 class NiObjectNET : public NiObject {
 public:

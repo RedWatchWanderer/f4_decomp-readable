@@ -6,6 +6,9 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSPathingLocation.h"
+#include "NiTransform.h"
+#include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSHandleRefObject.h"
@@ -319,22 +322,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-// src: PC_PDB_2019 0x141b41ca0, 0x141b41d40, 0x141b41e60, 0x141b41ed0, 0x141b41fe0; src: PDB 1.10.155 (its member)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& arString);
-    BSFixedString& operator=(const char* apString);
-
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PC_PDB_2019 0x141b427e0 (the destructor); src: PDB 1.10.155 (member, the assignment from a C string)
 class BSFixedStringCS
@@ -730,14 +717,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (members, m_Translate and m_fScale; the size, 0x40)
-class NiTransform
-{
-public:
-    uint8_t unknown000[0x30];
-    NiPoint3 m_Translate;  // 30
-    float m_fScale;        // 3c
-};
 
 // src: PDB 1.10.155 (base, member; the size, 0x120)
 class NiAVObject : public NiRefObject
@@ -1077,15 +1056,6 @@ extern const float real_7f7fffff;
 
 // src: PC_PDB_2019 0x142488da0, 0x1424891c0, 0x1424891f0 (the constructor, the destructor and the assignment); src: PDB
 // 1.10.155 (member; the size, 0x30)
-class BSPathingLocation
-{
-public:
-    BSPathingLocation();
-    ~BSPathingLocation();
-    BSPathingLocation& operator=(const BSPathingLocation& arOther);
-
-    uint8_t unknown000[0x30];
-};
 
 // src: PC_PDB_2019 0x140768700, 0x140768570 (MakePathingLocation; the pathing singleton's instance pointer is read through
 // its placeholder, src: PDB 1.10.155)

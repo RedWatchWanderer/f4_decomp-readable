@@ -1,6 +1,7 @@
 // Functions of shared/pathfinding/builders/PathBuilderCommonRequests in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
@@ -52,21 +53,6 @@ public:
     virtual ~BSPathingCell();
 };
 
-// A point in the navmesh graph with the cell it belongs to. The copy constructor and the destructor are out of line.
-class BSPathingLocation
-{
-public:
-    BSPathingLocation(const BSPathingLocation& a_other);
-    ~BSPathingLocation();
-
-    NiPoint3 point;   // 0x0
-    void* unk10;   // 0x10
-    void* unk18;   // 0x18
-    BSTSmartPointer<BSPathingCell> spCell;   // 0x20
-    uint16_t unk28;   // 0x28
-    uint8_t unk2A;   // 0x2a
-    uint8_t unk2B;   // 0x2b
-};
 
 class BSPathingRequest : public BSIntrusiveRefCounted
 {

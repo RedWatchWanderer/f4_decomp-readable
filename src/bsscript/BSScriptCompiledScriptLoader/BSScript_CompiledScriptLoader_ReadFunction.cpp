@@ -1,7 +1,7 @@
 #include "f4_common.h"
+#include "BSFixedString.h"
 typedef uint64_t vfunc_t(...);
 
-class BSFixedString;
 class BSStorage;
 namespace BSScript {
 class CompiledScriptLoader;
@@ -34,10 +34,6 @@ private:
     void PostCachedError(::BSScript::ICachedErrorMessage const &, char const *, ::BSScript::ErrorLogger::Severity);
 };
 }
-class BSFixedString {
-public:
-    char const * QString() const;
-};
 
 extern uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 uint8_t BSFixedString_ctor(uint8_t *);

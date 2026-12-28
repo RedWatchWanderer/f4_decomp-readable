@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatPositionMap in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
@@ -242,13 +243,6 @@ public:
     float GetRadius() const throw();
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t uiThreadID;
-    uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy {

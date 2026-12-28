@@ -1,5 +1,6 @@
 // Functions of bsmain/BSSceneGraph in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include <new>
 #include <xmmintrin.h>
 #include "MemoryManager.h"
@@ -73,12 +74,6 @@ public:
     float m_fScale;          // 0x3C
 };
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;   // 0x00
-    float m_fRadius;      // 0x0C
-};
 
 template <class T>
 class NiRect

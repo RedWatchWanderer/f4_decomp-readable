@@ -3,6 +3,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x142884610
 namespace ns_BSEffectShaderMaterial_ctor {
@@ -50,11 +51,6 @@ struct NiColorA
     uint32_t g;
     uint32_t b;
     uint32_t a;
-};
-
-struct BSFixedString
-{
-    uint64_t data;
 };
 
 struct BSEffectShaderMaterial

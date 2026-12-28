@@ -54,16 +54,6 @@ public:
     float z;   // 08
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;     // 00
-    volatile long iLockCount;        // 04
-};
 
 // src: PC_PDB_2019 (BSAutoWriteLock: write-locks a non-null lock for its scope)
 class BSAutoWriteLock
@@ -315,15 +305,6 @@ public:
   T *ptr;
   T *operator->() const { return ptr; }
   operator bool() const { return ptr != 0; }
-};
-class BSPathingLocation {
-public:
-  NiPoint3 Location;
-  const void *pNavMesh;
-  const void *pNavMeshes;
-  BSTSmartPointer<class BSPathingCell> spCell;
-  unsigned short usTriangle;
-  unsigned char uiFlags, uiClientData;
 };
 class BSPathingGoal {
 public:

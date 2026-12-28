@@ -1,6 +1,8 @@
 // Functions of bsanimation/BShkbAnimationGraph in the original source (src: PDB 1.10.155).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
@@ -446,9 +448,6 @@ namespace BShkbHkxDB {
     };
 }
 
-struct BSIntrusiveRefCounted {
-    unsigned int refCount;
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -2424,10 +2423,6 @@ namespace ns_BShkbAnimationGraph_SyncFromTargetImpl {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiTransform {
 public:
@@ -9575,13 +9570,6 @@ namespace ns_BShkbAnimationGraph_SetQuadVariableImplHelper_hkVector4f {
 // four-float value into the set's quad array.
 
 // Private stand-ins until include/ has these types (Q5).
-// An interned string: the pool entry it names.  src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    const void* pData;   // 0x00
-};
-
 // A four-float vector: one SSE register.  src: PC_PDB_2019
 class hkVector4f
 {
@@ -9819,11 +9807,6 @@ public:
 namespace BShkbUtils {
     hkbVariableValueSet* GetCurrentVariableSetFromGraph(hkbBehaviorGraph* apGraph);
 }
-
-class BSFixedString {
-public:
-    const void* pData;
-};
 
 // Name to variable index scatter table.
 struct VariableIndexTable {

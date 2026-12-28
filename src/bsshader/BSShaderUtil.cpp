@@ -1,6 +1,9 @@
 // Functions of bsshader/BSShaderUtil in the original source (src: PDB 1.10.155).
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
+#include "NiPoint2.h"
 #include <string.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -167,11 +170,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 
-class NiPoint2
-{
-public:
-    float x, y;
-};
 
 class __declspec(align(16)) NiPoint4
 {
@@ -179,19 +177,7 @@ public:
     float x, y, z, w;
 };
 
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 class NiPlane
 {
@@ -211,14 +197,6 @@ public:
     unsigned int uiUnknown6C; // meaning unknown
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void UnknownVirtual08();
-
-    unsigned int uiRefCount;
-};
 
 class NiObjectNET : public NiObject
 {
@@ -228,12 +206,6 @@ public:
     NiExtraDataContainer* pExtraData;
 };
 
-class NiBound
-{
-public:
-    NiPoint3 kCenter;
-    float fRadius;
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -4066,16 +4038,7 @@ class NiAlphaProperty;
 class NiSkinInstance;
 class BSGraphicsGeometryData;
 
-struct NiTransform { // src: modding community
-    float rotation[3][4];
-    NiPoint3 translation;
-    float scale;
-};
 
-struct NiBound { // src: modding community
-    NiPoint3 center;
-    float radius;
-};
 
 class NiObject : public NiRefObject { // src: RTTI
 public:
@@ -4355,20 +4318,8 @@ public:
     T* m_pObject;
 };
 
-struct NiMatrix3 {
-    float m_pEntry[3][4];
-};
 
-struct NiTransform {
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiObject : public NiRefObject {
 public:

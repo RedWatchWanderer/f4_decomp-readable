@@ -1,5 +1,6 @@
 // Functions of game/misc/AppResourceCaching in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <string.h>
 #include <new>
 #include "MemoryManager.h"
@@ -309,9 +310,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;
-};
 
 template <class T, class TAllocator = BSTArrayHeapAllocator>
 class BSTArray : public TAllocator, public BSTArrayBase {
@@ -557,10 +555,6 @@ public:
 
 struct BSTSmartPointerIntrusiveRefCount;
 
-struct BSIntrusiveRefCounted
-{
-    volatile long uiRefCount;
-};
 
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer

@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatCoverUtilities in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -223,13 +224,6 @@ public:
     }
 };
 
-class BSReadWriteLock
-{
-public:
-    uint64_t lockData;
-    void LockForRead();
-    void UnlockRead();
-};
 
 namespace BSCRC32
 {

@@ -1,5 +1,6 @@
 // Functions of game/misc/Main in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -19,6 +20,7 @@
 #include "shared/NodeQueue.h"
 #include "shared/PoolBlock.h"
 #include "shared/QueueNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x140d4aed0
 namespace ns_BSTArray_AddUninitialized_MainStatus {
@@ -1789,13 +1791,6 @@ template void BSTArray<BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrus
 
 // @f4 0x140d4cd60
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_DestructItems {
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    void* handle;
-};
-
 void BSFixedString_dtor(BSFixedString* item);
 
 class BSFixedStringArray {
@@ -1829,13 +1824,6 @@ void BSFixedStringArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_256_D
 
 // @f4 0x140d4cdb0
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_DestructItems {
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    void* handle;
-};
-
 void BSFixedString_dtor(BSFixedString* item);
 
 class BSFixedStringArray {
@@ -8586,17 +8574,6 @@ namespace ns_BSTCommonMessageQueue_BSPackedTask_Push {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);   // __imp_Sleep 0x142c175b8
 
-// 8 bytes: the writing thread's id, then the reader count with the write flag 0x80000000. All four are calls.
-class BSReadWriteLock {
-public:
-    void LockForRead();     // 0x141b10930
-    void LockForWrite();    // 0x141b109b0
-    void UnlockRead();      // 0x141b10bf0
-    void UnlockWrite();     // 0x141b10c00
-
-    uint32_t writerThread;
-    uint32_t lockState;
-};
 
 // 4 bytes, one word: 0 free, 1 taken. Both halves are inline in the game; Lock below is byte for byte the
 // out-of-line copy at 0x140004c90.

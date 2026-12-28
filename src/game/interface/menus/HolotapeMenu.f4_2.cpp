@@ -1,11 +1,13 @@
 // Functions of game/interface/menus/HolotapeMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSTArray.h"
 #include <new>
 #include <memory>
 #include "shared/BSInputEventUser.h"
 #include "shared/NiRect.h"
 #include "shared/SWFToCodeFunctionHandler.h"
+#include "BSFixedString.h"
 
 // @f4 0x140b822a0
 #pragma push_macro("SF_INLINE")
@@ -187,15 +189,6 @@ public:
 
 }  // namespace GFx
 }  // namespace Scaleform
-
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    const char* QString() const;
-    BSFixedString& operator=(const BSFixedString& other);
-    const char* data;
-};
 
 // The colours of the HUD.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum HUDColorTypes {
@@ -387,12 +380,6 @@ extern MenuCursor* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 // The holotape menu's name.  src: reasoned
 extern BSFixedString HolotapeMenu_strHolotapePath;
 
-// A playing sound.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-struct BSSoundHandle {
-    uint32_t soundID;
-    bool assumeSuccess;
-    int8_t state;
-};
 
 // The menu that plays a holotape program.  src: PC_PDB_2019 (class name, bases and field names)
 class HolotapeMenu : public GameMenuBase, public BSTEventSink<MenuOpenCloseEvent> {

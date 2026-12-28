@@ -1,5 +1,6 @@
 // Functions of shared/extradata/ExtraDataList in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "Setting.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
@@ -370,15 +371,6 @@ public:
     BSSimpleList<REF_ACTIVATE_DATA*> kChildren;  // 18
 };
 
-// src: PC_PDB_2019 (class and member names)
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 // src: PC_PDB_2019 (class name)
 class BSAutoWriteLock {

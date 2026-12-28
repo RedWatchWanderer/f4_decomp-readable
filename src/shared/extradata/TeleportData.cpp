@@ -1,5 +1,7 @@
 // Functions of shared/extradata/TeleportData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -868,17 +870,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 // src: RTTI and the base form type check
 class TESObjectREFR : public TESForm,

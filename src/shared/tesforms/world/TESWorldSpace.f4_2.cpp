@@ -1,5 +1,7 @@
 // Functions of shared/tesforms/world/TESWorldSpace in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include <string.h>
 #include "BSSimpleList.h"
@@ -71,11 +73,6 @@ public:
     BGSDestructibleObjectForm();
     virtual ~BGSDestructibleObjectForm();
     void* data;
-};
-// The keyword lookups of a form.  src: PC_PDB_2019 (class name)
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 // A form with keywords.  src: PC_PDB_2019 (class name)
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
@@ -245,11 +242,6 @@ class NiPointer {
 public:
     NiPointer() : m_pObject(0) {}
     T* m_pObject;
-};
-// A point on the floor.  src: reasoned (one 2-D point; NiPoint2's layout)
-struct NiPoint2 {
-    float x;
-    float y;
 };
 // A string with its own buffer.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 template <class CharT, int MaxLength, class Policy>

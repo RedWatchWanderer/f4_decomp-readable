@@ -1,5 +1,6 @@
 // Functions of bsshader/BSShaderResourceManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiTransform.h"
 #include <windows.h>
 #include "MemoryManager.h"
 #include <stdlib.h>
@@ -226,13 +227,14 @@ void BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape(Visitor* visit
 }   // namespace ns_BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape
 
 // @f4 0x1428e0c40
+// src: PC_PDB_2019 BSShaderResourceManager::ApplyMaterials (bsshaderresourcemanager.cpp)
 namespace ns_BSShaderResourceManager_ApplyMaterials {
-// src: Forwards the root to ApplyMaterialFilesToScene.
-extern void ApplyMaterialFilesToScene(void* value);
+// src: Forwards the root to BSShaderData_ApplyMaterials.
+extern void BSShaderData_ApplyMaterials(void* value);
 
-void ApplyMaterialFilesToRoot(void*, void* value)
+void BSShaderResourceManager_ApplyMaterials(void*, void* value)
 {
-    ApplyMaterialFilesToScene(value);
+    BSShaderData_ApplyMaterials(value);
 }
 }   // namespace ns_BSShaderResourceManager_ApplyMaterials
 
@@ -1000,12 +1002,6 @@ struct NiBound
     float radius;
 };
 
-struct NiTransform
-{
-    float rotation[3][4];
-    NiPoint3 translation;
-    float scale;
-};
 
 class NiObjectNET : public NiObject
 {

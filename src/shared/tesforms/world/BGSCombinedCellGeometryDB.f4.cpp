@@ -502,14 +502,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
-};
 
 class BSAutoReadLock {
 public:
@@ -4347,14 +4339,6 @@ void CDX::QueueMaterials(Tree::Cursor &aCursor, const CDXInfoKey &aCellKey, IO_T
 namespace ns_BGSCombinedCellGeometryDB_CDX_Register {
 // src: PC_PDB_2019 0x14036df80
 
-class BSReadWriteLock {
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-    unsigned int uiWriterThread;   // 00
-    unsigned int uiLockValue;      // 04
-};
 
 class BSAutoWriteLock {
 public:

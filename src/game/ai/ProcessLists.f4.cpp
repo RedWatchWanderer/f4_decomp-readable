@@ -3,6 +3,14 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "AITimer.h"
+#include "NiMatrix3.h"
+#include "BaseFormComponent.h"
+#include "NiBound.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiTransform.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
@@ -1135,11 +1143,6 @@ class TESObjectREFR;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     RefrHandle;
-class BSReadWriteLock {
-public:
-  void LockForWrite();
-  void UnlockWrite();
-};
 class WriteGuard {
   BSReadWriteLock *lock;
 
@@ -1499,11 +1502,6 @@ public:
         if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
-};
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
 };
 class TESFile;
 class TESFileContainer
@@ -5165,14 +5163,6 @@ public:
     }
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 class BSExtraData
 {
@@ -6404,10 +6394,6 @@ private:
     std::aligned_storage<264, 8>::type referenceState;
 };
 
-// src: PC_PDB_2019 (base layouts preceding the fields used here)
-class MagicTarget {
-    std::aligned_storage<24, 8>::type magicTargetState;
-};
 
 class ActorState {
     std::aligned_storage<16, 8>::type actorState;
@@ -8777,16 +8763,6 @@ public:
     uint8_t unknown01b[0x5];
 };
 
-// src: PDB 1.10.155 (class, the lock members and LockForRead / UnlockRead; the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread; // 00
-    unsigned int uiLock;         // 04
-};
 
 // src: PDB 1.10.155 (the read-lock policy: its two static members)
 template <class T>
@@ -9772,13 +9748,6 @@ template <class T, class F, class A> inline void ArrayQuickSort(BSTArray<T, A> &
     ArrayQuickSortRecursive(arArray, arFunctor, 0, arArray.size - 1);
 }
 
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  unsigned uiWriterThread;
-  volatile unsigned uiLock;
-};
 struct BSAutoReadLock {
   explicit BSAutoReadLock(BSReadWriteLock &arLock) : pLock(&arLock) { pLock->LockForRead(); }
   ~BSAutoReadLock() {
@@ -10095,15 +10064,6 @@ public:
     uint64_t unk108;                        // 108
 };
 
-// src: RTTI (MagicTarget, the base sub-object of Actor at 110)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk08;             // 08
-    uint64_t unk10;             // 10
-};
 
 // src: RTTI (ActorState, the base sub-object of Actor at 128; its IMovementState base is folded in)
 class ActorState
@@ -13724,12 +13684,6 @@ public:
     unsigned char ucPreferredSpeed;             // +0x2B
 };
 
-class AITimer
-{
-public:
-    float fUnknown00;   // meaning unknown
-    float fUnknown04;   // meaning unknown
-};
 
 class AIProcess
 {
@@ -13831,11 +13785,6 @@ public:
     signed char cNotifying;                                 // +0x50
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFile;
 class TESFileContainer
@@ -13860,17 +13809,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -13909,14 +13848,6 @@ public:
     bool bPredestroyed;                          // +0x10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pUnknown08;              // +0x08 meaning unknown
-    unsigned char ucUnknown10;     // +0x10 meaning unknown
-};
 
 class ActorState
 {
@@ -14541,17 +14472,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-// src: PC_PDB_2019 ActorValueOwner
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 // src: PC_PDB_2019 ActorValueEvents
 namespace ActorValueEvents {
@@ -14715,16 +14636,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 class BSFaceGenNiNode;
 
-// src: PC_PDB_2019 MagicTarget
-class MagicTarget {
-public:
-    struct SpellDispelData;
-
-    virtual ~MagicTarget();
-
-    MagicTarget::SpellDispelData* pPostUpdateDispelList;
-    unsigned char ucFlags;
-};
 
 // src: PC_PDB_2019 IMovementState
 class IMovementState {
@@ -14865,23 +14776,8 @@ public:
     bool bTrespassing;
 };
 
-// src: PC_PDB_2019 NiMatrix3
-struct NiMatrix3 {
-    float entry[3][4];
-};
 
-// src: PC_PDB_2019 NiTransform
-struct NiTransform {
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
-// src: PC_PDB_2019 NiBound
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiNode;
 class NiTimeController;
@@ -15780,9 +15676,6 @@ template bool BSTArray<TempEffectPointer, BSTArrayHeapAllocator>::AppendTo<TempE
 
 // @f4 0x140f14d50
 namespace ns_BSTArray_ConditionalRemove_SyncQueueObj {
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;
-};
 
 class SyncQueueObj : public BSIntrusiveRefCounted {
 public:
@@ -15993,7 +15886,6 @@ public:
 };
 
 class NiPoint4 { public: float x, y, z, w; };
-class NiMatrix3 { public: NiPoint4 m_pEntry[3]; };
 class BGSParticleObjectCloneTask;
 class BSTempEffectParticle : public BSTempEffect {
 public:
@@ -16603,11 +16495,6 @@ struct TESFileContainer
     TESFile** files;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {

@@ -1,6 +1,7 @@
 // Functions of shared/formcomponents/TESForm in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "Setting.h"
 #include "BaseFormComponent.h"
 #include "TESFileContainer.h"
@@ -14,15 +15,6 @@
 
 // @f4 0x140151e30
 namespace ns_TESForm_ctor {
-// A lock that many readers or one writer can hold.  src: PC_PDB_2019 (class name); layout src: reasoned
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForWrite();
-    void UnlockWrite();
-    volatile uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 // The engine's CRC-32.  src: PC_PDB_2019 (namespace name)
 namespace BSCRC32 {
@@ -208,12 +200,6 @@ TESForm::TESForm() : SourceFiles(0)
 namespace ns_TESForm_InitializeDataAllComponents {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-class BaseFormComponent
-{
-public:
-    virtual void unknown000();
-    virtual unsigned int unknown008() const;
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -555,11 +541,6 @@ void TESForm::CopyComponent(BaseFormComponent* apCopyFC)
 
 // @f4 0x140154800
 namespace ns_TESForm_SetFormID {
-class BSReadWriteLock {
-public:
-  unsigned writerThread;
-  unsigned lockCount;
-};
 class TESDataHandler;
 class TESForm;
 

@@ -207,11 +207,6 @@ private:
     char interpState[32];
 };
 
-struct NiPoint3
-{
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-    float x, y, z;
-};
 
 class NiBSplinePoint3Interpolator : public NiBSplineInterpolator
 {

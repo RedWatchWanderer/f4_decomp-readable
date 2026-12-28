@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatDialogueManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "Setting.h"
 #include "AIProcess.h"
 #include "Actor.h"
@@ -74,15 +75,6 @@ struct CombatDialogueTopicData
     int eFailureTimer;                                    // 0x34
 };
 
-// The engine's read/write lock as the PDB has it.  // src: PDB 1.10.155
-struct BSReadWriteLock
-{
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;    // 0x00
-    unsigned int uiLock;            // 0x04
-};
 
 // src: reasoned name (holds a write lock for its scope; no lock when given none)
 class BSAutoWriteLock
@@ -373,13 +365,6 @@ enum TOPIC_INFO_RESULT_SCRIPT
     TIRS_BEGIN = 0
 };
 
-class BSSoundHandle
-{
-public:
-    uint32_t uiSoundID;
-    bool bAssumeSuccess;
-    int8_t cState;
-};
 
 class BSFixedStringCS : public BSFixedString
 {

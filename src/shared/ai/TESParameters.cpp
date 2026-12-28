@@ -1,5 +1,6 @@
 // Functions of shared/ai/TESParameters in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "MemoryManager.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -56,17 +57,6 @@ enum CONDITION_PARAM_TYPE {
 
 class TESFile;
 
-// src: PC_PDB_2019 (layout); virtual functions: modding community
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-};
 
 class TESForm : public BaseFormComponent {
 public:
@@ -244,17 +234,6 @@ enum CONDITION_PARAM_TYPE {
 
 class TESFile;
 
-// src: PC_PDB_2019 (layout); virtual functions: modding community
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-};
 
 class TESForm : public BaseFormComponent {
 public:

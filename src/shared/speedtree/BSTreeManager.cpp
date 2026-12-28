@@ -1,5 +1,6 @@
 // Functions of shared/speedtree/BSTreeManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <new>
 #include <stdexcept>
@@ -127,16 +128,6 @@ namespace ns_BSTreeManager_RemoveAllTrees {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long m_uiRefCount;
-  void DecRefCount() throw() {
-    if (_InterlockedDecrement(&m_uiRefCount) == 0)
-      DeleteThis();
-  }
-};
 template <class T> class NiPointer {
 public:
   T *m_pObject;
@@ -1819,22 +1810,6 @@ void NiPointerBSTreeNodeArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, 
 
 // @f4 0x1406989d0
 namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Remove {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class BSLeafAnimNode : public NiRefObject {
@@ -1885,22 +1860,6 @@ void NiPointerBSLeafAnimNodeArray::Remove(uint32_t index, uint32_t count)
 
 // @f4 0x140698ab0
 namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Remove {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class BSTreeNode : public NiRefObject {

@@ -1,5 +1,7 @@
 // Functions of bsshader/BSMeshLODTriShape in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -38,12 +40,6 @@ template<class Storage> struct NiTFlags {
     Storage bits;
     void Set(Storage mask) { bits |= mask; }
 };
-struct NiTransform {
-    __declspec(align(16)) float rotation[3][4];
-    float translation[3];
-    float scale;
-};
-struct NiBound { float center[3], radius; };
 class NiObjectNET : public NiObject {
 public:
     const char* name;

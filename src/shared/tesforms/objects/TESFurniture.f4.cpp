@@ -4,6 +4,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
@@ -1024,11 +1025,6 @@ public:
     }
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
@@ -1293,11 +1289,6 @@ class BGSOpenCloseForm : public BaseFormComponent
 {
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {

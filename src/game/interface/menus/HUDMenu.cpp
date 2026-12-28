@@ -1,5 +1,7 @@
 // Functions of game/interface/menus/HUDMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -609,10 +611,6 @@ extern void* BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent;
 extern void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern void* BSTSingletonSDMOpStaticBuffer_cBuffer_ColorUpdateEvent;
 extern float fHUDOpacity_uValue_str;
-
-struct BSFixedString {
-    uint8_t pad00[0x10];
-};
 
 struct HUDDataBase {
     uint8_t pad00[0x18];
@@ -1979,27 +1977,6 @@ uint32_t PowerArmorGeometry_ProcessEvent(char* p0)
 
 // @f4 0x14127aca0
 namespace ns_PowerArmorGeometry_ProcessEvent_ExitPowerArmor {
-// src: RTTI and modding community
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    void DecRefCount()
-    {
-        const long remaining = _InterlockedDecrement(&m_uiRefCount);
-        if (!remaining)
-            DeleteThis();
-    }
-
-private:
-    long m_uiRefCount;
-};
 
 // src: RTTI and modding community
 class NiObjectNET : public NiObject {};
@@ -2026,13 +2003,6 @@ public:
 
 private:
     T* pointer;
-};
-
-// src: PC_PDB_2019 0x141b41d40
-class BSFixedString {
-public:
-private:
-    const void* data;
 };
 
 // src: PC_PDB_2019 0x140ae59b0
@@ -2089,9 +2059,6 @@ class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder {
 };
 
 // src: PC_PDB_2019 0x14127aca0
-class BSIntrusiveRefCounted {
-    unsigned int refCount;
-};
 
 struct BSTSingletonSDMOpStaticBuffer;
 template <class T, class Allocator>

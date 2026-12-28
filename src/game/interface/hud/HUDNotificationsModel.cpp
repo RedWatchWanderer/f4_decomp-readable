@@ -194,11 +194,6 @@ private:
 };
 
 // src: Event payload types from the value setter signatures and model layout.
-class BSFixedString
-{
-    const char* text;
-};
-
 namespace nsHUDTypes
 {
     class NotificationInfo;

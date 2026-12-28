@@ -1,5 +1,7 @@
 // Functions of game/ai/movement/MovementTweenerAgentNodeFollower in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "NiObject.h"
@@ -117,16 +119,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-// The engine read/write lock (8 bytes); only the two calls are used here.
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;       // meaning reasoned
-    volatile uint32_t uiLockCount; // meaning reasoned
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -206,11 +198,6 @@ struct NiPoint3
 
 extern const NiPoint3 NiPoint3_ZERO;   // a zero vector (name reasoned; unbound in the symbol map)
 
-class NiMatrix3
-{
-public:
-    float m_pEntry[3][4];   // three rows of four floats
-};
 
 class NiTransform
 {
@@ -370,13 +357,6 @@ void MovementTweenerAgentNodeFollower::Update(const MovementHandlerOutputDataSma
 
 // @f4 0x140f3f2f0
 namespace ns_MovementTweenerAgentNodeFollower_SetFollowNode {
-struct BSReadWriteLock
-{
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock) throw();     // LockForWrite
 

@@ -1,5 +1,9 @@
 // Functions of gamebryo/corelibs/nicollision/NiCollisionTraversals in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiTransform.h"
+#include "NiPoint2.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
@@ -914,8 +918,6 @@ class NiObjectNET : public NiObject {
     NiExtraDataContainer* m_pExtraData;
 };
 
-struct NiTransform { float m_rotation[3][4]; NiPoint3 m_translation; float m_scale; };
-struct NiBound { NiPoint3 m_center; float m_radius; };
 
 class NiAVObject : public NiObjectNET {
     NiNode* m_pkParent;
@@ -3358,24 +3360,6 @@ namespace ns_NiPick_Record_ctor {
 // src: PC_PDB_2019 0x141bdede0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
 
-// src: PDB 1.10.155 (members, virtual slots 0 and 1, IncRefCount, DecRefCount); the decremented count in a named local
-// as CommonLibF4 NiRefObject.h spells it
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // src: PDB 1.10.155 (base)
 class NiAVObject : public NiRefObject
@@ -3433,13 +3417,6 @@ public:
     float z;
 };
 
-// src: PDB 1.10.155 (members)
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 // src: PDB 1.10.155 (members, the constructor over four components)
 class NiColorA
@@ -3662,11 +3639,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AVIFindIntersections@NiCollisionTraversals@@)
 namespace NiCollisionTraversals {

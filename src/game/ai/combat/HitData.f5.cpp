@@ -79,12 +79,6 @@ struct __declspec(align(16)) DamageImpactData
     unsigned int unk_003c;
 };
 
-// src: PDB 1.10.155
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;   // 0x8 in TBO_InstanceData
-};
 
 // src: PDB 1.10.155
 class TBO_InstanceData : public BSIntrusiveRefCounted

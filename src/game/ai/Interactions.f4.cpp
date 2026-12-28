@@ -1,5 +1,10 @@
 // Functions of game/ai/Interactions in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "NiMatrix3.h"
+#include "NiTransform.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -718,13 +723,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
     uint8_t referenceData[0xe0];
 };
 
-class MagicTarget {
-protected:
-    virtual ~MagicTarget();
-
-private:
-    uint8_t magicTargetData[0x10];
-};
 
 enum SIT_SLEEP_STATE {
     kSitting = 3,
@@ -1096,17 +1094,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -1768,17 +1756,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -1817,14 +1795,6 @@ public:
     bool bPredestroyed;           // +10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;  // +08 guess
-    unsigned char ucFlags;        // +10 guess
-};
 
 class ActorState
 {
@@ -1845,19 +1815,7 @@ public:
     void ForceUpdateCachedMovementType();
 };
 
-class NiMatrix3
-{
-public:
-    float entry[3][4];   // three rows, each padded to 16 bytes
-};
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;     // +00
-    NiPoint3 m_Translate;   // +30
-    float m_fScale;         // +3C
-};
 
 class NiNode;
 

@@ -1,5 +1,6 @@
 // Functions of game/misc/DeferredDeleter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <type_traits>
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -5720,24 +5721,6 @@ void BSTLocklessQueue_ObjMultiProdCons_dtor_BSTSmartPointer(HandleEntry* entries
 
 // @f4 0x140d2a680
 namespace ns_BSTLocklessQueue_ObjMultiProdCons_NiPointer_BSCloneReserver_64_0_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -5774,24 +5757,6 @@ void PointerArray64::BSTLocklessQueue_ObjMultiProdCons_NiPointer_BSCloneReserver
 
 // @f4 0x140d2a6d0
 namespace ns_BSTLocklessQueue_ObjMultiProdCons_NiPointer_BSTempEffect_16_0_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -5827,24 +5792,6 @@ void PointerArray16::BSTLocklessQueue_ObjMultiProdCons_NiPointer_BSTempEffect_16
 
 // @f4 0x140d2a720
 namespace ns_BSTLocklessQueue_ObjMultiProdCons_NiPointer_BSTempEffect_2048_0_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -5880,24 +5827,6 @@ void PointerArray2048::BSTLocklessQueue_ObjMultiProdCons_NiPointer_BSTempEffect_
 
 // @f4 0x140d2a770
 namespace ns_BSTLocklessQueue_ObjMultiProdCons_NiPointer_NiAVObject_64_0_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -6044,24 +5973,6 @@ void BSTLocklessQueue_ObjQueueBase_dtor_BipedAnim(void** arr)
 
 // @f4 0x140d2a8e0
 namespace ns_BSTLocklessQueue_ObjQueueBase_dtor_BSCloneReserver {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -6097,24 +6008,6 @@ void PointerArray64C::BSTLocklessQueue_ObjQueueBase_dtor_BSCloneReserver()
 
 // @f4 0x140d2a930
 namespace ns_BSTLocklessQueue_ObjQueueBase_dtor_BSTempEffect_4096 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -6150,24 +6043,6 @@ void PointerArray2048B::BSTLocklessQueue_ObjQueueBase_dtor_BSTempEffect_4096()
 
 // @f4 0x140d2a980
 namespace ns_BSTLocklessQueue_ObjQueueBase_dtor_BSTempEffect_32 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -6203,24 +6078,6 @@ void PointerArray16B::BSTLocklessQueue_ObjQueueBase_dtor_BSTempEffect_32()
 
 // @f4 0x140d2a9d0
 namespace ns_BSTLocklessQueue_ObjQueueBase_dtor_NiPointer_NiAVObject {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -11394,24 +11251,6 @@ extern "C" void BSTObjectArena_ClearFront_BipedAnim(Cls* self, bool flag)
 
 // @f4 0x140d2ea10
 namespace ns_BSTObjectArena_ClearFront_BSCloneReserver {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -11465,24 +11304,6 @@ void PointerQueueEA10::BSTObjectArena_ClearFront_BSCloneReserver(bool a_arg)
 
 // @f4 0x140d2ea70
 namespace ns_BSTObjectArena_ClearFront_BSTempEffect {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -11536,24 +11357,6 @@ void PointerQueueEA70::BSTObjectArena_ClearFront_BSTempEffect(bool a_arg)
 
 // @f4 0x140d2ead0
 namespace ns_BSTObjectArena_ClearFront_NiAVObject_256 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

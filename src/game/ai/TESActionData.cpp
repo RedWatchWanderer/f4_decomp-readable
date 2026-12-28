@@ -1,5 +1,6 @@
 // Functions of game/ai/TESActionData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -80,14 +81,6 @@ public:
     unsigned char unknown020[0xF0];
 };
 
-// src: RTTI (MagicTarget; a base of Actor at +0x110)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    unsigned char unknown008[0x10];
-};
 
 // src: RTTI (ActorState; a base of Actor at +0x128)
 class ActorState

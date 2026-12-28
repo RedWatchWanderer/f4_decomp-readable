@@ -1,5 +1,6 @@
 // Functions of shared/misc/BGSInventoryList in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <stdint.h>
 
@@ -110,10 +111,6 @@ unsigned int BGSInventoryList::RemoveFromItem(TESBoundObject* apTargetObj, unsig
 
 // @f4 0x1401ac960
 namespace ns_BGSInventoryList_GetWeight {
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lock;
-};
 
 extern "C" void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern "C" void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);

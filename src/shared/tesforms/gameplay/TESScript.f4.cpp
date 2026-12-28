@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/gameplay/TESScript in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "Setting.h"
 #include "BSSimpleList.h"
 #include <windows.h>
@@ -46,10 +47,6 @@ bool Script::CompileAndRun(ScriptCompiler* apCompiler, COMPILER_NAME aeCompilerI
 
 // @f4 0x1404e2a60
 namespace ns_Script_CompilePartialScript {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 class TESForm : public BaseFormComponent {

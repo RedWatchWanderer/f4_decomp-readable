@@ -2,6 +2,10 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BSExtraData.h"
+#include "BSSoundHandle.h"
 #include "BSTArray.h"
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
@@ -646,14 +650,6 @@ class IAnimationGraphManagerHolder {
 public:
   virtual ~IAnimationGraphManagerHolder();
 };
-class IKeywordFormBase {
-public:
-  virtual ~IKeywordFormBase();
-};
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner();
-};
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
                       public BSTEventSink<BSActiveGraphIfInactiveEvent>,
@@ -672,12 +668,6 @@ class hknpUniqueBodyIdHitCollector {
 public:
   virtual ~hknpUniqueBodyIdHitCollector();
   char hitBuffer[0x408];
-};
-class BSSoundHandle {
-public:
-  unsigned iSoundID;
-  bool bAssumeSuccess;
-  unsigned char eState;
 };
 class ActorCause {
 public:
@@ -1449,14 +1439,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-// src: PC_PDB_2019
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    uint8_t pad08[0x18 - 0x08];
-};
 
 // src: PC_PDB_2019 (MagicCaster; vtable slots from the code)
 class MagicCaster
@@ -1781,12 +1763,6 @@ struct NiAVObject {
 struct BGSSoundDescriptorForm;
 struct BSISoundDescriptor;
 
-// A sound handle: id, assumed-success flag and state.  src: PDB 1.10.155
-struct BSSoundHandle {
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 
 struct TESObjectREFR {
     char vftable[8];

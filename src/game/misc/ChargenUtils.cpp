@@ -6436,15 +6436,6 @@ void DispatchAndSetFlagAt518(uint8_t* context) {
 
 // @f4 0x140cb11a0
 namespace ns_BGSChargenUtils_CreatePoint {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-    return *this;
-  }
-};
 extern NiPoint3 NiPoint3_ZERO;
 struct MorphTransform {
   NiPoint3 kPosition, kRotation, kScale;

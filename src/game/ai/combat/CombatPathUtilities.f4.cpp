@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatPathUtilities in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "OBJ_REFR.h"
@@ -395,12 +396,6 @@ extern const char str_CombatCoveredPath[]; // "CombatCoveredPath"
 extern unsigned int CombatCoveredPath_GetClassType_uiclassType; // CombatCoveredPath::GetClassType class type
 extern unsigned int CombatCoveredPath_GetClassType_local_static_guard; // CombatCoveredPath::GetClassType static guard
 
-// src: PDB 1.10.155
-struct AITimer
-{
-    int iTimer;
-    float fTimer;
-};
 
 // src: PDB 1.10.155
 struct BSUntypedPointerHandle
@@ -1114,22 +1109,6 @@ public:
     CombatController* pCombatController;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 template <class T>
 class NiPointer {
@@ -2274,12 +2253,6 @@ struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
-class NiRefObject {
-public:
-    NiRefObject() : m_uiRefCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
-    virtual ~NiRefObject();
-    volatile long m_uiRefCount;
-};
 
 class CombatPath : public NiRefObject {
 public:
@@ -2374,12 +2347,6 @@ struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
-class NiRefObject {
-public:
-    NiRefObject() : m_uiRefCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
-    virtual ~NiRefObject();
-    volatile long m_uiRefCount;
-};
 
 class CombatPath : public NiRefObject {
 public:
@@ -2455,12 +2422,6 @@ struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
-class NiRefObject {
-public:
-    NiRefObject() : m_uiRefCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
-    virtual ~NiRefObject();
-    volatile long m_uiRefCount;
-};
 
 class CombatPath : public NiRefObject {
 public:
@@ -2536,12 +2497,6 @@ struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
-class NiRefObject {
-public:
-    NiRefObject() : m_uiRefCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
-    virtual ~NiRefObject();
-    volatile long m_uiRefCount;
-};
 
 class CombatPath : public NiRefObject {
 public:
@@ -2636,12 +2591,6 @@ struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
-class NiRefObject {
-public:
-    NiRefObject() : m_uiRefCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
-    virtual ~NiRefObject();
-    volatile long m_uiRefCount;
-};
 
 class CombatPath : public NiRefObject {
 public:
@@ -2717,12 +2666,6 @@ struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
-class NiRefObject {
-public:
-    NiRefObject() : m_uiRefCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
-    virtual ~NiRefObject();
-    volatile long m_uiRefCount;
-};
 
 class CombatPath : public NiRefObject {
 public:
@@ -2798,12 +2741,6 @@ struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
-class NiRefObject {
-public:
-    NiRefObject() : m_uiRefCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
-    virtual ~NiRefObject();
-    volatile long m_uiRefCount;
-};
 
 class CombatPath : public NiRefObject {
 public:
@@ -2890,12 +2827,6 @@ struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
-class NiRefObject {
-public:
-    NiRefObject() : m_uiRefCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
-    virtual ~NiRefObject();
-    volatile long m_uiRefCount;
-};
 
 class CombatPath : public NiRefObject {
 public:
@@ -2963,12 +2894,6 @@ struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
 
-class NiRefObject {
-public:
-    NiRefObject() : m_uiRefCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
-    virtual ~NiRefObject();
-    volatile long m_uiRefCount;
-};
 
 class CombatPath : public NiRefObject {
 public:
@@ -4726,13 +4651,6 @@ struct BSTDerivedCreator {
 extern long volatile NiRefObject_ms_uiObjects;
 
 // An object with a reference count.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class NiRefObject {
-public:
-    NiRefObject() : refCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
-    virtual ~NiRefObject();
-
-    uint32_t refCount;
-};
 
 // The base of the combat AI objects.  src: modding community (Buffout 4 PDB, name)
 class CombatObjectBase : public NiRefObject {

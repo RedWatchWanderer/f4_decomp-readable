@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <float.h>
@@ -16,11 +17,6 @@
 // @f4 0x1412523e0
 namespace ns_ThirdPersonState_HandleEvent {
 // Private layouts: include/ does not define these classes yet.
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 struct NiQuaternion
 {
@@ -257,7 +253,6 @@ class NiCamera;
 class BSCameraFOVControl;
 
 class NiQuaternion { public: float w, x, y, z; };
-class NiPoint2 { public: float x, y; };
 
 class PlayerCamera : public TESCamera {
 public:
@@ -462,7 +457,6 @@ class NiNode;
 class bhkWorld;
 
 class NiQuaternion { public: float w, x, y, z; };
-class NiPoint2 { public: float x, y; };
 
 class TESCamera;
 

@@ -1,6 +1,7 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_Actor
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_Actor[64];
 
@@ -10,10 +11,6 @@ namespace ns_Actor_GetHeight {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_Actor
 
 
-class NiPoint3 {
-public:
-    float x, y, z;
-};
 
 extern "C" const float fHk2BSScaleSC_Actor;
 

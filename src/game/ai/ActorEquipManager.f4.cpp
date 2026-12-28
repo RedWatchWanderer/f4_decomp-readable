@@ -2,6 +2,9 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
+#include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -337,16 +340,6 @@ enum ENUM_FORM_ID
 {
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -826,21 +819,6 @@ void TESObjectREFR_ForEachInventoryItem_lambda_cc268e97(Holder* holder, void* va
 namespace ns_ActorEquipManager_Unequip_SpellItem_MagicEquipParams {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&uiRefCount);
-        if (lCount == 0)
-            DeleteSelf();
-        return lCount;
-    }
-    long uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -998,18 +976,6 @@ public:
     NiPointer<EquippedItemData> spData;
 };
 
-// Placeholder slots 0x00-0x28 only put the named virtuals at their real offsets.
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual void UnknownVirtual08();
-    virtual void UnknownVirtual10();
-    virtual void UnknownVirtual18();
-    virtual void UnknownVirtual20();
-    virtual void UnknownVirtual28();
-    virtual void CopyComponent(BaseFormComponent* apComponent);
-};
 
 class BGSEquipType : public BaseFormComponent
 {
@@ -1030,11 +996,6 @@ public:
     void ClearEquippedItem(Actor* apActor, TESForm* apItem, const BGSEquipSlot* apSlot);
 };
 
-class NiPoint3
-{
-public:
-    float x, y, z;
-};
 
 class TESObjectREFR : public TESForm
 {

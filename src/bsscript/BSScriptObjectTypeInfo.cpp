@@ -1,5 +1,6 @@
 // Functions of bsscript/BSScriptObjectTypeInfo in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <atomic>
@@ -1962,8 +1963,6 @@ bool ObjectTypeInfo::PropertyGroupHasUserFlag(const BSFixedString& groupName, co
 
 // @f4 0x1426f78d0
 namespace ns_BSScript_ObjectTypeInfo_GetVariableFromIndex {
-class BSFixedString {public:const char* pData;};
-class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 template<class T> class BSTSmartPointer {public:T* pObject;T* get()const{return pObject;}};
 template<class T> class BSTArray:public BSTArrayHeapAllocator,public BSTArrayBase {};
 namespace BSScript {
@@ -2060,14 +2059,8 @@ IFunction* ObjectTypeInfo::FindUnlinkedFunction(bool abStatic, BSFixedString con
 
 // @f4 0x1426f7a30
 namespace ns_BSScript_SignaturesMatch {
-// src: modding community, interned string handle
-class BSFixedString;
 void BSFixedString_ctor(BSFixedString* string);
 void BSFixedString_dtor(BSFixedString* string);
-
-class BSFixedString {
-    const char* data;
-};
 
 namespace BSScript {
 
@@ -2237,14 +2230,6 @@ bool BSScriptObjectTypeInfo_lambda_35d1acc0_operator_call(SearchState* state, Se
 
 // @f4 0x1426f7f90
 namespace ns_ArrayPartitionRecursive_lambda_6288de46 {
-// A string from the global string pool: one pointer to its pool entry.
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    void* pData;
-};
-
 // The engine's dynamic array: the allocator's block at +0, the element count at +0x10.
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -2763,10 +2748,6 @@ public:
     T* pPtr;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    volatile unsigned int uiRefCount;
-};
 
 namespace BSScript {
 
@@ -2869,11 +2850,6 @@ namespace BSContainer
     };
 }
 
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount

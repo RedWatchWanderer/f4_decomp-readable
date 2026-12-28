@@ -1,5 +1,6 @@
 // Functions of shared/fileio/TES in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "Setting.h"
@@ -11,6 +12,7 @@
 #include "MemoryManager.h"
 #include "shared/ArrayCount.h"
 #include "shared/OwnedRef.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400f70a0
 namespace ns_TES_PurgeBufferedCells {
@@ -352,11 +354,6 @@ void* TES_GetWorldSpace(Object* obj)
 
 // @f4 0x1400f7a90
 namespace ns_TES_SetWorldSpace {
-struct BSFixedString
-{
-    void* __restrict data;
-};
-
 struct TESWorldSpace;
 struct TESObjectCELL;
 struct NiNode;
@@ -1174,28 +1171,6 @@ void GatherQueuedRefFunctor_dtor(Arr* self)
 
 // @f4 0x140106830
 namespace ns_TES_ParticleObjectCache_dtor {
-// src: modding community
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    void DecRefCount()
-    {
-        const long remaining = _InterlockedDecrement(&m_uiRefCount);
-        if (!remaining) {
-            DeleteThis();
-        }
-    }
-
-private:
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 

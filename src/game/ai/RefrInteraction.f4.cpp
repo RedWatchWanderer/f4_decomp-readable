@@ -1,5 +1,6 @@
 // Functions of game/ai/RefrInteraction in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -145,11 +146,6 @@ public:
     }
 };
 
-// An intrusive reference count.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 // An object on the synchronized queue.  src: PC_PDB_2019 SyncQueueObj
 class SyncQueueObj : public BSIntrusiveRefCounted {

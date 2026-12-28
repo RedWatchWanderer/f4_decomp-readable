@@ -5,6 +5,8 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSimpleList.h"
@@ -252,18 +254,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 0x141b10930
-// src: PC_PDB_2019 0x141b10bf0
-// src: PDB 1.10.155 (its members)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (the read-lock policy: its two static members)
 template <class T>
@@ -508,13 +498,6 @@ public:
     float m_fScale;          // 3C
 };
 
-// src: PDB 1.10.155 (members, the size)
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;      // 00
-    float m_fRadius;         // 0C
-};
 
 class NiUpdateData;
 

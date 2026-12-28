@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nimain/NiParticlesData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <math.h>
@@ -51,7 +52,6 @@ struct TexCoordSet
     static void* operator new[](size_t size) { return HeapAlloc(size); }
 };
 
-struct NiBound { float x, y, z, radius; };
 
 struct NiGeometryData
 {

@@ -1,5 +1,7 @@
 // Functions of game/ai/combat/CombatBehaviorSearch in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimer.h"
+#include "AITimeStamp.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "NiRefObject.h"
@@ -377,26 +379,7 @@ extern float fCombatSearchCheckInterruptDelayTime_uValue_str;
 extern float fCombatSearchCheckInterruptUpdateTime_uValue_str;
 
 // src: PC_PDB_2019 (AITimer)
-class AITimer
-{
-public:
-    // src: reasoned name (starts the timer now for the given time)
-    void Start(float afTime)
-    {
-        fStartTime = AITimer_fTimer;
-        fTargetTime = afTime;
-    }
 
-    float fStartTime;                   // 00
-    float fTargetTime;                  // 04
-};
-
-// src: PC_PDB_2019 (AITimeStamp)
-class AITimeStamp
-{
-public:
-    float fTimeStamp;                   // 00
-};
 
 // src: PC_PDB_2019 (CombatBehaviorContextSearch; 0x30 bytes)
 class CombatBehaviorContextSearch
@@ -1399,12 +1382,6 @@ class BSPathingLOSGridMap;
 class CombatSearchLocation;
 class CombatSearchDoor;
 
-// A point in time on the AI clock (member name is a guess).
-class AITimeStamp
-{
-public:
-    float fTime;
-};
 
 // Members after SearchCenter are not used here.
 class CombatGroup
@@ -1582,11 +1559,6 @@ void CombatBehaviorSearchCenter::Enter()
 
 // @f4 0x141198ce0
 namespace ns_CombatBehaviorSearchInvestigateDoor_Update {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 class BGSWorldLocation {
 public:
   NiPoint3 Point;

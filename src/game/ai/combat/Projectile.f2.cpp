@@ -3,6 +3,8 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSSoundHandle.h"
+#include "NiTransform.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -223,10 +225,6 @@ public:
   char lightState[0x144];
   float m_fDimmer;
 };
-class BSSoundHandle {
-public:
-  unsigned soundID, flags;
-};
 extern bool BSSoundHandle_Stop(BSSoundHandle *) throw();
 namespace CELLJobs {
 struct AnimatedRefJobData;
@@ -393,12 +391,6 @@ namespace ns_Projectile_SetProjectileOrientation {
 
 extern float DEG_1_Projectile;
 
-class NiMatrix3 {
-public:
-	bool ToEulerAnglesZXY(float& rfZAngle, float& rfXAngle, float& rfYAngle) const;
-
-	float m_pEntry[3][3];
-};
 
 class TESObjectREFR {
 public:
@@ -472,19 +464,7 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-class NiMatrix3
-{
-public:
-    NiPoint3A entry[3];   // three aligned matrix rows
-};
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 template <class T>
 class NiPointer

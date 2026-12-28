@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiPoint3Interpolator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <intrin.h>
 
 // @f4 0x141c428b0
@@ -120,13 +121,6 @@ private:
     unsigned char m_padding[24 - 16];
 };
 
-struct NiPoint3
-{
-    NiPoint3() {}
-    NiPoint3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-
-    float x, y, z;
-};
 
 class NiPosData : public NiObject
 {

@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/objects/TESFurniture in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
@@ -1404,11 +1405,6 @@ public:
     Entry* pTable;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: PC_PDB_2019 (class TESContainer, 24 bytes)
 class TESContainer : public BaseFormComponent

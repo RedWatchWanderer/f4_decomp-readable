@@ -832,15 +832,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<K, V, Table> >
 {
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;     // name is a guess
-    volatile unsigned int uiLockCount;   // name is a guess
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

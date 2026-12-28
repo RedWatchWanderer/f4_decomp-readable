@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <emmintrin.h>
@@ -236,12 +237,6 @@ public:
 class BSNavmesh;
 struct BSNavmeshTriangle;
 
-// src: PC_PDB_2019 (BSPathingLocation, 48 bytes: its point first)
-class BSPathingLocation
-{
-public:
-    NiPoint3 Location;   // 0x00
-};
 
 // src: PC_PDB_2019 (BSFastNavmeshTriHandle, 16 bytes)
 struct BSFastNavmeshTriHandle
@@ -329,21 +324,6 @@ namespace ns_BSPathing_FindClosestOpenEdge_BSTSmartPointer {
 struct BSNavmesh;
 struct BSNavmeshTriangle;
 
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(NiPoint3 const& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 class BSTSmartPointerIntrusiveRefCount {};
 
@@ -2033,10 +2013,6 @@ struct MeshRef {
 };
 struct MeshQueue : ChunkQueue<MeshRef> {
   void BSTObjectArena_dtor_BSNavmesh();
-};
-class BSPathingLocation {
-public:
-  NiPoint3 Location;
 };
 struct MeshWorld {
   struct Methods {

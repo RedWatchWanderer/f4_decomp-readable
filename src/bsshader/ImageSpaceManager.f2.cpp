@@ -1,5 +1,6 @@
 // Functions of bsshader/ImageSpaceManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <string.h>
 #include "NiPoint3.h"
 #include <math.h>
@@ -47,11 +48,6 @@ void ImageSpaceManager_ApplyModifier(Object* object, void* a, void* b, Settings*
 
 // @f4 0x1427daf70
 namespace ns_ImageSpaceManager_GetDepthOfFieldParamsFromPoint {
-struct NiPoint2  // src: PDB 1.10.155
-{
-    float x;
-    float y;
-};
 
 struct Camera  // src: PDB 1.10.155
 {

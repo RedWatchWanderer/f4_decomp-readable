@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -714,9 +715,6 @@ class IVirtualMachine;
 class Object;
 }
 
-class BSIntrusiveRefCounted {
-    uint32_t refCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 struct BSTScatterTableDefaultHashPolicy;
@@ -992,11 +990,6 @@ class BSTSmartPointer
 {
 public:
     T* pObject;
-};
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
 };
 
 namespace BSCRC32
@@ -1841,15 +1834,6 @@ bool BGSGameScriptMenuEventHandler_lambda_68cc1dcd_operator_call(uint64_t arg1, 
 namespace ns_GameScript_LoadGameHelper_LoadListeners {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 namespace BSStorageDefs
 {
@@ -2879,11 +2863,6 @@ enum ForEachResult {
     kContinue = 1
 };
 }
-
-class BSFixedString {
-public:
-    const char* QString() const;
-};
 
 class BSStorage {
 public:
@@ -4585,14 +4564,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_4cddb4c3(Target* target, 
 
 // @f4 0x14133c370
 namespace ns_GameScript_SaveMap_EventRegistrationObjectList {
-class BSFixedString
-{
-public:
-    const char* QString() const throw();
-
-    const void* pData;
-};
-
 namespace BSStorageDefs
 {
     enum ErrorCode

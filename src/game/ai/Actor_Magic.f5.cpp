@@ -1,14 +1,10 @@
 // Functions of game/ai/Actor_Magic in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140e10bc0
 namespace ns_Actor_UpdateAlpha {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 // Holds a read lock for its scope.
 class BSAutoReadLock {
@@ -23,14 +19,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-// src: PC_PDB_2019 (BSExtraData: vtable, next, type)
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint64_t uiType;
-};
 
 class BaseExtraList {
 public:

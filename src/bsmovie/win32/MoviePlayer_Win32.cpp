@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <windows.h>
 #include <sys/stat.h>
 #include "BSTEventSink.h"
@@ -673,12 +674,6 @@ namespace ns_CreateScreenQuadShape {
 class BSTriShape;
 class NiColorA;
 
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 namespace BSGraphics
 {

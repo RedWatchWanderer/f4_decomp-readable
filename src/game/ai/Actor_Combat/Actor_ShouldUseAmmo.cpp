@@ -1,5 +1,7 @@
 // src: PC_PDB_2019 0x140dfde80
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
 #include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -298,10 +300,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
@@ -349,13 +347,6 @@ public:
     bool bPredestroyed;
 };
 
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;
-    uint8_t ucFlags;
-};
 
 class IMovementState {
 public:

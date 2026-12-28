@@ -6,6 +6,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <xmmintrin.h>
 #include "BSTArray.h"
 #include "BSTAlignedHeapArrayAllocatorBase.h"
@@ -212,10 +213,6 @@ public:
     virtual ~BSTEventSink() {}
 };
 
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 class BSTAlignedHeapArrayAllocatorBase
 {
@@ -699,12 +696,6 @@ public:
     }
   }
 };
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  unsigned data[2];
-};
 struct ReadGuard {
   BSReadWriteLock *lock;
   ReadGuard(BSReadWriteLock &l) : lock(&l) { lock->LockForRead(); }
@@ -924,18 +915,6 @@ public:
 
 class Actor;
 
-// A read/write lock.
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;   // 0x0
-    volatile unsigned int uiLock;  // 0x4
-};
 
 // Holds a lock for reading for its scope.
 class BSAutoReadLock
@@ -1134,15 +1113,6 @@ class BSPointerHandle : public Handle {
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Unknown_Handle;
 
-// A reader-writer lock.  src: PC_PDB_2019 BSReadWriteLock
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // Locks a BSReadWriteLock for reading.  src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSReadLockPolicy>)
 template <class T>
@@ -1271,11 +1241,6 @@ namespace ns_BGSSynchronizedAnimationInstance_PrintDebugText {
 class __declspec(align(16)) NiPoint4 {
 public:
   float x, y, z, w;
-};
-struct NiTransform {
-  NiPoint4 rotation[3];
-  NiPoint3 translate;
-  float scale;
 };
 class IDebugText {
 public:
@@ -2211,15 +2176,6 @@ void BGSSynchronizedAnimationInstance::UpdateModelSpace()
 
 // @f4 0x14080f830
 namespace ns_BGSSynchronizedAnimationInstance_SetTransformDeltaSource {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-    unsigned uiWriterThread;
-    volatile unsigned uiLockCount;
-};
 template<class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
     static void Unlock(T& lock) { lock.UnlockRead(); }
@@ -2259,10 +2215,7 @@ public:
 class BSTransformDeltaEvent;
 template<class T> class BSTEventSource;
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
-class BSIntrusiveRefCounted { public: unsigned int uiRefCount; };
 class __declspec(align(16)) NiPoint4 { public: float x, y, z, w; };
-class NiMatrix3 { public: NiPoint4 m_pEntry[3]; };
-class NiTransform { public: NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 
 template<int IndexBits, int AgeBits> class BSUntypedPointerHandle { public: unsigned uiHandle; };
 class TESObjectREFR;
@@ -3145,14 +3098,6 @@ bool BGSSynchronizedAnimationManager::EvaluateAction(BGSActionData &arData,
 
 // @f4 0x140811490
 namespace ns_BGSSynchronizedAnimationManager_ProcessesScenes {
-struct BSReadWriteLock
-{
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock
 {
@@ -3220,16 +3165,6 @@ void BGSSynchronizedAnimationManager::ProcessesScenes()
 
 // @f4 0x140811690
 namespace ns_BGSSynchronizedAnimationManager_FindSceneCharacters {
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>)
 template <class T>
@@ -3353,16 +3288,6 @@ bool BGSSynchronizedAnimationManager::FindSceneCharacters(BSPointerHandle<TESObj
 
 // @f4 0x140811750
 namespace ns_BGSSynchronizedAnimationManager_PrintDebugText {
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>)
 template <class T>
@@ -3505,16 +3430,6 @@ void BGSSynchronizedAnimationManager::PrintDebugText(IDebugText& arText, BSPoint
 
 // @f4 0x140811920
 namespace ns_BGSSynchronizedAnimationManager_PlayerSwitchedBehaviorGraphs {
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>)
 template <class T>
@@ -3629,16 +3544,6 @@ bool BGSSynchronizedAnimationManager::PlayerSwitchedBehaviorGraphs(Actor& arPlay
 
 // @f4 0x1408119e0
 namespace ns_BGSSynchronizedAnimationManager_FlagActorForEarlyExit {
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>)
 template <class T>
@@ -3788,15 +3693,6 @@ namespace BSContainer
     };
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy
@@ -4211,16 +4107,6 @@ void BGSSynchronizedAnimationManager::RemoveScenesContainingReference(
 
 // @f4 0x140811e50
 namespace ns_BGSSynchronizedAnimationManager_DisableSynchronizationForReference {
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForWrite();
-	void UnlockWrite();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockWriteLockPolicy>)
 template <class T>
@@ -4324,16 +4210,6 @@ bool BGSSynchronizedAnimationManager::DisableSynchronizationForReference(BSPoint
 
 // @f4 0x140811f00
 namespace ns_BGSSynchronizedAnimationManager_GetLeadForSceneContaining {
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>)
 template <class T>
@@ -4476,16 +4352,6 @@ BSPointerHandle<TESObjectREFR> BGSSynchronizedAnimationManager::GetLeadForSceneC
 namespace ns_BGSSynchronizedAnimationManager_GetScenesForReference {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>)
 template <class T>
@@ -4629,14 +4495,6 @@ bool BGSSynchronizedAnimationManager::GetScenesForReference(BSPointerHandle<TESO
 
 // @f4 0x140812280
 namespace ns_BGSSynchronizedAnimationManager_SaveGame {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -5595,10 +5453,6 @@ struct BSTTuple {
     T2 second;
 };
 
-// A transform: rotation, translation and scale (64 bytes, 16-byte aligned).  src: reasoned
-struct __declspec(align(16)) NiTransform {
-    float data[16];
-};
 
 namespace BGSSynchronizedAnimationManager {
     // What a synchronized scene event carries.  src: PC_PDB_2019
@@ -6016,10 +5870,6 @@ struct BSTTuple {
     T2 second;
 };
 
-// A transform: rotation, translation and scale (64 bytes, 16-byte aligned).  src: reasoned
-struct __declspec(align(16)) NiTransform {
-    float data[16];
-};
 
 namespace BGSSynchronizedAnimationManager {
     // What a synchronized scene event carries.  src: PC_PDB_2019

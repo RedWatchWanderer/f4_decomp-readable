@@ -1,5 +1,6 @@
 // Functions of bsshader/DebrisInstanceNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <stdint.h>
 #include <intrin.h>
 #include <math.h>
@@ -394,11 +395,6 @@ uint64_t * NVFlex_DebrisInstanceNode_ctor_uint64(uint64_t *argument1,uint64_t ar
 
 // @f4 0x142834b30
 namespace ns_NVFlex_DebrisInstanceNode_CacheProperties {
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 struct NiColor
 {

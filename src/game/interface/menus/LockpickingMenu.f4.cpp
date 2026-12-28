@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include <intrin.h>
@@ -22,9 +23,11 @@
 namespace ns_LockpickingMenu_ctor {
 class BGSReverbParameters;
 class BGSSoundDescriptorForm;
-class BSFixedString;
+class BSAudio;
+class BSAudioManager;
 class BSGFxShaderFXTarget;
 class BSISoundDescriptor;
+class BSISoundOutputModel;
 class BSScaleformManager;
 class BSSoundHandle;
 
@@ -123,9 +126,6 @@ class BSInputEventUser {
 public:
   virtual ~BSInputEventUser();
 };
-class BSFixedString {
-  const char *value;
-};
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 protected:
   Value menuObj;
@@ -204,6 +204,10 @@ public:
   }
 };
 class BSISoundDescriptor {};
+class BSISoundOutputModel {
+public:
+  virtual ~BSISoundOutputModel();
+};
 struct SoundForm {
   virtual ~SoundForm();
   char data[24];
@@ -214,6 +218,8 @@ public:
   BSISoundDescriptor sound;
 };
 class BGSReverbParameters : public SoundForm, public BSISoundOutputModel {};
+class BSAudioManager {};
+class BSAudio : public BSAudioManager {};
 struct NiNodePtr {
   NiNode *ptr;
   NiNodePtr() : ptr(0) {}
@@ -355,14 +361,6 @@ struct REFR_LOCK
     bool IsBroken() const;
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class ExtraLock : public BSExtraData
 {

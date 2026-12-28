@@ -3,6 +3,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -289,30 +290,6 @@ namespace ns_CombatBehaviorGroundAttack_Update {
 // away than its weapon reaches.  When the time is up the attacker drops its path and asks to fly
 // again.
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    // src: PC_PDB_2019 0x1400118f0 (NiRefObject::DecRefCount returns the new count)
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount =
-            static_cast<unsigned int>(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-        if (uiCount == 0)
-            DeleteThis();
-        return uiCount;
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // The handled objects keep the free-list bits of their handle in the low bits of the count.
 class BSHandleRefObject : public NiRefObject
@@ -500,13 +477,6 @@ public:
     T Flags;
 };
 
-class BSPathingLocation
-{
-public:
-    NiPoint3 Point;
-    unsigned int uiFlags;
-    unsigned long long uiTarget;
-};
 
 // The pathing request a combat path builds: the two flags this action sets are in the byte at
 // +0x083.

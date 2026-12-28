@@ -3,6 +3,10 @@
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "Actor.h"
@@ -308,11 +312,6 @@ public:
     char referenceTail[0x110 - 0xf8];
 };
 
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-    char magicTargetData[0x10];
-};
 
 class ActorState {
 public:
@@ -1205,12 +1204,6 @@ public:
   T &operator[](unsigned i) { return static_cast<T *>(data)[i]; }
 };
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  volatile long refCount;
-};
 
 class BSHandleRefObject {
 public:
@@ -2020,17 +2013,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 // src: RTTI (base types) and reasoned name (target position)
 class TESObjectREFR : public TESForm,
@@ -2183,11 +2166,6 @@ class CombatEventSource
 
 enum COMBAT_STANCE : int;
 
-class AITimer
-{
-    float startTime;
-    float duration;
-};
 
 // src: PC_PDB_2019 0x1408a04e0
 class CombatController : public CombatEventSource
@@ -2974,12 +2952,6 @@ public:
     void* unk40;   // 0x40
 };
 
-// src: PC_PDB_2019 (BSIntrusiveRefCounted)
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;   // 0x00 (volatile-qualified in the PDB; left out as in the shared headers)
-};
 
 class BSPathingSolution : public BSIntrusiveRefCounted
 {
@@ -3259,10 +3231,6 @@ class CombatEventSource {
     unsigned pendingChanges;
 };
 
-struct AITimer {
-    float startTime;
-    float duration;
-};
 
 enum COMBAT_STANCE : uint32_t;
 
@@ -11326,22 +11294,6 @@ void BSTArray_CombatViewController_BSTArrayHeapAllocator_Remove(void* storage, u
 
 // @f4 0x1408a9c10
 namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_Remove {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class CombatArea : public NiRefObject {
@@ -11392,22 +11344,6 @@ void NiPointerCombatAreaArray::Remove(uint32_t index, uint32_t count)
 
 // @f4 0x1408a9cf0
 namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_Remove {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class CombatObject : public NiRefObject {
@@ -11779,23 +11715,6 @@ bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t c
 // src: PC_PDB_2019 0x141b11070 (BSTArrayHeapAllocator::Reallocate; the shared header does not declare it yet)
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -11886,23 +11805,6 @@ bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t c
 // src: PC_PDB_2019 0x141b11070 (BSTArrayHeapAllocator::Reallocate; the shared header does not declare it yet)
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 template <class T>

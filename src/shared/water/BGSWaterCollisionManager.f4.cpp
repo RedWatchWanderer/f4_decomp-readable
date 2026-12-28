@@ -1,6 +1,7 @@
 // Functions of shared/water/BGSWaterCollisionManager in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
@@ -239,11 +240,6 @@ struct LOADED_REF_DATA {
     short iUnderwaterCount;
 };
 
-// A count of references kept inside the object.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 // A BSTSmallArray<hknpBodyId,1>: one body id inline, more on the heap.  src: PC_PDB_2019 (BSTSmallArray layout)
 struct Unknown_SmallArray {
@@ -469,11 +465,6 @@ extern ImageSpaceManager* ImageSpaceManager_pInstance;
 // The player.
 extern TESObjectREFR* pPlayer_2;
 
-class BSIntrusiveRefCounted
-{
-public:
-    volatile unsigned int uiRefCount;   // 0x0
-};
 
 // Index of the first item the predicate accepts, from auiStart, or -1.
 template <class T, class F, class A, class K>
@@ -650,10 +641,6 @@ public:
     hknpWorld* AccessWorld();
 };
 
-struct BSIntrusiveRefCounted
-{
-    uint32_t refCount;
-};
 
 class BGSWaterCollisionManager
 {
@@ -873,7 +860,6 @@ struct hknpEvent;
 struct hknpEventSignal;
 extern hknpEventSignal& hknpWorld_getEventSignal_hknpBodyId(hknpBSWorld*, int, hknpBodyId);
 
-class BSIntrusiveRefCounted { protected: unsigned refCount; };
 namespace BGSWaterCollisionManager { class BGSWaterUpdateI; }
 typedef void (BGSWaterCollisionManager::BGSWaterUpdateI::*WaterHandler)(const hknpEventHandlerInput&,const hknpEvent&);
 namespace BGSWaterCollisionManager {

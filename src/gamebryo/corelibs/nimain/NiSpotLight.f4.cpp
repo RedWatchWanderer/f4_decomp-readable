@@ -1,5 +1,9 @@
 // Functions of gamebryo/corelibs/nimain/NiSpotLight in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "NiTransform.h"
+#include "NiPoint3.h"
 #include <new>
 #include "BSFixedString.h"
 #include "NiObject.h"
@@ -54,22 +58,8 @@ class NiObjectNET : public NiObject {
     NiExtraDataContainer* extra;
 };
 
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 struct NiPoint4 { float x, y, z, w; };
-struct NiMatrix3 { NiPoint4 entry[3]; };
-struct NiTransform { NiMatrix3 rotate; NiPoint3 translate; float scale; };
-struct NiBound { NiPoint3 center; float radius; };
 
 class __declspec(align(16)) NiAVObject : public NiObjectNET {
     NiNode* m_pkParent;

@@ -1,6 +1,8 @@
 // Functions of game/magic/MagicTarget in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSSoundHandle.h"
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -1949,13 +1951,6 @@ public:
     EnchantmentItem* GetEnchantment() const;
 };
 
-// src: reasoned from the sound handle, effect controller and caster used by ActiveEffect
-struct BSSoundHandle
-{
-    unsigned int soundID;
-    bool assumeSuccess;
-    unsigned int state;
-};
 
 class ActiveEffectReferenceEffectController
 {
@@ -4687,11 +4682,6 @@ private:
     uint8_t formType;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESObject : public TESForm {};
 class BGSPreviewTransform : public BaseFormComponent { const void* transform; };
@@ -7788,14 +7778,12 @@ public:
         return reinterpret_cast<Check>((*reinterpret_cast<void* const* const*>(this))[8])(this, spell, effect, source);
     }
 };
-class BSIntrusiveRefCounted { public: unsigned int uiRefCount; };
 template<int I,int A> class BSUntypedPointerHandle { public: unsigned int iBits; };
 template<class T,class Handle> class BSPointerHandle : public Handle {};
 class TESObjectREFR; class NiNode;
 class ActiveEffectReferenceEffectController : public ReferenceEffectController {
 public: ActiveEffect* pEffect; NiPoint3 WindPoint; BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > hTarget;
 };
-class BSSoundHandle {public: unsigned int iSoundID; bool bAssumeSuccess; unsigned char eState;};
 template<class T> class NiPointer { public: T* pObject; };
 class ActiveEffect : public BSIntrusiveRefCounted {
 public:

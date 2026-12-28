@@ -65,11 +65,6 @@ bool BSBlendTreadTransfInterpolator::StoreSingleValue(float fTime, NiObjectNET* 
 namespace ns_BSBlendTreadTransfInterpolator_BlendValues {
 class NiObjectNET;
 
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 
 class NiQuaternion {
 public:

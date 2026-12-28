@@ -1,5 +1,6 @@
 // Functions of bsshader/shaders/BSDFPrePassShader in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <stdint.h>
 
 // @f4 0x142862870
@@ -103,12 +104,6 @@ struct ID3D11DeviceContext
     virtual void DSSetConstantBuffers(unsigned int startSlot, unsigned int bufferCount, ID3D11Buffer* const* buffers);
 };
 
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 template <class T>
 class NiPointer

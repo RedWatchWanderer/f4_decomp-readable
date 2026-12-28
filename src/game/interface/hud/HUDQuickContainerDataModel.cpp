@@ -1,5 +1,9 @@
 // Functions of game/interface/hud/HUDQuickContainerDataModel in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSExtraData.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -1002,7 +1006,6 @@ public:
   TESBoundObject* pObject;
   Stack* spStackData;
 };
-class BSReadWriteLock { public: void LockForRead(); void UnlockRead(); };
 class ReadLock {
 public:
   BSReadWriteLock* lock;
@@ -1250,14 +1253,6 @@ class TESObjectREFR; // src: PDB 1.10.155
 class TESKey;        // src: PDB 1.10.155
 struct REFR_LOCK;    // src: PDB 1.10.155
 
-// src: PDB 1.10.155
-struct __declspec(align(8)) BSExtraData
-{
-	void* __vftable;
-	BSExtraData* pNext;
-	uint16_t usFlags;
-	uint8_t cEtype;
-};
 
 // src: PDB 1.10.155
 struct ExtraLock : BSExtraData
@@ -6465,14 +6460,12 @@ struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;};
 class TESBoundObject;
 class ExtraDataList;
-class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 class BGSInventoryItem {
 public:
  class Stack:public BSIntrusiveRefCounted {public:virtual ~Stack();BSTSmartPointer<Stack> spNextStack;BSTSmartPointer<ExtraDataList> spExtra;unsigned int uiCount;unsigned short usFlags;};
  TESBoundObject* pObject;BSTSmartPointer<Stack> spStackData;
 };
 class ContainerObject {public:unsigned int uiCount;TESBoundObject* pObject;};
-class BaseFormComponent {public:virtual ~BaseFormComponent();};
 class TESContainer:public BaseFormComponent {
 public:ContainerObject** pContainerObjectsA;unsigned int uiNumContainerObjects;
  template<class F>BSContainer::ForEachResult ForEachContainerObject(const F&);

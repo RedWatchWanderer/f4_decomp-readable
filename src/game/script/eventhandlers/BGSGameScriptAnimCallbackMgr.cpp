@@ -125,10 +125,6 @@ bool Loader::GameScript_Internal_LatentAnimationCallback_Load(IStorage* a_storag
 
 // @f4 0x1412c9100
 namespace ns_GameScript_Internal_AnimationEventCallback_Save {
-struct BSIntrusiveRefCounted
-{
-    mutable unsigned int refCount;
-};
 
 class MemoryManager
 {
@@ -310,10 +306,6 @@ namespace ns_GameScript_Internal_CallbackList_Save {
 // src: PC_PDB_2019 0x141b41fe0 (BSFixedString::QString)
 const char* BSFixedString_QString(const BSFixedString* string);
 
-// src: PC_PDB_2019 (base of BSStorage and CallbackList)
-class BSIntrusiveRefCounted {
-    unsigned int refCount; // src: reasoned from the intrusive reference count
-};
 
 namespace BSStorageDefs {
     // src: PC_PDB_2019 (BSStorage::PrepareStreamBuffer)
@@ -3525,12 +3517,6 @@ public:
     // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
     template <class F>
     BSContainer::ForEachResult ForEach(F& functor);
-};
-
-// A string from the global string pool.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSFixedString {
-public:
-    const char* data;
 };
 
 // The reference count policy of a smart pointer.  src: modding community (Buffout 4 PDB, name)

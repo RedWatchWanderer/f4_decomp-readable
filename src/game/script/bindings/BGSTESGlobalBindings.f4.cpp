@@ -273,12 +273,6 @@ void BindTESGlobalToScript(const BSTSmartPointer<BSScript::IVirtualMachine>& apV
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESGlobal {
 // src: PC_PDB_2019 0x1413f0f00
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };

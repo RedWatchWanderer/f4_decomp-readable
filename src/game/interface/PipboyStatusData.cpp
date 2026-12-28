@@ -1,5 +1,6 @@
 // Functions of game/interface/PipboyStatusData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
@@ -2250,15 +2251,6 @@ void PipboyStatusData::UpdateMenuOpened()
 
 // @f4 0x140c45c30
 namespace ns_PipboyStatusData_UpdatePipboyNotEquipped {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }

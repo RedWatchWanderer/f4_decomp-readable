@@ -1,5 +1,9 @@
 // Functions of bsmain/BSParticleSystemManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "NiTransform.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
@@ -365,14 +369,6 @@ struct NodeHolder {
     }
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
-};
 
 extern BSReadWriteLock ParticleSystemManagerLock;     // ParticleSystemManagerLock
 
@@ -539,13 +535,6 @@ void BSParticleSystemManager_SetAt_NiPointer(void* unused0, void* unused1, void*
 namespace ns_BSParticleSystemManager_AddEmitter {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long) throw();
 
-class BSReadWriteLock {
-public:
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-  void LockForRead() throw();
-  void UnlockRead() throw();
-};
 struct BSAutoWriteLock {
   BSReadWriteLock *lock;
   explicit BSAutoWriteLock(BSReadWriteLock &arLock) throw() : lock(&arLock) { lock->LockForWrite(); }
@@ -1525,23 +1514,8 @@ public:
     NiExtraDataContainer* m_pkExtraData;
 };
 
-struct NiMatrix3
-{
-    float m_pEntry[3][4];         // 0x00
-};
 
-struct NiTransform
-{
-    NiMatrix3 m_kRotate;          // 0x00
-    NiPoint3 m_kTranslate;        // 0x30
-    float m_fScale;               // 0x3c
-};
 
-struct NiBound
-{
-    NiPoint3 m_kCenter;           // 0x00
-    float m_fRadius;              // 0x0c
-};
 
 class NiAVObject : public NiObjectNET
 {

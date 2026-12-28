@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -35,11 +36,6 @@ namespace ns_VelocityObstacle_Utilities_OffsetEdgeList {
 // The allocator, count base, functor and generic array remain the provided types.
 template<class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
-// src: PC_PDB_2019 BSIntrusiveRefCounted, absent from the current supplied headers.
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 // src: PC_PDB_2019 BSNavmeshVertex, a containing structure, not a Point3 base.
 struct BSNavmeshVertex

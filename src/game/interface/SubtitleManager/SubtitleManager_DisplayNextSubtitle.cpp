@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
 
@@ -137,13 +138,6 @@ public:
     const char* data;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    uint64_t data;
-};
 
 class BSAutoWriteLock
 {

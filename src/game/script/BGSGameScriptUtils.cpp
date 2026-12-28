@@ -444,12 +444,6 @@ enum class Severity : int
     kFatal = 2,
 };
 
-// BSFixedString: one pointer wide string handle.  // src: PDB 1.10.155
-struct BSFixedString
-{
-    unsigned __int64 data;
-};
-
 // BSScript::ICachedErrorMessage: cached error message for lambda-based formatting.  // src: PDB 1.10.155
 struct CachedErrorMessage
 {
@@ -656,12 +650,6 @@ enum class Severity : int
     kWarning = 0,
     kError = 1,
     kFatal = 2,
-};
-
-// BSFixedString: one pointer wide string handle.  // src: PDB 1.10.155
-struct BSFixedString
-{
-    unsigned __int64 data;
 };
 
 // BSScript::ICachedErrorMessage: cached error message for lambda-based formatting.  // src: PDB 1.10.155

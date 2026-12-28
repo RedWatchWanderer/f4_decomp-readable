@@ -1,5 +1,6 @@
 // Functions of game/ai/animation/BSAlignBoneModifierInterface in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <string.h>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
@@ -331,11 +332,6 @@ namespace ns_NI2HKNS {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
-class NiMatrix3
-{
-public:
-    float m_pEntry[3][4];
-};
 
 class NiQuaternion
 {

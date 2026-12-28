@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
@@ -218,11 +219,6 @@ void NiQuaternion_ToRotation(const NiQuaternion* apQuat, NiMatrix3& arMatrix)
     arMatrix.entry[2].z = 1.0f - (fXX + fYY);
 }
 
-class NiPoint2 {
-public:
-    float x;   // 0x0
-    float y;   // 0x4
-};
 
 struct NiTransform {
     NiMatrix3 m_Rotate;      // 0x0

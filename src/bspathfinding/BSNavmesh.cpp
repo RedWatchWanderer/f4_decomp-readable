@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <windows.h>
 #include <intrin.h>
 #include "BSTArray.h"
@@ -746,9 +747,6 @@ struct BSNavmeshTriangle {
     uint8_t flags;
 };
 
-struct BSIntrusiveRefCounted {
-    long refCount;
-};
 
 class BSNavmesh {
     struct CoverIndexTable {
@@ -1137,9 +1135,6 @@ struct BSNavmeshEdgeVertices {
     BSNavmeshVertex* Vertices[2];
 };
 
-class BSIntrusiveRefCounted {
-    unsigned int refCount;
-};
 
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
@@ -1185,10 +1180,6 @@ struct BSNavmeshTriangle
     }
 };
 
-class BSIntrusiveRefCounted
-{
-    uint32_t uiRefCount;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -1286,11 +1277,6 @@ extern "C" void BSNavmesh_GetTriangleVertices_2(Cls* self, uint16_t index, void*
 
 // @f4 0x1424aef50
 namespace ns_BSNavmesh_GetMatchingTri_BSTSmartPointer {
-class BSIntrusiveRefCounted
-{
-public:
-	volatile long uiRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -2570,10 +2556,6 @@ public:
     const T& operator[](unsigned int i) const { return static_cast<const T*>(data)[i]; }
 };
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
@@ -2686,9 +2668,6 @@ struct BSNavmeshVertex : NiPoint3 {};
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 
-struct BSIntrusiveRefCounted {
-    long refCount;
-};
 
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
@@ -2741,9 +2720,6 @@ public:
     const T& operator[](unsigned int index) const { return static_cast<const T*>(this->data)[index]; }
 };
 
-struct BSIntrusiveRefCounted {
-    long refCount;
-};
 
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
@@ -3192,10 +3168,6 @@ struct BSNavmeshTriangle {
 
 struct BSNavmeshVertex;
 
-// src: PC_PDB_2019 (BSIntrusiveRefCounted)
-struct BSIntrusiveRefCounted {
-    uint32_t uiRefCount;
-};
 
 // A navmesh.  src: PC_PDB_2019 (layout, up to the triangles)
 class BSNavmesh {
@@ -3396,9 +3368,6 @@ struct BSNavmeshTriangle {
     uint32_t uiExtraInfo;
 };
 
-struct BSIntrusiveRefCounted {
-    int32_t iRefCount;
-};
 
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
@@ -3667,10 +3636,6 @@ public:
     }
 };
 
-struct BSIntrusiveRefCounted
-{
-    uint32_t uiRefCount;
-};
 
 struct BSNavmeshEdge
 {
@@ -4446,9 +4411,6 @@ private:
 };
 
 // src: PC_PDB_2019 0x1424b7a90
-class BSIntrusiveRefCounted {
-    uint32_t refCount;
-};
 
 // src: reasoned from the grid's bounding extents and triangle data
 struct BSNavmeshGrid {
@@ -10697,22 +10659,6 @@ void ChunkQueue::Clear(bool freePages) {
 
 // @f4 0x1424bf3f0
 namespace ns_BSTObjectArena_ClearFront_BSNavmeshObstacleData {
-// NiRefObject (reasoned name: the engine base of reference-counted objects): the count at +8, deleted through its second virtual when the count reaches zero.
-struct NiRefObject
-{
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;
-};
 
 struct SmartPointerQueue;
 void BSTObjectArena_RemoveHeadPage_BSNavmeshObstacleData(SmartPointerQueue* a_queue, bool a_flag);
@@ -12740,24 +12686,6 @@ void BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_RemoveFast(void* storage, ui
 
 // @f4 0x1424c0f00
 namespace ns_BSTArray_RemoveFast_BSNavmeshObstacleUndoData {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

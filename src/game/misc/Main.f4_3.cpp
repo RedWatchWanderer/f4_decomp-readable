@@ -1,5 +1,6 @@
 // Functions of game/misc/Main in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <new>
 #include <windows.h>
@@ -293,20 +294,6 @@ public:
     }
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    uint32_t DecRefCount() {
-        uint32_t uiCount = _InterlockedDecrement(&uiRefCount);
-        if (uiCount == 0)
-            DeleteThis();
-        return uiCount;
-    }
-
-    long uiRefCount;
-};
 
 template <class T>
 class NiPointer {

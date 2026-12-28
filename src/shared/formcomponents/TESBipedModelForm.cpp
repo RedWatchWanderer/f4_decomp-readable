@@ -10,6 +10,7 @@
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
 #include "shared/VtableObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x14014d3d0
 namespace ns_TESBipedModelForm_lambda_3917b636_operator_call {
@@ -398,14 +399,6 @@ const char* TESBipedModelForm_GetIcon(TESForm* apObj, TESObjectREFR* apRef)
 namespace ns_TESBipedModelForm_GetMessageIcon_TESForm {
 enum SEX { SEX_MALE = 0, SEX_FEMALE = 1 };
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    uint32_t QLength() const;
-    const char* pString;
-};
-
 struct SexIcon
 {
     BSFixedString path;
@@ -607,13 +600,6 @@ const char *GetPreferredSlotText(const void *object, int32_t index) {
 
 // @f4 0x14014dc90
 namespace ns_TESBipedModelForm_GetWorldModel_SEX {
-// A reference-counted engine string; only its address is used here.
-// src: reasoned name (the constructors that fill it build a pooled string)
-class BSFixedString {
-public:
-    const void* data;
-};
-
 // src: RTTI (class key TESModel)
 class TESModel {
 public:

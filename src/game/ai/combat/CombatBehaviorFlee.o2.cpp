@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorFlee in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <cstdint>
 #include <float.h>
 #include <new>
@@ -3787,21 +3788,6 @@ int32_t CombatBlackboardMember_SaveObject_BSTTuple(void* self, void* array, Blac
 namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyTunnel {
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3& operator=(const NiPoint3& r)
-    {
-        x = r.x;
-        y = r.y;
-        z = r.z;
-        return *this;
-    }
-};
 
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00
@@ -4040,21 +4026,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyTunne
 namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard {
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3& operator=(const NiPoint3& r)
-    {
-        x = r.x;
-        y = r.y;
-        z = r.z;
-        return *this;
-    }
-};
 
 struct BSFastNavmeshTriLocation {
     void* pNavmesh;        // +0x00

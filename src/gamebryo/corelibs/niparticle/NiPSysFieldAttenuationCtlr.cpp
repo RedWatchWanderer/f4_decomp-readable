@@ -78,20 +78,25 @@ void NiPSysFieldAttenuationCtlr_LinkObject(void)
 // @f4 0x141c71d40
 namespace ns_NiPSysFieldAttenuationCtlr_RegisterStreamables {
 // src: PC_PDB_2019 0x141c71d40
-class NiObject;
+class NiStream;
 
-class NiPSysFieldAttenuationCtlr
+// src: PC_PDB_2019 0x141c7ffc0
+class NiPSysModifierFloatCtlr
 {
 public:
-    virtual bool IsEqual(NiObject* pkObject);
+    virtual bool RegisterStreamables(NiStream& kStream);
 };
 
-extern bool NiPSysModifierFloatCtlr_RegisterStreamables(NiPSysFieldAttenuationCtlr* controller, NiObject* pkObject);
+class NiPSysFieldAttenuationCtlr : public NiPSysModifierFloatCtlr
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream) override;
+};
 
 // src: PC_PDB_2019 0x141c71d40
-bool NiPSysFieldAttenuationCtlr::IsEqual(NiObject* pkObject)
+bool NiPSysFieldAttenuationCtlr::RegisterStreamables(NiStream& kStream)
 {
-    return NiPSysModifierFloatCtlr_RegisterStreamables(this, pkObject);
+    return NiPSysModifierFloatCtlr::RegisterStreamables(kStream);
 }
 }   // namespace ns_NiPSysFieldAttenuationCtlr_RegisterStreamables
 

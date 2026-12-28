@@ -938,28 +938,6 @@ public:
     const void* pData;
 };
 
-// Gamebryo's reference-counted base (after CommonLibF4 NiRefObject.h).
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount));
-    }
-
-    // src: CommonLibF4 NiRefObject.h
-    void DecRefCount()
-    {
-        uint32_t uiNewRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (uiNewRefCount == 0)
-            DeleteThis();
-    }
-
-    uint32_t uiRefCount;
-};
 
 // Gamebryo's reference-counting pointer (after CommonLibF4 NiSmartPointer.h).
 template <class T>

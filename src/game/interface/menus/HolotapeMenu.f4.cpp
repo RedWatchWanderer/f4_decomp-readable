@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 #include <memory>
@@ -412,16 +413,6 @@ public:
     T* m_pObject;
 };
 
-// src: PC_PDB_2019 0x141b10930, 0x141b10bf0; src: PDB 1.10.155 (its members)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (the read-lock policy: its two static members)
 template <class T>
@@ -1298,11 +1289,6 @@ public:
     uint32_t eInputContext;
 };
 
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock (layout)
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // An optional HUD mode.  src: PC_PDB_2019 BSTOptional<HUDModeType> (layout)
 struct Unknown_HUDMode {

@@ -1,5 +1,6 @@
 // Functions of shared/formcomponents/TESRaceForm in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -77,7 +78,7 @@ void TESRaceForm_ClearDataComponent()
 // @f4 0x140164d20
 namespace ns_TESRaceForm_CopyComponent {
 // src: FO4 RTTI identifies BaseFormComponent and TESRaceForm.
-class BaseFormComponent{public:virtual ~BaseFormComponent();};class TESRaceForm:public BaseFormComponent{public:void* race;void CopyComponent(BaseFormComponent*);};void TESRaceForm::CopyComponent(BaseFormComponent* value){TESRaceForm* other=dynamic_cast<TESRaceForm*>(value);if(other)race=other->race;}
+class TESRaceForm:public BaseFormComponent{public:void* race;void CopyComponent(BaseFormComponent*);};void TESRaceForm::CopyComponent(BaseFormComponent* value){TESRaceForm* other=dynamic_cast<TESRaceForm*>(value);if(other)race=other->race;}
 }   // namespace ns_TESRaceForm_CopyComponent
 
 // @f4 0x140164d70

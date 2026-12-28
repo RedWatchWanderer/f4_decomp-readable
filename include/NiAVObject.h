@@ -4,12 +4,13 @@
 // functions of NiObject it overrides) and CommonLibF4 (RE::NiAVObject, MIT) for the layout and for the 18 virtual
 // functions it adds and their order, which is the 1.10.163 one. The field names are the ones the tree's own copies
 // agree on, with the count: m_kWorld (330), m_pkParent (326), m_kLocal (305), m_uFlags (234), m_kWorldBound (201),
-// m_spCollisionObject (184), m_kPreviousWorld (152), uiUserData (123). The five fields at the end had no majority in
-// the tree and used to carry CommonLibF4's names; momusdigital read the PDB's own names and types for them on #12,
-// and those are what they carry now.
-// PostLinkObject (slot 33) is NOT declared here, unlike in NiObjectNET: the symbols hold no NiAVObject one. That is
-// the symbol list's silence, not a finding - an override folded into an identical function would be missing from it
-// the same way - so the slot is left to NiObjectNET's rather than claimed either way.
+// m_spCollisionObject (184), m_kPreviousWorld (152), uiUserData (123). The five fields at the end, fFadeAmount,
+// eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel and ucPreviousMeshLODLevel, had no majority in the tree,
+// so they carry the PDB's own names and types.
+// PostLinkObject (slot 33) is NOT declared here, unlike in NiObjectNET, and that is the PDB's own answer rather than
+// a gap in ours: the class record for NiAVObject does not declare it, while NiObjectNET's record does, and the eight
+// it does declare are the eight above. So the slot is NiObjectNET's, not left unclaimed because the symbol list
+// happened to be quiet about it.
 // Nothing here is defined, meaning none of these functions has a body.
 #pragma once
 #include "f4_common.h"
@@ -76,3 +77,19 @@ public:
     unsigned char ucCurrentMeshLODLevel;                  // 0x11e
     unsigned char ucPreviousMeshLODLevel;                 // 0x11f
 };
+
+// Layout verification (14 PC_PDB_2019 sizeof/offsetof static_asserts; offsetof comes from f4_common.h)
+static_assert(sizeof(NiAVObject) == 0x120, "sizeof(NiAVObject)");
+static_assert(offsetof(NiAVObject, m_pkParent) == 0x28, "offsetof(NiAVObject, m_pkParent)");
+static_assert(offsetof(NiAVObject, m_kLocal) == 0x30, "offsetof(NiAVObject, m_kLocal)");
+static_assert(offsetof(NiAVObject, m_kWorld) == 0x70, "offsetof(NiAVObject, m_kWorld)");
+static_assert(offsetof(NiAVObject, m_kWorldBound) == 0xb0, "offsetof(NiAVObject, m_kWorldBound)");
+static_assert(offsetof(NiAVObject, m_kPreviousWorld) == 0xc0, "offsetof(NiAVObject, m_kPreviousWorld)");
+static_assert(offsetof(NiAVObject, m_spCollisionObject) == 0x100, "offsetof(NiAVObject, m_spCollisionObject)");
+static_assert(offsetof(NiAVObject, m_uFlags) == 0x108, "offsetof(NiAVObject, m_uFlags)");
+static_assert(offsetof(NiAVObject, uiUserData) == 0x110, "offsetof(NiAVObject, uiUserData)");
+static_assert(offsetof(NiAVObject, fFadeAmount) == 0x118, "offsetof(NiAVObject, fFadeAmount)");
+static_assert(offsetof(NiAVObject, eMultType) == 0x11c, "offsetof(NiAVObject, eMultType)");
+static_assert(offsetof(NiAVObject, cMeshLODFadingLevel) == 0x11d, "offsetof(NiAVObject, cMeshLODFadingLevel)");
+static_assert(offsetof(NiAVObject, ucCurrentMeshLODLevel) == 0x11e, "offsetof(NiAVObject, ucCurrentMeshLODLevel)");
+static_assert(offsetof(NiAVObject, ucPreviousMeshLODLevel) == 0x11f, "offsetof(NiAVObject, ucPreviousMeshLODLevel)");

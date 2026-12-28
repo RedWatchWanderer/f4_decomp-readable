@@ -23,6 +23,7 @@
 #include "shared/Position.h"
 #include "shared/QueueNode.h"
 #include "shared/ValueBuffer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141643b90
 namespace ns_BSTScatterTableBase_Rehash_ClipGeneratorSaveData {
@@ -104,12 +105,6 @@ namespace BSCRC32 {
     void GenerateCRC(uint32_t& crc, uint64_t value, uint32_t seed);
 }
 
-// A pooled, case-insensitive string; equal strings share one buffer.  src: PC_PDB_2019
-class BSFixedString {
-public:
-    const char* data;
-};
-
 // src: PC_PDB_2019
 namespace BShkbUtils {
 
@@ -137,12 +132,16 @@ struct SavedDirectAtModifierData {
 }
 
 // src: PC_PDB_2019
+struct BSTScatterTableDefaultKVStorage {
+};
+
+// src: PC_PDB_2019
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
     uint32_t operator()(const BSFixedString& key) const
     {
         uint32_t crc;
-        BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(key.data), 0);
+        BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(key.pData), 0);
         return crc;
     }
 };

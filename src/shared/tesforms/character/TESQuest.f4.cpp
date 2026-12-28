@@ -4,6 +4,8 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <string.h>
@@ -951,12 +953,6 @@ public:
   bool Test(unsigned bit) const { return (flags >> bit) & 1; }
 };
 
-struct BSReadWriteLock {
-  unsigned uiWriterThread;
-  volatile unsigned uiLock;
-  void LockForWrite();
-  void UnlockWrite();
-};
 struct WriteLock {
   BSReadWriteLock *lock;
   explicit WriteLock(BSReadWriteLock *l) : lock(l) { lock->LockForWrite(); }
@@ -1987,12 +1983,6 @@ public:
     void DetachFromAlias(BGSBaseAlias*);
     void UpdateLinkedAliases() const;
 };
-class BSReadWriteLock {
-    unsigned writerThread, lock;
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 struct BSWriteLockGuard {
     BSReadWriteLock* lock;
     explicit BSWriteLockGuard(BSReadWriteLock* ptr) : lock(ptr) { lock->LockForWrite(); }
@@ -2155,16 +2145,6 @@ class BGSLocation;
 class BGSStoryEvent;
 class TESObjectREFR;
 
-// A read/write lock (private copy of the flag-only BSReadWriteLock.h with the two members called here).
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
-};
 
 // Holds a lock for writing for its scope.  src: PC_PDB_2019 (BSAutoWriteLock)
 class BSAutoWriteLock
@@ -2425,13 +2405,6 @@ void TESQuest::ClearPartialAliasFill()
 
 // @f4 0x1405daf40
 namespace ns_TESQuest_ClearRefAlias {
-// src: modding community
-struct BSReadWriteLock {
-    void UnlockWrite();
-
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -2723,15 +2696,6 @@ public:
     BSTSmallArray() {}
 };
 
-// src: PC_PDB_2019 (LockForWrite and UnlockWrite); src: PDB 1.10.155 (members, the size 0x8)
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // src: PDB 1.10.155 (class BGSDynamicPersistenceManager, the nested RefPromoteAutoLock struct of size 0x1 and its constructor and destructor)
 class BGSDynamicPersistenceManager {
@@ -2816,13 +2780,6 @@ public:
 
 void BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(GlobalLock* lock);
 
-class BSReadWriteLock {
-public:
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    volatile int32_t lockValue;
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -2876,11 +2833,6 @@ void PackageRegistry::TESQuest_AddRefToCollectionAlias(Actor* actor, Package* pa
 
 // @f4 0x1405db540
 namespace ns_TESQuest_GetRefCollectionCount {
-// Read/write lock guarding the quest's alias tables.  // src: PDB 1.10.155
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lock;
-};
 
 // One aliased ref collection: a small array of object handles (24 bytes).  // src: PDB 1.10.155
 struct RefCollectionEntry {
@@ -2950,14 +2902,6 @@ unsigned int TESQuest::GetRefCollectionCount(const BGSRefCollectionAlias* arAlia
 
 // @f4 0x1405db5b0
 namespace ns_TESQuest_GetAtRefCollection {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    volatile unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
 
 class BSAutoReadLock
 {
@@ -3335,14 +3279,6 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 class BSAutoWriteLock {
 public:
@@ -3822,14 +3758,6 @@ public:
     uint32_t uiSize;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 class BSAutoReadLock {
 public:
@@ -4058,15 +3986,6 @@ public:
 extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;   // the invalid handle
 extern const ObjectRefHandle hPlayer_2;   // the player's handle
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -4732,15 +4651,6 @@ namespace BSContainer
     };
 }
 
-// src: PDB 1.10.155 (class, member, QString); a private stand-in because the shared header declares no member
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;   // 0x0
-};
-
 // src: PDB 1.10.155 (class, PrintLine and its parameters)
 class ConsoleLog
 {
@@ -4877,16 +4787,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 {
 };
 
-// src: PDB 1.10.155 (class, LockForRead, UnlockRead and the members)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
-};
 
 // src: PDB 1.10.155 (Lock and Unlock): the read-lock policy of the shared BSAutoLock
 template <class T>
@@ -5091,12 +4991,6 @@ void TESQuest::OutputAliases()
 
 // @f4 0x1405dcf60
 namespace ns_TESQuest_GetAliasedRef {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 class BSAutoReadLock
 {
@@ -5856,12 +5750,6 @@ public:
     uint8_t unknown024[0x4];
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x10); a private stand-in until include/ has it
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: PDB 1.10.155 (base and the member; the size, 0x10)
 class TESFullName : public BaseFormComponent
@@ -5870,11 +5758,13 @@ public:
     uint8_t unknown008[0x8];
 };
 
-// src: PDB 1.10.155 (the member)
-class BSFixedString
+// src: PDB 1.10.155 (struct QUEST_DATA: the members)
+struct QUEST_DATA
 {
-public:
-    BSStringPoolEntry* pData;
+    float fQuestDelayTime;
+    unsigned short usFlags;
+    unsigned char ucPriority;
+    unsigned char ucQuestType;
 };
 
 // src: PDB 1.10.155 (class TESCondition: the member)
@@ -5884,12 +5774,6 @@ public:
     class TESConditionItem* pHead;
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x8)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PDB 1.10.155 (base)
 class TESTopicInfo : public TESForm

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiPoint3.h"
 
 // CopyMembers: NiBlendAccumTransformInterpolator::CopyMembers  // src: PDB 1.10.155
 
@@ -18,10 +19,6 @@ inline void* operator new[](size_t size)
     return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0u, false);
 }
 
-struct NiPoint3
-{
-    float x, y, z;
-};
 
 struct NiQuaternion
 {

@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include "BSTArray_inst.h"
@@ -120,10 +121,6 @@ public:
 };
 extern TES* tes_2;   // the TES singleton
 
-struct BSIntrusiveRefCounted
-{
-    long uiRefCount;
-};
 
 struct NavMeshWarningData
 {

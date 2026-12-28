@@ -1,6 +1,10 @@
 // Functions of game/interface/Inventory3DManager in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "NiTransform.h"
+#include "NiPoint2.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -323,8 +327,6 @@ LoadedInventoryModel::LoadedInventoryModel(TESForm* apItemBase, TESBoundObject* 
 
 // @f4 0x141289e70
 namespace ns_LoadedInventoryModel_Update {
-struct NiPoint3 { float x, y, z; NiPoint3& operator=(const NiPoint3& r) { x = r.x; y = r.y; z = r.z; return *this; } };
-class NiMatrix3 { public: float m[12]; };
 struct NiQuaternion
 {
     float w, x, y, z;
@@ -1066,16 +1068,6 @@ void Inventory3DManager::LoadInventoryItem(const InventoryUserUIInterfaceEntry& 
 namespace ns_Inventory3DManager_Pan {
 #define NIPOINT3_SPECIAL_MEMBERS
 
-// A point or a direction on a plane.
-class NiPoint2
-{
-public:
-    NiPoint2() {}
-    NiPoint2(float a_x, float a_y) { x = a_x; y = a_y; }
-
-    float x;   // 0x00
-    float y;   // 0x04
-};
 
 // A sphere around a node.
 class NiBound
@@ -1722,11 +1714,6 @@ void Inventory3DManager_EnableRendering(Inventory3DManager* pThis, const BSFixed
 
 // @f4 0x14128b720
 namespace ns_Inventory3DManager_DisableRendering {
-class BSFixedString {
-public:
-    const void* pData;
-};
-
 struct BSTSetKeyValuePolicy;
 template <class K> struct BSTScatterTableDefaultHashPolicy;
 template <class K, class V, class P> struct BSTScatterTableEntry;
@@ -2198,12 +2185,6 @@ public:
     NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
 
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 class NiMatrix3
 {
@@ -2621,12 +2602,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 
-class BSFixedString {
-public:
-    void* pData;
-    const char* QString() const;
-};
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -2672,16 +2647,7 @@ public:
     NiExtraDataContainer* pExtra;
 };
 
-struct NiTransform {
-    float rotation[12];
-    float scale;
-    float translation[3];
-};
 
-struct NiBound {
-    float center[3];
-    float radius;
-};
 
 template <class T, class Owner>
 struct NiTFlags {
@@ -7777,11 +7743,6 @@ uint32_t Unknown_Array::BSTArray_BSTTuple_BSFixedString_bool_BSTArrayHeapAllocat
 namespace ns_BSTArray_Add_BSMaterialDB_24 {
 extern const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];  // BSTArrayBase::IAllocatorFunctor vftable  // src: PDB 1.10.155
 extern const unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable[];  // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<24>> vftable  // src: PDB 1.10.155
-
-// An interned string: one pointer to the shared pool entry.  // src: PDB 1.10.155
-struct BSFixedString {
-    const void* pData;
-};
 
 // BSFixedString's copy constructor holds a reference to the pool entry.  // src: PDB 1.10.155
 void BSFixedString_ctor_3(BSFixedString* aDestination, const BSFixedString* aSource);

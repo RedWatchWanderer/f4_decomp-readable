@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "shared/ManagedObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x140052c50
 namespace ns_BGSModelMaterialSwap_ctor {
@@ -921,11 +922,6 @@ bool HasSelectedRuntimeMaskBit(const RuntimeBitMaskOwner* object, uint32_t index
 
 // @f4 0x1400540a0
 namespace ns_TESModel_GetModel_BGSModelMaterialSwap {
-struct BSFixedString
-{
-    const void* entry;
-};
-
 const char* BSFixedString_QString(const BSFixedString* string);
 
 class BGSModelMaterialSwap

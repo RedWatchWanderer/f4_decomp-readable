@@ -2,6 +2,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "BSHandleRefObject.h"
 #include "Setting.h"
@@ -165,10 +166,6 @@ public:
     unsigned int uiUnk24;   // 0x24
 };
 
-struct NiPoint2 {
-    float x;   // 0x0
-    float y;   // 0x4
-};
 
 class ThirdPersonState : public TESCameraState {
 protected:

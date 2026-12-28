@@ -244,16 +244,6 @@ public:
     BSTArrayBase base;
 };
 
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& kPoint) : x(kPoint.x), y(kPoint.y), z(kPoint.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 class BSNavmesh;
 
@@ -619,19 +609,6 @@ void LocalCombatCoverReservation::CombatCoverReservation_FindUnreservedSegment(f
 
 // @f4 0x141004900
 namespace ns_CombatCoverReservation_ValidateCoverEdge {
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& pt)
-    {
-        x = pt.x;
-        y = pt.y;
-        z = pt.z;
-        return *this;
-    }
-    float x;
-    float y;
-    float z;
-};
 
 class CombatCoverEdge {
 public:

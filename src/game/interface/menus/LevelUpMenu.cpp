@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/LevelUpMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -243,10 +244,6 @@ const HUDModeType &QSpecialMode();
 }
 extern void SendHUDMessage_PopHudMode(const HUDModeType &);
 extern void SendHUDMessage_PushHudMode(const HUDModeType &);
-class BSSoundHandle {
-public:
-  unsigned soundID, state;
-};
 extern bool BSSoundHandle_Stop(BSSoundHandle *);
 class PipboyManager {
 public:

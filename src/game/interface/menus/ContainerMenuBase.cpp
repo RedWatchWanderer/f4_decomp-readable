@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/ContainerMenuBase in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -537,15 +538,6 @@ void ContainerMenuBase_SetContainerMenuMode(char* arg0, uint32_t arg1)
 
 // @f4 0x140b0ba00
 namespace ns_ContainerMenuBase_GetPlayerOwnsItem {
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoReadLock
 {

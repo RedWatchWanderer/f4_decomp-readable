@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <utility>
+#include "BSFixedString.h"
 
 // @f4 0x14144f010
 namespace ns_BSScript_Internal_CreateVarFromValue_TESQuest_BGSTESTopicInfoBindings {
@@ -156,12 +157,6 @@ namespace ns_BSScript_Internal_BindCObject_TESQuest_BGSTESTopicInfoBindings {
 // type, takes the object's handle from the handle policy, and binds when the handle is of that type or is the empty
 // handle. Names after CommonLibF4 (BSScript.h: Object, ObjectTypeInfo, IObjectHandlePolicy, IVirtualMachine,
 // ObjectBindPolicy; BSTSmartPointer.h); private stand-ins until include/ has them, unnamed slots by offset.
-
-class BSFixedString
-{
-public:
-    uint8_t unknown000[0x8];
-};
 
 class ObjectTypeInfo
 {

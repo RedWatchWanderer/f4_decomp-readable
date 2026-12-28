@@ -1,5 +1,7 @@
 // Functions of shared/misc/GlobalFunc in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -299,18 +301,7 @@ struct NiTimeController : NiObject
     NiTimeController* next;
 };
 
-struct NiTransform
-{
-    float rotation[3][4];
-    float translation[3];
-    float scale;
-};
 
-struct NiBound
-{
-    float center[3];
-    float radius;
-};
 
 struct NiAVObject : NiObject
 {
@@ -516,14 +507,6 @@ class NiTimeController;
 class NiCollisionObject;
 class NiExtraDataContainer;
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-private:
-    const char* m_data;
-};
-
 class NiObject : public NiRefObject {
 public:
     virtual const NiRTTI* GetRTTI() const;
@@ -549,8 +532,6 @@ private:
     NiExtraDataContainer* m_pExtraData;
 };
 
-struct NiTransform { float m_rotation[3][4]; NiPoint3 m_translation; float m_scale; };
-struct NiBound { NiPoint3 m_center; float m_radius; };
 
 class NiAVObject : public NiObjectNET {
     NiNode* m_pkParent;
@@ -649,12 +630,6 @@ namespace ns_GetGeometryCountInSceneGraph {
 class NiNode;
 class BSGeometry;
 class NiRTTI;
-
-class BSFixedString {
-public:
-    const char* QString() const;
-    void* pData;
-};
 
 class NiObject : public NiRefObject {
 public:
@@ -1607,13 +1582,6 @@ public:
     T* m_pObject;
 };
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    void* pData;
-};
-
 class NiAVObject {
 public:
     virtual ~NiAVObject();
@@ -1708,25 +1676,9 @@ bool RecurseAndGetObjectIndexInSceneGraph(NiAVObject* object, NiAVObject* target
 namespace ns_RecurseAndGetObjectByIndexInSceneGraph {
 // src: PC_PDB_2019 0x1401d00b0
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    void* pData;   // +0x00
-};
-
 class NiNode;
 
-struct NiTransform {
-    float m_Rotate[3][4];   // +0x00
-    float m_Translate[3];   // +0x30
-    float m_fScale;         // +0x3c
-};
 
-struct NiBound {
-    float m_kCenter[3];     // +0x00
-    float m_fRadius;        // +0x0c
-};
 
 class NiAVObject {
 public:
@@ -1873,12 +1825,6 @@ class NiRTTI;
 class NiNode;
 class BSGeometry;
 class BSShaderProperty;
-
-class BSFixedString {
-public:
-  const char *data;
-  const char *QString() const;
-};
 
 class NiObject {
 public:
@@ -3123,24 +3069,6 @@ void BSEffectShaderData_dtor(const ObservedLayout1* typed1)
 
 // @f4 0x1401d1560
 namespace ns_EditorMarkerRemover_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -3316,18 +3244,7 @@ struct FixedString
     const void* entry;
 };
 
-struct NiTransform
-{
-    float rotation[3][4];
-    float translation[3];
-    float scale;
-};
 
-struct NiBound
-{
-    float center[3];
-    float radius;
-};
 
 struct NiAVObject
 {

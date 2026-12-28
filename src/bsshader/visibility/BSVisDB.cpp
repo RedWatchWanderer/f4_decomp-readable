@@ -21,6 +21,7 @@
 #include "shared/SlotBlock.h"
 #include "shared/TreeNode.h"
 #include "shared/VolInt.h"
+#include "BSFixedString.h"
 
 // @f4 0x1427b64f0
 namespace ns_BSPrecomputedVisibility_BSVisDB_NameContext_ctor {
@@ -3544,11 +3545,6 @@ void BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_ID(unsigned _
 
 // @f4 0x1427b92d0
 namespace ns_BSResource_EntryDBBase_DemandEntry_BSPrecomputedVisibility {
-// Handle string used as a local; its constructor and destructor are engine functions.
-struct BSFixedString {
-    uint64_t handle;
-};
-
 // Reference-counted object (count word at +0xc, release through slot 0).
 struct RefCountedObject {
     virtual ~RefCountedObject();
@@ -4700,11 +4696,6 @@ void BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_ID(unsigned 
 
 // @f4 0x1427bab30
 namespace ns_BSResource_Streamer_Request_BSPrecomputedVisibility {
-// Handle string (one 64-bit handle word).
-struct BSFixedString {
-    uint64_t handle;
-};
-
 // Provider with a virtual query in slot 3.
 struct Provider {
     virtual void slot_0();

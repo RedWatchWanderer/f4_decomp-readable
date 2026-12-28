@@ -1,5 +1,6 @@
 // Functions of shared/pathfinding/searches/NavMeshSearchMaxCost in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <math.h>
@@ -203,11 +204,6 @@ public:
     if (data)
       size = 0;
   }
-};
-class BSPathingLocation {
-public:
-  char locationData[42];
-  unsigned char uiFlags;
 };
 struct FindTriangleForLocationTraversableFilter {
   char filterData[24];

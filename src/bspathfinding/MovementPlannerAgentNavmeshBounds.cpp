@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "NiMatrix3.h"
@@ -661,10 +662,6 @@ struct BSTSmallArray : BSTArray<T, N>
 {
 };
 
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155
 struct NavmeshBoundsBuildObstacleOperation : BSIntrusiveRefCounted

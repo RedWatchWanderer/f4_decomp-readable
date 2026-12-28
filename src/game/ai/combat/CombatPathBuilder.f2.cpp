@@ -10,16 +10,6 @@
 
 // @f4 0x1411e4540
 namespace ns_CombatPathBuilder_FinishPath {
-struct BSPathingLocation {
-    NiPoint3 Location;
-    char pad0C[4];
-    const void* pNavMesh;
-    const void* pNavMeshes;
-    void* spCell;
-    uint16_t usTriangle;
-    uint8_t uiFlags;
-    uint8_t uiClientData;
-};
 struct BSPathingGoal {
     NiPoint3 TargetPoint;
     float fTargetAngleTolerance;

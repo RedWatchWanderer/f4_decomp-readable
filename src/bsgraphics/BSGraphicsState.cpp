@@ -1,5 +1,6 @@
 // Functions of bsgraphics/BSGraphicsState in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include <windows.h>
 #include "NiPoint3.h"
@@ -39,7 +40,6 @@ void BSTArrayBase_dtor(BSTArrayBase*);
 bool BSTArrayBase_SetAllocSize(BSTArrayBase*,const BSTArrayBase::IAllocatorFunctor&,unsigned int,unsigned int,unsigned int);
 class NiTexture;
 template<class T> class NiPointer { public: T* pObject; NiPointer():pObject(0) {} ~NiPointer(); };
-class NiPoint2 { public: float x,y; };
 class NiPoint4 { public: float x,y,z,w; };
 class NiColor { public: float r,g,b; NiColor():r(0),g(0),b(0) {} };
 template<class T> class NiRect { public: T left,right,top,bottom; NiRect() {} NiRect(T l,T r,T t,T b):left(l),right(r),top(t),bottom(b) {} };
@@ -977,24 +977,6 @@ namespace BSRandom
     uint32_t UnsignedInt(uint32_t low, uint32_t high);
 }
 
-// src: PC_PDB_2019
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-        {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: PC_PDB_2019
 template <class T>
@@ -1539,6 +1521,10 @@ struct ContextScope {
     uint32_t previous;
     ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
     ~ContextScope() { etMemContextS = previous; }
+};
+
+struct SettingLifetime {
+    ~SettingLifetime();   // Setting::~Setting
 };
 
 struct SettingInit : SettingLifetime {

@@ -1,6 +1,7 @@
 // Functions of game/interface/BuildABot in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <windows.h>
 #include "BSTArray.h"
 #include <new>
@@ -838,20 +839,6 @@ uint32_t BuildABot_lambda_2b190df0_operator_call(VisitedItem* const& item)
 
 // @f4 0x1409e8a80
 namespace ns_BuildABot_VATSHighlightUtils_ClearHighlightedMod {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf(); // name is a guess
-    long DecRefCount()
-    {
-        long remaining = _InterlockedDecrement(&uiRefCount);
-        if (!remaining)
-            DeleteSelf();
-        return remaining;
-    }
-    long uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 class BSGeometry : public NiAVObject {};
@@ -1856,14 +1843,8 @@ int BuildABot_lambda_8f819832_operator_call(LambdaCtx* ctx, ModNode* node)
 
 // @f4 0x1409e9960
 namespace ns_BuildABot_lambda_f1e3f634_operator_call {
-class BSFixedString;
 class MemoryManager;
 uint64_t BuildABot_lambda_f1e3f634_operator_call(uint64_t *a1,int64_t *a2);
-class BSFixedString {
-public:
-    char const * QString() const;
-    unsigned int QLength() const;
-};
 class MemoryManager {
     friend uint64_t BuildABot_lambda_f1e3f634_operator_call(uint64_t *a1,int64_t *a2);
 public:
@@ -2090,11 +2071,6 @@ class BGSKeyword {
 public:
   enum KeywordType { KT_ATTACH_POINT = 2 };
   static BGSKeyword *GetTypedKeywordByIndex(KeywordType aeType, unsigned short aIndex);
-};
-
-class BSFixedString {
-public:
-  const char *pData;
 };
 
 namespace BuildABot {
@@ -12706,22 +12682,6 @@ void BSTObjectArena<BSTTupleBGSMod_Attachment_ModUcharItem, BSTObjectArenaScrapA
 
 // @f4 0x1409f49b0
 namespace ns_BSTObjectArena_ClearFront_BSFadeNode {
-// NiRefObject (reasoned name: the engine base of reference-counted objects): the count at +8, deleted through its second virtual when the count reaches zero.
-struct NiRefObject
-{
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;
-};
 
 struct SmartPointerQueue;
 void BSTObjectArena_RemoveHeadPage_BSFadeNode(SmartPointerQueue* a_queue, bool a_flag);
@@ -12758,22 +12718,6 @@ void SmartPointerQueue::BSTObjectArena_ClearFront_BSFadeNode(bool a_flag)
 
 // @f4 0x1409f4a10
 namespace ns_BSTObjectArena_ClearFront_BSGeometry {
-// NiRefObject (reasoned name: the engine base of reference-counted objects): the count at +8, deleted through its second virtual when the count reaches zero.
-struct NiRefObject
-{
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;
-};
 
 struct SmartPointerQueue;
 void BSTObjectArena_RemoveHeadPage_BSGeometry(SmartPointerQueue* a_queue, bool a_flag);

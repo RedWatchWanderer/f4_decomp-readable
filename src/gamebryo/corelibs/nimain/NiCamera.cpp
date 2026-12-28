@@ -2,6 +2,10 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "NiTransform.h"
+#include "NiPoint2.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <stdint.h>
@@ -18,17 +22,7 @@ namespace ns_NiCamera_CopyMembers {
 
 struct NiCloningProcess;  // src: PDB 1.10.155
 
-struct NiMatrix3  // src: PDB 1.10.155
-{
-    float m_afEntry[3][4];
-};
 
-struct NiTransform  // src: PDB 1.10.155
-{
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 struct NiRectF  // src: PDB 1.10.155
 {
@@ -999,12 +993,6 @@ namespace ns_NiCamera_ScreenSpaceBoundSize {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 class NiPoint4
 {
@@ -1038,12 +1026,6 @@ public:
     float m_fScale;
 };
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiFrustum
 {
@@ -1441,10 +1423,6 @@ namespace ns_NiCamera_UpdateWorldBound {
 
 // Private stand-ins until include/ has the types.
 
-struct NiMatrix3
-{
-    float entry[3][4];
-};
 
 struct NiTransform
 {

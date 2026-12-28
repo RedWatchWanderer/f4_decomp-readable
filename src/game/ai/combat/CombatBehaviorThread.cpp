@@ -10,6 +10,7 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x1410c7670
 namespace ns_CombatBehaviorThread_lambda_3917b636_operator_call {
@@ -273,17 +274,6 @@ CombatBehaviorThread::~CombatBehaviorThread()
 
 // @f4 0x1410c7930
 namespace ns_CombatBehaviorThread_StartUpdate {
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    void BSFixedString_ctor();       // constructor (empty string)
-    void BSFixedString_dtor();       // destructor
-    const char* QString() const;
-
-    const char* m_data;
-};
-
 // src: PC_PDB_2019 (BGSLoadGameBuffer)
 class BGSLoadGameBuffer
 {
@@ -968,17 +958,6 @@ bool AreBehaviorNodesRelated(const void *first, const void *second) {
 
 // @f4 0x1410c7de0
 namespace ns_CombatBehaviorThread_Resume {
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    void BSFixedString_ctor();       // constructor (empty string)
-    void BSFixedString_dtor();       // destructor
-    const char* QString() const;
-
-    const char* m_data;
-};
-
 // src: PC_PDB_2019 (BGSLoadGameBuffer)
 class BGSLoadGameBuffer
 {
@@ -1199,17 +1178,6 @@ void Node::CombatBehaviorThread_Suspend() {
 
 // @f4 0x1410c7f30
 namespace ns_CombatBehaviorThread_Unsuspend {
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    void BSFixedString_ctor();       // constructor (empty string)
-    void BSFixedString_dtor();       // destructor
-    const char* QString() const;
-
-    const char* m_data;
-};
-
 // src: PC_PDB_2019 (BGSLoadGameBuffer)
 class BGSLoadGameBuffer
 {
@@ -1655,15 +1623,6 @@ public:
 
     BGSSaveLoadFormHeader Header;   // 18
     TESForm* pForm;                 // 28
-};
-
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
 };
 
 // src: symbol map (BSTSmallArray<T, N>); the local buffer is used while bit 31 of the capacity word is set

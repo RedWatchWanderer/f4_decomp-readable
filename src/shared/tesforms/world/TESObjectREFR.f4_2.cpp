@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/world/TESObjectREFR in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -15,11 +16,6 @@ extern void BSTSmallArrayHeapAllocatorCore_Deallocate(void *self) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase *self) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *self) throw();
 
-class BSReadWriteLock {
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-};
 
 class BSAutoWriteLock {
 public:
@@ -691,11 +687,6 @@ public:
   }
 };
 
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-};
 struct BSAutoReadLock {
   BSReadWriteLock *pLock;
   BSAutoReadLock(BSReadWriteLock *apLock) : pLock(apLock) { pLock->LockForRead(); }
@@ -1325,13 +1316,6 @@ public:
     void GetDroppedWeapon(NiPointer<TESObjectREFR>& a_out, const TESBoundObject* a_filter);
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiThreadID;
-    uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

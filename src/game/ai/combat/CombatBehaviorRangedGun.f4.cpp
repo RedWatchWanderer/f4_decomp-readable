@@ -1,5 +1,9 @@
 // Functions of game/ai/combat/CombatBehaviorRangedGun in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "AITimer.h"
+#include "BaseFormComponent.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -322,9 +326,7 @@ struct CombatBehaviorThread
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class BSFixedString { public: const char* pData; };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 
 class TESObject : public TESForm
 {
@@ -485,11 +487,6 @@ public:
     typename T::InstanceData* pInstanceData;
 };
 
-class AITimer
-{
-public:
-    float fStartTime, fDuration; // names inferred
-};
 
 class CombatProjectileAimController;
 template <class T> class CombatBehaviorContext {};
@@ -615,13 +612,6 @@ public:
     void* pUnknown108;
 };
 
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-    void* pUnknown08;
-    void* pUnknown10;
-};
 
 class IMovementState {
 public:
@@ -834,11 +824,6 @@ extern SettingT<GameSettingCollection> fCombatRangedGunBlindFireFiringArc;
 extern SettingT<GameSettingCollection> fCombatRangedGunSuppressionFiringArc;
 extern SettingT<GameSettingCollection> fCombatRangedGunProjectileFiringArc;
 
-class AITimer {
-public:
-    float fStartTime;
-    float fDuration;
-};
 
 class CombatProjectileAimController : public NiRefObject {
 public:
@@ -1103,12 +1088,6 @@ namespace BSRandom
 // The shortest burst the suppression path keeps firing for.
 extern const float fCombatRangedGunSuppressiveFireBurstTimeMin_uValue_str;
 
-class AITimer
-{
-public:
-	float fStartTime;   // 00
-	float fTargetTime;  // 04
-};
 
 class CombatBehaviorContextGun
 {
@@ -1318,7 +1297,6 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 
 struct BGSEquipIndex { uint32_t uiIndex; };
 
-struct AITimer { float fStart; float fEnd; };
 class CombatProjectileAimController;
 
 class CombatAIFormulas
@@ -1520,7 +1498,6 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 
 struct BGSEquipIndex { uint32_t uiIndex; };
 
-struct AITimer { float fStart; float fEnd; };
 class CombatProjectileAimController;
 
 class CombatAIFormulas
@@ -1762,7 +1739,6 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 
 struct BGSEquipIndex { uint32_t uiIndex; };
 
-struct AITimer { float fStart; float fEnd; };
 class CombatProjectileAimController;
 
 class CombatAIFormulas

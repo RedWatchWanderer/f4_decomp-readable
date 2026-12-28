@@ -3696,11 +3696,6 @@ void BSResource_EntryDBBase_Demand_BSMaterialDB_ID_BSShaderData_ArgsType(unsigne
 
 // @f4 0x141ca0430
 namespace ns_BSResource_EntryDBBase_DemandEntry_BSMaterialDB {
-// Handle string used as a local; its constructor and destructor are engine functions.
-struct BSFixedString {
-    uint64_t handle;
-};
-
 // Reference-counted object (count word at +0xc, release through slot 0).
 struct RefCountedObject {
     virtual ~RefCountedObject();

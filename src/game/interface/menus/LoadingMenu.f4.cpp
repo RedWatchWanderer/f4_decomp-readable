@@ -2,6 +2,9 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "BSSoundHandle.h"
+#include "NiPoint2.h"
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
@@ -390,18 +393,8 @@ struct ImageSpaceLUTData {
     uint64_t unk00[14];
 };
 
-struct NiMatrix3 {
-    float m[3][4];
-};
 
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
-struct BSSoundHandle {
-    uint64_t handle;
-};
 
 class LoadingMenu : public GameMenuBase {
 protected:

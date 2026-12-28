@@ -3,6 +3,8 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -61,14 +63,6 @@ enum LeveledListAllBelowForce
     DEFAULT = 0,
     ALWAYS = 1,
     SHIFT_UP = 2
-};
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
 };
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -351,17 +345,6 @@ public:
 };
 class TESLevItem : public TESBoundObject, public TESLeveledList
 {
-};
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    virtual bool CompareImpl(const BSExtraData& arExtra) const;
-    virtual bool CompareForUI(const BSExtraData* apExtra) const;
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-    uint8_t unknown013[0x5];
 };
 class ExtraOutfitItem : public BSExtraData
 {

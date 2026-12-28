@@ -1,6 +1,7 @@
 // Functions of bshavok/bhkMemory in the original source (src: PDB 1.10.155).
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
@@ -12,6 +13,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "shared/DispatchObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x141dd62b0
 namespace ns_bhkThreadMemoryRouter_ctor {
@@ -279,11 +281,6 @@ public:
 	virtual void threadQuit(hkMemoryRouter& arRouter, hkFlags<FlagBits, int> aFlags);
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-	volatile uint32_t uiRefCount;
-};
 
 class bhkThreadMemoryRouter : public BSIntrusiveRefCounted
 {
@@ -582,15 +579,6 @@ extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(
     size_t dwSize,
     unsigned long flAllocationType,
     unsigned long flProtect);
-
-// Interned string handle used for memory allocation tags.
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    void* pData;
-};
 
 extern BSFixedString AllocNameC_bhkMemory;
 

@@ -153,15 +153,6 @@ void ObjectTypeInfo::ConstructObjectMemberVars(Variable* apVars) const
 
 // @f4 0x1426f4780
 namespace ns_BSScript_ObjectTypeInfo_GetVariableIndex {
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-private:
-    void* pData;
-};
-
 class BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer

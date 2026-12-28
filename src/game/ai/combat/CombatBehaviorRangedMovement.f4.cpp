@@ -1,5 +1,9 @@
 // Functions of game/ai/combat/CombatBehaviorRangedMovement in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "NiRefObject.h"
+#include "AITimeStamp.h"
+#include "NiPoint2.h"
 #include <intrin.h>
 #include <float.h>
 #include "BSTArray.h"
@@ -39,20 +43,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer {
@@ -350,15 +340,6 @@ public:
     ActorStance(unsigned char aucStance, const ActorStance& arStance) : ucStance(aucStance), ucStanceModifier(arStance.ucStanceModifier), bMirrored(arStance.bMirrored) {}
 };
 
-// src: PC_PDB_2019 MagicTarget (its members are not used here)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostCheckDispelList;
-    bool bUnk10;
-};
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
@@ -914,16 +895,6 @@ extern float AITimer_fTimer;
 extern const float real_ff7fffff;
 
 // src: PC_PDB_2019 AITimeStamp  (game/ai/aitimer.h)
-class AITimeStamp
-{
-public:
-    AITimeStamp() { }
-    AITimeStamp(float afTimeStamp) : fTimeStamp(afTimeStamp) { }
-
-    float ElapsedTime() const { return AITimer_fTimer - fTimeStamp; }
-
-    float fTimeStamp;
-};
 
 class AITimer
 {
@@ -985,14 +956,6 @@ public:
     uint64_t unk108;
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk008;
-    uint64_t unk010;
-};
 
 class IMovementState
 {
@@ -1319,11 +1282,6 @@ public:
     bool GetTargetLastSuspectedLocation(NiPoint3& arLocation) const;    // 0x14108d640
 };
 
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 // src: PC_PDB_2019 CombatRange  (game/ai/combat/combatdefs.h)
 class CombatRange

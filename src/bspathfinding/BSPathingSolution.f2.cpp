@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <math.h>
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -50,11 +51,6 @@ public:
 	const T& operator[](unsigned int i) const { return GetData()[i]; }
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-	volatile unsigned int uiRefCount;
-};
 
 class BSPathingSolution : public BSIntrusiveRefCounted
 {
@@ -330,10 +326,6 @@ public:
     uint32_t GetSize() const { return size; }
 };
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 extern const float real_3f800000;   // 1.0f
 

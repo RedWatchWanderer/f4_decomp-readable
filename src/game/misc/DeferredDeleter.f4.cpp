@@ -2,6 +2,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -1813,22 +1814,6 @@ TempEffectCleanupQueue::~CleanupQueue()
 
 // @f4 0x140d2abf0
 namespace ns_QueueWithOverflow_NiPointer_BSCloneReserver_64_dtor {
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
 
 class BSCloneReserver : public NiRefObject
 {
@@ -1893,22 +1878,6 @@ template class QueueWithOverflow<NiPointer<BSCloneReserver>, 64>;
 
 // @f4 0x140d2aca0
 namespace ns_QueueWithOverflow_NiPointer_BSTempEffect_2048_dtor {
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
 
 class BSTempEffect : public NiRefObject
 {
@@ -1973,22 +1942,6 @@ template class QueueWithOverflow<NiPointer<BSTempEffect>, 2048>;
 
 // @f4 0x140d2ad00
 namespace ns_QueueWithOverflow_NiPointer_NiAVObject_64_dtor {
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
 
 class NiAVObject : public NiRefObject
 {
@@ -4775,16 +4728,6 @@ void ReferenceCleanupQueue::PostCleanup()
 
 // @f4 0x140d32b90
 namespace ns_ReferenceHandleProcessPolicy_ReferenceQueuePolicy_ProcessItemImpl {
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock

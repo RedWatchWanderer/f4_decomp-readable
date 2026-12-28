@@ -24,12 +24,6 @@ namespace ns_hclBSWorld_AddClothInstances {
 
 class hclClothInstance;
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy
@@ -604,11 +598,6 @@ public:
 
 class bhkIWorldStepListener;
 
-class BSReadWriteLock {
-public:
-    uint32_t uiWriterThread;
-    volatile long iLock;
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1705,12 +1694,6 @@ public:
       m_owner.releaseReadAccess();
   }
 };
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  void UnlockWrite();
-};
 class hknpWorld : public hkReferencedObject {
 public:
   char worldState[0x150 - 0x10];
@@ -1849,17 +1832,6 @@ public:
     int iFlags;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-private:
-    unsigned int uiOwner;
-    unsigned int uiCount;
-};
 
 class hknpBSWorld
 {
@@ -2058,14 +2030,6 @@ namespace ns_bhkWorld_AddObject {
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;  // set while this thread already holds the physics world
 extern bool bhkWorld_bInitGroupDuringAdd;
 
-class BSReadWriteLock {
-public:
-  void LockForWrite();
-  void UnlockRead();
-  void UnlockWrite();
-  unsigned int uiWriterThread;
-  volatile long iLock;
-};
 
 class CFilter {
 public:
@@ -2267,14 +2231,6 @@ struct MemoryContextScope {
     uint32_t uiPrevious;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Holds a write lock for the length of a scope.
 class BSAutoWriteLock {
@@ -2340,15 +2296,6 @@ void bhkWorld::AddPhysicsStepListener(bhkIWorldStepListener& arListener)
 
 // @f4 0x141d72190
 namespace ns_bhkWorld_RemovePhysicsStepListener {
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
@@ -2433,14 +2380,6 @@ namespace ns_bhkWorld_AddPhysicsSystem {
 // The thread is inside a Havok world step (the world is already locked for it).
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-};
 
 class hknpWorld
 {
@@ -2538,12 +2477,6 @@ void bhkWorld::AddPhysicsSystem(hknpPhysicsSystem& system, bool activate)
 
 // @f4 0x141d72770
 namespace ns_bhkWorld_CreateRagdollInstance {
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-};
 
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 

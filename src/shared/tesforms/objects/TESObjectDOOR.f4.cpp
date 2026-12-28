@@ -4,6 +4,11 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
+#include "NiBound.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -86,7 +91,6 @@ class BGSModelMaterialSwap : public TESModel {
     BGSMaterialSwap* uiUnknown30; /* meaning unknown */
     float uiUnknown38; /* meaning unknown */
 };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 class BGSKeyword;
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
     BGSKeyword** pKeywordsA;
@@ -1969,12 +1973,6 @@ public:
     static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0x10, true); }
 };
 
-// A bounding sphere.  src: Gamebryo (NiBound)
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiObjectNET : public NiObject {
 public:
@@ -2231,15 +2229,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 struct OBJ_REFR {
     NiPoint3A Angle;
@@ -2684,12 +2674,6 @@ enum ENUM_FORM_ID {
     kFormTypeWRLD = 0x4A
 };
 
-// src: RTTI
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 // The base of every game object.  src: PC_PDB_2019 (layout)
 class TESForm : public BaseFormComponent
@@ -3152,15 +3136,6 @@ int TESObjectCELL_ForEachReference_lambda_789b5c97(Self* self, Arg* arg2) {
 
 // @f4 0x140341050
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_8cce1953 {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t threadID;      // 00
-    volatile int32_t lockCount; // 04
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 

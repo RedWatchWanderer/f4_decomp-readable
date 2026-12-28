@@ -1,5 +1,6 @@
 // Functions of bsgraphics/win32/BSGraphicsRenderer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <windows.h>
 #include <new>
 #include <stdint.h>
@@ -21438,10 +21439,6 @@ struct ID3D11ShaderResourceView;
 struct ID3D11UnorderedAccessView;
 struct ID3D11Buffer;
 
-struct NiPoint2 {
-    float x;   // +0x00
-    float y;   // +0x04
-};
 
 __declspec(align(16)) struct NiPoint3A {
     NiPoint3A(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}

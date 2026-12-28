@@ -1,5 +1,8 @@
 // Functions of game/interface/menus/TerminalMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -2463,10 +2466,6 @@ namespace ns_TerminalMenu_lambda_a6a7630a_operator_call {
 extern const char* TerminalMenuUtils_pTerminalCullObjNames[2];
 
 // src: PC_PDB_2019 0x140bce2b0 -- callees bound by the shared symbol map
-class BSFixedString {
-public:
-    const char* QString() const;
-};
 bool BSstrempty(const char* name);
 const char* BSstristr(const char* name, const char* candidate);
 
@@ -4154,14 +4153,6 @@ public:
     };
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    int32_t iLock;
-};
 
 // Holds a read lock on a BSReadWriteLock for the lifetime of the scope.
 class BSAutoReadLock {
@@ -4375,13 +4366,11 @@ public:
 };
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
-class BaseFormComponent {public:virtual ~BaseFormComponent();};
 class TESForm:public BaseFormComponent {
 public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;
 };
 class TESBoundObject:public TESForm {};
 class BGSNote:public TESBoundObject {};
-class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 class BGSInventoryItem {
 public:
  class Stack:public BSIntrusiveRefCounted {
@@ -4456,13 +4445,11 @@ public:
 };
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
-class BaseFormComponent {public:virtual ~BaseFormComponent();};
 class TESForm:public BaseFormComponent {
 public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;
 };
 class TESBoundObject:public TESForm {};
 class BGSTerminal:public TESBoundObject {};
-class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 class BGSInventoryItem {
 public:
  class Stack:public BSIntrusiveRefCounted {

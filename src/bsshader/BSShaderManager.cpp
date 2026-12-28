@@ -1,5 +1,8 @@
 // Functions of bsshader/BSShaderManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiTransform.h"
+#include "NiRefObject.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <atomic>
@@ -296,14 +299,7 @@ struct NiColorA {
     float r, g, b, a;
 };
 
-struct NiPoint2 {
-    float x, y;
-};
 
-struct __declspec(align(16)) NiTransform {
-    unsigned char pad[0x3c];
-    float m_fScale;
-};
 
 // BSShaderManager::State (src: PDB 1.10.155)
 struct ShaderState {
@@ -1337,14 +1333,6 @@ void BSShaderManager::FinishInstancing()
 
 // @f4 0x1427d7350
 namespace ns_BSShaderManager_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    unsigned int m_uiRefCount;
-    void IncRefCount(){_InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));}
-    void DecRefCount(){unsigned int remaining=_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));if(remaining==0)DeleteThis();}
-};
 class NiTexture:public NiRefObject {};
 template<class T> class NiPointer {
 public:
@@ -4025,24 +4013,6 @@ extern "C" void atexit_BSShaderManager_St()
 
 // @f4 0x142c08b70
 namespace ns_atexit_BSShaderManager_pspShader {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

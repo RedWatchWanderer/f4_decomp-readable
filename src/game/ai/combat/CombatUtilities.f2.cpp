@@ -6,6 +6,10 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
+#include "NiPoint2.h"
 #include <math.h>
 #include <xmmintrin.h>
 #include "NiPoint3.h"
@@ -21,6 +25,7 @@
 #include <cmath>
 #include "Actor.h"
 #include "shared/CombatRange.h"
+#include "BSFixedString.h"
 
 // @f4 0x1410aebd0
 namespace ns_CombatUtilities_GetAngleToTarget {
@@ -344,12 +349,6 @@ public:
     float fGravity;    // 0x04
 };
 
-// Base classes from the pdb layout; only their sizes matter here.
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -638,13 +637,6 @@ class Projectile;
 class SpellItem;
 class BGSKeyword;
 class Actor;
-
-// src: modding community
-class BSFixedString
-{
-    const char* data;
-};
-
 
 // src: PC_PDB_2019 0x140db8e40
 class ActorStance
@@ -938,16 +930,6 @@ public:
                            float& pitch, NiPoint3* aimPoint, float headingLimit, float pitchLimit);
 };
 
-// src: modding community
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-private:
-    unsigned int refCount;
-};
 
 // src: modding community
 struct AttackData
@@ -1664,7 +1646,6 @@ float CombatUtilities::CalculateAnticipatedLocationAndHeading(Actor* apActor, fl
 
 // @f4 0x1410b29c0
 namespace ns_CombatUtilities_CalculateAnticipatedLocationAndAim {
-class NiPoint2 { public: float x,y; };
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:
   void Set(const NiPoint3 &p) {x=p.x;y=p.y;z=p.z;}
@@ -1985,11 +1966,6 @@ class BSHandleRefObject : public NiRefObject
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -2039,17 +2015,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -2201,11 +2167,6 @@ float CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(PathActor *first, c
 
 // @f4 0x1410b7600
 namespace ns_CombatUtilities_CalculateVelocityAngle {
-class NiPoint3 {
-public:
-    float x, y, z;
-    float GetUnclampedZAngleFromVector() const;
-};
 
 float GetAngleDelta(float a, float b);
 

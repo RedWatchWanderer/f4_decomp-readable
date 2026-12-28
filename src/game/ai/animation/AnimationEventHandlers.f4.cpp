@@ -1,6 +1,9 @@
 // Functions of game/ai/animation/AnimationEventHandlers in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BSPathingLocation.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -820,7 +823,6 @@ public:
 };
 class NiAVObject : public NiObject {};
 class NiNode : public NiAVObject {};
-class BSPathingLocation { public: NiPoint3 Location; };
 class BSPathingGoal {
 public:
     NiPoint3 TargetPoint;
@@ -1134,12 +1136,6 @@ class BSStringPool
 {
 public:
     struct Entry;
-};
-
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;
 };
 
 class NiAVObject;
@@ -1895,12 +1891,6 @@ class BSStringPool
 {
 public:
     struct Entry;
-};
-
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;
 };
 
 class NiAVObject;
@@ -3079,11 +3069,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apInstanceData) const;
 };
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -3125,14 +3110,6 @@ public:
     bool bPredestroyed;                                                            // +10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pUnknown08;          // +08 meaning unknown
-    unsigned char ucUnknown10;  // +10 meaning unknown
-};
 
 class ActorState
 {
@@ -3743,15 +3720,6 @@ public:
     uint64_t unk108;                        // 108
 };
 
-// src: RTTI (MagicTarget: Actor base sub-object at 110, 0x18 bytes)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk08;                         // 08
-    uint64_t unk10;                         // 10
-};
 
 // src: RTTI (ActorState, the base sub-object of Actor at 128; its IMovementState base is folded in)
 // src: modding-community layout (0x10 bytes; the virtual functions before slot 25 are not used here and carry

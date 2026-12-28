@@ -379,16 +379,6 @@ bhkNPCollisionObjectUnlinked::LinkExtraData::~LinkExtraData()
 
 // @f4 0x141d81930
 namespace ns_bhkNPCollisionObjectUnlinked_ctor_uint {
-// src: RTTI (NiRefObject: intrusively reference-counted Gamebryo base)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;  // 08
-};
 
 // src: RTTI (NiObject)
 // Gamebryo smart pointer: holds a reference on the object.  src: Gamebryo (NiPointer)

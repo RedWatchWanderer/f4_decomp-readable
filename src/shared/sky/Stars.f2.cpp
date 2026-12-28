@@ -1,5 +1,6 @@
 // Functions of shared/sky/Stars in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "Setting.h"
 #include <intrin.h>
 #include <math.h>
@@ -39,11 +40,6 @@ public:
     T *p;
 };
 
-class NiMatrix3 {
-public:
-    void MakeRotation(float fAngle, float x, float y, float z);
-    float m[9];
-};
 
 class BSGeometry : public NiRefObject {
 public:

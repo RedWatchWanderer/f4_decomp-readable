@@ -2,6 +2,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "NiRefObject.h"
@@ -857,20 +858,6 @@ public:
     void DeleteThis() { delete this; }
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    uint32_t DecRefCount() {
-        uint32_t uiCount = _InterlockedDecrement(&iRefCount);
-        if (uiCount == 0)
-            DeleteThis();
-        return uiCount;
-    }
-
-    volatile long iRefCount;
-};
 
 template <class T>
 class NiPointer {
@@ -1292,13 +1279,6 @@ public:
     T0* m_pObject;
 };
 
-// src: PDB 1.10.155 (members at their offsets, the size, 0x8)
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 // src: PDB 1.10.155 (the destructor, virtual slot 1, the size, 0x8)
 class TESChildCell
@@ -1691,12 +1671,6 @@ private:
     }
 };
 
-// src: PC_PDB_2019 (NiPoint2)
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 class TESObjectLAND
 {

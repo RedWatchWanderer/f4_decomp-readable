@@ -1753,10 +1753,6 @@ int32_t SortedRecords::FindFirstGreaterEqualSorted_BSXAudio2DataSrc(SortedRecord
 // @f4 0x141af7da0
 namespace ns_FindFirstGreaterEqualSorted_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_lambda_a15649cd_bool {
 // src: PC_PDB_2019 0x141af7da0
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount; // src: reasoned name for the intrusive reference count
-};
 
 // src: PC_PDB_2019 0x141af7da0
 class BSXAudio2DataSrc
@@ -3123,11 +3119,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AVBSAudioDataSrcBase@@)
 class BSAudioDataSrcBase : public BSIntrusiveRefCounted {

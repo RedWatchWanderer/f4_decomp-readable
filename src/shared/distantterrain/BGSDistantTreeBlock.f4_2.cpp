@@ -1,5 +1,6 @@
 // Functions of shared/distantterrain/BGSDistantTreeBlock in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -19,17 +20,6 @@ extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apui
 extern void BSTArrayBase_dtor(BSTArrayBase*);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void DecRefCount() {
-        unsigned remaining = _InterlockedDecrement(&m_uiRefCount);
-        if (remaining == 0)
-            DeleteThis();
-    }
-};
 
 class NiAVObject : public NiRefObject {
 public:

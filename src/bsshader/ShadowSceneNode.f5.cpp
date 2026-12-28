@@ -1,5 +1,7 @@
 // Functions of bsshader/ShadowSceneNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -70,15 +72,6 @@ struct NiPoint4 {
 };
 struct __declspec(align(16)) NiMatrix3 {
     NiPoint4 m_pEntry[3];
-};
-struct NiTransform {
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 class NiNode;
 class NiAVObject : public NiObject {

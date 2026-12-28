@@ -1,5 +1,9 @@
 // Functions of shared/misc/Workshop in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiTransform.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "TESForm.h"
@@ -3997,10 +4001,6 @@ namespace BSStringPool {
 struct Entry;
 }
 
-// BSIntrusiveRefCounted  src: PDB 1.10.155
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;
-};
 
 namespace BSConnectPoint {
 // BSConnectPoint::Parent: one connect-point parent definition; only the name
@@ -4894,12 +4894,6 @@ uint32_t ElementArray::BSTArray_ForEach_lambda_74f91fcb(Visitor* visitor)
 namespace ns_BGSInventoryList_ForEach_lambda_77471199 {
 // src: PC_PDB_2019 0x140222660
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-    uint32_t threadId;
-    uint32_t lockCount;
-};
 
 struct BSAutoReadLock {
     BSReadWriteLock* pLock;
@@ -5506,12 +5500,6 @@ public:
     static BGSKeywordForm* GetFormAsKeywordForm(TESForm* apForm);   // 0x1401414d0
 };
 
-// src: PC_PDB_2019 (BSIntrusiveRefCounted)
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;   // 0x00
-};
 
 // src: PC_PDB_2019 (BSTSmartPointer<T>: the pointer)
 template <class T>
@@ -7899,10 +7887,6 @@ struct TESFileContainer {
     TESFile** files;
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent {
 public:
@@ -15260,18 +15244,7 @@ struct NiCollisionObject : NiObject
     NiAVObject* sceneObject;
 };
 
-struct NiTransform
-{
-    float rotation[3][4];
-    float translation[3];
-    float scale;
-};
 
-struct NiBound
-{
-    float center[3];
-    float radius;
-};
 
 struct NiAVObject : NiObject
 {

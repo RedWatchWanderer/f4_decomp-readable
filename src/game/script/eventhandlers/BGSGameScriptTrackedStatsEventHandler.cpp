@@ -1224,12 +1224,6 @@ int BGSGameScriptTrackedStatsEventHandler_lambda_968bfb38_helper_func_cdecl(void
 
 // @f4 0x141475dc0
 namespace ns_BGSGameScriptTrackedStatsEventHandler_lambda_da361e62_operator_call {
-class BSFixedString {
-public:
-    const char* QString() const;
-    const char* m_data;
-};
-
 namespace BSStorageDefs {
     enum ErrorCode {
         kError_None = 0
@@ -2340,11 +2334,6 @@ namespace BSScript {
 class IVMSaveLoadInterface;
 struct IHandleReaderWriter;
 }
-
-class BSFixedString {
-public:
-	void* pData;
-};
 
 namespace GameScript {
 namespace Internal {

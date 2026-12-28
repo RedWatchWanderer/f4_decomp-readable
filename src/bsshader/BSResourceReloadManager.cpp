@@ -1,5 +1,6 @@
 // Functions of bsshader/BSResourceReloadManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
@@ -257,11 +258,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A bounding sphere.  src: RTTI (NiBound); layout src: reasoned
-struct NiBound {
-    float center[3];
-    float radius;
-};
 
 // The collision object of a scene-graph object.  src: RTTI
 class NiCollisionObject;

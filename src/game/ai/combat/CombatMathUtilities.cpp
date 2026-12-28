@@ -5199,10 +5199,6 @@ Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
 
 // @f4 0x140920d30
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_2 {
-class __declspec(align(16)) NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiPoint3 {
 public:
@@ -6477,10 +6473,6 @@ Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
 
 // @f4 0x140923260
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_2 {
-class __declspec(align(16)) NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiPoint3 {
 public:
@@ -7797,10 +7789,6 @@ Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
 
 // @f4 0x1409256c0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point_2 {
-class __declspec(align(16)) NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiPoint3 {
 public:
@@ -9092,10 +9080,6 @@ Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
 
 // @f4 0x140927b20
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point_2 {
-class __declspec(align(16)) NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiPoint3 {
 public:
@@ -9618,10 +9602,6 @@ Vector3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point_3(Vecto
 
 // @f4 0x140928580
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point {
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiPoint3 {
 public:
@@ -10069,10 +10049,6 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone(
 
 // @f4 0x140928fe0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace {
-class __declspec(align(16)) NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiPoint3 {
 public:
@@ -16502,10 +16478,6 @@ Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
 
 // @f4 0x140936670
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_4 {
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiPoint3 {
 public:
@@ -17772,10 +17744,6 @@ NiPoint3 CombatMathUtilities_CalculateSupport_AABB_SweptShape(const BoxShape& a,
 
 // @f4 0x140938590
 namespace ns_CombatMathUtilities_CalculateSupport_AABB_SweptShape_Box {
-class __declspec(align(16)) NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiPoint3 {
 public:

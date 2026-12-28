@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -227,10 +228,6 @@ public:
   char refrData[0x50];
   BGSLocation *GetCurrentLocation() const;
   void QuickRelease(const MagicUtilities::QuickReleaseParameters &arParams);
-};
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner();
 };
 class Actor : public TESObjectREFR, public ActorValueOwner {
 public:

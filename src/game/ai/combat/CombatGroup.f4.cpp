@@ -7,6 +7,11 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BSPathingLocation.h"
+#include "NiTransform.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -712,13 +717,6 @@ public:
     NiPoint4 m_pEntry[3];
 };
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 // The engine heap.
 class MemoryManager
@@ -1197,16 +1195,6 @@ class BSNavmeshInfo;
 class BSPathingCell;
 class TESObjectREFR;
 
-class BSPathingLocation {
-public:
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pNavMeshes;
-    BSPathingCell* spCell;
-    uint16_t usTriangle;
-    uint8_t uiFlags;
-    uint8_t uiClientData;
-};
 
 class BSPathingLOSGridMap {
 public:
@@ -1810,12 +1798,6 @@ extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_CombatManager;    // 
 
 struct Actor;                                 // src: PDB 1.10.155
 
-// BSReadWriteLock  // src: PDB 1.10.155
-struct BSReadWriteLock
-{
-    uint32_t writerThread;
-    volatile uint32_t lock;
-};
 
 extern "C" void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);  // LockForRead
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);  // LockForWrite
@@ -1852,12 +1834,6 @@ struct BSAutoWriteLock
     }
 };
 
-// AITimer  // src: PDB 1.10.155
-struct AITimer
-{
-    float fStartTime;
-    float fTargetTime;
-};
 
 // BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >  // src: PDB 1.10.155
 struct BSPointerHandle
@@ -2102,15 +2078,6 @@ public:
     uint8_t targetData[0xcc];
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 template <class T>
 struct BSAutoReadLockPolicy {
@@ -2150,15 +2117,6 @@ extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float fCombatDetectionSuspectedAttackTimeLimit_uValue_str;
 extern "C" float fCombatDetectionSuspectedDistanceLimit_uValue_str;
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t m_uiThreadID;
-    volatile uint32_t m_uiLockValue;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -2274,13 +2232,6 @@ namespace ns_CombatGroup_BuildTargetLastSeenLocationArray {
 class Actor;
 class HandleManager;
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 // The engine's array template, cut down to what this function uses.
 template <class T, class Allocator>
@@ -2751,18 +2702,7 @@ public:
 	T* pObject;
 };
 
-class AITimer
-{
-public:
-	float fStartTime;
-	float fTargetTime;
-};
 
-class AITimeStamp
-{
-public:
-	float fTime;
-};
 
 template <class T> class BSPointerHandle
 {
@@ -3405,18 +3345,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo& arInfo) const;
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -3448,14 +3377,6 @@ public:
     uint64_t uiUnknown108;  // meaning unknown
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
 class ActorState
 {
@@ -5140,10 +5061,6 @@ namespace ns_CombatBlackboard_HasData_Actor {
 // (BSAutoReadLock), lock callees after F4SE 0.6.23 GameTypes.h. The types are private stand-ins until include/ has
 // them, with offset names for the ranges this function does not touch.
 
-struct BSReadWriteLock
-{
-    uint8_t unknown000[8];
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);  // BSReadWriteLock::LockForRead (src: F4SE 0.6.23 GameTypes.h)
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);  // BSReadWriteLock::UnlockRead (src: F4SE 0.6.23 GameTypes.h)

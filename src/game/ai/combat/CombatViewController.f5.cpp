@@ -1,6 +1,8 @@
 // Functions of game/ai/combat/CombatViewController in the original source (src: PDB 1.10.155).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "AITimeStamp.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
@@ -61,22 +63,10 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 
 class ActorValueInfo;
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo& arInfo) const;
-    virtual float GetPermanentActorValue(const ActorValueInfo& arInfo) const;
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;

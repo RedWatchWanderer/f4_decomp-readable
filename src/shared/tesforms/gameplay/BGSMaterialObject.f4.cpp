@@ -801,22 +801,6 @@ void BGSMaterialObject::LoadPropertiesFromFileData()
 
 // @f4 0x1404b1f30
 namespace ns_BGSMaterialObject_ReleaseAllProperties {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (!count)
-            DeleteThis();
-        return count;
-    }
-
-    long m_uiRefCount;
-};
 
 class NiProperty : public NiRefObject {};
 

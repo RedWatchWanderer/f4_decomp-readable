@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSSimpleList.h"
 #include "Setting.h"
 
@@ -15,11 +16,6 @@ public:
     int iFightReaction;     // 0x0C
 };
 
-class BaseFormComponent
-{
-public:
-    void* pVftable;         // 0x00
-};
 
 extern "C"
 {

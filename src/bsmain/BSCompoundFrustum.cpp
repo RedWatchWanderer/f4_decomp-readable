@@ -1,5 +1,6 @@
 // Functions of bsmain/BSCompoundFrustum in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
@@ -420,17 +421,6 @@ bool BSCompoundFrustum_Process_NiAVObject(void* a, Object* object)
 
 // @f4 0x141cf0ed0
 namespace ns_BSCompoundFrustum_Process_NiBound {
-// src: PC_PDB_2019
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
-};
 
 // src: PC_PDB_2019
 class NiPlane

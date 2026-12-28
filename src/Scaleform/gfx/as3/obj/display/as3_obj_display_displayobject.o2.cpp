@@ -17551,6 +17551,9 @@ struct Value
     unsigned long reserved;
     Extra Bonus;
     ValueUnion value;
+
+    Value() : Flags(0) { Bonus.pWeakProxy = nullptr; }
+    inline ~Value();
 };
 
 namespace ClassTraits {
@@ -17617,6 +17620,19 @@ Scaleform::GFx::AS3::CheckResult* Scaleform_GFx_AS3_ArrayBase_CheckFixed(Scalefo
 Scaleform::GFx::AS3::CheckResult* Scaleform_GFx_AS3_ArrayBase_CheckCoerce(Scaleform::GFx::AS3::ArrayBase* array, Scaleform::GFx::AS3::CheckResult* result, const Scaleform::GFx::AS3::ClassTraits::Traits* traits, const Scaleform::GFx::AS3::Value* value, Scaleform::GFx::AS3::Value* converted);
 }
 
+inline Scaleform::GFx::AS3::Value::~Value()
+{
+    // Q14: Preserve the signed value-kind and shifted weak-reference tests.
+    if (static_cast<int>(Flags & 0x1F) > 9)
+    {
+        unsigned char weakFlags = static_cast<unsigned char>(Flags >> 9);
+        if (weakFlags & 1)
+            Scaleform_GFx_AS3_Value_ReleaseWeakRef(this);
+        else
+            Scaleform_GFx_AS3_Value_ReleaseInternal(this);
+    }
+}
+
 // src: PC_PDB_2019 0x142255060
 Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<unsigned long>::Set(
     unsigned long ind,
@@ -17626,9 +17642,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<unsigned long>:
     using namespace Scaleform::GFx::AS3;
 
     unsigned long elementIndex = ind;
-    CheckResult result;
     VM::Error error;
-    Value converted;
     if (Fixed && elementIndex >= static_cast<unsigned long>(ValueA.Data.Size))
     {
         VM* vm = VMRef;
@@ -17637,8 +17651,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<unsigned long>:
         ASStringNode* messageNode = error.Message.pNode;
         if (--messageNode->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(messageNode);
-        result.Result = false;
-        return result;
+        return false;
     }
 
     {
@@ -17651,8 +17664,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<unsigned long>:
             ASStringNode* messageNode = error.Message.pNode;
             if (--messageNode->RefCount == 0)
                 Scaleform_GFx_ASStringNode_ReleaseNode(messageNode);
-            result.Result = false;
-            return result;
+            return false;
         }
 
         CheckResultBuffer checkResult;
@@ -17668,26 +17680,11 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<unsigned long>:
             }
             else
             {
-                result.Result = false;
-                return result;
+                return false;
             }
         }
 
-        struct ValueGuard {
-            Value& v;
-            ~ValueGuard() {
-                if (static_cast<int>(v.Flags & 0x1F) > 9) {
-                    unsigned char weakFlags = static_cast<unsigned char>(v.Flags >> 9);
-                    if (weakFlags & 1)
-                        Scaleform_GFx_AS3_Value_ReleaseWeakRef(&v);
-                    else
-                        Scaleform_GFx_AS3_Value_ReleaseInternal(&v);
-                }
-            }
-        };
-        converted.Flags = 0;
-        converted.Bonus.pWeakProxy = nullptr;
-        ValueGuard guard = { converted };
+        Value converted;
         if (!Scaleform_GFx_AS3_ArrayBase_CheckCoerce(this, &checkResult.result, &tr, &v, &converted)->Result)
         {
             return false;
@@ -17695,7 +17692,6 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<unsigned long>:
         ValueA.Data.Data[elementIndex] = converted.value.VS._1.VInt;
         return true;
     }
-    return result;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_Set
 

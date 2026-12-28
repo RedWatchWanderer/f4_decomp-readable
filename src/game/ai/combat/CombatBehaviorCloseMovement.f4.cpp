@@ -2,6 +2,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -880,13 +881,6 @@ class CombatEventSource
 
 enum COMBAT_STANCE : int;
 
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {
@@ -1344,10 +1338,6 @@ public:
                                          CombatFlagsT<__int64> flags);
 };
 
-struct AITimer {
-    float fStartTime;
-    float fTargetTime;
-};
 
 class __declspec(novtable) CombatPathController : public CombatObject {
 public:
@@ -1988,11 +1978,6 @@ void CombatBehaviorFallbackToRanged::Update() {
 
 // @f4 0x1410fa340
 namespace ns_CombatBehaviorCircle_Update {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 class BGSWorldLocation {
 public:
   NiPoint3 Point;
@@ -2173,9 +2158,6 @@ public:
   BSPathingLocation() throw();
   ~BSPathingLocation() throw();
   bool ResolveNavMeshInfo();
-};
-struct AITimer {
-  float fStartTime, fTargetTime;
 };
 class CombatPath : public CombatObject {
 public:
@@ -2370,10 +2352,6 @@ protected:
     bool CheckTargetChanged();
 };
 class CombatBehaviorAction : public CombatBehavior {};
-class AITimer {
-public:
-    float fStartTime, fTargetTime;
-};
 class CombatBehaviorBackoff : public CombatBehaviorAction {
 public:
     NiPointer<CombatPath> spPath;

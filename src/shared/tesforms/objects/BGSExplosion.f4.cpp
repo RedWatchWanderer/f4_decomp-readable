@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/objects/BGSExplosion in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <intrin.h>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
@@ -13,10 +14,6 @@ public:
 };
 extern const NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent {
 public:

@@ -1,6 +1,7 @@
 // Functions of game/ai/combat/CombatBehaviorChargingMovement in the original source (src: PDB 1.10.155).
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
@@ -215,11 +216,6 @@ public:
     uint8_t unknown110[0x380];
 };
 
-// src: PDB 1.10.155 (members)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (members)
 template <class TFirst, class TSecond>

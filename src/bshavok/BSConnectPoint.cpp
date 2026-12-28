@@ -1,6 +1,7 @@
 // Functions of bshavok/BSConnectPoint in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include <cstdint>
 #include "BSTArray.h"
 #include <stdlib.h>
@@ -184,13 +185,6 @@ template <class T, class Allocator> class BSTArray : public Allocator, public BS
     iterator end() { return iterator(this->size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + this->size); }
 };
 
-// src: PC_PDB_2019 NiRefObject
-class NiRefObject
-{
-  public:
-    virtual ~NiRefObject();
-    unsigned int m_uiRefCount;
-};
 
 // src: PC_PDB_2019 NiExtraData
 class NiExtraData : public NiRefObject
@@ -520,12 +514,6 @@ void BSConnectPoint_Children_IsEqual(void)
 
 // @f4 0x141d66970
 namespace ns_BSConnectPoint_Children_CreateObject {
-class BSFixedString {
-public:
-    BSFixedString(const char* text);       // 0x141b41d40
-    const char* data;
-};
-
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -614,10 +602,6 @@ namespace ns_BSConnectPoint_Children_ctor_uint {
 // of referenced NiExtraData children and copy-assigns each supplied element
 // with the engine's refcounting store.
 // NiExtraData-like referenced object: refcount at +8 (src: BSFixedString_ctor_2).
-struct NiRefObject {
-    void* vftable;
-    uint32_t refCount;
-};
 
 extern "C" {
 extern char BSConnectPoint_Children_TagS;                 // src: data reference at +0x18
@@ -1684,24 +1668,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& crc, uint64_t value, uint32_t seed) throw();
 }
 
-// src: RTTI and modding community
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-private:
-    long refCount;
-};
 
 // src: RTTI and modding community
 class NiAVObject : public NiRefObject {
@@ -1946,12 +1912,6 @@ public:
     void* pExtra;
 };
 
-// src: PDB 1.10.155
-struct NiBound
-{
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 // src: PDB 1.10.155
 template <class T, class Owner>
@@ -2526,7 +2486,6 @@ class NiObjectNET : public NiObject {
 };
 
 struct NiTransform { float m_rotation[3][4]; NiPoint3 m_translation; float m_scale; };
-struct NiBound { NiPoint3 m_center; float m_radius; };
 
 class NiAVObject : public NiObjectNET {
     NiNode* m_pkParent;

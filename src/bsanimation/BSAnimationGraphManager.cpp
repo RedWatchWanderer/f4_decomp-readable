@@ -3486,7 +3486,6 @@ namespace ns_BSTSingletonImplicit_QInstance_BSAnimationGraphLoadScrapper {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class BSAnimationGraphLoadScrapper;
-class BSFixedString { const char* m_data; };
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BSAnimationGraphLoadScrapper;

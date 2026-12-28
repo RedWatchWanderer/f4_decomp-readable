@@ -1748,10 +1748,6 @@ extern "C" void* BGSCharacterTint_Template_Entry_Clone(Obj_1402a5f70* self, void
 // @f4 0x1402a5fb0
 namespace ns_BGSCharacterTint_Template_Entry_CopyData {
 // Forward declarations for types not in shared headers
-struct BSFixedString {
-    void *StringData;
-};
-
 struct TESCondition;
 
 // Callee declarations

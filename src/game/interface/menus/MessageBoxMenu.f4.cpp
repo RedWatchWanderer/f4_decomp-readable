@@ -16,6 +16,7 @@
 #include "shared/BSInputEventUser.h"
 #include "shared/IMenu.h"
 #include "shared/SWFToCodeFunctionHandler.h"
+#include "BSFixedString.h"
 
 // @f4 0x1412ad0b0
 namespace ns_MessageMenuManager_dtor {
@@ -24,13 +25,6 @@ void BSTArrayHeapAllocator_dtor(void* allocator);
 
 extern void* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t writerThread;
-    volatile uint32_t lockValue;
-};
 
 struct BSAutoWriteLock {
     BSReadWriteLock* pLock;
@@ -218,15 +212,6 @@ public:
     }
 };
 
-// A reader-writer lock.  src: PC_PDB_2019 BSReadWriteLock
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // Locks a BSReadWriteLock for reading.  src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSReadLockPolicy>)
 template <class T>
@@ -650,15 +635,6 @@ public:
 };
 }  // namespace GFx
 }  // namespace Scaleform
-
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    const char* QString() const;
-    BSFixedString& operator=(const BSFixedString& other);
-    const char* data;
-};
 
 // The colours of the HUD.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum HUDColorTypes {

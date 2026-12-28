@@ -2016,13 +2016,6 @@ void DecommitRegionTail(int /* managerState */, uint64_t* state) {
 namespace ns_bhkThreadMemorySource_TryCommitPages {
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* address, size_t size, uint32_t type, uint32_t protect);
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    const char* data;
-};
-
 extern BSFixedString AllocNameC_bhkThreadMemorySource;     // AllocNameC
 
 class HeapBlock

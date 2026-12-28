@@ -1,5 +1,8 @@
 // Functions of bsshader/BSCubeMapCamera in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiBound.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <math.h>
@@ -195,23 +198,7 @@ class NiCamera;
 class BSShaderAccumulator;
 class NiFrustumPlanes;
 
-class NiBound {
-public:
-    float fData[4];
-};
 
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& kOther)
-    {
-        x = kOther.x;
-        y = kOther.y;
-        z = kOther.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 class NiColorA {
 public:
@@ -227,19 +214,6 @@ public:
     float r, g, b, a;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (!_InterlockedDecrement(&m_lRefCount))
-            DeleteThis();
-    }
-
-    volatile long m_lRefCount;  // 08
-};
 
 template <class T>
 class NiPointer {

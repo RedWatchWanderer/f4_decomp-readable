@@ -1,5 +1,9 @@
 // Functions of shared/pathfinding/obstacle/NavMeshObstacleManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiTransform.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "BSReadWriteLock.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -338,17 +342,6 @@ extern BSReadWriteLock UpdateLock;
 extern unsigned __declspec(thread) etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void DecRefCount() throw() {
-    const long remaining = _InterlockedDecrement(&refCount);
-    if (!remaining)
-      DeleteThis();
-  }
-};
 class BSNavmeshReferenceObstacleArray : public NiRefObject {};
 class BSNavmeshObstacleData : public NiRefObject {};
 template <class T> struct NiPointer {
@@ -502,10 +495,6 @@ struct TESObjectREFR {
     bool IsDeleted() const { return (flags >> 5) & 1; }
 };
 
-struct BSReadWriteLock {
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 struct RefArray {
     void* data;
@@ -546,11 +535,6 @@ public:
 };
 class bhkNPCollisionObject;
 
-class BSReadWriteLock {
-public:
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-};
 struct BSAutoWriteLock {
   BSReadWriteLock *lock;
   explicit BSAutoWriteLock(BSReadWriteLock &arLock) throw() : lock(&arLock) { lock->LockForWrite(); }
@@ -729,11 +713,6 @@ public:
 };
 class bhkNPCollisionObject;
 
-class BSReadWriteLock {
-public:
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-};
 struct BSAutoWriteLock {
   BSReadWriteLock *lock;
   explicit BSAutoWriteLock(BSReadWriteLock &arLock) throw() : lock(&arLock) { lock->LockForWrite(); }
@@ -909,10 +888,6 @@ void NavMeshObstacleManager_QueueUpdateAllObstacle(UnkObject* self) {
 
 // @f4 0x1407578e0
 namespace ns_NavMeshObstacleManager_RemoveTasksForNavmesh {
-class BSReadWriteLock {
-public:
-  unsigned owner, count;
-};
 extern BSReadWriteLock UpdateLock;
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *) throw();
 extern void BSReadWriteLock_UnlockWrite(BSReadWriteLock *) throw();
@@ -1193,11 +1168,6 @@ uint32_t NavMeshObstacleManager_Resume(uint64_t arg1)
 // @f4 0x140758890
 namespace ns_NavMeshObstacleManager_IsDoorInLists {
 class TESObjectREFR;
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 template <class T>
 struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -1479,23 +1449,6 @@ class NiAVObject;
 class TESObjectREFR;
 class bhkNPCollisionObject;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&uiRefCount);
-        if (lRefCount == 0)
-            DeleteSelf();
-        return lRefCount;
-    }
-
-    long uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -3587,16 +3540,7 @@ public:
     NiExtraData* m_pkExtraData;
 };
 
-struct NiBound {
-    NiPoint3 center;
-    float radius;
-};
 
-struct __declspec(align(16)) NiTransform {
-    float rotation[3][4];
-    NiPoint3 translation;
-    float scale;
-};
 
 // src: PC_PDB_2019 0x14075d310
 class NiAVObject : public NiObjectNET {
@@ -3834,10 +3778,6 @@ struct hkQuaternionf {
     float w;
 };
 
-// src: PC_PDB_2019 NiMatrix3
-struct NiMatrix3 {
-    float entry[3][4];
-};
 
 class bhkNPCollisionObject;
 class BSNavmeshObstacleCoverData;
@@ -4227,10 +4167,6 @@ struct hkQuaternionf {
     float w;
 };
 
-// src: PC_PDB_2019 NiMatrix3
-struct NiMatrix3 {
-    float entry[3][4];
-};
 
 class bhkNPCollisionObject;
 class BSNavmeshObstacleCoverData;
@@ -4713,24 +4649,6 @@ int32_t NavMeshObstacleManager_lambda_8bb11850_operator_call(void* param_rcx, vo
 
 // @f4 0x14075e9c0
 namespace ns_AddUnique_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -5505,11 +5423,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A bounding sphere.  src: RTTI (NiBound); layout src: reasoned
-struct NiBound {
-    float center[3];
-    float radius;
-};
 
 // The collision object of a scene-graph object.  src: RTTI
 class NiCollisionObject;
@@ -5653,11 +5566,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A bounding sphere.  src: RTTI (NiBound); layout src: reasoned
-struct NiBound {
-    float center[3];
-    float radius;
-};
 
 // The collision object of a scene-graph object.  src: RTTI
 class NiCollisionObject;
@@ -6000,15 +5908,6 @@ public:
 };
 
 
-// An object that counts its references.  src: RTTI (NiRefObject); layout src: reasoned (the count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // The obstacles of the references on one navmesh.  src: RTTI
 class BSNavmeshReferenceObstacleArray : public NiRefObject {
@@ -12127,24 +12026,6 @@ void BSTArray_TESObjectREFR_BSTArrayHeapAllocator_RemoveFast_uint(void* storage,
 
 // @f4 0x140765840
 namespace ns_BSTArray_RemoveFast_BSNavmeshObstacleData {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

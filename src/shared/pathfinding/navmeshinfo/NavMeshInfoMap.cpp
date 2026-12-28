@@ -1,5 +1,6 @@
 // Functions of shared/pathfinding/navmeshinfo/NavMeshInfoMap in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -62,12 +63,6 @@ void NavMeshInfoMap_dtor(uint64_t *argument1)
 
 // @f4 0x14074df90
 namespace ns_NavMeshInfoMap_SetAltered {
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-    uint64_t unk00;
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 void NavMeshInfo_SetAltered(void* item, int flag);
@@ -674,16 +669,6 @@ class BSNavmeshInfo;
 class TESWorldSpace;
 typedef BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator> NavmeshInfoArray;
 
-// src: PC_PDB_2019 (class BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    unsigned int uiWriterThread;  // 00
-    long iLock;                   // 04
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock: read-locks a non-null lock for its scope)
 class BSAutoReadLock
@@ -802,14 +787,6 @@ public:
     uint32_t formID;
 };
 
-class BSReadWriteLock {
-public:
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-
-    void LockForRead();
-    void UnlockRead();
-};
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiKey, unsigned int auiSeed);

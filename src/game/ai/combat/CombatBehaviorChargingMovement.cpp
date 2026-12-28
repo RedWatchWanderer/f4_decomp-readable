@@ -1,6 +1,11 @@
 // Functions of game/ai/combat/CombatBehaviorChargingMovement in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BSPathingLocation.h"
+#include "AITimer.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "Actor.h"
@@ -2611,12 +2616,6 @@ public:
 
 // Partial layouts for the fields used by this movement action.
 
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatState
 {
@@ -2984,17 +2983,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
@@ -3045,14 +3034,6 @@ public:
     bool bPredestroyed;                          // +10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pQueuedDispels;  // name inferred from DispelQueuedSpells
-    unsigned char uiUnknown10;  // meaning unknown
-};
 
 class ActorState
 {
@@ -3267,13 +3248,6 @@ private:
 };
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {
@@ -4084,23 +4058,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 
 class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>
@@ -4464,23 +4421,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 
 class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>
@@ -5312,10 +5252,6 @@ struct BSFastNavmeshTriLocation
     NiPoint3 Location;
 };
 
-struct BSPathingLocation
-{
-    char unk00[0x18];
-};
 
 struct CombatPathBuilder
 {
@@ -6965,16 +6901,7 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 extern const char str_ValueNode_s[];     // "ValueNode - %s"
 
-// src: symbol map (??0BSFixedString@@QEAA@PEBD@Z)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* string) throw();
-
-    const char* data;
-};
-
-// A temporary BSFixedString; the destructor is BSFixedString_dtor.
+// A temporary BSFixedString; the destructor is FUN_141b41e60.
 class BSFixedString_dtor_;
 BSFixedString_dtor_* BSFixedString_ctor_char(BSFixedString_dtor_* self, const char* s) throw();
 class BSFixedString_dtor_
@@ -6985,7 +6912,7 @@ public:
 };
 
 class BSFixedString_dtor_;
-// A stored BSFixedString; its assignment is BSFixedString_operator_assign_2.
+// A stored BSFixedString; its assignment is FUN_141b41fc0.
 class StoredName_BSFixedString_operator_assign_2
 {
 public:
@@ -6994,7 +6921,7 @@ public:
     const char* data;
 };
 
-// Stand-in for CombatBehaviorTreeCreateContextNodeBase (src: RTTI); its default constructor is CombatBehaviorTreeNode_ctor.
+// Stand-in for CombatBehaviorTreeCreateContextNodeBase (src: RTTI); its default constructor is FUN_1410cb900.
 class CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor
 {
 public:
@@ -7055,7 +6982,7 @@ public:
     Value value;                        // 0x30
 };
 
-// The registration entry for a named node; its constructor is CombatBehaviorTree_AddNode.
+// The registration entry for a named node; its constructor is FUN_1410c95a0.
 class NodeEntry_CombatBehaviorTree_AddNode
 {
 public:
@@ -7409,32 +7336,6 @@ namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAnimate_CombatAnimation 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    // src: PC_PDB_2019 0x1400118f0 (NiRefObject::DecRefCount returns the new count)
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if (uiCount == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>

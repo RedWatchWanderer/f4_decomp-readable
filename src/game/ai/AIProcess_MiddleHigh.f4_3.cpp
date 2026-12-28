@@ -1,5 +1,6 @@
 // Functions of game/ai/AIProcess_MiddleHigh in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include "BSFaceGenAnimationData.h"
 #include <intrin.h>
 
@@ -229,10 +230,6 @@ public:
     TESObjectREFR& AsReference() { return *(TESObjectREFR*)this; }
 };
 
-struct AITimeStamp
-{
-    float fTime;
-};
 
 class MiddleHighProcessData
 {

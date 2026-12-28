@@ -2078,6 +2078,7 @@ uint64_t bnet_HttpHeader_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
 
 // @f4 0x14260c850
 namespace ns_bnet_HttpRequest_scalar_deleting_dtor_bnet_std {
+
 // src: PC_PDB_2019 (operator delete)
 void FreeDefaultAlignedAllocation(void* apMemory);
 
@@ -2085,6 +2086,12 @@ struct HttpRequestBase {
     virtual ~HttpRequestBase();
 
     char pad08[0x215d0];
+};
+
+struct JsonBuilder {
+    ~JsonBuilder();
+
+    char data[0x1070];
 };
 
 struct VoidHttpRequest : HttpRequestBase {
@@ -3365,10 +3372,17 @@ void* scalar_dtor_14262cab0(HttpRequest_14262cab0* p, unsigned int flags) {
 
 // @f4 0x14262cb60
 namespace ns_bnet_UgcCreationRequest_scalar_deleting_dtor {
+
 struct HttpRequestBase {
     virtual ~HttpRequestBase();
 
     char pad08[0x215d0];
+};
+
+struct JsonBuilder {
+    ~JsonBuilder();
+
+    char data[0x1070];
 };
 
 struct HttpRequestLayout : HttpRequestBase {
@@ -11685,12 +11699,19 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 
 // @f4 0x1426987b0
 namespace ns_bnet_UgcChunkUploadRequest_scalar_deleting_dtor {
+
 void FreeDefaultAlignedAllocation(void* block);
 
 struct HttpRequestBase {
     virtual ~HttpRequestBase();
 
     char pad08[0x215d0];
+};
+
+struct JsonBuilder {
+    ~JsonBuilder();
+
+    char data[0x1070];
 };
 
 struct Target : HttpRequestBase {

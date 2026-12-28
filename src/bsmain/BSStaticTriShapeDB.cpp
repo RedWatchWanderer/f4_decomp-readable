@@ -26,6 +26,7 @@
 #include "shared/SlotBlock.h"
 #include "shared/SourceStruct.h"
 #include "shared/VolInt.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c81450
 namespace ns_BSStaticTriShapeDB_CpuBuffer_ctor_uint64 {
@@ -1999,12 +2000,6 @@ struct TextureHeader {
     uint64_t ui64;
 };
 }
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureStreamer {
 class Pager;
@@ -4686,10 +4681,6 @@ namespace ns_BSStaticTriShapeDB_Reader_ctor {
 // written as plain classes for this one instance (the game's are templates). Private stand-ins until include/ has
 // them; the lock callee after F4SE 0.6.23 GameTypes.h.
 
-struct BSReadWriteLock
-{
-    uint8_t unknown000[8];
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);  // BSReadWriteLock::LockForRead (src: F4SE 0.6.23 GameTypes.h)
 
@@ -5509,9 +5500,6 @@ void StaticTriShapeManager::BSStaticTriShapeDB_Manager_dtor()
 
 // @f4 0x141c87c40
 namespace ns_BSStaticTriShapeDB_Reader_dtor {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 
@@ -5575,11 +5563,6 @@ void LocalFn(Obj1c87c40* self) {
 
 // @f4 0x141c87ce0
 namespace ns_BSStaticTriShapeDB_Writer_dtor {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 struct LockHolder {
     uint8_t unk00[0x20];
@@ -9390,11 +9373,6 @@ bool BSResource_EntryQueue_Pop_BSStaticTriShapeDB(LockedQueue* queue, QueueNode*
 
 // @f4 0x141c8b7a0
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSStaticTriShapeDB {
-struct BSFixedString
-{
-    void* m0;
-};
-
 struct EntryDBTraits
 {
     uint8_t pad[0x18];
@@ -10675,12 +10653,6 @@ struct TextureHeader {
     uint64_t ui64;
 };
 }
-
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureStreamer {
 class Pager;

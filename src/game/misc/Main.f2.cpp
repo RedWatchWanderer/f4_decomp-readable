@@ -1,5 +1,6 @@
 // Functions of game/misc/Main in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <windows.h>
 #include "BSTArray.h"
 
@@ -107,9 +108,6 @@ void Main::Run_WindowsMessageLoop() {
 
 // @f4 0x140d3a0a0
 namespace ns_Main_OnIdle_UpdateSky {
-struct NiPoint2 {
-  float x, y;
-};
 struct NiPoint3 {
   float x, y, z;
   NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}

@@ -1,5 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/BSFlattenedBoneTree in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiPoint3.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <math.h>
@@ -8,15 +10,6 @@
 
 // @f4 0x141ba1910
 namespace ns_BSFlattenedBoneTree_GetOrCreateBoneNode_int {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &other) {
-    x = other.x;
-    y = other.y;
-    z = other.z;
-    return *this;
-  }
-};
 struct __declspec(align(16)) NiRow {
   float x, y, z, w;
   void Set(float newX, float newY, float newZ, float newW) {
@@ -37,10 +30,6 @@ struct NiTransform {
   NiMatrix3 rotate;
   NiPoint3 translate;
   float scale;
-};
-struct NiBound {
-  NiPoint3 center;
-  float radius;
 };
 class NiNode;
 struct NiRefObject;

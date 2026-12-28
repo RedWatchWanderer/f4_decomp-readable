@@ -463,7 +463,6 @@ public:
     T* pPtr;
 };
 
-// src: PC_PDB_2019 NiExtraData
 // src: PC_PDB_2019 NiObjectNET
 class NiObjectNET
 {
@@ -1013,24 +1012,6 @@ namespace BSCRC32
 void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
 
-// src: PDB 1.10.155 (member, virtual slots 0 and 1, IncRefCount, DecRefCount); the decremented count in a named local
-// as CommonLibF4 NiRefObject.h spells it
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // src: PDB 1.10.155 (member, the constructor from an object, the destructor, the conversion, the comparison, Acquire,
 // Release and their parameters)

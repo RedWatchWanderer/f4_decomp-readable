@@ -1,5 +1,6 @@
 // Functions of game/savegame/BGSSaveLoadGlobalFunc in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "ActorValueOwner.h"
@@ -91,7 +92,6 @@ public:
 // src: PC_PDB_2019 vtable bases of TESObjectREFR
 class BSHandleRefObject : public NiRefObject {};
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }

@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
@@ -38,11 +39,6 @@ public:
     T* pPtr;
 };
 
-// src: modding community
-class BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;
-};
 
 class BGSInventoryItem {
 public:

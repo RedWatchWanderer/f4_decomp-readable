@@ -1,5 +1,6 @@
 // Functions of game/ai/animation/ActorAnimationChannels in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -1575,11 +1576,6 @@ namespace ns_PlayerControllerYRawChannel_Actor_float_operator_call {
 class Actor;
 class BSFixedString;
 
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 class PlayerControlsData
 {

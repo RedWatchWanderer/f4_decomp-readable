@@ -1,5 +1,6 @@
 // Functions of shared/formcomponents/BGSModelMaterialSwap in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "Setting.h"
 
 // @f4 0x140052f20
@@ -25,18 +26,6 @@ struct AutoMemContext
 // src: RTTI
 class BGSMaterialSwap;
 
-// src: PC_PDB_2019 BaseFormComponent
-class BaseFormComponent
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void CopyComponent(BaseFormComponent* apCopyFC);
-};
 
 // src: PC_PDB_2019 TESModel
 class TESModel : public BaseFormComponent

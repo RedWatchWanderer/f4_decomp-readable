@@ -1,6 +1,8 @@
 // Functions of game/ai/combat/CombatBehaviorUseCover in the original source (src: PDB 1.10.155).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "AITimeStamp.h"
 #include <intrin.h>
 #include "Setting.h"
 #include "BSTArray.h"
@@ -297,10 +299,6 @@ class CombatEventSource
 };
 
 enum COMBAT_STANCE : int;
-struct AITimer
-{
-    float fStartTime, fDuration; // names inferred
-};
 
 class CombatController : public CombatEventSource
 {
@@ -872,20 +870,7 @@ public:
     uint32_t Flags;                                                     // 4c
 };
 
-// src: PC_PDB_2019 (AITimer; 8 bytes)
-class AITimer
-{
-public:
-    float fStartTime;           // 00
-    float fTargetTime;          // 04
-};
 
-// src: PC_PDB_2019 (AITimeStamp; 4 bytes)
-class AITimeStamp
-{
-public:
-    float fTime;                // 00
-};
 
 class CombatCoverLocation;
 
@@ -990,11 +975,6 @@ public:
     unsigned int bInSyncAnim : 1;
 };
 
-class MagicTarget
-{
-public:
-    unsigned char unknown000[0x18];
-};
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
@@ -1512,10 +1492,6 @@ struct AITimeStamp {
     }
 };
 
-struct AITimer {
-    float fStartTime;
-    float fTimer;
-};
 
 struct CombatBehaviorContextCover {
     NiPointer<CombatCoverLocation> spCoverLocation;
@@ -2115,14 +2091,6 @@ inline MemoryManager& GetMemoryManager()
 
 extern float AITimer_fTimer;
 
-class AITimer
-{
-public:
-	bool IsExpired() const { return AITimer_fTimer - fStart >= fEnd; }
-
-	float fStart;
-	float fEnd;
-};
 
 class CombatObject : public RefCounted
 {
@@ -3482,9 +3450,6 @@ struct ActorRef {
     }
   }
 };
-struct AITimeStamp {
-  float fTimeStamp;
-};
 class NiPoint3;
 struct CombatState;
 struct CombatState {
@@ -3769,13 +3734,6 @@ public:
     void* pUnknown108;
 };
 
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-    void* pUnknown08;
-    void* pUnknown10;
-};
 
 class IMovementState {
 public:
@@ -5201,10 +5159,6 @@ public:
     virtual ~CombatObjectBase();
     unsigned refCount;
 };
-struct AITimer {
-    float fStartTime;
-    float fTargetTime;
-};
 class __declspec(novtable) CombatPath : public CombatObjectBase {
     unsigned hActor, eState, eLastState, eSpeed;
     AITimer RetryTimer, WaitTimer;
@@ -5528,22 +5482,6 @@ void CombatBehaviorTreeNodeObject<CombatBehaviorWaitBehindCover>::Enter(CombatBe
 
 // @f4 0x1411d1190
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_Exit {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -5780,23 +5718,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 
 class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>

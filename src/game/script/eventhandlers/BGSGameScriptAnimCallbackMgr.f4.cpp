@@ -680,9 +680,6 @@ void GameScript::Internal::AnimationEventCallback::SendGraphDead() const
 
 // @f4 0x1412c9190
 namespace ns_GameScript_Internal_AnimationEventCallback_Load {
-struct BSIntrusiveRefCounted {
-    mutable long refCount;
-};
 
 class BSFixedString {
 public:
@@ -2138,14 +2135,6 @@ void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 namespace BSStringPool {
 class Entry;
 }
-
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& asOther);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 extern __declspec(thread) unsigned int etMemContextS;
 

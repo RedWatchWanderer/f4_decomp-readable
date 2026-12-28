@@ -2715,15 +2715,6 @@ void GameScript_st_Game_RequestAutosave()
 
 // @f4 0x1413c1de0
 namespace ns_GameScript_st_Game_RequestModel {
-// src: PC_PDB_2019 (class BSFixedString, 8 bytes)
-class BSFixedString
-{
-public:
-    const char* QString() const;  // 0x141b41fe0
-
-    void* pData;
-};
-
 class NiNode;
 
 // Smart pointer to a reference-counted Ni object. // src: PC_PDB_2019 (NiPointer<NiNode>)
@@ -11103,10 +11094,6 @@ template bool NativeFunction0<BSScript::StaticFunctionTag, bool>::MarshallAndDis
 
 // @f4 0x1413cca70
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_int_BSFixedString {
-struct BSFixedString {
-    uint64_t field_00;
-};
-
 struct NativeFunctionOwner {
     uint64_t field_00;
     uint64_t field_08;

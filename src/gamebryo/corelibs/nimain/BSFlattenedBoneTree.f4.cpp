@@ -928,11 +928,6 @@ public:
         return *this;
     }
 };
-class NiTransform {
-    float rotation[3][4];
-    NiPoint3 translation;
-    float scale;
-};
 class BSFixedString {
     const char* data;
 public:
@@ -980,16 +975,6 @@ void BSFlattenedBoneTree::FlattenedBone::Clear()
 namespace ns_TraverseChildGraph {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>)
 template <class T>

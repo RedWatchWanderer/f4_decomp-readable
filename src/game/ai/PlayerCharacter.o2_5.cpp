@@ -1,5 +1,8 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
 #include <float.h>
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -131,9 +134,6 @@ struct VisithkbGraphFunctor {
 };
 }
 
-struct BSIntrusiveRefCounted {
-    mutable long refCount;
-};
 class BShkbAnimationGraph;
 
 class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
@@ -168,10 +168,6 @@ bool GetEventSourcePointerFromGraph(const ManagerPtr& manager, unsigned int grap
 class ActorMediator : public BSTEventSink<BSAnimationGraphEvent> {};
 extern ActorMediator* BSTSingletonSDMBase_pinstanceS_ActorMediator;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 class TESFileArray;
 class TESForm : public BaseFormComponent {
     const TESFileArray* sourceFiles;
@@ -194,13 +190,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventS
                       public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,
                       public IAnimationGraphManagerHolder {
     unsigned char referenceData[0x110 - 0x50];
-};
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-private:
-    unsigned char targetState[0x10];
 };
 struct IMovementInterface { virtual ~IMovementInterface(); };
 struct IMovementState : IMovementInterface {};
@@ -7537,11 +7526,6 @@ public:
 
 class BSActiveGraphIfInactiveEvent;
 
-class BSIntrusiveRefCounted
-{
-public:
-    volatile unsigned int uiRefCount;   // 00
-};
 class BSAnimationGraphEvent;
 
 // src: PC_PDB_2019 (BShkbAnimationGraph), its bases up to the movement-data event source at +0xc0
@@ -7991,7 +7975,6 @@ extern int FormatBSString(BSString *, const char *, ...);
 extern const char *sMiscUnknownEffect_uValue_str;
 extern const char *sChemsWornOff_uValue_str;
 class MagicItem;
-class MagicTarget {};
 struct PlayerCharacter {
   char referenceState[0x110];
   MagicTarget magicTarget;

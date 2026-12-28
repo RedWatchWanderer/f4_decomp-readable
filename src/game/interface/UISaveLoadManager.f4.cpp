@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include <string.h>
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x1412bc300
 namespace ns_UISaveLoadManager_StartSaveLoadListLoading {
@@ -698,14 +699,6 @@ void SetPlayTime(Scaleform::GFx::Value& arPanelObj, BGSSaveLoadFileEntry* apEntr
 
 // @f4 0x1412bd5a0
 namespace ns_UISaveLoadManager_lambda_1f2d4251_operator_call {
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-    const char* QString() const;
-    const char* data;
-};
-
 namespace Scaleform
 {
     namespace GFx

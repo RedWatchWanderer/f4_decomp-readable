@@ -1,5 +1,6 @@
 // Functions of game/ai/NonMorphFaceManagement in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include <new>
 
 // @f4 0x1409c4630
@@ -15,13 +16,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-class BSSoundHandle
-{
-public:
-    unsigned iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 
 class LipSynchAnim
 {

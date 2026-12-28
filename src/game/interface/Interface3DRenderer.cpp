@@ -1,5 +1,10 @@
 // Functions of game/interface/Interface3DRenderer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "NiTransform.h"
+#include "NiPoint2.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -18,16 +23,10 @@
 #include "shared/NiFrustum.h"
 #include "shared/RefBase.h"
 #include "shared/Texture.h"
+#include "BSFixedString.h"
 
 // @f4 0x140ae5890
 namespace ns_Interface3D_Renderer_KillSDM {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-};
 class MemoryManager {
 public:
     void Deallocate(void* memory, bool aligned);
@@ -49,18 +48,6 @@ public:
     void SetRenderTargetPersistency(int target, bool persistent);
 };
 }
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-    long refCount;
-};
 namespace Interface3D {
 class Renderer {
 public:
@@ -104,9 +91,6 @@ void Interface3D::Renderer::KillSDM() // src: PC_PDB_2019 0x140ae5890
 
 // @f4 0x140ae59b0
 namespace ns_Interface3D_Renderer_Create {
-struct BSReadWriteLock {
-    uint8_t unk[8];
-};
 
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockWrite(BSReadWriteLock* lock);
@@ -167,12 +151,6 @@ ObjAe59b0* LocalFn(void* arg1, uint32_t arg2, float fArg3, uint8_t bArg4) {
 
 // @f4 0x140ae5ad0
 namespace ns_Interface3D_Renderer_Release {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 extern char MemoryManager_Instance_cbuffer[];       // cbuffer
 extern unsigned MemoryManager_Instance_uiinitFence;     // uiinitFence
@@ -1288,22 +1266,6 @@ bool Interface3D_Renderer_Offscreen_QDebugMode()
 
 // @f4 0x140ae6b70
 namespace ns_Interface3D_Renderer_Offscreen_SetDebugMode {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 0x08
-};
 
 class BSTriShape : public NiRefObject
 {
@@ -1502,12 +1464,6 @@ void Interface3D_Renderer_SetViewport(RenderTarget* target, RenderContext* conte
 
 // @f4 0x140ae6e60
 namespace ns_Interface3D_Renderer_GetWorldPointFromScreenPoint {
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 class NiPoint3
 {
@@ -2225,17 +2181,6 @@ void Interface3D_Renderer_Reset(Object* apArg1)
 
 // @f4 0x140ae7fb0
 namespace ns_Interface3D_Renderer_RenderAll {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;  // name inferred
-    uint32_t uiLockCount;     // name inferred
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy
@@ -2389,23 +2334,6 @@ namespace BSStringPool
     struct Entry;
 }
 
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-
-    BSStringPool::Entry* pData;
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;  // name is a guess
-    uint32_t uiLockCount;     // name is a guess
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -2823,11 +2751,6 @@ void Interface3D::Renderer::RenderMain(unsigned int auiDestTarget)
 
 // @f4 0x140ae8b60
 namespace ns_Interface3D_Renderer_PresortRenderers {
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 extern BSReadWriteLock Interface3D_RenderersRWLock;
 extern char Interface3D_Renderers;
@@ -3931,11 +3854,6 @@ int Owner::Interface3DRenderer_lambda_e1396b87_helper_func_cdecl()
 
 // @f4 0x140aea9b0
 namespace ns_Interface3DRenderer_lambda_a877013e_operator_call {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -4124,24 +4042,6 @@ uint32_t Interface3DRenderer_lambda_4866592b_helper_func_cdecl(Slot45Target* tar
 
 // @f4 0x140aeaae0
 namespace ns_AddUnique_NiPointer_BSGeometry_BSTArrayHeapAllocator {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -4366,11 +4266,6 @@ uint32_t Interface3D_EnumerateRenderersT_lambda_2487eac1(Query* query, uint8_t s
 // @f4 0x140aeafc0
 namespace ns_Interface3D_EnumerateRenderersT_lambda_b1e03932 {
 // src: PC_PDB_2019 0x140aeafc0
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 class Interface3DEnumHelper;
 
@@ -4784,9 +4679,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 
-struct NiMatrix3 { float m_entry[3][4]; }; // Three rows of four floats.
-struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
-struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
 class NiRTTI;
 class NiSwitchNode;
@@ -5677,17 +5569,6 @@ void BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_DestructItems()
 
 // @f4 0x140aec0a0
 namespace ns_BSTArray_DestructItems_Interface3D {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
-    long refCount;
-
-    void DecRefCount() throw() {
-        if (!_InterlockedDecrement(&refCount))
-            DeleteThis();
-    }
-};
 
 class NiAVObject : public NiRefObject {};
 class NiLight : public NiAVObject {};

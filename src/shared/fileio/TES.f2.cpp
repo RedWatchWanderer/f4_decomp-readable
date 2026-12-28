@@ -1,6 +1,9 @@
 // Functions of shared/fileio/TES in the original source (src: PDB 1.10.155).
 #define NIPOINT2_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "NiPoint2.h"
 #include "NiPoint3.h"
@@ -931,11 +934,6 @@ public:
     NiPoint2 operator+(const NiPoint2& kPt) const { return NiPoint2(x + kPt.x, y + kPt.y); }
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -1184,11 +1182,6 @@ public:
     NiPoint2 operator+(const NiPoint2& kPt) const { return NiPoint2(x + kPt.x, y + kPt.y); }
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -1437,11 +1430,6 @@ public:
     NiPoint2 operator+(const NiPoint2& kPt) const { return NiPoint2(x + kPt.x, y + kPt.y); }
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -1690,11 +1678,6 @@ public:
     NiPoint2 operator+(const NiPoint2& kPt) const { return NiPoint2(x + kPt.x, y + kPt.y); }
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -1943,11 +1926,6 @@ public:
     NiPoint2 operator+(const NiPoint2& kPt) const { return NiPoint2(x + kPt.x, y + kPt.y); }
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -2196,11 +2174,6 @@ public:
     NiPoint2 operator+(const NiPoint2& kPt) const { return NiPoint2(x + kPt.x, y + kPt.y); }
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -2455,7 +2428,6 @@ class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHold
 class BGSKeyword;
 class TBO_InstanceData;
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const; };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 // The engine array: the count lives in the base, the elements are read through the allocator buffer.
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -2572,7 +2544,6 @@ namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 template<class Event> class BSTEventSource {
     BSSpinLock mLock;
@@ -2716,7 +2687,6 @@ class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHold
 
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
@@ -2921,7 +2891,6 @@ class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHold
 
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
@@ -3126,7 +3095,6 @@ class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHold
 
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
@@ -3296,8 +3264,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 template<class Event> class BSTEventSource {
     BSSpinLock mLock;

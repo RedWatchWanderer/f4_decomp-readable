@@ -391,7 +391,6 @@ namespace ns_BGSCombinedCellGeometryDB_Unpacker_Update {
 // src: PC_PDB_2019 0x140372380
 // void BGSCombinedCellGeometryDB::Unpacker::Update(unsigned int aTimeoutMS)
 
-// A scenegraph object with the Gamebryo reference count (NiRefObject).
 // Gamebryo's reference-counted pointer (NiPointer<T>): null by default, releases its object on destruction.
 template <class T>
 class NiRefPtr

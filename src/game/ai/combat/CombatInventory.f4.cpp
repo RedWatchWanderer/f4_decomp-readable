@@ -2,6 +2,9 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -133,14 +136,6 @@ CombatInventory::CombatInventory(CombatController *apCombatController)
 namespace ns_CombatInventory_Update {
 extern float AITimer_fTimer;
 
-struct BSReadWriteLock
-{
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock
 {
@@ -254,16 +249,6 @@ struct HandleEntry {
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 class ActorValueInfo;
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner() throw();
-  virtual float GetActorValue(const ActorValueInfo *) const;
-  virtual float GetPermanentActorValue(const ActorValueInfo *) const;
-  virtual float GetBaseActorValue(const ActorValueInfo *) const;
-  float GetBaseActorValueNoThrow(const ActorValueInfo *apInfo) const throw() {
-    return GetBaseActorValue(apInfo);
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0x58 - 0x30];
@@ -2495,11 +2480,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 
 class ActorValueInfo;
@@ -2982,13 +2962,6 @@ public:
     T* entries() const { return static_cast<T*>(this->data); }
     ArrayIterator<T> begin() const { T* first = 0; if (size) first = entries(); return ArrayIterator<T>(first); }
     ArrayIterator<T> end() const { return ArrayIterator<T>(!size ? 0 : entries() + size); }
-};
-class BSReadWriteLock {
-    unsigned uiWriterThread;
-    volatile unsigned uiLock;
-public:
-    void LockForRead();
-    void UnlockRead();
 };
 class BaseExtraList {
     void* pHead;

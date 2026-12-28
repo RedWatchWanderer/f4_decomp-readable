@@ -1,6 +1,7 @@
 // Functions of bsmain/BSLagBoneController in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include <math.h>
 
@@ -9,10 +10,6 @@
 namespace ns_BSLagBoneController_SetTargetLocalData {
 #define NIPOINT3_SPECIAL_MEMBERS
 
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiQuaternion {
 public:

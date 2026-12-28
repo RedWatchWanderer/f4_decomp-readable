@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/objects/BGSMod_Property in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "TESForm.h"
 #include <stdint.h>
 #include <new>
@@ -172,12 +173,6 @@ unsigned int BGSMod_Property_Mod_GetPairForm(const unsigned int* value)
 
 // @f4 0x1402fbf80
 namespace ns_BGSMod_Property_Mod_Save {
-// src: reasoned name for the form component base and form identifier
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {

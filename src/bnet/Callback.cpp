@@ -798,6 +798,14 @@ void bnet_Callback_SetData_FileChunk(Outer* self, Inner* other)
 
 // @f4 0x14261b570
 namespace ns_bnet_Callback_dtor_CdpFileInfoResult {
+struct CallbackBase {
+    char unk08[0x10];
+    void* m_ctx;
+    void (*m_fn)(void*);
+
+    virtual ~CallbackBase() {}
+};
+
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -2675,6 +2683,14 @@ void bnet_Callback_DefaultData_BeamUserData(CallbackStub *self)
 
 // @f4 0x1426527a0
 namespace ns_bnet_Callback_dtor_BeamUserData {
+struct CallbackBase {
+    char unk08[0x10];
+    void* m_ctx;
+    void (*m_fn)(void*);
+
+    virtual ~CallbackBase() {}
+};
+
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -2920,6 +2936,14 @@ void bnet_Callback_DefaultData_BeamAuthResult(CallbackStub *self)
 
 // @f4 0x142657610
 namespace ns_bnet_Callback_dtor_BeamAuthResult {
+struct CallbackBase {
+    char unk08[0x10];
+    void* m_ctx;
+    void (*m_fn)(void*);
+
+    virtual ~CallbackBase() {}
+};
+
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -3160,6 +3184,14 @@ void bnet_Callback_DefaultData_UpgradeTokenResult(CallbackStub *self)
 
 // @f4 0x14265beb0
 namespace ns_bnet_Callback_dtor_UpgradeTokenResult {
+struct CallbackBase {
+    char unk08[0x10];
+    void* m_ctx;
+    void (*m_fn)(void*);
+
+    virtual ~CallbackBase() {}
+};
+
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -3711,6 +3743,14 @@ void Target::bnet_Callback_SetData_ExternalAccountInfo(MovePair* other) {
 
 // @f4 0x142661c80
 namespace ns_bnet_Callback_dtor_ExternalAccountInfo {
+struct CallbackBase {
+    char unk08[0x10];
+    void* m_ctx;
+    void (*m_fn)(void*);
+
+    virtual ~CallbackBase() {}
+};
+
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };
@@ -5141,6 +5181,14 @@ extern "C" void bnet_Callback_dtor_FixedString(Callback* self)
 
 // @f4 0x1426bec00
 namespace ns_bnet_Callback_dtor_CdpAuthenticationResult {
+struct CallbackBase {
+    char unk08[0x10];
+    void* m_ctx;
+    void (*m_fn)(void*);
+
+    virtual ~CallbackBase() {}
+};
+
 struct Callback : public CallbackBase {
     virtual ~Callback();
 };

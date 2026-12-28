@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -19,6 +20,7 @@
 #include "shared/NiQuaternion.h"
 #include "shared/NiRefObj.h"
 #include "shared/Point3.h"
+#include "BSFixedString.h"
 
 // @f4 0x1412509a0
 namespace ns_ThirdPersonState_lambda_3763db3e_ctor {
@@ -139,10 +141,6 @@ struct NiPoint3 {
     }
 };
 
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 struct BSFixedString;
 extern "C" BSFixedString* BSFixedString_ctor(BSFixedString* str);
@@ -940,7 +938,6 @@ public:
     __forceinline operator T*() const throw() { return m_pObject; }
 };
 
-struct NiPoint2 { float x, y; };
 
 struct CamSub { char pad[0x20]; unsigned int uiState; };
 
@@ -1221,6 +1218,7 @@ public:
     uint32_t m_size;        // 14
 };
 
+
 // src: PC_PDB_2019 (BGSSaveFormBuffer)
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
@@ -1229,20 +1227,11 @@ public:
     TESForm* pForm;         // 28
 };
 
-// src: PC_PDB_2019 (NiPoint2)
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
-// src: symbol map (BSFixedString)
-class BSFixedString
+// src: PC_PDB_2019 (NiQuaternion)
+struct NiQuaternion
 {
-public:
-    const char* QString() const;
-
-    const char* m_data;
+    float w, x, y, z;
 };
 
 // src: RTTI (TESCameraState)

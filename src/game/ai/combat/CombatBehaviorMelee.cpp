@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorMelee in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimer.h"
 #include <float.h>
 #include <new>
 #include "BSTArray.h"
@@ -2283,11 +2284,6 @@ struct BGSAttackData {
     BSFixedString Event;
 };
 
-// src: PDB 1.10.155
-struct AITimer {
-    float fStartTime;
-    float fTargetTime;
-};
 
 // src: PDB 1.10.155
 struct CombatAttackData {

@@ -765,21 +765,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (!count)
-            DeleteThis();
-        return count;
-    }
-    long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 
@@ -864,13 +849,6 @@ namespace ns_BShkbUtils_SetupBoneLODArray {
 namespace BSStringPool {
     class Entry;
 }
-
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 class NiObjectNET : public NiObject {
 public:

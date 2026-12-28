@@ -899,16 +899,6 @@ extern "C" int BSTextureDB_WaitFor(Cls* self, uint8_t flag)
 // @f4 0x141c97510
 namespace ns_BSTextureDB_SetTexture {
 // src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-private:
-    const char* data;
-};
-
-// src: PC_PDB_2019
 // src: PC_PDB_2019
 class NiTexture : public NiObject
 {
@@ -4288,11 +4278,6 @@ void BSTextureDB_NiTextureDBForwarded_Demand(void* p1, void* p2, void* p3, char 
 
 // @f4 0x141c9aef0
 namespace ns_BSResource_EntryDBBase_DemandEntry_BSTextureDB {
-// Handle string used as a local; its constructor and destructor are engine functions.
-struct BSFixedString {
-    uint64_t handle;
-};
-
 // Reference-counted object (count word at +0xc, release through slot 0).
 struct RefCountedObject {
     virtual ~RefCountedObject();

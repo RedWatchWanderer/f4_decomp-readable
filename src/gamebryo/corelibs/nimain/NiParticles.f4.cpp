@@ -1,5 +1,10 @@
 // Functions of gamebryo/corelibs/nimain/NiParticles in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "NiTransform.h"
+#include "NiPoint3.h"
 #include "BSFixedString.h"
 #include <new>
 #include "NiObject.h"
@@ -50,14 +55,6 @@ inline void* operator new(size_t auiSize)
     return MemoryManager::Instance().Allocate(auiSize, 0, false);
 }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf(); // inferred name
-
-    long uiRefCount;
-};
 
 class NiNode;
 class NiRTTI;
@@ -74,11 +71,6 @@ public:
     uint64_t uiUnknown20;   // meaning unknown
 };
 
-class NiPoint3
-{
-public:
-    float x, y, z;
-};
 
 class NiPoint4
 {
@@ -86,26 +78,8 @@ public:
     float x, y, z, w;   // field names are guesses
 };
 
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 template <class T>
 class NiPointer
@@ -200,28 +174,6 @@ NiObject* NiParticles::CreateClone(NiCloningProcess& kCloning)
 
 // @f4 0x141bb6f50
 namespace ns_NiParticles_ctor_NiParticlesData {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        CheckDelete(lCount);
-    }
-
-    void CheckDelete(const long& lCount)
-    {
-        if (lCount == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer

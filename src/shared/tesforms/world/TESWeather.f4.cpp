@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/world/TESWeather in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include <intrin.h>
 #include "shared/FormFactoryBase.h"
 #include "shared/SaveSource.h"
+#include "BSFixedString.h"
 
 // @f4 0x14048c2f0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -218,11 +220,6 @@ public:
   unsigned int iFormID;
   unsigned short sInGameFormFlags;
   unsigned char cFormType;
-};
-
-class BSFixedString {
-public:
-  void *pData;
 };
 
 class TESTexture {
@@ -855,21 +852,6 @@ namespace BSGraphics
 struct Texture;
 }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 class NiTexture : public NiRefObject
 {

@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include "Actor.h"
 #include "AITimer.h"
 #include "BSReadWriteLock.h"
@@ -883,22 +884,6 @@ void CombatMember_SaveGame(void* param_rcx, void* param_rdx) {
 
 // @f4 0x141024a60
 namespace ns_CombatMember_LoadGame {
-// The base of intrusively reference-counted scene objects.  src: modding community
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-};
 
 // A counted reference to a scene object.  src: modding community
 template <class Type>
@@ -1578,11 +1563,6 @@ struct BSAutoWriteLock
     }
 };
 
-struct AITimer                                // src: PDB 1.10.155
-{
-    float fStartTime;
-    float fTargetTime;
-};
 
 struct CombatTarget                           // src: PDB 1.10.155
 {
@@ -1770,7 +1750,6 @@ class BGSWorldLocation {
     NiPoint3 position;
     TESForm* space;
 };
-class AITimeStamp { float time; };
 
 class CombatTarget : public CombatActor {
     DetectionLevels detectionLevels;
@@ -1792,15 +1771,6 @@ class CombatTarget : public CombatActor {
     uint16_t attackerCount;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -2073,15 +2043,6 @@ class CombatMember : public CombatActor {
     NiPointer<CombatCluster> cluster;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -5682,14 +5643,6 @@ inline RefPointer LookupRef(const ObjectRefHandle& h)
     return ref;
 }
 
-// src: PC_PDB_2019 (NiPoint3)
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -9199,9 +9152,6 @@ struct BGSWorldLocation {
     TESForm* pSpace;
 };
 
-struct AITimeStamp {
-    float fTime;
-};
 
 template <class T>
 struct CombatFlagsT {
@@ -9258,9 +9208,6 @@ struct BGSWorldLocation {
     TESForm* pSpace;
 };
 
-struct AITimeStamp {
-    float fTime;
-};
 
 struct ActorHandle {
     unsigned int iBits;
@@ -13119,18 +13066,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock
@@ -13413,16 +13348,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock
@@ -14952,12 +14877,6 @@ public:
     T* m_pObject;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    void IncRefCount() throw();
-};
 
 class CombatCluster : public NiRefObject
 {
@@ -15566,23 +15485,6 @@ void ScrapArr::BSTArray_NiPointer_CombatCluster_BSTArrayHeapAllocator_dtor() {
 
 // @f4 0x141039050
 namespace ns_BSTArray_CombatMember_BSTArrayHeapAllocator_dtor {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -18174,23 +18076,6 @@ void ScrapArr::BSTArray_NiPointer_CombatCluster_BSTArrayHeapAllocator_Clear(bool
 
 // @f4 0x14103ac80
 namespace ns_BSTArray_CombatMember_BSTArrayHeapAllocator_Clear {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 template <class T>

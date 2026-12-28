@@ -8,11 +8,6 @@
 
 // @f4 0x141c485a0
 namespace ns_BSGrabIKNote_CreateObject {
-class BSFixedString {
-public:
-    BSFixedString(const char*);
-    const char* data;
-};
 extern unsigned int MemoryManager_Instance_uiinitFence, BSFixedString_QEmptyString_local_static_guard;
 extern char MemoryManager_Instance_cbuffer[];
 extern BSFixedString BSFurnitureMarkerNode_TagS, BSFixedString_QEmptyString_empty;

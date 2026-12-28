@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nimain/BSGeometrySegmentData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
@@ -118,11 +119,6 @@ inline void NiStreamSaveBinary(NiStream& kStream, T& value)
 const char* BSstristr(const char* pString, const char* pSubString);
 int BSsprintf(char* pBuffer, unsigned __int64 uiBufferSize, const char* pFormat, ...);
 
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
-};
 
 class BSGeometrySegmentFlagData
 {

@@ -6,6 +6,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/FormFactoryBase.h"
+#include "BSFixedString.h"
 
 // @f4 0x1404ac860
 namespace ns_BGSImpactDataSet_CreateDefaultImpactDataSet {
@@ -265,14 +266,6 @@ public:
     ~ScrapHeapContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
-};
-
-class BSFixedString
-{
-public:
-    uint32_t QLength() const;
-
-    void* pData;
 };
 
 class QueuedFile;

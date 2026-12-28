@@ -1,5 +1,6 @@
 // Functions of bsshader/BSMultiIndexTriShapeUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "Setting.h"
 #include <math.h>
 
@@ -32,10 +33,6 @@ public:
     NiPoint3A(const NiPoint3& kPoint) : NiPoint3(kPoint) {}
 };
 
-class __declspec(align(16)) NiMatrix3 {
-public:
-    float m_pEntry[3][4];
-};
 
 class NiTransform {
 public:

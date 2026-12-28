@@ -1127,12 +1127,6 @@ template NativeFunction3<SpellItem, bool, TESObjectREFR*, Actor*, TESObjectREFR*
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_SpellItem {
 // src: PC_PDB_2019 0x1413e8ae0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
-
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
 };

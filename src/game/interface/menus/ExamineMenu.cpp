@@ -1,5 +1,7 @@
 // Functions of game/interface/menus/ExamineMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
@@ -1931,14 +1933,6 @@ public:
 };
 }  // namespace GFx
 }  // namespace Scaleform
-
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    const char* QString() const;
-    const char* data;
-};
 
 // The names of the game's menus.  src: PC_PDB_2019 (namespace name)
 namespace InterfaceStrings {
@@ -10650,16 +10644,6 @@ class BSTDataBuffer : public Allocator
 {
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usType;
-    unsigned short usPad12;
-    unsigned int uiPad14;
-};
 
 class BGSObjectInstanceExtra : public BSExtraData
 {
@@ -10896,10 +10880,6 @@ struct ExamineMenuModMatchLambda {
     }
 };
 
-class BSExtraData {
-public:
-    uint8_t pad[0x18];
-};
 
 class BGSObjectInstanceExtra : public BSExtraData {
 public:
@@ -12422,14 +12402,6 @@ BSContainer::ForEachResult BGSMod::Container::BGSMod_Container_ForEachPropertyMo
 
 // @f4 0x140b2e100
 namespace ns_BGSInventoryItem_ForEachStack_lambda_10867f62 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-    uint32_t uiWriter;
-    volatile uint32_t uiLock;
-};
 
 class BSAutoReadLock
 {
@@ -12439,11 +12411,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BSExtraData
-{
-public:
-    bool Compare(const BSExtraData* apOther) const throw();
-};
 
 class BaseExtraList
 {

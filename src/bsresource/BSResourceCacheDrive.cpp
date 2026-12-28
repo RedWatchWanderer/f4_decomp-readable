@@ -1,5 +1,6 @@
 // Functions of bsresource/BSResourceCacheDrive in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include <windows.h>
 #include "BSTArray.h"
@@ -1741,13 +1742,6 @@ int BSResource_CacheDrive_CreateStreamInternal(EntryList* list, void* key, void*
 
 // @f4 0x141b8a740
 namespace ns_BSResource_MakeDirectoryTree {
-class BSFixedString {
-public:
-    const char* pData;
-    const char* QString() const;
-    unsigned int QLength() const;
-};
-
 namespace BSSystemFile {
     enum ErrorCode {};
 }
@@ -1808,8 +1802,6 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     T& operator[](unsigned index) { return static_cast<T*>(this->data)[index]; }
 };
-
-class BSFixedString { const char* entry; };
 namespace BSResource {
 class AsyncStream;
 class Stream;
@@ -1926,29 +1918,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (class, member, QString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString&);
-    BSFixedString(BSFixedString&&);
-    BSFixedString(const char*);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString&);
-    BSFixedString& operator=(BSFixedString&&);
-    BSFixedString& operator<<(const char*);
-    const char* QString() const;
-    operator const char*() const;
-    bool operator!() const;
-    unsigned int QLength() const;
-    bool QEmpty() const;
-    static const BSFixedString& QEmptyString();
-    int Compare(const BSFixedString&) const;
-
-    BSStringPool::Entry* pData;
-};
-
 // src: PDB 1.10.155 (the reference-count policy of the smart pointer)
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
@@ -1971,19 +1940,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (the size, 0x4)
-struct BSIntrusiveRefCounted
-{
-    BSIntrusiveRefCounted();
-    BSIntrusiveRefCounted(const BSIntrusiveRefCounted&);
-    ~BSIntrusiveRefCounted();
-    BSIntrusiveRefCounted& operator=(const BSIntrusiveRefCounted&);
-    unsigned int IncRef();
-    unsigned int DecRef();
-    unsigned int QRefCount() const;
-
-    unsigned int uiRefCount;
-};
 
 namespace BSResource
 {
@@ -2860,7 +2816,6 @@ LockedLists141B8B0D0::LockedLists141B8B0D0() : flag(false)
 
 // @f4 0x141b8b280
 namespace ns_BSResource_CacheDrive_CacheContext_ctor {
-class BSFixedString;
 namespace BSResource {
 namespace CacheDrive {
 struct CacheContext;
@@ -2876,10 +2831,6 @@ public:
 };
 }
 }
-class BSFixedString {
-public:
-    char const * QString() const;
-};
 
 extern int BSResource_CachePauseEvent_uiCount;
 extern int BSResource_PauseBlockMutex_uiCount;
@@ -3483,11 +3434,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AVICacheDriveOp@BSResource@@)
 namespace BSResource {
@@ -4066,12 +4012,6 @@ public:
     void* pThreadParam;                // 0x48
 };
 
-// The engine's intrusive reference count, a base of Impl at +0x50.
-class BSIntrusiveRefCounted
-{
-public:
-    volatile unsigned int uiRefCount;  // 0x00
-};
 
 namespace BSResource
 {
@@ -4437,10 +4377,6 @@ public:
     char pad08[0x48];
 };
 
-class BSIntrusiveRefCounted {
-public:
-    volatile unsigned int uiRefCount;
-};
 
 namespace BSResource {
 

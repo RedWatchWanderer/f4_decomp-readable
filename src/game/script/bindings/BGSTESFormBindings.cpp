@@ -1,5 +1,6 @@
 // Functions of game/script/bindings/BGSTESFormBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <utility>
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -120,12 +121,6 @@ public:
     virtual const TESObjectREFR* IsReference() const;
 };
 
-// src: PC_PDB_2019 (BGSKeywordForm)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: PC_PDB_2019 (BGSKeywordForm)
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
