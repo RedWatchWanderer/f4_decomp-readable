@@ -1,27 +1,12 @@
 // src/f4staging/f4blk_140640000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include <stddef.h>
 
 // @f4 0x1406459c0
 namespace f4m_1406459c0 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t uiNewRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (uiNewRefCount == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;  // +0x08
-};
-
 template <class T>
 class NiPointer
 {
@@ -162,16 +147,6 @@ template<> inline TextureHandle::~RHandleType() {
     }
 }
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void DecRefCount() {
-        unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (!newRefCount) DeleteThis();
-    }
-};
 class BSGeometry : public NiRefObject {};
 class NiTexture : public NiRefObject {};
 template<class T> class NiPointer {

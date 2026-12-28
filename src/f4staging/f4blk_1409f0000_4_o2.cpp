@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409f0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -727,23 +728,6 @@ void BSTObjectArena<BSTTupleBGSMod_Attachment_ModUcharItem, BSTObjectArenaScrapA
 
 // @f4 0x1409f49b0
 namespace f4m_1409f49b0 {
-// NiRefObject (reasoned name: the engine base of reference-counted objects): the count at +8, deleted through its second virtual when the count reaches zero.
-struct NiRefObject
-{
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;
-};
-
 struct SmartPointerQueue_1409f49b0;
 void FUN_1409f6610(SmartPointerQueue_1409f49b0* a_queue, bool a_flag);
 
@@ -779,23 +763,6 @@ void SmartPointerQueue_1409f49b0::FUN_1409f49b0(bool a_flag)
 
 // @f4 0x1409f4a10
 namespace f4m_1409f4a10 {
-// NiRefObject (reasoned name: the engine base of reference-counted objects): the count at +8, deleted through its second virtual when the count reaches zero.
-struct NiRefObject
-{
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;
-};
-
 struct SmartPointerQueue_1409f4a10;
 void FUN_1409f6690(SmartPointerQueue_1409f4a10* a_queue, bool a_flag);
 

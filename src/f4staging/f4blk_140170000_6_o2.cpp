@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140170000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include <string.h>
 #include "BSTArray.h"
@@ -120,22 +121,6 @@ public:
 
 protected:
     static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
-
-    long m_uiRefCount;   // +0x08
 };
 
 class NiAVObject : public NiRefObject {};

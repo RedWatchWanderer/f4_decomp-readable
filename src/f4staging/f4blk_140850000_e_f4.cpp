@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140850000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -139,10 +140,6 @@ struct BSFastNavmeshTriHandle { BSNavmesh* pNavMesh;unsigned short usTriangle; }
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle { NiPoint3 Location; };
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy { public: BSFastNavmeshTriLocation Goal; };
 class CombatPathingGoalPolicyStandard : public CombatPathingGoalPolicyLocation {};
-class NiRefObject {
-public: virtual ~NiRefObject();virtual void DeleteThis();long m_uiRefCount;
- void DecRefCount() { unsigned int newRefCount=_InterlockedDecrement(&m_uiRefCount);if(newRefCount==0) DeleteThis(); }
-};
 class CombatObject : public NiRefObject {};
 class CombatTargetLocationSearch : public CombatObject {};
 template<class T> class NiPointer {

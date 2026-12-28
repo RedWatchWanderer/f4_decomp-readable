@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140290000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include <new>
 #include <stdlib.h>
@@ -33,29 +34,6 @@ public:
     }
 
     const void* pData;
-};
-
-// Gamebryo's reference-counted base (after CommonLibF4 NiRefObject.h).
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount));
-    }
-
-    // src: CommonLibF4 NiRefObject.h
-    void DecRefCount()
-    {
-        uint32_t uiNewRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (uiNewRefCount == 0)
-            DeleteThis();
-    }
-
-    uint32_t uiRefCount;
 };
 
 // Gamebryo's reference-counting pointer (after CommonLibF4 NiSmartPointer.h).

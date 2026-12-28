@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141160000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <stdint.h>
@@ -32,27 +33,6 @@ void FUN_14116d020(TargetObject* self, void* param_rdx) {
 
 // @f4 0x14116d060
 namespace f4m_14116d060 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {
@@ -162,27 +142,6 @@ void FUN_14116d3c0(CombatBehaviorFaceAngle* aThis, BGSSaveGameBuffer* apSaveGame
 
 // @f4 0x14116d430
 namespace f4m_14116d430 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {

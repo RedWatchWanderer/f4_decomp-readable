@@ -392,25 +392,6 @@ void FUN_140862240(EventObjectBack* part)
 
 // @f4 0x140862680
 namespace f4m_140862680 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {
@@ -531,25 +512,6 @@ void* QuadReleaseOwnerA::FUN_140862680()
 
 // @f4 0x140862710
 namespace f4m_140862710 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {
@@ -723,25 +685,6 @@ void FUN_140862810(Object* object)
 
 // @f4 0x1408628b0
 namespace f4m_1408628b0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {
@@ -1159,25 +1102,6 @@ void* FUN_140862b90(ObjectWithShared* object)
 
 // @f4 0x140862be0
 namespace f4m_140862be0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {
@@ -1285,25 +1209,6 @@ void* QuadReleaseHolderC::FUN_140862be0()
 
 // @f4 0x140862c80
 namespace f4m_140862c80 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e40000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -526,19 +527,6 @@ void AIProcess::SetFaceGenLoadPending(void* apData)
 
 // @f4 0x140e46390
 namespace f4m_140e46390 {
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&refCount)); }
-  void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(reinterpret_cast<long *>(&refCount));
-    if (newRefCount == 0)
-      DeleteThis();
-  }
-  unsigned refCount;
-};
-
 class ActorKnowledge : public NiRefObject {
 public:
   ActorKnowledge(Actor *apOwner, Actor *apTarget);

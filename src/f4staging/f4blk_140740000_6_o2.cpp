@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140740000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
@@ -344,17 +345,6 @@ uint32_t NavMeshWarningDataArray::Add(const NavMeshWarningData& item)
 
 // @f4 0x1407464d0
 namespace f4m_1407464d0 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
-
 // src: RTTI (class key)
 class BSNavmeshObstacleUndoData : public NiRefObject {
 };

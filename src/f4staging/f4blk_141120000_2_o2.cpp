@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141120000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -1719,18 +1720,9 @@ _141122dd0_Obj::_141122dd0_Obj(void* a1, void* a2, const _141122dd0_SrcBase* a3,
 
 // @f4 0x141122ea0
 namespace f4m_141122ea0 {
-extern "C" long DAT_145c08e70;
-
 struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 DAT_145c08da0;
 extern "C" float DAT_142d79a04;
-
-class NiRefObject {
-public:
-    NiRefObject() : m_uiRefCount(0) { _InterlockedIncrement(&DAT_145c08e70); }
-    virtual ~NiRefObject();
-    volatile long m_uiRefCount;
-};
 
 struct Range2_ { float lo; float hi; Range2_() : lo(-3.402823466e+38f), hi(-3.402823466e+38f) {} };
 

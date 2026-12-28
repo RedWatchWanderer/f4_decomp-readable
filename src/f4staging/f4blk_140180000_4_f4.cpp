@@ -517,23 +517,6 @@ class BGSImpactData;
 class BGSDecalEmitter;
 class BGSParticleObjectCloneTask;
 
-// Gamebryo's reference-counted base (after CommonLibF4 NiRefObject.h).  src: RTTI (vtable)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    uint32_t m_uiRefCount;
-};
-
 // Gamebryo's reference-counting pointer (after CommonLibF4 NiSmartPointer.h).
 template <class T>
 class NiPointer {
@@ -794,22 +777,6 @@ namespace BSContainer
         Continue = 1
     };
 }
-
-// Reference count at +0x08; slot 1 of the vtable frees the object when the count reaches zero.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 class BSTempEffect : public NiRefObject
 {
@@ -1168,7 +1135,6 @@ public:
     static MemoryManager& GetSingleton(){if(DAT_1438cce00!=2)UpdateInitState(reinterpret_cast<char*>(&DAT_1438cc980),&DAT_1438cce00);return DAT_1438cc980;}
     void Deallocate(void*,bool);
 };
-class NiRefObject {public: virtual ~NiRefObject();virtual void DeleteThis();long m_uiRefCount;void IncRefCount(){_InterlockedIncrement(&m_uiRefCount);}void DecRefCount(){const unsigned int count=_InterlockedDecrement(&m_uiRefCount);if(count==0)DeleteThis();}};
 template<class T> class NiPointer {
     T* m_pObject;
 public:

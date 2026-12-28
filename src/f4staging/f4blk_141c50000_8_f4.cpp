@@ -226,22 +226,6 @@ public:
     float a;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
-
 class BSTriShape : public NiRefObject
 {
 };

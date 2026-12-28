@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d20000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include <cstdint>
 #include "BSTArray.h"
@@ -101,25 +102,6 @@ void FUN_140d2a620(HandleEntry* entries)
 
 // @f4 0x140d2a680
 namespace f4m_140d2a680 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {
@@ -155,25 +137,6 @@ void PointerArray64::FUN_140d2a680()
 
 // @f4 0x140d2a6d0
 namespace f4m_140d2a6d0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {
@@ -208,25 +171,6 @@ void PointerArray16::FUN_140d2a6d0()
 
 // @f4 0x140d2a720
 namespace f4m_140d2a720 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {
@@ -261,25 +205,6 @@ void PointerArray2048::FUN_140d2a720()
 
 // @f4 0x140d2a770
 namespace f4m_140d2a770 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {
@@ -425,25 +350,6 @@ void FUN_140d2a860(void** arr)
 
 // @f4 0x140d2a8e0
 namespace f4m_140d2a8e0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {
@@ -478,25 +384,6 @@ void PointerArray64C::FUN_140d2a8e0()
 
 // @f4 0x140d2a930
 namespace f4m_140d2a930 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {
@@ -531,25 +418,6 @@ void PointerArray2048B::FUN_140d2a930()
 
 // @f4 0x140d2a980
 namespace f4m_140d2a980 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {
@@ -584,25 +452,6 @@ void PointerArray16B::FUN_140d2a980()
 
 // @f4 0x140d2a9d0
 namespace f4m_140d2a9d0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {

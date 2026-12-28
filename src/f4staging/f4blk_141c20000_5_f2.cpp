@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c20000_5_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <stdint.h>
 #include <emmintrin.h>
 #include <stddef.h>
@@ -251,23 +252,6 @@ namespace f4m_141c25560 {
 // NiBlendInterpolator::INVALID_TIME and the float interpolator's INVALID_FLOAT (both -FLT_MAX, unnamed data)
 extern const float DAT_142e1ee7c;
 extern const float DAT_142e1f30c;
-
-// src: PC_PDB_2019 (class name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
 
 // Intrusive reference-counted pointer.  src: PC_PDB_2019 (class name)
 template <class T>

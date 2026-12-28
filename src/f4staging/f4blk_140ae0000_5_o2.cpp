@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ae0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -218,18 +219,6 @@ public:
     void SetRenderTargetPersistency(int target, bool persistent);
 };
 }
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-    long refCount;
-};
 namespace Interface3D {
 class Renderer {
 public:

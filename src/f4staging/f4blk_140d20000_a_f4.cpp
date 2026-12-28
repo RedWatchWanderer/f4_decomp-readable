@@ -831,23 +831,6 @@ TempEffectCleanupQueue::~CleanupQueue()
 
 // @f4 0x140d2abf0
 namespace f4m_140d2abf0 {
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
-
 class BSCloneReserver : public NiRefObject
 {
 };
@@ -911,23 +894,6 @@ template class QueueWithOverflow<NiPointer<BSCloneReserver>, 64>;
 
 // @f4 0x140d2aca0
 namespace f4m_140d2aca0 {
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
-
 class BSTempEffect : public NiRefObject
 {
 };
@@ -991,23 +957,6 @@ template class QueueWithOverflow<NiPointer<BSTempEffect>, 2048>;
 
 // @f4 0x140d2ad00
 namespace f4m_140d2ad00 {
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
-
 class NiAVObject : public NiRefObject
 {
 };

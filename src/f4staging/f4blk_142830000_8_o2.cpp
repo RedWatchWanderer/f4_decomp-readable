@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142830000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include <functional>
 #include "BSTArray.h"
@@ -1192,25 +1193,6 @@ void NiPointerNVFlex_DebrisInstanceNodeArray::MoveItems(uint32_t destIndex, uint
 
 // @f4 0x142838e10
 namespace f4m_142838e10 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1428c0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -123,25 +124,6 @@ BSDFLightShader *FUN_1428c0130(BSDFLightShader *shader) {
 
 // @f4 0x1428c0430
 namespace f4m_1428c0430 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {

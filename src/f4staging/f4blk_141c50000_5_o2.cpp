@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c50000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
@@ -159,23 +160,6 @@ namespace BSCRC32
 {
 void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 }
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long m_refCount;
-};
 
 class NiExtraData : public NiObject
 {
@@ -1700,28 +1684,6 @@ long long FUN_141c55dd0(Self141c55dd0* self)
 
 // @f4 0x141c55de0
 namespace f4m_141c55de0 {
-// The engine's reference-counted base: a private stand-in.
-// src: PDB 1.10.155 (class name, member names)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    uint32_t IncRefCount() { return _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    uint32_t DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-        {
-            DeleteThis();
-        }
-        return newRefCount;
-    }
-
-    uint32_t m_uiRefCount;
-};
-
 // The engine's counted pointer: a private stand-in. It releases its object through its own Release member.
 // src: PDB 1.10.155 (class name, member names, Acquire, Release and their parameter name)
 template <class T>

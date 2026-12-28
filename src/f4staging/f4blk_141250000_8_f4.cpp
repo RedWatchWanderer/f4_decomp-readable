@@ -884,24 +884,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void UnknownVirtual08();   // name is a guess
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&uiRefCount);
-        if (lCount == 0)
-            UnknownVirtual08();
-        return lCount;
-    }
-
-    long uiRefCount;
-};
-
 template <class T>
 class NiPointer
 {

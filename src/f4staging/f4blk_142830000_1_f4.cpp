@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142830000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -87,23 +88,6 @@ public:
 template <class T, unsigned int N>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> >
 {
-};
-
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
 };
 
 class BSTriShape : public NiRefObject
@@ -232,20 +216,6 @@ uint32_t Unknown142831250Array::FUN_142831250(const BSDistantObjectInstanceRende
 namespace f4m_142831450 {
 extern void FUN_141b10fc0(BSTArrayBase*);
 extern void FUN_141b11250(BSTArrayHeapAllocator*);
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-
-    void DecRefCount()
-    {
-        unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-};
 
 class BSTriShape : public NiRefObject {};
 

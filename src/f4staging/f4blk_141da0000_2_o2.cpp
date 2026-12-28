@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141da0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <new>
@@ -1279,22 +1280,6 @@ private:
 // - Near miss: Clear of NiPointer elements (0x14005f380, 0x141da3020): only the register-save slots differ (the game
 //   leaves `this`'s home slot unused); not solved by six spellings of Clear and four of DestructItems.
 
-
-// Gamebryo's intrusive count (+8) and its smart pointer; DeleteThis is virtual slot 1.  src: modding community
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-};
 
 template <class T>
 class NiPointer {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1427f0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 
 // @f4 0x1427fa360
@@ -15,12 +16,6 @@ class NiTArray {
 public:
     uint8_t unk00[0x18];
     void SetSize(uint32_t newSize);
-};
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
 };
 
 class BSReloadShaderI {
@@ -123,12 +118,6 @@ public:
     void SetSize(uint32_t newSize);
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
-
 class BSReloadShaderI {
 public:
     virtual void ReloadShaders();
@@ -223,12 +212,6 @@ class NiTArray {
 public:
     uint8_t unk00[0x18];
     void SetSize(uint32_t newSize);
-};
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
 };
 
 class BSReloadShaderI {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c40000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 
@@ -77,26 +78,6 @@ bool FUN_140c4e1e0(void* context, Entry140c4e1e0** item)
 
 // @f4 0x140c4e550
 namespace f4m_140c4e550 {
-// The base of intrusively reference-counted scene objects.  src: modding community
-class NiRefObject {
-public:
-    virtual ~NiRefObject() throw();
-    virtual void DeleteThis() throw();
-
-    void DecRefCount() throw()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (IsZero(count)) {
-            DeleteThis();
-        }
-    }
-
-    // Whether a reference count has run out.
-    static bool IsZero(const long& count) throw() { return count == 0; }
-
-    volatile long refCount;
-};
-
 // A counted reference to a scene object.  src: modding community
 template <class Type>
 class NiPointer {

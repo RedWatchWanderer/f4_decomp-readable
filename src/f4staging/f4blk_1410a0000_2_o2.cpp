@@ -830,13 +830,6 @@ public:
 
 typedef BSPointerHandle<Actor> ActorPtrHandle;
 
-class NiRefObject {
-public:
-    virtual void ReleaseRef() throw();
-    virtual void DecRef() throw();
-    volatile long m_uiRefCount;
-};
-
 template <class T>
 class NiPointer {
 public:

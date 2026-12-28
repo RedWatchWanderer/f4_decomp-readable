@@ -382,25 +382,6 @@ class BGSDecalNode;
 extern "C" BGSDecalNode* FUN_14018a690(void* memory, NiNode* apRoot, bool abSkinnedNode);
 extern "C" unsigned int FUN_141b10d80(void* array, void* allocatorFunctor, unsigned int capacity, unsigned int elementSize);
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    void DecRefCount()
-    {
-        long count0 = _InterlockedDecrement(&m_uiRefCount);
-        if (count0 == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long m_uiRefCount;
-};
-
 class BGSDecalNode : public NiRefObject
 {
 public:

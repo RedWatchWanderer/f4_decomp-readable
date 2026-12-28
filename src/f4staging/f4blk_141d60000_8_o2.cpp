@@ -388,25 +388,6 @@ void GenerateCRC(uint32_t& crc, uint64_t value, uint32_t seed) throw();
 }
 
 // src: RTTI and modding community
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-private:
-    long refCount;
-};
-
-// src: RTTI and modding community
 class NiAVObject : public NiRefObject {
 public:
     virtual void GetRTTI();

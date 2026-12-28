@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiRefObject.h"
 // The shared header's own switch: it declares the array base's and the heap allocator's destructors, which the game's
 // code calls.
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -160,16 +161,6 @@ public:
 
 private:
     uint8_t unknown008[0x18];
-};
-
-// src: PDB 1.10.155 (the virtual destructor, member)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-protected:
-    unsigned int m_uiRefCount;
 };
 
 // src: PDB 1.10.155 (base)

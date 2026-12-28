@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400f0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -243,19 +244,6 @@ struct SharedPtr_FUN_1400f4cc0 {
             p->DecRef();
         }
     }
-};
-
-struct NiRefObject {
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    uint32_t DecRefCount()
-    {
-        uint32_t count = _InterlockedDecrement((long*)&refCount);
-        if (count == 0)
-            DeleteThis();
-        return count;
-    }
-    uint32_t refCount;
 };
 
 struct NiPtr_FUN_1400f4cc0 {

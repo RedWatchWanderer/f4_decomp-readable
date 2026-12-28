@@ -321,21 +321,6 @@ public:
 
 extern BSFixedString DAT_1459d6e30;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-private:
-    long m_uiRefCount;
-};
-
 template <class T>
 class NiPointer {
 public:

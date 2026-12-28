@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140cf0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <Windows.h>
 #include <intrin.h>
 #include <stdarg.h>
@@ -195,24 +196,6 @@ void BGSSaveLoadFileEntryPtrArray::Clear(bool freeMemory)
 
 // @f4 0x140cf92d0
 namespace f4m_140cf92d0 {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 template <class T>
 class NiPointer
@@ -488,21 +471,6 @@ void FUN_140cf9690(TargetObject* self) {
 
 // @f4 0x140cf9710
 namespace f4m_140cf9710 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long refCount;
-};
-
 class NiCollisionObject : public NiObject {};
 class bhkNPCollisionObjectBase : public NiCollisionObject {};
 class bhkNPCollisionObject : public bhkNPCollisionObjectBase {};

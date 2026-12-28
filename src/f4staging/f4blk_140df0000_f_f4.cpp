@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140df0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -689,19 +690,6 @@ public:
 private:
     TESForm* object;
     TBO_InstanceData* instanceData;
-};
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void DecRefCount() {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long refCount;
 };
 
 class EquippedItemData : public NiRefObject {};

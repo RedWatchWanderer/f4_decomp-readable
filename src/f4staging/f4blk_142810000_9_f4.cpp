@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142810000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
@@ -19,24 +20,6 @@ public:
     float g;
     float b;
     float a;
-};
-
-// src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (lCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t m_uiRefCount;
 };
 
 // src: RTTI (BSTriShape)

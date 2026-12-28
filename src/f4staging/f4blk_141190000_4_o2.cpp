@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141190000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -867,22 +868,6 @@ void FUN_141194740(void* owner, PopStack16* stack)
 
 // @f4 0x141194780
 namespace f4m_141194780 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 template <class T>
 class NiPointer {
@@ -951,22 +936,6 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAdjustRange>::Exit(CombatBeh
 
 // @f4 0x1411947c0
 namespace f4m_1411947c0 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 template <class T>
 class NiPointer {
@@ -1077,22 +1046,6 @@ void FUN_141194800(void* owner, EntryByteStackTop* stack)
 
 // @f4 0x141194840
 namespace f4m_141194840 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 template <class T>
 class NiPointer {

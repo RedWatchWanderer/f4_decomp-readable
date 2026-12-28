@@ -275,20 +275,6 @@ void FUN_140e6c3b0(void*, void* block)
 namespace f4m_140e6c410 {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
-
 template <class T> class NiPointer {
 public:
     ~NiPointer() {

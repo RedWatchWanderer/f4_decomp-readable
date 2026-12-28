@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f00000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -938,19 +939,6 @@ struct BSTArrayHeapAllocatorPart : BSTArrayHeapAllocator {
 struct BSTArrayBasePart : BSTArrayBase {
     BSTArrayBasePart() { FUN_141b10d00(this); }
     ~BSTArrayBasePart() { FUN_141b10fc0(this); }
-};
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-    volatile long m_uiRefCount;
 };
 
 template <class T>

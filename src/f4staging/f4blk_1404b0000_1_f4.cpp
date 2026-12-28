@@ -724,23 +724,6 @@ void BGSMaterialObject::UpdatePropertiesFromModel()
 
 // @f4 0x1404b1f30
 namespace f4m_1404b1f30 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (!count)
-            DeleteThis();
-        return count;
-    }
-
-    long m_uiRefCount;
-};
-
 class NiProperty : public NiRefObject {};
 
 template <class T>

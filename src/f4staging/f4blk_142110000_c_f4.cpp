@@ -320,27 +320,6 @@ public:
     unsigned short sMaxLen;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        CheckDelete(lCount);
-    }
-
-    void CheckDelete(const long& rlCount)
-    {
-        if (rlCount == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
-
 class NiNode : public NiRefObject
 {
 };

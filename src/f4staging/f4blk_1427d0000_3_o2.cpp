@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1427d0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -28,24 +29,6 @@ uint32_t BSFadeNode_FlattenedGeometryDataArray::AddUninitialized()
 
 // @f4 0x1427d30d0
 namespace f4m_1427d30d0 {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 template <class T>
 class NiPointer
@@ -160,20 +143,6 @@ template void BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>
 // @f4 0x1427d31f0
 namespace f4m_1427d31f0 {
 extern "C" long _InterlockedDecrement(long volatile* value);
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 template <class T> class NiPointer {
 public:

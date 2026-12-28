@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 
 // The game heap: a static buffer that is set up on first use.
@@ -80,24 +81,6 @@ class Actor;
 class NiNode;
 class BGSArtObject;
 class WeaponEnchantmentController;
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
-
-protected:
-    volatile long m_uiRefCount;  // 08
-};
 
 class BSLight : public NiRefObject
 {

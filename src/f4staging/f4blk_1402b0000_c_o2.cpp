@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1402b0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <stdint.h>
 #include <xmmintrin.h>
 #include "BSScrapArray.h"
@@ -345,23 +346,6 @@ namespace f4m_1402bc7a0 {
 struct BSTObjectArenaHeapAlloc {
     // BSTObjectArenaHeapAlloc::Deallocate  // src: PC_PDB_2019 0x141b137e0
     void Deallocate(void* block) const;
-};
-
-// The base of Gamebryo's reference-counted objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
 };
 
 // A pointer that holds a reference to a Gamebryo object.  src: PC_PDB_2019 (class name)

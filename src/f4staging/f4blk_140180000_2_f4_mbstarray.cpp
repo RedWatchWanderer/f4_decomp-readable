@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -28,22 +29,6 @@ class BGSLoadGameBuffer
 public:
     uint32_t LoadVariableSizedValue();
     void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
-};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    volatile long uiRefCount;
 };
 
 class NiNode;

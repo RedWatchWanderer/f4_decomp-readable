@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141cd0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <xmmintrin.h>
 #include <new>
 #include "BSTArray.h"
@@ -456,24 +457,6 @@ EntryCursor EntryRange::FUN_141cd15c0() const
 
 // @f4 0x141cd1640
 namespace f4m_141cd1640 {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 template <class T>
 class NiPointer
@@ -923,22 +906,6 @@ extern "C" void FUN_141cd1c30(void* self)
 
 // @f4 0x141cd1c60
 namespace f4m_141cd1c60 {
-// Reference-counted base of the engine's shared objects.  src: Gamebryo naming
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-};
-
 // Counted pointer.  src: Gamebryo naming
 template <class T>
 class NiPointer {

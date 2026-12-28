@@ -14,14 +14,6 @@ namespace f4m_141c216e0 {
 
 
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    unsigned int m_uiRefCount;      // 0x08
-    unsigned int m_uiUnk0C;         // 0x0c
-};
-
 template <class T>
 class NiPointer
 {

@@ -701,21 +701,6 @@ void FUN_141bcea60(Owner_FUN_141bcea60* owner)
 
 // @f4 0x141bceb20
 namespace f4m_141bceb20 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject() throw();
-    virtual void DeleteThis() throw();
-    void IncRefCount() throw() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    unsigned int DecRefCount() throw()
-    {
-        unsigned int uiCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (!uiCount)
-            DeleteThis();
-        return uiCount;
-    }
-    unsigned int m_uiRefCount;
-};
-
 class NiRTTI;
 extern const NiRTTI DAT_145c08f18;
 

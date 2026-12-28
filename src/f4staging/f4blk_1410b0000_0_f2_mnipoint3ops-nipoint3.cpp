@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -311,17 +312,6 @@ public:
     void GetAutoAimActor(NiPointer<Actor>& actor) const throw();
     void ApplyAutoAimActor(Projectile* projectile, NiAVObject* fireNode, float& heading,
                            float& pitch, NiPoint3* aimPoint, float headingLimit, float pitchLimit);
-};
-
-// src: modding community
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-private:
-    unsigned int refCount;
 };
 
 // src: modding community

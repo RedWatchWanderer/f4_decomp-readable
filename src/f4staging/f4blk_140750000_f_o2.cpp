@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140750000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include <string.h>
 #include "BSTArray.h"
@@ -861,16 +862,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-
-// An object that counts its references.  src: RTTI (NiRefObject); layout src: reasoned (the count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // The obstacles of the references on one navmesh.  src: RTTI
 class BSNavmeshReferenceObstacleArray : public NiRefObject {

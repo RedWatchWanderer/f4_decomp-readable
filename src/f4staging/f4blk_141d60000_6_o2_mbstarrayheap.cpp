@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -141,14 +142,6 @@ template <class T, class Allocator> class BSTArray : public Allocator, public BS
 
     iterator begin() { return iterator(this->size == 0 ? 0 : static_cast<T*>(this->QBuffer())); }
     iterator end() { return iterator(this->size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + this->size); }
-};
-
-// src: PC_PDB_2019 NiRefObject
-class NiRefObject
-{
-  public:
-    virtual ~NiRefObject();
-    unsigned int m_uiRefCount;
 };
 
 // src: PC_PDB_2019 NiExtraData

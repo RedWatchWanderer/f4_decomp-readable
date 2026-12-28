@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142810000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <string.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -840,15 +841,6 @@ public:
     unsigned int uiUnknown64; // meaning unknown
     unsigned int uiUnknown68; // meaning unknown
     unsigned int uiUnknown6C; // meaning unknown
-};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void UnknownVirtual08();
-
-    unsigned int uiRefCount;
 };
 
 class NiObjectNET : public NiObject

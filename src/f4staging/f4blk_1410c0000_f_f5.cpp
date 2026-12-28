@@ -11,21 +11,6 @@
 
 // @f4 0x1410cf900
 namespace f4m_1410cf900 {
-class NiRefObject {
-  public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    unsigned int m_uiRefCount;
-    unsigned int IncRefCount() {
-        return _InterlockedIncrement(reinterpret_cast<long *>(&m_uiRefCount));
-    }
-    unsigned int DecRefCount() {
-        unsigned int count = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-        if (count == 0)
-            DeleteThis();
-        return count;
-    }
-};
 class BSHandleRefObject : public NiRefObject {
   public:
     unsigned int IncRefCount() {
