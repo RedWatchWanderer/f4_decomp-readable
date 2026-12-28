@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIREFOBJECTCTOR_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
@@ -341,12 +342,6 @@ public:
 
     BSPathingLocation Location;                                  // +0x00
     std::aligned_storage<0x8, 8>::type StartData;                // +0x30
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
 };
 
 // src: PC_PDB_2019 BSPathingRequest  (bspathfinding/bspathingrequest.h)

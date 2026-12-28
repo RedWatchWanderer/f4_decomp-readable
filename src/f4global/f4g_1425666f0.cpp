@@ -1,6 +1,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
@@ -19,11 +20,6 @@ namespace BSContainer {
 // src: PC_PDB_2019 BSContainer::ForEachResult (enumerator names src: reasoned; the visitor returns 1 to keep going)
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
-
-// src: PC_PDB_2019 BSIntrusiveRefCounted
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;
-};
 
 // src: PC_PDB_2019 BSNavmeshVertex
 struct BSNavmeshVertex {

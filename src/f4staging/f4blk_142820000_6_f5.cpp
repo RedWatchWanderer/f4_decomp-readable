@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142820000_6_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -30,12 +31,6 @@ public:
 class NiTexture;
 class BSTextureSet;
 class NiStream;
-
-// src: PDB 1.10.155 (class and member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (class template and member)
 template <class T>

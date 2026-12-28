@@ -3,6 +3,7 @@
 // Source: disassembly of 0x1402f7f00; PDB function facts (param and local names); PDB class layouts of BGSObjectInstance,
 // TBO_InstanceData and BSIntrusiveRefCounted; TESForm virtual list copied from TESForm.h (flag-only, Q5 debt); exe strings.
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BaseFormComponent.h"
 #include "CHUNK_ID.h"
 #include "ENUM_FORM_ID.h"
@@ -109,13 +110,6 @@ class BGSInventoryItem
 {
 public:
     TBO_InstanceData* GetInstanceData(unsigned int auiStackID) const;   // src: reasoned (parameter name)
-};
-
-// src: PC_PDB_2019 BSIntrusiveRefCounted (size 0x4)
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;   // 0x0
 };
 
 // src: PC_PDB_2019 TBO_InstanceData (shared/tesforms/objects/tesobject.h:160, size 0x10, BSIntrusiveRefCounted at 0x8)

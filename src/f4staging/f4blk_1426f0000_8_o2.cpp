@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1426f0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <string.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -480,11 +481,6 @@ public:
     T* pPtr;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    volatile unsigned int uiRefCount;
-};
-
 namespace BSScript {
 
 class PropertyGroupInfo : public BSIntrusiveRefCounted {
@@ -585,12 +581,6 @@ namespace BSContainer
         kContinue = 1
     };
 }
-
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount

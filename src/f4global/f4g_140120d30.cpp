@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "TESForm.h"
 
 namespace BSContainer {
@@ -45,11 +46,6 @@ public:
 };
 
 class TESBoundObject : public TESForm {};
-
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 class BGSInventoryItem {
 public:

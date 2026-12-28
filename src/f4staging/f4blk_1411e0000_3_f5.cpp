@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1411e0000_3_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 
@@ -75,11 +76,6 @@ public:
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
-
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 // 0x20 bytes; only the float at +4 is read here (passed as the first height to the pathing distance).
 struct BSPathingActorAttributes {

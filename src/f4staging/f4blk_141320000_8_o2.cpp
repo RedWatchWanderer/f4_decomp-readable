@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141320000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -520,12 +521,6 @@ class BSTSet : public HashPolicy<Key>, public BSTSetKeyValuePolicy, public BSTSe
 {
 };
 
-
-class BSIntrusiveRefCounted
-{
-public:
-    volatile unsigned int uiRefCount;
-};
 
 namespace GameScript
 {

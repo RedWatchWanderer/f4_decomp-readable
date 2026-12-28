@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140220000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -1078,13 +1079,6 @@ class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {
 public:
     static BGSKeywordForm* GetFormAsKeywordForm(TESForm* apForm);   // 0x1401414d0
-};
-
-// src: PC_PDB_2019 (BSIntrusiveRefCounted)
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;   // 0x00
 };
 
 // src: PC_PDB_2019 (BSTSmartPointer<T>: the pointer)

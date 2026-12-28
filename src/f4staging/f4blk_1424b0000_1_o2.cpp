@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1424b0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <DirectXMath.h>
 
@@ -79,10 +80,6 @@ struct BSNavmeshVertex : NiPoint3 {};
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 
-struct BSIntrusiveRefCounted {
-    long refCount;
-};
-
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
     virtual ~BSNavmesh();
@@ -132,10 +129,6 @@ template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
     const T& operator[](unsigned int index) const { return static_cast<const T*>(this->data)[index]; }
-};
-
-struct BSIntrusiveRefCounted {
-    long refCount;
 };
 
 class BSNavmesh : public BSIntrusiveRefCounted {

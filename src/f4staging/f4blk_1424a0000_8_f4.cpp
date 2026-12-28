@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1424a0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
@@ -741,11 +742,6 @@ public:
     ~BSTSmartPointer() { if (pPtr) RefCountPolicy<T>::Release(pPtr); }
 
     T* pPtr;
-};
-
-// The reference count every intrusively counted object starts with.  src: reasoned
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;   // 0x00
 };
 
 // One background pathing job.  src: reasoned

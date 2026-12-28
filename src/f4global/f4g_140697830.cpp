@@ -4,6 +4,7 @@
 // TESObjectTREE, TESBoundObject, BGSModelMaterialSwap, TESModel, TESFullName, TESProduceForm, BaseTreeData, OBJ_TREE;
 // shared TESObjectREFR.h, NiRefObject.h, NiPoint3.h, BSFixedString.h, BSTArray.h, BSTArray_inst.h, BSSpinLock.h.
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -237,13 +238,6 @@ struct BoneData
     NiMatrix3 kLocalBoneRotation;
     NiPoint3 kWorldBoneDir;
     unsigned int uiParentWorldBoneRotationIndex;
-};
-
-// src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
 };
 
 // src: PC_PDB_2019 BaseTreeData

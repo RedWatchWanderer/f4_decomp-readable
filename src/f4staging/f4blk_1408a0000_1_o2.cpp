@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1408a0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -217,13 +218,6 @@ public:
     void* unk30;   // 0x30
     void* unk38;   // 0x38
     void* unk40;   // 0x40
-};
-
-// src: PC_PDB_2019 (BSIntrusiveRefCounted)
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;   // 0x00 (volatile-qualified in the PDB; left out as in the shared headers)
 };
 
 class BSPathingSolution : public BSIntrusiveRefCounted

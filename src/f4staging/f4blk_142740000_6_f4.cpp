@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142740000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <string.h>
@@ -692,12 +693,6 @@ struct StreamBuffer {
     char* pCurrent;     // 0x10
 };
 }
-
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-    uint32_t uiPad;
-};
 
 class BSStorage {
 public:

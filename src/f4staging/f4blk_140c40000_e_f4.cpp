@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c40000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 
 // @f4 0x140c4ec30
@@ -9,12 +10,6 @@ class MagicItem;
 class MagicTarget;
 class TESBoundObject;
 class NiNode;
-
-class BSIntrusiveRefCounted
-{
-public:
-    volatile uint32_t uiRefCount;
-};
 
 class BSHandleRefObject
 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -94,12 +95,6 @@ class Explosion : public TESObjectREFR
 public:
     virtual ~Explosion();
     char pad110[0x600 - 0x110];
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
 };
 
 class TBO_InstanceData : public BSIntrusiveRefCounted

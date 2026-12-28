@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
@@ -370,13 +371,6 @@ struct REFR_LOCK
     TESKey* pKey;
     char cFlags;
     unsigned int uiNumTries;
-};
-
-// src: PDB 1.10.155 (struct BSIntrusiveRefCounted: the member)
-struct BSIntrusiveRefCounted
-{
-private:
-    volatile unsigned int uiRefCount;
 };
 
 // src: PC_PDB_2019 0x1401a5f80 (GetScratchItem); src: PDB 1.10.155 (members and QObject; Stack: base, members and the

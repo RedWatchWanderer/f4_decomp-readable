@@ -7,6 +7,7 @@
 #define _CRT_NONSTDC_NO_DEPRECATE
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -256,12 +257,6 @@ public:
     BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pPendingRegistersA;   // 0x20
     BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pPendingUnregistersA; // 0x38
     unsigned char cNotifying;                                           // 0x50
-};
-
-// src: PDB 1.10.155 (member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount; // 0x00
 };
 
 // src: PDB 1.10.155 (class, base, members)

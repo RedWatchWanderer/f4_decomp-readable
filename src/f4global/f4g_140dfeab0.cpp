@@ -1,5 +1,6 @@
 // src: PC_PDB_2019 0x140dfeab0
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BaseFormComponent.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
@@ -181,10 +182,6 @@ public:
     static bool GetSmartPointer(
         BSPointerHandle<TObject, BSUntypedPointerHandle<21, 5> >& arHandle,
         NiPointer<TObject>& arOut);
-};
-
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;
 };
 
 template <class T>

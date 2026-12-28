@@ -4,6 +4,7 @@
 // layouts from the PC_PDB_2019 class facts.
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "ActorValueOwner.h"
@@ -48,12 +49,6 @@ struct BSAutoReadLock {
     BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
     ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }   // apLock: src: reasoned (parameter name)
     BSReadWriteLock* pLock;   // src: reasoned (the lock the destructor releases)
-};
-
-// src: PC_PDB_2019 BSIntrusiveRefCounted (size 0x4)
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;   // 0x0
 };
 
 // src: PC_PDB_2019 BSExtraData (size 0x18)

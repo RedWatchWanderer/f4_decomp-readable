@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140850000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -55,7 +56,6 @@ struct RequestSmallArray { RequestSmallArrayAllocator allocator; BSTArrayBase ba
 struct MovementActorAvoidanceParameters { RequestSmallArray Actors; unsigned int uiFlags; };
 struct MeanderSettingsData { enum MeanderType { NONE=0 } eType; NiPoint2 AmplitudeRange, WavelengthRange; };
 class IMovementParameters;
-struct BSIntrusiveRefCounted { unsigned int m_refCount; };
 class BSPathingRequest : public BSIntrusiveRefCounted {
 public:
     virtual ~BSPathingRequest();

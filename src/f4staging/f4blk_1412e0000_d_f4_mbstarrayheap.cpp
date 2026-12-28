@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 
 // @f4 0x1412edc80
@@ -30,12 +31,6 @@ namespace BSContainer
         SkipChildren = 2
     };
 }
-
-// src: PDB 1.10.155 (struct BSIntrusiveRefCounted: member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (class template BSTArrayConstIterator: member, protected constructor, copy constructor, destructor, operator!=, operator*, operator++)
 template <class T>

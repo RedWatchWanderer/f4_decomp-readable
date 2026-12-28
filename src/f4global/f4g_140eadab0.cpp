@@ -1,5 +1,6 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSTEventSink.h"
@@ -192,12 +193,6 @@ struct BSAutoLockWriteLockPolicy
 {
     static void Lock(T& arLock) { arLock.LockForWrite(); }
     static void Unlock(T& arLock) { arLock.UnlockWrite(); }
-};
-
-// src: PDB 1.10.155 (member uiRefCount)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
 };
 
 // src: PDB 1.10.155 (members)

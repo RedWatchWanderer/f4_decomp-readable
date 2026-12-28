@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -49,12 +50,6 @@ struct StreamBuffer
     char* pCurrent;
 };
 }
-
-class BSIntrusiveRefCounted
-{
-public:
-    volatile long uiRefCount;
-};
 
 class BSStorage : public BSIntrusiveRefCounted
 {

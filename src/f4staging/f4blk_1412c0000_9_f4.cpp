@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1412c0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "Setting.h"
@@ -8,10 +9,6 @@
 
 // @f4 0x1412c9190
 namespace f4m_1412c9190 {
-struct BSIntrusiveRefCounted {
-    mutable long refCount;
-};
-
 class BSFixedString {
 public:
     BSFixedString();
@@ -487,11 +484,6 @@ class BSTEventSink {
 public:
     virtual ~BSTEventSink() {}
     virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
-
-class BSIntrusiveRefCounted {
-public:
-    volatile long uiRefCount;
 };
 
 // Reference-counted object whose deleting destructor is the first virtual.

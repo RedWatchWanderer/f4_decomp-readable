@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140420000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -584,11 +585,6 @@ public:
 class TESWeightForm {
 public:
     static float GetFormWeight(const TESForm* apForm, const TBO_InstanceData* apInstanceData);
-};
-
-class BSIntrusiveRefCounted {
-public:
-    volatile uint32_t uiRefCount;
 };
 
 class BGSInventoryItem {

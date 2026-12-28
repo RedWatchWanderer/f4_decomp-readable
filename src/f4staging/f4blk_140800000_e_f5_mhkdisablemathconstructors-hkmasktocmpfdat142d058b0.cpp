@@ -3,6 +3,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_MASKTOCMP_F DAT_142d058b0
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -233,7 +234,6 @@ struct CharacterData {
 };
 
 class BSTransformDeltaEvent;
-class BSIntrusiveRefCounted { public: unsigned int uiRefCount; };
 
 class BGSSynchronizedAnimationInstance : public BSTEventSink<BSTransformDeltaEvent>, public BSIntrusiveRefCounted {
 public:

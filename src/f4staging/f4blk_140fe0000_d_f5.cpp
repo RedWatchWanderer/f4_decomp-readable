@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fe0000_d_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSSimpleList.h"
 
 // @f4 0x140fed8a0
@@ -44,12 +45,6 @@ public:
 
 class NiAVObject;
 class SpellItem;
-
-class BSIntrusiveRefCounted
-{
-public:
-    uint32_t uiUnknown00;    // reference count (name unknown)
-};
 
 // src: PC_PDB_2019 (class VATSCommand, 304 bytes; fields up to +0x110 declared)
 class VATSCommand : public BSIntrusiveRefCounted

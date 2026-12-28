@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1407d0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
@@ -230,12 +231,6 @@ struct LOADED_REF_DATA {
     float fCachedRadius;
     unsigned short iFlags;
     short iUnderwaterCount;
-};
-
-// A count of references kept inside the object.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
 };
 
 // A BSTSmallArray<hknpBodyId,1>: one body id inline, more on the heap.  src: PC_PDB_2019 (BSTSmallArray layout)

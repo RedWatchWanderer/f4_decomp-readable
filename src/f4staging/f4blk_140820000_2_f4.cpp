@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140820000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 
 // @f4 0x140822510
@@ -163,7 +164,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const T&, BSTEventSource<T>*) = 0;
 };
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class BSIntrusiveRefCounted { unsigned int m_refCount; };
 class BSAnimationGraphManager;
 class BSTSmartPointerIntrusiveRefCount;
 template<class T, class Manager = BSTSmartPointerIntrusiveRefCount>
