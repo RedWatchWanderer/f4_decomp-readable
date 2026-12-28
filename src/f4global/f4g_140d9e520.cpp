@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -27,7 +28,6 @@ public:
 // src: PC_PDB_2019 vtable bases of TESObjectREFR
 class BSHandleRefObject : public NiRefObject {};
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
@@ -200,8 +201,6 @@ public:
     unsigned short sInGameFormFlags;
     unsigned char cFormType;
 };
-
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 
 template <class T, class Owner> struct NiTFlags
 {

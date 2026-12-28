@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140590000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -549,13 +550,6 @@ class Actor : public TESObjectREFR
 class BGSScenePhase;
 class BGSSceneAction;
 
-// src: PC_PDB_2019 (IKeywordFormBase)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
-
 // src: PC_PDB_2019 (BGSScene: TESForm at 0, IKeywordFormBase at 20; members up to the template scene)
 class BGSScene : public TESForm, public IKeywordFormBase
 {
@@ -849,13 +843,6 @@ public:
 
 class BGSScenePhase;
 class BGSSceneAction;
-
-// src: PC_PDB_2019 (IKeywordFormBase)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PC_PDB_2019 (BGSScene: TESForm at 0, IKeywordFormBase at 20; members up to the template scene)
 class BGSScene : public TESForm, public IKeywordFormBase

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140520000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSTArray.h"
 
 // @f4 0x1405211e0
@@ -124,7 +125,6 @@ class BSTEventSinkActiveGraph { public: virtual void Unk_00(); };
 class BSTEventSinkAnimationGraph { public: virtual void Unk_00(); };
 class BSTEventSinkInventoryList { public: virtual void Unk_00(); };
 class IAnimationGraphManagerHolder { public: virtual void Unk_00(); };
-class IKeywordFormBase { public: virtual void Unk_00(); };
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,            // 20

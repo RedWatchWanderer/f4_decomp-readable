@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1402c0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -442,12 +443,6 @@ struct Unknown1402c7ce0Array : public BSTArrayHeapAllocator, public BSTArrayBase
 class TESCondition {
 public:
     void* pHead;
-};
-
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 
 // A scene of a quest.  src: PC_PDB_2019 BGSScene (layout)

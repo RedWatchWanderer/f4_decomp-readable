@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1402c0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
@@ -707,7 +708,6 @@ extern TESObjectREFR* DAT_145aa4388;
 extern const float DAT_142c48d60;
 bool FUN_1402c21f0(BGSScene* apScene);
 
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 template <class T, class Owner> class NiTFlags {
 public:
     void SetBit(T mask) { m_uFlags |= mask; }

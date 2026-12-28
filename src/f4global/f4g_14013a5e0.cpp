@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -529,7 +530,6 @@ namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 template<class T> class BSTEventSource { public: virtual ~BSTEventSource(); unsigned char unknown008[0x50]; };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 class IAnimationGraphManagerHolder
 {
 public:

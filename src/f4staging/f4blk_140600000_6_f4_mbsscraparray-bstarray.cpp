@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
 #include <new>
@@ -20,11 +21,6 @@ class BSFixedString {
 public:
     ~BSFixedString();
     void* pData;
-};
-
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 
 template <class T>

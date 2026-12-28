@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400d0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -1133,12 +1134,6 @@ namespace f4m_1400d7e70 {
 extern "C" const unsigned char DAT_142c49db8[];
 
 struct ScrapHeap;  // src: PDB 1.10.155
-
-// IKeywordFormBase  // src: PDB 1.10.155
-struct IKeywordFormBase
-{
-    void* vftable;
-};
 
 // BSTArray<IKeywordFormBase const *, BSScrapArrayAllocator>  // src: PDB 1.10.155
 struct KeywordFormArray : BSScrapArrayAllocator, BSTArrayBase

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
@@ -401,9 +402,6 @@ class IAnimationGraphManagerHolder {
 public:
   virtual ~IAnimationGraphManagerHolder();
   bool HasAnimationGraphManager() const;
-};
-struct IKeywordFormBase {
-  virtual ~IKeywordFormBase();
 };
 class ActorValueOwner {
 public:

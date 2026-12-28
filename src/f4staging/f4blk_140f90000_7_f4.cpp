@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f90000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSTArray.h"
 #include <new>
 
@@ -149,12 +150,6 @@ public:
 template <class T, int Count>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<Count * static_cast<int>(sizeof(T))> >
 {
-};
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
 };
 
 class TESForm

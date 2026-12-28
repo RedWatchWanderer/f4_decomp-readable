@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140db0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
@@ -734,12 +735,6 @@ public:
 
     // SetGraphVariable, int value form (not bound in the symbol map)
     bool FUN_14081d3f0(const BSFixedString& arName, int aiValue);
-};
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
 };
 
 class ActorValueOwner
