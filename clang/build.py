@@ -107,7 +107,7 @@ ATTR = r'(?:(?:__declspec\s*\((?:[^()]|\([^()]*\))*\)|alignas\s*\([^()]*\)|__att
 def mend_code(path, u, facts):
     """Mends a file of intermediate code; returns what calls.py said. This is most of the work here, so it runs in processes of its own."""
     import calls; code = path.read_bytes().decode('latin-1'); said = set()
-    if facts: code = calls.fix(code, u, facts, lambda *x: said.add(x))
+    code = calls.fix(code, u, facts or dict(needs={}, calls={}, results={}), lambda *x: said.add(x))
     code = COUNT.sub(r'\1  %f4n.\3 = load i32, ptr \2, align 4\n  %\3 = sext i32 %f4n.\3 to i64', code)   # Visual C++ writes and reads the number of elements in front of an array as an int; the rest of its place is not set
     path.write_bytes(LOCAL.sub(locals_, code).encode('latin-1')); return said
 
@@ -470,11 +470,11 @@ def main():
                         except subprocess.TimeoutExpired: lost.update({i: 'timeout' for i in group if i not in lost}); break
                         if not r.returncode and not real: real = True; continue   # #line moves the errors, so it goes back in only when there are none
                         if not r.returncode and not native:   # the intermediate code: calls without their arguments are mended there
-                            mend_calls = u['source'] in facts; said = helpers.submit(mend_code, ll, u, facts.get(u['source'])).result()
-                            if mend_calls: told.setdefault(u['source'], set()).update(said)
+                            said = helpers.submit(mend_code, ll, u, facts.get(u['source'])).result()
+                            told.setdefault(u['source'], set()).update(said)
                             r = subprocess.run([a.clang, '--driver-mode=cl', '--target=x86_64-pc-windows-msvc', '/c', '/nologo', '-Wno-everything', '/Gy', *[x for x in u['flags'] if x[:2] in ('/O', '/f')], '/Fo' + str(o), '--', str(ll)], env=env, capture_output=True, text=True, errors='replace', cwd=d)
                             if r.returncode:
-                                x = re.search(r'error: ([^\n]*)', r.stderr + r.stdout); lost.update({i: ('calls.py: ' if mend_calls else 'intermediate code: ') + (x.group(1)[:180] if x else 'failed') for i in group if i not in lost}); header = True; break
+                                x = re.search(r'error: ([^\n]*)', r.stderr + r.stdout); lost.update({i: 'calls.py: ' + (x.group(1)[:180] if x else 'failed') for i in group if i not in lost}); header = True; break
                         if not r.returncode:
                             if a.out: q = Path(a.out) / (u['source'].replace('/', '__') + ('.%d' % turn if turn else '') + '.obj'); q.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(o, q)
                             break

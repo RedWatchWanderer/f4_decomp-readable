@@ -960,11 +960,9 @@ public:
 #ifdef __clang__
 // Keep the list links at +8 and avoid padding from empty base classes.
 struct CacheNodeVptr { virtual ~CacheNodeVptr(); };
-class TreeCacheNode : public CacheNodeVptr
+class TreeCacheNode : public CacheNodeVptr, public ListNode<TreeCacheNode>   // a base, not members: List::IsNull converts to it
 {
 public:
-    TreeCacheNode* pPrev;
-    TreeCacheNode* pNext;
 #else
 class TreeCacheNode : public ListNode<TreeCacheNode>,
                       public NewOverrideBase<StatRender_TreeCache_Mem>

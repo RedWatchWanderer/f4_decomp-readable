@@ -227,6 +227,12 @@ def function(lines, at, facts, names, told):
     return [head] + text[:label] + top + text[label:], declare
 
 
+def outside(head):
+    """The declaration for a function's definition, from the definition's first line."""
+    m = DEFINE.match(head); end = close(head, m.end()) + 1; before = re.sub(r'\b(?:linkonce_odr|weak_odr|linkonce|weak|internal|private|available_externally) ', '', head[:end])
+    group = re.search(r' (#\d+)', re.sub(NAME, lambda q: q.group() if q.group()[0] != '"' else '"' + 'x' * (len(q.group()) - 2) + '"', head[end:])); return re.sub(r'^define', 'declare', before) + (' ' + group.group(1) if group else '')
+
+
 def fix(ir, unit, facts, told=lambda *x: None):
     """The code of one file with its calls mended. facts: this file's part of registers.json, and of tables.json as 'tables'. told(what, function, called) hears about every place that needed it."""
     names = {k: ([v] if isinstance(v, str) else v) for k, v in unit['symbols'].items()}; names.update({f['symbol']: [f['address']] for f in unit['functions']}); own = {f['symbol']: f['address'] for f in unit['functions']}
@@ -236,6 +242,9 @@ def fix(ir, unit, facts, told=lambda *x: None):
         if not m: out.append(lines[i]); i += 1; continue
         j = i
         while lines[j] != '}': j += 1
+        n = bare(m.group(2))
+        if n not in own and isinstance(unit['symbols'].get(n), str) and n[:4] not in ('??_7', '??_R'):   # Visual C++ calls this one where the game has it, so nobody ever compared the body the source gives it
+            out.append(outside(lines[i])); told('outside', n, None); i = j + 1; continue
         new, more = function(lines[i:j], own.get(bare(m.group(2))), facts, names, told); declare.update(more)
         if new is not lines and new[0] != lines[i]: moved.add(m.group(2))
         out += new; i = j

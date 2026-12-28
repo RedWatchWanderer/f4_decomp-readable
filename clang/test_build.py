@@ -39,7 +39,7 @@ class ArrayCounts(unittest.TestCase):
     def test_count_is_an_int(self):
         code = '  %1 = getelementptr inbounds i8, ptr %0, i64 -8\n  %2 = load i64, ptr %1, align 8\n  %delete.end = getelementptr inbounds %T, ptr %0, i64 %2\n'
         with tempfile.TemporaryDirectory() as d:
-            f = Path(d) / 'u.ll'; f.write_bytes(code.encode()); build.mend_code(f, None, None); new = f.read_text()
+            f = Path(d) / 'u.ll'; f.write_bytes(code.encode()); build.mend_code(f, dict(functions=[], symbols={}), None); new = f.read_text()
         self.assertIn('load i32, ptr %1, align 4', new); self.assertIn('%2 = sext i32 %f4n.2 to i64', new)
 
 

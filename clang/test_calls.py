@@ -47,6 +47,24 @@ class ArgumentRepair(unittest.TestCase):
         facts["tables"]["1"] = {"40": {"1": ["const", 7]}, "48": {"1": ["const", 7]}}   # other places: nothing to do
         self.assertIn("call i32 %f(ptr %this)", calls.fix(ir, unit, facts))
 
+    def test_body_nobody_compared_is_left_out(self):
+        """A function that the game calls at an address of its own is declared, whatever body the source gives it."""
+        unit = {"functions": [{"address": "1", "symbol": "own"}], "symbols": {"?get@@YAPEAXPEAX@Z": "0x2"}}
+        ir = """define ptr @own(ptr %p) {
+  %r = call ptr @"?get@@YAPEAXPEAX@Z"(ptr %p)
+  ret ptr %r
+}
+define linkonce_odr dso_local noundef ptr @"?get@@YAPEAXPEAX@Z"(ptr noundef %p) #0 comdat personality ptr @own {
+  ret ptr %p
+}
+define linkonce_odr ptr @other(ptr %p) {
+  ret ptr %p
+}
+attributes #0 = { nounwind }"""
+        fixed = calls.fix(ir, unit, {"needs": {}, "calls": {}, "results": {}})
+        self.assertIn('declare dso_local noundef ptr @"?get@@YAPEAXPEAX@Z"(ptr noundef %p) #0\n', fixed)
+        self.assertIn("define linkonce_odr ptr @other", fixed)
+
 
 if __name__ == "__main__":
     unittest.main()

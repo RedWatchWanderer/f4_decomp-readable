@@ -443,6 +443,7 @@ struct Handle {
     other.job = 0;
     other.destroy = 0;
   }
+  Handle(Handle &&);   // never called: a temporary is made in place
   Handle(Handle &other) : ptr(other.ptr), destroy(other.destroy) {
     other.ptr = 0;
     other.destroy = 0;
