@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fa0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -58,13 +59,6 @@ struct NiAVObject {
 };
 struct BGSSoundDescriptorForm;
 struct BSISoundDescriptor;
-
-// A sound handle: id, assumed-success flag and state.  src: PDB 1.10.155
-struct BSSoundHandle {
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 
 struct TESObjectREFR {
     char vftable[8];

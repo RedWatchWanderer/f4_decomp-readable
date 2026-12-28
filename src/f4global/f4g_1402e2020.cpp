@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
@@ -17,14 +18,6 @@ __forceinline void operator delete(void* apPtr)
 
 // src: PC_PDB_2019 0x1402e2020
 // Shared/TESForms/Objects/BGSAddonNode.cpp
-
-// src: PDB 1.10.155 (class BSSoundHandle: its three fields; the size, 0x8)
-struct BSSoundHandle {
-    unsigned int iSoundID;      // 00
-    bool bAssumeSuccess;        // 04
-    unsigned char eState;       // 05
-    unsigned char unknown006[0x2];
-};
 
 class NiAVObject;
 

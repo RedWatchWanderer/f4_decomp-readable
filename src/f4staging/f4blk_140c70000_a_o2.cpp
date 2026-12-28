@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c70000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSSimpleList.h"
@@ -407,12 +408,6 @@ public:
     ActiveEffect* activeEffect;
     NiNode* attachRoot;
     ReferenceEffect* hitEffect;
-};
-
-struct BSSoundHandle {
-    uint32_t soundID;
-    bool assumeSuccess;
-    uint32_t state;
 };
 
 // src: PC_PDB_2019 0x140c4eb80 for QEffectSetting, modding-community layout.

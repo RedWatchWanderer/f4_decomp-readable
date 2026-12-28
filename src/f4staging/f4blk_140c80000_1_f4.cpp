@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c80000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -569,12 +570,6 @@ public:
   bool bEnabled;
   char particleState2[0x20 - 0x11];
   void Remove() throw();
-};
-class BSSoundHandle {
-public:
-  unsigned uiID;
-  bool bAssumeSuccess;
-  int iState;
 };
 extern void *FUN_1401d1940(BSEffectShaderData *self, unsigned int) throw();
 extern bool FUN_141ac81f0(const BSSoundHandle *) throw();

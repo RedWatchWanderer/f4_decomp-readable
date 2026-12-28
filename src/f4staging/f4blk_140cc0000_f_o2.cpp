@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140cc0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -127,12 +128,6 @@ extern "C" void FUN_140ccf360(void* self)
 
 // @f4 0x140ccf3a0
 namespace f4m_140ccf3a0 {
-// Stand-ins for the game types used by this destructor.
-struct BSSoundHandle {
-    uint32_t soundId;
-    uint32_t reserved;
-};
-
 struct SoundPair {
     BSSoundHandle first;
     BSSoundHandle second;
