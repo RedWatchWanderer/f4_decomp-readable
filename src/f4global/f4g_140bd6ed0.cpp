@@ -5,6 +5,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "Actor.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSPathingLocation.h"
 #include "BSPointerHandle.h"
 #include "BSScrapArray.h"
@@ -63,10 +64,6 @@ public:
     unsigned char cellState;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 class TBO_InstanceData : public BSIntrusiveRefCounted {
 public:
     virtual ~TBO_InstanceData();

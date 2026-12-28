@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141b80000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -411,13 +412,6 @@ public:
     void* pThreadParam;                // 0x48
 };
 
-// The engine's intrusive reference count, a base of Impl at +0x50.
-class BSIntrusiveRefCounted
-{
-public:
-    volatile unsigned int uiRefCount;  // 0x00
-};
-
 namespace BSResource
 {
     class CacheDrive
@@ -780,11 +774,6 @@ public:
     virtual ~BSThread();
     virtual unsigned int ThreadProc();
     char pad08[0x48];
-};
-
-class BSIntrusiveRefCounted {
-public:
-    volatile unsigned int uiRefCount;
 };
 
 namespace BSResource {

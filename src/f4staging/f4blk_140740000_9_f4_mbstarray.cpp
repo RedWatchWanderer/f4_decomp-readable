@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "Setting.h"
 
@@ -120,11 +121,6 @@ class TESChildCell
 {
 public:
     virtual ~TESChildCell();
-};
-
-struct BSIntrusiveRefCounted
-{
-    long uiRefCount;
 };
 
 struct NavMeshWarningData

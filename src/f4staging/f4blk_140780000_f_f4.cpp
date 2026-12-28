@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140780000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <float.h>
@@ -48,12 +49,6 @@ public:
     T* get() const { return pObject; }
 
     T* pObject;
-};
-
-// A reference count kept in the object.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
 };
 
 // A 2D point.  src: PC_PDB_2019 NiPoint2
@@ -534,12 +529,6 @@ public:
     uint32_t Add(U aItem);
 
     uint64_t unk00[0x10];
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    long refCount;
 };
 
 class BSPathingSolution : public BSIntrusiveRefCounted

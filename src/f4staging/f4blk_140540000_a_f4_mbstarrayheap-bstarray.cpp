@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 
 // @f4 0x14054afd0
@@ -60,14 +61,6 @@ public:
             size = 0;
         }
     }
-};
-
-// src: PDB 1.10.155 (member, the destructor)
-struct BSIntrusiveRefCounted
-{
-    ~BSIntrusiveRefCounted() {}
-
-    unsigned int uiRefCount;
 };
 
 namespace BSScript

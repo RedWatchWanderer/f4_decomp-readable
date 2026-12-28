@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1424b0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <new>
 
@@ -377,10 +378,6 @@ private:
 };
 
 // src: PC_PDB_2019 0x1424b7a90
-class BSIntrusiveRefCounted {
-    uint32_t refCount;
-};
-
 // src: reasoned from the grid's bounding extents and triangle data
 struct BSNavmeshGrid {
     struct Point {

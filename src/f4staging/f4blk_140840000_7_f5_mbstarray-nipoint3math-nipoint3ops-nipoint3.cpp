@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -489,11 +490,6 @@ extern float DAT_14371fdd8;
 
 class BSNavmeshInfo;
 class BSPathingCell;
-
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
@@ -1105,11 +1101,6 @@ extern float DAT_14371fdd8;
 
 class BSNavmeshInfo;
 class BSPathingCell;
-
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 

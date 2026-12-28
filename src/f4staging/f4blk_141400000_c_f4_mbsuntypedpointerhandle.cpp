@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSTEventSink.h"
@@ -286,12 +287,6 @@ public:
     hkVector4f kHitLocation;                                                 // 30
     unsigned int eMaterial;                                                  // 40
     uint8_t unknown044[0xc];
-};
-
-// src: PDB 1.10.155 (member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
 };
 
 namespace BSScript

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #define FTOK(a,b,c,d) ((unsigned int)(((a)) | ((b) << 8) | ((c) << 16) | ((d) << 24)))
 #include <new>
 #include <intrin.h>
@@ -348,12 +349,6 @@ enum PACK_EVENT_ACTION_TYPE : unsigned int;
 enum REGION_DATA_ID : unsigned int;
 
 enum COL_LAYER : unsigned int;
-
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
-};
 
 
 

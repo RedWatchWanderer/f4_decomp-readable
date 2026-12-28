@@ -3,6 +3,7 @@
 // BGSObjectInstance); TESForm from the shared TESForm.h; settings from the shared Setting.h and the shared map;
 // callee names from the PC_PDB_2019 symbols.
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <float.h>
 #include "TESForm.h"
 #include "Setting.h"
@@ -40,12 +41,6 @@ template<class T0, template<class> class T1> class BSTSmartPointer;
 template<> class BSTSmartPointer<TBO_InstanceData, ::BSTSmartPointerIntrusiveRefCount> {
 public:
     TBO_InstanceData* pPtr;   // 0x0
-};
-
-// src: PC_PDB_2019 BSIntrusiveRefCounted (size 0x4)
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;   // 0x0
 };
 
 // src: PC_PDB_2019 TBO_InstanceData (size 0x10, vtable, BSIntrusiveRefCounted at 0x8)

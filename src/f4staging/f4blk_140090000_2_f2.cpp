@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140090000_2_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
 #include <new>
 
@@ -178,12 +179,6 @@ extern float DAT_1458d06b8;
 extern float DAT_1436d2870;
 extern float DAT_1458d06bc;
 extern float DAT_1458d06c0;
-
-class BSIntrusiveRefCounted
-{
-public:
-    volatile long uiRefCount;
-};
 
 class BSReadWriteLock
 {

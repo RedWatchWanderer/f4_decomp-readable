@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <new>
@@ -21,10 +22,6 @@ template<class T, class Manager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
     T* pPtr;
-};
-
-struct BSIntrusiveRefCounted {
-    unsigned uiRefCount;
 };
 
 class BGSInventoryItem {

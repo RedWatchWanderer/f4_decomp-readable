@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1413f0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <string.h>
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -10,10 +11,6 @@
 // @f4 0x1413fb0b0
 namespace f4m_1413fb0b0 {
 // src: PC_PDB_2019 0x1413fb0b0
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

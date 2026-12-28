@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141160000_e_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
@@ -399,12 +400,6 @@ public:
     BSPathingLocation Location;
     uint64_t uiUnknown40;  // meaning unknown
     uint64_t uiUnknown48;  // meaning unknown
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    uint32_t uiRefCount;
 };
 
 // Only the members up to the goal are declared; nothing after it is used here.
@@ -879,12 +874,6 @@ public:
     BSPathingLocation Location;
     uint64_t uiUnknown40;  // meaning unknown
     uint64_t uiUnknown48;  // meaning unknown
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    uint32_t uiRefCount;
 };
 
 // Only the members up to the goal are declared; nothing after it is used here.

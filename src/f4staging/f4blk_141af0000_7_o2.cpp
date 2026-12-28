@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141af0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -805,10 +806,6 @@ int32_t SortedRecords::FUN_141af7d10(SortedRecord* const& target) const
 // @f4 0x141af7da0
 namespace f4m_141af7da0 {
 // src: PC_PDB_2019 0x141af7da0
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount; // src: reasoned name for the intrusive reference count
-};
 
 // src: PC_PDB_2019 0x141af7da0
 class BSXAudio2DataSrc

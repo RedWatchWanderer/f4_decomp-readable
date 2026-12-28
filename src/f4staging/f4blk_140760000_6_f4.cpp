@@ -82,11 +82,6 @@ struct MemoryContextScope {
     uint32_t uiPrevious;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    volatile long uiRefCount;
-};
-
 struct BSTSmartPointerIntrusiveRefCount {};
 
 template <class T, class R = BSTSmartPointerIntrusiveRefCount>

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141db0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 #include <type_traits>
@@ -67,11 +68,6 @@ class hkaNpRagdollRaycastInterface {
 public:
     virtual ~hkaNpRagdollRaycastInterface();
     virtual hkBool castRay(const hkVector4f&, const hkVector4f&, hkVector4f&, hkVector4f&) = 0;
-};
-
-// src: PC_PDB_2019 (base and active systems field types)
-class BSIntrusiveRefCounted {
-    uint32_t refCount;
 };
 
 template <class T, class Allocator>

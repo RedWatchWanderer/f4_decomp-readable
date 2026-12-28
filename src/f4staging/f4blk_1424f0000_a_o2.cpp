@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1424f0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
@@ -93,17 +94,6 @@ void FUN_1424fa110(MaskedData* self, uint32_t data, const DataMask* mask)
 namespace f4m_1424fa130 {
 // src: PC_PDB_2019 0x1424fa130 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and layout names of the stand-in types)
-
-// src: PDB 1.10.155 (the member at its offset, the size, 0x4)
-struct BSIntrusiveRefCounted
-{
-    BSIntrusiveRefCounted(const BSIntrusiveRefCounted&);
-    BSIntrusiveRefCounted();
-    ~BSIntrusiveRefCounted();
-    BSIntrusiveRefCounted& operator=(const BSIntrusiveRefCounted&);
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (static members, the size, 0x1)
 class BSNavmeshCoverEdgeBase

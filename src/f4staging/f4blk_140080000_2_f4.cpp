@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140080000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
 
 // @f4 0x140082240
@@ -452,12 +453,6 @@ public:
 	uint16_t usFlags;		// +0x10
 	uint8_t type;			// +0x12
 	uint8_t ucPad;			// +0x13
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-	volatile uint32_t RefCount;	// +0x00
 };
 
 class BSReadWriteLock

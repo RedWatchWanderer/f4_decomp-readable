@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140470000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
@@ -478,11 +479,6 @@ struct BSAutoLockReadLockPolicy {
 };
 
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> ReadGuard;
-
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f10000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -300,12 +301,6 @@ void FUN_141b0f450(MemoryManager* manager, int* initState);  // constructs the s
 extern MemoryManager DAT_1438cc980;  // the heap manager singleton
 extern int DAT_1438cce00;            // its construction state, 2 once constructed
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
-
 // src: RTTI (.?AVSyncQueueObj@@)
 class SyncQueueObj : public BSIntrusiveRefCounted {
 public:
@@ -339,12 +334,6 @@ void FUN_141b0f450(MemoryManager* manager, int* initState);  // constructs the s
 
 extern MemoryManager DAT_1438cc980;  // the heap manager singleton
 extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AVSyncQueueObj@@)
 class SyncQueueObj : public BSIntrusiveRefCounted {

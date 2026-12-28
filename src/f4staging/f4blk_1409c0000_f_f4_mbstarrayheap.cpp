@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
@@ -32,12 +33,6 @@ inline unsigned int BSMAX(unsigned int iA, unsigned int iB)
 {
     return iA > iB ? iA : iB;
 }
-
-// src: PDB 1.10.155 (the reference-counted base: its member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 // src: PC_PDB_2019 0x141b10930, 0x141b10bf0 (the two members); src: PDB 1.10.155 (its members): a private stand-in
 // because the shared header declares the fields only

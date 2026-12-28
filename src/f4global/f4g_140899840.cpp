@@ -10,6 +10,7 @@
 // weapon's form and equip index, primed with the weapon's fire time and at least the minimum
 // range the item allows, and updated at once when its update timer has run out.
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 
@@ -93,12 +94,6 @@ public:
 
 private:
     NiPointer(NiPointer&);
-};
-
-// src: PC_PDB_2019 BSIntrusiveRefCounted  (bssystem/bstsmartpointer.h)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
 };
 
 struct BSTSmartPointerIntrusiveRefCount

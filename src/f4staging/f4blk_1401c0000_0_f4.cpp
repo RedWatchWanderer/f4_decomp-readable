@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401c0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -276,11 +277,6 @@ struct BIPOBJECT
     uint64_t uiUnknown40; // meaning unknown
     uint64_t uiUnknown48; // meaning unknown
     unsigned char uiUnknown50; // meaning unknown
-};
-
-struct BSIntrusiveRefCounted
-{
-    long uiRefCount;
 };
 
 class BipedAnim : public BSIntrusiveRefCounted

@@ -12,6 +12,7 @@
 // intelligence.
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <float.h>
 #include <intrin.h>
@@ -96,12 +97,6 @@ public:
 
 private:
     NiPointer(NiPointer&);
-};
-
-// src: PC_PDB_2019 BSIntrusiveRefCounted  (bssystem/bstsmartpointer.h)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
 };
 
 struct BSTSmartPointerIntrusiveRefCount

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141040000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -256,12 +257,6 @@ public:
     uint64_t unk168;
     uint64_t unk170;
     NiPointer<Actor> spCachedAttacker;
-};
-
-// An intrusive reference count.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
 };
 
 // The per-instance data of an object.  src: PC_PDB_2019 TBO_InstanceData

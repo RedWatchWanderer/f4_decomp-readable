@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141b80000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include <string.h>
 #include "BSTArray.h"
@@ -629,20 +630,6 @@ public:
     void SetPtr(T*);
 
     T* pPtr;
-};
-
-// src: PDB 1.10.155 (the size, 0x4)
-struct BSIntrusiveRefCounted
-{
-    BSIntrusiveRefCounted();
-    BSIntrusiveRefCounted(const BSIntrusiveRefCounted&);
-    ~BSIntrusiveRefCounted();
-    BSIntrusiveRefCounted& operator=(const BSIntrusiveRefCounted&);
-    unsigned int IncRef();
-    unsigned int DecRef();
-    unsigned int QRefCount() const;
-
-    unsigned int uiRefCount;
 };
 
 namespace BSResource

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142490000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <float.h>
 
@@ -172,10 +173,6 @@ template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
     const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
-
-struct BSIntrusiveRefCounted {
-    volatile uint32_t uiRefCount;
 };
 
 class BSPathingSolution : public BSIntrusiveRefCounted {

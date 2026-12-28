@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c70000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
 #include "BSPointerHandle.h"
 #include "BSTArray_inst.h"
@@ -623,12 +624,6 @@ public:
     BSExtraData* pNext;
     unsigned short usFlags;
     unsigned char cEtype;
-};
-
-// src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
 };
 
 // A list of extra data.  src: PC_PDB_2019 BaseExtraList

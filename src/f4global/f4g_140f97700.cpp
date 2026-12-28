@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include "hkPlanarPrelude.h"
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -206,11 +207,6 @@ public:
     hkbProjectAssetManager* m_assetManager;
     int m_capabilities;
     int m_effectiveCapabilities;
-};
-
-struct BSIntrusiveRefCounted
-{
-    volatile uint32_t uiRefCount;
 };
 
 class BSIRagdollDriver

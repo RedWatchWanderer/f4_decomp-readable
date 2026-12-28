@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiObject.h"
@@ -151,12 +152,6 @@ public:
     operator T*() const { return m_pObject; }
 
     T* m_pObject;
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;  // +08 in a class with a vtable
 };
 
 struct BSTSmartPointerIntrusiveRefCount

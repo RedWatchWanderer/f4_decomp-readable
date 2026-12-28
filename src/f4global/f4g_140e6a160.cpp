@@ -36,9 +36,6 @@ public:
     T* m_pObject;
 };
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 template <class T>
 class BSTSmartPointer {
 public:

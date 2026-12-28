@@ -33,12 +33,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
 
-class BSIntrusiveRefCounted
-{
-public:
-    volatile long uiRefCount;
-};
-
 struct BSTSmartPointerIntrusiveRefCount
 {
     template <class T>

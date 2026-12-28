@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "NiPoint3.h"
@@ -67,13 +68,6 @@ struct __declspec(align(16)) DamageImpactData
     unsigned int unk_0034;
     unsigned int unk_0038;
     unsigned int unk_003c;
-};
-
-// src: PDB 1.10.155
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;   // 0x8 in TBO_InstanceData
 };
 
 // src: PDB 1.10.155

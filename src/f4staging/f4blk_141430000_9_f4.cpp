@@ -1,16 +1,13 @@
 // src/f4staging/f4blk_141430000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 
 
 // @f4 0x141439160
 namespace f4m_141439160 {
 // src: PC_PDB_2019 0x141439160
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -471,10 +468,6 @@ template bool NativeFunction2<GameScript::RefrOrInventoryObj, bool, BGSMod::Atta
 namespace f4m_1414392e0 {
 // src: PC_PDB_2019 0x1414392e0
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
-
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
     static void Acquire(T* p);
@@ -932,10 +925,6 @@ template bool NativeFunction2<TESObjectREFR, bool, TESForm *, unsigned int>::Stu
 namespace f4m_1414393b0 {
 // src: PC_PDB_2019 0x1414393b0
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
-
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
     static void Acquire(T* p);
@@ -1392,10 +1381,6 @@ template bool NativeFunction4<TESObjectREFR, bool, TESForm *, unsigned int, bool
 // @f4 0x141439640
 namespace f4m_141439640 {
 // src: PC_PDB_2019 0x141439640
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -1856,10 +1841,6 @@ template bool NativeFunction3<GameScript::RefrOrInventoryObj, bool, TESObjectREF
 namespace f4m_1414397d0 {
 // src: PC_PDB_2019 0x1414397d0
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
-
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
     static void Acquire(T* p);
@@ -2316,10 +2297,6 @@ template bool NativeFunction3<TESObjectREFR, bool, TESObjectREFR *, BSFixedStrin
 // @f4 0x1414398b0
 namespace f4m_1414398b0 {
 // src: PC_PDB_2019 0x1414398b0
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -2778,10 +2755,6 @@ template bool NativeFunction2<TESObjectREFR, bool, TESObjectREFR *, bool>::StubH
 namespace f4m_141439990 {
 // src: PC_PDB_2019 0x141439990
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
-
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
     static void Acquire(T* p);
@@ -3239,10 +3212,6 @@ template bool NativeFunction4<TESObjectREFR, bool, GameScript::FormOrInventoryOb
 namespace f4m_141439a90 {
 // src: PC_PDB_2019 0x141439a90
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
-
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
     static void Acquire(T* p);
@@ -3699,10 +3668,6 @@ template bool NativeFunction3<TESObjectREFR, bool, GameScript::FormOrInventoryOb
 // @f4 0x141439b80
 namespace f4m_141439b80 {
 // src: PC_PDB_2019 0x141439b80
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -4163,10 +4128,6 @@ template bool NativeFunction5<GameScript::RefrOrInventoryObj, bool, GameScript::
 namespace f4m_141439d20 {
 // src: PC_PDB_2019 0x141439d20
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
-
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
     static void Acquire(T* p);
@@ -4625,10 +4586,6 @@ template bool NativeFunction1<GameScript::RefrOrInventoryObj, bool, bool>::StubH
 // @f4 0x141439e90
 namespace f4m_141439e90 {
 // src: PC_PDB_2019 0x141439e90
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140b40000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include <new>
@@ -178,10 +179,6 @@ private:
     T* pString;
     uint16_t sLen;
     uint16_t sMaxLen;
-};
-
-class BSIntrusiveRefCounted {
-    uint32_t uiRefCount;
 };
 
 namespace BSStorageDefs {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140080000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
@@ -84,11 +85,6 @@ template <>
 struct BSAutoLockDefaultPolicy<BSReadWriteLock> {
     static void Lock(BSReadWriteLock& lock) { lock.LockForWrite(); }
     static void Unlock(BSReadWriteLock& lock) { lock.UnlockWrite(); }
-};
-
-class BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;
 };
 
 class ExtraDataList : public BSIntrusiveRefCounted {
@@ -176,11 +172,6 @@ template <class T>
 struct BSAutoLockWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
     static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
-
-class BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;
 };
 
 class BaseExtraList {
@@ -361,11 +352,6 @@ namespace f4m_140089b00 {
 class BGSKeyword; // src: PC_PDB_2019 0x140089b00
 
 // src: PC_PDB_2019 0x140089b00
-class BSIntrusiveRefCounted {
-protected:
-    uint32_t refCount; // src: reasoned name
-};
-
 // src: PC_PDB_2019 0x140089b00
 class BSReadWriteLock {
 public:
@@ -541,12 +527,6 @@ public:
     PresenceBitfield* pPresence;  // +0x10
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    volatile uint32_t uiRefCount;
-};
-
 class ExtraDataList : public BSIntrusiveRefCounted
 {
 public:
@@ -587,13 +567,6 @@ struct BSAutoLockReadLockPolicy
 {
 	static void Lock(T& arLock) { arLock.LockForRead(); }
 	static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
-
-// src: PC_PDB_2019 (class BSIntrusiveRefCounted, 4 bytes: the reference count).
-class BSIntrusiveRefCounted
-{
-public:
-	volatile uint32_t uiRefCount;
 };
 
 // One entry of an extra data list: a singly linked list node with a type byte.

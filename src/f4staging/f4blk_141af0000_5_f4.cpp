@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141af0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
@@ -11,19 +12,6 @@
 // @f4 0x141af5810
 namespace f4m_141af5810 {
 // src: PC_PDB_2019 0x141af5810 (the function name and its parameter)
-
-// src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
-// and template arguments of the stand-in types in this file)
-// src: PDB 1.10.155 (constructors, destructor, copy assignment, member uiRefCount, the size, 0x4)
-struct BSIntrusiveRefCounted
-{
-    BSIntrusiveRefCounted(const BSIntrusiveRefCounted&);
-    BSIntrusiveRefCounted();
-    ~BSIntrusiveRefCounted();
-    BSIntrusiveRefCounted& operator=(const BSIntrusiveRefCounted&);
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (the intrusive ref-count policy struct)
 struct BSTSmartPointerIntrusiveRefCount

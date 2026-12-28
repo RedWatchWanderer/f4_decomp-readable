@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 
 #define BSTARRAY_SPECIAL_MEMBERS
 #define HKVOLATILE_SPECIAL_MEMBERS
@@ -66,13 +67,6 @@ class BSIRagdollDriver
 {
 public:
     virtual ~BSIRagdollDriver();
-};
-
-// src: PC_PDB_2019 (animation graph base layout)
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
 };
 
 // src: PDB 1.10.155
