@@ -5,6 +5,7 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTEventSource.h"
 #include "BSHandleRefObject.h"
 #include "ActorState.h"
@@ -90,12 +91,6 @@ struct __declspec(align(16)) OBJ_REFR
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "NiTransform.h"
-
-struct NiBound
-{
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 // NiFlags and FormFlags are our names for the two flag views.
 struct NiFlags

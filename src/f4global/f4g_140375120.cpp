@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiBound.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -35,11 +36,6 @@ struct NiTransform {
     NiMatrix3 rotate;
     NiPoint3 translate;
     float scale;
-};
-
-struct NiBound {
-    NiPoint3 center;
-    float radius;
 };
 
 template <class T, class Owner>

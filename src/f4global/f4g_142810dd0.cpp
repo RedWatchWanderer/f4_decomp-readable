@@ -1,16 +1,10 @@
 #include "BSTArray_inst.h"
+#include "NiBound.h"
 #include "MemoryManager.h"
-#include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <stdlib.h>
 
 class NiRTTI;
-class NiBound
-{
-  public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 class NiLight;
 template <class T> class NiPointer
 {

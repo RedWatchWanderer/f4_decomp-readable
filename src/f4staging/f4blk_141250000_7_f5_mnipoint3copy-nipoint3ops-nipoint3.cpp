@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSTEventSink.h"
@@ -80,12 +81,6 @@ public:
     NiMatrix3 m_Rotate;      // 0x0
     NiPoint3 m_Translate;    // 0x30
     float m_fScale;          // 0x3c
-};
-
-class NiBound {
-public:
-    NiPoint3 m_kCenter;   // 0x0
-    float m_fRadius;      // 0xc
 };
 
 class NiRTTI;

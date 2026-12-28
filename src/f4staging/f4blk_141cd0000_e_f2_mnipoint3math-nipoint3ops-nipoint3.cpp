@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiPoint3.h"
 #include "NiPoint2.h"
 #include "NiRefObject.h"
@@ -93,12 +94,6 @@ public:
     virtual void VFunc40() {}
     virtual void VFunc41() {}
     virtual void SetupGeometry(BSTriShape* apGeometry);
-};
-
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 class NiAVObject {

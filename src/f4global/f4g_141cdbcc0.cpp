@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 
@@ -7,7 +8,6 @@
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes with no
 // member names are gaps named by their offset)
 class BSTriShape;
-class NiBound;
 class NiColorA;
 class NiPoint2;
 class NiPoint3;
@@ -41,24 +41,6 @@ class TPtrAllocation : public NiGeometryData::TConstPtrAllocation<T0>
         TPtrAllocation();
     };
 }
-
-// src: PDB 1.10.155 (the constructor, the copy assignment, members at their offsets, static members, the size, 0x10)
-class NiBound
-{
-public:
-    NiBound();
-    const NiBound& operator=(const NiBound& aRhs);
-
-    static float ms_fFuzzFactor;
-    static float ms_fTolerance;
-
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
-};
 
 // src: PDB 1.10.155 (the constructors, parameter names, members at their offsets, static members, the size, 0x10)
 class NiColor;

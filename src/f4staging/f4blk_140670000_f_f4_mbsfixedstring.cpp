@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "MemoryManager.h"
 #include "Setting.h"
 #include "BSFixedString.h"
@@ -56,12 +57,6 @@ public:
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;
     NiExtraDataContainer* m_pkExtra;
-};
-
-struct NiBound
-{
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 struct NiTFlags

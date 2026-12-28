@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140750000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include <intrin.h>
 #include <string.h>
 #include "BSTArray.h"
@@ -367,12 +368,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A bounding sphere.  src: RTTI (NiBound); layout src: reasoned
-struct NiBound {
-    float center[3];
-    float radius;
-};
-
 // The collision object of a scene-graph object.  src: RTTI
 class NiCollisionObject;
 
@@ -513,12 +508,6 @@ public:
     // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
     template <class F>
     BSContainer::ForEachResult ForEach(F& functor);
-};
-
-// A bounding sphere.  src: RTTI (NiBound); layout src: reasoned
-struct NiBound {
-    float center[3];
-    float radius;
 };
 
 // The collision object of a scene-graph object.  src: RTTI

@@ -1128,7 +1128,7 @@
 "symbols":{
 "??0SpecificItemCollector@f4m_140ea55b0@@QEAA@PEAVActor@1@@Z":"0x14063b2c0",
 "??_7hkBaseObject@@6B@":"0x142c4a7c0",
-"?BoundInFrustum@f4m_140ea55b0@@YA_NAEBVNiBound@1@PEAVNiCamera@1@@Z":"0x1401cf540",
+"?BoundInFrustum@f4m_140ea55b0@@YA_NAEBVNiBound@@PEAVNiCamera@1@@Z":"0x1401cf540",
 "?DAT_145aa4358@f4m_140ea55b0@@3V?$NiPointer@VSceneGraph@f4m_140ea55b0@@@1@A":"0x145aa4358",
 "?DAT_145ac7bec@f4m_140ea55b0@@3MA":"0x145ac7bec",
 "?FindReferenceFor3D@TESObjectREFR@f4m_140ea55b0@@SAPEAV12@PEAVNiAVObject@2@@Z":"0x140408580",

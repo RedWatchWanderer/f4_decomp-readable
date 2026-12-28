@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiObject.h"
@@ -79,8 +80,6 @@ struct NiTransform
     NiPoint3 m_Translate;
     float m_fScale;
 };
-
-struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
 class NiRefObject
 {

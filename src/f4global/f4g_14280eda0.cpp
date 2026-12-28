@@ -1,11 +1,11 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
-#include "NiPoint3.h"
 
 // src: PC_PDB_2019 0x14280eda0 (function name and the parameter and local names)
 // src: PDB 1.10.155 (class, member, method, enumerator and parameter names, bases, layouts and virtual slots of the
@@ -121,14 +121,6 @@ public:
     }
 
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-};
-
-// src: PDB 1.10.155 (members; the radius shares its offset with the integer view, which is not used here)
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 // src: PDB 1.10.155 (base, the destructor, the constructors, the copy assignment, virtual slots 2 to 39 (overload groups in descending slot order), static members, the size, 0x10)

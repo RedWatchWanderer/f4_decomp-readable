@@ -23,6 +23,7 @@ inline bool workshopBoundsValid() {
     return !DAT_1458dfe00.isEmpty();
 }
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSSpinLock.h"
@@ -154,7 +155,6 @@ struct NavMesh;
 struct NavMeshArray;
 struct NavMeshObstacleManager;
 struct NiAVObject;
-struct NiBound;
 struct NiCollisionObject;
 struct NiExtraDataContainer;
 struct NiNPShortPoint3;
@@ -826,10 +826,6 @@ struct NavMeshObstacleManager {
 static_assert(sizeof(NavMeshObstacleManager) == 696, "size of NavMeshObstacleManager");
 struct NiPointer_NiTimeController_ {
     NiTimeController *m_pObject;
-};
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 struct NiPointer_NiCollisionObject_ {
     NiCollisionObject *m_pObject;

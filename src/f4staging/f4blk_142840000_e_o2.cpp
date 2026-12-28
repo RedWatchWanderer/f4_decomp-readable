@@ -1,8 +1,8 @@
 // src/f4staging/f4blk_142840000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
-#include "NiPoint3.h"
 #include "NiRefObject.h"
 
 // @f4 0x14284ef00
@@ -46,11 +46,6 @@ namespace f4m_14284ef70 {
 class NiNode;
 class BSGeometry;
 class NiCamera;
-class NiBound {
-public:
-  NiPoint3 m_kCenter;
-  float m_fRadius;
-};
 class NiRTTI;
 class NiSwitchNode;
 class BSFadeNode;

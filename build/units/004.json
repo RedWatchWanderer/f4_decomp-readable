@@ -58014,7 +58014,7 @@
 "?DAT_145aa4288@f4m_140397b70@@3PEAUManager@1@EA":"0x145aa4288",
 "?FUN_141b0efd0@Allocator@f4m_140397b70@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?FUN_141b0f450@Allocator@f4m_140397b70@@QEAAXPEAH@Z":"0x141b0f450",
-"?GetRadialBlurCenterFromWorldBound@ImageSpaceManager@f4m_1403979a0@@SAXAEBVNiBound@2@AEAVNiPoint2@2@@Z":"0x1427daf50",
+"?GetRadialBlurCenterFromWorldBound@ImageSpaceManager@f4m_1403979a0@@SAXAEBVNiBound@@AEAVNiPoint2@2@@Z":"0x1427daf50",
 "_tls_index":"0x1467347b4",
 "memset":"0x142936d38"
 }
@@ -66257,8 +66257,8 @@
 "?MoveToAlwaysRender@?A0x@f4m_1403c8920@@YAXQEAVTESObjectCELL@2@QEAVTESObjectREFR@@QEAVNiAVObject@2@QEAVBSPortalGraph@2@@Z":"0x1403c8650",
 "?QueueAttachChild@TESObjectCELL@f4m_1403c86f0@@SAXPEAVTESObjectREFR@@PEAVNiNode@2@_N@Z":"0x1403e1000",
 "?QueueAttachChild@TESObjectCELL@f4m_1403c8920@@SAXPEAVTESObjectREFR@@PEAVNiNode@2@_N@Z":"0x1403e1000",
-"?TestIntersection@BSOcclusionPlane@f4m_1403c86f0@@QEAA_NAEBVNiBound@2@@Z":"0x141ccacc0",
-"?TestIntersection@BSOcclusionPlane@f4m_1403c8920@@QEAA_NAEBVNiBound@2@@Z":"0x141ccacc0",
+"?TestIntersection@BSOcclusionPlane@f4m_1403c86f0@@QEAA_NAEBVNiBound@@@Z":"0x141ccacc0",
+"?TestIntersection@BSOcclusionPlane@f4m_1403c8920@@QEAA_NAEBVNiBound@@@Z":"0x141ccacc0",
 "FUN_1403e1000":"0x1403e1000",
 "FUN_141b10f40":"0x141b10f40",
 "FUN_141cbcb60":"0x141cbcb60",

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include <stdint.h>
@@ -37,17 +38,6 @@ public:
     float r;
     float g;
     float b;
-};
-
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
 };
 
 template <class T> class NiTFlags;

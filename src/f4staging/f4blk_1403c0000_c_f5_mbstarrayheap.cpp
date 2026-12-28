@@ -2,12 +2,12 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "MemoryManager.h"
 #include "NiExtraData.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSSpinLock.h"
-#include "NiPoint3.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -267,14 +267,6 @@ public:
     }
 
     T Flags;
-};
-
-// src: PDB 1.10.155 (members m_kCenter and m_fRadius; the size, 0x10)
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 // src: PDB 1.10.155 (members, the default constructor; the size, 0x20)

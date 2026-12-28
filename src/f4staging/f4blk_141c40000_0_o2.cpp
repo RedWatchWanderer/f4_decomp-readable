@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c40000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include <string.h>
@@ -1285,14 +1286,6 @@ public:
     NiAnimationKey::KeyType m_eType;
     unsigned char m_ucKeySize;
     unsigned char unknown025[0x3];
-};
-
-// src: PDB 1.10.155 (member m_kCenter and m_fRadius; the size, 0x10)
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 // src: PDB 1.10.155 (base, the destructor, virtual slots 40 to 57, members at their offsets, SetRotate and

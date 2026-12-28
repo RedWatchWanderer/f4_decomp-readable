@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiTransform.h"
@@ -35,13 +36,6 @@ namespace CullingJob
 {
     struct SubGroup;
 }
-
-class __declspec(align(16)) NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiColor
 {

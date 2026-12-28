@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <string.h>
@@ -254,17 +255,6 @@ public:
     float m_fNear;
     float m_fFar;
     bool m_bOrtho;
-};
-
-// src: PC_PDB_2019 (NiBound)
-struct NiBound
-{
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
 };
 
 // src: PC_PDB_2019 (NiPlane)

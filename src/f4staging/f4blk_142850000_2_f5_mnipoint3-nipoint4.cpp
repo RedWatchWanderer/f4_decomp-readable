@@ -3,6 +3,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include "NiPoint3.h"
@@ -46,12 +47,6 @@ class ImageSpaceEffectParam;
 class NiColor {
 public:
     float r, g, b;
-};
-
-class NiBound {
-public:
-    NiPoint3 center;
-    float radius;
 };
 
 struct NiRefObjectVTable {

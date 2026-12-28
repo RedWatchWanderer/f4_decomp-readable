@@ -1,10 +1,10 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include <emmintrin.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
-#include "NiPoint3.h"
 #include "NiTransform.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -45,17 +45,6 @@ public:
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;
     NiExtraDataContainer* pExtra;
-};
-
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
 };
 
 template<class T, class C> class NiTFlags

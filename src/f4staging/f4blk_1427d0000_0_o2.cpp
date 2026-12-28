@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1427d0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
@@ -700,11 +701,6 @@ struct NiTransform {
     float rotate[3][4];
     float translate[3];
     float scale;
-};
-
-struct NiBound {
-    float center[3];
-    float radius;
 };
 
 // NiNode as its subclasses' destructors see it; the destructor itself is out of line.  src: modding community (layout)

@@ -3,6 +3,7 @@
 #define NIPOINT4_SPECIAL_MEMBERS
 
 #include "f4_common.h"
+#include "NiBound.h"
 #include <math.h>
 #include <intrin.h>
 
@@ -153,12 +154,6 @@ public:
     float g;
     float b;
     float a;
-};
-
-struct NiBound
-{
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 class NiObject : public NiRefObject

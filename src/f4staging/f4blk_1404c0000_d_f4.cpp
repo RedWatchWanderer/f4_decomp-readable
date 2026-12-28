@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1404c0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 
@@ -56,14 +57,6 @@ public:
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
     uint8_t formType;           // 1a
-};
-
-// src: PC_PDB_2019 (NiBound: a centre and a radius)
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;         // 00
-    float m_fRadius;            // 0c
 };
 
 // src: RTTI (NiAVObject; only the world bound at b0 is used here)

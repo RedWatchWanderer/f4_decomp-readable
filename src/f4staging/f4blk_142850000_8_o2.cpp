@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142850000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSSpinLock.h"
@@ -17,13 +18,6 @@ enum ForEachResult
     kStop = 0
 };
 }
-
-class NiBound
-{
-public:
-    float Center[3];
-    float fRadius;
-};
 
 class NiAVObject
 {
@@ -154,12 +148,6 @@ public:
     // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
     template <class F>
     BSContainer::ForEachResult ForEach(F& functor);
-};
-
-// A bounding sphere.  src: RTTI (NiBound); layout src: reasoned
-struct NiBound {
-    float center[3];
-    float radius;
 };
 
 // The collision object of a scene-graph object.  src: RTTI
@@ -776,7 +764,6 @@ namespace f4m_142858870 {
 
 class NiVisibleArray;
 class NiAVObject;
-class NiBound;
 
 void FUN_141b10fd0(BSTArrayHeapAllocator* apAllocator) throw();   // BSTArrayHeapAllocator::BSTArrayHeapAllocator
 void FUN_141b10d00(BSTArrayBase* apBase) throw();                 // BSTArrayBase::BSTArrayBase
@@ -900,7 +887,6 @@ void AllocatorArray::FUN_142858bf0()
 
 // @f4 0x142858c20
 namespace f4m_142858c20 {
-struct NiBound;  // NiBound
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void FUN_141b10fc0(BSTArrayBase* array);
 // BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)

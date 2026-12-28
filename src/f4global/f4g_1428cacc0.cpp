@@ -6,6 +6,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
@@ -217,13 +218,6 @@ public:
     NiCamera* pCamera;
     unsigned int Flags, RenderObjects;
     unsigned int FadeNodeDepth;
-};
-
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 class BSDynamicTriShape;

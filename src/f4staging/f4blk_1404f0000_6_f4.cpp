@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1404f0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -105,11 +106,6 @@ struct NiTransform {
     NiMatrix3 rotate;               // 0x00
     NiPoint3 translate;             // 0x30
     float scale;                    // 0x3C
-};
-
-struct NiBound {
-    NiPoint3 center;                // 0x00
-    float radius;                   // 0x0C
 };
 
 // A scene graph object (NiObject, NiObjectNET and NiAVObject folded into one; layout after the reference count is
