@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -100,7 +101,6 @@ protected:
     virtual bool GetAnimationGraphManagerImpl(ManagerPtr& manager) const = 0;
 };
 
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 struct TESFileContainer { TESFileArray* array; };
 class TESForm : public BaseFormComponent
@@ -680,16 +680,6 @@ public:
     void* pFiles;   // meaning unknown
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-};
 
 class TESForm : public BaseFormComponent {
 public:

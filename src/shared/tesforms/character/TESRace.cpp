@@ -12578,10 +12578,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BoneBaseScales(void*, void* block)
 
 // @f4 0x14060f080
 namespace ns_BSTArray_DestructItems_AnimationStanceNodeLocationData {
-class NiPoint3 {
-public:
-    float x, y, z;
-};
 template <class T> class AnimationStanceNodeLocationData {
 public:
     T nodeLocationArray[3];

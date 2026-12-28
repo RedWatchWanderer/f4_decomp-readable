@@ -1,5 +1,6 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <intrin.h>
 #include <string.h>
 #include "BSScrapArray.h"
@@ -4690,7 +4691,6 @@ class MovementMessageApproachingDoor;
 class MovementMessageWarpToMultiple;
 class CombatPathMovementMessage;
 class MovementMessageUpdateRequestImmediate;
-class MagicTarget { public: virtual ~MagicTarget(); };
 class Actor:public TESObjectREFR,public MagicTarget {
 public:
     BSContainer::ForEachResult OnWarpActor(const MovementMessageWarpToLocation&);

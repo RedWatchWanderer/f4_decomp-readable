@@ -2,6 +2,15 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiMatrix3.h"
+#include "BaseFormComponent.h"
+#include "BSExtraData.h"
+#include "BSSoundHandle.h"
+#include "NiBound.h"
+#include "NiTransform.h"
+#include "BSReadWriteLock.h"
 #include <new>
 #include "Actor.h"
 #include "TESObjectREFR.h"
@@ -918,26 +927,6 @@ public:
     float x, y, z, w;  // src: reasoned (NiPoint3's x, y, z plus w)
 };
 
-class NiMatrix3
-{
-public:
-    NiMatrix3() {}
-    NiMatrix3(const NiMatrix3& arMat)
-    {
-        _mm_store_ps(&m_pEntry[0].x, _mm_load_ps(&arMat.m_pEntry[0].x));
-        _mm_store_ps(&m_pEntry[1].x, _mm_load_ps(&arMat.m_pEntry[1].x));
-        _mm_store_ps(&m_pEntry[2].x, _mm_load_ps(&arMat.m_pEntry[2].x));
-    }
-    NiMatrix3& operator=(const NiMatrix3& arMat)
-    {
-        for (int i = 0; i < 3; ++i)
-            m_pEntry[i] = arMat.m_pEntry[i];
-        return *this;
-    }
-
-    NiPoint4 m_pEntry[3];  // src: reasoned (Gamebryo NiMatrix3 rows)
-
-};
 
 class NiTransform
 {
@@ -947,12 +936,6 @@ public:
     float scale;
 };
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiObject : public NiRefObject
 {
@@ -3458,8 +3441,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 class BSHandleRefObject : public NiRefObject {};
 template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
@@ -3483,12 +3464,6 @@ public:
     RefHandle GetHandle();
 };
 
-struct BSExtraData {
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 class ExtraDataList {
 public:
     BSExtraData* GetByType(unsigned char);
@@ -4217,10 +4192,6 @@ bool Script::GetSelectedRefFunction(const SCRIPT_PARAMETER* apParameters, const 
 
 // @f4 0x14051d0c0
 namespace ns_Script_IsLastRefFunction {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 class TESForm : public BaseFormComponent {
@@ -4585,16 +4556,6 @@ public:
     const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size); }
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -5146,13 +5107,6 @@ class SCRIPT_PARAMETER;
 class TESObjectREFR;
 class ScriptLocals;
 
-// src: PDB 1.10.155
-struct BSSoundHandle
-{
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 
 // src: PDB 1.10.155
 struct FixedStringBuffer260
@@ -5306,24 +5260,8 @@ struct Unknown_MatrixRow {
 };
 
 // src: PC_PDB_2019 NiMatrix3
-struct NiMatrix3 {
-    Unknown_MatrixRow entry0;
-    Unknown_MatrixRow entry1;
-    Unknown_MatrixRow entry2;
-};
 
-// src: PC_PDB_2019 NiTransform
-struct NiTransform {
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
-// src: PC_PDB_2019 NiBound
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiNode;
 class NiTimeController;
@@ -7391,7 +7329,6 @@ class BSTEventSinkActiveGraph { public: virtual void Unk_00(); };
 class BSTEventSinkAnimationGraph { public: virtual void Unk_00(); };
 class BSTEventSinkInventoryList { public: virtual void Unk_00(); };
 class IAnimationGraphManagerHolder { public: virtual void Unk_00(); };
-class IKeywordFormBase { public: virtual void Unk_00(); };
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,            // 20
@@ -9383,11 +9320,6 @@ struct Unknown_MatrixRow {
 };
 
 // src: PC_PDB_2019 NiMatrix3
-struct NiMatrix3 {
-    Unknown_MatrixRow entry0;
-    Unknown_MatrixRow entry1;
-    Unknown_MatrixRow entry2;
-};
 
 // src: PC_PDB_2019 NiTransform
 struct NiTransform {

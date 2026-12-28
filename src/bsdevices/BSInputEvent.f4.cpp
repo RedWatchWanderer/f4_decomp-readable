@@ -1,5 +1,6 @@
 // Functions of bsdevices/BSInputEvent in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 
 // @f4 0x141b2d300
@@ -10,10 +11,6 @@ void BSReadWriteLock_UnlockRead(void*);
 void* BSInputEventQueue_GetQueueHead(void*, int32_t*);
 }
 
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    volatile uint32_t lock;
-};
 
 struct BSAutoReadLock {
     BSReadWriteLock* lock;

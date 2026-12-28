@@ -1,5 +1,6 @@
 // Functions of shared/formcomponents/TESFullName in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include "MemoryManager.h"
@@ -75,11 +76,6 @@ void TESFullName_ClearDataComponent()
 
 // @f4 0x140159780
 namespace ns_TESFullName_CopyComponent {
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 struct FixedString
 {

@@ -1,5 +1,6 @@
 // Functions of shared/audio/BGSAudio in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSTArray.h"
 #include <windows.h>
 #include <intrin.h>
@@ -517,13 +518,6 @@ extern "C" BSResourceID* BSResource_ID_ctor_char_BSResourceID(BSResourceID* apID
 // BSAudioManager::QInstance: returns the audio manager singleton. // src: PDB 1.10.155
 extern "C" void* BSAudioManager_QInstance();
 
-// BSSoundHandle: id, assumed-success flag and state. // src: PDB 1.10.155
-struct BSSoundHandle
-{
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 
 // BSAudioManager::GetSoundHandleByFile: resolves a sound handle by resource ID. // src: PDB 1.10.155
 extern "C" void BSAudioManager_GetSoundHandleByFile(void* apManager, BSSoundHandle* apSound, BSResourceID* apID, int aOtherFlags, unsigned char aUnk, const char* apFilename);

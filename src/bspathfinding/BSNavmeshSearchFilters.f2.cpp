@@ -1,6 +1,7 @@
 // Functions of bspathfinding/BSNavmeshSearchFilters in the original source (src: PDB 1.10.155).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <cfloat>
@@ -267,11 +268,6 @@ struct NavmeshSearchTraversalData {
     const uint16_t* pTriangle;
 };
 
-class NiPoint2 {
-public:
-    float x;
-    float y;
-};
 
 class NavmeshSearchEdgeLengthFilter {
 public:

@@ -2,6 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include <intrin.h>
 #include <float.h>
 #include <type_traits>
@@ -369,23 +370,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 
 class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>
@@ -492,15 +476,6 @@ public:
     NiPointer() : ptr(0) {}
     ~NiPointer() { if (ptr) ptr->DecRefCount(); }
     T* operator->() const { return ptr; }
-};
-class BSPathingLocation {
-public:
-    NiPoint3 Location;
-    const void* pNavMesh;
-    const void* pNavMeshes;
-    void* spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags, uiClientData;
 };
 class BGSWorldLocation {
 public:
@@ -746,23 +721,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 
 class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>

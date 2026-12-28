@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
@@ -97,15 +98,6 @@ public:
     mutable long uiRefCount;   // 0x0
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

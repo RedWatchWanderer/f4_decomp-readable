@@ -1,5 +1,6 @@
 // Functions of shared/regions/TESRegionPointList in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -454,10 +455,6 @@ TESRegionPointList* TESRegionPointList_Copy(TESRegionPointList* apSource, TESReg
 
 // @f4 0x140298090
 namespace ns_TESRegionPointList_Validate {
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 class TESRegionPoint {
 public:
@@ -527,12 +524,6 @@ fail:
 
 // @f4 0x140298160
 namespace ns_TESRegionPointList_CanAddBetweenPoints {
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 class TESRegionPoint
 {
@@ -660,10 +651,6 @@ bool TESRegionPointList::SelfIntersects(bool abClosePolygon) const
 
 // @f4 0x140298800
 namespace ns_TESRegionPointList_SegmentIntersects {
-class NiPoint2 {
-public:
-    float x, y;
-};
 
 class TESRegionPoint {
 public:

@@ -3,6 +3,8 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
+#include "NiMatrix3.h"
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
@@ -178,19 +180,7 @@ bool OBBNode::CompareTreeRecursive(OBBNode* other, SceneData* apThisData, SceneD
 namespace ns_NiOBBNode_FindCollisions {
 class NiNode;
 
-class NiMatrix3
-{
-public:
-    float m_pEntry[3][3];
-};
 
-class __declspec(align(16)) NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 class NiAVObject
 {

@@ -1,5 +1,6 @@
 // Functions of game/magic/ReferenceEffectControllers in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -329,12 +330,6 @@ public:
     bool bAttached;         // 0x28
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    char pad08[0x10];
-};
 
 class ExtraDismemberedLimbs : public BSExtraData
 {

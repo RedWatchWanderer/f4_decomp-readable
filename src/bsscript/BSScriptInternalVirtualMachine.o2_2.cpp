@@ -1,5 +1,7 @@
 // Functions of bsscript/BSScriptInternalVirtualMachine in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <cstdint>
@@ -6629,9 +6631,6 @@ namespace BSContainer {
     enum ForEachResult { Stop, Continue };
 }
 
-class BSIntrusiveRefCounted {
-    uint32_t uiRefCount;
-};
 
 namespace BSStorageDefs {
     enum ErrorCode { kSuccess };
@@ -6932,24 +6931,6 @@ void BSTSmallSharedArray_Add_Internal(Array* array, uint64_t* value)
 
 // @f4 0x14274e7d0
 namespace ns_AddUnique_BSScript {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

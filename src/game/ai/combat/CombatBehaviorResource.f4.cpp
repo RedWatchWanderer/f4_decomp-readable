@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorResource in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -224,23 +225,6 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>

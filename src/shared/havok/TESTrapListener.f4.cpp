@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "NiObject.h"
@@ -851,11 +852,6 @@ public:
     T* m_pntr;
 };
 
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // A BSTHashMap.  src: PC_PDB_2019 (BSTHashMap<K,V,BSTDefaultScatterTable> layout, 0x30 bytes)
 struct Unknown_HashMap {

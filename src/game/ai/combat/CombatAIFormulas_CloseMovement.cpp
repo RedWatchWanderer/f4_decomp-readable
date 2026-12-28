@@ -1,5 +1,9 @@
 // Functions of game/ai/combat/CombatAIFormulas_CloseMovement in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "AITimer.h"
 #include <emmintrin.h>
 #include "NiPoint3.h"
 #include <math.h>
@@ -105,17 +109,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -154,14 +148,6 @@ public:
     bool bPredestroyed;                          // +10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;  // +08 guess
-    unsigned char ucFlags;        // +10 guess
-};
 
 class ActorState
 {
@@ -260,12 +246,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
-class AITimer
-{
-public:
-    float fStartTime;  // name inferred
-    float fDuration;   // name inferred
-};
 
 class CombatEventSource
 {

@@ -1,5 +1,6 @@
 // Functions of bsresource/BSResourceArchive2 in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
@@ -415,12 +416,6 @@ public:
     const BSTSmartPointer& operator=(T*);
 };
 extern void BSFixedString_ctor_2(BSFixedString*, const BSFixedString&);
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned writer, readers;
-};
 namespace BSResource {
 enum ErrorCode { EC_UNSUPPORTED = 8 };
 class AsyncStream;

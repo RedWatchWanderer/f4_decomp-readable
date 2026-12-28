@@ -1134,24 +1134,6 @@ void CombatBehaviorEventSink_dtor_CombatBehaviorWithdraw(EventObjectBack* part)
 
 // @f4 0x140862680
 namespace ns_CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -1273,24 +1255,6 @@ void* QuadReleaseOwnerA::CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyCharge
 
 // @f4 0x140862710
 namespace ns_CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -1465,24 +1429,6 @@ void CombatPathBuilderT_dtor_CombatPathingGoalPolicyCharge(Object* object)
 
 // @f4 0x1408628b0
 namespace ns_CombatPathRequestGeneric_dtor_CombatPathingGoalPolicyCharge {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -1901,24 +1847,6 @@ void* CombatPathT_dtor_CombatPath(ObjectWithShared* object)
 
 // @f4 0x140862be0
 namespace ns_CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicyCharge {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -2027,24 +1955,6 @@ void* QuadReleaseHolderC::CombatPathingRequestGeneric_dtor_CombatPathingGoalPoli
 
 // @f4 0x140862c80
 namespace ns_CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyCharge_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

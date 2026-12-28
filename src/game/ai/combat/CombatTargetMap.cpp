@@ -1,5 +1,9 @@
 // Functions of game/ai/combat/CombatTargetMap in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiPoint2.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
@@ -1296,14 +1300,6 @@ namespace BSCRC32 {
     void GenerateCRC(uint32_t& auiCRC, uint32_t auiData, uint32_t auiInit);
 }
 
-class BSReadWriteLock {
-public:
-    uint32_t writerThread;
-    volatile uint32_t lockValue;
-
-    void LockForRead();
-    void UnlockRead();
-};
 
 struct ReservationEntry {
     uint32_t key;
@@ -3073,10 +3069,6 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int& crc, unsigned int key, unsigned int seed);
 }
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-};
 
 struct ArcEntry {
     unsigned int key;
@@ -12628,23 +12620,6 @@ namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFindTarget
 class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>
@@ -12796,17 +12771,7 @@ public:
     T* pObject;
 };
 
-// A reference count kept in the object.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
-// A 2D point.  src: PC_PDB_2019 NiPoint2
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 class BSNavmeshInfo;
 class BSPathingCell;
@@ -12820,18 +12785,6 @@ class Unknown_HeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // A place on the navmesh.  src: PC_PDB_2019 BSPathingLocation
-class BSPathingLocation {
-public:
-    BSPathingLocation& operator=(const BSPathingLocation& arOther);
-
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const Unknown_HeapArray<const BSNavmeshInfo*>* pNavMeshes;
-    BSTSmartPointer<BSPathingCell> spCell;
-    uint16_t usTriangle;
-    uint8_t uiFlags;
-    uint8_t uiClientData;
-};
 
 // Where a path starts.  src: PC_PDB_2019 BSPathingStart
 struct BSPathingStart {
@@ -12942,23 +12895,6 @@ public:
     T Flags;
 };
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>

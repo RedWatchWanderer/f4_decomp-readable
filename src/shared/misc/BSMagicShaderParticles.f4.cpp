@@ -1,5 +1,6 @@
 // Functions of shared/misc/BSMagicShaderParticles in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -122,15 +123,6 @@ BSMagicShaderParticles::~BSMagicShaderParticles() {
 
 // @f4 0x1401cd540
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_13df97d2 {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t threadID;      // 00
-    volatile int32_t lockCount; // 04
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -218,11 +210,6 @@ public:
     }
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 struct BSAutoWriteLock {
     BSReadWriteLock* lk;

@@ -2,6 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "Actor.h"
@@ -223,12 +224,6 @@ public:
 
 typedef BSPointerHandle<Actor> ActorPtrHandle;
 
-class NiRefObject {
-public:
-    virtual void ReleaseRef() throw();
-    virtual void DecRef() throw();
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer {

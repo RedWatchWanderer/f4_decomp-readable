@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/FavoritesMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
@@ -688,11 +689,6 @@ public:
     void* fullName;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class IKeywordFormBase
 {

@@ -1,5 +1,6 @@
 // Functions of game/ai/animation/AnimationEventHandlers in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -3208,12 +3209,6 @@ public:
     void SetSitSleepState(Actor* apActor, SIT_SLEEP_STATE aeState);
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    char pad08[0x18 - 0x08];
-};
 
 class ActorState
 {

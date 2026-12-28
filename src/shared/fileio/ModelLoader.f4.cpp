@@ -1,5 +1,9 @@
 // Functions of shared/fileio/ModelLoader in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -486,17 +490,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class TESObjectCELL;
 
@@ -968,17 +962,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class TESObjectCELL;
 
@@ -2884,11 +2868,6 @@ namespace ns_ModelLoader_CancelReferencesForCell {
 extern __declspec(thread) bool ModelLoader_bRemoveReferencesFromMap;
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 class BSAutoWriteLock {
 public:
@@ -3311,13 +3290,6 @@ void ModelLoader::CancelReferencesForCell(TESObjectCELL* apCell)
 
 // @f4 0x1400e4810
 namespace ns_ModelLoader_UpdateReferencesToQueue {
-class BSReadWriteLock {
-  unsigned writerThread;
-  volatile unsigned lockCount;
-
-public:
-  void UnlockWrite();
-};
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *);
 class BSWriteLockGuard {
   BSReadWriteLock *lock;
@@ -3576,13 +3548,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > Handle;
 class IOManager;
-class BSReadWriteLock {
-  unsigned writerThread;
-  volatile unsigned lockCount;
-
-public:
-  void UnlockWrite();
-};
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *);
 class BSWriteLockGuard {
   BSReadWriteLock *lock;
@@ -4080,14 +4045,6 @@ void ModelLoader::LoadAddons(NiNode *apNode) {
 
 // @f4 0x1400e5880
 namespace ns_ModelLoader_CancelReferenceHelper {
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -5888,11 +5845,6 @@ public:
     void Deallocate(void* apMemory) const;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileContainer
 {
@@ -6196,17 +6148,6 @@ class NiNode;
 class TESNPC;
 class TESObjectREFR;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void DecRefCount() {
-        long count0 = _InterlockedDecrement(&m_uiRefCount);
-        if (count0 == 0)
-            DeleteThis();
-    }
-};
 
 class BSFaceGenNiNode : public NiRefObject {
 public:

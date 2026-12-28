@@ -1095,16 +1095,6 @@ Object* DetectionManager_scalar_deleting_dtor(Object* apThis, unsigned int auiFl
 
 // @f4 0x140f61490
 namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_Add {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class ActorKnowledge : public NiRefObject {
@@ -1146,16 +1136,6 @@ uint32_t ActorKnowledgeNiPtrArray::Add(const NiPointer<ActorKnowledge>& item)
 
 // @f4 0x140f61500
 namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_Add {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class DetectionState : public NiRefObject {
@@ -2010,20 +1990,6 @@ template class BSTBinaryHeap<NiPointer<ActorKnowledge>, ActorKnowledgeCompare, B
 namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_RemoveFast {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 template <class T> class NiPointer {
 public:

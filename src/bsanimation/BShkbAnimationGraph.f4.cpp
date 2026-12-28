@@ -6,6 +6,7 @@
 #define HKVOLATILE_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <float.h>
@@ -725,10 +726,6 @@ public:
     int m_effectiveCapabilities;
 };
 
-// src: PC_PDB_2019 BShkbAnimationGraph (base BSIntrusiveRefCounted)
-struct BSIntrusiveRefCounted {
-    uint32_t uiRefCount;
-};
 
 // A BSTArray on the heap allocator, its items not used here.
 struct Unknown_Array {
@@ -1347,9 +1344,6 @@ public:
 
 extern BSBehaviorGraphSwapSingleton* BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton;
 
-struct BSIntrusiveRefCounted {
-    unsigned int refCount;
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -4746,10 +4740,6 @@ public:
     bool bNotifying;                                                            // 50
 };
 
-class BSIntrusiveRefCounted {
-public:
-    volatile unsigned int uiRefCount;
-};
 
 class BSIRagdollDriver {
 public:

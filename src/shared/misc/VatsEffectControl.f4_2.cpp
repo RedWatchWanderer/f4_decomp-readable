@@ -1,5 +1,6 @@
 // Functions of shared/misc/VatsEffectControl in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -7,19 +8,6 @@
 
 // @f4 0x1401e9a50
 namespace ns_VatsEffectControl_EnableVatsSegments {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
-    long refCount;
-
-    long DecRefCount() {
-        long remaining = _InterlockedDecrement(&refCount);
-        if (remaining == 0)
-            DeleteThis();
-        return remaining;
-    }
-};
 
 template <class T>
 struct NiPointer {

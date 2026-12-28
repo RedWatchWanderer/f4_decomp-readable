@@ -1,5 +1,7 @@
 // Functions of bsshader/BSMeshCombiner in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiBound.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -10,19 +12,6 @@
 
 // @f4 0x14283b090
 namespace ns_BSMeshCombiner_AddTriShape {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer {
@@ -78,10 +67,6 @@ struct NiTransform {
     NiMatrix3 m_Rotate;
     NiPoint3 m_Translate;
     float m_fScale;
-};
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 struct NiUpdateData {
     float fTime;

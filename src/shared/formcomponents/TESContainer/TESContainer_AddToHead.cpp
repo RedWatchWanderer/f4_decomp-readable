@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -32,12 +33,6 @@ inline void operator delete[](void* apMem)
     MemoryManager::Instance()->Deallocate(apMem, false);
 }
 
-// src: PC_PDB_2019 BaseFormComponent
-class BaseFormComponent
-{
-public:
-    virtual void Unk00();
-};
 
 // src: PC_PDB_2019 ContainerObject
 class ContainerObject;

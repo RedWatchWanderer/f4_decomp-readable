@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/world/TESObjectCELL in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -72,11 +73,6 @@ public:
 
 extern const NiPoint3 NiPoint3_UNIT_Y;      // NiPoint3::UNIT_Y
 
-class BSReadWriteLock {
-public:
-    uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* self);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* self);

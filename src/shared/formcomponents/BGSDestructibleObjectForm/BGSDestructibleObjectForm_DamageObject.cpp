@@ -3,6 +3,8 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -529,19 +531,12 @@ namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 template<class T> class BSTEventSource { public: virtual ~BSTEventSource(); unsigned char unknown008[0x50]; };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
     virtual bool NotifyAnimationGraphImpl(const BSFixedString& arEventName);
     bool HasAnimationGraphManager() const;
-};
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo& arInfo) const;
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner, public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>

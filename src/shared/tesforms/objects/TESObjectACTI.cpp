@@ -1,5 +1,8 @@
 // Functions of shared/tesforms/objects/TESObjectACTI in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -1090,11 +1093,6 @@ public:
     bool bNotifying;                                    // +50 guess
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class BSHandleRefObject : public NiRefObject
 {
@@ -1106,17 +1104,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -1160,14 +1148,6 @@ public:
     bool bPredestroyed;                          // +10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;  // +08 guess
-    unsigned char ucFlags;        // +10 guess
-};
 
 class ActorState
 {
@@ -1551,17 +1531,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-// src: RTTI
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-// src: RTTI
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 // src: modding community
 template <class Event>

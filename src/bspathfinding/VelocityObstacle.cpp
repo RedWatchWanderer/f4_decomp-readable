@@ -1131,15 +1131,6 @@ struct Unknown_Functor {
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
 
-// A point in 3D.  src: PC_PDB_2019 NiPoint3
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& aCopy) : x(aCopy.x), y(aCopy.y), z(aCopy.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // A BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120> >.  src: PC_PDB_2019 BSTArray<NiPoint3,BSTSmallArrayHeapAllocator<120> >
 class Unknown_Array {

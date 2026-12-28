@@ -2,6 +2,8 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "BSReadWriteLock.h"
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -3252,7 +3254,6 @@ public:
 // src: PC_PDB_2019 vtable bases of TESObjectREFR
 class BSHandleRefObject : public NiRefObject {};
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
@@ -5245,12 +5246,6 @@ public:
     ActorValueStorage storage;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t readers;
-};
 
 struct LockRef {
     BSReadWriteLock* pLock;
@@ -5290,15 +5285,6 @@ ActorValueStorage* GetActorValueStorage(const TESObjectREFR& arReference)
 
 // @f4 0x140418290
 namespace ns_HasSafeLinkData {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 struct BSAutoReadLock
 {
@@ -9017,10 +9003,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const = 0;
 };
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 struct __declspec(align(16)) NiPoint3A {
     float x;
@@ -13512,10 +13494,6 @@ public:
     }
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class ContainerObject {
 public:
@@ -14573,11 +14551,6 @@ namespace BSContainer
     };
 }
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESObject;
 
@@ -15139,15 +15112,6 @@ namespace BSContainer
     };
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -15548,7 +15512,6 @@ int Owner::BGSInventoryItem_ForEachExtraList_FindFormIDFunctor(Query* query)
 // @f4 0x14041fbd0
 namespace ns_BGSInventoryItem_ForEachExtraList_FindOutfitFunctor {
 namespace BSContainer { enum ForEachResult { kContinue = 0, kStop = 1 }; }
-class BSReadWriteLock { public: unsigned int a; unsigned int b; void LockForRead() throw(); void UnlockRead() throw(); };
 class BSExtraData { public: char unk00[0x18]; unsigned int iID; };
 class BaseExtraList { public: char unk00[0x18]; bool HasExtra(unsigned char aeType) const throw(); };
 class ExtraDataList { public: char unk00[8]; BaseExtraList extraData; BSReadWriteLock extraRWLock; };

@@ -1,3 +1,4 @@
+#include "BSIntrusiveRefCounted.h"
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -63,10 +64,6 @@ public:
     unsigned char cellState;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 class TBO_InstanceData : public BSIntrusiveRefCounted {
 public:
     virtual ~TBO_InstanceData();

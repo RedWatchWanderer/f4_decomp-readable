@@ -1,5 +1,6 @@
 // Functions of game/ai/ProcessLists in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -28,18 +29,6 @@ struct BSTArrayBasePart : BSTArrayBase {
     ~BSTArrayBasePart() { BSTArrayBase_dtor(this); }
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer {

@@ -5,6 +5,8 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
+#include "BSReadWriteLock.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
@@ -1010,7 +1012,6 @@ void BSAudioManager::FadeTo(unsigned auiID, unsigned short ausTargetAttenuation,
 
 // @f4 0x141acb730
 namespace ns_BSAudioManager_IsPaused {
-class BSReadWriteLock { unsigned int lockState[2];public: void LockForRead();void UnlockRead(); };
 template<class T> struct ReadLockPolicy {
  static void Lock(T& lock) { lock.LockForRead(); }
  static void Unlock(T& lock) { lock.UnlockRead(); }
@@ -1883,12 +1884,6 @@ struct SoundInfoPool {
   }
 };
 extern SoundInfoPool *pFreeSoundInfos;
-class BSReadWriteLock {
-public:
-  unsigned state[2];
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-};
 extern BSReadWriteLock StateMapRWLock;
 extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned) throw();
 template <class T> struct SoundTable {
@@ -3343,12 +3338,6 @@ namespace ns_BSAudioManager_GetMultisoundHandle {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (class and member names)
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 extern BSReadWriteLock MultisoundMapRWLock;
 
@@ -3550,12 +3539,6 @@ bool BSAudioManager::GetMultisoundHandle(BSSoundHandle& arHandle, const BSISound
 
 // @f4 0x141ad31a0
 namespace ns_BSAudioManager_GetForwardingList {
-// src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 // src: PC_PDB_2019 (class name)
 class BSAutoReadLock {
@@ -3702,13 +3685,6 @@ public:
   ~BSTObjectArena() throw();
 };
 
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  void LockForWrite();
-  void UnlockWrite();
-};
 extern BSReadWriteLock MultisoundMapRWLock;
 
 class BSMultisound;
@@ -4450,13 +4426,6 @@ public:
     unsigned char unknown0c1[0x7];
 };
 
-// src: PDB 1.10.155 (struct NiTransform: the members at their offsets and the size, 0x40)
-struct NiTransform
-{
-    unsigned char unknown000[0x30];
-    NiPoint3 m_Translate;  // 30
-    float m_fScale;        // 3c
-};
 
 // src: PDB 1.10.155 (class NiAVObject: the base, the world transform member at its offset, GetWorldTranslate and the size, 0x120;
 // untouched ranges are gaps named by their offset)
@@ -4540,14 +4509,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
 
 class BSAutoWriteLock {
 public:

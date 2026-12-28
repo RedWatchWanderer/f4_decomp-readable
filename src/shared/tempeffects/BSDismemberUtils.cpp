@@ -1,5 +1,6 @@
 // Functions of shared/tempeffects/BSDismemberUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -301,10 +302,6 @@ struct NiTransform {
     float scale;
 };
 
-struct NiBound {
-    NiPoint3 center;
-    float radius;
-};
 
 class NiAVObject {
 public:
@@ -5820,22 +5817,6 @@ void LocalBSTObjectArena::BSTObjectArena_ClearFront_uint_BSTObjectArenaScrapAlig
 
 // @f4 0x1402a1200
 namespace ns_BSTObjectArena_ClearFront_BSSubIndexTriShape {
-// NiRefObject (reasoned name: the engine base of reference-counted objects): the count at +8, deleted through its second virtual when the count reaches zero.
-struct NiRefObject
-{
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;
-};
 
 struct SmartPointerQueue;
 void BSTObjectArena_RemoveHeadPage_BSSubIndexTriShape(SmartPointerQueue* a_queue, bool a_flag);

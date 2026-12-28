@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/world/BGSCombinedCellGeometryDB in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include <new>
 #include "BSNonReentrantSpinLock.h"
 #include "BSSpinLock.h"
@@ -51,10 +52,6 @@ class BSShaderProperty {
   public:
     char propertyState[0x30];
     unsigned __int64 ulFlags;
-};
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 class NiObject : public NiRefObject {
   public:

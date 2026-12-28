@@ -1,6 +1,10 @@
 // Functions of shared/tesforms/world/TESObjectCELL_Reference in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "BaseFormComponent.h"
+#include "NiBound.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "Setting.h"
@@ -2085,15 +2089,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 // src: PC_PDB_2019 class key and base; modding community full name component
 class TESFullName : public BaseFormComponent {
@@ -2239,20 +2235,6 @@ public:
 
 extern BSFixedString NodeChildLockTag;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-private:
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer {
@@ -2287,20 +2269,8 @@ class NiPoint4 {
     float m_pt[4];
 };
 
-class NiMatrix3 {
-    NiPoint4 m_pEntry[3];
-};
 
-class NiTransform {
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
-class NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiUpdateData {
 public:
@@ -2459,16 +2429,6 @@ public:
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern BSShaderManager::State BSShaderManager_St;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(TESForm* parent);
-    virtual void CopyComponent(BaseFormComponent* from, TESForm* parent);
-    virtual void CopyComponent(BaseFormComponent* from);
-};
 
 class TESFileArray;
 
@@ -3229,14 +3189,6 @@ NiExtraData* TESObjectCELL_Reference_lambda_0655501c_operator_call()
 
 // @f4 0x1403e5ac0
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_0655501c {
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -3684,12 +3636,6 @@ public:
     NiExtraDataContainer* pExtra;
 };
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 template <class Storage, class Owner>
 class NiTFlags

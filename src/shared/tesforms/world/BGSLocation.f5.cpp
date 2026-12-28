@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/world/BGSLocation in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -12,23 +13,6 @@ extern __declspec(thread) uint32_t etMemContextS;
 
 // src: PC_PDB_2019 (class name)
 
-class BSReadWriteLock {
-
-public:
-
-    // src: PC_PDB_2019 0x141b109b0
-
-    void LockForWrite();
-
-    // src: PC_PDB_2019 0x141b10c00
-
-    void UnlockWrite();
-
-    uint32_t unk00;
-
-    uint32_t unk04;
-
-};
 
 // src: PC_PDB_2019 (class name)
 

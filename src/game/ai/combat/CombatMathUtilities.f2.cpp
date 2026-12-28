@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatMathUtilities in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <math.h>
 #include "NiPoint3.h"
 #include <float.h>
@@ -42233,10 +42234,6 @@ Point CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone(const RoundedP
 
 // @f4 0x14092b330
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace {
-class __declspec(align(16)) NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiPoint3 {
 public:
@@ -42895,10 +42892,6 @@ Point CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_2(const R
 
 // @f4 0x14092c360
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_2 {
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiPoint3 {
 public:
@@ -43068,10 +43061,6 @@ NiPoint3 CalculateSupport<
 
 // @f4 0x14092c560
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_3 {
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiPoint3 {
 public:
@@ -43241,10 +43230,6 @@ NiPoint3 CalculateSupport<
 
 // @f4 0x14092c740
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_3 {
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiPoint3 {
 public:
@@ -43414,10 +43399,6 @@ NiPoint3 CalculateSupport<
 
 // @f4 0x14092c920
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_3 {
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiPoint3 {
 public:
@@ -43587,10 +43568,6 @@ NiPoint3 CalculateSupport<
 
 // @f4 0x14092cb00
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_3 {
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiPoint3 {
 public:
@@ -43760,10 +43737,6 @@ NiPoint3 CalculateSupport<
 
 // @f4 0x14092cce0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_3 {
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiPoint3 {
 public:
@@ -44505,10 +44478,6 @@ Point CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere_2(const S
 
 // @f4 0x140937160
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Sphere_2 {
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiPoint3 {
 public:

@@ -1,6 +1,10 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiMatrix3.h"
+#include "BSExtraData.h"
 #include "MemoryManager.h"
 #include <stdint.h>
 #include <emmintrin.h>
@@ -7129,12 +7133,6 @@ public:
 };
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const;
-};
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 template<class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
 template<class T> class BSTEventSource {
 public:
@@ -7170,7 +7168,6 @@ public:
 
 class AIProcess;
 
-class MagicTarget { public: virtual ~MagicTarget(); unsigned __int64 unk08, unk10; };
 class ActorState { public: virtual ~ActorState(); unsigned __int64 state; };
 class IPostAnimationChannelUpdateFunctor { public: virtual ~IPostAnimationChannelUpdateFunctor(); };
 struct BSMovementDataChangedEvent;
@@ -7637,7 +7634,6 @@ public:
     char idleData[0x30];
     BSFixedString AnimEventName;
 };
-class MagicTarget { public: virtual ~MagicTarget(); void* pPostUpdateDispelList; unsigned char ucFlags; };
 class MovementCorrection {
 public:
     int eCorrectionType;
@@ -12986,12 +12982,6 @@ public:
     unsigned char unknown050[0xC0];
 };
 
-class MagicTarget
-{
-public:
-    virtual void unknown000();
-    unsigned char unknown008[0x10];
-};
 
 class IMovementState
 {
@@ -13090,7 +13080,6 @@ struct EnsureAliasCanBePickpocketedFunc
 };
 
 class ExtraDataList;
-class BSExtraData {};
 class ExtraAliasInstanceArray : public BSExtraData
 {
 public:
@@ -14658,17 +14647,7 @@ public:
     virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph>& animGraph) = 0;
 };
 
-// src: PC_PDB_2019 (class name)
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-// src: PC_PDB_2019 (class name)
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 // src: PC_PDB_2019 (class name)
 class TESObjectREFR : public TESForm,
@@ -15001,17 +14980,7 @@ public:
     bool HasAnimationGraphManager() const;
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 // Stand-in for BSTEventSource<ActorValueEvents::ActorValueChangedEvent> (0x58 bytes).
 struct ActorValueChangedEventSource
@@ -15262,21 +15231,8 @@ public:
   virtual bool GetGraphVariableImpl(unsigned int aGraphVarId, bool &arOut) const;
 };
 
-class IKeywordFormBase {
-public:
-  virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner();
-};
 
-class MagicTarget {
-public:
-  virtual ~MagicTarget();
-  unsigned char pad_0008[0x10];
-};
 
 class ActorState {
 public:
@@ -18384,14 +18340,6 @@ public:
     float z;
 };
 
-// src: PC_PDB_2019 (NiMatrix3, reduced)
-class NiMatrix3
-{
-public:
-    bool ToEulerAnglesZXY(float& arZAngle, float& arXAngle, float& arYAngle) const throw();
-
-    float entry[3][4];
-};
 
 // src: PC_PDB_2019 (NiTransform)
 class NiTransform

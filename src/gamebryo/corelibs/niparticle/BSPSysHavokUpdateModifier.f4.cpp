@@ -52,27 +52,6 @@ private:
     MEM_CONTEXT previousContext;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteSelf();
-    }
-
-private:
-    volatile long m_uiRefCount;
-};
 
 class NiObject : public NiRefObject
 {
@@ -275,27 +254,6 @@ private:
     MEM_CONTEXT previousContext;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteSelf();
-    }
-
-private:
-    volatile long m_uiRefCount;
-};
 
 class NiObject : public NiRefObject
 {

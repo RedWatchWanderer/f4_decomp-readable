@@ -37,21 +37,6 @@ public:
 
 class NiCloningProcess;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -237,19 +222,6 @@ BSMasterParticleSystem* BSParticleSystemManager::MakeMasterParticleSystem(NiNode
 
 // @f4 0x141cd7060
 namespace ns_BSParticleSystemManager_QueuedMPS_dtor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        uint32_t newRefCount = _InterlockedDecrement((long*)&uiRefCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    uint32_t uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 class NiNode : public NiAVObject {};

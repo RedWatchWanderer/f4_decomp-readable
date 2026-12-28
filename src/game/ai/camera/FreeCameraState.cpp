@@ -1,5 +1,6 @@
 // Functions of game/ai/camera/FreeCameraState in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -101,15 +102,6 @@ void FreeCameraState_End()
 
 // @f4 0x141245560
 namespace ns_FreeCameraState_GetRotation {
-// src: modding community (NiMatrix3)
-struct NiMatrix3
-{
-#if defined(__clang__) && defined(_WIN32)
-    alignas(16) float entry[3][4];
-#else
-    float entry[3][3];
-#endif
-};
 
 void NiMatrix3_FromEulerAnglesZXY(NiMatrix3* matrix, float x, float y, float z); // FromEulerAnglesXYZ
 void NiQuaternion_FromRotation(void* rotation, const NiMatrix3* matrix);      // NiQuaternion::FromRotation

@@ -2,6 +2,11 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BSIntrusiveRefCounted.h"
+#include "AITimeStamp.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -492,24 +497,6 @@ CombatBehaviorFaceAngle::CombatBehaviorFaceAngle(float afAngle, bool abRelative)
 
 // @f4 0x14116d800
 namespace ns_CombatBehaviorCheckUnreachableTarget_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -1728,8 +1715,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 // Layout not modelled (48 bytes).
 struct OBJ_REFR
@@ -1757,13 +1742,6 @@ public:
     uint32_t uiUnknown10C;              // meaning unknown
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 class ActorState
 {
 public:
@@ -1787,7 +1765,6 @@ template <class T, class Owner> struct NiTFlags
 {
     T flags;   // name is a guess
 };
-struct AITimeStamp { float fTimeStamp; };
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState,
     public BSTEventSink<BSMovementDataChangedEvent>, public BSTEventSink<BSTransformDeltaEvent>,
@@ -1948,13 +1925,6 @@ class CombatEventSource
 };
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {
@@ -2059,10 +2029,6 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 class CombatObject : public NiRefObject {};
 
 class BSPathingCell;
-struct BSIntrusiveRefCounted
-{
-    long uiRefCount;
-};
 
 // BSPathingRequest members from the 2019 symbols; the member types are cut down to their sizes.
 class BSPathingLocation

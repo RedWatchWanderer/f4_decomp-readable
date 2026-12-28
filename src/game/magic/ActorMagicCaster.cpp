@@ -1,5 +1,7 @@
 // Functions of game/magic/ActorMagicCaster in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "ActorValueOwner.h"
+#include "BSSoundHandle.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "Actor.h"
@@ -273,7 +275,6 @@ enum DEFAULT_OBJECT{NoDefaultObject=394};
 namespace SourceActionMap{bool DoAction(TESObjectREFR*,DEFAULT_OBJECT);}
 extern DEFAULT_OBJECT gSourceActionMap[][4];
 template<class T,class A>class BSTArray:public A,public BSTArrayBase{};
-struct BSSoundHandle{unsigned int soundID;bool assumeSuccess;unsigned int state;};
 template<class T>class NiPointer{public:T* pObject;};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class P=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer{public:T* pPtr;};
@@ -3167,9 +3168,6 @@ void ActorMagicCaster_DetachLight(Object* apArg1)
 
 // @f4 0x140c54690
 namespace ns_ActorMagicCaster_AdjustActiveEffect {
-struct ActorValueOwner
-{
-};
 
 struct Actor
 {

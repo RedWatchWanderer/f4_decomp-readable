@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorFlee in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "NiObject.h"
 #include <stdint.h>
@@ -4902,18 +4903,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock

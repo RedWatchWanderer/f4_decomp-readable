@@ -1,6 +1,7 @@
 // Functions of bsresource/BSResourceMemoryFiles in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -11,15 +12,6 @@
 namespace ns_BSResource_MemoryFileLocation_Install {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 0x141b109b0, 0x141b10c00
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: reasoned name (RAII write-lock guard for BSReadWriteLock)
 class BSAutoWriteLock {
@@ -250,15 +242,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aruiCRC, const void* __restrict apData, unsigned int auiSize, unsigned int auiSeed);
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoWriteLockPolicy
@@ -421,13 +404,6 @@ struct BSFixedString
     const char* pData;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint64_t uiLockData;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

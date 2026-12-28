@@ -168,7 +168,6 @@ EyeCenterExtraData* BSEyeCenterExtraData_CreateObject()
 
 // @f4 0x1428a2a20
 namespace ns_BSEyeCenterExtraData_ctor_NiPoint3 {
-// src: RTTI NiExtraData
 // src: RTTI NiFloatsExtraData
 class NiFloatsExtraData : public NiExtraData {
 public:

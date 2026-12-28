@@ -1,27 +1,12 @@
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
 class HandleManager;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement((long*)&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
-
-    unsigned int m_uiRefCount;  // +08
-};
 
 class BSHandleRefObject : public NiRefObject
 {
@@ -423,13 +408,6 @@ class CombatAimControllerBase : public NiRefObject
 };
 
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 class TESObjectREFR;
 

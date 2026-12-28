@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSPointerHandle.h"
@@ -51,15 +52,6 @@ namespace TupleUtils
     };
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 class ExtraDataList
 {

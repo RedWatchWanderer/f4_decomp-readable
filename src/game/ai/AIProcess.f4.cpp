@@ -4,6 +4,9 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "AITimer.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSSimpleList.h"
@@ -2673,17 +2676,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -2779,12 +2772,6 @@ class PlayerCharacter
 public:
     bool IsPlayerFollower(Actor*);
     int GetNumberOfFollowers();
-};
-class AITimer
-{
-public:
-    float fStartTime;   // name is a guess
-    float fDuration;    // name is a guess
 };
 
 

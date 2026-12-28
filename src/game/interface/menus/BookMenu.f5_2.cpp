@@ -3,6 +3,8 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSTEventSink.h"
@@ -46,12 +48,6 @@ public:
     };
 };
 
-class NiMatrix3 {
-public:
-    void FromEulerAnglesXYZ(float fXAngle, float fYAngle, float fZAngle);
-
-    NiPoint4 m_pEntry[3];
-};
 
 // src: reasoned (NiMatrix3::IDENTITY, not bound by name in the symbol map)
 extern const NiMatrix3 NiMatrix3_IDENTITY;
@@ -81,11 +77,6 @@ public:
     float m_fScale;          // 0x3c
 };
 
-class NiBound {
-public:
-    NiPoint3 m_kCenter;   // 0x0
-    float m_fRadius;      // 0xc
-};
 
 class NiRTTI;
 class NiCamera;

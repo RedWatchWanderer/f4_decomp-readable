@@ -1,5 +1,9 @@
 // Functions of game/ai/combat/CombatBehaviorSearch in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSPathingLocation.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiPoint2.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -5819,21 +5823,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_Exit(void* owne
 
 // @f4 0x1411ae340
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorSearchInvestigateDoor {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -5921,16 +5910,6 @@ struct CombatBehaviorThread {
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 extern void CombatController_ClearStance(CombatController*);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;
-    void DecRefCount() {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-};
 
 class CombatBehaviorTreeNode {
     const char* Name;
@@ -13777,17 +13756,7 @@ public:
     T* pObject;
 };
 
-// A reference count kept in the object.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
-// A 2D point.  src: PC_PDB_2019 NiPoint2
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 class BSNavmeshInfo;
 class BSPathingCell;
@@ -13801,18 +13770,6 @@ class Unknown_HeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // A place on the navmesh.  src: PC_PDB_2019 BSPathingLocation
-class BSPathingLocation {
-public:
-    BSPathingLocation& operator=(const BSPathingLocation& arOther);
-
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const Unknown_HeapArray<const BSNavmeshInfo*>* pNavMeshes;
-    BSTSmartPointer<BSPathingCell> spCell;
-    uint16_t usTriangle;
-    uint8_t uiFlags;
-    uint8_t uiClientData;
-};
 
 // Where a path starts.  src: PC_PDB_2019 BSPathingStart
 struct BSPathingStart {
@@ -13927,23 +13884,6 @@ public:
     T Flags;
 };
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>

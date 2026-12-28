@@ -1,5 +1,7 @@
 // Functions of bsshader/ImageSpaceManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -1683,11 +1685,6 @@ void ImageSpaceManager_InitEffects(ImageSpaceManager *manager) {
 // @f4 0x1427e0e70
 namespace ns_ImageSpaceManager_InitGeometry {
 // Geometry helper types of the renderer front end.
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 struct NiColorA
 {
@@ -1724,28 +1721,6 @@ struct DynamicScreenVertex
     unsigned short usPad0A;   // 0x0a
 };
 
-// NiRefObject  // src: CommonLibF4
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();   // 0x00
-    virtual void DeleteThis(); // 0x08
-
-    unsigned int m_uiRefCount; // 0x08
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    unsigned int DecRefCount()
-    {
-        unsigned int uiCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (uiCount == 0)
-            DeleteThis();
-        return uiCount;
-    }
-};
 
 class BSDynamicTriShape;
 
@@ -2195,21 +2170,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&uiRefCount);
-        if (lCount == 0)
-            DeleteSelf();
-        return lCount;
-    }
-    long uiRefCount;
-};
 
 class NiTexture : public NiObject
 {

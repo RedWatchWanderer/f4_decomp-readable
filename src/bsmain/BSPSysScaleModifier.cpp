@@ -1,5 +1,6 @@
 // Functions of bsmain/BSPSysScaleModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <string.h>
@@ -252,24 +253,6 @@ uint64_t * BSPSysScaleModifier_ctor_char(uint64_t *argument1,uint64_t argument2,
 
 // @f4 0x141cfe540
 namespace ns_BSPSysScaleModifier_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

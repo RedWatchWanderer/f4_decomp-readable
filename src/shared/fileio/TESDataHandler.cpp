@@ -1,5 +1,8 @@
 // Functions of shared/fileio/TESDataHandler in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -1577,8 +1580,6 @@ public:
     bool bNotifying;
 };
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 struct OBJ_REFR
 {
@@ -2808,9 +2809,6 @@ struct TESDataHandler {
     unsigned __int8 ConstructObjectList(TESFile* pFile, bool abNoExistingForms);  // src: PDB 1.10.155
 };
 
-struct BSReadWriteLock {
-    unsigned int uiWriterThread;
-};
 
 // The base-form-component vtable, modelled up to the slot that returns the editor ID.
 class TESFormVtbl60 {

@@ -1,5 +1,9 @@
 // Functions of shared/extradata/ExtraDataObjects in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "BSExtraData.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <math.h>
@@ -248,25 +252,8 @@ public:
     operator T*() const { return pObject; }
 };
 
-struct NiMatrix3
-{
-    float m00, m01, m02, pad0;
-    float m10, m11, m12, pad1;
-    float m20, m21, m22, pad2;
-};
 
-struct NiTransform
-{
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
-};
 
-struct NiBound
-{
-    NiPoint3 center;
-    float radius;
-};
 
 class BSFadeNode;
 
@@ -715,16 +702,6 @@ bool ExtraRangedDistOverride_CompareImpl(const Cmp2* a, const Cmp2* b)
 
 // @f4 0x1400c6340
 namespace ns_ExtraRadioReceiver_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual void Unk00();
-    virtual bool CompareImpl(const BSExtraData& arCompare) const;
-
-    BSExtraData* pNext;         // 0x08
-    uint16_t usFlags;           // 0x10
-    uint8_t cEtype;             // 0x12
-};
 
 namespace TESObjectACTIDefs {
 struct RadioReceiverData

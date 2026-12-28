@@ -6,6 +6,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <math.h>
 #include "BSTArray.h"
@@ -319,15 +320,6 @@ public:
     BSActorPathingMessageArray kMessages;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Q14: the engine's scoped write lock (locks at construction, unlocks a held lock at scope exit)
 class BSAutoWriteLock

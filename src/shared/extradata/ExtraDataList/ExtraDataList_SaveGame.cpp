@@ -1,6 +1,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -350,15 +351,6 @@ class TESBoundObject : public TESForm
 {
 };
 
-// src: PDB 1.10.155 (members, slot 1 DeleteThis)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    unsigned int m_uiRefCount;
-};
 
 // src: PDB 1.10.155 (IncRefCount, DecRefCount, QHandleEntryIndex): the low ten bits of the count word are the
 // references, the bits from 11 up the object's handle entry

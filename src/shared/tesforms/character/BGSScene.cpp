@@ -1,5 +1,7 @@
 // Functions of shared/tesforms/character/BGSScene in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "BaseFormComponent.h"
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -715,10 +717,6 @@ class BGSKeyword;
 class TBO_InstanceData;
 template <class T> class BSScrapArray;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent {
     const void* sourceFiles;
@@ -4024,11 +4022,6 @@ public:
     BGSScene* responseScene;
 };
 
-class IKeywordFormBase
-{
-protected:
-    virtual ~IKeywordFormBase();
-};
 
 class TESCondition
 {
@@ -4151,12 +4144,6 @@ public:
     uint8_t stateFlags;
 };
 
-// src: PC_PDB_2019 scene base layout
-class IKeywordFormBase
-{
-protected:
-    virtual ~IKeywordFormBase();
-};
 
 // src: reasoned typed iteration over the shared array bases
 template <class T, class Allocator = BSTArrayHeapAllocator>

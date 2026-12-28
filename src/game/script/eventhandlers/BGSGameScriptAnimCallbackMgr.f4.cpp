@@ -680,9 +680,6 @@ void GameScript::Internal::AnimationEventCallback::SendGraphDead() const
 
 // @f4 0x1412c9190
 namespace ns_GameScript_Internal_AnimationEventCallback_Load {
-struct BSIntrusiveRefCounted {
-    mutable long refCount;
-};
 
 class BSFixedString {
 public:

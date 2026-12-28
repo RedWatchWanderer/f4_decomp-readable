@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nimain/NiDirectionalLight in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <new>
 #include "NiRefObject.h"
 
@@ -74,14 +75,6 @@ public:
     }
 };
 
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-
-    float x, y, z;
-};
 
 class NiColor
 {

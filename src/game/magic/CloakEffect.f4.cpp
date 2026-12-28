@@ -1,5 +1,6 @@
 // Functions of game/magic/CloakEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -39,14 +40,6 @@ enum Delivery { kDeliveryCloak = 5 };
 }
 class Actor;
 
-struct NiPoint3 {
-  float x, y, z;
-  void operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-  }
-};
 extern NiPoint3 NiPoint3_ZERO;
 extern float real_41aaaaab;
 extern float fCloakEffectUpdateInterval_uValue_str;

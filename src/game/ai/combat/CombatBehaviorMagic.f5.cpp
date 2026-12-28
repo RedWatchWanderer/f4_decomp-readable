@@ -1,5 +1,7 @@
 // Functions of game/ai/combat/CombatBehaviorMagic in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimer.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -257,13 +259,6 @@ class CombatEventSource
 };
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {
@@ -358,7 +353,6 @@ public:
 };
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-class NiPoint2 { public: float x, y; };
 
 class CombatObjectBase : public NiRefObject {};
 template<class T, class Manager, class SaveBuffer, class LoadBuffer>

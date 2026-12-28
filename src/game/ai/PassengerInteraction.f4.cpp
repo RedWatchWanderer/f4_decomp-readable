@@ -1,5 +1,11 @@
 // Functions of game/ai/PassengerInteraction in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "NiMatrix3.h"
+#include "NiTransform.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -750,13 +756,6 @@ public:
     uint64_t unkF8[3];
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 class ActorState
 {
@@ -902,7 +901,6 @@ public:
 
 struct NiAVObject;
 struct NiNode;
-struct NiTransform { float m[16]; };
 struct CFilter { uint16_t lo; uint16_t group; };
 struct TaskQueueInterface;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
@@ -1315,17 +1313,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -1413,13 +1401,6 @@ public:
 };
 
 class __declspec(align(16)) NiPoint4 { public: float x, y, z, w; };
-class NiMatrix3 { public: NiPoint4 m_pEntry[3]; };
-class NiTransform {
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 class NiAVObject : public NiObjectNET {
 public:
     NiNode* m_pkParent;
@@ -1598,10 +1579,6 @@ private:
     BSSpinLock* lock;
 };
 
-struct BSReadWriteLock
-{
-    uint8_t unknown000[8];
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);  // BSReadWriteLock::LockForRead (src: F4SE 0.6.23 GameTypes.h)
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);  // BSReadWriteLock::UnlockRead (src: F4SE 0.6.23 GameTypes.h)

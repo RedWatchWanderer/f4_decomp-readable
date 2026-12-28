@@ -1,5 +1,7 @@
 // Functions of shared/tesforms/objects/TESObjectWEAP in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
@@ -77,17 +79,7 @@ struct EVENT_COLLECT_FILTER
     uint8_t pad00[0x8];
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {

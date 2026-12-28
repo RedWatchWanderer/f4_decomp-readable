@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/gameplay/TESScriptCompiler in the original source (src: PDB 1.10.155).
 #define BSSIMPLELIST_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSSimpleList.h"
 #include <string.h>
 #include <ctype.h>
@@ -619,17 +620,6 @@ class TESForm;
 class TESObjectREFR;
 class TESFile;
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent* copy);
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -3322,16 +3312,6 @@ enum ENUM_FORM_ID : unsigned char;
 enum CHUNK_ID : unsigned;
 template<class K, class V> class BSTHashMap;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent* a_copy);
-    virtual void CopyComponent(BaseFormComponent* a_copy, TESForm* a_owner);
-};
 class TESForm : public BaseFormComponent {
 public:
     virtual void InitializeData();

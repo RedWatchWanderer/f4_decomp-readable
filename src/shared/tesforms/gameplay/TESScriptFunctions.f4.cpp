@@ -1,6 +1,13 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiMatrix3.h"
+#include "BSExtraData.h"
+#include "NiBound.h"
+#include "NiTransform.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
@@ -612,8 +619,6 @@ public:
     bool bNotifying;
 };
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 struct OBJ_REFR
 {
@@ -1541,20 +1546,8 @@ public:
     BSPointerHandle() {}
 };
 
-struct NiMatrix3 {
-    float entry[3][4];              // 0x00
-};
 
-struct NiTransform {
-    NiMatrix3 rotate;               // 0x00
-    NiPoint3 translate;             // 0x30
-    float scale;                    // 0x3C
-};
 
-struct NiBound {
-    NiPoint3 center;                // 0x00
-    float radius;                   // 0x0C
-};
 
 // A scene graph object (NiObject, NiObjectNET and NiAVObject folded into one; layout after the reference count is
 // reasoned, the names from 0x110 on are guesses).
@@ -1641,14 +1634,6 @@ struct ActorValueChangedEvent;
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 struct BSTSinkArray {
@@ -3071,16 +3056,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -4556,11 +4531,6 @@ struct BSAutoReadLock {
     BSReadWriteLock* lock;
 };
 
-// src: RTTI (BSExtraData)
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-};
 
 // src: RTTI (MagicCaster)
 class MagicCaster {

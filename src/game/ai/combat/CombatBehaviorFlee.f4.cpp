@@ -1,6 +1,8 @@
 // Functions of game/ai/combat/CombatBehaviorFlee in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
+#include "BSReadWriteLock.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -285,10 +287,6 @@ class CombatEventSource
 };
 
 enum COMBAT_STANCE : int;
-struct AITimer
-{
-    float fStartTime, fDuration; // names inferred
-};
 
 class CombatController : public CombatEventSource
 {
@@ -1166,15 +1164,6 @@ public:
 	NiPointer<CombatDisableAimController> spAimController;
 };
 
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiThreadID;
-	volatile uint32_t uiLockCount;
-};
 
 class BSAutoReadLock
 {
@@ -3337,12 +3326,6 @@ public:
     static bool Execute(Actor*, ANIM, ActionInput::Data);
 };
 
-class AITimer
-{
-public:
-    float fStartTime;  // +00 (name is a guess)
-    float fDuration;   // +04 (name is a guess)
-};
 
 template <class T> class CombatBehaviorContext {};
 class CombatBehaviorContextFlee : public CombatBehaviorContext<CombatBehaviorContextFlee> {};
@@ -5014,22 +4997,6 @@ void CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorMoveToReference(Node* nod
 
 // @f4 0x1411497e0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlee_Exit {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 template <class T>

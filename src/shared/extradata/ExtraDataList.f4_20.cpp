@@ -2,6 +2,9 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "NiRefObject.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <new>
 #include <string.h>
@@ -147,13 +150,6 @@ public:
 typedef BSPointerHandle<TESObjectREFR> ReferenceHandle;
 extern "C" const unsigned BSUntypedPointerHandle_21_5_hNull;                      // the null handle
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    unsigned m_uiRefCount;
-};
 // The low ten bits of the count word are the references.
 class BSHandleRefObject : public NiRefObject
 {
@@ -1077,7 +1073,6 @@ public:
     NonActorMagicCaster() throw();
     unsigned char unknown060[0x10];
 };
-class MagicTarget { public: virtual ~MagicTarget(); unsigned char unknown008[0x10]; };
 class ActiveEffectList { public: void Load(BGSLoadFormBuffer* apLoadGameBuffer); unsigned char unknown000[0x20]; };
 class NonActorMagicTarget : public BSExtraData, public MagicTarget
 {
@@ -1463,14 +1458,6 @@ public:
 
 // ---- the list
 extern "C" const unsigned iExtraChangeFlags[];     // the change flag each extra type is saved under, by type
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    unsigned uiWriterThread;
-    unsigned uiLock;
-};
 struct WriteLockPolicy
 {
     static void Lock(BSReadWriteLock& aLock) { aLock.LockForWrite(); }

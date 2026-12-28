@@ -1,5 +1,6 @@
 // Functions of shared/regions/TESRegionDataLandscape in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 
 // @f4 0x14028cd30
 namespace ns_TESRegionDataLandscape_ctor_2 {
@@ -97,11 +98,6 @@ public:
     const char* QString() const;
     BSFixedString& operator=(const char* apString);
     void* pData;
-};
-// The base of the parts a form is built from.  src: PC_PDB_2019 (class name)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
 };
 // A texture file name.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class TESTexture : public BaseFormComponent {

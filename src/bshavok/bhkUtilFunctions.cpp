@@ -1,6 +1,7 @@
 // Functions of bshavok/bhkUtilFunctions in the original source (src: PDB 1.10.155).
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 #include <xmmintrin.h>
@@ -1798,19 +1799,6 @@ struct NiTransform {
 class NiNode;
 class NiAVObject;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    unsigned int m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-};
 
 template <class T> class NiPointer {
 public:

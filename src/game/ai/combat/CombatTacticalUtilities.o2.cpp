@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatTacticalUtilities in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
@@ -2017,18 +2018,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock
@@ -2533,16 +2522,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock
@@ -2790,16 +2769,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock

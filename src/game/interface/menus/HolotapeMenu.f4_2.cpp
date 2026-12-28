@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/HolotapeMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSTArray.h"
 #include <new>
 #include <memory>
@@ -379,12 +380,6 @@ extern MenuCursor* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 // The holotape menu's name.  src: reasoned
 extern BSFixedString HolotapeMenu_strHolotapePath;
 
-// A playing sound.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-struct BSSoundHandle {
-    uint32_t soundID;
-    bool assumeSuccess;
-    int8_t state;
-};
 
 // The menu that plays a holotape program.  src: PC_PDB_2019 (class name, bases and field names)
 class HolotapeMenu : public GameMenuBase, public BSTEventSink<MenuOpenCloseEvent> {

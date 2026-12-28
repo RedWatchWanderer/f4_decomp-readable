@@ -1,5 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiMultiTargetTransformController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiTransform.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
@@ -642,17 +644,7 @@ struct NiQuatTransform
     float m_fScale;
 };
 
-struct NiMatrix3
-{
-    float pad[12];
-};
 
-struct NiTransform
-{
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 struct NiAVObject
 {

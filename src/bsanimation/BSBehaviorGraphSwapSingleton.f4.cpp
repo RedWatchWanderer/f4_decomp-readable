@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "hkPlanarPrelude.h"
@@ -621,10 +622,6 @@ public:
     void* vftable;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    uint64_t m_refCount;
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;

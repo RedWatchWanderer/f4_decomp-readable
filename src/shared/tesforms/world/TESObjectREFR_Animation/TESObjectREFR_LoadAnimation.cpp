@@ -1,4 +1,7 @@
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <string.h>
@@ -146,14 +149,6 @@ public:
     static NiControllerManager* GetNiControllerManager(const NiObjectNET* apObject);
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile long iLock;
-};
 
 class BSAutoReadLock {
 public:
@@ -425,15 +420,7 @@ public:
     bool LoadAnimationGraphManager(IAnimationStreamRead& arStream);
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 struct ActorValueEventSource {
     char pad00[0x58];

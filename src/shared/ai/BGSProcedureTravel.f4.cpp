@@ -1,5 +1,8 @@
 // Functions of shared/ai/BGSProcedureTravel in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -281,6 +284,7 @@ void BGSProcedureTravelExecState::ProcessNonHighFlight(BGSProcessContext &arCont
 // @f4 0x140703d40
 #pragma push_macro("VF1")
 namespace ns_BGSProcedureTravelExecState_ProcessMiddleHigh {
+class Actor;
 #define VF1(n) virtual void vf##n();
 
 class TESObjectCELL;
@@ -862,17 +866,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -913,13 +907,6 @@ public:
     bool bPredestroyed;
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 
 class ActorState
 {

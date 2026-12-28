@@ -1,6 +1,7 @@
 // Functions of game/misc/RadioManager in the original source (src: PDB 1.10.155).
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include <math.h>
 #include <xmmintrin.h>
 #include "BSUntypedPointerHandle_21_5.h"
@@ -912,13 +913,6 @@ namespace BSContainer
     };
 }
 
-class BSSoundHandle
-{
-public:
-    unsigned int iSoundID;     // 00
-    bool bAssumeSuccess;       // 04
-    unsigned char eState;      // 05
-};
 
 template <class TLookup, class TStored>
 struct BSTScatterTableDefaultKVStorage

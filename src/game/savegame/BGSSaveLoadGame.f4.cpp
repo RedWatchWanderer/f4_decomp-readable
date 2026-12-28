@@ -1,6 +1,7 @@
 // Functions of game/savegame/BGSSaveLoadGame in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BaseFormComponent.h"
@@ -692,11 +693,6 @@ void BGSSaveLoadGame::UnloadForm(TESForm* apForm, bool abUnloadWhileLoadingSaveG
 
 // @f4 0x140cdd070
 namespace ns_BGSSaveLoadGame_RemoveChanges {
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy {
@@ -709,10 +705,6 @@ namespace BSCRC32 {
 }
 
 class TESFile;
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 class TESFileArray;
 struct TESFileContainer {
     TESFileArray* files;

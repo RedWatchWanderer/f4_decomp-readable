@@ -1,4 +1,6 @@
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "BSPathingLocation.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "Setting.h"
@@ -171,20 +173,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (members at their offsets, the size, 0x30)
-class BSPathingLocation
-{
-public:
-    NiPoint3 Location;                                             // 00
-    uint8_t unknown00c[0x4];
-    const BSNavmeshInfo* pNavMesh;                                 // 10
-    const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pNavMeshes;  // 18
-    BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spCell;  // 20
-    unsigned short usTriangle;                                     // 28
-    unsigned char uiFlags;                                         // 2a
-    unsigned char uiClientData;                                    // 2b
-    uint8_t unknown02c[0x4];
-};
 
 // src: PDB 1.10.155 (enumerations FACE_TARGET_TYPE and GOAL_RADIUS_TYPE and their enumerators, members at their
 // offsets, SetTargetType, SetRadiusType, SetAngleToFace and SetPointToFace with their parameters, the size, 0x50)
@@ -377,15 +365,6 @@ public:
     unsigned int bInSyncAnim : 1;
 };
 
-// src: PDB 1.10.155 (the virtual destructor, the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-private:
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (base, members at their offsets, the size, 0x30)
 struct OBJ_REFR

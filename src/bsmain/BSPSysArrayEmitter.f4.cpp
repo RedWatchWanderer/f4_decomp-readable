@@ -331,23 +331,6 @@ void BSPSysArrayEmitter::ProcessClone(NiCloningProcess& arCloneData) {
 
 // @f4 0x141cc2a50
 namespace ns_NiTArray_SetSize_NiAVObject_NiTMallocInterface {
-// The base of Gamebryo's reference-counted objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class NiAVObject : public NiRefObject {

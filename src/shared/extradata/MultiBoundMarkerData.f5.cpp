@@ -1,5 +1,6 @@
 // Functions of shared/extradata/MultiBoundMarkerData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "TESForm.h"
 #include <stddef.h>
 #include <intrin.h>
@@ -7,15 +8,6 @@
 
 // @f4 0x1400df190
 namespace ns_MultiBoundMarkerData_CreateRoomForRef {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &other) {
-    x = other.x;
-    y = other.y;
-    z = other.z;
-    return *this;
-  }
-};
 struct __declspec(align(16)) NiRow {
   float x, y, z, w;
   void Set(float newX, float newY, float newZ, float newW) {

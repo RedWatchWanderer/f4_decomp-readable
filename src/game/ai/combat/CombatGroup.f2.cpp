@@ -604,11 +604,6 @@ public:
     BSPointerHandle<Actor> GetActorHandle();
 };
 
-class AITimeStamp
-{
-public:
-    float fTimeStamp;
-};
 
 class CombatTarget
 {
@@ -1872,10 +1867,6 @@ struct BGSWorldLocation {
     void* pSpace;       // 0x10
 };
 
-// src: PDB 1.10.155
-struct AITimeStamp {
-    float fTimeStamp;
-};
 
 // src: PDB 1.10.155
 struct BSPointerHandle {
@@ -2244,11 +2235,6 @@ void CombatGroup::UpdateStealthPoints() {
 namespace ns_ArrayPartitionRecursive_BGSWorldLocation {
 class ScrapHeap;
 class TESForm;
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-};
 
 class BGSWorldLocation {
 public:

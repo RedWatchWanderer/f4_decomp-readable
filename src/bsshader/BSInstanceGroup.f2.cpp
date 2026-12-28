@@ -1,5 +1,6 @@
 // Functions of bsshader/BSInstanceGroup in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include "NiTransform.h"
 #include "NiPoint2.h"
@@ -87,9 +88,6 @@ static inline ShaderMatrix matrix(const NiTransform &transform) {
     result.row[2] = _mm_mul_ps(_mm_load_ps(transform.m_Rotate.m_pEntry[2].m_pt), s);
     return result;
 }
-struct NiBound {
-    float x, y, z, radius;
-};
 class NiAVObject {
   public:
     char sceneData[0x70];

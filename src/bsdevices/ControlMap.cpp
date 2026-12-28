@@ -1,6 +1,7 @@
 // Functions of bsdevices/ControlMap in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
@@ -318,16 +319,6 @@ void ControlMap_ClearRemappings(void* apArg1)
 
 // @f4 0x141b285a0
 namespace ns_ControlMap_PushInputContext {
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
-};
 
 extern BSReadWriteLock nsControlMap_ContextArrayLock;   // guards the input context stack
 
@@ -429,12 +420,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead() throw();
-};
 
 extern BSReadWriteLock nsControlMap_ContextArrayLock;
 

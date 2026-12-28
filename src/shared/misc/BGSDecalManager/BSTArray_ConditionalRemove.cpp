@@ -1,4 +1,6 @@
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
 
@@ -35,24 +37,6 @@ inline void operator delete(void* p)
     MemoryManager::GetSingleton().Deallocate(p, false);
 }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long IncRefCount() { return _InterlockedIncrement(&m_uiRefCount); }
-
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
-
-    long m_uiRefCount;   // +0x08
-};
 
 class NiObject : public NiRefObject {};
 class NiAVObject;
@@ -87,7 +71,6 @@ public:
     T* m_pObject;
 };
 
-class NiPoint3 { public: float x, y, z; };
 class __declspec(align(16)) NiPoint4 { public: float x, y, z, w; };
 class NiMatrix3
 {

@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/world/TESObjectCELL_Reference in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <string.h>
@@ -4465,9 +4466,6 @@ public:
     virtual ~BSTEventSink();
 };
 
-class BSIntrusiveRefCounted {
-    uint32_t refCount;
-};
 
 struct BSAnimationGraphVariableCache {
     std::aligned_storage<0x40, 8>::type variables;

@@ -1,5 +1,8 @@
 // Functions of game/ai/combat/CombatBehaviorMagic in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "NiRefObject.h"
+#include "AITimer.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -18,23 +21,6 @@
 
 // @f4 0x14115e800
 namespace ns_CombatBehaviorContextMagic_ctor_CombatInventoryItem {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    unsigned int DecRefCount()
-    {
-        unsigned int uiCount = _InterlockedDecrement(&m_uiRefCount);
-        if (!uiCount)
-            DeleteThis();
-        return uiCount;
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -1800,10 +1786,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueInfo;
 
@@ -2465,13 +2447,6 @@ class CombatEventSource
 };
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {
@@ -3027,13 +3002,6 @@ class CombatEventSource
 };
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {

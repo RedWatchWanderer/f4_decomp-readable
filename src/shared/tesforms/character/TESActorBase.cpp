@@ -1,5 +1,10 @@
 // Functions of shared/tesforms/character/TESActorBase in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "AITimeStamp.h"
+#include "BSReadWriteLock.h"
 #include <new>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -311,15 +316,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
@@ -492,13 +489,6 @@ public:
     bool bPredestroyed;
 };
 
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;
-    uint8_t ucFlags;
-};
 
 class IMovementState {
 public:
@@ -544,9 +534,6 @@ struct BSPointerHandleBase {
     uint32_t uiHandle;
 };
 
-struct AITimeStamp {
-    float fTimeStamp;
-};
 
 template <class T, uint32_t N>
 class BSTSmallArrayHeapAllocator {
@@ -570,11 +557,6 @@ public:
     uint32_t uiLock;
 };
 
-class BSReadWriteLock {
-public:
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 class Actor
     : public TESObjectREFR

@@ -853,11 +853,6 @@ void BGSMod::Template::Item::Load(TESFile* apFile)
 namespace ns_BGSMod_Template_Item_Init {
 class TESFile;
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileContainer
 {

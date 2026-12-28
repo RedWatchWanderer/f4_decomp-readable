@@ -1,5 +1,6 @@
 // Functions of bsshader/shaders/BSImagespaceShader in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
 
@@ -34,12 +35,6 @@ struct ShaderList {
     }
 };
 
-class __declspec(novtable) NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint32_t refCount;
-    uint32_t pad0c;
-};
 
 class __declspec(novtable) BSReloadShaderI {
 public:
@@ -116,26 +111,6 @@ public:
 };
 }
 
-// src: RTTI and reference-counted geometry lifetime.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&refCount);
-    }
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 class BSGeometry : public NiRefObject {};
 class BSTriShape : public BSGeometry {};

@@ -1,5 +1,7 @@
 // Functions of game/interface/menus/HUDMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiTransform.h"
 #include "BSTArray.h"
 #include <memory>
 #include <new>
@@ -1483,26 +1485,6 @@ private:
     BSStringPool::Entry* pData;
 };
 
-// src: PDB 1.10.155 (member, DecRefCount, IncRefCount; the destructor in slot 0, DeleteThis in slot 1)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    unsigned int IncRefCount() { return _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-
-    unsigned int DecRefCount()
-    {
-        unsigned int uiCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (uiCount == 0)
-            DeleteThis();
-        return uiCount;
-    }
-
-protected:
-    unsigned int m_uiRefCount;
-};
 
 // src: PDB 1.10.155 (the slots NiObject adds, by their offset)
 // src: PDB 1.10.155 (base)
@@ -1512,14 +1494,6 @@ public:
     uint8_t unknown010[0x18];
 };
 
-// src: PDB 1.10.155 (members)
-class NiTransform
-{
-public:
-    uint8_t unknown000[0x30];
-    NiPoint3 m_Translate;  // 30
-    float m_fScale;        // 3C
-};
 
 class NiCamera;
 

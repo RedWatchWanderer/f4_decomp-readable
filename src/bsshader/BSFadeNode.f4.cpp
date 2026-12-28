@@ -1,5 +1,7 @@
 // Functions of bsshader/BSFadeNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
@@ -153,23 +155,6 @@ struct NiRTTI
     const NiRTTI *m_pkBaseRTTI;
 };
 
-// src: PC_PDB_2019 NiRefObject
-class NiRefObject
-{
-  public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long *>(&m_uiRefCount));
-    }
-    void DecRefCount()
-    {
-        if (!_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)))
-            DeleteThis();
-    }
-    unsigned int m_uiRefCount;
-};
 
 // src: PC_PDB_2019 NiPointer<NiNode>
 template <class T> class NiPointer
@@ -309,16 +294,6 @@ class NiTransform
     NiMatrix3 m_Rotate;
     NiPoint3 m_Translate;
     float m_fScale;
-};
-// src: PC_PDB_2019 NiBound
-class NiBound
-{
-  public:
-    NiPoint3 m_kCenter;
-    union {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
 };
 // src: PC_PDB_2019 NiTFlags<unsigned __int64,NiAVObject>
 template <class T, class Owner> class NiTFlags
@@ -652,19 +627,6 @@ inline MemoryManager& GetMemoryManager() {
     return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        const long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0) DeleteThis();
-    }
-
-    volatile long m_uiRefCount;  // +0x08
-};
 
 template <class T>
 class NiPointer {

@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/character/TESTopic in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSFixedString.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -1116,16 +1117,6 @@ namespace ns_TESTopic_CompareTopics {
 struct TESFile; struct TESForm; struct BGSSaveFormBuffer; struct BGSLoadFormBuffer; struct TBO_InstanceData;
 struct TESObjectREFR; struct BSFixedString; struct FORM; struct FORM_GROUP; struct CHUNK_ID;
 
-struct BaseFormComponent
-{
-    virtual ~BaseFormComponent() {}
-    virtual unsigned int GetFormComponentType() { return 0; }
-    virtual void InitializeDataComponent() {}
-    virtual void ClearDataComponent() {}
-    virtual void InitComponent(TESForm*) {}
-    virtual void CopyComponent(BaseFormComponent*) {}
-    virtual void CopyComponent(BaseFormComponent*, TESForm*) {}
-};
 
 struct TESForm : BaseFormComponent
 {

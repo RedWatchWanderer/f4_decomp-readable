@@ -1,5 +1,6 @@
 // Functions of shared/extradata/ExtraInitActions in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <memory>
 #include "BSTArray.h"
 #include <stdio.h>
@@ -78,15 +79,6 @@ protected:
     static void UpdateInitState(char* apBuffer, uint32_t* apInitFence);
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 class BSAutoReadLock {
 public:

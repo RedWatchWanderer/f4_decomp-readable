@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/character/TESTopicInfo in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <string.h>
@@ -752,15 +753,6 @@ public:
 template <class T, class Allocator>
 unsigned int AddUnique(BSTArray<T, Allocator>& arArray, const T& arItem);
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;    // 00
-    unsigned int uiLock;            // 04
-};
 
 class BSAutoWriteLock
 {

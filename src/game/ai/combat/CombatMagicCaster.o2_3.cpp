@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatMagicCaster in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -7714,11 +7715,6 @@ struct CombatController // src: PDB 1.10.155
     CombatBlackboard* pCombatBlackboard; // src: PDB 1.10.155
 };
 
-struct AITimer // src: PDB 1.10.155
-{
-    float fStartTime;  // src: PDB 1.10.155
-    float fTargetTime; // src: PDB 1.10.155
-};
 
 extern unsigned char MagicStaggerRestrictionTimerKey[]; // MagicStaggerRestrictionTimerKey  // src: PDB 1.10.155
 extern float AITimer_fTimer;           // AITimer::fTimer  // src: PDB 1.10.155

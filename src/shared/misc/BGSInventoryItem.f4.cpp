@@ -1,6 +1,8 @@
 // Functions of shared/misc/BGSInventoryItem in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include <new>
@@ -44,17 +46,6 @@ class TESObjectREFR;
 // src: reasoned name (the handle that stands for no reference, kept by the game as a data object of its own)
 extern BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
 
-// src: PC_PDB_2019 (BSReadWriteLock; 8 bytes)
-// src: modding-community layout (the writing thread, then the lock count)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();   // src: PC_PDB_2019 0x141b10930
-    void UnlockRead();    // src: PC_PDB_2019 0x141b10bf0
-
-    uint32_t uiWriterThread;    // 00
-    uint32_t uiLock;            // 04
-};
 
 // src: reasoned name (holds a read lock on a BSReadWriteLock for its scope)
 class BSAutoReadLock
@@ -70,16 +61,6 @@ public:
     BSReadWriteLock* pLock;     // 00
 };
 
-// src: PC_PDB_2019 (BSExtraData)
-// src: modding-community layout (the next entry of the list, then the type)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;         // 08
-    uint64_t type;              // 10
-};
 
 // src: PC_PDB_2019 (ExtraInstanceData; extra data type 0xba)
 // src: modding-community layout (the base object, then the instance data)
@@ -967,9 +948,6 @@ bool BGSInventoryItem::RemoveStack(Stack* apStackToRemove)
 
 // @f4 0x1401a81b0
 namespace ns_BGSInventoryItem_WriteTextExtra_WriteDataImpl {
-struct BSReadWriteLock {
-    uint8_t unk[8];
-};
 
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockWrite(BSReadWriteLock* lock);
@@ -1058,16 +1036,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
-};
 
 // Holds a read lock for its scope.
 class BSAutoReadLock {
@@ -1669,9 +1637,6 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<BGSInventoryItem::GetE
 
 // @f4 0x1401aa030
 namespace ns_FindExtraFunctor_operator_call {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);

@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/CreationClubMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <string.h>
@@ -4496,14 +4497,6 @@ void CreationClub_FinishClosingCreationClub()
 
 // @f4 0x140b4f630
 namespace ns_CreationClub_ProcessPendingImageLoads {
-struct BSReadWriteLock
-{
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct ImageDownloadRequest
 {
@@ -10233,11 +10226,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AVIMessageBoxCallback@@)
 class IMessageBoxCallback : public BSIntrusiveRefCounted {

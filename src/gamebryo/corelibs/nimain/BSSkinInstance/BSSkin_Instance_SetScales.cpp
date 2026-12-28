@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <xmmintrin.h>
 
 void* __cdecl operator new[](size_t auiSize);
@@ -23,7 +24,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-class NiPoint3 { public: float x, y, z; };
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {

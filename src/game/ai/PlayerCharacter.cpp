@@ -7,6 +7,8 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -4509,10 +4511,6 @@ public:
     }
 };
 
-class NiPoint2 {
-public:
-    float x, y;
-};
 
 class BGSEquipIndex {
     unsigned int index;
@@ -8897,10 +8895,6 @@ void PlayerControls::PlayerCharacter_StopDialogueCamera(bool enable, bool silent
 
 // @f4 0x140ea3990
 namespace ns_PlayerCharacter_StartDialogueCameraOrCenterOnTarget {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 class TESForm : public BaseFormComponent {
@@ -16407,16 +16401,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 extern BSReadWriteLock CrimeGoldMapLock;           // guards the player's crime gold map
 
@@ -25454,21 +25438,7 @@ public:
     float m_pt[4];
 };
 
-// src: PDB 1.10.155 (member)
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
 
-// src: PDB 1.10.155 (members)
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;      // 00
-    NiPoint3 m_Translate;    // 30
-    float m_fScale;          // 3C
-};
 
 // src: PDB 1.10.155 (member)
 class NiAVObject
@@ -27194,9 +27164,6 @@ class PlayerCharacter {
 
 protected:
   void PreloadLinkedAreas() throw();
-};
-struct BSReadWriteLock {
-  unsigned state[2];
 };
 struct LoadedReferenceMap {
   BSReadWriteLock Lock;

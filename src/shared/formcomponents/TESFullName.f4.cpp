@@ -1,5 +1,6 @@
 // Functions of shared/formcomponents/TESFullName in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 
 // @f4 0x1401599b0
 namespace ns_TESFullName_GetFullName_TESForm {
@@ -44,18 +45,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& result, unsigned __int64 data, unsigned int seed);
 }
 
-// src: PC_PDB_2019 (BaseFormComponent)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent* apComponent);
-    virtual void CopyComponent(BaseFormComponent* apComponent, class TESForm* apForm);
-};
 
 // src: PC_PDB_2019 (TESForm, reduced)
 class TESForm : public BaseFormComponent

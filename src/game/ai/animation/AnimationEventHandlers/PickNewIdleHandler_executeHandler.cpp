@@ -1,5 +1,6 @@
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
@@ -217,15 +218,6 @@ namespace TESObjectREFR_Events
 // BSUntypedPointerHandle<21,5>::hNull (src: PDB 1.10.155), read through its placeholder at its use
 extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;
 
-// src: PDB 1.10.155 (struct BSIntrusiveRefCounted: uiRefCount, IncRef, DecRef and QRefCount; the size, 0x4)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef();
-    unsigned int DecRef();
-    unsigned int QRefCount() const;
-
-    unsigned int uiRefCount;   // 00
-};
 
 // src: PDB 1.10.155 (class template IHandlerFunctor: the intrusive base, the virtual destructor and executeHandler;
 // the size, 0x10)

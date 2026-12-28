@@ -1,5 +1,7 @@
 // Functions of shared/speedtree/BSTreeManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -424,11 +426,6 @@ public:
     float z;
 };
 
-// A rotation.  src: PC_PDB_2019 NiMatrix3
-struct NiMatrix3 {
-    float entry[3][4];
-};
-
 // A transform.  src: PC_PDB_2019 NiTransform
 struct NiTransform {
     NiMatrix3 m_Rotate;
@@ -763,10 +760,6 @@ public:
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 class NiCamera {
 public:

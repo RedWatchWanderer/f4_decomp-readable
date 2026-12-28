@@ -1,6 +1,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
@@ -451,17 +452,6 @@ class BaseFormComponent;
 class TESForm;
 
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent() = 0;
-    virtual void ClearDataComponent() = 0;
-    virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-};
 
 class BGSLoadFormBuffer;
 class BGSPreviewTransform;

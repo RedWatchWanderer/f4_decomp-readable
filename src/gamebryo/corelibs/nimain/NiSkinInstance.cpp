@@ -60,27 +60,6 @@ namespace ns_NiSkinInstance_CopyMembers {
 class NiCloningProcess;
 class NiObject;
 
-// The engine's reference-counted base: a private stand-in.
-// src: PDB 1.10.155 (class name, member names)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    uint32_t IncRefCount() { return _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    uint32_t DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-        {
-            DeleteThis();
-        }
-        return newRefCount;
-    }
-
-    uint32_t m_uiRefCount;
-};
 
 // The engine's counted pointer: a private stand-in. It releases its object through its own Release member.
 // src: PDB 1.10.155 (class name, member names, Acquire, Release and their parameter name)
@@ -1667,20 +1646,6 @@ void NiSkinInstance_BuildBoneWorldTranformArray(Owner_NiSkinInstance_BuildBoneWo
 
 // @f4 0x141bceb20
 namespace ns_BSVisit_TraverseScenegraphAVObjects_FindFlattenedBoneReferenceFromWorldPointer {
-class NiRefObject {
-public:
-    virtual ~NiRefObject() throw();
-    virtual void DeleteThis() throw();
-    void IncRefCount() throw() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    unsigned int DecRefCount() throw()
-    {
-        unsigned int uiCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (!uiCount)
-            DeleteThis();
-        return uiCount;
-    }
-    unsigned int m_uiRefCount;
-};
 
 class NiRTTI;
 extern const NiRTTI BSFlattenedBoneTree_ms_RTTI;

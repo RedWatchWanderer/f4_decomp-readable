@@ -1,5 +1,6 @@
 // Functions of game/ai/camera/FirstPersonState in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <math.h>
 #include "Setting.h"
 #include "BSFixedString.h"
@@ -168,11 +169,6 @@ void SittingLook::FirstPersonState_UpdateSittingRotation()
 
 // @f4 0x141244860
 namespace ns_FirstPersonState_GetInitialPitchOffsetMult {
-class NiMatrix3 {
-public:
-    float entry[3][4];
-    bool ToEulerAnglesZXY(float& z, float& x, float& y) const;
-};
 
 class NiAVObject {
 public:

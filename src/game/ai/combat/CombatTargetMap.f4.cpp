@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatTargetMap in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "TESObjectREFR.h"
@@ -512,14 +513,6 @@ bool CombatTargetLocationSearchResult::GetResult(NiPointer<CombatTargetLocation>
 
 // @f4 0x1410954b0
 namespace ns_CombatTargetMap_CanReserveTarget {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
 
 namespace BSCRC32
 {

@@ -1,5 +1,6 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
@@ -155,18 +156,6 @@ template <class TA> struct BSTSmartPointerIntrusiveRefCount;
 template <int IA, int IB> class BSUntypedPointerHandle;
 template <class TA> class SettingT;
 
-// src: PDB 1.10.155 (the destructor, virtual slots 1 to 6 (overload groups in descending slot order), the size, 0x8)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent() = 0;
-    virtual void ClearDataComponent() = 0;
-    virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-};
 
 // src: PDB 1.10.155 (base, the destructor, the constructors, the copy assignment, virtual slots 7 to 73 (overload groups in descending slot order), the overrides declared, parameter names, static members, the size, 0x20, gaps named by their offset)
 class TESForm : public BaseFormComponent

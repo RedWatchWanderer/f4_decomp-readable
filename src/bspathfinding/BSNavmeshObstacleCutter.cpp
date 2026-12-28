@@ -716,9 +716,6 @@ public:
 
 class BSNavmeshTriangleArray : public BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> {};
 
-struct BSIntrusiveRefCounted {
-    long refCount;
-};
 
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:

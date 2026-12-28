@@ -25,13 +25,6 @@ void BSTArrayHeapAllocator_dtor(void* allocator);
 
 extern void* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t writerThread;
-    volatile uint32_t lockValue;
-};
 
 struct BSAutoWriteLock {
     BSReadWriteLock* pLock;
@@ -219,15 +212,6 @@ public:
     }
 };
 
-// A reader-writer lock.  src: PC_PDB_2019 BSReadWriteLock
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // Locks a BSReadWriteLock for reading.  src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSReadLockPolicy>)
 template <class T>

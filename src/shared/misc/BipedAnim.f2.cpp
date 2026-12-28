@@ -1,5 +1,7 @@
 // Functions of shared/misc/BipedAnim in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiBound.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 
@@ -20,26 +22,6 @@ struct NiRTTI {
 
 extern const NiRTTI NiPointLight_ms_RTTI;
 
-// src: RTTI and the reference counting and virtual dispatch used by scene objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long IncRefCount() {
-        return _InterlockedIncrement(&refCount);
-    }
-
-    long DecRefCount() {
-        const long remaining = _InterlockedDecrement(&refCount);
-        if (remaining == 0)
-            DeleteThis();
-        return remaining;
-    }
-
-private:
-    long refCount;
-};
 
 class NiLight;
 
@@ -114,10 +96,6 @@ struct NiTransform {
     float scale;
 };
 
-struct NiBound {
-    NiPoint3 center;
-    float radius;
-};
 
 // src: RTTI and the scene graph culling and transform accessors.
 class NiAVObject : public NiObjectNET {

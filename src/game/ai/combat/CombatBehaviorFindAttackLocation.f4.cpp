@@ -1,6 +1,7 @@
 // Functions of game/ai/combat/CombatBehaviorFindAttackLocation in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -310,13 +311,6 @@ enum COMBAT_STANCE : int;
 // The AI clock the timers are stamped from (a static member of AITimer; not in the shared symbol map).
 extern float AITimer_fTimer;
 
-// src: PC_PDB_2019 AITimer
-class AITimer
-{
-public:
-    float fStartTime;
-    float fTargetTime;
-};
 
 // src: PC_PDB_2019 AITimeStamp
 class AITimeStamp
@@ -671,9 +665,6 @@ struct ActorRef {
 
 template <class T> inline T Min(T a, T b) { return !(a >= b) ? a : b; }
 
-struct AITimer {
-  float fStartTime, fTargetTime;
-};
 extern float AITimer_fTimer;
 class CombatController;
 class CombatAimController : public NiRefObject {
@@ -2041,22 +2032,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFindAttackLocation
 
 // @f4 0x141112230
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindAttackLocation_Exit {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -2124,22 +2099,6 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAttackLocation>::Exit(Co
 
 // @f4 0x1411122d0
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorFindLateralAttackLocation {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -2357,23 +2316,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 
 class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>
@@ -2539,23 +2481,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 
 class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>

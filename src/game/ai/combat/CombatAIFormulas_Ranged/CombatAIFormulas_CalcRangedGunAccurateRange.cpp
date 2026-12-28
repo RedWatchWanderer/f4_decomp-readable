@@ -3,6 +3,8 @@
 // BGSObjectInstance); TESForm from the shared TESForm.h; settings from the shared Setting.h and the shared map;
 // callee names from the PC_PDB_2019 symbols.
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "BSIntrusiveRefCounted.h"
 #include <float.h>
 #include "TESForm.h"
 #include "Setting.h"
@@ -42,11 +44,6 @@ public:
     TBO_InstanceData* pPtr;   // 0x0
 };
 
-// src: PC_PDB_2019 BSIntrusiveRefCounted (size 0x4)
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;   // 0x0
-};
 
 // src: PC_PDB_2019 TBO_InstanceData (size 0x10, vtable, BSIntrusiveRefCounted at 0x8)
 class TBO_InstanceData : public BSIntrusiveRefCounted {
@@ -163,10 +160,6 @@ class BGSBlockBashData : public BaseFormComponent {
 public:
     BGSImpactDataSet* pBlockBashImpactDataSet;   // 0x8
     BGSMaterialType* pAltBlockMaterialType;   // 0x10
-};
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:

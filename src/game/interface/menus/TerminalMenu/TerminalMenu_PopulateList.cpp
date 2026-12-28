@@ -1,3 +1,4 @@
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include "TESObjectREFR.h"
 #include "BSReadWriteLock.h"
@@ -101,10 +102,6 @@ public:
     void PopulateList();
 };
 
-class BSExtraData {
-public:
-    unsigned char extraData[0x18];
-};
 
 class BaseExtraList {
 public:

@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/world/TESWeather in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
@@ -851,21 +852,6 @@ namespace BSGraphics
 struct Texture;
 }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 class NiTexture : public NiRefObject
 {

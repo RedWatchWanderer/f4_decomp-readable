@@ -1,5 +1,6 @@
 // Functions of shared/animation/BGSSynchronizedAnimationManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
@@ -176,15 +177,6 @@ struct SubgraphIdentifier {
   }
 };
 
-class __declspec(align(16)) NiMatrix3 {
-public:
-  __m128 rows[3];
-  NiMatrix3(const NiMatrix3 &o) {
-    rows[0] = o.rows[0];
-    rows[1] = o.rows[1];
-    rows[2] = o.rows[2];
-  }
-};
 struct NiTransform;
 extern const NiTransform NiTransform_IDENTITY;
 struct NiTransform {

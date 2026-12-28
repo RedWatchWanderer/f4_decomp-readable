@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/character/BGSSceneActionPackage in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
@@ -777,10 +778,6 @@ void BGSSceneActionPackage::UpdateAction(BGSScene* apParentScene)
 
 // @f4 0x14059c2d0
 namespace ns_BGSSceneActionPackage_IsPackageActive {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 class TESForm : public BaseFormComponent {

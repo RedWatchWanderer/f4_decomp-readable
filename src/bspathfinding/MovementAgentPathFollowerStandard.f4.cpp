@@ -1,5 +1,6 @@
 // Functions of bspathfinding/MovementAgentPathFollowerStandard in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
@@ -48,13 +49,6 @@ extern float real_7f7fffff;
 extern float fShortPathRadiusMult_uValue_str;
 extern uint32_t uiMaxFailedUpdatesWaitingForPath_uValue_str;
 
-class BSReadWriteLock {
-public:
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 class BSAutoWriteLock {
 public:
@@ -517,17 +511,6 @@ inline MemoryManager& MemoryManager::Instance()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 0x141b109b0
-    void LockForWrite();
-    // src: PC_PDB_2019 0x141b10c00
-    void UnlockWrite();
-
-    uint32_t threadID;
-    long lockCount;
-};
 
 // Holds a write lock for its lifetime.  src: PC_PDB_2019 (class name)
 class BSAutoWriteLock {
@@ -764,16 +747,6 @@ struct BSTSmartPointerIntrusiveRefCount
 {
 };
 
-// src: PC_PDB_2019 0x141b10930, 0x141b10bf0; src: PDB 1.10.155 (its members)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (the read-lock policy, its two static members)
 template <class T>
@@ -1024,14 +997,6 @@ bool MovementAgentPathFollowerStandard::GetCurrentGoalAndRadius(NiPoint3& arRetG
 
 // @f4 0x142505e40
 namespace ns_MovementAgentPathFollowerStandard_HasCurrentGoalAngle {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -1189,10 +1154,6 @@ void BSPathingSolution_ComputeApproxLocationForDistance(const void*, float, floa
 bool BSPathingSolution_FindTangentOnPath(const void*, float, void*);
 }
 
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    volatile uint32_t lock;
-};
 
 struct BSAutoReadLock {
     BSReadWriteLock* lock;
@@ -1251,16 +1212,6 @@ bool LocalFn(const PathingOwner* self, float afTime, void* arPos, void* arTan) {
 namespace ns_MovementAgentPathFollowerStandard_FindPointOnPath_2 {
 class BSPathingRequest;
 
-// src: PC_PDB_2019 0x141b10930, 0x141b10bf0
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -1471,15 +1422,6 @@ public:
                                         NiPoint3A& closestPoint, NiPoint3A& direction) const = 0;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

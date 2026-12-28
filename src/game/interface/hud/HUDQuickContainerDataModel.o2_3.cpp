@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
@@ -137,15 +138,6 @@ public:
     uint8_t unknown000[0x58];
 };
 
-// src: PDB 1.10.155 (interface, HasKeyword at slot 1; CollectAllKeywords at slot 2): a private stand-in because the
-// shared header leaves these slots unresolved
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const class BGSKeyword*, const TBO_InstanceData*) const = 0;
-    virtual void CollectAllKeywords(BSScrapArray<class BGSKeyword const*>&, const TBO_InstanceData*) const = 0;
-};
 
 // src: PDB 1.10.155 (bases, members, virtual slots 74 to 197 and the methods the code calls): a private stand-in
 // because the shared header emits no virtual list for this class

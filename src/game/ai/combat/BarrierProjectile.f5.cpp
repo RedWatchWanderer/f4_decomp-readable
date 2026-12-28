@@ -1,6 +1,7 @@
 // Functions of game/ai/combat/BarrierProjectile in the original source (src: PDB 1.10.155).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
@@ -74,13 +75,6 @@ public:
 	char m_kPad10[0x18];    // 10
 };
 
-// src: reasoned (rotation matrix, translation, scale)
-struct NiTransform
-{
-	char m_Rotate[0x30];    // 00
-	NiPoint3 m_Translate;   // 30
-	float m_fScale;         // 3C
-};
 
 // src: reasoned (Gamebryo intrusive smart pointer NiPointer<T>)
 template <class T>

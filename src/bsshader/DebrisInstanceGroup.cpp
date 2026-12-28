@@ -2552,24 +2552,6 @@ void NiPointerNVFlex_DebrisInstanceNodeArray::MoveItems(uint32_t destIndex, uint
 
 // @f4 0x142838e10
 namespace ns_BSTArray_RemoveFast_NVFlex {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

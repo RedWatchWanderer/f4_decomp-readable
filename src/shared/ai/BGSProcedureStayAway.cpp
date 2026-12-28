@@ -1,5 +1,7 @@
 // Functions of shared/ai/BGSProcedureStayAway in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimeStamp.h"
+#include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <new>
@@ -534,13 +536,6 @@ class PathingRequest : public BSPathingRequest
 {
 };
 
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -838,13 +833,13 @@ public:
     Entry* Find(const Key& key) const
     {
         uint32_t hash;
-        BSCRC32::GenerateCRC(hash, (uint64_t)key.m_data, 0);
+        BSCRC32::GenerateCRC(hash, (uint64_t)key.pData, 0);
         Entry* result = 0;
         if (m_entries) {
             Entry* entry = &m_entries[hash & (m_capacity - 1)];
             if (entry && entry->next) {
                 do {
-                    if (entry->key.m_data == key.m_data) {
+                    if (entry->key.pData == key.pData) {
                         result = entry;
                         break;
                     }
@@ -945,13 +940,6 @@ struct PathingStreamLoadGame
     BGSLoadGameBuffer* m_buffer;    // 08
 };
 
-// src: PC_PDB_2019 (AITimeStamp)
-struct AITimeStamp
-{
-    void LoadGame(BGSLoadGameBuffer* buffer);
-
-    float m_time;
-};
 
 // src: PC_PDB_2019 (IProcedureTreeExecState)
 class IProcedureTreeExecState

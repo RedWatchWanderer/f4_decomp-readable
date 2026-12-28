@@ -4664,10 +4664,6 @@ extern int BSScript_TypeInfo_GetRawType(void* self);
 extern void** BSScript_Variable_AsObjectReference(void* self);
 extern void* BSScript_Object_GetHandle(void* self);
 
-#if defined(__clang__) && defined(_WIN32)
-// Preserve the unit manifest name while returning the full pointer.
-void* BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSTESObjectREFRBindings(void* self) __asm__("?BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSTESObjectREFRBindings@ns_BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSTESObjectREFRBindings@@YAHPEAX@Z");
-#endif
 void* BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSTESObjectREFRBindings(void* self)
 {
     bool ok = BSScript_TypeInfo_GetRawType(self) == 1;

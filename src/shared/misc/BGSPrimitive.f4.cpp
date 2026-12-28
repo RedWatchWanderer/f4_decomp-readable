@@ -1,5 +1,6 @@
 // Functions of shared/misc/BGSPrimitive in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "Setting.h"
 #include <new>
 #include "MemoryManager.h"
@@ -241,11 +242,6 @@ public:
     float x, y, z, w;
 };
 
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
 
 class NiPlane
 {
@@ -266,23 +262,6 @@ public:
 extern const NiPoint3 NiPoint3_ZERO;  // all-zero point (zero-filled data)
 extern const NiMatrix3 NiMatrix3_IDENTITY; // identity rotation (data holds the identity rows)
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();  // name is a guess
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&uiRefCount);
-        if (lCount == 0)
-            DeleteSelf();
-        return lCount;
-    }
-
-    long uiRefCount;
-};
 
 template<class T>
 class NiPointer

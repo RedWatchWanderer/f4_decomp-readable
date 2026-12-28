@@ -1,5 +1,6 @@
 // Functions of bspathfinding/MovementAgentActorState in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
@@ -386,11 +387,6 @@ void MovementAgentActorState_SetFaceTarget(Self* object, void* context)
 namespace ns_MovementAgentActorState_QFaceTarget {
 class MovementAgentActorState;
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead

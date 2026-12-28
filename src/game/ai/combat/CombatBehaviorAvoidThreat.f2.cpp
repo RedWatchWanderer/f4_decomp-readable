@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorAvoidThreat in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -283,12 +284,6 @@ class CombatState;
 class CombatInventory;
 class CombatBehaviorController;
 class TESCombatStyle;
-class AITimer
-{
-public:
-    float fStartTime;
-    float fTargetTime;
-};
 
 // src: PC_PDB_2019 CombatController  (game/ai/combat/combatcontroller.h)
 class CombatController
@@ -560,31 +555,6 @@ namespace ns_CombatBehaviorDodgeThreat_Update {
 // out, and gives up as soon as the wait is over, the threat is gone, or the threat has stopped
 // moving towards the actor.
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    __forceinline void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    __forceinline unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if (uiCount == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // The reference counted object behind a pointer handle: the low bits of the count are the count,
 // the rest belongs to the handle manager.

@@ -1,5 +1,6 @@
 // Functions of shared/animation/DynamicIdleDataSingleton in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
@@ -2519,9 +2520,6 @@ UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* U
 
 // @f4 0x14003a5e0
 namespace ns_DynamicIdleDataSingletonHelper_GetWildcardFilePath {
-class BSReadWriteLock {
-  unsigned state, writer;
-};
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *self);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *self);
 extern void BSCRC32_GenerateCRC_2(unsigned &aiCRC, unsigned auiData,

@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/character/TESRace in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -18,7 +19,6 @@ class TESDescription : public BaseFormComponent { public: char descriptionData[1
 class TESSpellList { public: virtual ~TESSpellList(); void* spellData; };
 class BGSSkinForm : public BaseFormComponent { public: void* pSkin; };
 class BGSBipedObjectForm { public: virtual ~BGSBipedObjectForm(); unsigned bipedObjectSlots; };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase() {} };
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:
     virtual ~BGSKeywordForm();

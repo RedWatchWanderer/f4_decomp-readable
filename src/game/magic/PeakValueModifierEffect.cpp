@@ -1,5 +1,6 @@
 // Functions of game/magic/PeakValueModifierEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <typeinfo>
@@ -982,11 +983,6 @@ public:
     ReferenceEffect* hitEffect;
 };
 
-struct BSSoundHandle {
-    uint32_t soundID;
-    bool assumeSuccess;
-    uint32_t state;
-};
 
 // src: PC_PDB_2019 0x140c4eb80 for QEffectSetting, modding-community layout.
 class ActiveEffect {

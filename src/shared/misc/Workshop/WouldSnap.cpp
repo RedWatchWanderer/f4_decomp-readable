@@ -1,5 +1,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "NiMatrix3.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -47,7 +49,6 @@ class ExtraDataList;
 // src: PC_PDB_2019 vtable bases of TESObjectREFR
 class BSHandleRefObject : public NiRefObject {};
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
@@ -207,14 +208,6 @@ public:
     bhkWorld* GetbhkWorld() const;
 };
 
-// src: PC_PDB_2019 (NiMatrix3: three rows of four floats)
-class NiMatrix3
-{
-public:
-    void FromEulerAnglesZXY(float afZ, float afX, float afY);
-
-    float m_pEntry[3][4];
-};
 
 class NiExtraData;
 

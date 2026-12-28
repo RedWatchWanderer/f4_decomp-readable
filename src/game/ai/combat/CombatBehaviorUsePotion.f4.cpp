@@ -1,5 +1,8 @@
 // Functions of game/ai/combat/CombatBehaviorUsePotion in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "AITimer.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -123,11 +126,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apInstanceData) const = 0;
 };
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 // Virtual slots this function does not call are placeholders that only keep the vtable layout.
 class TESForm : public BaseFormComponent
@@ -416,14 +414,6 @@ public:
     bool bPredestroyed;                          // +10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
 class ActorState
 {
@@ -731,13 +721,6 @@ class CombatEventSource
 };
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {

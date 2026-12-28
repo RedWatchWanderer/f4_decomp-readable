@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include <math.h>
 #include "BSTArray.h"
@@ -45,15 +46,6 @@ public:
     float w;
 };
 
-// src: PC_PDB_2019 (NiMatrix3, 48 bytes: three padded rows)
-class NiMatrix3
-{
-public:
-    // Makes the rotation by the angle about the axis.
-    void MakeRotation(float afAngle, float afX, float afY, float afZ);
-
-    NiPoint4 m_pEntry[3];
-};
 
 namespace BSRandom
 {
@@ -118,12 +110,6 @@ Quaternion RandomQRotation() {
 namespace ns_ArrayPartitionRecursive_NVFlex {
 // src: PC_PDB_2019 0x14027d1e0
 
-class NiPoint3 {
-public:
-	float x;
-	float y;
-	float z;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -179,13 +165,6 @@ template unsigned int ArrayPartitionRecursive<NiPoint3, NVFlex::ArrayQuickSortFu
 namespace ns_BSTScatterTableKernel_GetAt_NiPoint3_BSTScatterTableHeapAllocator {
 // src: PC_PDB_2019 0x14027d5e0
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy

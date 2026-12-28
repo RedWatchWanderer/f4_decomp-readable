@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/MainMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
 
@@ -93,19 +94,6 @@ struct BSSystemUtility {
     bool UserEngaged;
 };
 
-struct NiRefObject {
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-
-    uint32_t DecRefCount()
-    {
-        uint32_t newRefCount = static_cast<uint32_t>(_InterlockedDecrement(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-        return newRefCount;
-    }
-};
 
 struct NiTexture : NiRefObject {};
 

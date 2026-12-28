@@ -1,3 +1,4 @@
+#include "BSSoundHandle.h"
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "Actor.h"
@@ -106,9 +107,6 @@ public:
 class TESFormUIData : public IUIMessageData {
 public:
   TESForm *form;
-};
-class BSSoundHandle {
-  unsigned id, state;
 };
 // The keyword query is the second virtual on the keyword base.
 class KeywordSource {

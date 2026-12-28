@@ -1,5 +1,6 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSExtraData.h"
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
@@ -17,6 +18,7 @@
 
 // @f4 0x140d76000
 namespace ns_Actor_InitHavok {
+class Actor;
 extern __declspec(thread) unsigned int etMemContextS;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
@@ -2386,13 +2388,6 @@ private:
     char referenceData[0x108];
 };
 
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-private:
-    char magicTargetData[0x10];
-};
 
 class ActorState {
 public:

@@ -1,5 +1,8 @@
 // Functions of bsshader/BSLight in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -108,13 +111,6 @@ class FadeNodeListT : public NiTListBase<NiTPointerAllocator<unsigned __int64>, 
 {
 };
 
-// src: PC_PDB_2019 (NiBound)
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;   // 0x0
-    float m_fRadius;   // 0xc
-};
 
 class BSLight;
 
@@ -182,14 +178,6 @@ void BSLight::AddFadeNode(BSFadeNode* apFadeNode)
 
 // @f4 0x14285b9c0
 namespace ns_BSLight_RemoveAllObjects {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    uint32_t GetRefCount() const { return uiRefCount; }
-
-    uint32_t uiRefCount;  // +0x08
-};
 
 template <class T>
 class NiPointer {
@@ -477,22 +465,6 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 class NiLight;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf(); // inferred name
-    long uiRefCount;
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long count = _InterlockedDecrement(&uiRefCount);
-        if (!count)
-            DeleteSelf();
-        return count;
-    }
-};
 
 template<class T>
 class NiPointer
@@ -528,9 +500,6 @@ public:
 };
 
 struct NiPoint4 { float x, y, z, w; };
-struct NiMatrix3 { NiPoint4 m_pEntry[3]; }; // matrix rows
-struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
-struct NiBound { NiPoint3 center; float radius; };
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {};
 namespace DirectX {
 struct __declspec(align(16)) XMFLOAT4X4A { float m[4][4]; }; // projection matrix

@@ -1,5 +1,6 @@
 // Functions of shared/extradata/ExtraDataList in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
@@ -6310,15 +6311,6 @@ void MagicCaster_ClearMagicNode()
 
 // @f4 0x1400b24b0
 namespace ns_ExtraActivateText_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class ExtraActivateText : public BSExtraData
 {

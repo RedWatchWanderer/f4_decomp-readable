@@ -3,6 +3,10 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiBound.h"
+#include "NiPoint2.h"
 #include "NiRefObject.h"
 #include <stddef.h>
 #include <string.h>
@@ -2888,9 +2892,6 @@ public:
     NiExtraDataContainer* pExtra;
 };
 
-struct NiPoint2 {
-    float x, y;
-};
 
 struct NiPoint4 {
     float x, y, z, w;
@@ -2913,11 +2914,6 @@ public:
     float m_fScale;
 };
 
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiAVObject : public NiObjectNET {
 public:
@@ -3027,10 +3023,6 @@ class NiTexture;
 class BSTextureSet;
 class BSShaderProperty;
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 class BSShaderMaterial : public BSIntrusiveRefCounted {
 public:
@@ -3144,16 +3136,6 @@ namespace BSResource {
 struct ID;
 }
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-    virtual void CopyComponent(BaseFormComponent*);
-};
 
 class TESForm : public BaseFormComponent {
 public:
@@ -3349,10 +3331,6 @@ public:
     BSSimpleList<TESPackage*> AIPackList;
 };
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BGSDestructibleObjectForm : public BaseFormComponent {
 public:
@@ -3364,10 +3342,6 @@ public:
     TESObjectARMO* pFormSkin;
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:
@@ -3965,21 +3939,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer {

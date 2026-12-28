@@ -3,6 +3,9 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "BSExtraData.h"
+#include "NiBound.h"
 #include "TESForm.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
@@ -698,10 +701,6 @@ namespace ns_TESObjectREFR_HasQuestObject {
 
 
 // Private stand-ins until include/ has the types; members after CommonLibF4 TESObjectREFRs.h and BSLock.h.
-struct BSReadWriteLock
-{
-    uint8_t unknown000[0x8];
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);  // BSReadWriteLock::lock_read (src: CommonLibF4 BSLock.h, id 1573164)
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);  // BSReadWriteLock::UnlockRead (src: F4SE 0.6.23 GameTypes.h)
@@ -821,16 +820,6 @@ enum EXTRA_DATA_TYPE {
     EXTRA_ALIAS_INSTANCE_ARRAY = 0x88   // src: reasoned (the extra this function looks for: an aliased object)
 };
 
-// BSReadWriteLock.h layout, plus its members (Q5 debt: flag-only; the PDB marks uiLock volatile, the shared header leaves it out)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;   // 0x4
-};
 
 class BSAutoReadLock   // src: reasoned (scoped read lock: LockForRead in the constructor, null-tested UnlockRead at the end)
 {
@@ -1801,15 +1790,6 @@ public:
     virtual BGSKeywordForm* GetKeywordData() const;     // 08
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 class BSAutoReadLock
 {
@@ -2484,16 +2464,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -2651,16 +2621,6 @@ namespace ns_TESObjectREFR_RemoveAllOutfitItems {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -2936,11 +2896,6 @@ public:
   }
 };
 
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-};
 struct BSAutoReadLock {
   BSReadWriteLock *pLock;
   BSAutoReadLock(BSReadWriteLock *apLock) : pLock(apLock) { pLock->LockForRead(); }
@@ -3099,15 +3054,6 @@ namespace BSContainer
     };
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -4100,17 +4046,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-// src: PC_PDB_2019 ActorValueOwner
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 // src: PC_PDB_2019 ActorValueEvents
 namespace ActorValueEvents {
@@ -4371,16 +4307,6 @@ public:
     const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size); }
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -4548,16 +4474,6 @@ public:
     const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size); }
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -4720,16 +4636,6 @@ public:
     iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(data) + size); }
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -4889,11 +4795,6 @@ public:
   Stack *spStackData;
   template <class F> BSContainer::ForEachResult ForEachStack(const F &) const;
   static BGSInventoryItem &GetScratchItem();
-};
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
 };
 class InventoryReadGuard {
   BSReadWriteLock *lock;
@@ -5124,15 +5025,6 @@ public:
     void* TESForm_GetFormComponent_2(unsigned int auiType);   // TESForm::GetFormComponent (PC_PDB_2019 callee name)
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x00
-    unsigned int uiLock;           // 0x04
-};
 
 class BSAutoReadLock
 {
@@ -5483,11 +5375,6 @@ public:
   template <class F> BSContainer::ForEachResult ForEachStack(const F &) const;
   static BGSInventoryItem &GetScratchItem();
 };
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-};
 class InventoryReadGuard {
   BSReadWriteLock *lock;
 
@@ -5728,15 +5615,6 @@ public:
     void* TESForm_GetFormComponent_2(unsigned int auiType);   // TESForm::GetFormComponent (PC_PDB_2019 callee name)
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x00
-    unsigned int uiLock;           // 0x04
-};
 
 class BSAutoReadLock
 {
@@ -6009,16 +5887,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: reasoned (BSAutoReadLock)
 class BSAutoReadLock
@@ -6252,10 +6120,6 @@ unsigned int TESObjectREFR::GetKeywordItemCount(const BGSKeyword* apKeyword, ENU
 
 // @f4 0x140400370
 namespace ns_TESObjectREFR_GetComponentItemCount {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -6389,10 +6253,6 @@ float Entity::Compute(void* key)
 
 // @f4 0x1404006e0
 namespace ns_TESObjectREFR_GetBaseActorValue {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -6459,10 +6319,6 @@ float LocalFn(Obj4006e0* self, Arg4006e0* arg) {
 
 // @f4 0x140400aa0
 namespace ns_TESObjectREFR_GetModifier {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockValue;
-};
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 
@@ -6527,13 +6383,6 @@ float ValueOwner::TESObjectREFR_GetModifier(int32_t index, ValueKey* key) {
 
 // @f4 0x140401550
 namespace ns_TESObjectREFR_UsesStaticVisibility {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 // src: PC_PDB_2019 (BSAutoReadAndWriteLockPolicy: the read side)
 template <class T>
@@ -7176,16 +7025,6 @@ public:
     unsigned char* pFlags;            // 10
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock, reduced)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;      // 00
-    unsigned int uiLockCount;         // 04
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -7494,10 +7333,6 @@ class NiAVObject;
 class TESObjectREFR;
 class NiNode;
 class NiCollisionObject;
-struct NiBound {
-  NiPoint3 center;
-  float radius;
-};
 template <class T> struct NiTFlags {
   T bits;
   bool IsSet(unsigned bit) const { return ((bits >> bit) & 1) != 0; }
@@ -7628,15 +7463,6 @@ inline MemoryManager& GetMemoryManager() {
     return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 class BSAutoReadLock {
 public:
     explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
@@ -7831,7 +7657,6 @@ class NiObjectNET : public NiObject {
 };
 
 struct NiTransform { float rotation[3][4]; NiPoint3 translate; float scale; };
-struct NiBound { NiPoint3 center; float radius; };
 
 class NiAVObject : public NiObjectNET {
     NiNode* parent;
@@ -7871,7 +7696,6 @@ public:
     static void AddObject(bhkNPCollisionObject* object, bhkWorldNS::ObjectRecData& data);
 };
 
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 enum ENUM_FORM_ID { kLIGH = 0x22 };
 
@@ -8087,9 +7911,6 @@ public:
     float z;
 };
 
-class NiMatrix3 {
-    float entry[3][4];
-};
 
 class NiTransform {
 public:
@@ -8462,9 +8283,6 @@ void TESObjectREFR::InitHavok() {
 
 // @f4 0x140402cb0
 namespace ns_TESObjectREFR_InitModHavok {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -8542,15 +8360,6 @@ public:
     iterator end() { return iterator(size == 0 ? 0 : (T*)data + size); }
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
 
 class BSAutoReadLock
 {
@@ -10145,10 +9954,6 @@ void TESObjectREFR::AttachAmmo(TESAmmo *apAmmo, BGSEquipIndex aEquipIndex) {
 
 // @f4 0x14040bb30
 namespace ns_TESObjectREFR_GetActivateText {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -10394,10 +10199,6 @@ class TESObjectREFR;
 class TBO_InstanceData;
 struct REF_ACTIVATE_DATA;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class IKeywordFormBase {
 public:
@@ -11045,13 +10846,6 @@ typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREF
 typedef BSSimpleList<ObjectRefHandle> ObjectRefHandleList;
 extern void BSSimpleList_RemoveAll(ObjectRefHandleList *self, void *apDeallocateFn, void *apArg); // BSSimpleList::RemoveAll
 
-class BSReadWriteLock {
-  public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T &lock) { lock.LockForRead(); }
     static void Unlock(T &lock) { lock.UnlockRead(); }
@@ -11908,10 +11702,6 @@ private:
     TESWorldSpace* pWorldSpace;
 };
 
-class BSExtraData {
-protected:
-    char extraDataHeader[0x18];
-};
 
 class ExtraStartingPosition : public BSExtraData {
 public:
@@ -11926,14 +11716,6 @@ private:
     char extraListFields[0x18];
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    unsigned int state[2];
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -12289,17 +12071,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -12955,16 +12727,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-    uint32_t uiThreadID;
-    volatile uint32_t uiLockCount;
-};
 
 class BSAutoReadLock {
 public:
@@ -13236,15 +12998,6 @@ uint32_t ApplyVisitor::TESObjectREFR_lambda_e407fc68_operator_call() {
 
 // @f4 0x14041b680
 namespace ns_BGSInventoryList_ForEach_lambda_30569f16 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLockValue;
-};
 
 class BSAutoReadLock
 {
@@ -13923,15 +13676,6 @@ namespace BSContainer
     enum ForEachResult { kStop, kContinue };
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLockValue;
-};
 
 class BSAutoReadLock
 {
@@ -14455,13 +14199,11 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(const Unknown_Vi
 // @f4 0x140421290
 namespace ns_ExtraDataList_ForEachLinkedRef_lambda_9109c88b {
 // src: PC_PDB_2019 0x140421290
-class BSReadWriteLock { public: void LockForRead(); void UnlockRead(); };
 struct ReadGuard {
     BSReadWriteLock* lock;
     explicit ReadGuard(BSReadWriteLock& l) : lock(&l) { l.LockForRead(); }
     ~ReadGuard() { if (lock) lock->UnlockRead(); }
 };
-class BSExtraData { public: char recordState[24]; };
 class BaseExtraList { public: char listState[24]; BSExtraData* GetExtraData(unsigned char) const; };
 class LinkedRefs : public BSExtraData { public: char refs; };
 struct Callback;
@@ -15211,15 +14953,6 @@ NiExtraData* NiExtraDataContainer::GetOrCreate(const BSFixedString& arKey)
 
 // @f4 0x140421e40
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_be24b7a4 {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t threadID;      // 00
-    volatile int32_t lockCount; // 04
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -15287,15 +15020,6 @@ Entry* Map::NiExtraDataContainer_GetOrCreate_lambda_be24b7a4(const void* key)
 
 // @f4 0x1404244d0
 namespace ns_BGSInventoryList_UnequipAll_CompletelyRemoveWornFunctor {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLockValue;
-};
 
 class BSAutoReadLock
 {
@@ -15405,16 +15129,6 @@ namespace BSContainer
 
 class TESBoundObject;
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock

@@ -1,6 +1,7 @@
 // Functions of game/script/bindings/BGSBGSLocationBindings in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <utility>
@@ -921,16 +922,6 @@ public:
     unsigned char unknown058[0xe8];
 };
 
-// src: PDB 1.10.155 (the destructor, the constructors, the copy assignment, members at their offsets, the size, 0x4)
-struct BSIntrusiveRefCounted
-{
-    BSIntrusiveRefCounted(const BSIntrusiveRefCounted&);
-    BSIntrusiveRefCounted();
-    ~BSIntrusiveRefCounted();
-    BSIntrusiveRefCounted& operator=(const BSIntrusiveRefCounted&);
-
-    unsigned int uiRefCount;
-};
 
 struct BSTObjectArenaScrapAlloc;
 namespace BSContainer
@@ -3302,9 +3293,6 @@ template NativeFunction2<BGSLocation, bool, BGSLocation*, BGSKeyword*>::NativeFu
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_BGSLocationRefType_0 {
 // src: PC_PDB_2019 0x1413ad430
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -3754,9 +3742,6 @@ template bool NativeFunction1<BGSLocation, unsigned int, BGSLocationRefType *>::
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_BGSKeyword {
 // src: PC_PDB_2019 0x1413ad4f0
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -4206,9 +4191,6 @@ template bool NativeFunction1<BGSLocation, float, BGSKeyword *>::StubHandler<flo
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_ArrayWrapper {
 // src: PC_PDB_2019 0x1413ad5c0
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

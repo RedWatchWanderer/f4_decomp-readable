@@ -1,6 +1,10 @@
 // Functions of game/ai/combat/GrenadeProjectile in the original source (src: PDB 1.10.155).
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiMatrix3.h"
+#include "NiTransform.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 #include "Setting.h"
@@ -36,14 +40,6 @@ struct Event;
 class IAnimationGraphManagerHolder {
 public:
   virtual ~IAnimationGraphManagerHolder();
-};
-class IKeywordFormBase {
-public:
-  virtual ~IKeywordFormBase();
-};
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner();
 };
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -566,19 +562,7 @@ public:
     float w;
 };
 
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;      // +00
-    NiPoint3 m_Translate;    // +30
-    float m_fScale;          // +3C
-};
 
 class NiAVObject;
 
@@ -630,17 +614,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;

@@ -1,6 +1,8 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
 
@@ -246,16 +248,6 @@ private:
     uint8_t unknown01B[0x5];
 };
 
-// src: PDB 1.10.155 (members, virtual slots 0 and 1)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-protected:
-    unsigned int m_uiRefCount;
-};
 
 // src: PDB 1.10.155 (base)
 class BSHandleRefObject : public NiRefObject
@@ -395,15 +387,6 @@ private:
     uint8_t unknown030[0xE0];
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-private:
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (the virtual destructor)
 class IMovementState

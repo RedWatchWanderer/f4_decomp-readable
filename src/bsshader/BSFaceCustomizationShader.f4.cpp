@@ -1,31 +1,10 @@
 // Functions of bsshader/BSFaceCustomizationShader in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 
 // @f4 0x1428839a0
 namespace ns_BSFaceCustomizationShader_ctor {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        CheckDelete(lCount);
-    }
-
-    void CheckDelete(const long& lCount)
-    {
-        if (lCount == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer

@@ -1177,7 +1177,6 @@ public:
     float m_fZ;
 };
 
-// src: REASONED, scene object prefix through the world transform at 0x70.
 hkQsTransformf& NI2HKNS(hkQsTransformf& hkTransform, const NiTransform& niTransform);
 
 // src: PC_PDB_2019 (BoneMap is a BSTArray of intrusive pointers).
@@ -5077,23 +5076,6 @@ bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t c
 // src: PC_PDB_2019 0x141b11070 (BSTArrayHeapAllocator::Reallocate; the shared header does not declare it yet)
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -6165,7 +6147,6 @@ public:
     hkVector4f col[4];
     void set(const hkQsTransformf& t);
 };
-class NiTransform { public: float data[13]; };
 
 hkQsTransformf& NI2HKNS(hkQsTransformf& out, const NiTransform& in);
 namespace __hkMatrix4UtilAlgo { hkResult invert(hkMatrix4f& m, const hkSimdFloat32& tol); }

@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include <math.h>
 #include <string.h>
 #include "NiObject.h"
@@ -183,11 +184,6 @@ bool BSOcclusionPlane::WithinFrustumDistFirst(const NiFrustumPlanes &aPlanes, co
 
 // @f4 0x141ccacc0
 namespace ns_BSOcclusionPlane_TestIntersection {
-class NiBound {
-public:
-  NiPoint3 m_kCenter;
-  float m_fRadius;
-};
 
 class NiMatrix3 {
 public:
@@ -237,11 +233,6 @@ bool BSOcclusionPlane::TestIntersection(const NiBound &aBound) {
 
 // @f4 0x141ccae00
 namespace ns_BSOcclusionPlane_ViewerOnCorrectSide {
-class NiPoint2
-{
-public:
-    float x, y;
-};
 
 class NiPoint4
 {

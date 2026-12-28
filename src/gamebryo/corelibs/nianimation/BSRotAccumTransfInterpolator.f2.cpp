@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator in the original source (src: PDB 1.10.155).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -29,11 +30,6 @@ public:
     float x, y, z, w;
 };
 
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
 
 class NiTransform
 {

@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/world/TESWeather in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include <stdint.h>
@@ -580,15 +581,6 @@ struct WeatherFog {
 };
 
 struct TESForm;
-struct BaseFormComponent {
-    virtual ~BaseFormComponent();
-    virtual unsigned GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-};
 
 struct TESForm : BaseFormComponent {
     virtual void InitializeData();

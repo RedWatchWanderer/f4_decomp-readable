@@ -1,5 +1,7 @@
 // Functions of game/ai/ActorValueStorage in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -13,10 +15,6 @@ struct TESFileContainer {
     TESFile** files;
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent {
 public:
@@ -27,11 +25,6 @@ public:
 
 class ActorValueInfo : public TESForm {};
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy {

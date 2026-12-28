@@ -1660,11 +1660,6 @@ public:
     uint64_t unk10;  // 10
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {

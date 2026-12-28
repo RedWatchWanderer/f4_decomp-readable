@@ -384,14 +384,6 @@ void GetOrientedBoxCorners(const BSMultiBoundOBB &box, BoxCorner *corners) {
 
 // @f4 0x141cad5c0
 namespace ns_BSMultiBoundOBB_WithinFrustum {
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    float Dot(const NiPoint3& point) const {
-        return x * point.x + y * point.y + z * point.z;
-    }
-};
 
 class NiPlane {
 public:
@@ -466,14 +458,6 @@ bool BSMultiBoundOBB::WithinFrustum(const NiFrustumPlanes& frustum) const {
 
 // @f4 0x141cad790
 namespace ns_BSMultiBoundOBB_IntersectPlane {
-class NiPoint3
-{
-public:
-    float x, y, z;
-
-    NiPoint3() {}
-    float operator*(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
-};
 
 enum PlaneSide
 {

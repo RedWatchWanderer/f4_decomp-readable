@@ -1116,10 +1116,6 @@ template <class T, class Allocator = BSTArrayHeapAllocator>
 struct BSTArray : Allocator, BSTArrayBase {
 };
 
-// src: PDB 1.10.155
-struct BSIntrusiveRefCounted {
-    volatile uint32_t refCount;
-};
 
 // src: PDB 1.10.155
 struct TBO_InstanceData : BSIntrusiveRefCounted {
@@ -14059,7 +14055,6 @@ enum BSVisitControl
 };
 }
 
-// NiExtraData: a named, reference-counted object attached to a scene node  // src: PC_PDB_2019
 // NiObjectNET: base class of scene-graph objects holding extra data  // src: PC_PDB_2019
 class NiObjectNET
 {
@@ -16129,23 +16124,7 @@ inline void Unknown_Visit(const Unknown_Lambda& arFunc, const BGSKeyword* apKeyw
     }
 }
 
-// src: PC_PDB_2019 BaseFormComponent
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
-};
 
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PC_PDB_2019 BGSKeywordForm
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {

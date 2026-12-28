@@ -1,5 +1,7 @@
 // Functions of shared/extradata/ExtraDataList in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimeStamp.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -846,10 +848,6 @@ struct BaseExtraList {
     uint64_t uiUnk10;                               // 0x10
 };
 
-struct BSReadWriteLock {
-    uint32_t uiUnk00;                               // 0x00
-    uint32_t uiUnk04;                               // 0x04
-};
 
 struct ExtraObjectSavedUnrecoverableSubgraphs : BSExtraData {
 };
@@ -2178,10 +2176,6 @@ void ExtraDataList_RevertUnsavedExtra(ExtraDataStore* a_store, FlaggedObject* a_
 
 // @f4 0x1400a1bb0
 namespace ns_ExtraDataList_VerifyExtraData {
-struct BSReadWriteLock {
-    volatile uint32_t writerThread;
-    volatile uint32_t lock;
-};
 
 extern "C" void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern "C" void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -5789,14 +5783,6 @@ public:
 };
 
 // src: PC_PDB_2019 0x1400a5ef0
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
-    unsigned int type;
-};
 
 class BGSObjectInstanceExtra : public BSExtraData
 {
@@ -12124,10 +12110,6 @@ uint64_t* Object::BSTArray_operator_index_RefrInteraction(uint32_t a_index)
 
 // @f4 0x1400ad3c0
 namespace ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_operator_index {
-// src: PDB 1.10.155
-struct AITimeStamp {
-    uint32_t value;
-};
 
 // BSTArray<AITimeStamp, BSTArrayHeapAllocator>: the buffer pointer is the first member.  src: PDB 1.10.155
 struct AITimeStampArray {

@@ -1,5 +1,6 @@
 // Functions of bspathfinding/MovementAgentActorState in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <math.h>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
@@ -9,7 +10,6 @@
 namespace ns_MovementAgentActorState_CanIgnoreFaceTarget {
 extern float real_40490fdb,real_c0490fdb,real_40c90fdb,fBackPedalAngle_uValue_str,DEG_TO_RAD_MovementAgentActorState;
 extern unsigned char IMovementQueryPathFollowing_TypeString;
-class NiPoint3 { public: float x,y,z; float GetZAngleFromVector() const; };
 struct IMovementState { bool CanStrafe() const; bool CanMoveBackwards() const; };
 class BSPathingFaceTarget { public: char target[28]; void ComputeTargetAngle(const IMovementState&,NiPoint3&) const; bool HasFaceTarget() const; };
 class MovementPlannerAgent { public: virtual ~MovementPlannerAgent(); void* controller; IMovementState* state; void* path; };
@@ -66,11 +66,6 @@ struct MovementParameters // src: PDB 1.10.155
 
 struct IMovementControllerRegisterInterface; // src: PDB 1.10.155
 
-struct BSReadWriteLock // src: PDB 1.10.155
-{
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 struct BSPathingStreamRead // src: PDB 1.10.155
 {

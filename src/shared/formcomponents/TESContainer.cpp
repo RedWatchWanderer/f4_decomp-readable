@@ -1,5 +1,7 @@
 // Functions of shared/formcomponents/TESContainer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include <stdint.h>
 #include "BaseFormComponent.h"
 #include "MemoryManager.h"
@@ -740,7 +742,6 @@ bool TESContainer_ContainerCanHoldType(int32_t kind)
 
 // @f4 0x14014f2a0
 namespace ns_TESContainer_ContainerCanHoldForm {
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* files; };
 enum ENUM_FORM_ID { kLIGH = 34, kPROJ = 51 };
@@ -818,11 +819,6 @@ class BGSPropertySheet : public BaseFormComponent {
 class BGSOpenCloseForm : public BaseFormComponent {};
 class BGSKeyword;
 class TBO_InstanceData;
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const = 0;
-};
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
     BGSKeyword** pKeywordsA;
     uint32_t uiNumKeywords;
@@ -861,7 +857,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { protected: virtual ~IAnimationGraphManagerHolder(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 class TESObjectCELL;
 struct NiPoint3A { __m128 value; };
 struct OBJ_REFR { NiPoint3A angle, location; TESBoundObject* objectReference; };
@@ -964,11 +959,6 @@ public:
     ContainerItemExtra* pItemExtra;
 };
 
-// src: PC_PDB_2019 BaseFormComponent
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: PC_PDB_2019 TESContainer
 class TESContainer : public BaseFormComponent {

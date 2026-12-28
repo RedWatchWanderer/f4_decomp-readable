@@ -3,6 +3,10 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiTransform.h"
+#include "NiPoint2.h"
 #include "hkPlanarPrelude.h"
 #include <float.h>
 #include <intrin.h>
@@ -826,11 +830,6 @@ public:
     bool bInputEventHandlingEnabled;   // name is a guess
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    volatile long uiRefCount;
-};
 
 class PlayerCamera
 {
@@ -1110,11 +1109,6 @@ public:
     NiPoint4 m_pEntry[3];   // 0x0
 };
 
-struct NiTransform {
-    NiMatrix3 m_Rotate;      // 0x0
-    NiPoint3 m_Translate;    // 0x30
-    float m_fScale;          // 0x3c
-};
 
 class NiAVObject {
 public:
@@ -1532,10 +1526,6 @@ struct NiQuaternion {
     float z;   // 0xc
 };
 
-struct NiPoint2 {
-    float x;   // 0x0
-    float y;   // 0x4
-};
 
 class ThirdPersonState : public TESCameraState {
 protected:
@@ -1654,10 +1644,6 @@ void ThirdPersonState::UpdateTranslation(const NiMatrix3& arRotation, NiAVObject
 
 // @f4 0x141252fd0
 namespace ns_ThirdPersonState_UpdateRotation {
-class NiMatrix3 {
-public:
-  float entry[3][4];
-};
 class NiAVObject {
 public:
   char sceneObject[0x70];
@@ -1771,9 +1757,6 @@ public:
   char cameraState[0x10];
   PlayerCamera *camera;
   unsigned eID;
-};
-struct NiPoint2 {
-  float x, y;
 };
 class ThirdPersonState : public TESCameraState {
 public:

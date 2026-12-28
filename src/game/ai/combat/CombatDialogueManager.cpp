@@ -215,10 +215,6 @@ class BSFixedString;
 class CombatBehaviorTree;
 
 enum COMBAT_STANCE : int;
-struct AITimer {
-    float startTime;
-    float duration;
-};
 
 // src: PC_PDB_2019 0x141022d00
 class CombatController : public CombatEventSource {

@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiObject.h"
 #include "NiTransform.h"
 #include <xmmintrin.h>
@@ -232,14 +233,6 @@ struct FieldTransform {
     }
 };
 
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    union {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
-};
 class NiColorA {
 public:
     float r, g, b, a;

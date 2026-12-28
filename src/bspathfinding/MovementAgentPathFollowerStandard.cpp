@@ -1,5 +1,6 @@
 // Functions of bspathfinding/MovementAgentPathFollowerStandard in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <xmmintrin.h>
@@ -1548,11 +1549,6 @@ void MovementAgentPathFollowerStandard_Update(MovementAgentPathFollowerStandard*
 
 // @f4 0x142505a30
 namespace ns_MovementAgentPathFollowerStandard_QLastGoalReached {
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -1669,11 +1665,6 @@ bool IsFinished(MovementAgentPathFollowerStandard* follower)
 namespace ns_MovementAgentPathFollowerStandard_QLastPathInterrupted {
 class MovementAgentPathFollowerStandard;
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -1711,10 +1702,6 @@ float MovementAgentPathFollowerStandard_QCurrentPathParameter(const void* self)
 
 // @f4 0x142505b10
 namespace ns_MovementAgentPathFollowerStandard_IsPathing {
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lock;
-};
 
 extern "C" void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern "C" void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -1749,14 +1736,6 @@ bool LocalFn(const MovementAgentPathFollowerStandard* self) {
 
 // @f4 0x142505b70
 namespace ns_MovementAgentPathFollowerStandard_IsMoving {
-// The engine's read/write lock.  src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    char m_pad000[8];
-};
 
 // A path-following movement agent.  src: PC_PDB_2019 (MovementAgentPathFollowerStandard)
 class MovementAgentPathFollowerStandard
@@ -1811,11 +1790,6 @@ bool MovementAgentPathFollowerStandard::IsMoving() const
 
 // @f4 0x142505bd0
 namespace ns_MovementAgentPathFollowerStandard_GetCurrentRequest {
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -2034,10 +2008,6 @@ void BSReadWriteLock_UnlockRead(void*);
 float MovementAgentPathFollowerStandard_ComputeDistanceToCurrentGoal(const void*, float);
 }
 
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    volatile uint32_t lock;
-};
 
 struct BSAutoReadLock {
     BSReadWriteLock* lock;
@@ -2096,11 +2066,6 @@ bool LocalFn(const PathFollowerSub* self, float* afDist) {
 
 // @f4 0x142506830
 namespace ns_MovementAgentPathFollowerStandard_GetDistanceToStoppingPoint {
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -2161,15 +2126,6 @@ bool MovementAgentPathFollowerStandard_GetDistanceToStoppingPoint(PathFollowerSt
 
 // @f4 0x1425068d0
 namespace ns_MovementAgentPathFollowerStandard_GetStoppingPoint {
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 class BSAutoReadLock
 {
@@ -2273,11 +2229,6 @@ bool MovementAgentPathFollowerStandard::GetStoppingPoint(NiPoint3A& arRetStoppin
 
 // @f4 0x1425069b0
 namespace ns_MovementAgentPathFollowerStandard_GetDistanceToParameter {
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -3669,17 +3620,6 @@ float MovementAgentPathFollowerStandard::GetCurrentNormalizedSpeedAtGoal() const
 
 // @f4 0x14250a940
 namespace ns_MovementAgentPathFollowerStandard_PlayActionAtNode {
-// src: PDB 1.10.155
-struct BSPathingLocation
-{
-    NiPoint3 Location;              // 0x00
-    const void* pNavMesh;           // 0x10
-    const void* pNavMeshes;         // 0x18
-    void* spCell;                   // 0x20
-    unsigned __int16 usTriangle;    // 0x28
-    unsigned __int8 uiFlags;        // 0x2a
-    unsigned __int8 uiClientData;   // 0x2b
-};
 
 // src: PDB 1.10.155
 struct BSTSmartPointerIntrusiveRefCount

@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysColorModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
@@ -624,12 +625,6 @@ public:
 	unsigned char            m_ucKeySize;  // 24
 };
 
-class NiBound
-{
-public:
-	NiPoint3 m_kCenter;  // 00
-	float    m_fRadius;  // 0C
-};
 
 class NiParticlesData : public NiObject
 {

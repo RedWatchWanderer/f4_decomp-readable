@@ -197,13 +197,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
-// Only the size (8 bytes) is known here.
-class BSReadWriteLock
-{
-public:
-    unsigned int uiUnknown00;
-    unsigned int uiUnknown04;
-};
 
 class BSCriticalSection
 {
@@ -5028,12 +5021,6 @@ template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 };
 
-// Only the size (8 bytes) is known here.
-class BSReadWriteLock {
-public:
-    unsigned int uiUnknown00;
-    unsigned int uiUnknown04;
-};
 
 class BSCriticalSection {
 public:

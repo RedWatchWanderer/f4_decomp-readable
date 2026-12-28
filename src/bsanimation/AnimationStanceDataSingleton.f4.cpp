@@ -1,5 +1,6 @@
 // Functions of bsanimation/AnimationStanceDataSingleton in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <string.h>
@@ -11,20 +12,6 @@
 
 // @f4 0x1416aca50
 namespace ns_AnimationStanceDataHelperSingleton_AddStanceDataForSubgraph {
-// src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 0x141b10930
-    void LockForRead();
-    void UnlockRead();
-    // src: PC_PDB_2019 0x141b109b0
-    void LockForWrite();
-    // src: PC_PDB_2019 0x141b10c00
-    void UnlockWrite();
-
-    uint32_t unk00;
-    uint32_t unk04;
-};
 
 // src: PC_PDB_2019 (class name)
 template <class T>
@@ -588,15 +575,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;    // 00
-    unsigned int uiLock;            // 04
-};
 
 class BSAutoWriteLock
 {

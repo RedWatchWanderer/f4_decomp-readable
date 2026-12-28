@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/objects/BGSProjectile in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -285,9 +286,6 @@ uint64_t BGSProjectile_dtor(uint64_t arg1)
 namespace ns_BGSProjectile_InitializeData {
 struct BSResource_ID;
 
-struct BaseFormComponent {
-    void *__vftable;
-};
 
 struct TESModel {
     void *__vftable;

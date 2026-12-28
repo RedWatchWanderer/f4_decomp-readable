@@ -1,5 +1,6 @@
 // Functions of shared/formcomponents/TESLeveledList in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <math.h>
 
 // @f4 0x14015c590
@@ -35,11 +36,6 @@ public:
 	ExtraDataList* spExtraList;
 };
 
-class BaseFormComponent
-{
-public:
-	void* __vftable;
-};
 
 class TESGlobal;
 struct LEVELED_OBJECT;

@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -140,10 +141,6 @@ struct NiPoint3 {
     }
 };
 
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 struct BSFixedString;
 extern "C" BSFixedString* BSFixedString_ctor(BSFixedString* str);
@@ -941,7 +938,6 @@ public:
     __forceinline operator T*() const throw() { return m_pObject; }
 };
 
-struct NiPoint2 { float x, y; };
 
 struct CamSub { char pad[0x20]; unsigned int uiState; };
 
@@ -1231,12 +1227,6 @@ public:
     TESForm* pForm;         // 28
 };
 
-// src: PC_PDB_2019 (NiPoint2)
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 // src: PC_PDB_2019 (NiQuaternion)
 struct NiQuaternion

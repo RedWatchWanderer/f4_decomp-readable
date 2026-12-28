@@ -2,6 +2,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "BSPointerHandle.h"
@@ -456,15 +457,6 @@ public:
     void Clear(bool abFreeMemory);
 };
 
-// src: PDB 1.10.155 (class, members, the size, 0x8)
-class BSSoundHandle
-{
-public:
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-    unsigned char unknown006[2];
-};
 
 // src: PDB 1.10.155 (struct, member, the size, 0x8)
 struct bhkCollisionQueryResultHandle

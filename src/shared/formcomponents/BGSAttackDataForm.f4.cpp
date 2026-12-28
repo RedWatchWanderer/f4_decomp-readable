@@ -1,5 +1,7 @@
 // Functions of shared/formcomponents/BGSAttackDataForm in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "ActorValueOwner.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 
 // @f4 0x140138260
@@ -17,21 +19,6 @@ public:
     virtual void InitComponent(TESForm* apOwner);
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long l = _InterlockedDecrement(&uiRefCount);
-        if (l == 0)
-            DeleteSelf();
-        return l;
-    }
-    long uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -205,11 +192,6 @@ public:
     uint64_t uiUnknown20;   // meaning unknown
 };
 
-class ActorValueOwner
-{
-public:
-    virtual void UnknownVirtual0();   // slots are not used here
-};
 
 class BGSDestructibleObjectForm : public BaseFormComponent
 {

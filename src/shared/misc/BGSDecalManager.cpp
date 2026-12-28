@@ -1,5 +1,6 @@
 // Functions of shared/misc/BGSDecalManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include <string.h>
 #include "NiRefObject.h"
@@ -356,16 +357,6 @@ public:
     NiExtraDataContainer* pExtra;
 };
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
-};
 
 template <class T, class C>
 class NiTFlags
@@ -674,24 +665,6 @@ class BGSDecalNode;
 extern "C" BGSDecalNode* BGSDecalNode_ctor(void* memory, NiNode* apRoot, bool abSkinnedNode);
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* array, void* allocatorFunctor, unsigned int capacity, unsigned int elementSize);
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    void DecRefCount()
-    {
-        long count0 = _InterlockedDecrement(&m_uiRefCount);
-        if (count0 == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long m_uiRefCount;
-};
 
 class BGSDecalNode : public NiRefObject
 {
@@ -1847,23 +1820,6 @@ bool FindDecal(BGSDecalManagerD* self, NiPointerD& arTempEffect, unsigned int ui
 namespace ns_BGSDecalManager_RemoveDecal_NiPointer {
 class NiRTTI;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-
-    long IncRefCount() { return _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&uiRefCount);
-        if (lRefCount == 0)
-            DeleteSelf();
-        return lRefCount;
-    }
-
-    long uiRefCount;
-};
 
 class NiObject : public NiRefObject
 {
@@ -7758,22 +7714,6 @@ void Cls::BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Remove(uint32_t p2, uin
 
 // @f4 0x140188470
 namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Remove {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class BGSDecalNode : public NiRefObject {
@@ -7824,22 +7764,6 @@ void NiPointerBGSDecalNodeArray::Remove(uint32_t index, uint32_t count)
 
 // @f4 0x140188550
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Remove {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class BSTempEffect : public NiRefObject {
@@ -8264,20 +8188,6 @@ Iterator SmartPtrArray::EraseUnordered(Iterator pos)
 namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_RemoveFast_uint {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 template <class T> class NiPointer {
 public:
@@ -8372,20 +8282,6 @@ Iterator SmartPtrArray::BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Re
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_RemoveFast_uint {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 template <class T> class NiPointer {
 public:

@@ -1,5 +1,6 @@
 // Functions of shared/formcomponents/TESAIForm in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
@@ -210,18 +211,6 @@ namespace ns_TESAIForm_CopyComponent {
 
 class TESForm;
 
-// src: CommonLibF4 FormComponents.h (BaseFormComponent slots 00-06)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                                                  // 00
-    virtual uint32_t GetFormComponentType() const;                                 // 01
-    virtual void InitializeDataComponent() = 0;                                    // 02
-    virtual void ClearDataComponent() = 0;                                         // 03
-    virtual void InitComponent();                                                  // 04
-    virtual void CopyComponent(BaseFormComponent* copy);                           // 06
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);           // 05
-};
 
 // src: CommonLibF4 FormComponents.h (AIDATA_GAME is 0x10 bytes of bit-fields and values)
 struct AIDATA_GAME
@@ -280,12 +269,6 @@ public:
     unsigned char unknown000[0x10];
 };
 
-// src: RTTI (BaseFormComponent)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: RTTI (TESAIForm), members after CommonLibF4 FormComponents.h
 class TESAIForm : public BaseFormComponent
@@ -486,12 +469,6 @@ public:
 
 extern Setting* pConfidenceLevelsA[5];
 
-// src: RTTI (BaseFormComponent)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: RTTI (TESAIForm; BaseFormComponent first)
 class TESAIForm : public BaseFormComponent
@@ -636,11 +613,6 @@ struct AIDATA {
     uint32_t energyLevel : 8;
 };
 
-// src: RTTI
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: RTTI
 class TESAIForm : public BaseFormComponent {

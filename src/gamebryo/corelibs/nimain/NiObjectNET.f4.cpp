@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nimain/NiObjectNET in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <string.h>
 #include <intrin.h>
 #include "BSTArray.h"
@@ -261,21 +262,6 @@ namespace ns_NiObjectNET_RemoveController {
 // NiObjectNET::RemoveController: unlinks a controller from the object's controller list.
 // src: symbol map (?RemoveController@NiObjectNET@@QEAAXPEAVNiTimeController@@@Z)
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -363,11 +349,6 @@ void NiObjectNET::RemoveController(NiTimeController* pkControl)
 
 // @f4 0x141b98220
 namespace ns_NiExtraDataContainer_Add {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -416,18 +397,6 @@ void NiExtraDataContainer_Add(Obj* self, RefObj* obj) {
 
 // @f4 0x141b982b0
 namespace ns_NiExtraDataContainer_FindExtra {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount() {
-        long l = _InterlockedDecrement(&m_uiRefCount);
-        if (l == 0) DeleteThis();
-        return l;
-    }
-    long m_uiRefCount;
-};
 namespace BSStringPool { struct Entry; }
 template<class T> class NiPointer {
 public:
@@ -437,13 +406,6 @@ public:
     ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
     operator T*() const { return m_pObject; }
     T* m_pObject;
-};
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned uiWriterThread;
-    volatile unsigned uiLockCount;
 };
 template<class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }

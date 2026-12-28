@@ -1,5 +1,6 @@
 // Functions of shared/misc/BGSGrassManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -3883,27 +3884,6 @@ void* Unsigned___int64GrassTypeEntryAllocator::BSTScatterTableHeapAllocator_Allo
 
 // @f4 0x140196590
 namespace ns_BSGeometry_AttachProperty_NiShadeProperty {
-// The engine's reference-counted base: a private stand-in.
-// src: PDB 1.10.155 (class name, member names)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    uint32_t IncRefCount() { return _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    uint32_t DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-        {
-            DeleteThis();
-        }
-        return newRefCount;
-    }
-
-    uint32_t m_uiRefCount;
-};
 
 // The engine's counted pointer: a private stand-in. It releases its object through its own Release member.
 // src: PDB 1.10.155 (class name, member names, Acquire, Release and their parameter name)
@@ -5422,24 +5402,6 @@ void Table::BSTScatterTableBase_RemoveAtImpl_GrassType(void* const& a_key, void*
 
 // @f4 0x140197f00
 namespace ns_BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_RemoveFast {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

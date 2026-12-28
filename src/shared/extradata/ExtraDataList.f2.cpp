@@ -1,5 +1,7 @@
 // Functions of shared/extradata/ExtraDataList in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include <new>
 #include "MemoryManager.h"
 #include <xmmintrin.h>
@@ -221,14 +223,6 @@ static __forceinline void* MemoryManagerAllocate(size_t size) throw()
     return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 class BSAutoWriteLock
 {
@@ -367,18 +361,7 @@ extern float ExtraLightDataStruct_fDefaultShadowDepthBias;
 extern float ExtraLightDataStruct_fDefaultSpotNearClip;
 extern float ExtraLightDataStruct_fDefaultVolumetricLightIntensity;
 
-class BSIntrusiveRefCounted
-{
-public:
-    volatile long uiRefCount;
-};
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 struct BSAutoWriteLock
 {
@@ -534,14 +517,6 @@ static __forceinline void* MemoryManagerAllocate(size_t size) throw()
     return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 class BSAutoWriteLock
 {
@@ -669,14 +644,6 @@ struct ThreadMemoryContextScope {
     }
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockWord;
-};
 
 struct WriteLockGuard {
     BSReadWriteLock* pLock;
@@ -1180,12 +1147,6 @@ struct ExtraProjectedDecalData : BSExtraData {
     volatile float height;
 };
 
-struct BSReadWriteLock {
-    void LockForWrite();
-    void UnlockWrite();
-    unsigned int owningThread;
-    volatile unsigned int lockCount;
-};
 
 struct BaseExtraList {
     void* UnlinkExtra(unsigned char type);

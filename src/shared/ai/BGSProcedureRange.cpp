@@ -1,6 +1,7 @@
 // Functions of shared/ai/BGSProcedureRange in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <xmmintrin.h>
@@ -2280,13 +2281,6 @@ public:
     void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
 };
 
-// The lock the game holds while it uses the two maps
-struct BSReadWriteLock
-{
-    unsigned int owningThread;
-    unsigned int readCount;
-    unsigned int writeCount;
-};
 
 template <class T, class Op>
 class BSTSingletonSDM

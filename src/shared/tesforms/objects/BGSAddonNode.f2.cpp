@@ -1,12 +1,12 @@
 // Functions of shared/tesforms/objects/BGSAddonNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <math.h>
 
 // @f4 0x1402e1b00
 namespace ns_BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds {
-class BSSoundHandle {};
 class NiAVObject;
 class BSISoundDescriptor {};
 class SoundForm {

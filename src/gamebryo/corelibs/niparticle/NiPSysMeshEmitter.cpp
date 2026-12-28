@@ -1554,23 +1554,6 @@ uint32_t NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_Add(
 
 // @f4 0x141c5b900
 namespace ns_NiTArray_AddFirstEmpty_BSTriShape {
-// The base of Gamebryo's reference-counted objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class BSTriShape : public NiRefObject {
@@ -1686,23 +1669,6 @@ unsigned int NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShap
 
 // @f4 0x141c5b9e0
 namespace ns_NiTArray_AddFirstEmpty_NiGeometry {
-// The base of Gamebryo's reference-counted objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class NiGeometry : public NiRefObject {

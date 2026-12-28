@@ -1,5 +1,8 @@
 // Functions of game/interface/hud/HUDQuickContainerDataModel in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include <memory>
 #include "BSFixedString.h"
@@ -1933,17 +1936,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -2044,12 +2037,6 @@ public:
     BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spStackData;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

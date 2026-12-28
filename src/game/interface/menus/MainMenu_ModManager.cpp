@@ -1,5 +1,7 @@
 // Functions of game/interface/menus/MainMenu_ModManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
@@ -3573,15 +3575,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's reader-writer lock.  src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForRead();
-    void UnlockRead();
-    uint32_t threadID;
-    volatile int lockValue;
-};
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -4519,7 +4512,6 @@ Entry* ModManager_GetDownloadedTexture(const char* str)
 
 // @f4 0x140b6db30
 namespace ns_ModManager_ProcessPendingImageLoads {
-class BSReadWriteLock { public: void LockForWrite(); void UnlockWrite(); };
 struct ImageReceiver;
 struct ImageDownloadRequest { char unk00[0x3c]; int state; };
 extern BSTArrayHeapAllocator ModManager_PendingImageLoads;
@@ -9225,11 +9217,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AVIMessageBoxCallback@@)
 class IMessageBoxCallback : public BSIntrusiveRefCounted {
@@ -9267,11 +9254,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AVIMessageBoxCallback@@)
 class IMessageBoxCallback : public BSIntrusiveRefCounted {
@@ -9650,11 +9632,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AVIMessageBoxCallback@@)
 class IMessageBoxCallback : public BSIntrusiveRefCounted {

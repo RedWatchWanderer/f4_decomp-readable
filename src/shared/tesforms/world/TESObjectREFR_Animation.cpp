@@ -2,6 +2,9 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -1496,11 +1499,6 @@ private:
 class NiNode : public NiAVObject {};
 class BSFadeNode : public NiNode {};
 
-struct BSExtraData {
-    virtual ~BSExtraData();
-    BSExtraData* next;
-    uint8_t type;
-};
 
 class BSAnimationGraphManager;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -1887,17 +1885,7 @@ class BSTEventSource
     bool notifying;
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 // src: PC_PDB_2019, reference placement and base object
 class __declspec(align(16)) NiPoint3A : public NiPoint3

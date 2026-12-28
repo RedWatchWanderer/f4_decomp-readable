@@ -2,6 +2,11 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BSPathingLocation.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -1557,13 +1562,6 @@ class CombatEventSource
 };
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {
@@ -1923,17 +1921,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -1959,13 +1947,6 @@ class LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -2019,14 +2000,6 @@ public:
     bool bPredestroyed;                  // +10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;  // +08 guess
-    unsigned char ucFlags;        // +10 guess
-};
 
 class ActorState
 {
@@ -2551,13 +2524,6 @@ class CombatEventSource
 };
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {
@@ -2662,19 +2628,6 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 class BSNavmeshInfo;
 class BSPathingCell;
 
-class BSPathingLocation
-{
-public:
-    float fLocationX;                // +0x00 NiPoint3 Location
-    float fLocationY;                // +0x04
-    float fLocationZ;                // +0x08
-    const BSNavmeshInfo* pNavMesh;   // +0x10
-    const void* pNavMeshes;          // +0x18 const BSTArray<const BSNavmeshInfo*>*
-    BSPathingCell* spCell;           // +0x20 BSTSmartPointer<BSPathingCell>
-    unsigned short usTriangle;       // +0x28
-    unsigned char uiFlags;           // +0x2A
-    unsigned char uiClientData;      // +0x2B
-};
 
 class BSPathingGoal
 {
@@ -3672,32 +3625,6 @@ public:
     float fTargetTime;
 };
 
-// src: PC_PDB_2019 NiRefObject  (gamebryo/corelibs/nimain/nirefobject.h)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    // src: PC_PDB_2019 0x1400118f0 (NiRefObject::DecRefCount returns the new count)
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if (uiCount == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // src: PC_PDB_2019 NiPointer  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -3948,32 +3875,6 @@ namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorFollowPath_CombatBehavio
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    // src: PC_PDB_2019 0x1400118f0 (NiRefObject::DecRefCount returns the new count)
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if (uiCount == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // src: PC_PDB_2019 NiPointer<CombatPath>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -5244,23 +5145,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 
 class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>
@@ -5450,23 +5334,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 
 class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>

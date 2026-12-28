@@ -1,6 +1,8 @@
 // Functions of shared/extradata/ExtraDataList in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -21,16 +23,6 @@ enum EXTRA_DATA_TYPE
     EXTRA_CELL_GRASS_DATA = 0xa7
 };
 
-// src: PDB 1.10.155 (members, the write-lock methods, their parameters; the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (Lock and Unlock with their parameter): the write-lock policy of the shared header's BSAutoLock
 template <class T>
@@ -77,16 +69,6 @@ public:
 class CellGrassData;
 class AddCellGrassTask;
 
-// src: PDB 1.10.155 (members, the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 // src: PDB 1.10.155 (members; the size, 0x38)
 class ExtraCellGrassData : public BSExtraData
@@ -170,16 +152,6 @@ enum EXTRA_DATA_TYPE
     EXTRA_CELL_GRASS_DATA = 0xa7
 };
 
-// src: PDB 1.10.155 (members, the write-lock methods, their parameters; the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (Lock and Unlock with their parameter): the write-lock policy of the shared header's BSAutoLock
 template <class T>
@@ -279,16 +251,6 @@ public:
 
 class CellGrassData;
 
-// src: PDB 1.10.155 (members, the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 // src: PDB 1.10.155 (members; the size, 0x38)
 class ExtraCellGrassData : public BSExtraData

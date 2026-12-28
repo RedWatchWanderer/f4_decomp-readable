@@ -177,14 +177,6 @@ static inline void* AllocateMemory(size_t size)
     return MemoryManager::GetSingleton()->Allocate(size, 0, false);
 }
 
-struct BSReadWriteLock
-{
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy
@@ -411,14 +403,6 @@ void MovementPathManagerArbiter::ClearGoal()
 
 // @f4 0x1424ff960
 namespace ns_MovementPathManagerArbiter_ForceRepath {
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -618,15 +602,6 @@ protected:
     static void UpdateInitState(char* buffer, uint32_t* initFence);
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 class BSAutoWriteLock
 {
@@ -813,14 +788,6 @@ bool MovementPathManagerArbiter_GetCurrentPath(LockedSlot* table, void* source)
 
 // @f4 0x142500330
 namespace ns_MovementPathManagerArbiter_Update {
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
-};
 
 class BSAutoWriteLock {
 public:
@@ -1380,12 +1347,6 @@ public:
 };
 
 extern char IMovementMessageInterface_TypeString[];
-class BSReadWriteLock {
-public:
-  unsigned lockState[2];
-  void LockForWrite();
-  void UnlockWrite();
-};
 template <class T> struct WriteLockPolicy {
   static void Lock(T &l) { l.LockForWrite(); }
   static void Unlock(T &l) { l.UnlockWrite(); }

@@ -3,6 +3,9 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "BSExtraData.h"
+#include "BSSoundHandle.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <new>
@@ -682,9 +685,6 @@ class TESObjectWEAP;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-struct NiMatrix3 {
-    __declspec(align(16)) float entry[3][4];
-};
 
 class BGSExplosion : public TESForm {
 public:
@@ -767,11 +767,6 @@ struct hknpClosestUniqueBodyIdHitCollector {
     unsigned char data[1040];
 };
 
-struct BSSoundHandle {
-    uint32_t uiSoundID;
-    bool bAssumeSuccess;
-    uint32_t uiState;
-};
 
 template <class T>
 class BGSObjectInstanceT {
@@ -1287,17 +1282,6 @@ struct SharedPtr
 
 class TESObjectREFR;
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;  // 08
-    uint16_t unk10;     // 10
-    uint8_t type;       // 12
-    uint8_t unk13;      // 13
-    uint32_t unk14;     // 14
-};
 
 class MagicCaster
 {

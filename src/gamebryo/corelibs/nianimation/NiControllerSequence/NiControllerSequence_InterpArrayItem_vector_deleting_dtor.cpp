@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 
 // src: PC_PDB_2019 0x141c197d0
@@ -6,21 +7,6 @@
 // item array backwards, release each item's two smart pointers, then release
 // the block through the memory manager.
 
-class NiRefObject
-{
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;         // +0x08
-
-    void DecRefCount()
-    {
-        long remaining = _InterlockedDecrement(&m_uiRefCount);
-        if (remaining == 0)
-            DeleteThis();
-    }
-};
 
 class MemoryManager
 {

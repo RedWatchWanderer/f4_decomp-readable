@@ -1967,10 +1967,6 @@ extern "C" uint64_t BSScript_Object_GetHandle(ValidationComponent* component);
 extern ValidationManager* BSScript_Object_pHandlePolicy;
 
 // Runs the target through the manager's validation steps.  src: reasoned name
-#if defined(__clang__) && defined(_WIN32)
-// Preserve the unit manifest name while returning the full pointer.
-void* ValidationTarget_Validate(ValidationTarget* target) __asm__("?ValidationTarget_Validate@ns_BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable@@YAHPEAUValidationTarget@1@@Z");
-#endif
 void* ValidationTarget_Validate(ValidationTarget* target)
 {
     bool valid = BSScript_TypeInfo_GetRawType(target) == 1;
@@ -1992,7 +1988,7 @@ void* ValidationTarget_Validate(ValidationTarget* target)
         }
         return 0;
     }
-    return 0;
+    return (void*)valid;
 }
 }   // namespace ns_BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable
 

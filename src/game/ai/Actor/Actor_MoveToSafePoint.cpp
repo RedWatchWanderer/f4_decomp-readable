@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "BSPointerHandle.h"
@@ -445,12 +446,6 @@ public:
     void SetLocationOnReference(const NiPoint3& kPoint);
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    unsigned char unknown008[0x10];
-};
 
 class ActorState
 {

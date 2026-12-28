@@ -1,5 +1,7 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "BSReadWriteLock.h"
 #include "Actor.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
@@ -4552,13 +4554,6 @@ public:
     T& operator[](unsigned int auiIndex) const { return static_cast<T*>(data)[auiIndex]; }
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 // src: PC_PDB_2019 (BSAutoReadAndWriteLockPolicy: the read side)
 template <class T>
@@ -4780,11 +4775,6 @@ public:
 class Actor;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 
-class BSReadWriteLock {
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-};
 class BSAutoReadLock {
     BSReadWriteLock* lock;
 
@@ -5681,16 +5671,6 @@ void PlayerCharacter::ClearAutoAim()
 
 // @f4 0x140eb4250
 namespace ns_PlayerCharacter_GetCrimeGoldValue {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    long iLock;
-};
 
 // Holds a read lock for its scope.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -5819,16 +5799,6 @@ unsigned int PlayerCharacter::GetCrimeGoldValue(const TESFaction* apFaction) con
 
 // @f4 0x140eb44f0
 namespace ns_PlayerCharacter_GetTotalAccumulatedCrimeGold {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    long iLock;
-};
 
 // Holds a read lock for its scope.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -6210,15 +6180,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;    // 00
-    unsigned int uiLock;            // 04
-};
 
 class BSAutoWriteLock
 {
@@ -9257,23 +9218,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// A reference-counted scene graph object.  src: PC_PDB_2019 NiRefObject
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t m_uiRefCount;
-};
 
 class NiLight : public NiRefObject {
 };
@@ -10108,11 +10052,6 @@ protected:
     char referenceTail[0x50];
 };
 
-class MagicTarget {
-protected:
-    virtual ~MagicTarget();
-    uint64_t magicTargetData[2];
-};
 
 enum SIT_SLEEP_STATE {
     kNormal = 0,
@@ -11262,11 +11201,6 @@ static_assert(sizeof(BGSScene)==232 && offsetof(BGSScene,pTemplateScene)==176 &&
 namespace ns_PlayerCharacter_OnInventoryItemRemoved {
 extern __declspec(thread) unsigned int PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter;
 
-class BSReadWriteLock {
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-};
 
 class BSAutoWriteLock {
 public:
@@ -13144,14 +13078,6 @@ public:
     };
 };
 
-struct BSReadWriteLock
-{
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock
 {

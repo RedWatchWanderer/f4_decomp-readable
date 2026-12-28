@@ -2,6 +2,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSTArray.h"
 #include "ActorState.h"
 #include "NiPoint2.h"
@@ -2187,13 +2188,6 @@ public:
     uint64_t uiUnknownF8, uiUnknown100, uiUnknown108;
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown8, uiUnknown10;   // meaning unknown
-};
 
 struct IMovementState
 {

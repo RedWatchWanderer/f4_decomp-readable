@@ -1,5 +1,6 @@
 // Functions of shared/extradata/ExtraDataObjects in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <new>
 #include <cstdint>
@@ -1905,10 +1906,6 @@ BSFixedStringBSTSmartPointerExtraAnimSounds_SoundDataBSTSmartPointerIntrusiveRef
 namespace ns_BGSRefAlias_HasKeyword {
 class BGSKeyword;
 class TBO_InstanceData;
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();

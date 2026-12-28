@@ -1,5 +1,6 @@
 // Functions of game/script/bindings/BGSEffectSettingBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "Setting.h"
@@ -210,9 +211,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
 };
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>

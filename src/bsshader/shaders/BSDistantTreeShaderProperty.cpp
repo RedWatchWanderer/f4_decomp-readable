@@ -1,5 +1,6 @@
 // Functions of bsshader/shaders/BSDistantTreeShaderProperty in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <string.h>
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -194,24 +195,6 @@ void BSDistantTreeShaderProperty_CopyMembers(CopyTarget* target, const CopyTarge
 
 // @f4 0x1428890b0
 namespace ns_BSDistantTreeShaderProperty_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

@@ -4,6 +4,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <memory>
 #include <new>
@@ -1007,13 +1008,6 @@ public:
               float duration, int flags, const NiColorA* color);
 };
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 struct ReadExtraDataLock {
     BSReadWriteLock* lock;

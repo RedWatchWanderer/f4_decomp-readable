@@ -13,8 +13,6 @@ namespace ns_NiFloatExtraData_IsEqual {
 
 
 // Private stand-ins until include/ has the types.
-// src: RTTI (NiObject)
-// src: RTTI (NiExtraData); name after CommonLibF4 NiExtraData.h
 // src: RTTI (NiFloatExtraData); the field as the NIF format names it (src: nif.xml (NifTools), Float Data).
 class NiFloatExtraData : public NiExtraData
 {

@@ -1,5 +1,6 @@
 // Functions of game/script/bindings/BGSMathBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "shared/VMRefHandle.h"
@@ -9,9 +10,6 @@
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings {
 // src: PC_PDB_2019 0x1414398b0
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -462,9 +460,6 @@ template bool NativeFunction1<StaticFunctionTag, float, float>::StubHandler<floa
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSMathBindings {
 // src: PC_PDB_2019 0x1414398b0
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

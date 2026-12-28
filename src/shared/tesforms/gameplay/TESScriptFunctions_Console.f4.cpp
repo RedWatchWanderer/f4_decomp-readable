@@ -3,6 +3,8 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "Setting.h"
 #include <stdlib.h>
 #include <string.h>
@@ -1885,16 +1887,6 @@ private:
     void* m_hFile;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    unsigned int m_uiWriterThread;
-    volatile unsigned int m_uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -2222,10 +2214,6 @@ bool Script::PerformActionFunction(const SCRIPT_PARAMETER *apParameters,
 
 // @f4 0x140526080
 namespace ns_Script_ShowInventoryVarsFunction {
-class BSReadWriteLock {
-public:
-    unsigned state[2];
-};
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *self);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *self);
 
@@ -4637,15 +4625,6 @@ public:
     void ClearDetectionState();
 };
 
-// src: PDB 1.10.155 (LockForRead, UnlockRead; the size); a private stand-in until include/ has it
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint8_t unknown000[0x8];
-};
 
 // src: PDB 1.10.155 (Lock and Unlock): the read-lock policy of the shared BSAutoLock; the parameter name is ours
 template <class T>
@@ -5107,13 +5086,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-};
 
 // Holds a read lock for its scope.
 // src: PC_PDB_2019 (BSAutoReadLock)
@@ -5594,13 +5566,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (member, the destructor)
-struct BSIntrusiveRefCounted
-{
-    ~BSIntrusiveRefCounted() {}
-
-    unsigned int uiRefCount;
-};
 
 namespace BSScript
 {
@@ -5629,11 +5594,6 @@ BSScript::PropertyGroupInfo::~PropertyGroupInfo()
 
 // @f4 0x14054baf0
 namespace ns_ClearDetectionStatesFunctor_operator_call {
-class BSReadWriteLock {
-public:
-    void LockForRead();   // src: PC_PDB_2019 0x141b10930
-    void UnlockRead();    // src: PC_PDB_2019 0x141b10bf0
-};
 
 class ReadGuard {
     BSReadWriteLock* lock;

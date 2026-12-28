@@ -1,5 +1,6 @@
 // Functions of shared/formulas/CombatFormulas in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "ActorValue.h"
 #include "ActorValueOwner.h"
 #include <math.h>
@@ -532,12 +533,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-// src: PC_PDB_2019 (IKeywordFormBase)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PC_PDB_2019 (ActorValueOwner; the first three virtual slots)
 class ActorValueOwner

@@ -729,7 +729,7 @@ public:
         __declspec(align(8)) unsigned char m_internedClassNames[0x18];   // 0x90: unnamed type in the PDB (no record); its bytes up to the next field
         hkPointerMap<hkDataClassDict *,hkPointerMap<hkDataArrayImpl *,int,hkContainerHeapAllocator> *,hkContainerHeapAllocator> m_arraysFromClass;   // 0xa8
     };
-    // virtual list not emitted: base hkDataWorld: slot 4 (+0x20) holds __atonexitinit, not a hkDataWorld member (folded code or pure virtual)
+    // virtual list not emitted: base hkDataWorld: slot 4 (+0x20) holds _purecall, not a hkDataWorld member (folded code or pure virtual)
     virtual hkDataClassImpl * copyClassFromWorld(char const * name, hkDataWorld const & worldFrom);   // the target
     hkDataWorldDict::ObjectTracker* m_tracker;   // 0x10
     hkMemoryAllocator* m_allocator;   // 0x18
@@ -752,7 +752,7 @@ public:
     virtual hkDataClassImpl* getParent() const;
     virtual void isSuperClass();
     virtual int getNumDeclaredMembers() const;
-    // virtual list not emitted: slot 1 (+0x8) holds __atonexitinit, not a hkDataClassImpl member (folded code or pure virtual)
+    // virtual list not emitted: slot 1 (+0x8) holds _purecall, not a hkDataClassImpl member (folded code or pure virtual)
 };
 class hkDataClassDict : public hkDataClassImpl
 {
@@ -880,7 +880,7 @@ class hkTypeManager;
 class hkDataWorld : public hkReferencedObject
 {
 public:
-    // virtual list not emitted: slot 4 (+0x20) holds __atonexitinit, not a hkDataWorld member (folded code or pure virtual)
+    // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkDataWorld member (folded code or pure virtual)
 };
 template<class T0, class T1, class T2> class hkSerializeMultiMap
 {
@@ -1001,7 +1001,7 @@ public:
         __declspec(align(8)) unsigned char m_internedClassNames[0x18];   // 0x90: unnamed type in the PDB (no record); its bytes up to the next field
         hkPointerMap<hkDataClassDict *,hkPointerMap<hkDataArrayImpl *,int,hkContainerHeapAllocator> *,hkContainerHeapAllocator> m_arraysFromClass;   // 0xa8
     };
-    // virtual list not emitted: base hkDataWorld: slot 4 (+0x20) holds __atonexitinit, not a hkDataWorld member (folded code or pure virtual)
+    // virtual list not emitted: base hkDataWorld: slot 4 (+0x20) holds _purecall, not a hkDataWorld member (folded code or pure virtual)
     virtual void renameClassMember(hkDataClass & klass, char const * oldName, char const * newName);   // the target
     hkDataWorldDict::ObjectTracker* m_tracker;   // 0x10
     hkMemoryAllocator* m_allocator;   // 0x18
@@ -1020,7 +1020,7 @@ class hkDataClassImpl : public hkDataRefCounted
 public:
     virtual void v1();
     virtual const char* getName() const;
-    // virtual list not emitted: slot 1 (+0x8) holds __atonexitinit, not a hkDataClassImpl member (folded code or pure virtual)
+    // virtual list not emitted: slot 1 (+0x8) holds _purecall, not a hkDataClassImpl member (folded code or pure virtual)
 };
 class hkDataClassDict : public hkDataClassImpl
 {
@@ -1042,7 +1042,7 @@ public:
         hkTypeManager::Type* m_type;   // 0x10
         const void* m_valuePtr;   // 0x18
     };
-    // virtual list not emitted: base hkDataClassImpl: slot 1 (+0x8) holds __atonexitinit, not a hkDataClassImpl member (folded code or pure virtual)
+    // virtual list not emitted: base hkDataClassImpl: slot 1 (+0x8) holds _purecall, not a hkDataClassImpl member (folded code or pure virtual)
     hkResult removeMember(InternedString name);   // callee 0x1417d60a0
     void renameMember(InternedString oldName, InternedString newName)
     {
@@ -1071,7 +1071,7 @@ public:
 class hkDataObjectImpl : public hkDataRefCounted
 {
 public:
-    // virtual list not emitted: slot 1 (+0x8) holds __atonexitinit, not a hkDataObjectImpl member (folded code or pure virtual)
+    // virtual list not emitted: slot 1 (+0x8) holds _purecall, not a hkDataObjectImpl member (folded code or pure virtual)
 };
 class hkDataObjectDict : public hkDataObjectImpl
 {
@@ -1083,7 +1083,7 @@ public:
         InternedString m_memberName;   // 0x0
         unsigned __int64 m_value;   // 0x8
     };
-    // virtual list not emitted: base hkDataObjectImpl: slot 1 (+0x8) holds __atonexitinit, not a hkDataObjectImpl member (folded code or pure virtual)
+    // virtual list not emitted: base hkDataObjectImpl: slot 1 (+0x8) holds _purecall, not a hkDataObjectImpl member (folded code or pure virtual)
     void removeMember(InternedString name, bool destroyStructs);   // callee 0x1417d61a0
     void renameMember(InternedString oldname, InternedString newname)
     {
@@ -1103,7 +1103,7 @@ public:
 class hkDataArrayImpl : public hkDataRefCounted
 {
 public:
-    // virtual list not emitted: slot 1 (+0x8) holds __atonexitinit, not a hkDataArrayImpl member (folded code or pure virtual)
+    // virtual list not emitted: slot 1 (+0x8) holds _purecall, not a hkDataArrayImpl member (folded code or pure virtual)
 };
 class hkDataClass
 {
@@ -1121,7 +1121,7 @@ struct StructArrayImplementation : public hkDataArrayImpl
         InternedString m_memberName;   // 0x0
         hkDataArrayImpl* m_values;   // 0x8
     };
-    // virtual list not emitted: base hkDataArrayImpl: slot 1 (+0x8) holds __atonexitinit, not a hkDataArrayImpl member (folded code or pure virtual)
+    // virtual list not emitted: base hkDataArrayImpl: slot 1 (+0x8) holds _purecall, not a hkDataArrayImpl member (folded code or pure virtual)
     void removeMember(InternedString s);   // callee 0x1417d6000
     void renameMember(InternedString oldName, InternedString newName)
     {
@@ -1215,7 +1215,7 @@ class hkTypeManager;
 class hkDataWorld : public hkReferencedObject
 {
 public:
-    // virtual list not emitted: slot 4 (+0x20) holds __atonexitinit, not a hkDataWorld member (folded code or pure virtual)
+    // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkDataWorld member (folded code or pure virtual)
 };
 template<class T0, class T1, class T2> class hkSerializeMultiMap
 {
@@ -1336,7 +1336,7 @@ public:
         __declspec(align(8)) unsigned char m_internedClassNames[0x18];   // 0x90: unnamed type in the PDB (no record); its bytes up to the next field
         hkPointerMap<hkDataClassDict *,hkPointerMap<hkDataArrayImpl *,int,hkContainerHeapAllocator> *,hkContainerHeapAllocator> m_arraysFromClass;   // 0xa8
     };
-    // virtual list not emitted: base hkDataWorld: slot 4 (+0x20) holds __atonexitinit, not a hkDataWorld member (folded code or pure virtual)
+    // virtual list not emitted: base hkDataWorld: slot 4 (+0x20) holds _purecall, not a hkDataWorld member (folded code or pure virtual)
     virtual void removeClassMember(hkDataClass & klass, char const * name);   // the target
     hkDataWorldDict::ObjectTracker* m_tracker;   // 0x10
     hkMemoryAllocator* m_allocator;   // 0x18
@@ -1355,7 +1355,7 @@ class hkDataClassImpl : public hkDataRefCounted
 public:
     virtual void v1();
     virtual const char* getName() const;
-    // virtual list not emitted: slot 1 (+0x8) holds __atonexitinit, not a hkDataClassImpl member (folded code or pure virtual)
+    // virtual list not emitted: slot 1 (+0x8) holds _purecall, not a hkDataClassImpl member (folded code or pure virtual)
 };
 class hkDataClassDict : public hkDataClassImpl
 {
@@ -1377,7 +1377,7 @@ public:
         hkTypeManager::Type* m_type;   // 0x10
         const void* m_valuePtr;   // 0x18
     };
-    // virtual list not emitted: base hkDataClassImpl: slot 1 (+0x8) holds __atonexitinit, not a hkDataClassImpl member (folded code or pure virtual)
+    // virtual list not emitted: base hkDataClassImpl: slot 1 (+0x8) holds _purecall, not a hkDataClassImpl member (folded code or pure virtual)
     hkResult removeMember(InternedString name);   // callee 0x1417d60a0
     hkDataWorldDict* m_world;   // 0x10
     __declspec(align(8)) unsigned char m_name[0x8];   // 0x18: unnamed type in the PDB (no record); its bytes up to the next field
@@ -1390,7 +1390,7 @@ public:
 class hkDataObjectImpl : public hkDataRefCounted
 {
 public:
-    // virtual list not emitted: slot 1 (+0x8) holds __atonexitinit, not a hkDataObjectImpl member (folded code or pure virtual)
+    // virtual list not emitted: slot 1 (+0x8) holds _purecall, not a hkDataObjectImpl member (folded code or pure virtual)
 };
 class hkDataObjectDict : public hkDataObjectImpl
 {
@@ -1402,7 +1402,7 @@ public:
         __declspec(align(8)) unsigned char m_memberName[0x8];   // 0x0: unnamed type in the PDB (no record); its bytes up to the next field
         __declspec(align(8)) unsigned char m_value[0x8];   // 0x8: unnamed type in the PDB (no record); its bytes up to the next field
     };
-    // virtual list not emitted: base hkDataObjectImpl: slot 1 (+0x8) holds __atonexitinit, not a hkDataObjectImpl member (folded code or pure virtual)
+    // virtual list not emitted: base hkDataObjectImpl: slot 1 (+0x8) holds _purecall, not a hkDataObjectImpl member (folded code or pure virtual)
     void removeMember(InternedString name, bool destroyStructs);   // callee 0x1417d61a0
     hkRefPtr<hkDataClassDict const > m_class;   // 0x10
     hkArrayBase<hkDataObjectDict::MemberData> m_memberData;   // 0x18
@@ -1411,7 +1411,7 @@ public:
 class hkDataArrayImpl : public hkDataRefCounted
 {
 public:
-    // virtual list not emitted: slot 1 (+0x8) holds __atonexitinit, not a hkDataArrayImpl member (folded code or pure virtual)
+    // virtual list not emitted: slot 1 (+0x8) holds _purecall, not a hkDataArrayImpl member (folded code or pure virtual)
 };
 class hkDataClass
 {
@@ -1429,7 +1429,7 @@ struct StructArrayImplementation : public hkDataArrayImpl
         __declspec(align(8)) unsigned char m_memberName[0x8];   // 0x0: unnamed type in the PDB (no record); its bytes up to the next field
         hkDataArrayImpl* m_values;   // 0x8
     };
-    // virtual list not emitted: base hkDataArrayImpl: slot 1 (+0x8) holds __atonexitinit, not a hkDataArrayImpl member (folded code or pure virtual)
+    // virtual list not emitted: base hkDataArrayImpl: slot 1 (+0x8) holds _purecall, not a hkDataArrayImpl member (folded code or pure virtual)
     void removeMember(InternedString s);   // callee 0x1417d6000
     hkArrayBase<StructArrayImplementation::MemberData> m_memberData;   // 0x10
     hkRefPtr<hkDataClassDict const > m_class;   // 0x20

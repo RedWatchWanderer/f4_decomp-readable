@@ -2,6 +2,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include <math.h>
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -118,10 +119,6 @@ public:
                 return true;
         return false;
     }
-};
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 class NiAVObject : public NiObject {
 public:

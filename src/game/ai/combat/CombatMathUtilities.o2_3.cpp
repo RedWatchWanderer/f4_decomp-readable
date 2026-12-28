@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatMathUtilities in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include <math.h>
 #include "BSTArray.h"
@@ -8562,14 +8563,6 @@ public:
     NiPoint3 operator-(const NiPoint3& p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
 };
 
-struct NiMatrix3 {
-    __m128 rows[3];
-    NiMatrix3(const NiMatrix3& m) {
-        rows[0] = m.rows[0];
-        rows[1] = m.rows[1];
-        rows[2] = m.rows[2];
-    }
-};
 
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
 
@@ -12095,10 +12088,6 @@ extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Capsule;
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Point;
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-class __declspec(align(16)) NiMatrix3 {
-public:
-    __m128 row[3];
-};
 
 class NiPoint3 {
 public:
@@ -12386,10 +12375,6 @@ extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Capsule;
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Point;
 extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
-class __declspec(align(16)) NiMatrix3 {
-public:
-    __m128 row[3];
-};
 
 class NiPoint3 {
 public:

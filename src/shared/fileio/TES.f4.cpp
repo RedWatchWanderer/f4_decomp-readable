@@ -1,6 +1,7 @@
 // Functions of shared/fileio/TES in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -239,15 +240,6 @@ void TES::InitializeWater()
 
 // @f4 0x1400f6fc0
 namespace ns_TES_ClearTransitionCells {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy

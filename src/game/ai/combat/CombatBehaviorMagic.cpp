@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorMagic in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -1116,11 +1117,6 @@ struct CombatBehaviorContextMagic
     NiPointer<void> spAimController;                  // 0x18
 };
 
-struct AITimer   // src: PDB 1.10.155
-{
-    float fStartTime;
-    float fTargetTime;
-};
 
 // src: PC_PDB_2019 0x14115fb80
 struct CombatBehaviorCastImmediateSpell
@@ -1349,12 +1345,6 @@ namespace ns_CombatBehaviorCastConcentrationSpell_Update {
 struct CombatController;
 struct CombatProjectileAimController;
 
-// src: PDB 1.10.155
-struct AITimer
-{
-    float fStartTime;   // 0x00
-    float fTargetTime;  // 0x04
-};
 
 // src: PDB 1.10.155
 template <class T>

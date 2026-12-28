@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/HUDMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "BSTEventSink.h"
@@ -67,12 +68,6 @@ public:
     BSSpinLock lock;
 };
 
-// A reference-counted object.  src: PC_PDB_2019 (layout)
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int m_uiRefCount;
-};
 
 // A singleton that lives in a static buffer.  src: PC_PDB_2019 (layout)
 class BSTSingletonSDMOpStaticBuffer {};

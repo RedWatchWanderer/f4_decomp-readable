@@ -1,5 +1,7 @@
 // Functions of bspathfinding/BSPathManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -3054,24 +3056,6 @@ void BSTSmartPointer_PathingTaskData_BSTSmartPointerIntrusiveRefCount_dtor(RefCo
 
 // @f4 0x1424a9dd0
 namespace ns_BSTLocklessQueue_ObjQueueBase_dtor_NiAVObject_512 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -3130,11 +3114,6 @@ extern "C" void PathManagerServer_dtor(PathManagerServer* self)
 
 // @f4 0x1424a9e80
 namespace ns_BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager {
-// src: PDB 1.10.155
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155
 struct PathingTaskData : BSIntrusiveRefCounted

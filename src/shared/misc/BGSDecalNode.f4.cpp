@@ -1,5 +1,9 @@
 // Functions of shared/misc/BGSDecalNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiRefObject.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiObject.h"
@@ -128,18 +132,6 @@ BGSDecalNode::BGSDecalNode(NiNode* apNode, bool abSkinnedNode)
 
 // @f4 0x14018a790
 namespace ns_BGSDecalNode_dtor {
-// PC_PDB_2019 measured layouts: Mathisto edec9b8, lane2
-// library/600-decal274-layout0..3.json. Array bases use the current shared header.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    unsigned int m_uiRefCount;
-    void DecRefCount() {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0) DeleteThis();
-    }
-};
 template<class T> class NiPointer {
 public:
     T* pObject;
@@ -150,9 +142,6 @@ class NiTimeController; class NiExtraDataContainer; class NiNode; class NiCollis
 class NiObjectNET : public NiObject {
 public: BSFixedString m_kName; NiPointer<NiTimeController> m_spControllers; NiExtraDataContainer* pExtra;
 };
-struct __declspec(align(16)) NiMatrix3 { float m[3][4]; };
-struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
-struct NiBound { NiPoint3 center; float radius; };
 template<class T,class Owner> class NiTFlags { public:T m_ulFlags; };
 class NiAVObject : public NiObjectNET {
 public:

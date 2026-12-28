@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nicollision/NiPick in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <stdint.h>
@@ -460,24 +461,6 @@ NiPick::Results* NiPick::Results::NiPick_Results_ctor(uint32_t maxSize, uint32_t
 
 // @f4 0x141bdbcf0
 namespace ns_NiPick_Record_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

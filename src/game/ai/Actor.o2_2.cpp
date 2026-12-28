@@ -1,6 +1,9 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -227,31 +230,8 @@ public:
     NiExtraData** m_ppkExtra;
 };
 
-// src: modding community
-class NiMatrix3
-{
-public:
-    __declspec(align(16)) NiPoint3 m_kRow0;
-    __declspec(align(16)) NiPoint3 m_kRow1;
-    __declspec(align(16)) NiPoint3 m_kRow2;
-};
 
-// src: modding community
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
-// src: modding community
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 // src: RTTI and modding community
 template <class T>
@@ -320,12 +300,6 @@ public:
     float fMeshLODFadeAmount;
 };
 
-// src: modding community
-class BSReadWriteLock
-{
-    uint32_t writerThread;
-    uint32_t lockValue;
-};
 
 // src: PC_PDB_2019 0x140dc95b0
 class bhkWorld : public NiObject
@@ -10916,12 +10890,6 @@ void MagicTarget_ForEachActiveEffect_lambda_1f3cc53e(char* arg0, char* arg1)
 
 // @f4 0x140dd47f0
 namespace ns_AIProcess_ForEachActorKnowledge_CalculateFactionFightReactionFunctor {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 class BSAutoReadLock
 {

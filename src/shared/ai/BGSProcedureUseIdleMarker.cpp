@@ -1210,13 +1210,13 @@ public:
     Entry* Find(const Key& key) const
     {
         uint32_t hash;
-        BSCRC32::GenerateCRC(hash, (uint64_t)key.m_data, 0);
+        BSCRC32::GenerateCRC(hash, (uint64_t)key.pData, 0);
         Entry* result = 0;
         if (m_entries) {
             Entry* entry = &m_entries[hash & (m_capacity - 1)];
             if (entry && entry->next) {
                 do {
-                    if (entry->key.m_data == key.m_data) {
+                    if (entry->key.pData == key.pData) {
                         result = entry;
                         break;
                     }

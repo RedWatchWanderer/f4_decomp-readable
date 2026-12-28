@@ -209,23 +209,6 @@ Renderer::Renderer(const BSFixedString &astrName, float aFOV, bool aAlwaysRender
 
 // @f4 0x140aeb7f0
 namespace ns_BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_dtor {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 template <class T>

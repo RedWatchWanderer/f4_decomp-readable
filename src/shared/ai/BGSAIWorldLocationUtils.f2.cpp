@@ -1,5 +1,7 @@
 // Functions of shared/ai/BGSAIWorldLocationUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "BaseFormComponent.h"
@@ -150,8 +152,6 @@ public:
 };
 
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder() {} };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase() {} };
-class ActorValueOwner { public: virtual ~ActorValueOwner() {} };
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 

@@ -1561,10 +1561,6 @@ class BSTSmallArray {
     unsigned int size;
 };
 
-struct BSReadWriteLock {
-    unsigned int owningThread;
-    unsigned int lockState;
-};
 
 struct QUEST_DATA {
     unsigned short flags;
@@ -5963,10 +5959,6 @@ void BSReadWriteLock_UnlockRead(void*);
 uint32_t TESQuest_GetAliasIndex_uint(const void*, uint32_t);
 }
 
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    volatile uint32_t lock;
-};
 
 struct BSAutoReadLock {
     BSReadWriteLock* lock;
@@ -9643,10 +9635,6 @@ class BSUntypedPointerHandle {
 template <class T, unsigned int InlineCapacity>
 class BSTSmallArray;
 
-class BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockState;
-};
 
 struct QUEST_DATA {
     uint16_t flags;
@@ -19398,12 +19386,6 @@ public:
     uint64_t uiUnknown18;   // meaning unknown
 };
 
-class BSReadWriteLock
-{
-public:
-    uint32_t uiUnknown00;   // meaning unknown
-    uint32_t uiUnknown04;   // meaning unknown
-};
 
 class TESCondition
 {

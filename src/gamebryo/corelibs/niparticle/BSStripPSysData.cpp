@@ -1,5 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/BSStripPSysData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
+#include "BSReadWriteLock.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <string.h>
@@ -15,12 +17,6 @@ void* NiMalloc(size_t uiSize);
 
 class NiCloningProcess;
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiAdditionalGeometryData;
 class NiPoint2;
@@ -31,12 +27,6 @@ public:
     T* m_pObject;
 };
 
-// Layout not in the pdb (8 bytes).
-class BSReadWriteLock
-{
-public:
-    unsigned long long uiUnknown00;   // meaning unknown
-};
 
 class NiGeometryData : public NiObject
 {

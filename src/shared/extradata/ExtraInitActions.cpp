@@ -1,5 +1,6 @@
 // Functions of shared/extradata/ExtraInitActions in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include <string.h>
 #include <wchar.h>
@@ -325,18 +326,6 @@ bool ExtraInitActions::Remove(InitActionI* action) {
 
 // @f4 0x140044cb0
 namespace ns_ExtraInitActions_RemoveAction {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;            // 00
-    volatile uint32_t uiLockCount;      // 04
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -358,15 +347,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-// src: PC_PDB_2019 (BSExtraData)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;     // 08
-    uint32_t uiType;        // 10
-};
 
 // src: PC_PDB_2019 (EXTRA_DATA_TYPE)
 enum EXTRA_DATA_TYPE
@@ -664,13 +644,6 @@ public:
     BSTStaticHashMapBase<K, const C*, N> creators;
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    uint64_t uiUnknown10;   // meaning unknown
-};
 
 class ExtraInitActions : public BSExtraData
 {
@@ -1604,14 +1577,6 @@ InitActionFactory& BSTSingletonImplicit<InitActionFactory>::QInstance()
 // @f4 0x140046150
 namespace ns_ExtraDataList_RemoveExtra_BSExtraData {
 // src: PC_PDB_2019 0x140046150
-struct BSReadWriteLock
-{
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock
 {

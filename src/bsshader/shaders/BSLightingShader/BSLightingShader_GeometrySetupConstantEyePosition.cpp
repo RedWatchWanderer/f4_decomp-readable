@@ -2,6 +2,7 @@
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts; the renderer's constant lookup and
 //      the shadow state's context as brief 021's verified texts have them)
 #include "f4_common.h"
+#include "NiPoint3.h"
 
 // The game is a release build: its units were compiled with NDEBUG, so the SDK's inline asserts are not in its code.
 #ifndef NDEBUG
@@ -12,14 +13,6 @@
 
 // Private stand-ins until include/ has the types.
 
-// src: PDB 1.10.155 (members)
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (base, the conversion to __m128, the constructor from __m128, operator-): the point as an SSE
 // vector (the fourth lane is not used)

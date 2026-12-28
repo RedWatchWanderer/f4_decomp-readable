@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiPathController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include <string.h>
@@ -1025,13 +1026,6 @@ public:
     unsigned char unknown025[0x3];
 };
 
-// src: PDB 1.10.155 (member m_kCenter and m_fRadius; the size, 0x10)
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 // src: PDB 1.10.155 (base, the destructor, virtual slots 40 to 57, members at their offsets, SetRotate and
 // SetTranslate and their parameters, static members, the size, 0x120)

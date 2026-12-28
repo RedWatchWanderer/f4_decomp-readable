@@ -1,5 +1,7 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiPoint2.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -3401,20 +3403,6 @@ void BSTArray_Remove_float(void* storage, uint32_t first, uint32_t count)
 namespace ns_BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Remove {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 template <class T> class NiPointer {
 public:
@@ -6764,11 +6752,6 @@ namespace ns_BSTInterpolator_StartInterpolation_PlayerCharacter {
 // Current time in milliseconds.
 extern uint64_t appTimer_uiLastTime;
 
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 struct EaseOutInterpolator
 {
@@ -6804,11 +6787,6 @@ void PointInterpolator::BSTInterpolator_StartInterpolation(EaseOutInterpolator&,
 
 // @f4 0x140ef5ce0
 namespace ns_BSTInterpolator_StartInterpolation_PlayerCharacter_2 {
-class NiPoint2 {
-public:
-    float x;
-    float y;
-};
 
 class EaseOutInterpolator;
 class GetCurrentPositionFunctor;

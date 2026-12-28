@@ -2,6 +2,8 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiTransform.h"
 #include "BSTArray.h"
 #include "NiAVObject.h"
 #include <stdint.h>
@@ -160,7 +162,6 @@ void Object::BeamProjectile_Relaunch()
 
 // @f4 0x140fa4f90
 namespace ns_BeamProjectile_PostLoad3D {
-// Only the slot this function calls is named; the earlier slots keep the layout.
 // src: RTTI (BeamProjectile vtable, slot 206)
 class BeamProjectile
 {
@@ -936,30 +937,7 @@ namespace ns_ScaleBeamUtil_UpdateBound {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (NiMatrix3; operator*(const NiPoint3&) has the kept copy 0x14000a490)
-class NiMatrix3
-{
-public:
-    NiPoint3 operator*(const NiPoint3& kPt) const
-    {
-        NiPoint3 kResult;
-        kResult.x = kPt.x * m_pEntry[0][0] + kPt.y * m_pEntry[1][0] + kPt.z * m_pEntry[2][0];
-        kResult.y = kPt.x * m_pEntry[0][1] + kPt.y * m_pEntry[1][1] + kPt.z * m_pEntry[2][1];
-        kResult.z = kPt.x * m_pEntry[0][2] + kPt.y * m_pEntry[1][2] + kPt.z * m_pEntry[2][2];
-        return kResult;
-    }
 
-    float m_pEntry[3][4];
-};
-
-// src: PC_PDB_2019 (NiTransform, 0x40 bytes)
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;      // 0x00
-    NiPoint3 m_Translate;    // 0x30
-    float m_fScale;          // 0x3c
-};
 
 // src: reasoned layout (NiBound, 0x10 bytes: center and radius; the radius slot also has an int view, as the game
 // copies it with an integer load and store)

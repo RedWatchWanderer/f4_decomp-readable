@@ -1,5 +1,7 @@
 // Functions of game/ai/combat/CombatTunnelPath in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimer.h"
+#include "BSReadWriteLock.h"
 #include <new>
 #include <stdint.h>
 #include "BSTArray.h"
@@ -943,18 +945,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock
@@ -1234,16 +1224,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock
@@ -1263,13 +1243,6 @@ class CombatBlackboardKey : public CombatBlackboardMemberBase
 {
 };
 
-// src: PC_PDB_2019
-class AITimer
-{
-public:
-    float fStartTime;           // 00
-    float fTargetTime;          // 04
-};
 
 typedef BSTScatterTableTraits<const CombatBlackboardMemberBase*, uint32_t, BSTScatterTableDefaultKVStorage,
                               BSTScatterTableDefaultHashPolicy<const CombatBlackboardMemberBase*>,

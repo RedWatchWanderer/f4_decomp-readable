@@ -1,5 +1,10 @@
 // Functions of shared/pathfinding/pathing/Pathfind in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BSPathingLocation.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -487,11 +492,6 @@ class BSTScrapHashMap;
 class BSNavmesh;
 class NavMesh;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 extern BSReadWriteLock NavMeshArray_ArrayAccessLock;   // the lock NavMeshArray::ForEachNonDeleted takes for reading
 
@@ -2324,10 +2324,6 @@ Form* Pathing_GetFormByNumericID(void* owner, uint32_t formID)
 
 // @f4 0x14076c950
 namespace ns_Pathing_GetPathingDoorFromCollision {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 class TESForm : public BaseFormComponent {
@@ -2376,8 +2372,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { protected: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 class NiPoint3A {
     __m128 value;
@@ -5041,12 +5035,6 @@ namespace ns_NavMeshArray_ForEachNonDeleted_FetchNavmeshPtrIntoScrapMap {
 // src: PC_PDB_2019 0x140771840
 struct NavMesh;
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-    uint32_t threadId;
-    uint32_t lockCount;
-};
 
 extern BSReadWriteLock NavMeshArray_ArrayAccessLock;
 
@@ -6159,17 +6147,6 @@ Table* BSTScatterTableBase_ctor_PathingCellInfo(Table* table, uint32_t requested
 
 // @f4 0x140772ad0
 namespace ns_PathingCoverLocation_ctor_Pathfind {
-// src: PDB 1.10.155
-struct BSPathingLocation
-{
-    NiPoint3 Location;              // 0x00
-    const void *pNavMesh;           // 0x10
-    const void *pNavMeshes;         // 0x18
-    void *spCell;                   // 0x20
-    unsigned __int16 usTriangle;    // 0x28
-    unsigned __int8 uiFlags;        // 0x2a
-    unsigned __int8 uiClientData;   // 0x2b
-};
 
 // src: PDB 1.10.155
 struct PathingCoverLocation

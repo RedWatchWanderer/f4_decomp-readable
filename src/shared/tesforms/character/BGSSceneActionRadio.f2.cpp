@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/character/BGSSceneActionRadio in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include <intrin.h>
 
 // @f4 0x1402c77e0
@@ -72,10 +73,6 @@ public:
   unsigned uiNumTopicInfos;
 };
 class BGSSoundDescriptorForm;
-class BSSoundHandle {
-public:
-  unsigned soundID;
-};
 class ExtraSayToTopicInfo;
 class MenuTopicManager {
 public:

@@ -1,5 +1,8 @@
 // Functions of shared/tesforms/world/TESObjectREFR_Animation in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
@@ -184,11 +187,6 @@ bool TESObjectREFR::CheckAndFixSkinAndBoneOrder(NiNode& arNodeToTest)
 
 // @f4 0x140431240
 namespace ns_TESObjectREFR_EventSuccessfullyProcessed {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -196,9 +194,6 @@ struct BSAutoLockReadLockPolicy {
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
-class BSExtraData {
-    char data[0x18];
-};
 
 class BSAnimationGraphManager;
 class ExtraAnimGraphManager : public BSExtraData {
@@ -377,7 +372,6 @@ protected:
     virtual bool GetAnimationGraphManagerImpl(ManagerPtr& manager) const = 0;
 };
 
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 struct TESFileContainer { TESFileArray* array; };
 class TESForm : public BaseFormComponent
@@ -976,13 +970,6 @@ void BipedAnim::ForEachBipedObject<SaveBipedObjectsFunctor>(const SaveBipedObjec
 
 // @f4 0x140433ab0
 namespace ns_ExtraDataList_RemoveAnimationGraphManager {
-// src: Bethesda's BSReadWriteLock (UnlockWrite is a named function)
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-    uint8_t unk00[8];
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock); // LockForWrite
 void BaseExtraList_RemoveExtra_uchar(void* list, uint8_t flags);

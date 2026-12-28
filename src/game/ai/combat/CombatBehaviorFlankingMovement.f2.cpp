@@ -1096,14 +1096,6 @@ CombatNavmeshSearchNode *CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolic
 
 // @f4 0x141129e60
 namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyDistract_CombatPathingSearchPolicyTunnel {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3 operator-(const NiPoint3 &p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 struct BSNavmeshTriangleHandle {
     void *pNavmesh;

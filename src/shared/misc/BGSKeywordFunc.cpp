@@ -1,5 +1,7 @@
 // Functions of shared/misc/BGSKeywordFunc in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
@@ -567,7 +569,6 @@ class NiNode;
 void BSFixedString_dtor(BSFixedString* string);
 
 // src: PDB 1.10.155
-// src: PDB 1.10.155
 template <class T>
 class NiPointer {
 public:
@@ -576,20 +577,7 @@ public:
     T* m_pObject;
 };
 
-// src: PDB 1.10.155
-class NiTransform {
-public:
-    float m_Rotate[12];                                  // 0x00, NiMatrix3
-    NiPoint3 m_Translate;                                // 0x30
-    float m_fScale;                                      // 0x3C
-};
 
-// src: PDB 1.10.155
-class NiBound {
-public:
-    NiPoint3 m_kCenter;                                  // 0x00
-    float m_fRadius;                                     // 0x0C
-};
 
 // src: PDB 1.10.155
 class NiObject;

@@ -13569,11 +13569,6 @@ struct StreamBuffer {
 };
 }
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-    uint32_t uiPad;
-};
 
 class BSStorage {
 public:
@@ -16609,10 +16604,6 @@ struct StreamBuffer {
 };
 }
 
-class BSIntrusiveRefCounted {
-public:
-    long m_refCount;
-};
 
 class BSStorage : public BSIntrusiveRefCounted {
 public:
@@ -16854,10 +16845,6 @@ enum ErrorCode {
 class StreamBuffer;
 }
 
-class BSIntrusiveRefCounted {
-public:
-    volatile long uiRefCount;
-};
 
 class BSStorage {
 public:
@@ -20755,9 +20742,6 @@ namespace BSContainer {
     enum ForEachResult { Stop, Continue };
 }
 
-class BSIntrusiveRefCounted {
-    uint32_t uiRefCount;
-};
 
 namespace BSStorageDefs {
     enum ErrorCode { kSuccess };
@@ -20944,9 +20928,6 @@ namespace BSContainer {
     enum ForEachResult { Stop, Continue };
 }
 
-class BSIntrusiveRefCounted {
-    uint32_t uiRefCount;
-};
 
 namespace BSStorageDefs {
     enum ErrorCode { kSuccess };

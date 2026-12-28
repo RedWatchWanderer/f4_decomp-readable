@@ -1,5 +1,10 @@
 // Functions of bsmain/BSCombinedTriShape in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiRefObject.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiTransform.h"
+#include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "NiExtraData.h"
@@ -122,20 +127,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject() throw();
-    virtual void DeleteThis() throw();
-    void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() throw()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -489,20 +480,6 @@ public:
     const char* pString;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -704,13 +681,6 @@ void BSCombinedTriShape_SetupCombinedData(Target* self) {
 
 // @f4 0x141d00d40
 namespace ns_BSCombinedTriShape_UpdateWorldBound {
-struct NiTransform
-{
-    float rot[9];
-    float translate[3];
-    float scale;
-    float pad;
-};
 
 struct NiBound
 {
@@ -917,11 +887,6 @@ bool BSCombinedTriShape_lambda_6c58e5f7_helper_func_cdecl(void* apArg)
 
 // @f4 0x141d01160
 namespace ns_BSTArray_ConstructItems_BSCombinedTriShape {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-};
 
 class NiBound {
     NiPoint3 m_kCenter;
@@ -1336,14 +1301,6 @@ private:
     const char* data;
 };
 
-// src: PC_PDB_2019 (base class of TextureFileNameArray)
-class BSIntrusiveRefCounted {
-protected:
-    ~BSIntrusiveRefCounted() {}
-
-    // src: reasoned name (intrusive reference count)
-    mutable unsigned int refCount;
-};
 
 // src: PC_PDB_2019 0x141d018d0
 class BSCombinedTriShape {
@@ -1865,9 +1822,6 @@ public:
 };
 extern const NiPoint3 NiPoint3_ZERO;
 
-struct __declspec(align(16)) NiMatrix3 {
-    float rows[3][4];
-};
 struct NiTransform {
     NiMatrix3 rotate;
     NiPoint3 translate;

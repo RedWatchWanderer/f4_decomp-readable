@@ -1,5 +1,6 @@
 // Functions of bsshader/BSPreCulledObjects in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <string.h>
@@ -218,21 +219,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 template <class T>
 class NiPointer

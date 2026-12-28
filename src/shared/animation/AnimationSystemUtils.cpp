@@ -1,5 +1,6 @@
 // Functions of shared/animation/AnimationSystemUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <atomic>
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -605,6 +606,7 @@ struct NiQuaternion {  // src: PDB 1.10.155
 struct NiPoint4 {  // src: PDB 1.10.155
     float m_pt[4];
 };
+
 
 struct NiMatrix3 {  // src: PDB 1.10.155
     NiPoint4 m_pEntry[3];

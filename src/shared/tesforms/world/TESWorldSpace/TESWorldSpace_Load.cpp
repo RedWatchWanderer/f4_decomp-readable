@@ -1,3 +1,4 @@
+#include "NiPoint2.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include <new>
@@ -55,10 +56,6 @@ public:
     char largeRefData[0x60];
 };
 
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 extern int TESFile_GetTESForm(TESFile *self);
 extern bool TESFile_GetMaster(TESFile const *self);

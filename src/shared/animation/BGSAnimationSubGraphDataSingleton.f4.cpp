@@ -33,15 +33,6 @@ struct BSTObjectArenaScrapAlloc;
 template <class T, class Allocator, unsigned int N>
 class BSTObjectArena;
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes; the field names are reasoned).
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 // Write-lock policy for the engine's scoped lock guard.  src: symbol map (BSAutoLockWriteLockPolicy<BSReadWriteLock>::Lock)
 template <class T>

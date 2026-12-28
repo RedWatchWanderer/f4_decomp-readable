@@ -2468,15 +2468,6 @@ public:
     T* m_pObject;
 };
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arRhs) : x(arRhs.x), y(arRhs.y), z(arRhs.z) {}
-};
 
 template <class T>
 class CombatFlagsT {
@@ -2817,15 +2808,6 @@ public:
     T* m_pObject;
 };
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arRhs) : x(arRhs.x), y(arRhs.y), z(arRhs.z) {}
-};
 
 template <class T>
 class CombatFlagsT {

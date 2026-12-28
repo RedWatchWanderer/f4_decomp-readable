@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorRangedThrow in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
@@ -274,22 +275,6 @@ public:
 
 void LoadFourByteField(unsigned int& field, BGSLoadGameBuffer* buffer);
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;  // 08
-};
 
 template <class T>
 class NiPointer

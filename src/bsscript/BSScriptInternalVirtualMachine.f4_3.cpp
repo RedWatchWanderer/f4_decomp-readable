@@ -1,6 +1,7 @@
 // Functions of bsscript/BSScriptInternalVirtualMachine in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
@@ -27,10 +28,6 @@ enum ErrorCode {
 class StreamBuffer;
 }
 
-class BSIntrusiveRefCounted {
-public:
-    volatile long uiRefCount;
-};
 
 class BSStorage {
 public:

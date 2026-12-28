@@ -1,6 +1,7 @@
 // Functions of game/ai/movement/ActorMover in the original source (src: PDB 1.10.155).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -3243,11 +3244,6 @@ class MovementParameters;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AVIMovementParameters@@)
 class IMovementParameters : public BSIntrusiveRefCounted {
@@ -3274,11 +3270,6 @@ class MovementParametersFixed;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AVIMovementParameters@@)
 class IMovementParameters : public BSIntrusiveRefCounted {

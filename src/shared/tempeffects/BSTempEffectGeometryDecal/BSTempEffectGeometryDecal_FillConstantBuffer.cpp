@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <dxgiformat.h>
 // Note: NDEBUG states the unit's release build; the pack omits it (library L0787).
 #ifndef NDEBUG
@@ -9,7 +10,6 @@
 // src: PC_PDB_2019 0x140731d70
 using namespace DirectX;
 
-struct NiPoint3 { float x; float y; float z; };
 
 struct SkinnedDecalCSData {
     unsigned int IndexCount;

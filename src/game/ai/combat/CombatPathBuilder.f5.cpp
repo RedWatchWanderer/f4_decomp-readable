@@ -4,6 +4,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <math.h>
@@ -86,10 +87,6 @@ public:
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 // 0x20 bytes; only the float at +4 is read here (passed as the first height to the pathing distance).
 struct BSPathingActorAttributes {

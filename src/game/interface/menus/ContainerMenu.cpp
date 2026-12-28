@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/ContainerMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "TESForm.h"
@@ -2167,10 +2168,6 @@ namespace ns_BGSListForm_ForEachInList_lambda_d94bfea7 {
 struct BGSKeyword; // src: PDB 1.10.155
 struct TBO_InstanceData; // src: PDB 1.10.155
 
-struct BaseFormComponent // src: PDB 1.10.155
-{
-  virtual ~BaseFormComponent();
-};
 
 struct IKeywordFormBase // src: PDB 1.10.155
 {

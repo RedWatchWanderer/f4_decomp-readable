@@ -1,5 +1,10 @@
 // Functions of shared/tesforms/world/TESObjectREFR in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
@@ -1537,10 +1542,6 @@ public:
     static float GetFormWeight(const TESForm* apForm, const TBO_InstanceData* apInstanceData);
 };
 
-class BSIntrusiveRefCounted {
-public:
-    volatile uint32_t uiRefCount;
-};
 
 class BGSInventoryItem {
 public:
@@ -4192,11 +4193,6 @@ public:
 // src: modding community
 class TESObject : public TESForm {};
 
-// src: RTTI
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 namespace BGSMod {
 namespace Template {
@@ -4253,15 +4249,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 // src: modding community
 template <class Event>
@@ -4396,11 +4384,6 @@ class BaseExtraList {
     void* presence;
 };
 
-// src: PC_PDB_2019 0x141b10910
-class BSReadWriteLock {
-    unsigned int writerThread;
-    unsigned int lockState;
-};
 
 // src: PC_PDB_2019 0x140080750
 class ExtraDataList : public BSIntrusiveRefCounted {

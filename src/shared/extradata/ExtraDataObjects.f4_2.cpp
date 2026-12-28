@@ -1,5 +1,6 @@
 // Functions of shared/extradata/ExtraDataObjects in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
@@ -1007,15 +1008,6 @@ struct Unknown_ScrapArray {
     BSTArrayBase base;
 };
 
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock, f4decomp_symbols.json
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // Locks a BSReadWriteLock for reading.  src: PC_PDB_2019 (BSAutoLockReadLockPolicy)
 template <class T>
@@ -1070,14 +1062,6 @@ struct Unknown_KeywordArray {
     BSTArrayBase base;
 };
 
-// src: PC_PDB_2019 BSExtraData
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint64_t unk10;
-};
 
 // src: PC_PDB_2019 ExtraKeywords
 class ExtraKeywords : public BSExtraData {
@@ -1423,15 +1407,6 @@ bool GetPotentialFirstPersonProject(const char* apProjectName, BSFixedString& ar
 // The empty string.
 extern const char str_empty[];
 
-// src: PC_PDB_2019 BSExtraData
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t cEtype;
-};
 
 // src: PC_PDB_2019 IAnimationGraphManagerHolder
 class IAnimationGraphManagerHolder {
@@ -1719,15 +1694,6 @@ namespace BGSAnimationSystemUtils {
                                   BSTSmallArray<SubgraphIdentifier, 2>& arSubGraphIDA, IdleManagerRootArena* apIdleManagerRootsA);
 }
 
-// src: PC_PDB_2019 (class name)
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
-    uint16_t unk10;
-    uint8_t type;
-};
 
 // src: PC_PDB_2019 (class name)
 class IAnimationGraphManagerHolder {

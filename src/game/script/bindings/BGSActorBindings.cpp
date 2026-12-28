@@ -17859,10 +17859,6 @@ extern int BSScript_TypeInfo_GetRawType(void* form);
 extern void** BSScript_Variable_AsObjectReference(void* ref);
 extern void* BSScript_Object_GetHandle(void* object);
 
-#if defined(__clang__) && defined(_WIN32)
-// Preserve the unit manifest name while returning the full pointer.
-void* BSScript_TypeTraits_TESIdleForm_ExtractFromVariable(void* ref) __asm__("?BSScript_TypeTraits_TESIdleForm_ExtractFromVariable@ns_BSScript_TypeTraits_TESIdleForm_ExtractFromVariable@@YAHPEAX@Z");
-#endif
 void* BSScript_TypeTraits_TESIdleForm_ExtractFromVariable(void* ref)
 {
     bool isReference = BSScript_TypeInfo_GetRawType(ref) == 1;

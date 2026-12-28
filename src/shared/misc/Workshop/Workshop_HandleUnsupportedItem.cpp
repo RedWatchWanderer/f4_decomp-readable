@@ -1,3 +1,4 @@
+#include "ActorValueOwner.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -20,11 +21,6 @@ class ActorValueInfo;
 class Projectile;
 class BGSKeyword;
 class TESBoundObject : public TESForm {};
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo&) const;
-};
 class BSHandleRefObject : public NiRefObject {
 public:
     void DecRef() {

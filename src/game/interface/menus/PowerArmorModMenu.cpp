@@ -1,5 +1,7 @@
 // Functions of game/interface/menus/PowerArmorModMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
@@ -244,12 +246,6 @@ void SetByteAt2F0To0(uint8_t* fields) {
 
 // @f4 0x140ba2fc0
 namespace ns_PowerArmorModMenu_BuildConfirmed {
-class BSReadWriteLock {
-public:
-  void LockForRead() throw();
-  void UnlockRead() throw();
-  unsigned writer, lock;
-};
 struct ReadGuard {
   BSReadWriteLock *pLock;
   ReadGuard(BSReadWriteLock &lock) : pLock(&lock) { lock.LockForRead(); }
@@ -3099,10 +3095,6 @@ int Find_BGSMod_Attachment_Mod_BSScrapArrayAllocator_BGSMod_Attachment_Mod_Power
 
 // @f4 0x140ba6100
 namespace ns_BGSInventoryList_ForEach_lambda_6fac978e {
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -3935,10 +3927,6 @@ public:
 
 class ExtraDataList;
 class TESBoundObject;
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>

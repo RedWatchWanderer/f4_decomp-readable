@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/world/TESWorldSpace in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "TESForm.h"
@@ -4086,9 +4087,6 @@ static int cellCoordinate(float world) {
     whole -= 1.0f;
   return int(whole) >> 12;
 }
-struct NiPoint2 {
-  float x, y;
-};
 struct TESWorldSpace {
   char worldData[0x1d8];
   NiPoint2 minimumCoords, maximumCoords;
@@ -5316,11 +5314,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<Key, Value, Table<Key,
 {
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 struct TESFileContainer { class TESFileArray* pFiles; };
 class TESForm : public BaseFormComponent

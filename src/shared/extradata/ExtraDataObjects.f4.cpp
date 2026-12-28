@@ -4,6 +4,12 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
+#include "BSSoundHandle.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
@@ -884,14 +890,6 @@ class TESObjectREFR;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1071,16 +1069,6 @@ public:
 
 bool TESObjectREFR_GetRefPersists(TESObjectREFR* apRef);  // TESObjectREFR::GetPersistFlagValue (not bound in the symbol map)
 
-// src: PC_PDB_2019 (class layout)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 // src: PC_PDB_2019 (class layout)
 class ExtraReflectorRefs : public BSExtraData
@@ -1144,14 +1132,6 @@ class TESObjectREFR;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1501,10 +1481,6 @@ template<class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
             new (static_cast<T*>(data) + index) T(value);
     }
 };
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 class TESForm : public BaseFormComponent {
 public:
     char formState[24];
@@ -1584,14 +1560,6 @@ private:
     uint32_t uiPreviousContext;
 };
 
-struct BSExtraData
-{
-    virtual ~BSExtraData();
-
-    BSExtraData*   pNext;     // 0x08
-    unsigned short usFlags;   // 0x10
-    unsigned char  eType;     // 0x12
-};
 
 // The guards watching a reference (layout from the 2019 PC symbols; GuardInfo's field names are reasoned from
 // AddGuard's parameter names).
@@ -1684,14 +1652,6 @@ private:
     uint32_t uiPreviousContext;
 };
 
-struct BSExtraData
-{
-    virtual ~BSExtraData();
-
-    BSExtraData*   pNext;     // 0x08
-    unsigned short usFlags;   // 0x10
-    unsigned char  eType;     // 0x12
-};
 
 // The guards watching a reference (layout from the 2019 PC symbols).
 class ExtraGuardedRefData : public BSExtraData
@@ -1995,15 +1955,6 @@ namespace BSResource
     };
 }
 
-// Handle of a playing sound. The type and its 8-byte size are from PC_PDB_2019 (ExtraSayToTopicInfo::SoundHandle);
-// the field names are reasoned.
-class BSSoundHandle
-{
-public:
-    uint32_t uiSoundID;
-    bool bAssumeSuccess;
-    uint8_t eState;
-};
 
 // Base of every piece of extra data attached to a reference. // src: RTTI (??_7BSExtraData@@6B@)
 // Its 0x18-byte size follows from ExtraSayToTopicInfo's first field; the field names are reasoned.
@@ -2853,10 +2804,6 @@ public:
     unsigned char* pPresenceBits;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    volatile uint32_t uiRefCount;
-};
 
 // src: PC_PDB_2019 (class ExtraDataList, 40 bytes)
 class ExtraDataList : public BSIntrusiveRefCounted {
@@ -2940,17 +2887,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -3211,14 +3148,6 @@ void ExtraAliasInstanceArray::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
 namespace ns_ExtraAliasInstanceArray_HasKeyWord {
 class BGSKeyword;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 class BSAutoReadLock {
 public:
@@ -3884,15 +3813,6 @@ struct BSTTuple
     SecondType Second;
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-private:
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (base, member, SaveGame; the size, 0x30)
 class ExtraScriptedAnimDependence : public BSExtraData
@@ -3940,14 +3860,6 @@ struct BSTTuple {
     T2 second;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 class BSAutoWriteLock {
 public:
@@ -3962,14 +3874,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t ucType;
-};
 
 typedef BSTTuple<const BGSKeyword*, bool> KeywordOverride;
 
@@ -4129,14 +4033,6 @@ struct BSTTuple {
     T2 second;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 class BSAutoReadLock {
 public:
@@ -4151,14 +4047,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t ucType;
-};
 
 typedef BSTTuple<const BGSKeyword*, bool> KeywordOverride;
 
@@ -4318,14 +4206,6 @@ bool ExtraKeywords_ApplyOverrides(ExtraKeywordsState* self, void* arKeyword, boo
 
 // @f4 0x1400c5450
 namespace ns_ExtraKeywords_ApplyOverrides_BSScrapArray {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 class BSAutoReadLock {
 public:
@@ -4382,13 +4262,6 @@ struct BSTTuple {
 
 class BGSKeyword;
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint64_t unk010;
-};
 
 class ExtraKeywords : public BSExtraData {
 public:
@@ -4624,15 +4497,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 
 class TESRace;
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-private:
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (base, members, SaveGame; the size, 0x30)
 class ExtraPowerArmor : public BSExtraData
@@ -4837,15 +4701,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-private:
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (base, member, SaveGame; the size, 0x20)
 class ExtraDirectAtTarget : public BSExtraData
@@ -5079,15 +4934,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-private:
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (base, members, SaveGame; the size, 0x28)
 class ExtraRadioRepeater : public BSExtraData
@@ -5207,25 +5053,7 @@ public:
     virtual NiAVObject* GetObjectByName(const BSFixedString& arName);
 };
 
-// src: PC_PDB_2019 (class name).  Reasoned layout.
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
 
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t ucType;
-};
-
-// src: PC_PDB_2019 (class and member names)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 // src: PC_PDB_2019 (class name)
 class BSAutoReadLock {

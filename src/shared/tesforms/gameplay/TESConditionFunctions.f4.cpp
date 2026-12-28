@@ -2,6 +2,9 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "NiBound.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -323,11 +326,6 @@ bool Script::CurrentFurnitureHasKeywordConditionFunction(ConditionCheckParams& a
 
 // @f4 0x1404cc190
 namespace ns_Script_GetWeaponAnimTypeConditionFunction {
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 class TESForm : public BaseFormComponent
@@ -512,13 +510,6 @@ public:
     uint8_t formType;           // 1a
 };
 
-// src: PC_PDB_2019 (NiBound: a centre and a radius)
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;         // 00
-    float m_fRadius;            // 0c
-};
 
 // src: RTTI (NiAVObject; only the world bound at b0 is used here)
 // src: modding-community layout (the world bound at b0, after the local and world transforms)
@@ -867,12 +858,6 @@ bool Script::GetVATSTargetHeightConditionFunction(ConditionCheckParams& arData, 
 
 // @f4 0x1404d17e0
 namespace ns_Script_WornCoversBipedSlotConditionFunction {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 struct BSAutoReadLock
 {
@@ -2255,12 +2240,6 @@ void TESObjectREFR_ForEachInventoryItem_GetItemCountFunctor(Holder* holder, void
 
 // @f4 0x1404de3d0
 namespace ns_Actor_IsBeingRidden {
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-    volatile unsigned uiWriterThread;
-    volatile unsigned uiLockValue;
-};
 template <class T>
 struct BSReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }

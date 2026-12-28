@@ -74,14 +74,6 @@ namespace ns_CombatTargetLocation_CheckAngle {
 // src: PC_PDB_2019 0x141092220
 // CombatTargetLocation::CheckAngle
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    float GetZAngleFromVector() const;
-};
 
 float GetAngleDelta(float afAngle1, float afAngle2);
 
@@ -459,11 +451,6 @@ public:
   bool operator==(const BSPointerHandle &rhs) const { return value == rhs.value; }
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-};
 extern const float DEG_360_CombatTargetMap, TWOPI_CombatTargetMap, real_40490fdb;
 class CombatTargetLocationAngle {
 public:

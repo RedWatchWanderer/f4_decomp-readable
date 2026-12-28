@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatPathingRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
@@ -6426,15 +6427,6 @@ class BSPathingAvoidNodeArray;
 class BSPathingStart;
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
-struct BSPathingLocation {
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pNavMeshes;
-    BSPathingCell* spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags;
-    unsigned char uiClientData;
-};
 
 struct BSPathingGoal {
     NiPoint3 TargetPoint;

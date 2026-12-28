@@ -1,3 +1,4 @@
+#include "NiMatrix3.h"
 #include "BSFixedString.h"
 #include "TESObjectREFR.h"
 
@@ -63,10 +64,6 @@ extern void GameScript_LogFormError_TESForm(class TESForm const *apObj, char con
                           unsigned int aStackID, int aSeverity);
 
 #include <xmmintrin.h>
-class NiMatrix3 {
-public:
-  __m128 rows[3];
-};
 struct NiTransform {
   NiMatrix3 m_Rotate;
   NiPoint3 m_Translate;

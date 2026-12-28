@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/gameplay/BGSComponent in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "TESForm.h"
@@ -854,10 +855,6 @@ extern "C" void MemoryManager_Deallocate(void* a, void* b, void* c);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer[];
 
-struct BaseFormComponent {
-    BaseFormComponent() {}
-    virtual void f();
-};
 
 void* BGSComponent_scalar_deleting_dtor(void* p, int flags) {
     BGSCraftingUseSound_dtor((char*)p + 0x88);

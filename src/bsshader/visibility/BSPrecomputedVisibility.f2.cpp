@@ -1,5 +1,6 @@
 // Functions of bsshader/visibility/BSPrecomputedVisibility in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -145,13 +146,6 @@ public:
     NiPoint3A operator-(const NiPoint3A& pt) const { return NiPoint3A(_mm_sub_ps(*this, pt)); }
 };
 
-// src: PDB 1.10.155 (members)
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 template <class T>
 class NiPointer
@@ -763,13 +757,6 @@ public:
     NiPoint3A operator-(const NiPoint3A& pt) const { return NiPoint3A(_mm_sub_ps(*this, pt)); }
 };
 
-// src: PDB 1.10.155 (members)
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 template <class T>
 class NiPointer

@@ -1,5 +1,7 @@
 // Functions of game/interface/PipboyInventoryData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -211,10 +213,6 @@ bool MatchesSlot(TESObjectARMO const* apArmor, unsigned int aSlot)
 namespace ns_PipboyInventoryUtils_GetNumSlotMatches {
 class BGSKeyword;
 class TBO_InstanceData;
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
@@ -571,10 +569,6 @@ enum ENUM_FORM_ID : uint8_t {
     kNoteForm = 0x32,
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* files; };
@@ -7120,13 +7114,11 @@ public:
 };
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
-class BaseFormComponent {public:virtual ~BaseFormComponent();};
 class TESForm:public BaseFormComponent {
 public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;
 };
 class TESBoundObject:public TESForm {};
 class BGSTerminal:public TESBoundObject {};
-class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 class BGSInventoryItem {
 public:
  class Stack:public BSIntrusiveRefCounted {

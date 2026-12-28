@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
@@ -42,15 +43,6 @@ template <class T> class BSTArray<T, BSScrapArrayAllocator> : public BSScrapArra
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(data)[auiIndex]; }
 };
 
-class NiBound
-{
-  public:
-    NiPoint3 m_kCenter;
-    union {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
-};
 class NiColorA
 {
   public:

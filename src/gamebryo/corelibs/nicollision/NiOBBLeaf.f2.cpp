@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include <math.h>
 #include "NiPoint3.h"
 
@@ -68,12 +69,6 @@ public:
     float z;
 };
 
-// src: PDB 1.10.155 (class): only its size is used here
-class NiTransform
-{
-private:
-    uint8_t unknown000[0x34];
-};
 
 // src: PDB 1.10.155 (members, GetWorldTransform): only the world transform is used here
 class NiAVObject

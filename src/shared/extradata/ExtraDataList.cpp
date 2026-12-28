@@ -1,5 +1,7 @@
 // Functions of shared/extradata/ExtraDataList in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "Setting.h"
@@ -416,11 +418,6 @@ void BaseExtraList_RemoveExtra_BSExtraData(uint64_t argument1,int64_t argument2,
 
 // @f4 0x1400804c0
 namespace ns_BaseExtraList_RemoveExtra_uchar {
-// A piece of extra data attached to an object.
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-};
 
 // The list of extra data of an object, with one bit per kind that is present.
 class BaseExtraList {
@@ -1001,16 +998,6 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle() throw();
 };
 
-// src: PC_PDB_2019 (BSExtraData, reduced)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;     // 08
-    uint16_t usFlags;       // 10
-    uint8_t ucType;         // 12
-};
 
 // src: PC_PDB_2019 (ExtraScriptedAnimDependence, extra data type 0xAF, 0x30 bytes)
 class ExtraScriptedAnimDependence : public BSExtraData
@@ -2613,16 +2600,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-// src: F4SE
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	volatile int32_t threadID;	// 00
-	volatile int32_t lockValue;	// 04
-};
 
 // Takes the read lock and keeps its address for the matching unlock.  src: reasoned
 struct ReadLockScope
@@ -2748,12 +2725,6 @@ public:
     uint32_t refCount;
 };
 
-struct BSReadWriteLock {
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy {
@@ -2898,7 +2869,6 @@ class BGSMessage;
 
 struct BSIntrusiveRefCounted { unsigned int refCount; };
 struct BaseExtraList { void* pData; char pad[0x10]; };
-struct BSReadWriteLock { char data[0x18]; };
 
 struct ExtraTextDisplayData {
     void* vtable;
@@ -3268,7 +3238,6 @@ void ExtraDataList::AddLargeRefOwnerCell(TESObjectCELL* apCell)
 namespace ns_ExtraDataList_ApplyKeywordOverrides_BSScrapArray {
 class BGSKeyword;
 template <class T> class BSScrapArray { public: T* pData; unsigned uCount; unsigned uCapacity; };
-class BSReadWriteLock { public: void LockForRead() throw(); void UnlockRead() throw(); };
 class BSAutoReadLock
 {
 public:
@@ -3352,10 +3321,6 @@ void* FindEntryInType35Collection(void* object)
 
 // @f4 0x14008a080
 namespace ns_ExtraDataList_DecTransCellCount {
-class BSReadWriteLock {
-public:
-    void UnlockWrite();
-};
 
 class ExtraDataList_DecTransCellCount_Handler {
 public:
@@ -3515,15 +3480,6 @@ void ExtraDataList_SetLockList(Owner* self, void* value)
 
 // @f4 0x14008a430
 namespace ns_ExtraDataList_GetInstanceData {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
 
 class BSAutoReadLock
 {
@@ -5828,15 +5784,6 @@ public:
     float m_fScale;
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 // Extra data type 0xAD: the initial transform of an attach node. Its class name is not known; it holds one transform.
 class ExtraAttachNodeTransform : public BSExtraData
@@ -5973,14 +5920,6 @@ struct BSSimpleList {
     BSSimpleList<T>* m_pkNext;
 };
 
-// Shared header of every extra-data record: vtable, padding, then the type byte.
-struct BSExtraData {
-    void* m_pVtbl;
-    void* m_pPad08;
-    uint16_t m_usPad10;
-    uint8_t m_ucType;
-    uint8_t m_ucPad13[5];
-};
 
 // Extra data record 0x39: the list of items this reference has dropped.  // src: PDB 1.10.155
 struct ExtraDroppedItemList : BSExtraData {
@@ -7031,14 +6970,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 class BSAutoWriteLock
 {
@@ -7253,10 +7184,6 @@ public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
 
-struct BSExtraData
-{
-    char pad00[0x18];
-};
 
 class ExtraDataList
 {
@@ -7476,13 +7403,6 @@ void* ExtraDataList_GetLinkedRefChild(void* self, void* a, void* b)
 
 // @f4 0x14008e780
 namespace ns_ExtraDataList_IsPowerLink {
-struct BSExtraData {
-    void* vtable;
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-    uint8_t pad13[5];
-};
 
 struct Element { uint32_t formID; uint32_t linkType; };
 
@@ -7583,13 +7503,6 @@ struct REF_ACTIVATE_DATA
     static void* operator new(size_t size) throw() { return operator_new(size); }
 };
 
-struct BSExtraData
-{
-    void* vfptr;
-    BSExtraData* next;
-    uint32_t pad10;
-    uint32_t pad14;
-};
 
 class ExtraActivateRef : public BSExtraData
 {

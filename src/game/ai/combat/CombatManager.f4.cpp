@@ -1,6 +1,10 @@
 // Functions of game/ai/combat/CombatManager in the original source (src: PDB 1.10.155).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -362,13 +366,6 @@ __forceinline BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > MakeHandle(T *p
   return BSPointerHandleManagerInterface<T, HandleManager>::CreateHandle(p);
 }
 
-class BSReadWriteLock {
-public:
-  void LockForWrite();
-  void UnlockWrite();
-  unsigned int uiWriterThread;
-  unsigned int uiLock;
-};
 
 class BSAutoWriteLock {
 public:
@@ -515,16 +512,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 class BSAutoReadLock {
 public:
@@ -872,16 +859,6 @@ inline BSPointerHandle<Actor> GetActorHandle(Actor* apActor)
     return BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(apActor);
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PC_PDB_2019 (BSAutoWriteLock)
 class BSAutoWriteLock
@@ -1100,13 +1077,6 @@ __forceinline BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > MakeHandle(T *p
   return BSPointerHandleManagerInterface<T, HandleManager>::CreateHandle(p);
 }
 
-class BSReadWriteLock {
-public:
-  void LockForWrite();
-  void UnlockWrite();
-  unsigned int uiWriterThread;
-  unsigned int uiLock;
-};
 
 class BSAutoWriteLock {
 public:
@@ -1281,7 +1251,6 @@ public:
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
 };
 
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
 template <class T>
@@ -1300,7 +1269,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 class TESBoundObject;
 class ExtraDataList;
@@ -1338,13 +1306,6 @@ public:
     bool bPredestroyed;
 };
 class IPostAnimationChannelUpdateFunctor { public: virtual ~IPostAnimationChannelUpdateFunctor(); };
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    void* pUnknown08;
-    unsigned char ucUnknown10;
-};
 class ActorState
 {
 public:
@@ -1670,15 +1631,6 @@ public:
     Entry* pTable;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -2159,12 +2111,6 @@ void CombatManager::FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer) {
 
 // @f4 0x141086e90
 namespace ns_CombatManager_GetCombatGroup {
-class BSReadWriteLock {
-public:
-    unsigned __int64 state;
-    void LockForRead();
-    void UnlockRead();
-};
 
 template<class T>
 struct BSAutoReadLockPolicy {
@@ -2277,7 +2223,6 @@ public:
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
 };
 
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
 template <class T>
@@ -2296,7 +2241,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 class TESBoundObject;
 class ExtraDataList;
@@ -2334,13 +2278,6 @@ public:
     bool bPredestroyed;
 };
 class IPostAnimationChannelUpdateFunctor { public: virtual ~IPostAnimationChannelUpdateFunctor(); };
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    void* pUnknown08; // meaning unknown
-    unsigned char ucUnknown10; // meaning unknown
-};
 class ActorState
 {
 public:

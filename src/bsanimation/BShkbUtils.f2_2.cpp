@@ -1,6 +1,7 @@
 // Functions of bsanimation/BShkbUtils in the original source (src: PDB 1.10.155).
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_BShkbUtils
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <emmintrin.h>
@@ -17,10 +18,6 @@ namespace ns_BShkbUtils_SyncSceneGraphs {
 // src: PC_PDB_2019 0x141704940
 
 
-class NiMatrix3 {
-public:
-    float m_pEntry[3][4];
-};
 
 class NiTransform {
 public:

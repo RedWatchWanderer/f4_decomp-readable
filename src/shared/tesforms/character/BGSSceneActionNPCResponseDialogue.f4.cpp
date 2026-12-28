@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/character/BGSSceneActionNPCResponseDialogue in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -1229,11 +1230,6 @@ template <class T>
 struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // A scene of a quest.  src: PC_PDB_2019 BGSScene (layout)
 class BGSScene : public TESForm, public IKeywordFormBase {

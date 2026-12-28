@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nimain/NiAdditionalGeometryData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <new>
 #include "MemoryManager.h"
 
@@ -89,14 +90,6 @@ inline MemoryManager& GeometryMemoryManager()
     return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-private:
-    unsigned int m_uiRefCount;
-};
 
 class NiObject : public NiRefObject
 {

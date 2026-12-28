@@ -1,6 +1,8 @@
 // Functions of game/ai/movement/MovementPlannerAgentDirectControl in the original source (src: PDB 1.10.155).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
@@ -247,9 +249,6 @@ float MovementPlannerAgentDirectControl_GetTargetSpeed(Owner* self)
 
 // @f4 0x140f3c180
 namespace ns_MovementPlannerAgentDirectControl_SetTargetDirection {
-struct BSReadWriteLock {
-  void UnlockWrite();
-};
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *lock);
 
 class ScopedWriteLock {
@@ -316,15 +315,6 @@ void MovementPlannerAgentDirectControl_SetTargetSpeed(Owner* self, float value)
 namespace ns_MovementPlannerAgentDirectControl_SetTargetAngle {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy
@@ -398,15 +388,6 @@ void MovementPlannerAgentDirectControl::SetTargetAngle(const NiPoint3& arTargetA
 
 // @f4 0x140f3c2c0
 namespace ns_MovementPlannerAgentDirectControl_ClearTargetMovement {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 class BSAutoWriteLock
 {
@@ -1018,11 +999,6 @@ class MovementPlannerAgentDirectControl;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AVMovementAgent@@)
 class MovementAgent : public BSIntrusiveRefCounted {

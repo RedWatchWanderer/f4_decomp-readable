@@ -48,16 +48,6 @@ public:
         m_hits.clear();
     }
 };
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void DecRefCount() {
-        unsigned count = _InterlockedDecrement(&m_uiRefCount);
-        if (!count) DeleteThis();
-    }
-};
 template<class T> struct NiPointer {
     T* ptr;
     ~NiPointer() { if (ptr) ptr->DecRefCount(); }

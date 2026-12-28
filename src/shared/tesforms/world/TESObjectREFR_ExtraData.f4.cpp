@@ -1,5 +1,12 @@
 // Functions of shared/tesforms/world/TESObjectREFR_ExtraData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiMatrix3.h"
+#include "BaseFormComponent.h"
+#include "BSExtraData.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
@@ -17,10 +24,6 @@
 
 // @f4 0x14047bbd0
 namespace ns_TESObjectREFR_HasUsedMarker {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -66,10 +69,6 @@ bool LocalFn(Obj47bbd0* self) {
 
 // @f4 0x14047bc70
 namespace ns_TESObjectREFR_GetMarkerUsed {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -139,9 +138,6 @@ bool LocalFn(Obj47bc70* self, uint32_t val, uint8_t flag) {
 
 // @f4 0x14047bd90
 namespace ns_TESObjectREFR_GetMarkerUser {
-struct BSReadWriteLock {
-    uint8_t unk[8];
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -208,18 +204,6 @@ namespace ns_TESObjectREFR_SetMarkerUsed {
 class BSExtraData;
 class Actor;
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -527,18 +511,6 @@ namespace ns_TESObjectREFR_SetMarkerReserved {
 class BSExtraData;
 class Actor;
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -766,11 +738,6 @@ bool TESObjectREFR::SetMarkerReserved(unsigned int aiMarkerIndex, Actor* apActor
 
 // @f4 0x14047c640
 namespace ns_TESObjectREFR_SetFirstFreeMarkerUsed {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -823,11 +790,6 @@ int32_t TESObjectREFR_SetFirstFreeMarkerUsed(Obj* self, void* arg2, bool arg3) {
 
 // @f4 0x14047c6e0
 namespace ns_TESObjectREFR_SetFirstFreeMarkerReserved {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -899,17 +861,6 @@ protected:
     static void UpdateInitState(char* storage, unsigned int* state);
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -1090,15 +1041,6 @@ float Owner::TESObjectREFR_GetRadioMinWeakSignalDistance()
 
 // @f4 0x14047d030
 namespace ns_TESObjectREFR_GetTransmitterData {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -1136,10 +1078,6 @@ private:
 
 extern "C" BSExtraData* ExtraDataList_GetExtraData(ExtraDataList* list, unsigned char type);
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 class TESForm : public BaseFormComponent {
@@ -1315,11 +1253,6 @@ public:
     bool bNotifying;                                    // +50 guess
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class BSHandleRefObject : public NiRefObject
 {
@@ -1331,17 +1264,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -1539,11 +1462,6 @@ public:
     unsigned char* pPresenceBits;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -1553,10 +1471,6 @@ struct BSAutoLockReadLockPolicy {
 
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> ReadGuard;
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
@@ -1618,18 +1532,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiValue, unsigned int auiSeed);
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-private:
-    unsigned int uiWriterThread;
-    int iLock;
-};
 
 template <class Policy>
 class BSAutoReadWriteLock
@@ -2163,19 +2065,10 @@ class BGSKeyword;
 class Actor;
 class PlayerCharacter;
 class TBO_InstanceData;
-class BSExtraData {
-public:
-  char header[0x18];
-};
 class ExtraOwnership : public BSExtraData {
 public:
   TESForm *owner;
   unsigned ownerRefID;
-};
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
 };
 class BaseExtraList {
 public:
@@ -2532,15 +2425,6 @@ public:
 
 class DoorTeleportData;
 
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock, f4decomp_symbols.json
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // Locks a BSReadWriteLock for reading.  src: PC_PDB_2019 (BSAutoLockReadLockPolicy)
 template <class T>
@@ -2549,15 +2433,6 @@ struct BSAutoLockReadLockPolicy {
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
-// One piece of extra data.  src: PC_PDB_2019 BSExtraData
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 struct REFR_LOCK;
 
@@ -2567,11 +2442,6 @@ public:
     REFR_LOCK* pLock;
 };
 
-// src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 // A list of extra data.  src: PC_PDB_2019 BaseExtraList
 class BaseExtraList {
@@ -2660,17 +2530,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-// src: PC_PDB_2019 ActorValueOwner
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 // src: PC_PDB_2019 ActorValueEvents
 namespace ActorValueEvents {
@@ -3281,14 +3141,6 @@ class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
 };
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 struct BSTSinkArray {
     BSTArrayHeapAllocator allocator;    // 0x00
@@ -3708,11 +3560,6 @@ public:
     virtual ~IKeywordFormBase();
 };
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -3930,11 +3777,6 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
     ObjectRefHandle;
 typedef BSSimpleList<ObjectRefHandle> ObjectRefHandleList;
 
-class NiMatrix3 {
-public:
-  float entry[3][4];
-  bool ToEulerAnglesXYZ(float &rfXAngle, float &rfYAngle, float &rfZAngle) const throw();
-};
 class NiAVObject {
 public:
   char pad00[0x70];
@@ -5380,15 +5222,6 @@ void TESFurniture::ForEachEnabledMarkerIndex<CheckFurnitureInteractingStateFunct
 
 // @f4 0x1404851a0
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_24564d09 {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t threadID;      // 00
-    volatile int32_t lockCount; // 04
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 

@@ -1,5 +1,6 @@
 // Functions of bsshader/ImageSpaceEffectWaterDisplacement in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "BSTArray.h"
@@ -230,11 +231,6 @@ void ImageSpaceEffectWaterDisplacement_Setup(ImageEffect* effect, ImageManager* 
 
 // @f4 0x14288ff60
 namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_uint {
-// A 2D point of the image-space effect.  src: PDB 1.10.155
-struct NiPoint2 {
-    float x;  // 0x00
-    float y;  // 0x04
-};
 
 // The functor handed to BSTArrayBase::InitialReserve: the allocator functor's vtable pointer and
 // the allocator whose heap block gets reserved.  src: PDB 1.10.155

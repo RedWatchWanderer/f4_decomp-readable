@@ -381,12 +381,6 @@ void HUDCrosshair::UpdateSpreadReticleRadius()
 
 // @f4 0x140a24200
 namespace ns_HUDCrosshair_SetExtents {
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 class HUDCrosshair
 {

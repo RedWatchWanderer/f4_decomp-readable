@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -850,19 +851,6 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class Policy> class BSTSmartPointer { public: T *pObject; };
 template<class T> class BSTAtomicValue { public: T value; };
 
-// src: PC_PDB_2019 NiRefObject, BSHandleRefObject. Used reference operations inferred from native call sites.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) == 0) DeleteThis();
-    }
-    unsigned int m_uiRefCount;
-};
 class BSHandleRefObject : public NiRefObject
 {
 public:
@@ -959,12 +947,6 @@ public:
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;
     NiExtraDataContainer *pExtra;
-};
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    union { float m_fRadius; int m_iRadiusAsInt; };
 };
 class NiUpdateData
 {

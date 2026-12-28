@@ -1,14 +1,10 @@
 // Functions of bsshader/BSBatchRenderer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiPoint3.h"
 
 // @f4 0x14287d8f0
 namespace ns_PersistentPassList_AlphaSort {
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiAVObject {
 public:

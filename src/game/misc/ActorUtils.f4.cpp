@@ -2,6 +2,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "Actor.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -200,16 +201,6 @@ public:
     const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size); }
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -1165,15 +1156,6 @@ struct ScrapHashMap {
     ScrapAllocator kAllocator;       // +0x20
 };
 
-// src: PC_PDB_2019 (class name; the lock calls are bound in the shared symbol map)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile int iWriterThread;
-    volatile int iLock;
-};
 
 // Holds a read lock for a scope.  src: PC_PDB_2019 (class name)
 class BSAutoReadLock {

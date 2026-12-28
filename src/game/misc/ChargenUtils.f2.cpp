@@ -1,5 +1,6 @@
 // Functions of game/misc/ChargenUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <new>
 #include <math.h>
 #include "NiPoint3.h"
@@ -105,11 +106,6 @@ bool ComputeEquilateralTriangleWeights(BarycentricWeights &weights, const Triang
 
 // @f4 0x140cad1b0
 namespace ns_BGSChargenUtils_ConvertWeightToTriangleCoord {
-class NiPoint2 {
-public:
-    float x;
-    float y;
-};
 
 extern unsigned S3_ChargenUtils;
 extern float ftriHeight_ChargenUtils_2;

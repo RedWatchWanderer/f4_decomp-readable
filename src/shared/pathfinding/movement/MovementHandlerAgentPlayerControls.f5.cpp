@@ -444,11 +444,6 @@ struct MovementTweenerAgentOutputData {
     NiPoint3 DeltaRotation;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 template<class T>
 struct BSAutoLockReadLockPolicy {

@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/objects/TESObjectMISC in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 
@@ -70,10 +71,6 @@ class BGSFeaturedItemMessage : public BaseFormComponent {
 
 public:
   virtual ~BGSFeaturedItemMessage();
-};
-class IKeywordFormBase {
-public:
-  virtual ~IKeywordFormBase();
 };
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
   void *keywords;

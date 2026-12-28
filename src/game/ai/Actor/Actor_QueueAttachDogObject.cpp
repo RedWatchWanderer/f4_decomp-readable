@@ -4,6 +4,9 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "Setting.h"
@@ -50,17 +53,6 @@ class BGSDialogueBranch;
 class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSKeyword;
-// src: PC_PDB_2019 0x141b10930, 0x141b10bf0 (LockForRead, UnlockRead); src: PDB 1.10.155 (its members): a private
-// stand-in because the shared header declares no lock methods
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 class BGSLoadFormBuffer;
 class BGSLocation;
@@ -462,18 +454,6 @@ namespace BGSMod { namespace Template { class Items; } }
 template <class TScatterKey, class TScatterValue> struct BSTDefaultScatterTable;
 template <class TMapKey, class TMapValue, template <class, class> class TMapAllocator> class BSTHashMap;
 
-// src: PDB 1.10.155 (the destructor, virtual slots 1 to 6 (overload groups in descending slot order), the size, 0x8)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent() = 0;
-    virtual void ClearDataComponent() = 0;
-    virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-};
 
 // src: PDB 1.10.155 (base, the destructor, the constructors, the copy assignment, virtual slots 7 to 73 (overload groups in descending slot order), the overrides declared, parameter names, static members, the size, 0x20, gaps named by their offset)
 class TESForm : public BaseFormComponent
@@ -1443,14 +1423,6 @@ public:
     uint8_t unknown000[0x10];
 };
 
-// src: PDB 1.10.155 (class)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (the read-lock policy: its two static members)
 template <class T>

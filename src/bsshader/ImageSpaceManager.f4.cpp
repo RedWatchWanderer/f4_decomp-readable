@@ -477,11 +477,6 @@ bool TextureEntryDB::BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_la
 
 // @f4 0x1427e7bf0
 namespace ns_BSImagespaceShaderBokehDepthOfFieldPass1_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -565,11 +560,6 @@ BSImagespaceShaderBokehDepthOfFieldPass1::BSImagespaceShaderBokehDepthOfFieldPas
 
 // @f4 0x1427e8370
 namespace ns_BSImagespaceShaderBokehDepthOfFieldPass4_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -653,11 +643,6 @@ BSImagespaceShaderBokehDepthOfFieldPass4::BSImagespaceShaderBokehDepthOfFieldPas
 
 // @f4 0x1427e8690
 namespace ns_BSImagespaceShaderBokehDepthOfFieldPass4Fogged_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -743,11 +728,6 @@ BSImagespaceShaderBokehDepthOfFieldPass4Fogged::BSImagespaceShaderBokehDepthOfFi
 
 // @f4 0x1427ecbf0
 namespace ns_BSImagespaceShaderCopyScaleBias_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -976,11 +956,6 @@ BSImagespaceShaderCopyVisAlpha::BSImagespaceShaderCopyVisAlpha() : BSImagespaceS
 
 // @f4 0x1427ed190
 namespace ns_BSImagespaceShaderDepthOfField_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -1060,11 +1035,6 @@ BSImagespaceShaderDepthOfField::BSImagespaceShaderDepthOfField()
 
 // @f4 0x1427ee030
 namespace ns_BSImagespaceShaderDoubleVision_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -1140,11 +1110,6 @@ BSImagespaceShaderDoubleVision::BSImagespaceShaderDoubleVision()
 
 // @f4 0x1427ee5a0
 namespace ns_BSImagespaceShaderFullScreenColor_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -1219,11 +1184,6 @@ BSImagespaceShaderFullScreenColor::BSImagespaceShaderFullScreenColor()
 
 // @f4 0x1427ee710
 namespace ns_BSImagespaceShaderGammaCorrect_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -1301,11 +1261,6 @@ BSImagespaceShaderGammaCorrect::BSImagespaceShaderGammaCorrect()
 namespace ns_BSImagespaceShaderGammaCorrectLUT_ctor {
 class ImageSpaceTexture;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -1402,11 +1357,6 @@ BSImagespaceShaderGammaCorrectLUT::BSImagespaceShaderGammaCorrectLUT()
 
 // @f4 0x1427eea30
 namespace ns_BSImagespaceShaderGammaCorrectResize_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -1484,11 +1434,6 @@ BSImagespaceShaderGammaCorrectResize::BSImagespaceShaderGammaCorrectResize()
 
 // @f4 0x1427eebb0
 namespace ns_BSImagespaceShaderGammaLinearize_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -1564,11 +1509,6 @@ BSImagespaceShaderGammaLinearize::BSImagespaceShaderGammaLinearize()
 
 // @f4 0x1427eece0
 namespace ns_BSImagespaceShaderGreyScale_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -1640,11 +1580,6 @@ BSImagespaceShaderGreyScale::BSImagespaceShaderGreyScale()
 
 // @f4 0x1427f1ee0
 namespace ns_BSImagespaceShaderHDRTonemapBlendCinematic_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -1724,11 +1659,6 @@ BSImagespaceShaderHDRTonemapBlendCinematic::BSImagespaceShaderHDRTonemapBlendCin
 
 // @f4 0x1427f2180
 namespace ns_BSImagespaceShaderHDRTonemapBlendCinematicFade_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -1809,11 +1739,6 @@ BSImagespaceShaderHDRTonemapBlendCinematicFade::BSImagespaceShaderHDRTonemapBlen
 
 // @f4 0x1427f2460
 namespace ns_BSImagespaceShaderHUDGlass_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -1890,11 +1815,6 @@ BSImagespaceShaderHUDGlass::BSImagespaceShaderHUDGlass()
 
 // @f4 0x1427f2640
 namespace ns_BSImagespaceShaderHUDGlassBlurX_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -1968,11 +1888,6 @@ BSImagespaceShaderHUDGlassBlurX::BSImagespaceShaderHUDGlassBlurX()
 
 // @f4 0x1427f27a0
 namespace ns_BSImagespaceShaderHUDGlassBlurY_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -2313,11 +2228,6 @@ BSImagespaceShaderHUDGlassDropShadow::BSImagespaceShaderHUDGlassDropShadow() : B
 
 // @f4 0x1427f2d20
 namespace ns_BSImagespaceShaderLocalMap_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -2394,11 +2304,6 @@ BSImagespaceShaderLocalMap::BSImagespaceShaderLocalMap()
 
 // @f4 0x1427f2f10
 namespace ns_BSImagespaceShaderLocalMapCompanion_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -2475,11 +2380,6 @@ BSImagespaceShaderLocalMapCompanion::BSImagespaceShaderLocalMapCompanion()
 
 // @f4 0x1427f3100
 namespace ns_BSImagespaceShaderMap_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -2553,11 +2453,6 @@ BSImagespaceShaderMap::BSImagespaceShaderMap()
 
 // @f4 0x1427f3260
 namespace ns_BSImagespaceShaderModMenuEffect_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -2639,11 +2534,6 @@ BSImagespaceShaderModMenuEffect::BSImagespaceShaderModMenuEffect()
 
 // @f4 0x1427f3540
 namespace ns_BSImagespaceShaderModMenuGlowComposite_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -2726,11 +2616,6 @@ BSImagespaceShaderModMenuGlowComposite::BSImagespaceShaderModMenuGlowComposite()
 
 // @f4 0x1427f3860
 namespace ns_BSImagespaceShaderMotionBlur_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -2808,11 +2693,6 @@ BSImagespaceShaderMotionBlur::BSImagespaceShaderMotionBlur()
 
 // @f4 0x1427f3a50
 namespace ns_BSImagespaceShaderNoiseNormalmap_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -2892,11 +2772,6 @@ BSImagespaceShaderNoiseNormalmap::BSImagespaceShaderNoiseNormalmap()
 
 // @f4 0x1427f3cf0
 namespace ns_BSImagespaceShaderNoiseScrollAndBlend_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -2976,11 +2851,6 @@ BSImagespaceShaderNoiseScrollAndBlend::BSImagespaceShaderNoiseScrollAndBlend()
 
 // @f4 0x1427f5b50
 namespace ns_BSImagespaceShaderRadialBlur_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -3055,11 +2925,6 @@ BSImagespaceShaderRadialBlur::BSImagespaceShaderRadialBlur()
 
 // @f4 0x1427f6050
 namespace ns_BSImagespaceShaderRainSplash_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -3141,11 +3006,6 @@ BSImagespaceShaderRainSplash::BSImagespaceShaderRainSplash()
 
 // @f4 0x1427f65e0
 namespace ns_BSImagespaceShaderRainSplashUpdate_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -3220,11 +3080,6 @@ BSImagespaceShaderRainSplashUpdate::BSImagespaceShaderRainSplashUpdate()
 
 // @f4 0x1427f6750
 namespace ns_BSImagespaceShaderRefraction_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -3301,11 +3156,6 @@ BSImagespaceShaderRefraction::BSImagespaceShaderRefraction()
 
 // @f4 0x1427f6a80
 namespace ns_BSImagespaceShaderSAOBlurHCS_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -3386,11 +3236,6 @@ BSImagespaceShaderSAOBlurHCS::BSImagespaceShaderSAOBlurHCS()
 
 // @f4 0x1427f6c00
 namespace ns_BSImagespaceShaderSAOBlurV_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -3466,11 +3311,6 @@ BSImagespaceShaderSAOBlurV::BSImagespaceShaderSAOBlurV()
 
 // @f4 0x1427f6d80
 namespace ns_BSImagespaceShaderSAOBlurVCS_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -3551,11 +3391,6 @@ BSImagespaceShaderSAOBlurVCS::BSImagespaceShaderSAOBlurVCS()
 
 // @f4 0x1427f6f00
 namespace ns_BSImagespaceShaderSAOCameraAndMipsZCS_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -3635,11 +3470,6 @@ BSImagespaceShaderSAOCameraAndMipsZCS::BSImagespaceShaderSAOCameraAndMipsZCS()
 
 // @f4 0x1427f7070
 namespace ns_BSImagespaceShaderSAOCameraZ_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -3715,11 +3545,6 @@ BSImagespaceShaderSAOCameraZ::BSImagespaceShaderSAOCameraZ()
 
 // @f4 0x1427f7220
 namespace ns_BSImagespaceShaderSAOCameraZCS_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -3799,11 +3624,6 @@ BSImagespaceShaderSAOCameraZCS::BSImagespaceShaderSAOCameraZCS()
 
 // @f4 0x1427f7390
 namespace ns_BSImagespaceShaderSAOMinify_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -3878,11 +3698,6 @@ BSImagespaceShaderSAOMinify::BSImagespaceShaderSAOMinify()
 
 // @f4 0x1427f7500
 namespace ns_BSImagespaceShaderSAOMinifyCS_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -3961,11 +3776,6 @@ BSImagespaceShaderSAOMinifyCS::BSImagespaceShaderSAOMinifyCS()
 
 // @f4 0x1427f7620
 namespace ns_BSImagespaceShaderSAOMipsZCS_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -4044,11 +3854,6 @@ BSImagespaceShaderSAOMipsZCS::BSImagespaceShaderSAOMipsZCS()
 
 // @f4 0x1427f7740
 namespace ns_BSImagespaceShaderSAORawAO_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -4129,11 +3934,6 @@ BSImagespaceShaderSAORawAO::BSImagespaceShaderSAORawAO()
 
 // @f4 0x1427f7a20
 namespace ns_BSImagespaceShaderSAORawAOCS_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -4218,11 +4018,6 @@ BSImagespaceShaderSAORawAOCS::BSImagespaceShaderSAORawAOCS()
 
 // @f4 0x1427f7f30
 namespace ns_BSImagespaceShaderSSLRBlurH_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -4298,11 +4093,6 @@ BSImagespaceShaderSSLRBlurH::BSImagespaceShaderSSLRBlurH()
 
 // @f4 0x1427f80e0
 namespace ns_BSImagespaceShaderSSLRBlurV_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -4374,11 +4164,6 @@ BSImagespaceShaderSSLRBlurV::BSImagespaceShaderSSLRBlurV()
 
 // @f4 0x1427f8d20
 namespace ns_BSImagespaceShaderTemporalAAPipboy_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -4463,11 +4248,6 @@ BSImagespaceShaderTemporalAAPipboy::BSImagespaceShaderTemporalAAPipboy()
 
 // @f4 0x1427f9460
 namespace ns_BSImagespaceShaderTextureMask_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -4539,11 +4319,6 @@ BSImagespaceShaderTextureMask::BSImagespaceShaderTextureMask()
 
 // @f4 0x1427f9590
 namespace ns_BSImagespaceShaderUpsampleDynamicResolution_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -4622,11 +4397,6 @@ BSImagespaceShaderUpsampleDynamicResolution::BSImagespaceShaderUpsampleDynamicRe
 
 // @f4 0x1427f99c0
 namespace ns_BSImagespaceShaderVLSComposite_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -4702,11 +4472,6 @@ BSImagespaceShaderVLSComposite::BSImagespaceShaderVLSComposite()
 
 // @f4 0x1427fa360
 namespace ns_BSImagespaceShaderVLSSliceInterp_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -4785,11 +4550,6 @@ BSImagespaceShaderVLSSliceInterp::BSImagespaceShaderVLSSliceInterp()
 
 // @f4 0x1427fa560
 namespace ns_BSImagespaceShaderVLSSliceScatterInterp_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -4864,11 +4624,6 @@ BSImagespaceShaderVLSSliceScatterInterp::BSImagespaceShaderVLSSliceScatterInterp
 
 // @f4 0x1427facc0
 namespace ns_BSImagespaceShaderVLSSliceStencil_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -4946,11 +4701,6 @@ BSImagespaceShaderVLSSliceStencil::BSImagespaceShaderVLSSliceStencil()
 
 // @f4 0x1427fb400
 namespace ns_BSImagespaceShaderVatsTarget_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -5031,11 +4781,6 @@ BSImagespaceShaderVatsTarget::BSImagespaceShaderVatsTarget()
 
 // @f4 0x1427fb6a0
 namespace ns_BSImagespaceShaderVatsTargetDebug_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -5117,11 +4862,6 @@ BSImagespaceShaderVatsTargetDebug::BSImagespaceShaderVatsTargetDebug()
 
 // @f4 0x1427fb980
 namespace ns_BSImagespaceShaderWaterBlendHeightmaps_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:
@@ -5201,11 +4941,6 @@ BSImagespaceShaderWaterBlendHeightmaps::BSImagespaceShaderWaterBlendHeightmaps()
 
 // @f4 0x1427fc290
 namespace ns_BSImagespaceShaderWaterDisplacementWadingRipple_ctor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
 
 class BSReloadShaderI {
 public:

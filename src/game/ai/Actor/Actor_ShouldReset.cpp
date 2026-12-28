@@ -3,6 +3,7 @@
 // TESFullName, BGSLocalizedString, BSFixedStringCS, BGSKeywordForm, BGSEncounterZone and ENCOUNTER_ZONE_DATA from the
 // PC_PDB_2019 class layouts (library pdb_class); callees by their map names.
 #include "f4_common.h"
+#include "AITimer.h"
 #include "NiPoint3.h"
 #include "ACTOR_CRITICAL_STAGE.h"
 #include "AITimeStamp.h"
@@ -107,12 +108,6 @@ public:
     unsigned char ucPreferredSpeed;   // 0x2b
 };
 
-// src: PC_PDB_2019 AITimer (0x8)
-class AITimer {
-public:
-    float fStartTime;   // 0x0
-    float fTargetTime;   // 0x4
-};
 
 // src: PC_PDB_2019 AIProcess (fields up to the last one used)
 class AIProcess {

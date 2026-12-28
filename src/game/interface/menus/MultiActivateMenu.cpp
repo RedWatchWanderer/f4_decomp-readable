@@ -1,5 +1,7 @@
 // Functions of game/interface/menus/MultiActivateMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSIntrusiveRefCounted.h"
 #include <memory>
 #include <stdint.h>
 #include "BSTArray.h"
@@ -923,12 +925,6 @@ bool UIUtils_ArraysEqual_MultiActivateManager(const ButtonArray* lhs, const Butt
 namespace ns_BSTArray_CopyTo_MultiActivateManager {
 // src: PC_PDB_2019 0x140b7c270
 
-// A reference-counted object; the last release deletes it.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    unsigned int m_uiRefCount;
-};
 
 template <class CharT, int N, class Policy>
 class BSStringT : public Policy {
@@ -1854,11 +1850,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AVIMultiActivateUser@@)
 class IMultiActivateUser : public BSIntrusiveRefCounted {

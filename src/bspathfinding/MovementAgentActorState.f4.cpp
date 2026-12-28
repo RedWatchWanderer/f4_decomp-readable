@@ -2,6 +2,7 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
@@ -19,16 +20,6 @@ namespace ns_MovementAgentActorState_UpdateSmallDelta {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 BSReadWriteLock (bscore/bsreadwritelock.h; LockForRead 0x141b10930, UnlockRead 0x141b10bf0)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
-};
 
 // Holds a lock for reading for its scope.
 class BSAutoReadLock
@@ -279,15 +270,6 @@ void MovementAgentActorState::UpdateSmallDelta(const MovementPlannerUpdateDataSm
 
 // @f4 0x142502b90
 namespace ns_MovementAgentActorState_SetFaceTarget_float {
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-private:
-    unsigned int owningThread;
-    volatile unsigned int lockCount;
-};
 
 template <class LockType> struct BSAutoLockWritePolicy {
     static void Lock(LockType& lock) { lock.LockForWrite(); }

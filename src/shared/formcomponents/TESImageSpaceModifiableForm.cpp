@@ -1,5 +1,6 @@
 // Functions of shared/formcomponents/TESImageSpaceModifiableForm in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "BSTArray.h"
@@ -131,7 +132,7 @@ void TESImageSpaceModifiableForm_InitComponent(Object* obj, Form* form)
 // @f4 0x14015b040
 namespace ns_TESImageSpaceModifiableForm_CopyComponent {
 // src: FO4 RTTI identifies BaseFormComponent and TESImageSpaceModifiableForm.
-class BaseFormComponent{public:virtual ~BaseFormComponent();};class TESImageSpaceModifiableForm:public BaseFormComponent{public:void* imageSpace;void CopyComponent(BaseFormComponent*);};void TESImageSpaceModifiableForm::CopyComponent(BaseFormComponent* value){TESImageSpaceModifiableForm* other=dynamic_cast<TESImageSpaceModifiableForm*>(value);if(other)imageSpace=other->imageSpace;}
+class TESImageSpaceModifiableForm:public BaseFormComponent{public:void* imageSpace;void CopyComponent(BaseFormComponent*);};void TESImageSpaceModifiableForm::CopyComponent(BaseFormComponent* value){TESImageSpaceModifiableForm* other=dynamic_cast<TESImageSpaceModifiableForm*>(value);if(other)imageSpace=other->imageSpace;}
 }   // namespace ns_TESImageSpaceModifiableForm_CopyComponent
 
 // @f4 0x14015b090

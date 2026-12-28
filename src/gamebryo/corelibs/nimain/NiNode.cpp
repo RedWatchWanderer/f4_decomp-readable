@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nimain/NiNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <string.h>
 #include <wchar.h>
 #include <intrin.h>
@@ -992,21 +993,6 @@ uint64_t NiNode_DetachChildAt(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141b98df0
 namespace ns_NiNode_DetachAllChildren {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer {
@@ -1618,7 +1604,6 @@ struct NiPoint3 {
     }
 };
 struct NiPoint4 { float x, y, z, w; };
-struct NiMatrix3 { NiPoint4 m_pEntry[3]; }; // Rotation matrix rows.
 struct NiTransform
 {
     NiMatrix3 m_Rotate;

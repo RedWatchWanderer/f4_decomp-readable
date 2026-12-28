@@ -1,5 +1,7 @@
 // Functions of shared/ai/BGSAIWorldLocationPrimitive in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiTransform.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
@@ -216,6 +218,7 @@ struct Unknown_ContextScope {
 
     uint32_t saved;
 };
+
 
 // A 3x3 rotation matrix.  src: PC_PDB_2019 NiMatrix3
 class NiMatrix3 {
@@ -767,6 +770,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
+
 // A 3x3 rotation matrix.  src: PC_PDB_2019 NiMatrix3
 class NiMatrix3 {
 public:
@@ -1041,19 +1045,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-// A 3x3 rotation matrix.  src: PC_PDB_2019 NiMatrix3
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
-// A rotation, translation and scale.  src: PC_PDB_2019 NiTransform
-class NiTransform {
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 // A shape used for AI locations.  src: PC_PDB_2019 BGSPrimitive
 class BGSPrimitive {
@@ -1408,19 +1400,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-// A 3x3 rotation matrix.  src: PC_PDB_2019 NiMatrix3
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
-// A rotation, translation and scale.  src: PC_PDB_2019 NiTransform
-class NiTransform {
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 // A shape used for AI locations.  src: PC_PDB_2019 BGSPrimitive
 class BGSPrimitive {

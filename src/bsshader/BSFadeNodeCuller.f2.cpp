@@ -1,5 +1,6 @@
 // Functions of bsshader/BSFadeNodeCuller in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint3.h"
 
 // @f4 0x1428844f0
 namespace ns_BSFadeNodeCuller_Process {
@@ -13,16 +14,6 @@ class NiRTTI;
 class NiSwitchNode;
 class NiVisibleArray;
 
-// src: PDB 1.10.155 (members, Dot as operator*)
-class NiPoint3
-{
-public:
-    float operator*(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (members, Distance and its parameter)
 class NiPlane

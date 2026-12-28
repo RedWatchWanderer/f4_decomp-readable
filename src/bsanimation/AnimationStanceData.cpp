@@ -1099,7 +1099,6 @@ struct AnimationStanceStorage {
   }
 };
 
-class NiPoint3 {};
 
 class AnimationStanceDataBase {
 public:
@@ -3524,9 +3523,6 @@ public:
     }
 };
 
-struct NiPoint3 {
-    float x, y, z;
-};
 
 template <class T> class AnimationStanceNodeLocationData {
 public:

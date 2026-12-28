@@ -1,5 +1,6 @@
 // Functions of shared/sky/Precipitation in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
@@ -713,18 +714,6 @@ inline long AtomicDecrement(volatile long* value)
     return count;
 }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();      // +0x08
-    void DecRefCount()
-    {
-        if (!AtomicDecrement(&m_uiRefCount))
-            DeleteThis();
-    }
-    volatile long m_uiRefCount;     // +0x08
-};
 
 template <class T>
 class NiPointer

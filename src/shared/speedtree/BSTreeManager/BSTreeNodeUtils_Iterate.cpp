@@ -4,6 +4,9 @@
 // TESObjectTREE, TESBoundObject, BGSModelMaterialSwap, TESModel, TESFullName, TESProduceForm, BaseTreeData, OBJ_TREE;
 // shared TESObjectREFR.h, NiRefObject.h, NiPoint3.h, BSFixedString.h, BSTArray.h, BSTArray_inst.h, BSSpinLock.h.
 #include "f4_common.h"
+#include "NiBound.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiPoint2.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -79,17 +82,6 @@ public:
     float m_fScale;
 };
 
-// src: PC_PDB_2019 NiBound
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
-};
 
 // src: PC_PDB_2019 NiTFlags<unsigned __int64,NiAVObject>
 template<class T, class C> class NiTFlags
@@ -239,12 +231,6 @@ struct BoneData
     unsigned int uiParentWorldBoneRotationIndex;
 };
 
-// src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
-};
 
 // src: PC_PDB_2019 BaseTreeData
 class BaseTreeData : public BSIntrusiveRefCounted
@@ -382,13 +368,6 @@ template<class T, template<class> class B> struct BSTSingletonSDM : public BSTSi
 {
 };
 
-// src: PC_PDB_2019 NiPoint2
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 // src: PC_PDB_2019 BSTreeManager
 class BSTreeManager : public BSTSingletonSDM<BSTreeManager, BSTSingletonSDMOpStaticBuffer>

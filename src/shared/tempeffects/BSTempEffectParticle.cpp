@@ -2,6 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -1643,13 +1644,6 @@ public:
 };
 
 struct NiMatrix3 { float m_pEntry[3][4]; };  // three four-float rows
-struct NiTransform
-{
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
 class NiAVObject : public NiObjectNET
 {

@@ -1,5 +1,6 @@
 // Functions of game/savegame/BGSSaveLoadChangesMap in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include <string.h>
@@ -7,11 +8,6 @@
 
 // @f4 0x140cd7fe0
 namespace ns_BGSSaveLoadChangesMap_RemoveAllChanges {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 

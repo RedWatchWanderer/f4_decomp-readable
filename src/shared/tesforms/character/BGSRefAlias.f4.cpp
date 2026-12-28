@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/character/BGSRefAlias in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -561,15 +562,6 @@ struct BaseExtraList {
     unsigned char* pFlags;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    unsigned owningThread;
-    unsigned lockState;
-};
 
 class ExtraDataList {
 public:
@@ -881,12 +873,6 @@ class SpellItem;
 class BGSMessage;
 class TESBoundObject;
 class BGSRefAlias;
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  unsigned state[2];
-};
 struct BSReadLockGuard {
   BSReadWriteLock *pLock;
   explicit BSReadLockGuard(BSReadWriteLock *lock) : pLock(lock) {

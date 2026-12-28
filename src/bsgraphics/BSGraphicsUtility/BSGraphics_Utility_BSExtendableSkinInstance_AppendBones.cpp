@@ -1,6 +1,8 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "NiObject.h"
@@ -55,34 +57,7 @@ class NiStream;
 class NiObjectGroup;
 class NiControllerManager;
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, the destructor, virtual slots 2 to 39 with their parameters
-// (the IsNode pair in descending slot order))
-// src: PDB 1.10.155 (members, m_kCenter, the radius union; the size, 0x10)
-class NiBound
-{
-public:
-    NiBound();
 
-    NiPoint3 m_kCenter;   // 00
-    union
-    {
-        float m_fRadius;      // 0c
-        int m_iRadiusAsInt;   // 0c
-    };
-};
-
-// src: PDB 1.10.155 (members; the size, 0x40)
-class NiTransform
-{
-public:
-    NiTransform(const NiTransform& aRhs);
-    NiTransform();
-    const NiTransform& operator=(const NiTransform& aRhs);
-
-    uint8_t unknown000[0x30];
-    NiPoint3 m_Translate;   // 30
-    float m_fScale;         // 3c
-};
 
 // src: PDB 1.10.155 (base; the size, 0x28)
 class NiObjectNET : public NiObject

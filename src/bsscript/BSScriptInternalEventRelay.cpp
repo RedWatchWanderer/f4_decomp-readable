@@ -1,5 +1,6 @@
 // Functions of bsscript/BSScriptInternalEventRelay in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include <stdint.h>
 #include <atomic>
@@ -146,10 +147,6 @@ struct StreamBuffer {
   char *pCurrent;
 };
 } // namespace BSStorageDefs
-class BSIntrusiveRefCounted {
-public:
-  unsigned int uiRefCount;
-};
 class BSStorage {
 public:
   virtual ~BSStorage();

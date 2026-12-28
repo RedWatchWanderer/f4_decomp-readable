@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -356,10 +357,6 @@ void BSNavmesh::DeleteExtraEdgeInfo(unsigned short aiExtraInfo)
 namespace ns_BSNavmesh_CreatePortal {
 struct BSNavmeshVertex;
 
-class BSIntrusiveRefCounted {
-protected:
-    long refCount;
-};
 
 class AutoMemContext {
 public:
@@ -647,7 +644,6 @@ public:
 };
 
 class BSNavmeshVertexArray : public BSTArray<BSNavmeshVertex> {};
-struct BSIntrusiveRefCounted { long refCount; };
 
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
@@ -1986,16 +1982,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// A reference-counted object.  src: PC_PDB_2019 NiRefObject
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-
-    uint32_t m_uiRefCount;
-};
 
 // What an obstacle changed in a navmesh, to undo it.  src: PC_PDB_2019 BSNavmeshObstacleUndoData
 class BSNavmeshObstacleUndoData : public NiRefObject {

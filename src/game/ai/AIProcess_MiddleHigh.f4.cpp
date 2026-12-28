@@ -13,6 +13,10 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "AITimer.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "MemoryManager.h"
@@ -1652,12 +1656,6 @@ public:
     BSSimpleList* pNext;
 };
 
-// A timer.  src: PC_PDB_2019 AITimer
-class AITimer {
-public:
-    float fStartTime;
-    float fTargetTime;
-};
 
 // The process data of an actor.  src: PC_PDB_2019 AIProcess
 class AIProcess {
@@ -2947,12 +2945,6 @@ public:
     uint8_t pad108[0x110 - 0x108];
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint8_t pad08[0x18 - 0x8];
-};
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
@@ -3398,10 +3390,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const;
 };
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 class ExtraDataList {
 public:
@@ -3456,13 +3444,6 @@ enum SIT_SLEEP_STATE {
     kWantToWake
 };
 
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-private:
-    char targetData[0x10];
-};
 
 class ActorState {
 public:
@@ -5656,26 +5637,6 @@ namespace ns_AIProcess_GetLightingShaderProperty {
 
 class BSLightingShaderProperty;
 
-// Intrusive reference-counted base: the count sits just past the vtable pointer,
-// and the virtual DeleteThis is the vtable slot at +0x08.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject() {}
-    virtual void DeleteThis() {}
-    void IncRefCount() { _InterlockedIncrement(&referenceCount); }
-    void IncRefCountFast() { ++referenceCount; }
-    void DecRefCount()
-    {
-        long r = _InterlockedDecrement(&referenceCount);
-        if (r == 0) {
-            DeleteThis();
-        }
-    }
-
-protected:
-    long referenceCount;   // +0x08
-};
 
 class BSLightingShaderProperty : public NiRefObject
 {
@@ -7317,13 +7278,6 @@ private:
     uint8_t referenceData[0x110 - 0x30];
 };
 
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-private:
-    uint8_t targetData[0x10];
-};
 
 enum SIT_SLEEP_STATE { kNotSittingOrSleeping = 0 };
 enum PROCESS_TYPE { kMiddleHighProcess = 1 };
@@ -8309,29 +8263,6 @@ public:
     uint8_t unknown0f0[0x20];
 };
 
-// src: PDB 1.10.155 (class, virtual slots, the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-
-private:
-    void* pPostUpdateDispelList;
-    unsigned char ucFlags;
-    uint8_t unknown011[0x7];
-};
 
 // src: PDB 1.10.155 (the flag word)
 template <class T, class TOwner>
@@ -9625,16 +9556,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -9845,16 +9766,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock

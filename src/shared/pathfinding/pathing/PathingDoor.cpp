@@ -1,5 +1,6 @@
 // Functions of shared/pathfinding/pathing/PathingDoor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <new>
 #include "BSFixedString.h"
 #include <intrin.h>
@@ -360,9 +361,6 @@ static inline BSPointerHandle<TESObjectREFR> GetHandle(TESObjectREFR *apObject) 
   return BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(apObject);
 }
 
-struct BSIntrusiveRefCounted {
-  mutable unsigned refCount;
-};
 class BSPathingDoor : public BSIntrusiveRefCounted {
 public:
   virtual ~BSPathingDoor();

@@ -1342,26 +1342,6 @@ public:
     float m_fScale;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long c = _InterlockedDecrement(&m_uiRefCount);
-        CheckDelete(c);
-    }
-
-    void CheckDelete(const long& c)
-    {
-        if (c == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer

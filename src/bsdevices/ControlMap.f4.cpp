@@ -2,6 +2,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -282,14 +283,6 @@ public:
     void* pData;   // 0x0
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
-};
 
 inline const BSFixedString& BSShaderDataEmptyPath()
 {
@@ -474,11 +467,6 @@ namespace UserEvents {
 enum INPUT_CONTEXT_ID : int;
 }
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 extern BSReadWriteLock nsControlMap_ContextArrayLock;
 

@@ -2,6 +2,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <type_traits>
 #include "Actor.h"
@@ -604,16 +605,6 @@ public:
     float fHeldDownSecs;      // 0x3c
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock::LockForRead, UnlockRead)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 class BSAutoReadLock
 {
@@ -779,15 +770,6 @@ public:
     uint32_t uiPrevious;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiUnknown00;   // meaning unknown
-    uint32_t uiUnknown04;   // meaning unknown
-};
 
 class InputEvent
 {
@@ -1670,16 +1652,6 @@ void PlayerControls::RegisterHandlers() {
 
 // @f4 0x140f45760
 namespace ns_PlayerControls_UnregisterHandler {
-// src: PC_PDB_2019 (BSReadWriteLock::LockForWrite, UnlockWrite)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PC_PDB_2019 (BSAutoWriteLock)
 class BSAutoWriteLock

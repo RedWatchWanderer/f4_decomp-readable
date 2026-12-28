@@ -1,5 +1,7 @@
 // Functions of shared/tesforms/world/ImageSpaceModifierInstance in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
@@ -324,8 +326,6 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::TriggerIfNotActi
 // @f4 0x1403979a0
 namespace ns_ImageSpaceModifierInstanceRB_ctor {
 class NiPoint2 { public: float x, y; };
-class NiBound { public: NiPoint3 center; float radius; };
-class NiTransform { public: float rotate[3][4]; NiPoint3 translate; float scale; };
 class NiNode;
 class NiTimeController;
 class NiExtraDataContainer;

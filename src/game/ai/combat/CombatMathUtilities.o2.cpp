@@ -433,10 +433,6 @@ Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
 
 // @f4 0x14093f770
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Box {
-class __declspec(align(16)) NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiPoint3 {
 public:

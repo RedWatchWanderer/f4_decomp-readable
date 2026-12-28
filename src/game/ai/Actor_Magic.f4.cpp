@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSPointerHandle.h"
 #include <intrin.h>
@@ -51,17 +52,6 @@ namespace ns_Actor_IsRefractive {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);   // __imp_Sleep 0x142c175b8
 
-// 8 bytes: the writing thread's id, then the reader count with the write flag 0x80000000. All four are calls.
-class BSReadWriteLock {
-public:
-    void LockForRead();     // 0x141b10930
-    void LockForWrite();    // 0x141b109b0
-    void UnlockRead();      // 0x141b10bf0
-    void UnlockWrite();     // 0x141b10c00
-
-    uint32_t writerThread;
-    uint32_t lockState;
-};
 
 // 4 bytes, one word: 0 free, 1 taken. Both halves are inline in the game; Lock below is byte for byte the
 // out-of-line copy at 0x140004c90.
@@ -167,10 +157,6 @@ bool Actor::IsRefractive()
 
 // @f4 0x140e10f10
 namespace ns_Actor_GetCurrentWeaponEnchantment {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -256,10 +242,6 @@ void* LocalFn(ObjE10f10* self, HandleE10f10 a) {
 
 // @f4 0x140e11000
 namespace ns_Actor_GetCurrentWeaponPoison {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -2950,15 +2932,6 @@ public:
     BSTSmartPointer<Stack> spStackData;  // 08
 };
 
-// src: PDB 1.10.155 (LockForRead, UnlockRead; the size); a private stand-in until include/ has it
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint8_t unknown000[0x8];
-};
 
 // src: PDB 1.10.155 (Lock and Unlock): the read-lock policy of the shared BSAutoLock; the parameter name is ours
 template <class T>
@@ -3070,16 +3043,6 @@ enum ENUM_FORM_ID
 {
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock

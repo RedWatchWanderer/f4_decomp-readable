@@ -2188,9 +2188,6 @@ struct ACTOR_BASE_DATA {
     uint16_t templateFlags;
 };
 
-struct BaseFormComponent {
-    void* vftable;
-};
 
 class TESLevItem;
 class BGSVoiceType;

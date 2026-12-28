@@ -1,5 +1,6 @@
 // Functions of bsmain/BSOcclusionBox in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
@@ -205,10 +206,6 @@ union __declspec(align(16)) NiPoint4
     float m_pt[4];
 };
 
-struct __declspec(align(16)) NiMatrix3
-{
-    NiPoint4 m_pEntry[3];
-};
 
 enum BSMBCullResult  // src: PDB 1.10.155
 {

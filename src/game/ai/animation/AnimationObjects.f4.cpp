@@ -728,7 +728,6 @@ private:
     uint32_t oldContext;
 };
 
-// src: PDB 1.10.155, SetAppCulled and its virtual slot
 // src: PDB 1.10.155, reference count and deletion contract
 class IOTask
 {

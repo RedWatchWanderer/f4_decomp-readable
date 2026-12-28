@@ -1,5 +1,7 @@
 // Functions of shared/formcomponents/BGSOpenCloseForm in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -513,16 +515,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
     // src: PC_PDB_2019 0x14081cdb0
     bool HasAnimationGraphManager() const;
-};
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
-// src: PC_PDB_2019 ActorValueOwner
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 // src: PC_PDB_2019 BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
 class BSTEventSourceActorValue {

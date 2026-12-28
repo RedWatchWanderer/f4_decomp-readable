@@ -5,6 +5,9 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
+#include "NiBound.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSSpinLock.h"
@@ -1535,27 +1538,11 @@ public:
     virtual void UpdateCellState();
 };
 
-// src: RTTI for the base and reasoned name for the count-bearing extra data
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
-    uint64_t unknown10;
-};
 
 struct CellLoadExtra : BSExtraData {
     uint32_t loadCount;
 };
 
-// src: unlock symbol and matching read and write lock operations
-class BSReadWriteLock {
-public:
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    uint32_t lockState;
-};
 
 // src: reasoned names for the extra data and its lock
 struct CellExtraDataList {
@@ -9830,11 +9817,6 @@ public:
   int iFrameCounter;
   float fPreviousMaxA;
 };
-class BSReadWriteLock {
-public:
-  void LockForWrite();
-  void UnlockWrite();
-};
 class BSAutoWriteLock {
 public:
   BSReadWriteLock *pLock;
@@ -10129,10 +10111,6 @@ struct ScopedMemoryContext {
   uint32_t saved;
 };
 
-class BSReadWriteLock {
-public:
-  char lockData[8];
-};
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *self) throw();
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *self) throw();
 
@@ -12484,11 +12462,6 @@ public:
     unsigned int updateState;
 };
 
-class NiBound {
-public:
-    NiPoint3 center;
-    float radius;
-};
 
 class NiNode;
 class NiExtraDataContainer;
@@ -18098,11 +18071,6 @@ void Holder::MoveToAlwaysRender_TESObjectCELL_TESObjectREFR(Ref* ref, Arg* arg, 
 
 // @f4 0x1403c86f0
 namespace ns_AttachToPortalInRoom {
-class NiBound {
-public:
-  NiPoint3 m_kCenter;
-  float m_fRadius;
-};
 
 class NiPlane {
 public:
@@ -18313,12 +18281,6 @@ class BSMultiBoundRoom;
 struct LOADED_CELL_DATA;
 class NiCollisionObject;
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiAVObject : public NiRefObject
 {
@@ -20513,9 +20475,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 
-struct NiMatrix3 { float m_entry[3][4]; }; // Three rows of four floats.
-struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
-struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
 class NiRTTI;
 class NiSwitchNode;

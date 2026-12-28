@@ -2,6 +2,11 @@
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
+#include "BSExtraData.h"
 #include "BSIntrusiveRefCounted.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -1645,18 +1650,6 @@ private:
     TBO_InstanceData* instanceData;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void DecRefCount() {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long refCount;
-};
 
 class EquippedItemData : public NiRefObject {};
 
@@ -1768,17 +1761,6 @@ public:
 
 class BGSEquipSlot;
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual void VirtualSlot001();
-    virtual void VirtualSlot002();
-    virtual void VirtualSlot003();
-    virtual void VirtualSlot004();
-    virtual void VirtualSlot005();
-    virtual void CopyComponent(BaseFormComponent* apComponent);
-};
 
 class BGSEquipType : public BaseFormComponent
 {
@@ -2222,17 +2204,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -2274,14 +2246,6 @@ public:
     bool bPredestroyed;                          // +10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
 class ActorState
 {
@@ -3132,11 +3096,6 @@ class TESObjectREFR {
 public:
   virtual ~TESObjectREFR();
   char refData[0x110 - 8];
-};
-class MagicTarget {
-public:
-  virtual ~MagicTarget();
-  char data[0x10];
 };
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState {
@@ -4143,12 +4102,6 @@ namespace ns_Actor_Combat_lambda_1460b8cc_operator_call {
 // src: PC_PDB_2019 0x140e081c0
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 class BSAutoReadLock
 {
@@ -4832,14 +4785,6 @@ public:
     void* spStackData;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -4917,15 +4862,7 @@ public:
     virtual ~IAnimationGraphManagerHolder() {}
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase() {}
-};
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner() {}
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 };
@@ -5112,13 +5049,6 @@ BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambd
 namespace ns_BGSInventoryItem_ForEachStack_lambda_f6564e63 {
 class TESBoundObject;
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short uiUnknown10; // meaning unknown
-    unsigned char cType;
-};
 
 class ExtraHealth : public BSExtraData {
 public:
@@ -5134,11 +5064,6 @@ public:
     unsigned char* pPresenceBits;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -5229,15 +5154,6 @@ namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -5592,10 +5508,6 @@ BGSObjectInstance* Actor::GetCurrentItem(BGSObjectInstance* apResult, int aEquip
 namespace ns_Actor_GetCurrentItem_TESObjectWEAP_43 {
 enum ENUM_FORM_ID { kWeapon = 0x2b };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 class TESForm : public BaseFormComponent {

@@ -1,5 +1,7 @@
 // Functions of game/ai/PowerArmor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 
 // @f4 0x1409ce860
@@ -66,14 +68,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& pointer);
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile uint32_t threadID;
-    volatile uint32_t lockValue;
-};
 
 class BSReadLockGuard {
 public:
@@ -87,10 +81,6 @@ public:
     BSReadWriteLock* m_lock;
 };
 
-class BSExtraData {
-public:
-    char pad00[0x18];
-};
 
 class ExtraAnimGraphPreload : public BSExtraData {
 public:

@@ -1,5 +1,6 @@
 // Functions of bsanimation/BSSpeedSampleData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <windows.h>
 #include <intrin.h>
 #include <cstddef>
@@ -288,11 +289,6 @@ bool BSTArray_DirectionSampleData::BSTArray_SetSize_BSSpeedSampleStateData(uint3
 
 // @f4 0x141897ef0
 namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_SetSize {
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 extern "C" bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 extern "C" bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount,

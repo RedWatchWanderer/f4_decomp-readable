@@ -1,5 +1,7 @@
 // Functions of bsshader/BSLight in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -134,10 +136,6 @@ namespace ns_BSLight_AddObjectCullVis {
 class NiNode;
 class BSFadeNode;
 
-class NiBound {
-public:
-    float fData[4];
-};
 
 class NiAVObject {
 public:
@@ -393,9 +391,6 @@ public:
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 };
 
-class NiMatrix3 {
-    NiPoint3A m_aafEntry[3]; // src: reasoned name for the matrix rows.
-};
 
 // src: PC_PDB_2019, BSLight layout through FadeNodeListLock.
 class BSLight : public NiRefObject {
@@ -588,9 +583,6 @@ __declspec(align(16)) struct NiPoint3A { // src: PC_PDB_2019, BSLight::bPointPos
     }
 };
 
-struct NiMatrix3 { // src: PC_PDB_2019, BSLight::kShapeRotation
-    NiPoint3A rows[3]; // src: reasoned name from the matrix layout
-};
 
 struct NiTransform { // src: modding community
     NiMatrix3 rotate;

@@ -2,6 +2,8 @@
 #define NIPOINT2_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -20,11 +22,6 @@
 namespace ns_HUDMarkerData_ctor_TESObjectREFR {
 #define NIPOINT3_SPECIAL_MEMBERS
 
-class NiPoint2 {
-public:
-    float x;
-    float y;
-};
 
 __declspec(align(16)) class NiPoint3A : public NiPoint3 {
 public:
@@ -132,15 +129,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {

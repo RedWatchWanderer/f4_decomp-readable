@@ -1,5 +1,9 @@
 // Functions of shared/misc/Workshop in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "BaseFormComponent.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -2874,12 +2878,6 @@ public:
     iterator end() { return iterator(!size ? 0 : (T*)this->data + size); }
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned char type;
-};
 
 namespace Workshop {
 class ExtraData : public BSExtraData {
@@ -2931,12 +2929,6 @@ public:
     iterator end() { return iterator(!size ? 0 : (T*)this->data + size); }
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned char type;
-};
 
 namespace Workshop {
 class ExtraData : public BSExtraData {
@@ -3300,18 +3292,6 @@ class Actor;
 
 class BGSSaveFormBuffer;
 
-// src: PDB 1.10.155 (class and members)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    virtual bool CompareImpl(const BSExtraData& arOther) const;
-    virtual bool CompareForUI(const BSExtraData* apOther) const;
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 class BGSSaveGameBuffer
 {
@@ -3609,15 +3589,6 @@ public:
 
 }  // namespace PowerUtils
 
-// The base of every extra data entry.  src: PC_PDB_2019 BSExtraData (layout)
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t cEtype;
-};
 
 namespace Workshop {
 
@@ -9412,11 +9383,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PC_PDB_2019 (TESObjectREFR, reduced)
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
@@ -12024,13 +11990,6 @@ bool Workshop_lambda_aef25697_operator_call(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x14020e320
 namespace ns_Workshop_QueueResourceRecalculation {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t data[2];
-};
 
 template <int A, int B> class BSUntypedPointerHandle
 {
@@ -12293,12 +12252,6 @@ public:
   NiPoint3 m_Translate;
   float m_fScale;
   NiTransform() : m_fScale(1.0f) {}
-};
-class BSExtraData {};
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
 };
 
 class BSAutoReadLock {
@@ -12738,11 +12691,6 @@ public:
   BSTArray<ActorValueInfo *> actorValueInfos;
 };
 
-class BSReadWriteLock {
-public:
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-};
 
 template <class T, class Allocator>
 unsigned int AddUnique(BSTArray<T, Allocator> &arArray, const T &arValue) throw();
@@ -13719,10 +13667,6 @@ void Workshop_SetPowerConnectionType(int32_t value)
 
 // @f4 0x140214030
 namespace ns_Workshop_IsMatchingMaterial {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 class TESFileArray;
 class TESForm : public BaseFormComponent {
 public:

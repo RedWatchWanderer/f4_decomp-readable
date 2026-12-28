@@ -1,5 +1,6 @@
 // Functions of game/ai/movement/MovementHandlerAgentDirectControl in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <cstdint>
 #include <stdint.h>
 #include "BSTArray.h"
@@ -1107,11 +1108,6 @@ class MovementHandlerAgentDirectControl;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AVMovementAgent@@)
 class MovementAgent : public BSIntrusiveRefCounted {

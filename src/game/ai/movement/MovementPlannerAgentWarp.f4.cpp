@@ -1,6 +1,9 @@
 // Functions of game/ai/movement/MovementPlannerAgentWarp in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -154,15 +157,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 template <class Event>
 class BSTEventSource {
@@ -205,12 +200,6 @@ public:
     bool bPredestroyed;
 };
 
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-    void* pUnknown08;          // meaning unknown
-    unsigned char uiUnknown10; // meaning unknown
-};
 
 class IMovementState {
 public:

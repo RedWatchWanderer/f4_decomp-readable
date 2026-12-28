@@ -1,5 +1,6 @@
 // Functions of game/ai/BGSProcedureCompanionUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include <intrin.h>
 #include <string.h>
 #include "hkPlanarPrelude.h"
@@ -394,13 +395,6 @@ public:
     }
 };
 
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-
-    NiBound() {}
-};
 
 class NiCamera {
 public:

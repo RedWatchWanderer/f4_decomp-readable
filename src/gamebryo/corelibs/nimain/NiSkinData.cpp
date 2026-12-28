@@ -3,6 +3,9 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include <type_traits>
 #include "NiRefObject.h"
 #include <new>
@@ -577,12 +580,6 @@ public:
     float m_fScale;
 };
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiObject
 {
@@ -737,17 +734,7 @@ public:
     float w;
 };
 
-class NiMatrix3 {
-public:
-    NiPoint4 m_pEntry[3];
-};
 
-class NiTransform {
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 class NiBound {
 public:

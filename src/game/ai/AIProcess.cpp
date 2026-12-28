@@ -1,5 +1,6 @@
 // Functions of game/ai/AIProcess in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <new>
@@ -4252,12 +4253,6 @@ public:
     char pad08[0x110 - 8];
 };
 
-class MagicTarget
-{
-public:
-    virtual void m0();
-    char pad08[16];
-};
 
 class ActorState
 {

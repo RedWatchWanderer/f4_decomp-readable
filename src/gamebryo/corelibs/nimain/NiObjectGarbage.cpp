@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nimain/NiObjectGarbage in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <string.h>
 #include "MemoryManager.h"
 #include <stdint.h>
@@ -703,24 +704,6 @@ void ClearPagedQueue_141ba6040(PagedQueue_141ba6040* q, bool freeAll) {
 
 // @f4 0x141ba6190
 namespace ns_BSTObjectArena_ClearFront_NiRefObject {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

@@ -529,21 +529,6 @@ NiControllerManager::NiControllerManager(NiAVObject* pkTarget, bool bCumulativeA
 
 // @f4 0x141c0cb20
 namespace ns_NiControllerManager_dtor {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 class NiControllerSequence : public NiRefObject
 {
@@ -2848,23 +2833,6 @@ void NiControllerManager::ProcessClone(NiCloningProcess &kCloning) {
 
 // @f4 0x141c11b10
 namespace ns_NiTArray_SetSize_NiControllerSequence {
-// The base of Gamebryo's reference-counted objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class NiControllerSequence : public NiRefObject {

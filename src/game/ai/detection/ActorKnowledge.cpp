@@ -1405,22 +1405,6 @@ void NiPointerDetectionListenerArray::MoveItems(uint32_t destIndex, uint32_t src
 
 // @f4 0x140f5f140
 namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_Remove {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class DetectionListener : public NiRefObject {
@@ -1578,24 +1562,6 @@ Iterator SmartPtrArray::BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocat
 
 // @f4 0x140f5f350
 namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveFast_uint {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

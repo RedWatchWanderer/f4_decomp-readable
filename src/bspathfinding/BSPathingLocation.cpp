@@ -2,6 +2,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSSpinLock.h"
@@ -1371,13 +1372,6 @@ void FormatPathingLocation(const PathingLocation& location, char* output, int si
 namespace ns_BSPathingLocation_IsValidLocation {
 // src: PC_PDB_2019 0x14248acf0
 
-class NiPoint2 {
-public:
-    float x;
-    float y;
-    NiPoint2() {}
-    NiPoint2(float ax, float ay) : x(ax), y(ay) {}
-};
 
 struct BSNavmeshInfo {
     uint8_t pad00[0x40];

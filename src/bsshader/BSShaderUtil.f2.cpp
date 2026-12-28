@@ -1,5 +1,6 @@
 // Functions of bsshader/BSShaderUtil in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include <xmmintrin.h>
 #include <math.h>
 #include "BSFixedString.h"
@@ -193,12 +194,6 @@ public:
     unsigned int uiFlags;
 };
 
-// src: Project bounds declaration for NiAVObject.
-class NiBound
-{
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 // src: Project scene object declarations and PC_PDB_2019 NiCamera base.
 class NiAVObject : public NiObjectNET

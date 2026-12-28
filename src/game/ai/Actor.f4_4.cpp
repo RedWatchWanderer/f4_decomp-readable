@@ -1,5 +1,9 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
 #include "hkPlanarPrelude.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
@@ -438,31 +442,8 @@ public:
     unsigned int : 10;
 };
 
-// src: PDB 1.10.155 (class MagicTarget; the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
 
-    uint8_t unknown008[0x10];
-};
 
-// src: PDB 1.10.155 (class IKeywordFormBase: the virtual destructor)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
-
-// src: PDB 1.10.155 (class ActorValueOwner: the virtual destructor)
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const class ActorValueInfo&) const;
-    virtual float GetPermanentActorValue(const class ActorValueInfo&) const;
-    virtual float GetBaseActorValue(const class ActorValueInfo&) const;
-};
 
 // src: PDB 1.10.155 (class IPostAnimationChannelUpdateFunctor: the virtual destructor)
 class IPostAnimationChannelUpdateFunctor
@@ -1015,8 +996,6 @@ public:
 };
 
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {};
 struct OBJ_REFR {
     NiPoint3A Angle, Location;
@@ -1956,10 +1935,6 @@ class hkTaskQueue;
 class bhkIWorldStepListener;
 class hkbnpPhysicsInterface;
 
-class BSReadWriteLock {
-    hkUint32 writerThread;
-    hkUint32 lockState;
-};
 
 class bhkWorld : public NiObject {
 public:

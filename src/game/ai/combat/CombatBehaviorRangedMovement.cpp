@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorRangedMovement in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include <float.h>
 #include <stdint.h>
@@ -224,26 +225,6 @@ void CombatBehaviorContextRangedMovement_SaveGame(Object* apThis, unsigned __int
 
 // @f4 0x14118b540
 namespace ns_CombatBehaviorContextRangedMovement_LoadGame {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -709,7 +690,6 @@ class CombatBehaviorContextAction : public CombatBehaviorContextChild<Context, C
 };
 
 class CombatPath;
-struct NiPoint3 { float fX; float fY; float fZ; };
 template <class T> class NiPointer { public: T* m_pObject; };
 
 class CombatBehaviorMaintainOptimalRange : public CombatBehaviorContextAction<CombatBehaviorContextRangedMovement>
@@ -769,26 +749,6 @@ uint64_t CombatBehaviorMaintainOptimalRange_SaveGame(uint64_t arg1, uint64_t arg
 
 // @f4 0x14118cce0
 namespace ns_CombatBehaviorMaintainOptimalRange_LoadGame {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -1601,15 +1561,6 @@ uint32_t PointerArray::BSTArray_Add_CombatBehaviorContextRangedMovement(void* it
 namespace ns_BSTArray_Add_NiPoint3_80 {
 // src: PC_PDB_2019 0x141190770
 
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& aSrc) : x(aSrc.x), y(aSrc.y), z(aSrc.z) {}
-
-    float x;    // 0x00
-    float y;    // 0x04
-    float z;    // 0x08
-};
 
 template <class T, class U>
 struct BSTTuple
@@ -2252,12 +2203,6 @@ Iter Arr::CombatBehaviorStack_Allocate_CombatBehaviorStrafe() {
 namespace ns_ArrayPartitionRecursive_NiPoint3_80 {
 // src: PC_PDB_2019 0x141190fa0
 
-class NiPoint3 {
-public:
-	float x;
-	float y;
-	float z;
-};
 
 template <class T1, class T2>
 struct BSTTuple {
@@ -6789,21 +6734,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireOptimalRange_Exit(voi
 
 // @f4 0x141194780
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_Exit {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -6873,21 +6803,6 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAdjustRange>::Exit(CombatBeh
 
 // @f4 0x1411947c0
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorChangeResourcePriority {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -6999,21 +6914,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMaintainOptimalRange_Exit(vo
 
 // @f4 0x141194840
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_Exit {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 template <class T>

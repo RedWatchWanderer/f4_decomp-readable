@@ -3,6 +3,11 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "BSExtraData.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiPoint2.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSTEventSink.h"
 #include "MemoryManager.h"
@@ -811,12 +816,6 @@ public:
     ~BSTArray();
 };
 
-struct NiPoint2 {
-    float x, y;
-};
-struct NiMatrix3 {
-    float entry[3][4];
-};
 struct LoadedInventoryModel {
     void *model[12];
 };
@@ -2116,11 +2115,6 @@ void WorkshopMenu::HideWorkshopMenu(bool aAllowReentry)
 
 // @f4 0x140bf1b20
 namespace ns_WorkshopMenu_CacheShaderFXQuadsForRenderer_Impl {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -3674,15 +3668,6 @@ struct RequirementVisitor
 };
 struct PerkVisitor { WorkshopMenu* pMenu; Value* pPerks; };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;     // 0x0
-    volatile unsigned int uiLock;    // 0x4
-};
 
 // A wire attached to a reference, and which of its connections it uses.
 struct PowerConnection
@@ -3691,14 +3676,6 @@ struct PowerConnection
     unsigned int uiType;
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;    // 0x08
-    uint64_t uiType;       // 0x10
-};
 
 class ExtraPowerLinks : public BSExtraData
 {
@@ -4696,11 +4673,6 @@ public:
     uint64_t unk10;
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    uint64_t uiRefCount;
-};
 
 class WorkshopMenuGeometry : public SimpleAnimationGraphManagerHolder, public BSIntrusiveRefCounted
 {
@@ -5141,10 +5113,6 @@ namespace ns_ExtraDataList_ForEachPowerLink_lambda_94233652 {
 // and the entry's value, as long as the visitor answers 1. The owner, the item and its entries are private stand-ins
 // in own words; the handle after CommonLibF4 BSPointerHandle (a 32-bit value class).
 
-struct BSReadWriteLock
-{
-    uint8_t unknown000[0x8];
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);   // takes the lock for reading
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);   // gives the read lock back
@@ -5242,10 +5210,6 @@ namespace ns_ExtraDataList_ForEachPowerLink_lambda_9946887a {
 // and the entry's value, as long as the visitor answers 1. The owner, the item and its entries are private stand-ins
 // in own words; the handle after CommonLibF4 BSPointerHandle (a 32-bit value class).
 
-struct BSReadWriteLock
-{
-    uint8_t unknown000[0x8];
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);   // takes the lock for reading
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);   // gives the read lock back

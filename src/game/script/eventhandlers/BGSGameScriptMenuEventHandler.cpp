@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -714,9 +715,6 @@ class IVirtualMachine;
 class Object;
 }
 
-class BSIntrusiveRefCounted {
-    uint32_t refCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 struct BSTScatterTableDefaultHashPolicy;
@@ -992,11 +990,6 @@ class BSTSmartPointer
 {
 public:
     T* pObject;
-};
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
 };
 
 namespace BSCRC32

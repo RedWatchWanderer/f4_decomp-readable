@@ -1,5 +1,7 @@
 // Functions of game/interface/menus/HolotapeMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
 #include <string.h>
 #include <intrin.h>
@@ -1349,10 +1351,6 @@ public:
     BSPointerHandle<TESObjectREFR> GetOriginalReference() const;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
@@ -1466,10 +1464,6 @@ public:
 static_assert(offsetof(PlayerCharacter, pCurrentHolotape) == 0xA40, "current holotape offset");
 extern PlayerCharacter* pPlayer_2;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class ContainerObject {
 public:

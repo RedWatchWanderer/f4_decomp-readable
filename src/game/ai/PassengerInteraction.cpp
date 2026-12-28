@@ -1,5 +1,6 @@
 // Functions of game/ai/PassengerInteraction in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
@@ -1442,15 +1443,6 @@ public:
     bool bPredestroyed;                     // 10b
 };
 
-// src: RTTI (MagicTarget, the base sub-object of Actor at 110)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk08;             // 08
-    uint64_t unk10;             // 10
-};
 
 // src: RTTI (ActorState, the base sub-object of Actor at 128; its IMovementState base is folded in)
 class ActorState
@@ -2426,15 +2418,6 @@ public:
     bool bPredestroyed;                     // 10b
 };
 
-// src: RTTI (MagicTarget, the base sub-object of Actor at 110)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk08;             // 08
-    uint64_t unk10;             // 10
-};
 
 // src: RTTI (ActorState, the base sub-object of Actor at 128; its IMovementState base is folded in)
 class ActorState

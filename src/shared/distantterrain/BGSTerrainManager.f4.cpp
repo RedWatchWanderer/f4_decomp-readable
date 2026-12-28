@@ -512,17 +512,6 @@ struct MemoryContext {
 
 class NiTexture;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() throw() {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-};
 class NiAVObject : public NiRefObject {};
 
 template <class T> class NiPointer {

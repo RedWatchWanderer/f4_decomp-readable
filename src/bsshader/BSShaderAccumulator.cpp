@@ -1,5 +1,6 @@
 // Functions of bsshader/BSShaderAccumulator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
@@ -279,9 +280,6 @@ class BSMultiIndexTriShape;
 class BSRenderPass;
 class BSShaderAccumulator;
 
-struct NiPoint2 {
-    float x, y;
-};
 
 class NiColorA {
 public:

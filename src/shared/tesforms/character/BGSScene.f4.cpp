@@ -1,5 +1,10 @@
 // Functions of shared/tesforms/character/BGSScene in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BSSoundHandle.h"
+#include "AITimeStamp.h"
 #include "BSTArray.h"
 #include "BaseFormComponent.h"
 #include "TESForm.h"
@@ -55,11 +60,6 @@ public:
     TESBoundAnimObject();
     virtual ~TESBoundAnimObject();
 };
-// The base of the forms' parts.  src: PC_PDB_2019 (class name)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 // A form's name.  src: PC_PDB_2019 (class name and field name)
 class TESFullName : public BaseFormComponent {
 public:
@@ -81,11 +81,6 @@ public:
     BGSDestructibleObjectForm();
     virtual ~BGSDestructibleObjectForm();
     void* data;
-};
-// The keyword lookups of a form.  src: PC_PDB_2019 (class name)
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 // A form with keywords.  src: PC_PDB_2019 (class name)
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
@@ -278,10 +273,6 @@ struct TESCondition {
     TESConditionItem* pHead;
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class TESFullName : public BaseFormComponent {
 public:
@@ -377,10 +368,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:
@@ -1066,7 +1053,6 @@ public:
     }
 };
 
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 template<class T, class Owner> struct NiTFlags
 {
     T flags; // name is a guess
@@ -2094,7 +2080,6 @@ public:
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
 };
 
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 template <class T>
 class BSTEventSource
@@ -2112,7 +2097,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 // Layout not modelled (48 bytes).
 struct OBJ_REFR
@@ -2290,13 +2274,6 @@ public:
 };
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager; // MenuTopicManager::pinstanceS
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 class ActorState
 {
 public:
@@ -2317,7 +2294,6 @@ class BGSLocation; class AIProcess; class ActorMover; class BGSKeyword; class TE
 class TESFaction; class BGSDialogueBranch; class ActorMagicCaster; class MagicItem; class CastPowerItem; class TESRace;
 class Perks;
 struct Modifiers { float fModifiers[3]; };
-struct AITimeStamp { float fTimeStamp; };
 
 // Bases and members from the 2019 symbols; members of types this file does not model are unknowns.
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState,
@@ -2429,7 +2405,6 @@ struct PLAYER_TARGET_LOC
     uint64_t uiUnknown00, uiUnknown08, uiUnknown10, uiUnknown18, uiUnknown20, uiUnknown28;   // meaning unknown
     uint64_t uiUnknown30, uiUnknown38, uiUnknown40, uiUnknown48, uiUnknown50, uiUnknown58;   // meaning unknown
 };
-struct BSSoundHandle { uint64_t uiUnknown00; };   // layout not modelled
 enum PLAYER_ACTION {};
 enum DEFAULT_OBJECT {};
 class MenuModeChangeEvent; class UserEventEnabledEvent; class OtherEventEnabledEvent; class TESHitEvent;
@@ -4358,11 +4333,6 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetAliasedRef(unsigned int auiAliasID) const;
 };
 
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PC_PDB_2019 NiTFlags<unsigned int,BGSScene>
 template <class T, class Owner>
@@ -4967,12 +4937,6 @@ class Actor : public TESObjectREFR
 class BGSScenePhase;
 class BGSSceneAction;
 
-// src: PC_PDB_2019 (IKeywordFormBase)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PC_PDB_2019 (BGSScene: TESForm at 0, IKeywordFormBase at 20; members up to the template scene)
 class BGSScene : public TESForm, public IKeywordFormBase
@@ -5268,12 +5232,6 @@ public:
 class BGSScenePhase;
 class BGSSceneAction;
 
-// src: PC_PDB_2019 (IKeywordFormBase)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PC_PDB_2019 (BGSScene: TESForm at 0, IKeywordFormBase at 20; members up to the template scene)
 class BGSScene : public TESForm, public IKeywordFormBase

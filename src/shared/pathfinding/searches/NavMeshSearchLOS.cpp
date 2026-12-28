@@ -227,15 +227,6 @@ bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, Unknown_Functor& functor, uin
 
 class BSNavmesh;
 
-// A point in space.  src: PC_PDB_2019 NiPoint3
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // A triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriHandle
 struct BSFastNavmeshTriHandle {

@@ -5,6 +5,8 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIREFOBJECTDECREF_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -118,17 +120,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -1180,10 +1172,6 @@ class CombatEventSource
 };
 
 enum COMBAT_STANCE : int;
-struct AITimer
-{
-    float fStartTime, fDuration; // names inferred
-};
 
 class CombatController : public CombatEventSource
 {
@@ -1288,17 +1276,6 @@ class BGSLoadGameBuffer;
 // Pathing request types (layouts from the PC_PDB_2019 types in other packs; only the members up to the goal).
 class BSNavmeshInfo;
 class BSPathingCell;
-class BSPathingLocation
-{
-public:
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const BSTArray<const BSNavmeshInfo*>* pNavMeshes;
-    BSPathingCell* spCell;  // BSTSmartPointer<BSPathingCell>
-    unsigned short usTriangle;
-    unsigned char uiFlags;
-    unsigned char uiClientData;
-};
 
 class BSPathingStart
 {
@@ -1317,11 +1294,6 @@ public:
     uint64_t uiUnknown48;  // meaning unknown
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    uint32_t uiRefCount;
-};
 
 // Only the members up to the goal are declared; nothing after it is used here.
 class BSPathingRequest : public BSIntrusiveRefCounted
@@ -1657,10 +1629,6 @@ class CombatEventSource
 };
 
 enum COMBAT_STANCE : int;
-struct AITimer
-{
-    float fStartTime, fDuration; // names inferred
-};
 
 class CombatController : public CombatEventSource
 {
@@ -1765,17 +1733,6 @@ class BGSLoadGameBuffer;
 // Pathing request types (layouts from the PC_PDB_2019 types in other packs; only the members up to the goal).
 class BSNavmeshInfo;
 class BSPathingCell;
-class BSPathingLocation
-{
-public:
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const BSTArray<const BSNavmeshInfo*>* pNavMeshes;
-    BSPathingCell* spCell;  // BSTSmartPointer<BSPathingCell>
-    unsigned short usTriangle;
-    unsigned char uiFlags;
-    unsigned char uiClientData;
-};
 
 class BSPathingStart
 {
@@ -1794,11 +1751,6 @@ public:
     uint64_t uiUnknown48;  // meaning unknown
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    uint32_t uiRefCount;
-};
 
 // Only the members up to the goal are declared; nothing after it is used here.
 class BSPathingRequest : public BSIntrusiveRefCounted

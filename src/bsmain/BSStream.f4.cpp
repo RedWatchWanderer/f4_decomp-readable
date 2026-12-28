@@ -18,20 +18,6 @@ struct NiRTTI
 
 extern "C" NiRTTI NiObjectNET_ms_RTTI;   // NiObjectNET RTTI
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        const long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0)
-            DeleteThis();
-    }
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;   // +08
-};
 
 class NiObject : public NiRefObject
 {

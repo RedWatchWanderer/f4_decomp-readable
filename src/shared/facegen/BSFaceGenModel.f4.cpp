@@ -1,6 +1,8 @@
 // Functions of shared/facegen/BSFaceGenModel in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -34,10 +36,6 @@ public:
     T* m_pObject;   // 0x0
 };
 
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;   // 0x0
-};
 
 namespace BSResource
 {
@@ -401,11 +399,6 @@ public:
     NiExtraDataContainer* m_pkExtra;
 };
 
-struct NiBound
-{
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 struct NiTFlags
 {

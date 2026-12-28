@@ -1,5 +1,6 @@
 // Functions of game/ai/movement/MovementHandlerAgentSprintActionTrigger in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include <intrin.h>
@@ -1263,11 +1264,6 @@ class MovementHandlerAgentSprintActionTrigger;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AVMovementAgent@@)
 class MovementAgent : public BSIntrusiveRefCounted {

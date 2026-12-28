@@ -2440,11 +2440,6 @@ struct StreamBuffer
 };
 }
 
-class BSIntrusiveRefCounted
-{
-public:
-    volatile long uiRefCount;
-};
 
 class BSStorage : public BSIntrusiveRefCounted
 {
@@ -3594,10 +3589,6 @@ namespace BSStorageDefs {
     struct StreamBuffer;
 }
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 class BSStorage : public BSIntrusiveRefCounted {
 public:

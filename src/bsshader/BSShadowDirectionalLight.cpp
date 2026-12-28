@@ -1,5 +1,6 @@
 // Functions of bsshader/BSShadowDirectionalLight in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <emmintrin.h>
 #include <intrin.h>
 #include "BSTArray.h"
@@ -10,22 +11,6 @@ namespace ns_BSShadowDirectionalLight_dtor {
 // Detaches and deletes the full-frustum culling process, drops the full-frustum camera, deletes the culling process of
 // every shadow map, then the BSShadowLight part is destroyed.
 
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
 
 // src: modding community (NiPointer<T>)
 template <class T>

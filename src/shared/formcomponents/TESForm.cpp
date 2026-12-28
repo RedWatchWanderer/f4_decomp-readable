@@ -1,5 +1,7 @@
 // Functions of shared/formcomponents/TESForm in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
@@ -1489,11 +1491,6 @@ void LocalFn(uint32_t aID) {
 
 // @f4 0x140153120
 namespace ns_TESForm_SaveGameUnloadedFormData {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 class BGSSaveGameBuffer {
 public:
@@ -1584,18 +1581,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint32_t key, uint32_t seed);
 }
 
-// src: symbol map (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile int32_t iLock;
-};
 
 // src: PC_PDB_2019 (BGSLoadGameBuffer)
 class BGSLoadGameBuffer
@@ -3060,16 +3045,6 @@ class TESFile;
 struct TESFileArray;
 struct FormCopyMap;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-};
 
 class TESForm : public BaseFormComponent {
 public:
@@ -3157,16 +3132,6 @@ class TESFile;
 struct TESFileArray;
 struct FormCopyMap;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-};
 
 class TESForm : public BaseFormComponent {
 public:

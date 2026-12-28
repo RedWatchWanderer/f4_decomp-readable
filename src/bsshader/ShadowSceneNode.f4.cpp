@@ -1118,17 +1118,6 @@ void ShadowSceneNode::RemoveLight(const NiPointer<BSLight>& apSSLight)
 
 // @f4 0x1428101e0
 namespace ns_ShadowSceneNode_ProcessQueuedLights {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void DecRefCount() {
-        unsigned int uiNewRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (uiNewRefCount == 0)
-            DeleteThis();
-    }
-};
 
 template <class T> class NiPointer {
 public:
@@ -1249,12 +1238,6 @@ private:
     unsigned int previous;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;
-};
 
 template <class T>
 class NiPointer {
@@ -1621,14 +1604,6 @@ class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
 
-// src: PDB 1.10.155 (virtual slots 0 to 39, the reference count)
-class NiTransform
-{
-public:
-    uint8_t unknown000[0x30];
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 class NiFrustum
 {

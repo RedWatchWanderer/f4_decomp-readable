@@ -1,5 +1,6 @@
 // Functions of Scaleform/gfx/GFx_PlayerImpl in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -12294,19 +12295,6 @@ template Rect<float>& Rect<float>::Intersect(float l, float t, float r, float b)
 
 // @f4 0x142103240
 namespace ns_Scaleform_Render_Matrix3x4_float_Invert {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 
 struct Rows {
     NiPoint3 row0;

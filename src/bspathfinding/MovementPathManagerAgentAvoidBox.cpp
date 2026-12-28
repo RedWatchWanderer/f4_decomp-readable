@@ -1,5 +1,6 @@
 // Functions of bspathfinding/MovementPathManagerAgentAvoidBox in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPoint3.h"
@@ -289,10 +290,6 @@ unsigned char MovementPathManagerAgentAvoidBox_QClassAgentSaveType() { return 16
 
 // @f4 0x14254b540
 namespace ns_MovementPathManagerAgentAvoidBox_SetNewPath {
-struct BSReadWriteLock {
-    volatile int32_t writerThread;
-    volatile int32_t lockCount;
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock) throw();  // lock for write
 void BSReadWriteLock_UnlockWrite(BSReadWriteLock* lock) throw();  // unlock for write
@@ -390,11 +387,6 @@ void MovementPathManagerAgentAvoidBox::Update(const AvoidBoxPathRef& ref, void* 
 
 // @f4 0x14254b630
 namespace ns_MovementPathManagerAgentAvoidBox_PathManagerUpdate {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 

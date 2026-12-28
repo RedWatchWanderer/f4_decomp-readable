@@ -1,5 +1,7 @@
 // Functions of shared/tesforms/world/TESObjectREFR in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -52,14 +54,6 @@ class IAnimationGraphManagerHolder {
 protected:
   IAnimationGraphManagerHolder() throw();
   virtual ~IAnimationGraphManagerHolder();
-};
-class IKeywordFormBase {
-public:
-  virtual ~IKeywordFormBase();
-};
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner() {}
 };
 template <class T> struct BSTArray {
   BSTArrayHeapAllocator allocator;
@@ -221,14 +215,6 @@ class IAnimationGraphManagerHolder {
 protected:
   IAnimationGraphManagerHolder() throw();
   virtual ~IAnimationGraphManagerHolder();
-};
-class IKeywordFormBase {
-public:
-  virtual ~IKeywordFormBase();
-};
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner() {}
 };
 template <class T> struct BSTArray {
   BSTArrayHeapAllocator allocator;

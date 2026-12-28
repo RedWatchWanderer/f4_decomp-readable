@@ -6419,22 +6419,6 @@ class ScrapHeap;
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
 
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class bhkNPCollisionObject : public NiRefObject {
@@ -7992,21 +7976,6 @@ private:
 //   leaves `this`'s home slot unused); not solved by six spellings of Clear and four of DestructItems.
 
 
-// Gamebryo's intrusive count (+8) and its smart pointer; DeleteThis is virtual slot 1.  src: modding community
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-};
 
 template <class T>
 class NiPointer {
@@ -8584,18 +8553,6 @@ void BSTScatterTableHeapAllocator_Deallocate_DamageImpactData(void* apArg1, void
 
 // @f4 0x141da3e00
 namespace ns_BSTArray_DestructItems_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();  // 08
-	void DecRefCount()
-	{
-		if (_InterlockedDecrement(&m_uiRefCount) == 0)
-			DeleteThis();
-	}
-	long m_uiRefCount;  // 08
-};
 
 template <class T> class NiPointer
 {

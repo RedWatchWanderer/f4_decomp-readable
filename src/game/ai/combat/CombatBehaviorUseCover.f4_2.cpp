@@ -230,11 +230,6 @@ struct CachedActorPointer
     Actor* Get() const { return pActor; }
 };
 
-struct AITimer
-{
-    float fTimer;
-    float fCooldown;
-};
 
 struct AITimeStamp
 {
@@ -1337,11 +1332,6 @@ class CombatSuppressiveFireBehavior;
 // The AI clock read by AI timers (bss, set at runtime).
 extern float AITimer_fTimer;
 
-class AITimer {
-public:
-    float fStartTime;
-    float fDuration;
-};
 
 class AITimeStamp {
 public:
@@ -1852,13 +1842,6 @@ public:
 
 class CombatSuppressiveFireBehavior;
 
-// src: PC_PDB_2019 (AITimer; 8 bytes)
-class AITimer
-{
-public:
-    float fStartTime;           // 00
-    float fTargetTime;          // 04
-};
 
 // src: PC_PDB_2019 (AITimeStamp; 4 bytes)
 class AITimeStamp
@@ -2243,11 +2226,6 @@ extern NiPoint3 NiPoint3_ZERO;
 
 class CombatCoverLocation;
 
-class AITimer {
-public:
-    float fStartTime;
-    float fDuration;
-};
 
 class AITimeStamp {
 public:

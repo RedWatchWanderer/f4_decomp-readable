@@ -1,6 +1,9 @@
 // Functions of bsshader/DebrisInstanceGroup in the original source (src: PDB 1.10.155).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -13,18 +16,6 @@ namespace ns_NVFlex_DebrisInstanceGroup_ctor {
 class NiRTTI;
 class NiCloningProcess;
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject() throw();
-  virtual void DeleteThis() throw();
-  long m_uiRefCount;
-  void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-  void DecRefCount() throw() {
-    unsigned int uiRefCount = _InterlockedDecrement(&m_uiRefCount);
-    if (uiRefCount == 0)
-      DeleteThis();
-  }
-};
 
 class NiObject : public NiRefObject {
 public:
@@ -348,20 +339,8 @@ namespace ns_DebrisInstanceGroup_lambda_2f6d6b02_operator_call {
 extern const void* BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-struct NiMatrix3 {
-    float entry[3][4];
-};
 
-struct NiTransform {
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiNode;
 class NiTimeController;

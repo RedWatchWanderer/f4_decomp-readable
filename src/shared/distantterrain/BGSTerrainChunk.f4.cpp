@@ -1,6 +1,7 @@
 // Functions of shared/distantterrain/BGSTerrainChunk in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include <new>
 #include <stdlib.h>
 #include "NiRefObject.h"
@@ -334,12 +335,6 @@ public:
     void* m_pkExtra;
 };
 
-class NiTransform {
-public:
-    float m_Rotate[3][4];
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 class NiAVObject : public NiObjectNET {
 public:

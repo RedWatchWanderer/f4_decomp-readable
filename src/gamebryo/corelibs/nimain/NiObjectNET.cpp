@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nimain/NiObjectNET in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
@@ -649,11 +650,6 @@ bool NiObjectNET::RemoveExtraData(const BSFixedString& key)
 
 // @f4 0x141b97ae0
 namespace ns_NiObjectNET_RemoveAllExtraData {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 

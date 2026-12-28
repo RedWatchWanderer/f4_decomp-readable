@@ -2958,11 +2958,6 @@ public:
 class NiAVObject;
 class SpellItem;
 
-class BSIntrusiveRefCounted
-{
-public:
-    uint32_t uiUnknown00;    // reference count (name unknown)
-};
 
 // src: PC_PDB_2019 (class VATSCommand, 304 bytes; fields up to +0x110 declared)
 class VATSCommand : public BSIntrusiveRefCounted

@@ -1,5 +1,9 @@
 // Functions of game/ai/combat/CombatBehaviorFlankingMovement in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSPathingLocation.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -3262,22 +3266,6 @@ void Node::CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_Exit(Stack* stac
 
 // @f4 0x14112e820
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWatchTarget_Exit {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    // Drops one reference; the last one deletes the object.  src: modding community (Buffout 4 PDB)
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -7374,26 +7362,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWatchTarget_LoadGame(void* s
 
 // @f4 0x141134f40
 namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyDistract {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -7462,23 +7430,6 @@ namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFlank {
 class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>
@@ -9276,17 +9227,7 @@ public:
     T* pObject;
 };
 
-// A reference count kept in the object.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
-// A 2D point.  src: PC_PDB_2019 NiPoint2
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 class BSNavmeshInfo;
 class BSPathingCell;
@@ -9300,18 +9241,6 @@ class Unknown_HeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // A place on the navmesh.  src: PC_PDB_2019 BSPathingLocation
-class BSPathingLocation {
-public:
-    BSPathingLocation& operator=(const BSPathingLocation& arOther);
-
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const Unknown_HeapArray<const BSNavmeshInfo*>* pNavMeshes;
-    BSTSmartPointer<BSPathingCell> spCell;
-    uint16_t usTriangle;
-    uint8_t uiFlags;
-    uint8_t uiClientData;
-};
 
 // Where a path starts.  src: PC_PDB_2019 BSPathingStart
 struct BSPathingStart {
@@ -9675,17 +9604,7 @@ public:
     T* pObject;
 };
 
-// A reference count kept in the object.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
-// A 2D point.  src: PC_PDB_2019 NiPoint2
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 class BSNavmeshInfo;
 class BSPathingCell;
@@ -9699,18 +9618,6 @@ class Unknown_HeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // A place on the navmesh.  src: PC_PDB_2019 BSPathingLocation
-class BSPathingLocation {
-public:
-    BSPathingLocation& operator=(const BSPathingLocation& arOther);
-
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const Unknown_HeapArray<const BSNavmeshInfo*>* pNavMeshes;
-    BSTSmartPointer<BSPathingCell> spCell;
-    uint16_t usTriangle;
-    uint8_t uiFlags;
-    uint8_t uiClientData;
-};
 
 // Where a path starts.  src: PC_PDB_2019 BSPathingStart
 struct BSPathingStart {

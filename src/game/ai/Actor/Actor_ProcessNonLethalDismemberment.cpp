@@ -1,4 +1,6 @@
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -27,7 +29,6 @@ public:
 // src: PC_PDB_2019 vtable bases of TESObjectREFR
 class BSHandleRefObject : public NiRefObject {};
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
@@ -196,16 +197,6 @@ private:
 
 };
 
-// src: PC_PDB_2019 base classes and the actor life-state comparison
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-private:
-    uint64_t unresolved08;
-    uint64_t unresolved10;
-};
 
 class ActorState
 {

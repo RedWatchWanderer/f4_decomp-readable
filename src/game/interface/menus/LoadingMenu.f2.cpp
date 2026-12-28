@@ -2,6 +2,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <math.h>
 #include "NiTransform.h"
 #include <xmmintrin.h>
@@ -11,10 +12,6 @@
 
 // @f4 0x141297940
 namespace ns_LoadingMenu_HandleEvent_ThumbstickEvent {
-class NiPoint2 {
-public:
-  float x, y;
-};
 
 class ThumbstickEvent {
 public:

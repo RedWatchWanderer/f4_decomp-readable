@@ -1,5 +1,6 @@
 // Functions of bsmain/BSSubIndexTriShape in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
@@ -457,14 +458,6 @@ BSSegmentDataStorage* SegmentStorageCreator::BSSubIndexTriShape_lambda_015c1785_
 
 // @f4 0x141cd5450
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_015c1785 {
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 

@@ -5,6 +5,13 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiMatrix3.h"
+#include "BaseFormComponent.h"
+#include "BSExtraData.h"
+#include "NiBound.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -479,12 +486,6 @@ public:
   void RemoveAllDefault(bool) throw();
   void RemoveAll(bool) throw();
 };
-class BSReadWriteLock {
-public:
-  unsigned uiWriterThread, uiLock;
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-};
 template <class T> struct WritePolicy {
   static void Lock(T &lock) { lock.LockForWrite(); }
   static void Unlock(T &lock) { lock.UnlockWrite(); }
@@ -612,22 +613,7 @@ void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 void BSReadWriteLock_LockForWrite(void* lock);
 
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-    uint64_t unk00;
-};
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class ExtraTeleport : public BSExtraData {};
 class ExtraEnableStateParent : public BSExtraData {};
@@ -3554,25 +3540,6 @@ bool TESObjectREFR_GetCastShadows_Ref::TESObjectREFR_GetCastShadows() const
 
 // @f4 0x1403f3950
 namespace ns_TESObjectREFR_SetCastShadows {
-// An object shared through a reference count; the second virtual function destroys it.
-class NiRefObject {
-public:
-    virtual void Unk00() throw();
-    virtual void DeleteThis() throw();
-
-    void DecRefCount() throw()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (IsZero(count)) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-
-private:
-    static bool IsZero(const long& count) throw() { return count == 0; }
-};
 
 // Holds one reference to a counted object; starts out null.
 struct NiPointer {
@@ -6099,16 +6066,6 @@ void TESObjectREFR_RemoveParentsFromPersistentChildren(TESObjectREFR* apThis)
 
 // @f4 0x1403f51d0
 namespace ns_TESObjectREFR_IsPromoted {
-struct BSReadWriteLock {
-    unsigned int writerThread;
-    volatile unsigned int lock;
-};
-struct BSExtraData {
-    void* vtable;
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 struct BaseExtraList {
     BSExtraData* pHead;
     BSExtraData** ppTail;
@@ -7012,30 +6969,8 @@ public:
     float m_pt[4];
 };
 
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -9077,14 +9012,6 @@ class Actor;
 class TESFurniture;
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT = 0 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 class BSAutoWriteLock
 {
@@ -14842,14 +14769,6 @@ uint32_t TESObjectREFR_GetInventoryItemInstanceData(SlotTableOwner* owner, void*
 
 // @f4 0x1403fe140
 namespace ns_TESObjectREFR_GetInventoryValue {
-// A lock that many readers or one writer can hold.  src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t unk00;
-    uint32_t unk04;
-};
 
 // Holds a read lock for as long as it lives.
 struct BSAutoReadLock {
@@ -15830,20 +15749,7 @@ uint64_t TESObjectREFR_SetBaseActorValue(uint64_t arg1, uint64_t arg2, float arg
 
 // @f4 0x1404009d0
 namespace ns_TESObjectREFR_RestoreActorValue {
-class BSExtraData
-{
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 class BaseExtraList
 {
@@ -16805,14 +16711,6 @@ bool TESObjectREFR_IsChild(const TESObjectREFR*)
 
 // @f4 0x140402360
 namespace ns_TESObjectREFR_ClampToGround {
-// A point in space.  src: Gamebryo naming
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& other) throw() : x(other.x), y(other.y), z(other.z) {}
-    float x;
-    float y;
-    float z;
-};
 
 class TESObjectCELL;
 bool TESObjectCELL_GetLandHeight(TESObjectCELL* cell, const NiPoint3* position, float* height) throw();
@@ -16872,13 +16770,6 @@ bool TESObjectREFR::ClampToGround() throw()
 
 // @f4 0x140402520
 namespace ns_TESObjectREFR_DetachHavok {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-};
 
 // Holds a read lock for its scope.
 class BSAutoReadLock
@@ -17433,13 +17324,6 @@ namespace BGSMod
     }
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-};
 
 // Holds a read lock for its scope.
 class BSAutoReadLock
@@ -17945,10 +17829,6 @@ public:
 };
 extern const RefHandle BSUntypedPointerHandle_21_5_hNull;
 
-class BSReadWriteLock {
-public:
-    char pad00[8];
-};
 
 class ExtraDataList {
 public:
@@ -21919,12 +21799,6 @@ extern "C" bool TESObjectREFR_GetDismembered(void* self, uint32_t index)
 
 // @f4 0x140409a20
 namespace ns_TESObjectREFR_SetDismembermentAppliedTo3D {
-// src: RTTI
-class BSExtraData
-{
-public:
-    uint8_t unk00[0x18];
-};
 
 class ExtraDataList;
 
@@ -23501,11 +23375,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const void* apInstanceData) const;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm;
 
@@ -24010,13 +23879,6 @@ public:
     bool bNotifying;                                    // +50 guess
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    unsigned int m_uiRefCount;  // +08
-};
 
 class BSHandleRefObject : public NiRefObject
 {
@@ -24028,17 +23890,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -25309,14 +25161,6 @@ class TESObjectCELL;
 class BGSInventoryList;
 class BGSSoundOutput;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();
-
-    unsigned int uiRefCount;  // +08
-};
 
 class BSHandleRefObject : public NiRefObject
 {
@@ -25355,17 +25199,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;

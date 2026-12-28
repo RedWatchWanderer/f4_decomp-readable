@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysRotationModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -250,16 +251,6 @@ class NiPoint3
         }
     }
     float x, y, z;
-};
-// src: PC_PDB_2019 NiBound
-class NiBound
-{
-  public:
-    NiPoint3 m_kCenter;
-    union {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
 };
 // src: PC_PDB_2019 NiParticleInfo
 class NiParticleInfo

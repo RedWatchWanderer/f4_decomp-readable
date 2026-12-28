@@ -1,5 +1,6 @@
 // Functions of game/ai/camera/VATSCameraStates in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "Actor.h"
@@ -1000,22 +1001,6 @@ ActorLookCameraState::~ActorLookCameraState() throw()
 
 // @f4 0x14083f930
 namespace ns_VATSCamera_ActorLookCameraState_Activate {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        unsigned int uiNewRefCount = _InterlockedDecrement((long*)&m_uiRefCount);
-        if (uiNewRefCount == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 template <class T>
 class NiPointer

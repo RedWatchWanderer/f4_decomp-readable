@@ -438,14 +438,6 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	long DecRefCount() { long c = _InterlockedDecrement(&m_uiRefCount); if (c == 0) DeleteThis(); return c; }
-	volatile long m_uiRefCount;  // 08
-};
 
 class NiAVObject
 {
@@ -1519,20 +1511,6 @@ int BSGeometry_IsBSMergeInstancedTriShape(const BSGeometry*)
 
 // @f4 0x141bb14c0
 namespace ns_BSGeometry_SetSkinInstance {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (!_InterlockedDecrement(&m_uiRefCount))
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer {

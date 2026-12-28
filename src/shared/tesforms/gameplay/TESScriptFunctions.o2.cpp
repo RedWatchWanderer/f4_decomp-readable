@@ -2,6 +2,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <stdint.h>
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -7095,9 +7096,6 @@ public:
 };
 class TESNPC : public TESActorBase {};
 
-class BSExtraData {
-  char linksAndFlags[24];
-};
 class ExtraDataList {
 public:
   void AddFactionChangesExtra() throw();

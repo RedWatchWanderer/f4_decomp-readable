@@ -2,6 +2,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
@@ -27,10 +28,6 @@ class HandleManager;
 template <int I, int J> class BSUntypedPointerHandle;
 template <class T, class Handle> class BSPointerHandle;
 
-class BSReadWriteLock {
-public:
-  unsigned state[2];
-};
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *self);
 extern BSExtraData *BaseExtraList_GetExtraData(BaseExtraList const *self, unsigned char acType);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *self);

@@ -1,5 +1,6 @@
 // Functions of bspathfinding/BSPathingSolution in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <new>
@@ -119,10 +120,6 @@ public:
     static bool Read(BSPathingStreamRead& arStream, BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112> >& arArray);
 };
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 class BSPathingSolution : public BSIntrusiveRefCounted {
 public:
@@ -233,10 +230,6 @@ public:
     }
 };
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 class BSPathingSolution : public BSIntrusiveRefCounted {
 public:

@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/character/BGSEntryPointFunction in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <string.h>
 #include "MemoryManager.h"
@@ -163,10 +164,6 @@ public:
     uint8_t cFormType;
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESBoundObject;
 

@@ -1,5 +1,6 @@
 // Functions of shared/distantterrain/BGSTerrainManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <emmintrin.h>
@@ -1113,17 +1114,6 @@ public:
     void *pReserved;
     unsigned int uiFlags;
     NiUpdateData() : fTime(0.0f), pCamera(0), pReserved(0), uiFlags(0) {}
-};
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
 };
 template <class T>
 class NiPointer {
@@ -3006,24 +2996,6 @@ void atexit_BGSTerrainManager_spLODLandRoot()
 
 // @f4 0x142bbec70
 namespace ns_atexit_BGSTerrainManager_spLODLandRootPerLevel {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -3072,24 +3044,6 @@ void atexit_BGSTerrainManager_spLODObjectRoot()
 
 // @f4 0x142bbece0
 namespace ns_atexit_BGSTerrainManager_spLODObjectRootPerLevel {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

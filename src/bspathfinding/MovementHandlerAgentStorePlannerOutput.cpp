@@ -1,5 +1,6 @@
 // Functions of bspathfinding/MovementHandlerAgentStorePlannerOutput in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "MemoryManager.h"
@@ -237,11 +238,6 @@ struct IMovementState
     virtual void DoGetEulerAngles(NiPoint3&) const = 0;
 };
 
-// src: PDB 1.10.155 (member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (base, member, destructor)
 class MovementAgent : public BSIntrusiveRefCounted

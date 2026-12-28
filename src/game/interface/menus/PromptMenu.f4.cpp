@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/PromptMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <memory>
 #include <new>
@@ -1019,10 +1020,6 @@ enum UI_MESSAGE_TYPE {
     UI_MESSAGE_SHOW = 1
 };
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 class IPromptMenuRequest {
 public:

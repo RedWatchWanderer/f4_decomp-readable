@@ -1,5 +1,6 @@
 // Functions of shared/animation/BGSSynchronizedAnimationManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <math.h>
 #include <xmmintrin.h>
 
@@ -27,9 +28,6 @@ struct NiPoint3 {
     return NiPoint3(x - p.x, y - p.y, z - p.z);
   }
   float distance(const NiPoint3 &p) const { return (*this - p).length(); }
-};
-struct __declspec(align(16)) NiMatrix3 {
-  __m128 rows[3];
 };
 struct NiTransform;
 extern const NiTransform NiTransform_IDENTITY;

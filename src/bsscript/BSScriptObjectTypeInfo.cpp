@@ -1,5 +1,6 @@
 // Functions of bsscript/BSScriptObjectTypeInfo in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <atomic>
@@ -1962,7 +1963,6 @@ bool ObjectTypeInfo::PropertyGroupHasUserFlag(const BSFixedString& groupName, co
 
 // @f4 0x1426f78d0
 namespace ns_BSScript_ObjectTypeInfo_GetVariableFromIndex {
-class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 template<class T> class BSTSmartPointer {public:T* pObject;T* get()const{return pObject;}};
 template<class T> class BSTArray:public BSTArrayHeapAllocator,public BSTArrayBase {};
 namespace BSScript {
@@ -2748,10 +2748,6 @@ public:
     T* pPtr;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    volatile unsigned int uiRefCount;
-};
 
 namespace BSScript {
 
@@ -2854,11 +2850,6 @@ namespace BSContainer
     };
 }
 
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount

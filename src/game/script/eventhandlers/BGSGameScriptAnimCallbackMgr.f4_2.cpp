@@ -1,5 +1,6 @@
 // Functions of game/script/eventhandlers/BGSGameScriptAnimCallbackMgr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "Setting.h"
@@ -27,10 +28,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    volatile long uiRefCount;
-};
 
 // Reference-counted object whose deleting destructor is the first virtual.
 class BSAnimationGraphManager {

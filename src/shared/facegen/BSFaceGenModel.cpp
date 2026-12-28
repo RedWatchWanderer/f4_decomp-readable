@@ -1,5 +1,8 @@
 // Functions of shared/facegen/BSFaceGenModel in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include <intrin.h>
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -193,23 +196,8 @@ class NiObjectNET : public NiObject
     uint16_t maxExtraDataSize;
 };
 
-class NiMatrix3
-{
-    float entries[3][4];
-};
 
-class NiTransform
-{
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
-};
 
-class NiBound
-{
-    NiPoint3 center;
-    float radius;
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -537,12 +525,6 @@ public:
     volatile long uiLock;
 };
 
-class NiRefObject {
-public:
-    void* vtbl;
-    volatile long m_uiRefCount;
-    uint32_t pad;
-};
 
 class BSFaceGenModelMeshData {
 public:

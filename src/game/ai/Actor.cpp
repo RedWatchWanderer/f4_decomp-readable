@@ -5,6 +5,12 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BSExtraData.h"
+#include "BSSoundHandle.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -296,12 +302,6 @@ public:
     static BSPointerHandle<T> CreateHandle(T* apObject);
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    char pad08[0x18 - 0x08];
-};
 
 enum WEAPON_STATE
 {
@@ -1384,14 +1384,6 @@ public:
 
 bool BSSoundHandle_IsValid(const BSSoundHandle* handle);
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 template <>
 struct BSAutoLockDefaultPolicy<BSReadWriteLock> {
@@ -6743,17 +6735,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -6792,14 +6774,6 @@ public:
     bool bPredestroyed;                          // +10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;  // +08 guess
-    unsigned char ucFlags;        // +10 guess
-};
 
 class ActorState
 {
@@ -8620,11 +8594,6 @@ unsigned char Actor_GetGhost(Actor* actor)
 
 // @f4 0x140d74000
 namespace ns_Actor_SetGhost {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -11237,13 +11206,6 @@ extern "C" bool Actor_IsInPlayerFollowerWarpRestrictedArea(Cls* self)
 namespace ns_Actor_Update3DPosition {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 
-class __declspec(align(16)) NiMatrix3 {
-public:
-    void FromEulerAnglesZXY(float z, float x, float y);
-
-private:
-    float m_pEntry[3][4];
-};
 
 class NiQuaternion {
 public:
@@ -18035,12 +17997,6 @@ public:
     char cPad50[0x110 - 0x50];
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    char cPad08[0x18 - 0x08];
-};
 
 class IMovementState
 {
@@ -19041,7 +18997,6 @@ namespace ns_Actor_GetEyeAngles {
 
 class AIProcess;
 
-// src: PC_PDB_2019 (NiAVObject: only the world transform this function reads is known)
 // src: PC_PDB_2019 (TESRace: only the head-forward axis word this function reads is known)
 class TESRace
 {
@@ -19807,14 +19762,6 @@ private:
     uint64_t unidentified108;
 };
 
-// src: PC_PDB_2019 (Actor base class).
-class MagicTarget {
-protected:
-    virtual ~MagicTarget();
-
-    uint64_t unidentified008;
-    uint64_t unidentified010;
-};
 
 // src: reasoned names for the movement states.
 enum ActorLifeState {
@@ -20180,14 +20127,6 @@ namespace ns_Actor_IsDead {
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (MagicTarget)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    unsigned char unknown008[0x10];
-};
 
 // src: RTTI (IMovementState)
 class IMovementState
@@ -21726,11 +21665,6 @@ namespace ns_Actor_GetMissedPacks {
 class TESPackage;
 class Calendar;
 class PackageList {};
-class BSReadWriteLock {
-public:
-  unsigned writerThread;
-  volatile unsigned lockCount;
-};
 struct BaseExtraList {
   void *head, *tail, *presence;
 };
@@ -23994,7 +23928,6 @@ public:
     BSPointerHandle(const BSPointerHandle& other) { this->value = other.value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > ObjectHandle;
-class BSSoundHandle { public: unsigned uiID; bool bAssumeSuccess; char eState; };
 class TESObjectREFR : public TESForm {
 public:
     struct Methods {
@@ -24964,11 +24897,6 @@ public:
   char tail[8];
 };
 
-class MagicTarget {
-public:
-  virtual ~MagicTarget();
-  char data[0x10];
-};
 
 class ActorState {
 public:
@@ -29914,13 +29842,6 @@ class ExtraDataList {
 public:
   ExtraFactionChanges *GetFactionChangesExtra() const throw();
 };
-class BSExtraData {
-public:
-  virtual ~BSExtraData();
-  BSExtraData *pNext;
-  unsigned short usFlags;
-  unsigned char cEtype;
-};
 class ExtraFactionChanges : public BSExtraData {
 public:
   bool bRemoveCrimeFaction;
@@ -31354,6 +31275,7 @@ void Actor::RemoveFaction(TESFaction* apFaction)
 
 // @f4 0x140da4880
 namespace ns_Actor_IsRagdollAtRest {
+class Actor;
 class NiAVObject;
 class TESRace;
 class bhkNPCollisionObject;
@@ -31801,13 +31723,6 @@ void Actor::ProcessDamageImpacts()
 
 // @f4 0x140da6200
 namespace ns_Actor_AddPerk {
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -31885,11 +31800,6 @@ void Actor_AddPerk(Owner* self, void* p, bool flag)
 
 // @f4 0x140da6310
 namespace ns_Actor_RemovePerk {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -31976,11 +31886,6 @@ void Target::Fn(void* arg2) {
 
 // @f4 0x140da6510
 namespace ns_Actor_RemoveTemporaryPerk {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 

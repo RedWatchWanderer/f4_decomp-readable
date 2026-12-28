@@ -1,5 +1,7 @@
 // Functions of game/ai/combat/CombatMagicCaster in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include <stdint.h>
@@ -211,23 +213,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 class BGSSaveFormBuffer;
 class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>
@@ -2806,13 +2791,6 @@ class AIProcess;
 // AIProcess::ForEachEquippedItem for EquippedItemVisitor.
 BSContainer::ForEachResult AIProcess_ForEachEquippedItem_lambda_766a347b(AIProcess* apProcess, unsigned char aucUnknown, const EquippedItemVisitor& arVisitor);
 
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-    void* pUnknown08;
-    void* pUnknown10;
-};
 
 class ActorState {
 public:

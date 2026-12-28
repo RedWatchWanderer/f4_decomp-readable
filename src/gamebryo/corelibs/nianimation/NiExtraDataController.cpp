@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiExtraDataController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <cstdint>
 #include <stdint.h>
 #include "BSFixedString.h"
@@ -373,22 +374,6 @@ namespace BSCRC32
 void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long m_refCount;
-};
 
 class NiExtraData : public NiObject
 {

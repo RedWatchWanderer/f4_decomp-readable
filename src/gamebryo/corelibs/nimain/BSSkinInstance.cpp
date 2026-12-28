@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nimain/BSSkinInstance in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -1670,17 +1671,7 @@ Created* BSSkin_Instance_MakeClone(Owner* a_owner, void* a_context)
 
 // @f4 0x141bb3570
 namespace ns_BSSkin_Instance_MakeBonesReal {
-struct NiMatrix3
-{
-    float entry[3][4];
-};
 
-struct NiTransform
-{
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
-};
 
 class NiNode;
 
@@ -1937,11 +1928,6 @@ void BSSkin_Instance_SetNumBones(Object* apThis, unsigned int auiArg1)
 
 // @f4 0x141bb38b0
 namespace ns_BSSkin_Instance_PostCopy {
-struct NiTransform {
-  float rotation[3][4];
-  float translation[3];
-  float scale;
-};
 struct NiAVObject : NiObject {
   const char *name;
   void *controllers;
@@ -3367,9 +3353,6 @@ struct NiBound {
     NiBound() : center(NiPoint3_ZERO), radius(0.0f) {}
 };
 
-struct NiMatrix3 {
-    __declspec(align(16)) float rows[3][4];
-};
 
 struct NiTransform {
     NiMatrix3 rotate;
@@ -3500,10 +3483,6 @@ struct NiPoint3
 
 extern NiPoint3 NiPoint3_ZERO;
 
-__declspec(align(16)) struct NiMatrix3
-{
-    float entry[3][4];
-};
 
 __declspec(align(16)) struct NiTransform
 {

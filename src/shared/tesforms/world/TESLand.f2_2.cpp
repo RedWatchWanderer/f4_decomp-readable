@@ -1,14 +1,11 @@
 // Functions of shared/tesforms/world/TESLand in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
 
 // @f4 0x1403a63a0
 namespace ns_TESObjectLAND_InitDistantTextureBlending {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 struct NiPoint2 {
   float x, y;
   NiPoint2(float a, float b) : x(a), y(b) {}
@@ -231,11 +228,6 @@ struct NiPoint2 {
   float x, y;
   NiPoint2() {}
   NiPoint2(float a, float b) : x(a), y(b) {}
-};
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
 };
 struct NiColorA {
   float r, g, b, a;

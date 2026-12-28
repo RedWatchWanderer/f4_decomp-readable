@@ -2,6 +2,9 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include <cstdint>
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -250,25 +253,8 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    unsigned int owningThread;
-    unsigned int lockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -2444,11 +2430,6 @@ public:
     unsigned char* pCurr;
 };
 }
-class BSIntrusiveRefCounted
-{
-public:
-    volatile long uiRefCount;
-};
 class BSStorage : public BSIntrusiveRefCounted
 {
 public:
@@ -6315,18 +6296,6 @@ namespace ns_BGSTESObjectREFRBindings_lambda_f0f57a00_operator_call {
 // Collector body of the reference-binding pass: appends every bound object whose form
 // the pass visits to the caller's array, and always continues the walk.
 
-// Element vtable slots of the form hierarchy up to IsBoundObject (slot 0x2E, first at the
-// base component's destructor).  src: PDB 1.10.155
-class BaseFormComponent {
-public:
-    virtual void Destroy(bool a_delete);      // 00
-    virtual uint32_t GetFormComponentType();  // 01
-    virtual void InitializeDataComponent();   // 02
-    virtual void ClearDataComponent();        // 03
-    virtual void InitComponent();             // 04
-    virtual void CopyComponent();             // 05
-    virtual void CopyComponentTo();           // 06
-};
 
 class TESForm : public BaseFormComponent {
 public:
@@ -11008,11 +10977,6 @@ void GameScript_A0x4e78afc4_Reload3DHelper(Object* object)
 
 // @f4 0x14140d900
 namespace ns_GameScript_mem_ObjectReference_RemoveAllMods {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -20182,10 +20146,6 @@ public:
     TESActorBase* GetLevCreaOriginalBase() const;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -21240,11 +21200,6 @@ struct StreamBuffer
 
 }
 
-// src: PDB 1.10.155
-struct BSIntrusiveRefCounted
-{
-    uint32_t uiRefCount;
-};
 
 // src: RTTI; slots and members from PDB 1.10.155
 class BSStorage : public BSIntrusiveRefCounted

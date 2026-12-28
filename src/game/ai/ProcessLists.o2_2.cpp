@@ -1,5 +1,6 @@
 // Functions of game/ai/ProcessLists in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
@@ -10,15 +11,6 @@
 namespace ns_ProcessLists_UpdateActorAnimScenegraph {
 // src: PC_PDB_2019 0x140f0d1d0
 
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-	long DecRefCount() { long c = _InterlockedDecrement(&m_uiRefCount); if (c == 0) DeleteThis(); return c; }
-	volatile long m_uiRefCount;  // 08
-};
 
 class NiAVObject : public NiRefObject
 {

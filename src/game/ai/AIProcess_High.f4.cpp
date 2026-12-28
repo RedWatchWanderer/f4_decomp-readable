@@ -6,6 +6,9 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "AITimeStamp.h"
+#include "BSReadWriteLock.h"
 #include <new>
 #include "MemoryManager.h"
 #include "TESForm.h"
@@ -766,12 +769,6 @@ public:
     void* unk28;
 };
 
-class AITimer
-{
-public:
-    float fStart;
-    float fTarget;
-};
 
 class AIProcess
 {
@@ -978,17 +975,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-// src: PC_PDB_2019 ActorValueOwner
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 // src: PC_PDB_2019 ActorValueEvents
 namespace ActorValueEvents {
@@ -1886,12 +1873,6 @@ public:
     long m_uiRefCount;   // 08
 };
 
-// src: PC_PDB_2019 (IKeywordFormBase)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: RTTI (TESForm: virtual table at 0)
 class TESForm
@@ -3759,12 +3740,6 @@ public:
     unsigned char pad_00e8[0x110 - 0xe8];
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    unsigned char pad_0008[0x10];
-};
 
 class ActorState
 {
@@ -5078,12 +5053,6 @@ void AIProcess::NotifyGuardAboutActivation(Actor* apActor, TESObjectREFR* apActi
 
 // @f4 0x140e457c0
 namespace ns_AIProcess_ClearAllHeadTrackTargets {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 class Actor;
 
 class BSHandleRefObject {
@@ -5410,17 +5379,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-// src: PC_PDB_2019 ActorValueOwner
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 // src: PC_PDB_2019 ActorValueEvents
 namespace ActorValueEvents {
@@ -5856,18 +5815,6 @@ void AIProcess::SetFaceGenLoadPending(void* apData)
 
 // @f4 0x140e46390
 namespace ns_AIProcess_CreateActorKnowledge {
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&refCount)); }
-  void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(reinterpret_cast<long *>(&refCount));
-    if (newRefCount == 0)
-      DeleteThis();
-  }
-  unsigned refCount;
-};
 
 class ActorKnowledge : public NiRefObject {
 public:
@@ -5909,11 +5856,6 @@ template <class K, class V> struct BSTTuple {
 };
 typedef BSTTuple<unsigned, NiPointer<ActorKnowledge> > KnowledgeEntry;
 
-class BSReadWriteLock {
-public:
-  void LockForWrite();
-  void UnlockWrite();
-};
 
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -6137,10 +6079,6 @@ public:
     float minDelay, maxDelay;
   } Data;
 };
-class AITimeStamp {
-public:
-  float fTimeStamp;
-};
 class BGSAttractionObject {
 public:
   unsigned hOwner, hAttractionObject;
@@ -6148,14 +6086,6 @@ public:
   unsigned uiValue;
   BGSAttractionObject(TESObjectREFR *, TESObjectREFR *, BGSLocation *,
                       unsigned);
-};
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  void LockForWrite();
-  void UnlockWrite();
-  unsigned writer, lock;
 };
 struct HighProcessData {
   char highState[0x2e8];
@@ -10737,12 +10667,6 @@ public:
     unsigned char unknown10c[0x4];
 };
 
-// src: PDB 1.10.155 (the size, 0x18)
-class MagicTarget
-{
-public:
-    unsigned char unknown000[0x18];
-};
 
 // src: PDB 1.10.155 (members; the size, 0x10)
 class ActorState
@@ -11321,13 +11245,6 @@ public:
     }
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    uint32_t refCount;  // 08
-};
 
 class BSHandleRefObject : public NiRefObject
 {

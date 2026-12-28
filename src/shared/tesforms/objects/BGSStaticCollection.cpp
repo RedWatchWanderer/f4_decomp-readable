@@ -2,6 +2,8 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include <new>
 #include <stdlib.h>
 #include <stdint.h>
@@ -683,7 +685,6 @@ public:
     NiPoint3A operator-(NiPoint3A pt) const { return NiPoint3A(_mm_sub_ps(*this, pt)); }
     unsigned char pad_000c[0x4];
 };
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESForm : public BaseFormComponent { public: uint8_t formFields[0x18]; };
 class TESBoundObject;
 class TESObjectCELL;
@@ -2841,12 +2842,6 @@ inline void* GameHeapAlloc(size_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-// Read/write lock taken for writing here.
-struct BSReadWriteLock
-{
-    uint32_t threadID;
-    long lockCount;
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock) throw();
 void BSReadWriteLock_UnlockWrite(BSReadWriteLock* lock) throw();

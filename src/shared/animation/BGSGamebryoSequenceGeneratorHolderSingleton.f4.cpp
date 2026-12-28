@@ -1,5 +1,6 @@
 // Functions of shared/animation/BGSGamebryoSequenceGeneratorHolderSingleton in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "hkPlanarPrelude.h"
 #include "NiExtraData.h"
 #include "NiObject.h"
@@ -222,12 +223,6 @@ public:
     uint64_t unk00;  // 00
 };
 
-// src: PC_PDB_2019 (class name)
-struct BSIntrusiveRefCounted
-{
-    uint32_t refCount;  // 00
-    uint32_t unk04;     // 04
-};
 
 // src: PC_PDB_2019 (class name)
 class BShkbAnimationGraph :
@@ -304,8 +299,6 @@ public:
     BSFixedString m_kText;  // 08
 };
 
-// src: PC_PDB_2019 (class name)
-// src: PC_PDB_2019 (class name)
 // src: PC_PDB_2019 (class name)
 class NiTextKeyExtraData : public NiExtraData
 {

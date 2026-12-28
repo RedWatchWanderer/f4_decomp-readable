@@ -2,6 +2,8 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <string.h>
@@ -49,20 +51,7 @@ public:
     NiFrustumPlanes& operator=(const NiFrustumPlanes& akOther);
 };
 
-class NiTransform
-{
-public:
-    float m_aafRotate[3][4];  // 0x00
-    NiPoint3 m_kTranslate;    // 0x30
-    float m_fScale;           // 0x3C
-};
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;  // 0x00
-    float m_fRadius;     // 0x0C
-};
 
 template <class T>
 class NiPointer

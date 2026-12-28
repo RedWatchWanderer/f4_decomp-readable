@@ -2,6 +2,7 @@
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include "BSTArray.h"
@@ -158,10 +159,6 @@ public:
     virtual hkBool castRay(const hkVector4f&, const hkVector4f&, hkVector4f&, hkVector4f&) = 0;
 };
 
-// src: PC_PDB_2019 (base and active systems field types)
-class BSIntrusiveRefCounted {
-    uint32_t refCount;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {};

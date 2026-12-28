@@ -1,6 +1,9 @@
 // Functions of game/ai/combat/CombatBehaviorFlight in the original source (src: PDB 1.10.155).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "AITimer.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -677,23 +680,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 
 class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>
@@ -834,13 +820,6 @@ private:
     NiPointer(NiPointer&);
 };
 
-// src: PC_PDB_2019 AITimer
-class AITimer
-{
-public:
-    float fStartTime;
-    float fTargetTime;
-};
 
 // src: RTTI TESObjectREFR
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -1217,16 +1196,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 BSReadWriteLock
-class BSReadWriteLock
-{
-public:
-    void LockForRead();        // 0x141b10930
-    void UnlockRead();         // 0x141b10bf0
-
-    unsigned int uiWriterThread;
-    unsigned int uiLockValue;
-};
 
 struct FindPerchFunctor;
 
@@ -1446,23 +1415,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 
 class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>
@@ -3601,13 +3553,6 @@ Cursor* CombatBehaviorStack_Allocate_CombatBehaviorTakeoff(Buffer* buffer, Curso
 
 // @f4 0x141155ab0
 namespace ns_OpEquals_Apply_uint_Actor {
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-private:
-    char magicTargetData[0x10];
-};
 
 struct IMovementInterface {
     virtual ~IMovementInterface();
@@ -5111,7 +5056,6 @@ namespace ns_Shuffle_NiPoint3_BSScrapArrayAllocator {
 namespace BSRandom { uint32_t UnsignedInt(uint32_t aMax); }
 namespace BSTArrayInternal { void SwapElements(void* a, void* b, void* temp, uint32_t size); }
 
-class NiPoint3 { public: float x, y, z; };
 
 template <class T, class A>
 class BSTArray : public A

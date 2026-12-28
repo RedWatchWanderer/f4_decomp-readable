@@ -1,5 +1,6 @@
 // Functions of game/ai/ActorEquipManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -791,16 +792,6 @@ public:
 };
 class SpellItem : public MagicItem {};
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent() throw();
-    virtual void Unk01() throw();
-    virtual void Unk02() throw();
-    virtual void Unk03() throw();
-    virtual void Unk04() throw();
-    virtual void Unk05() throw();
-    virtual void Unk06() throw();
-};
 
 class BGSEquipSlot : public TESForm {
 public:
@@ -958,11 +949,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {
@@ -988,12 +974,6 @@ struct ObjectEquipParams
     uint32_t uiNumber;
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint8_t unk008[0x10];
-};
 
 class ActorState
 {

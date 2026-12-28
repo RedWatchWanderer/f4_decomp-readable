@@ -1,6 +1,7 @@
 // Functions of game/interface/menus/GameMenuBase in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <memory>
 #include "BSSpinLock.h"
@@ -118,16 +119,6 @@ GameMenuBase::GameMenuBase() : pFilterHolder(0), pButtonHintBar_mc(0)
 
 // @f4 0x140b32870
 namespace ns_GameMenuBase_CacheShaderFXQuadsForRenderer_Impl {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    long iLock;
-};
 
 // Holds a write lock for its scope.  src: PC_PDB_2019 (BSAutoWriteLock)
 class BSAutoWriteLock

@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/BarterMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <new>
 #include <intrin.h>
 #include "BSTArray.h"
@@ -4117,7 +4118,6 @@ public:BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > GetOriginalR
 };
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;}T* get()const{return pPtr;}};
-class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 class TESBoundObject;
 class BGSInventoryItem {
 public:

@@ -2,6 +2,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <new>
@@ -1684,10 +1685,6 @@ class TESForm;
 class TESObjectREFR;
 class TESObjectBOOK;
 
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class BGSInventoryInterface {
 public:

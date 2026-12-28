@@ -1,5 +1,8 @@
 // Functions of shared/pathfinding/searches/PathingRequestFlyHover in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -14,7 +17,6 @@ public:
     NiPoint3() {}
     NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
 };
-struct NiPoint2 { float x,y; };
 template<class T> struct RequestPointer { T* pObject; };
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 void BSTArrayBase_ctor(BSTArrayBase*);
@@ -26,14 +28,6 @@ public:
 };
 class BSNavmeshInfo;
 class BSPathingCell;
-struct BSPathingLocation {
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const RequestArray<const BSNavmeshInfo*>* pNavMeshes;
-    RequestPointer<BSPathingCell> spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags, uiClientData;
-};
 struct BSPathingStart { BSPathingLocation Location; float Tangent; };
 struct BSPathingGoal {
     NiPoint3 TargetPoint;
@@ -55,7 +49,6 @@ struct RequestSmallArray { RequestSmallArrayAllocator allocator; BSTArrayBase ba
 struct MovementActorAvoidanceParameters { RequestSmallArray Actors; unsigned int uiFlags; };
 struct MeanderSettingsData { enum MeanderType { NONE=0 } eType; NiPoint2 AmplitudeRange, WavelengthRange; };
 class IMovementParameters;
-struct BSIntrusiveRefCounted { unsigned int m_refCount; };
 class BSPathingRequest : public BSIntrusiveRefCounted {
 public:
     virtual ~BSPathingRequest();

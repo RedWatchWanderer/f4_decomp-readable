@@ -1,5 +1,7 @@
 // Functions of shared/extradata/BGSObjectInstanceExtra in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BaseFormComponent.h"
 #include "TESForm.h"
@@ -361,10 +363,6 @@ uint32_t BGSObjectInstanceExtra_TryQueue(CountQuery* query)
 
 // @f4 0x14003c8f0
 namespace ns_BGSObjectInstanceExtra_TryAttach3D {
-struct BSReadWriteLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw(); // lock for read
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw(); // unlock read
@@ -671,14 +669,6 @@ public:
     const BGSInstanceNamingRules* pNamingRules;
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t cType;
-};
 
 class BGSObjectInstanceExtra : public BSExtraData {
 public:
@@ -1045,11 +1035,6 @@ public:
     unsigned char formType;                 // 0x1a
 };
 
-class BSExtraData
-{
-public:
-    char unk00[0x18];
-};
 
 class BGSObjectInstanceExtra : public BSExtraData
 {
@@ -1236,13 +1221,6 @@ void BGSObjectInstanceExtra_InitLoadGame(ActorImport* importer, ImportStream* st
 
 // @f4 0x14003da00
 namespace ns_BGSObjectInstanceExtra_SaveGame {
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 class BGSSaveLoadBuffer {
 public:
@@ -1966,14 +1944,6 @@ int BGSObjectInstanceExtra_lambda_037129bd_operator_call(Self* self, void* o)
 
 // @f4 0x14003e6f0
 namespace ns_CommonCompare {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    void* unk10;
-};
 
 // The packed mod values of an object instance: the data and the offset of the first block header.
 struct ModValuesBuffer
@@ -5345,15 +5315,6 @@ class BSDataBufferHeapAllocator
 public:
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-    unsigned char pad_0013[0x5];
-};
 
 class BGSObjectInstanceExtra : public BSExtraData
 {
@@ -5362,11 +5323,6 @@ public:
     unsigned short usItemIndex;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileContainer
 {
@@ -7661,24 +7617,6 @@ void BSTScatterTableBase_dtor_BGSKeyword_BGSAttachParentArray(Table* table)
 
 // @f4 0x140042900
 namespace ns_BGSMod_Attachment_LoadDataT_100_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -7738,24 +7676,6 @@ void* INSTANCE_FILTER_dtor(char* self)
 
 // @f4 0x1400429a0
 namespace ns_BGSMod_Attachment_LoadData_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

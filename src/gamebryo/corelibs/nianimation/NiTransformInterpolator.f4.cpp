@@ -107,24 +107,6 @@ namespace ns_NiTransformInterpolator_GetSequenceInterpolator {
 // src: PC_PDB_2019 0x141c20b30 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
 
-// src: PDB 1.10.155 (members, virtual slots 0 and 1, IncRefCount, DecRefCount); the decremented count in a named local
-// as CommonLibF4 NiRefObject.h spells it
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // src: PDB 1.10.155 (member); the assignment takes the new object, stores it, then releases the old one, as the game
 // does

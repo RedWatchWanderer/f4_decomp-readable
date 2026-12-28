@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
 
@@ -129,10 +130,6 @@ struct BSTPointerHandle {
     uint32_t handle;
 };
 
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockState;
-};
 
 struct QUEST_DATA {
     float questDelayTime;

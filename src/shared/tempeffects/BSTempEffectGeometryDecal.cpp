@@ -1,5 +1,6 @@
 // Functions of shared/tempeffects/BSTempEffectGeometryDecal in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -335,10 +336,6 @@ void LocalBSTempEffectGeometryDecal::BSTempEffectGeometryDecal_DetachFromWorld()
 
 // @f4 0x140732900
 namespace ns_BSTempEffectGeometryDecal_SaveGame {
-class NiMatrix3 {
-public:
-  __m128 m_pEntry[3];
-};
 
 class BGSSaveGameBuffer {
 public:
@@ -519,10 +516,6 @@ public:
         old->DecRefCount();
     }
   }
-};
-class NiMatrix3 {
-public:
-  float rows[3][4];
 };
 class BGSLoadGameBuffer {
 public:

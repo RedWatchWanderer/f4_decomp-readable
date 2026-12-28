@@ -1,5 +1,6 @@
 // Functions of game/dialogue/MenuTopic in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -8,10 +9,6 @@
 
 // @f4 0x140ca2d00
 namespace ns_MenuTopicManager_SetCanSkip {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 class TESForm : public BaseFormComponent {

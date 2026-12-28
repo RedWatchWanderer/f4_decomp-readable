@@ -1,5 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/BSFlattenedBoneTree in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "NiObject.h"
@@ -1965,22 +1967,6 @@ namespace ns_BSFlattenedBoneTree_FlattenedBone_operator_assign {
 // One bone of a flattened skeleton: local and world transforms, the tree links, the scene graph node and the
 // bone name. Copying it copies every member in order.
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        unsigned int uiNewRefCount = _InterlockedDecrement((long*)&m_uiRefCount);
-        if (uiNewRefCount == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 class NiNode : public NiRefObject
 {
@@ -2240,16 +2226,6 @@ public:
 
 class NiObject : public NiRefObject {};
 
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 0x141b10930
-    void LockForRead();
-    // src: PC_PDB_2019 0x141b10bf0
-    void UnlockRead();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 // src: PC_PDB_2019, read-lock policy for BSAutoLock.
 template <class T>
@@ -2298,11 +2274,6 @@ public:
     float scale;
 };
 
-class NiBound {
-public:
-    NiPoint3 center;
-    float radius;
-};
 
 class NiAVObject : public NiObjectNET {
 public:

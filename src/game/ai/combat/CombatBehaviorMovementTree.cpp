@@ -1,5 +1,7 @@
 // Functions of game/ai/combat/CombatBehaviorMovementTree in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include "TESObjectREFR.h"
 #include <string.h>
@@ -399,7 +401,6 @@ public:
     virtual ~ActorState();
 };
 
-class MagicTarget { public: virtual ~MagicTarget(); };
 class __multiple_inheritance Actor : public TESObjectREFR, public MagicTarget, public ActorState {};
 
 enum FLY_STATE
@@ -1556,16 +1557,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock
@@ -2563,22 +2554,6 @@ void CombatBehaviorTreeNodeObject_CombatBehaviorWaitForCondition_Enter(void* apA
 
 // @f4 0x141187df0
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorTrackTarget {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    // Drops one reference; the last one deletes the object.  src: modding community (Buffout 4 PDB)
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -2806,13 +2781,6 @@ class TESObjectREFR : public TESForm
     uint64_t unknown100, unknown108;
 };
 
-// src: RTTI. Partial base declarations for the Actor adjustment.
-class MagicTarget
-{
-protected:
-    virtual ~MagicTarget();
-    uint64_t unknown08, unknown10;
-};
 
 class ActorState
 {

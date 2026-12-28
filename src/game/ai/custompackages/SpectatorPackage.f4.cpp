@@ -1102,18 +1102,6 @@ public:
     VTable* vtable;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-};
 
 class NiAVObject : public NiRefObject {
     unsigned char objectNETMembers[24];

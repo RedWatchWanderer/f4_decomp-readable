@@ -1,5 +1,7 @@
 // Functions of shared/misc/BGSInventoryList in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
@@ -373,10 +375,6 @@ private:
     T* pPtr;
 };
 
-class BSIntrusiveRefCounted {
-protected:
-    uint32_t refCount;
-};
 
 class BGSInventoryItem {
 public:
@@ -1126,16 +1124,6 @@ public:
     TESForm* pForm;
 };
 
-// src: PC_PDB_2019 0x141b10930 and 0x141b10bf0. The field names describe the lock state.
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // src: reasoned name for the scoped lock's read operations.
 template <class T>
@@ -1203,14 +1191,6 @@ public:
     BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 struct BSAutoReadLock {
     BSReadWriteLock* pLock;
@@ -2880,15 +2860,6 @@ class BGSLoadFormBuffer;
 class TESBoundObject;
 class InventoryStack;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    volatile uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 struct InventoryReadLock {
     BSReadWriteLock* lock;
@@ -4057,15 +4028,6 @@ class BGSLoadFormBuffer;
 class TESBoundObject;
 class InventoryStack;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    volatile uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 struct InventoryReadLock {
     BSReadWriteLock* lock;

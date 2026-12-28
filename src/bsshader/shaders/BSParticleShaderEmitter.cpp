@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -131,17 +132,6 @@ public:
 struct NiMatrix3
 {
     float entries[3][4];
-};
-struct NiTransform
-{
-    NiMatrix3 rotation;
-    NiPoint3 translation;
-    float scale;
-};
-struct NiBound
-{
-    NiPoint3 center;
-    float radius;
 };
 
 class NiObject : public NiRefObject

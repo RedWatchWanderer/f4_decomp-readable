@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include <intrin.h>
@@ -360,14 +361,6 @@ struct REFR_LOCK
     bool IsBroken() const;
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class ExtraLock : public BSExtraData
 {

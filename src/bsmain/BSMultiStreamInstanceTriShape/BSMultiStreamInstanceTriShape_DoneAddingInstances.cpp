@@ -1,6 +1,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "NiObject.h"
@@ -229,23 +230,6 @@ public:
     float m_fScale;
 };
 
-// src: PDB 1.10.155 (the constructor, the copy assignment, members at their offsets, static members, the size, 0x10)
-class NiBound
-{
-public:
-    NiBound();
-    const NiBound& operator=(const NiBound& aRhs);
-
-    static float ms_fFuzzFactor;
-    static float ms_fTolerance;
-
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
-};
 
 // src: PDB 1.10.155 (the class template, from its instance NiPointer<NiCollisionObject> (the parameter names are ours), the destructor, the constructors, the copy assignment, members at their offsets, the size, 0x8)
 template <class T>

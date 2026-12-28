@@ -1,5 +1,7 @@
 // Functions of game/ai/custompackages/AlarmPackage in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <new>
@@ -160,10 +162,6 @@ class TESObjectREFR;
 class Actor;
 class TESFaction;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 class TESFile;
 struct TESFileContainer {
     TESFile** files;
@@ -528,11 +526,6 @@ Crime::~Crime() {
 
 // @f4 0x140f50380
 namespace ns_Crime_DoesActorKnowaboutCrime {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 struct BSAutoReadLock {
     BSReadWriteLock* lock;
@@ -667,13 +660,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
   }
   return spSmartPointerOut.ptr != 0;
 }
-class BSReadWriteLock {
-public:
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-  unsigned owner;
-  unsigned lockCount;
-};
 class BSAutoWriteLock {
   BSReadWriteLock *lock;
 

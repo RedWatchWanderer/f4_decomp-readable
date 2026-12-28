@@ -2,6 +2,7 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -233,17 +234,6 @@ private:
     BSTSmartPointer(const BSTSmartPointer& arRhs);
 };
 
-// A place on the navmesh.  src: PC_PDB_2019 BSPathingLocation
-class BSPathingLocation {
-public:
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pNavMeshes;
-    BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags;
-    unsigned char uiClientData;
-};
 
 // Where a path starts.  src: PC_PDB_2019 BSPathingStart
 class BSPathingStart {
@@ -1036,15 +1026,6 @@ public:
     uint8_t unknown0f0[0x20];
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-private:
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (enumerators)
 enum FLY_STATE

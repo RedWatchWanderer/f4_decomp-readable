@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatAIFormulas_Misc in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <intrin.h>
 #include "TESObjectREFR.h"
 #include "NiPoint3.h"
@@ -28,13 +29,6 @@ float CombatAIFormulas_CalcDetectionRange(float minimum, float maximum)
 
 // @f4 0x14123ed60
 namespace ns_CombatAIFormulas_CalcEffectiveDistance {
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint64_t uiUnknown08;
-    uint64_t uiUnknown10;
-};
 
 class IMovementState
 {

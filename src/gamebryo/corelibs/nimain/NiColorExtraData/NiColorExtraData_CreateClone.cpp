@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "Setting.h"
 
@@ -58,14 +59,6 @@ public:
 // Opaque black (0, 0, 0, 1); the real symbol name is not in the map.
 extern const NiColorA NiColorA_BLACK;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf(); // inferred name
-
-    long uiRefCount;
-};
 
 class NiNode;
 class NiRTTI;

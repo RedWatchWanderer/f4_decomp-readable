@@ -1,5 +1,6 @@
 // Functions of bshavok/bhkRagdollPenetrationUtil in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
@@ -15,10 +16,6 @@ struct hkaNpRagdollRaycastInterface {
     virtual ~hkaNpRagdollRaycastInterface() {}
 };
 
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;
-    unsigned int uiPadding;
-};
 
 struct ConstrainedSystem;
 

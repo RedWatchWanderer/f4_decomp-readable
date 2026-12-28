@@ -5,6 +5,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include <intrin.h>
@@ -1225,12 +1226,6 @@ class CombatEventSource
 
 enum COMBAT_STANCE : int;
 
-class AITimer
-{
-public:
-    float fStartTime;  // name inferred
-    float fDuration;   // name inferred
-};
 
 class Actor;
 class CombatController;

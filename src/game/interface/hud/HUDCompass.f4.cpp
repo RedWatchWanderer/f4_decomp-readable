@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include "BSPointerHandle.h"
@@ -170,9 +171,6 @@ public:
   unsigned int Size;
 };
 
-struct NiPoint2 {
-  float x, y;
-};
 
 class HUDMarkerData {
 public:

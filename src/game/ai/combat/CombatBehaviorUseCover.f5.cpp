@@ -5,6 +5,9 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIREFOBJECTCTOR_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "BSPathingLocation.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -315,13 +318,6 @@ public:
 // src: reasoned name (the time the AI timers compare against)
 extern float real_ff7fffff;
 
-// src: PC_PDB_2019 (AITimer; 8 bytes)
-class AITimer
-{
-public:
-    float fStartTime;           // 00
-    float fTargetTime;          // 04
-};
 
 // src: PC_PDB_2019 (AITimeStamp; 4 bytes)
 class AITimeStamp
@@ -1317,12 +1313,6 @@ public:
     float fTargetTime;
 };
 
-// src: PC_PDB_2019 AITimeStamp  (game/ai/aitimer.h)
-class AITimeStamp
-{
-public:
-    float fTimeStamp;
-};
 
 class TESForm
 {
@@ -1367,14 +1357,6 @@ public:
     uint64_t unk108;
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk008;
-    uint64_t unk010;
-};
 
 class IMovementState
 {
@@ -1948,20 +1930,6 @@ namespace ns_CombatBehaviorCoverPairedRush_Update {
 // current one is none of the running states, and on the check timer the rush is stopped once the
 // attacker has come inside its optimal range of the target's last suspected location.
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // The reference counted object behind a pointer handle: the low bits of the count are the count,
 // the rest belongs to the handle manager.
@@ -2011,24 +1979,6 @@ private:
     NiPointer(NiPointer&);
 };
 
-// src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)
-class NiPoint3
-{
-public:
-    NiPoint3() { }
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) { }
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PC_PDB_2019 AITimer  (game/ai/aitimer.h)
 // AITimer::fTimer, the AI clock the timers are stamped from, is a static member of AITimer; its
@@ -2053,12 +2003,6 @@ public:
     float fTargetTime;
 };
 
-// src: PC_PDB_2019 AITimeStamp  (game/ai/aitimer.h)
-class AITimeStamp
-{
-public:
-    float fTimeStamp;
-};
 
 class TESForm
 {
@@ -2103,14 +2047,6 @@ public:
     uint64_t unk108;
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk008;
-    uint64_t unk010;
-};
 
 class IMovementState
 {
@@ -2372,27 +2308,6 @@ public:
 class BSNavmeshInfo;
 class BSPathingCell;
 
-// src: PC_PDB_2019 BSPathingLocation  (bspathfinding/bspathinglocation.h)
-class BSPathingLocation
-{
-public:
-    BSPathingLocation();                 // 0x142488da0
-    ~BSPathingLocation();                // 0x1424891c0
-
-    NiPoint3 Location;                   // +0x00
-    unsigned int unk00c;                 // +0x0c
-    const BSNavmeshInfo* pNavMesh;       // +0x10
-    const void* pNavMeshes;              // +0x18
-    BSPathingCell* pCell;                // +0x20
-    unsigned short usTriangle;           // +0x28
-    unsigned char uiFlags;               // +0x2a
-    unsigned char uiClientData;          // +0x2b
-    unsigned int unk02c;                 // +0x2c
-
-private:
-    BSPathingLocation(const BSPathingLocation&);
-    BSPathingLocation& operator=(const BSPathingLocation&);
-};
 
 class CombatPathController;
 
@@ -3046,14 +2961,6 @@ public:
     std::aligned_storage<0x28, 8>::type MoveData;        // +0x0e8
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk008;
-    uint64_t unk010;
-};
 
 class IMovementState
 {
@@ -3198,11 +3105,6 @@ public:
     std::aligned_storage<0x8, 8>::type StartData;                // +0x30
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
-};
 
 // src: PC_PDB_2019 BSPathingRequest  (bspathfinding/bspathingrequest.h)
 class BSPathingRequest : public BSIntrusiveRefCounted

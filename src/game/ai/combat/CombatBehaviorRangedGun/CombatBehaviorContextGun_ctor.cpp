@@ -12,6 +12,11 @@
 // intelligence.
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSIntrusiveRefCounted.h"
+#include "AITimeStamp.h"
+#include "NiPoint2.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include <float.h>
 #include <intrin.h>
@@ -19,32 +24,6 @@
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    // src: PC_PDB_2019 0x1400118f0 (NiRefObject::DecRefCount returns the new count)
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if (uiCount == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // The reference counted object behind a pointer handle: the low bits of the count are the count,
 // the rest belongs to the handle manager.
@@ -98,11 +77,6 @@ private:
     NiPointer(NiPointer&);
 };
 
-// src: PC_PDB_2019 BSIntrusiveRefCounted  (bssystem/bstsmartpointer.h)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -201,14 +175,6 @@ public:
 
 class BGSEquipSlot;
 
-// src: PC_PDB_2019 AITimeStamp  (game/ai/aitimer.h)
-class AITimeStamp
-{
-public:
-    AITimeStamp() : fTimeStamp(-FLT_MAX) { }
-
-    float fTimeStamp;
-};
 
 // The time the combat AI is running on.
 extern float AITimer_fTimer;
@@ -284,22 +250,7 @@ class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 class CombatController;
 
-// src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
-// src: PC_PDB_2019 NiPoint2  (gamebryo/corelibs/nimain/nipoint2.h)
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 // src: PC_PDB_2019 BGSEquipIndex  (shared/tesforms/character/bgsequipindex.h)
 class BGSEquipIndex

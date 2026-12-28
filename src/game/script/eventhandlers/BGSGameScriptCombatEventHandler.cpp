@@ -2886,11 +2886,6 @@ namespace BSStorageDefs
 	};
 }
 
-// The engine's intrusively refcounted base.  src: PDB 1.10.155
-struct BSIntrusiveRefCounted
-{
-	unsigned int uiRefCount;
-};
 
 // A VM byte stream; save data is written through it.  src: PDB 1.10.155
 class BSStorage : public BSIntrusiveRefCounted

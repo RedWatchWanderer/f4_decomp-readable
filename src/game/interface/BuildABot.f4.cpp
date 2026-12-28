@@ -3,6 +3,9 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
 #include "Actor.h"
 #include "BSPointerHandle.h"
 #include "BSTArray.h"
@@ -695,15 +698,6 @@ public:
     long refCount;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile int iWriterThread;
-    volatile int iLock;
-};
 
 class BSAutoReadLock
 {
@@ -1115,16 +1109,6 @@ class TESObjectCELL;
 struct LOADED_REF_DATA;
 
 // src: PC_PDB_2019, with layout inferred from the extra-data lookup.
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // src: PC_PDB_2019, with layout inferred from the extra-data lookup.
 class BaseExtraList
@@ -1187,17 +1171,7 @@ protected:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-protected:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-protected:
-    virtual ~ActorValueOwner();
-};
 
 // src: reasoned from the event source size and its listener lists.
 template <class Event>
@@ -1439,14 +1413,6 @@ struct BSTTuple {
     B second;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    int32_t iWriterThread;
-    int32_t iLock;
-};
 
 class BSAutoReadLock {
 public:
@@ -1983,11 +1949,6 @@ class BaseExtraList;
 class TBO_InstanceData;
 class ActorValueInfo;
 
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-};
 
 class BSAutoReadLock {
 public:

@@ -1,5 +1,9 @@
 // Functions of shared/extradata/ExtraDataObjects in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "NiRefObject.h"
+#include "BSExtraData.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -954,13 +958,6 @@ void ExtraAnimGraphPreload_ReleaseInitialSubgraphs(Target* self)
 
 // @f4 0x1400c9030
 namespace ns_ExtraAnimGraphPreload_ReleaseFurnitureSubgraph {
-// src: PDB 1.10.155
-struct BSExtraData {
-    virtual void CompareImpl(const BSExtraData* other) = 0;
-    void* next;
-    unsigned short flags;
-    unsigned char type;
-};
 
 // src: PDB 1.10.155
 struct AnimGraphManagerPtr;
@@ -1425,11 +1422,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (member, the size, 0x4)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (the intrusive reference-count policy: Acquire and Release with their parameters)
 template <class T>
@@ -2926,11 +2918,6 @@ struct BSHandleRefObject
     }
 };
 
-// IKeywordFormBase  // src: PDB 1.10.155
-struct IKeywordFormBase
-{
-    void* vftable;
-};
 
 // TESObjectREFR  // src: PDB 1.10.155
 struct TESObjectREFR
@@ -10440,24 +10427,6 @@ void ExtraUsedMarkers_dtor(ExtraUsedMarkers_dtor_ExtraData* data)
 
 // @f4 0x1400d40d0
 namespace ns_REFR_LIGHT_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -14358,11 +14327,6 @@ extern "C" const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vf
 
 struct ScrapHeap;  // src: PDB 1.10.155
 
-// IKeywordFormBase  // src: PDB 1.10.155
-struct IKeywordFormBase
-{
-    void* vftable;
-};
 
 // BSTArray<IKeywordFormBase const *, BSScrapArrayAllocator>  // src: PDB 1.10.155
 struct KeywordFormArray : BSScrapArrayAllocator, BSTArrayBase

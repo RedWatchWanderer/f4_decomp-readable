@@ -1,5 +1,6 @@
 // Functions of bsresource/BSResourceCacheDrive in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include <windows.h>
 #include "BSTArray.h"
@@ -1939,19 +1940,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (the size, 0x4)
-struct BSIntrusiveRefCounted
-{
-    BSIntrusiveRefCounted();
-    BSIntrusiveRefCounted(const BSIntrusiveRefCounted&);
-    ~BSIntrusiveRefCounted();
-    BSIntrusiveRefCounted& operator=(const BSIntrusiveRefCounted&);
-    unsigned int IncRef();
-    unsigned int DecRef();
-    unsigned int QRefCount() const;
-
-    unsigned int uiRefCount;
-};
 
 namespace BSResource
 {
@@ -3446,11 +3434,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AVICacheDriveOp@BSResource@@)
 namespace BSResource {
@@ -4029,12 +4012,6 @@ public:
     void* pThreadParam;                // 0x48
 };
 
-// The engine's intrusive reference count, a base of Impl at +0x50.
-class BSIntrusiveRefCounted
-{
-public:
-    volatile unsigned int uiRefCount;  // 0x00
-};
 
 namespace BSResource
 {
@@ -4400,10 +4377,6 @@ public:
     char pad08[0x48];
 };
 
-class BSIntrusiveRefCounted {
-public:
-    volatile unsigned int uiRefCount;
-};
 
 namespace BSResource {
 

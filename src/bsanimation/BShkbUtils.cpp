@@ -1,6 +1,7 @@
 // Functions of bsanimation/BShkbUtils in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "BSFixedString.h"
@@ -9574,22 +9575,6 @@ public:
     T* m_pObject;
 };
 
-// src: PC_PDB_2019 (class name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
 
 class NiNode : public NiRefObject {
 };

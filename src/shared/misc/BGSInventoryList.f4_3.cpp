@@ -1,5 +1,6 @@
 // Functions of shared/misc/BGSInventoryList in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
@@ -8,16 +9,6 @@
 
 // @f4 0x1401abb40
 namespace ns_BGSInventoryList_GetCount {
-// The engine's reader/writer lock.  src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the owning thread's id,
-// then the lock count). LockForRead is 0x141b10930 and UnlockRead is 0x141b10bf0.
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
 
 // The scoped guard policy that takes the reader side of the lock.
 // src: PC_PDB_2019 (BSAutoLockReadLockPolicy<BSReadWriteLock>; the game inlines both halves at the call site,

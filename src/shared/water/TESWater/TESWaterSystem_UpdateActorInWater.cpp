@@ -2,6 +2,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
@@ -118,12 +119,6 @@ public:
     }
 };
 
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 extern const NiPoint2 NiPoint2_ZERO;   // a zero 2D point
 extern const NiPoint3 NiPoint3_ZERO;   // a zero 3D point

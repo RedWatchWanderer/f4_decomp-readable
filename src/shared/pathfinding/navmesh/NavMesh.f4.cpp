@@ -4,6 +4,10 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
+#include "BSExtraData.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -101,10 +105,6 @@ private:
     T* m_pObject;
 };
 
-struct BSIntrusiveRefCounted
-{
-    long uiRefCount;
-};
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
@@ -119,14 +119,6 @@ public:
     unsigned char cFormType;
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 class ExtraNavMeshPortal : public BSExtraData
 {
@@ -148,8 +140,6 @@ template <class Event> class BSTEventSource
     char cNotifying;
 };
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
@@ -601,11 +591,6 @@ public:
     T* pPtr;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -617,10 +602,6 @@ public:
     uint8_t cFormType;
 };
 
-struct BSIntrusiveRefCounted
-{
-    uint32_t uiRefCount;
-};
 
 struct BSNavmeshTriangleEdgePortal
 {

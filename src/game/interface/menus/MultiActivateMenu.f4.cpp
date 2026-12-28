@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/MultiActivateMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -539,10 +540,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -1444,11 +1441,6 @@ public:
 
 class BGSEntryPointFunctionDataActivateChoice;
 
-class BSIntrusiveRefCounted
-{
-public:
-    volatile unsigned int uiRefCount;
-};
 
 class IMultiActivateUser : public BSIntrusiveRefCounted
 {

@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatCoverMap in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
@@ -14,13 +15,6 @@ extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *) throw();
 extern void BSCRC32_GenerateCRC_2(unsigned int &aiCRC, unsigned int auiData,
                           unsigned int aInitialValue) throw();
 
-class BSReadWriteLock {
-public:
-  void LockForRead() throw();
-  void UnlockRead() throw();
-  unsigned threadId;
-  volatile unsigned lockValue;
-};
 class BSAutoReadLock {
 public:
   BSAutoReadLock(BSReadWriteLock *apLock) : pLock(apLock) {

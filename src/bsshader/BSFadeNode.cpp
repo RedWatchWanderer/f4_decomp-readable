@@ -1,5 +1,8 @@
 // Functions of bsshader/BSFadeNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
@@ -145,16 +148,7 @@ struct BSFadeNode_FlattenedGeometryDataArray {
     BSTArrayBase base;
 };
 
-struct NiTransform {
-    float rotate[3][4];
-    float translate[3];
-    float scale;
-};
 
-struct NiBound {
-    float center[3];
-    float radius;
-};
 
 // NiNode as its subclasses' destructors see it; the destructor itself is out of line.  src: modding community (layout)
 class __declspec(novtable) NiNode {
@@ -759,17 +753,6 @@ class BSFixedString { BSStringPool::Entry* entry; };
 template <class T> class NiPointer { T* object; };
 struct NiBound { NiPoint3 center; float radius; };
 class NiPoint3A;
-class NiMatrix3 {
-public:
-    static void TransformNormals(const NiMatrix3& matrix, unsigned int count, const NiPoint3A* source, NiPoint3A* destination);
-
-    __m128 rows[3];
-};
-class NiTransform {
-public:
-    NiMatrix3 rotation;
-    __m128 translationAndScale;
-};
 
 class NiObject : public NiRefObject {
 public:
@@ -1623,23 +1606,6 @@ uint32_t BSFadeNode_FlattenedGeometryDataArray::AddUninitialized()
 
 // @f4 0x1427d30d0
 namespace ns_BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Clear {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -1756,19 +1722,6 @@ template void BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>
 namespace ns_BSTArray_DestructItems_BSFadeNode {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 template <class T> class NiPointer {
 public:
@@ -1782,11 +1735,6 @@ private:
 };
 
 class BSGeometry : public NiRefObject {};
-class NiBound {
-public:
-    NiPoint3 center;
-    float fRadius;
-};
 
 class BSFadeNode {
 public:

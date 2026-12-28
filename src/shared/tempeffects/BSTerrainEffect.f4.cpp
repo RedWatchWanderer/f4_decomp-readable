@@ -288,23 +288,6 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 // src: RTTI
 class NiRTTI;
 
-// src: RTTI
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;
-};
 
 // src: RTTI
 // src: RTTI
@@ -653,23 +636,6 @@ private:
     long refCountAndHandle;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 class NiAVObject : public NiRefObject {};
 

@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorRangedThrow in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -1195,10 +1196,6 @@ struct BGSEquipIndex
     uint32_t uiIndex;
 };
 
-struct AITimeStamp
-{
-    float fTime;
-};
 
 template <class T>
 class CombatBehaviorContext

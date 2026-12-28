@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/DialogueMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <memory>
@@ -744,12 +745,6 @@ public:
     const char* data;
 };
 
-// A handle to a playing sound.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-struct BSSoundHandle {
-    uint32_t soundID;
-    bool assumeSuccess;
-    int8_t state;
-};
 
 // What the HUD's perk Vault Boy is asked to show.  src: PC_PDB_2019 (class name); layout src: reasoned (the copy the
 // dialogue menu makes)

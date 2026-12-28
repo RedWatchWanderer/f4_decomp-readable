@@ -1,5 +1,6 @@
 // Functions of game/script/bindings/BGSTESFactionBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "shared/ScriptNativeFunctionBase.h"
 #include "shared/ScriptObjectTypeInfo.h"
@@ -649,9 +650,6 @@ ScriptNativeFunction3* ScriptNativeFunction3::BSScript_NativeFunction3_TESFactio
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_0_BGSTESFactionBindings {
 // src: PC_PDB_2019 0x1413ec980
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -1101,9 +1099,6 @@ template bool NativeFunction0<TESFaction, unsigned int>::StubHandler<unsigned in
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_Actor {
 // src: PC_PDB_2019 0x1413eca40
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -1559,9 +1554,6 @@ public:
     ~BSFixedString();
 };
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

@@ -1,5 +1,6 @@
 // Functions of game/savegame/BGSSaveLoadManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <windows.h>
@@ -228,26 +229,6 @@ public:
     const char* pString;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long c = _InterlockedDecrement(&m_uiRefCount);
-        CheckDelete(c);
-    }
-
-    void CheckDelete(const long& c)
-    {
-        if (c == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer

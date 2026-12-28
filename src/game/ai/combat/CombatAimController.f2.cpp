@@ -3,6 +3,8 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <float.h>
@@ -605,16 +607,6 @@ struct ActorRef {
   }
 };
 
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) {
-    this->x = x;
-    this->z = z;
-    this->y = y;
-  }
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 class CombatTargetPtrProxy {
 public:
   ActorSource attacker;
@@ -805,12 +797,6 @@ public:
     BGSProjectileData data;  // 0xC0
 };
 
-class AITimer
-{
-public:
-    float fStartTime;  // 0x00 name inferred
-    float fDuration;   // 0x04 name inferred
-};
 
 extern float AITimer_fTimer;  // current AI time (guess)
 extern float CombatUtilities_fWorldGravity;  // gravity scale setting value (guess)
@@ -1011,11 +997,6 @@ bool CombatProjectileAimController::CheckProjectileAim(Actor *apAttacker, TESObj
 
 // @f4 0x140ff2e80
 namespace ns_CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex {
-class NiPoint2 {
-public:
-    float x;
-    float y;
-};
 
 extern const NiPoint2 NiPoint2_ZERO;   // NiPoint2::ZERO
 extern const float real_7f7fffff;

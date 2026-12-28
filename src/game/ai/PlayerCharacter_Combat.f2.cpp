@@ -1,6 +1,7 @@
 // Functions of game/ai/PlayerCharacter_Combat in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <float.h>
 #include <math.h>
 #include <xmmintrin.h>
@@ -702,20 +703,6 @@ bool PlayerCharacter::CanEnterIronSights() {
 
 // @f4 0x140eff740
 namespace ns_PlayerCharacter_UpdateImageSpaceIronsights {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long refCount;
-};
 
 class ImageSpaceModifierInstance : public NiRefObject {
 public:

@@ -1,5 +1,8 @@
 // Functions of shared/misc/BGSPrimitive in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiMatrix3.h"
+#include "NiPoint2.h"
 #include <stdint.h>
 #include <string.h>
 #include "NiPoint3.h"
@@ -148,11 +151,6 @@ void MemoryManager_UpdateInitState(MemoryManager* apManager, uint32_t* apState);
 // Thread's memory-context id.
 extern __declspec(thread) uint32_t etMemContextS;
 
-class NiPoint2 {
-public:
-    float x;
-    float y;
-};
 
 class BSFadeNode;
 class BGSPrimitivePlane;
@@ -399,19 +397,8 @@ protected:
 	static void UpdateInitState(char* a_instance, uint32_t* a_state) throw();
 };
 
-class NiMatrix3
-{
-public:
-	void FromEulerAnglesXYZ(float x, float y, float z) throw();
 #if defined(__clang__) && defined(_WIN32)
-	// FromEulerAnglesXYZ writes three aligned SIMD rows.
-	alignas(16) float entry[3][4];
-#else
-	float entry[3][3];
-#endif
-};
-#if defined(__clang__) && defined(_WIN32)
-static_assert(sizeof(NiMatrix3) == 48 && alignof(NiMatrix3) == 16, "occlusion rotation");
+static_assert(sizeof(::NiMatrix3) == 48 && alignof(::NiMatrix3) == 16, "occlusion rotation");
 #endif
 
 extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
@@ -626,20 +613,6 @@ namespace ns_BSPortal_ctor_NiPoint3 {
 // src: RTTI (BSPortal). Constructor: base part (BSOcclusionPlane_ctor_NiPoint3), then the portal's fields cleared, the flag at +0x54
 // set and its node pointer reset.
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() throw()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
 
 template <class T>
 class NiPointer

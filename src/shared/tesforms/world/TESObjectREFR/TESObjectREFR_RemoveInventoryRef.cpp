@@ -1,3 +1,4 @@
+#include "BSReadWriteLock.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -18,12 +19,6 @@ extern ObjectRefHandle BSPointerHandleManagerInterface_TESObjectREFR_HandleManag
 class ExtraDataList {
 public:
   ObjectRefHandle GetOriginalReferenceHandle() const throw();
-};
-class BSReadWriteLock {
-public:
-  void LockForRead() throw();
-  void UnlockRead() throw();
-  unsigned writerThread, lockCount;
 };
 template <class T> struct BSAutoLockReadLockPolicy {
   static void Lock(T &lock) { lock.LockForRead(); }

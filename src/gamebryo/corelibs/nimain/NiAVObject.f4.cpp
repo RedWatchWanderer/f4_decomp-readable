@@ -1,5 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/NiAVObject in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiPoint3.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "Setting.h"
@@ -17,14 +19,6 @@ public:
     char pad08[0x100 - 8];
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-    void DecRefCount() { if (AtomicDecrement(&m_uiRefCount) == 0) DeleteThis(); }
-};
 
 class NiCollisionObject : public NiRefObject
 {
@@ -66,22 +60,7 @@ NiAVObject::~NiAVObject()
 
 // @f4 0x141ba4850
 namespace ns_NiAVObject_ctor {
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
 
-    float x;
-    float y;
-    float z;
-};
-
-class NiMatrix3
-{
-public:
-    float m_pEntry[3][4];
-};
 
 class NiTransform
 {

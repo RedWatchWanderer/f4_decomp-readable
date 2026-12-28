@@ -2,6 +2,8 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "BaseFormComponent.h"
 #include <string.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -11,10 +13,6 @@
 
 // @f4 0x14030c6b0
 namespace ns_TESAmmo_ctor {
-class BaseFormComponent {
-public:
-  virtual ~BaseFormComponent() {}
-};
 class BSFixedStringCS {
   const char *data;
 
@@ -82,10 +80,6 @@ public:
   TESDescription();
   virtual ~TESDescription();
   char descriptionState[0x10];
-};
-class IKeywordFormBase {
-public:
-  virtual ~IKeywordFormBase();
 };
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
   void *keywords;

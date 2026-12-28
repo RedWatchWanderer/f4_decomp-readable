@@ -2,6 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSSpinLock.h"
@@ -61,13 +62,6 @@ public:
     unsigned int uiFadeNodeDepth;
 };
 
-struct NiBound
-{
-    float fCenterX;
-    float fCenterY;
-    float fCenterZ;
-    float fRadius;
-};
 
 class NiAVObject : public NiRefObject
 {

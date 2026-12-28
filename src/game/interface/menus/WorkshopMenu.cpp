@@ -1,6 +1,7 @@
 // Functions of game/interface/menus/WorkshopMenu in the original source (src: PDB 1.10.155).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <new>
 #include "TESObjectREFR.h"
@@ -1585,14 +1586,6 @@ void nsWorkshopMenu_CollectPerksFromRecipe(Obj* pThis, Array* pArray) {
 
 // @f4 0x140bf85b0
 namespace ns_WorkshopMenu_lambda_9946887a_operator_call {
-// Gamebryo reference counted object: vtable, then the count.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
-
-    uint32_t m_uiRefCount;
-};
 
 // Reference counted object whose upper count bits hold the handle data.
 class BSHandleRefObject : public NiRefObject {
@@ -4810,11 +4803,6 @@ struct TESFileContainer
     TESFile** files;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -5006,11 +4994,6 @@ struct TESFileContainer
     TESFile** files;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {

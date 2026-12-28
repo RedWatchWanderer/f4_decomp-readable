@@ -151,9 +151,6 @@ public:
   float fMinRange, fMaxRange;
   CombatRange(float afMinRange, float afMaxRange) : fMinRange(afMinRange), fMaxRange(afMaxRange) {}
 };
-struct AITimer {
-  float fStartTime, fTargetTime;
-};
 extern float AITimer_fTimer;
 class CombatController;
 class CombatAimController : public NiRefObject {

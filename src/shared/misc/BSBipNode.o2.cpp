@@ -1,5 +1,6 @@
 // Functions of shared/misc/BSBipNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 
@@ -89,11 +90,6 @@ struct NiTransform
     float scale;
 };
 
-struct NiBound
-{
-    float center[3];
-    float radius;
-};
 
 struct NiAVObject : NiObject
 {

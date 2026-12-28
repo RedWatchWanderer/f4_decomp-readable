@@ -1,5 +1,7 @@
 // Functions of shared/tesforms/world/TESObjectREFR_Sync in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -643,12 +645,6 @@ public:
   NiObjectNET *m_pkTarget;
   NiTimeController *m_spNext;
 };
-class NiTransform {
-public:
-  float m_Rotate[3][4];
-  NiPoint3 m_Translate;
-  float m_fScale;
-};
 inline void *AllocateDefaultAlignedBytes(size_t size) throw() {
   return MemoryManager::Instance().Allocate(size, 0, false);
 }
@@ -889,20 +885,7 @@ public:
     float m_aafEntry[3][4];
 };
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -1000,12 +983,6 @@ struct NiMatrix3
     float m23;
 };
 
-struct NiTransform
-{
-    NiPoint3 m_Translate;
-    NiMatrix3 m_Rotate;
-    float m_fScale;
-};
 
 struct REFRSyncController
 {

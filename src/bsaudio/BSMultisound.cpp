@@ -1,5 +1,6 @@
 // Functions of bsaudio/BSMultisound in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
@@ -370,10 +371,6 @@ namespace BSContainer
     };
 }
 
-struct BSSoundHandle
-{
-    char pad00[8];
-};
 
 // BSSoundHandle::GetSoundType
 bool BSSoundHandle_IsValid(BSSoundHandle* handle);

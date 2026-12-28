@@ -1,5 +1,9 @@
 // Functions of game/ai/combat/CombatMagicCaster in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -439,11 +443,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 
 class ActorValueOwner
@@ -510,11 +509,6 @@ public:
     bool bPredestroyed;                // +10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-};
 
 class Actor : public TESObjectREFR, public MagicTarget
 {
@@ -1337,12 +1331,6 @@ public:
     uint32_t uiModifiedCount;
 };
 
-// A timer of AI time.  src: PC_PDB_2019 AITimer
-class AITimer {
-public:
-    float fStartTime;
-    float fTargetTime;
-};
 
 // The combat state of one actor; the members up to the cached target.  src: PC_PDB_2019 CombatController (layout)
 class CombatController : public CombatEventSource {
@@ -3055,11 +3043,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -3105,14 +3088,6 @@ public:
     bool bPredestroyed;                          // +10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
 class ActorState
 {
@@ -3391,11 +3366,6 @@ public:
     ActorValueInfo* pHEALTH;                    // +D8
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFullName : public BaseFormComponent
 {
@@ -4899,17 +4869,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -4949,14 +4909,6 @@ public:
     bool bPredestroyed;                          // +10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
 class ActorState
 {

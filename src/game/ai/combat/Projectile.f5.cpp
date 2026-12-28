@@ -5,6 +5,9 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "BSSoundHandle.h"
+#include "NiTransform.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
@@ -958,19 +961,7 @@ public:
     float w;
 };
 
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;      // +00
-    NiPoint3 m_Translate;    // +30
-    float m_fScale;          // +3C
-};
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -1020,17 +1011,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -1091,14 +1072,6 @@ public:
                           TESObjectREFR* apTarget);
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;         // meaning unknown
-    unsigned char ucUnknown10;    // meaning unknown
-};
 
 class ActorState
 {
@@ -1188,13 +1161,6 @@ public:
     }
 };
 
-class BSSoundHandle
-{
-public:
-    unsigned int iSoundID;       // +00
-    bool bAssumeSuccess;         // +04
-    unsigned char eState;        // +05
-};
 
 class BGSObjectInstance
 {
@@ -1575,19 +1541,7 @@ public:
     float w;
 };
 
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;      // +00
-    NiPoint3 m_Translate;    // +30
-    float m_fScale;          // +3C
-};
 
 class NiBound
 {
@@ -1656,17 +1610,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -2006,7 +1950,6 @@ struct GlobalState {
 };
 
 extern bool Projectile_CheckExplosionProximity(class Projectile *self);
-struct BSSoundHandle { unsigned id, state; };
 extern bool BSSoundHandle_Stop(BSSoundHandle *self);
 extern NiAVObject *BSUtilities_GetObjectByName(NiAVObject *apScene, const BSFixedString &aName, bool bTest, bool abDefer);
 extern void TaskQueueInterface_QueueSetLightState(TaskQueueInterface *self, TESObjectREFR &arRef, bool abValue);

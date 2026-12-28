@@ -12919,12 +12919,6 @@ public:
     };
 };
 
-// A read/write lock.  src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    void UnlockWrite();
-
-    uint64_t unk00;
-};
 
 class LockedObject : public hkReferencedObject {
 public:

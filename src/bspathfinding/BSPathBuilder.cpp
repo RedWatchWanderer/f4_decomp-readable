@@ -1,5 +1,6 @@
 // Functions of bspathfinding/BSPathBuilder in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include <stdarg.h>
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -916,15 +917,6 @@ class MovementMessage;
 class ScrapHeap;
 class MovementLog;
 template<class T> class BSTArray;
-class BSPathingLocation {
-public:
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const BSTArray<const BSNavmeshInfo*>* pNavMeshes;
-    BSPathingCell* spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags, uiClientData;
-};
 class BSVirtualPathingNode {
 public:
     BSPathingLocation Location;
@@ -1004,13 +996,6 @@ tryCurrent:
 
 // @f4 0x1425253f0
 namespace ns_BSPathBuilder_GetEndLocation {
-class BSPathingLocation {
-public:
-  NiPoint3 Location;
-  void *pNavMesh, *pNavMeshes, *spCell;
-  unsigned short usTriangle;
-  unsigned char uiFlags, uiClientData;
-};
 class BSVirtualPathingNode {
 public:
   BSPathingLocation Location;
@@ -1300,16 +1285,6 @@ bool PathSmoothingJob::BSPathBuilder_RunPathSmoother(const TrianglePath* path, c
 // @f4 0x142527660
 #pragma push_macro("NIPOINT3_ZERO")
 namespace ns_BSPathBuilder_ValidateCurvatureOrClearTangentAtNode {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 #define NIPOINT3_ZERO (*reinterpret_cast<const NiPoint3 *>(&NiPoint3_ZERO))
 extern const float NiPoint3_ZERO[3];
 

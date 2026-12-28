@@ -1,5 +1,6 @@
 // Functions of shared/nvflex/Debris in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <stdint.h>
 #include <xutility>
 #include "MemoryManager.h"
@@ -1897,19 +1898,6 @@ uint32_t BSTArray_Add_DebrisTemplate(ItemContainer_1402617d0* array, void* sourc
 
 // @f4 0x140261850
 namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_Add_Debris {
-// NiPoint3
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& other)
-    {
-        value0 = other.value0;
-        value1 = other.value1;
-        value2 = other.value2;
-    }
-
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
-};
 
 // BSTArray<NiPoint3, BSTArrayHeapAllocator>
 struct NiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {

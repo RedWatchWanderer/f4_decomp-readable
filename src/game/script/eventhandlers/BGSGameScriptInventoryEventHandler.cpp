@@ -1,5 +1,7 @@
 // Functions of game/script/eventhandlers/BGSGameScriptInventoryEventHandler in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
 #include <stdint.h>
 #include <string.h>
 #include "BSSpinLock.h"
@@ -486,11 +488,6 @@ unsigned int GetFormValue(BSTArray<BSTTuple<TESForm*, SharedVal>, BSTArrayHeapAl
 
 typedef BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> FormValueArray;
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 enum ENUM_FORM_ID
 {
@@ -789,11 +786,6 @@ class BSTSet : public HashPolicy<Key>, public BSTSetKeyValuePolicy, public BSTSe
 {
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    volatile unsigned int uiRefCount;
-};
 
 namespace GameScript
 {
@@ -1025,10 +1017,6 @@ bool GameScript::Internal::InventoryFilter::PassesFilter(TESForm const* apBaseOb
 
 // @f4 0x1413292c0
 namespace ns_GameScript_Internal_InventoryFilter_Save {
-struct BSIntrusiveRefCounted
-{
-    uint32_t uiRefCount;
-};
 
 namespace BSStorageDefs
 {

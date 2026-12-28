@@ -1,5 +1,6 @@
 // Functions of game/misc/ActorUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include <math.h>
@@ -483,12 +484,6 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-// src: PDB 1.10.155 (class IKeywordFormBase)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
 };
 
 // src: PDB 1.10.155 (class and the first bases; the size, 0x110)

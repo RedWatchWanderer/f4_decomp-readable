@@ -2,6 +2,10 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
+#include "BaseFormComponent.h"
+#include "AITimeStamp.h"
+#include "BSReadWriteLock.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -1720,11 +1724,6 @@ public:
     }
 };
 
-// src: RTTI (BaseFormComponent)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: RTTI (TESForm)
 class TESForm : public BaseFormComponent {
@@ -2481,16 +2480,7 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-struct AITimeStamp
-{
-    float fTimeStamp;
-};
 
-struct AITimer
-{
-    float fStartTime;
-    float fTargetTime;
-};
 
 class CombatThreat : public NiRefObject
 {
@@ -2854,9 +2844,6 @@ bool CombatEventSource_IsRegistered_CombatUnreachableTargetAddedEvent(LockedHash
 namespace ns_CombatBlackboard_Set_BSTTuple_TESObjectREFR_AITimeStamp {
 class TESObjectREFR; // src: RTTI
 
-class AITimeStamp { // src: PC_PDB_2019 0x1410908f0
-    float time; // src: reasoned name for the stored timestamp
-};
 
 template <class First, class Second>
 struct BSTTuple { // src: PC_PDB_2019 0x1410908f0
@@ -2884,15 +2871,6 @@ public:
 template <class T>
 class CombatBlackboardKey : public CombatBlackboardMemberBase {}; // src: RTTI
 
-class BSReadWriteLock { // src: PC_PDB_2019 0x1410908f0
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-private:
-    unsigned int owningThread;
-    unsigned int lockCount;
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy { // src: PC_PDB_2019

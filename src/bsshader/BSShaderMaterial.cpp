@@ -1,5 +1,6 @@
 // Functions of bsshader/BSShaderMaterial in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <xutility>
 #include "MemoryManager.h"
 #include <vector>
@@ -23,11 +24,6 @@ struct BSTArray {
     BSTArrayBase base;
 };
 
-// A point or a size in 2D.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 // A count of the owners of an object.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 struct BSIntrusiveRefCounted {
@@ -97,13 +93,6 @@ struct MemoryContextScope
     uint32_t saved;
 };
 
-// src: modding community (NiPoint2)
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 // src: PC_PDB_2019 (BSIntrusiveRefCounted)
 class BSIntrusiveRefCounted

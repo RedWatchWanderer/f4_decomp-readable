@@ -1,5 +1,7 @@
 // Functions of shared/havok/BGSMotorAction in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "TESObjectREFR.h"
@@ -207,19 +209,7 @@ int32_t BGSMotorAction_Remove(Owner* owner)
 
 // @f4 0x140059bb0
 namespace ns_BGSMotorAction_HasMotorAction {
-class BSExtraData
-{
-public:
-    BSExtraData* pNext;
-    uint8_t eType;
-};
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 class BaseExtraList
 {
@@ -353,14 +343,6 @@ bool Owner::BGSMotorAction_SetVelForce(const __m128* value)
 
 // @f4 0x140059d50
 namespace ns_BGSMotorAction_SetOn {
-struct BSReadWriteLock
-{
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoReadLock
 {
@@ -374,11 +356,6 @@ struct BSAutoReadLock
     BSReadWriteLock* lock;
 };
 
-class BSExtraData
-{
-public:
-    char pad00[0x18];
-};
 
 class InitActionI
 {

@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiTransformController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 
 // @f4 0x141c26520
 namespace ns_NiTransformController_CreatePoseInterpolator {
@@ -30,10 +31,6 @@ public:
     NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
 
     float x, y, z;
-};
-class NiMatrix3 {
-public:
-    float m_pEntry[3][4];
 };
 
 // src: PC_PDB_2019 (class and member names)

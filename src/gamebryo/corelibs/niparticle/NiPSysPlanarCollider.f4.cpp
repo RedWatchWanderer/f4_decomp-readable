@@ -1,5 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysPlanarCollider in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiTransform.h"
 #include "NiObject.h"
 #include "Setting.h"
 #include "NiRefObject.h"
@@ -71,32 +73,12 @@ public:
     float x, y, z, w; // field names are guesses
 };
 
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 // The points (1, 0, 0) and (0, 1, 0) in .data; likely the unit X and Y axis constants (guess).
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern const NiPoint3 NiPoint3_UNIT_Y;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf(); // inferred name
-
-    long uiRefCount;
-};
 
 class NiNode;
 class NiRTTI;

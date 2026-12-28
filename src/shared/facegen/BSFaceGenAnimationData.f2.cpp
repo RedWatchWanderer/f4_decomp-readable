@@ -1,5 +1,6 @@
 // Functions of shared/facegen/BSFaceGenAnimationData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSFixedString.h"
 #include <math.h>
 #include <string.h>
@@ -7,12 +8,6 @@
 // @f4 0x140667e50
 namespace ns_BSFaceGenAnimationData_UpdateMorphsFromLip {
 enum SEX { Male, Female };
-class BSSoundHandle {
-public:
-  unsigned iSoundID;
-  bool bAssumeSuccess;
-  unsigned char eState;
-};
 class LipSynchAnim {
 public:
   bool IsOldVersion() const throw();

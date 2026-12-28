@@ -86,16 +86,6 @@ private:
     T* m_pObject;
 };
 
-// The reference-counted base of the detection objects.
-class NiRefObject
-{
-public:
-    virtual void Unmodelled();
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount() { _InterlockedDecrement((long*)&m_uiRefCount); }
-
-    uint32_t m_uiRefCount;      // 0x08
-};
 
 // What one actor knows about another one.
 class ActorKnowledge : public NiRefObject

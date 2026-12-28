@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include "NiPoint3.h"
@@ -538,13 +539,6 @@ public:
     T* pointer;
 };
 
-class BSPathingLocation
-{
-public:
-    bool ResolveNavMeshInfo();
-    bool GetNavMeshAndTriangle(BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>& spmesh,
-        unsigned short& itriangle) const;
-};
 
 class BSPathing
 {
@@ -978,9 +972,6 @@ void BSPathing_UnlockExpiredNavMeshesForRead(Object* apArg1)
 
 // @f4 0x142494290
 namespace ns_BSPathing_AddExpiredNavmesh {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 
@@ -5010,12 +5001,6 @@ struct BSNavmeshEdgeHandle
     char pad14[4];
 };
 
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x, y, z;
-};
 
 struct BSNavmeshEdgeLocation : BSNavmeshEdgeHandle
 {

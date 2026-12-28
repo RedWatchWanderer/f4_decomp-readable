@@ -1,5 +1,6 @@
 // Functions of bsmain/BSMultiBound in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <xmmintrin.h>
 #include <stdint.h>
 #include <intrin.h>
@@ -93,23 +94,6 @@ void BSMultiBound_LoadBinary(void* apArg1, void* apArg2)
 
 // @f4 0x141caa6a0
 namespace ns_BSMultiBound_LinkObject {
-// src: RTTI (NiRefObject); layout src: modding community.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount; // 0x08
-};
 
 // src: modding community (NiPointer)
 template <class T>

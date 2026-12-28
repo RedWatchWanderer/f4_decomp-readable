@@ -1,5 +1,6 @@
 // Functions of bsshader/shaders/BSLightingShaderProperty in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "NiObject.h"
@@ -356,20 +357,6 @@ public:
 };
 
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() throw()
-    {
-        unsigned int uiCount = _InterlockedDecrement(&m_uiRefCount);
-        if (uiCount == 0)
-            DeleteThis();
-    }
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -1015,11 +1002,6 @@ public:
 	NiExtraDataContainer* pExtra;
 };
 
-struct NiBound
-{
-	NiPoint3 m_kCenter;
-	float m_fRadius;
-};
 
 class NiAVObject : public NiObjectNET
 {

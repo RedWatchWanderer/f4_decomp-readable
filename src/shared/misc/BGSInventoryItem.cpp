@@ -1,5 +1,7 @@
 // Functions of shared/misc/BGSInventoryItem in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -472,10 +474,6 @@ public:
     virtual ~IKeywordFormBase();
     virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const = 0;
 };
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {};
 class ExtraDataList {
 public:
@@ -565,13 +563,6 @@ extern "C" void MemoryManager_UpdateInitState(void* apManager, unsigned int* apu
 extern "C" void BSReadWriteLock_LockForWrite(void* apLock);
 extern "C" void BSReadWriteLock_UnlockWrite(void* apLock);
 
-// The engine's read/write lock, 8 bytes: owner thread, then the reader count.
-class BSReadWriteLock
-{
-public:
-    uint32_t m_uiWriterThread;
-    uint32_t m_uiReaderCount;
-};
 
 // The list of extra data attached to an item.
 class BaseExtraList
@@ -1880,10 +1871,6 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& aHandle, NiPointer<T>& aOut);
 };
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-};
 
 class BaseExtraList {
 public:

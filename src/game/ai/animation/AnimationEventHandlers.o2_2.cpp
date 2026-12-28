@@ -1,5 +1,6 @@
 // Functions of game/ai/animation/AnimationEventHandlers in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -4209,11 +4210,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4250,11 +4246,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4297,11 +4288,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4344,11 +4330,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4391,11 +4372,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4438,11 +4414,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4485,11 +4456,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4532,11 +4498,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4579,11 +4540,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4626,11 +4582,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4673,11 +4624,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4720,11 +4666,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4767,11 +4708,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4814,11 +4750,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4861,11 +4792,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4908,11 +4834,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -4961,11 +4882,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5014,11 +4930,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5067,11 +4978,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5120,11 +5026,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5173,11 +5074,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5220,11 +5116,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5267,11 +5158,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5314,11 +5200,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5361,11 +5242,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5408,11 +5284,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5455,11 +5326,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5502,11 +5368,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5549,11 +5410,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5596,11 +5452,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5643,11 +5494,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5690,11 +5536,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5737,11 +5578,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5784,11 +5620,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5831,11 +5662,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5878,11 +5704,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5925,11 +5746,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -5972,11 +5788,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6019,11 +5830,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6066,11 +5872,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6113,11 +5914,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6160,11 +5956,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6244,11 +6035,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6291,11 +6077,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6338,11 +6119,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6385,11 +6161,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6432,11 +6203,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6479,11 +6245,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6526,11 +6287,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6573,11 +6329,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6620,11 +6371,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6667,11 +6413,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6714,11 +6455,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6761,11 +6497,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6808,11 +6539,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6855,11 +6581,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6902,11 +6623,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6949,11 +6665,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -6996,11 +6707,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7043,11 +6749,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7090,11 +6791,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7137,11 +6833,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7184,11 +6875,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7231,11 +6917,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7278,11 +6959,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7325,11 +7001,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7372,11 +7043,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7419,11 +7085,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7466,11 +7127,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7513,11 +7169,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7560,11 +7211,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7607,11 +7253,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7654,11 +7295,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7701,11 +7337,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7748,11 +7379,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7795,11 +7421,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7842,11 +7463,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7889,11 +7505,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -7970,11 +7581,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8017,11 +7623,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8064,11 +7665,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8111,11 +7707,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8158,11 +7749,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8205,11 +7791,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8252,11 +7833,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8299,11 +7875,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8346,11 +7917,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8393,11 +7959,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8440,11 +8001,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8487,11 +8043,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8534,11 +8085,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8581,11 +8127,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8628,11 +8169,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8675,11 +8211,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8722,11 +8253,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8769,11 +8295,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8816,11 +8337,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8863,11 +8379,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8910,11 +8421,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -8963,11 +8469,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9016,11 +8517,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9063,11 +8559,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9110,11 +8601,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9157,11 +8643,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9204,11 +8685,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9251,11 +8727,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9298,11 +8769,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9345,11 +8811,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9392,11 +8853,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9439,11 +8895,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9486,11 +8937,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9533,11 +8979,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9580,11 +9021,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9627,11 +9063,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9674,11 +9105,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9721,11 +9147,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9768,11 +9189,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9815,11 +9231,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9862,11 +9273,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9909,11 +9315,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -9956,11 +9357,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -10003,11 +9399,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -10090,11 +9481,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -10137,11 +9523,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -10184,11 +9565,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -10231,11 +9607,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -10278,11 +9649,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -10325,11 +9691,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -10372,11 +9733,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -10419,11 +9775,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -10466,11 +9817,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -10513,11 +9859,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -10560,11 +9901,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -10607,11 +9943,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -10654,11 +9985,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -10701,11 +10027,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -10748,11 +10069,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -10795,11 +10111,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -10842,11 +10153,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -10889,11 +10195,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -10936,11 +10237,6 @@ class BSFixedString;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -15277,11 +14573,6 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -15315,11 +14606,6 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -15353,11 +14639,6 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -15391,11 +14672,6 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -15429,11 +14705,6 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -15467,11 +14738,6 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -15505,11 +14771,6 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -15543,11 +14804,6 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -15581,11 +14837,6 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -15619,11 +14870,6 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -15657,11 +14903,6 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>
@@ -15695,11 +14936,6 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class IHandlerFunctor;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AV?$IHandlerFunctor@VActor@@VBSFixedString@@@@)
 template <>

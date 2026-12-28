@@ -28,11 +28,6 @@
 // @f4 0x140cc0bc0
 namespace ns_RadioManager_Reset {
 extern __declspec(thread) unsigned etMemContextS;
-class BSReadWriteLock {
-public:
-  void LockForWrite();
-  void UnlockWrite();
-};
 extern BSReadWriteLock RadioStateLock;
 
 class BGSMusicType : public TESForm, public BSIMusicType {};
@@ -187,10 +182,6 @@ struct MemoryContext {
     etMemContextS = current;
   }
   ~MemoryContext() { etMemContextS = previous; }
-};
-class BSReadWriteLock {
-public:
-  void UnlockWrite();
 };
 extern BSReadWriteLock RadioStateLock;
 void BSReadWriteLock_LockForWrite(BSReadWriteLock *);
@@ -416,12 +407,6 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy
@@ -758,11 +743,6 @@ public:
     ObjectRefHandle GetHandle();
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 extern "C" BSReadWriteLock RadioStateLock;
 
 struct ReceiverData;
@@ -876,15 +856,6 @@ public:
     ObjectRefHandle GetHandle();
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
@@ -996,13 +967,6 @@ public:
     BSPointerHandle(const BSPointerHandle& o) : H(o) {}
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    volatile long data[2];
-};
 
 namespace BSCRC32
 {
@@ -1981,12 +1945,6 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy
@@ -2191,16 +2149,6 @@ namespace BSCRC32
 	void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForWrite();
-	void UnlockWrite();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockWriteLockPolicy>)
 template <class T>
@@ -2362,16 +2310,6 @@ namespace BSCRC32
 	void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForWrite();
-	void UnlockWrite();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockWriteLockPolicy>)
 template <class T>
@@ -2556,15 +2494,6 @@ private:
     MEM_CONTEXT previousContext;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
@@ -2676,11 +2605,6 @@ void Update()
 // @f4 0x140cc57a0
 namespace ns_UpdateInteriorReception {
 // src: PC_PDB_2019 0x140cc57a0
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 class TESObjectREFR;
 

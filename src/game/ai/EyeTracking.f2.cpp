@@ -245,16 +245,6 @@ public:
     float y;
 };
 
-// src: PDB 1.10.155 (the destructor, the constructors, the copy assignment, members at their offsets, the size, 0x4)
-struct BSIntrusiveRefCounted
-{
-    BSIntrusiveRefCounted(const BSIntrusiveRefCounted&);
-    BSIntrusiveRefCounted();
-    ~BSIntrusiveRefCounted();
-    BSIntrusiveRefCounted& operator=(const BSIntrusiveRefCounted&);
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (base, the destructor, the constructor, virtual slots 1 to 8 (overload groups in descending slot order), parameter names, members at their offsets, static members, the size, 0x38)
 class BSShaderMaterial : public BSIntrusiveRefCounted
@@ -620,10 +610,6 @@ void UpdateExtentsDiscomfort(const NiPoint2* apTargetTexCoordsA, const bool* apR
 
 // @f4 0x1409bf0e0
 namespace ns_UpdateState {
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 class NiPoint3 {
 public:

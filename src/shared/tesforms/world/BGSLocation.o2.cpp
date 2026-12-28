@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/world/BGSLocation in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
@@ -15,11 +16,6 @@ public:
   unsigned LoadVariableSizedValue();
   bool LoadFormID(unsigned &);
   void LoadDataEndian(void *, unsigned, unsigned);
-};
-class BSReadWriteLock {
-public:
-  void LockForWrite();
-  void UnlockWrite();
 };
 extern BSReadWriteLock MetaMapLock;
 extern __declspec(thread) unsigned etMemContextS;

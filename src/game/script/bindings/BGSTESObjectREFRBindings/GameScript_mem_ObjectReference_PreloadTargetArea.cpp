@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiPoint3.h"
 
 // src: PC_PDB_2019 0x14140c7c0
 
@@ -10,12 +11,6 @@ public:
     void* data;
 };
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-};
 
 class TESObjectCELL {
 public:

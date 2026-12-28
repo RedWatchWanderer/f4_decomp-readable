@@ -1,5 +1,9 @@
 // Functions of game/ai/combat/CombatThreatMap in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "AITimer.h"
+#include "AITimeStamp.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -168,17 +172,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 }
 
 
-// A reference-counted object.  src: PC_PDB_2019 NiRefObject
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-protected:
-    virtual void DeleteThis();
-
-public:
-    uint32_t uiRefCount;
-};
 
 class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
@@ -192,12 +185,6 @@ public:
     virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 };
 
-// A timer of AI time.  src: PC_PDB_2019 AITimer
-class AITimer {
-public:
-    float fStartTime;
-    float fTargetTime;
-};
 
 // A set of combat flags.  src: PC_PDB_2019 CombatFlagsT
 template <class T>
@@ -261,13 +248,6 @@ bool CombatThreat::Update()
 
 // @f4 0x1410a7ae0
 namespace ns_CombatThreatMap_UpdateThreats {
-class BSReadWriteLock {
-  unsigned writerThread;
-  volatile unsigned lockCount;
-
-public:
-  void UnlockWrite();
-};
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *);
 class BSWriteLockGuard {
   BSReadWriteLock *lock;
@@ -449,10 +429,6 @@ void BSCRC32_GenerateCRC_2(uint32_t*, uint32_t, uint32_t);
 bool BSTScatterTableKernel_ConditionalRemoveAt_CombatThreat(void*, void*, uint32_t, uint32_t*, void*);
 }
 
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    volatile uint32_t lock;
-};
 
 struct BSAutoWriteLock {
     BSReadWriteLock* lock;
@@ -518,13 +494,6 @@ void LocalFn(CombatThreatMap* self, TESForm* apForm) {
 
 // @f4 0x1410a92f0
 namespace ns_CombatThreatMap_SetupPathingRequest {
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  volatile unsigned int uiWriterThread;
-  volatile unsigned int uiLockValue;
-};
 // BSAutoReadLock: scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock, 8 bytes: pLock)
 class BSAutoReadLock {
 public:
@@ -615,10 +584,6 @@ struct BSTSingletonSDMBase {};
 template <class T, template <class> class Policy>
 struct BSTSingletonSDM : public Policy<T>, public BSTSingletonSDMBase {};
 
-class AITimeStamp {
-public:
-  float fTime;
-};
 
 class CombatThreatMap : public BSTSingletonSDM<CombatThreatMap, BSTSingletonSDMOpStaticBuffer> {
 public:

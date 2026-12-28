@@ -1,6 +1,7 @@
 // Functions of game/script/eventhandlers/BGSGameScriptTrackedStatsEventHandler in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
@@ -431,11 +432,6 @@ public:
 
 extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
-class BSIntrusiveRefCounted
-{
-public:
-    volatile uint32_t uiRefCount;
-};
 
 namespace GameScript
 {

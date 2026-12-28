@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <string.h>
 #include "BSSimpleList.h"
@@ -4833,16 +4834,6 @@ class TESForm;
 enum SEX : int;
 enum BIPED_OBJECT : int;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(TESForm* owner);
-    virtual void UnknownComponentOperation();
-    virtual void CopyComponent(BaseFormComponent* source);
-};
 
 class BGSBipedObjectForm : public BaseFormComponent {
 public:
@@ -9582,11 +9573,6 @@ public:
     uint8_t ucFormType;
 };
 
-// src: PC_PDB_2019 component layouts.
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 namespace BGSMod {
 namespace Template {

@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
 #include <new>
@@ -229,9 +230,6 @@ private:
     uint16_t sMaxLen;
 };
 
-class BSIntrusiveRefCounted {
-    uint32_t uiRefCount;
-};
 
 namespace BSStorageDefs {
     enum ErrorCode { kSuccess };   // other values unknown
@@ -1351,15 +1349,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's reader-writer lock.  src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t threadID;
-    volatile int lockValue;
-};
 
 template <class T>
 class BSTArrayIterator {
@@ -6145,15 +6134,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's reader-writer lock.  src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t threadID;
-    int lockValue;
-};
 
 // A position in a BSTArray.  src: PC_PDB_2019 (class name; the game passes it by address, so it has a copy
 // constructor)
@@ -6452,15 +6432,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's reader-writer lock.  src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t threadID;
-    volatile int lockValue;
-};
 
 template <class T>
 class BSTArrayIterator {
@@ -7013,15 +6984,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's reader-writer lock.  src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForRead();
-    void UnlockRead();
-    uint32_t threadID;
-    int lockValue;
-};
 
 // A position in a BSTArray.  src: PC_PDB_2019 (class name; the game passes it by address, so it has a copy
 // constructor)
@@ -7125,9 +7087,6 @@ struct DictionaryEntry {
     BSStringT text;  // +0x20, written from the third argument
 };
 
-struct BSReadWriteLock {
-    BSSpinLock spinLock;
-};
 
 extern DictionaryEntry** ModManager_AsyncRequestLog;  // entry table
 extern uint32_t ModManager_AsyncRequestLog_iSize;           // entry count
@@ -7167,11 +7126,6 @@ void ModManager_DownloadCallbackFn(int32_t value, uint64_t key, const char* text
 namespace ns_ModManager_GetBlacklistCallbackFn {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-};
 namespace BSPlatform {
 enum BNetResult : int;
 }

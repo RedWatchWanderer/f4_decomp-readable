@@ -1,5 +1,6 @@
 // Functions of bsmain/BSGeometryConstructor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <string.h>
@@ -212,10 +213,6 @@ uint64_t BSGeometryConstructor_AddCone(uint64_t arg1, float arg2, float arg3, fl
 
 // @f4 0x141ce24c0
 namespace ns_BSGeometryConstructor_AddRoundedCone {
-class NiMatrix3 {
-public:
-    float entries[12];
-};
 
 class BSShapeConstructor {
 public:
@@ -624,10 +621,6 @@ void BSGeometryConstructor_AddDisk(void* ctx, float x, float y, float z, uint64_
 namespace ns_BSGeometryConstructor_AddTriangle {
 // src: PC_PDB_2019 0x141ce31e0
 
-class NiMatrix3 {
-public:
-    float m_values[3][3];
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 extern NiMatrix3 NiMatrix3_IDENTITY;
@@ -662,9 +655,6 @@ struct NiColorA {
     float a;
 };
 
-struct NiMatrix3 {
-    float m[3][3];
-};
 
 class BSNiLinesConstructor {
 public:
@@ -733,11 +723,6 @@ struct NiPoint4
     float w;
 };
 
-// src: PDB 1.10.155
-struct NiMatrix3
-{
-    NiPoint4 m_pEntry[3];
-};
 
 // src: PDB 1.10.155
 struct NiColorA
@@ -837,11 +822,6 @@ public:
     float r, g, b, a;
 };
 
-class NiMatrix3
-{
-public:
-    float m_afEntry[9];
-};
 
 class BSNiLinesConstructor
 {

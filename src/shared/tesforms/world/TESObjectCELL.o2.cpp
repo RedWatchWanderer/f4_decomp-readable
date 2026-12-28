@@ -1,5 +1,7 @@
 // Functions of shared/tesforms/world/TESObjectCELL in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
@@ -5042,23 +5044,6 @@ void AllocatorArray::BSTArray_Actor_BSScrapArrayAllocator_dtor()
 
 // @f4 0x1403d4040
 namespace ns_BSTArray_dtor_bhkNPCollisionObjectBase {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -10855,22 +10840,6 @@ void PopEntry(EntryList* self, bool trim)
 
 // @f4 0x1403d99e0
 namespace ns_BSTObjectArena_ClearFront_BSTriShape {
-// NiRefObject (reasoned name: the engine base of reference-counted objects): the count at +8, deleted through its second virtual when the count reaches zero.
-struct NiRefObject
-{
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;
-};
 
 struct SmartPointerQueue;
 void BSTObjectArena_RemoveHeadPage_BSTriShape(SmartPointerQueue* a_queue, bool a_flag);
@@ -12251,14 +12220,6 @@ BSReadWriteLock_UnlockRead((uint64_t)(&NavMeshArray_ArrayAccessLock));
 
 // @f4 0x1403db070
 namespace ns_NavMeshArray_GetNavMeshByIndex {
-struct BSReadWriteLock
-{
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoReadLock
 {

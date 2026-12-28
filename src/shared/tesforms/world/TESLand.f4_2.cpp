@@ -1,5 +1,6 @@
 // Functions of shared/tesforms/world/TESLand in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
@@ -116,11 +117,6 @@ public:
     }
 };
 
-// The base of every form component.  src: PC_PDB_2019 BaseFormComponent
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: PC_PDB_2019 TESFileContainer
 struct TESFileContainer {

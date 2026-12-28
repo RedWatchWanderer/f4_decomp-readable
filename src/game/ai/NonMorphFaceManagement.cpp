@@ -1,5 +1,6 @@
 // Functions of game/ai/NonMorphFaceManagement in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -267,13 +268,6 @@ typedef BSResource::EntryDB<LipSynchAnimDB::DBTraits> LipDB;
 typedef BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, LipDB>::CArgs LipArgs;
 typedef BSResource::RHandleType<BSResource::Entry<LipSynchAnim*, LipArgs>, LipDB> LipHandle;
 
-class BSSoundHandle
-{
-public:
-    uint32_t soundID;
-    bool assumeSuccess;
-    uint8_t state;
-};
 
 class BSAnimationGraphManager;
 class BSFixedString;

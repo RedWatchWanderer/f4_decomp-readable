@@ -1,5 +1,6 @@
 // Functions of bsshader/shaders/BSLightingShaderMaterial in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSNonReentrantSpinLock.h"
@@ -31,11 +32,6 @@ class NiTexture;
 class BSTextureSet;
 class NiStream;
 
-// src: PDB 1.10.155 (class and member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (class template and member)
 template <class T>

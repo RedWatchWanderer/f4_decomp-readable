@@ -1,5 +1,7 @@
 // Functions of game/ai/combat/CombatBehaviorFlee in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "ActorValueOwner.h"
+#include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -35,10 +37,6 @@ extern float DEG_180_CombatBehaviorFlee;
 extern float fCombatHidePlayerTeammateDistanceMin_uValue_str;
 
 class ActorState {
-public:
-    virtual void Unk00();
-};
-class ActorValueOwner {
 public:
     virtual void Unk00();
 };
@@ -237,7 +235,6 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 template<class T,class E> class AStarNode;
-struct BSIntrusiveRefCounted { unsigned int refCount; };
 class AStarSearchBase : public BSIntrusiveRefCounted {};
 template<class T,class Alloc,unsigned int N> class BSTObjectArena : public Alloc {
 public: struct Page; Page* pHead; Page** ppTail; Page* pCurr; Page* pAvail; char* pCurrAddPos;char* pCurrHeadPos;unsigned int Size;

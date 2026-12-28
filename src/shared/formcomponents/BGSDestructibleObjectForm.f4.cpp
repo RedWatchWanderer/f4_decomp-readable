@@ -519,10 +519,6 @@ struct DestructibleObjectData {
     DestructionStageData** ppStages;
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class BGSDestructibleObjectForm : public BaseFormComponent {
 public:

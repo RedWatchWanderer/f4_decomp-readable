@@ -145,12 +145,6 @@ namespace ns_Actor_SetHitDirection {
 extern const float DEG_360_Actor_Combat; // DEG_360
 extern const float TWOPI_Actor_Combat; // TWOPI
 
-class NiPoint3
-{
-public:
-    float GetZAngleFromVector() const;
-    float x, y, z;
-};
 
 class __declspec(align(16)) NiPoint3A
 {

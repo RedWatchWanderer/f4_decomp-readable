@@ -1,5 +1,7 @@
 // Functions of shared/pathfinding/searches/PathingRequestClosestGoal in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <float.h>
@@ -51,17 +53,7 @@ public:
     T* pObject;
 };
 
-// A reference count kept in the object.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
-// A 2D point.  src: PC_PDB_2019 NiPoint2
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 class BSNavmeshInfo;
 class BSPathingCell;
@@ -524,11 +516,6 @@ public:
     uint64_t unk00[0x10];
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    long refCount;
-};
 
 class BSPathingSolution : public BSIntrusiveRefCounted
 {

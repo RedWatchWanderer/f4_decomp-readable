@@ -1,5 +1,6 @@
 // Functions of bssystem/BSSystemFileStreamer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <new>
@@ -180,9 +181,6 @@ struct PathMap {
 };
 struct PathArray {
   char pad[24];
-};
-struct BSReadWriteLock {
-  char pad[8];
 };
 
 namespace BSSystemFileStreamer {
@@ -395,14 +393,6 @@ private:
     uint32_t uiPrevious;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    int32_t iLock;
-};
 
 // Holds a write lock on a BSReadWriteLock for the lifetime of the scope.
 class BSAutoWriteLock {

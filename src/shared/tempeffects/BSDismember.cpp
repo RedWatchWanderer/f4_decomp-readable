@@ -2,6 +2,9 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
@@ -396,10 +399,6 @@ void BSDismembermentExtraData::BSDismembermentExtraData_ClearAndDetachAllObjects
 namespace ns_DISMEMBERMENT_CREATION_DATA_ctor_DISMEMBERMENT_CREATION_DATA {
 void BGSObjectInstance_ctor(BGSObjectInstance* a_this, const BGSObjectInstance* a_other);
 
-struct NiMatrix3
-{
-	__m128 m_pEntry[3];
-};
 
 struct NiTransform // src: PDB 1.10.155
 {
@@ -3001,30 +3000,8 @@ public:
 };
 
 // src: modding community
-class NiMatrix3
-{
-public:
-    __declspec(align(16)) NiPoint3 m_kRow0;
-    __declspec(align(16)) NiPoint3 m_kRow1;
-    __declspec(align(16)) NiPoint3 m_kRow2;
-};
 
-// src: modding community
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
-// src: modding community
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 // src: RTTI and modding community
 template <class T>
@@ -3093,12 +3070,6 @@ public:
     float fMeshLODFadeAmount;
 };
 
-// src: modding community
-class BSReadWriteLock
-{
-    uint32_t writerThread;
-    uint32_t lockValue;
-};
 
 // src: PC_PDB_2019 0x1402b25d0
 class bhkWorld : public NiObject
@@ -4099,7 +4070,6 @@ struct DismemberGeometryPair {
     void* skinPart;  // 8
 };
 
-// src: PDB 1.10.155
 // BSDismember::BSShaderDismembermentExtraData: the hit blades of a severed shape.
 // src: PDB 1.10.155
 struct BSShaderDismembermentExtraData : NiExtraData {
@@ -7317,11 +7287,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A bounding sphere.  src: RTTI (NiBound); layout src: reasoned
-struct NiBound {
-    float center[3];
-    float radius;
-};
 
 // The collision object of a scene-graph object.  src: RTTI
 class NiCollisionObject;
@@ -10641,22 +10606,6 @@ struct BSTObjectArenaHeapAlloc {
     void Deallocate(void* block) const;
 };
 
-// The base of Gamebryo's reference-counted objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A pointer that holds a reference to a Gamebryo object.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -13076,24 +13025,6 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_BGSDismembermentManager()
 
 // @f4 0x1402be800
 namespace ns_BSTObjectArena_ClearFront_BSTTuple_NiPointer_NiAVObject_16 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -13505,14 +13436,6 @@ public:
     NiExtraDataContainer* m_pkExtraData;
 };
 
-struct NiMatrix3 { float m_pEntry[3][4]; };  // three four-float rows
-struct NiTransform
-{
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
 class NiAVObject : public NiObjectNET
 {

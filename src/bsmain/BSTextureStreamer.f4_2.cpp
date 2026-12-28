@@ -1,5 +1,6 @@
 // Functions of bsmain/BSTextureStreamer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
@@ -107,7 +108,6 @@ struct TextureHandle {
   }
 };
 struct BSEventFlag { void *handle; ~BSEventFlag() { CloseHandle(handle); } };
-class BSReadWriteLock { unsigned uiWriterThread; volatile unsigned uiLock; };
 namespace BSBTreeFile { class MemoryPager { unsigned uiPageSize; protected: ~MemoryPager(); }; }
 namespace BSResource {
 class Stream {

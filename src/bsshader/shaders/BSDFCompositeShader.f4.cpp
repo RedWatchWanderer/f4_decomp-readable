@@ -1,5 +1,6 @@
 // Functions of bsshader/shaders/BSDFCompositeShader in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "Setting.h"
@@ -32,12 +33,6 @@ public:
     T* m_pObject;
 };
 
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 class BSTriShape : public NiRefObject
 {

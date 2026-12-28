@@ -1,5 +1,7 @@
 // Functions of game/ai/combat/ConeProjectile in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -92,15 +94,7 @@ public:
     virtual void DummyAnimGraph();
 };
 
-class IKeywordFormBase {
-public:
-    virtual void DummyKeyword();
-};
 
-class ActorValueOwner {
-public:
-    virtual void DummyAVO();
-};
 
 class Projectile
     : public TESForm
@@ -199,17 +193,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class Projectile : public TESForm,
                    public BSHandleRefObject,

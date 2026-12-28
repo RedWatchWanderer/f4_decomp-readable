@@ -1,5 +1,6 @@
 // Functions of bsshader/BSPreCulledObjects in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -929,9 +930,6 @@ void BSPreCulledObjects_SetTempDisabled(uint8_t enable, uint8_t forceUpdate)
 
 // @f4 0x142809ee0
 namespace ns_BSPreCulledObjects_AddToCullingGroup {
-struct NiBound {
-  float x, y, z, radius;
-};
 struct NiAVObject {
   char sceneState[0xb0];
   NiBound worldBound;

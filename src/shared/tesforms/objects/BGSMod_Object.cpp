@@ -1,5 +1,7 @@
 // Functions of shared/tesforms/objects/BGSMod_Object in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include "BaseFormComponent.h"
 #include "TESForm.h"
@@ -630,16 +632,7 @@ class ExtraDataList;
 class TBO_InstanceData;
 class TESObjectMISC;
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int m_uiRefCount;
-};
 
-class BSReadWriteLock {
-public:
-    unsigned int uiWriteThread;
-    volatile unsigned int uiLock;
-};
 
 class BaseExtraList {
 public:

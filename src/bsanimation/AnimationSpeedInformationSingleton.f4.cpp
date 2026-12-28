@@ -1,5 +1,6 @@
 // Functions of bsanimation/AnimationSpeedInformationSingleton in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include <stdlib.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
@@ -20,19 +21,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
 
-// src: PC_PDB_2019 0x141b10930, 0x141b10bf0, 0x141b109b0, 0x141b10c00; src: PDB 1.10.155 (its members). A private
-// stand-in: the kit's BSReadWriteLock header is flag-only and does not declare these members.
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (struct template BSAutoLockReadLockPolicy: Lock and Unlock)
 template <class TLockObj>
@@ -375,16 +363,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
 }
 
-// the lock's member functions, which the shared header does not declare yet
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 struct BSAutoReadLock
 {

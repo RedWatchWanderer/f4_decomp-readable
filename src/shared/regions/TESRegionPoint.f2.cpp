@@ -1,5 +1,6 @@
 // Functions of shared/regions/TESRegionPoint in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <math.h>
 
 // @f4 0x140296b30
@@ -53,10 +54,6 @@ bool Point2::TESRegionPoint_Collide(const Point2* other, uint32_t radius) const
 
 // @f4 0x140296c50
 namespace ns_TESRegionPoint_LineSegmentsIntersect {
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 // Returns whether segment p1-p2 intersects segment p3-p4 (collinear segments count as intersecting).
 bool TESRegionPoint_LineSegmentsIntersect(const NiPoint2* p1, const NiPoint2* p2, const NiPoint2* p3, const NiPoint2* p4)
@@ -135,12 +132,6 @@ bool TESRegionPoint_LineSegmentsIntersect(const NiPoint2* p1, const NiPoint2* p2
 
 // @f4 0x140296e20
 namespace ns_TESRegionPoint_PointLiesOnLine {
-// src: PC_PDB_2019 (class NiPoint2, 8 bytes)
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 // src: PC_PDB_2019 (class TESRegionPoint, 8 bytes)
 class TESRegionPoint

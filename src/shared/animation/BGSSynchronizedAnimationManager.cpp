@@ -1,6 +1,8 @@
 // Functions of shared/animation/BGSSynchronizedAnimationManager in the original source (src: PDB 1.10.155).
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
+#include "BSReadWriteLock.h"
 #include <new>
 #include <intrin.h>
 #include "BSTArray.h"
@@ -275,12 +277,6 @@ template <class T, class H> class BSPointerHandle {
     bool operator==(const BSPointerHandle &rhs) const { return handle.uiHandle == rhs.handle.uiHandle; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
-class BSReadWriteLock {
-  public:
-    unsigned writer, state;
-    void LockForWrite() throw();
-    void UnlockWrite();
-};
 template <class T> struct WritePolicy {
     static void Lock(T &lock) { lock.LockForWrite(); }
     static void Unlock(T &lock) { lock.UnlockWrite(); }
@@ -1366,10 +1362,6 @@ bool LinkedIDSource::BGSSynchronizedAnimationManager_AreReferencesInSameScene(co
 
 // @f4 0x140812330
 namespace ns_BGSSynchronizedAnimationManager_Revert {
-struct BSReadWriteLock {
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();
@@ -2164,11 +2156,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-class NiTransform
-{
-public:
-    float m[16];
-};
 
 namespace BGSSynchronizedAnimationManager
 {

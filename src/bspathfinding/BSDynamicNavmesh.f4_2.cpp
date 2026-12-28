@@ -1,5 +1,7 @@
 // Functions of bspathfinding/BSDynamicNavmesh in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiTransform.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -363,8 +365,6 @@ public:
     }
 };
 
-struct __declspec(align(16)) NiMatrix3 { float rows[3][4]; };
-struct NiTransform { NiMatrix3 rotate; NiPoint3 translate; float scale; };
 namespace BSNavmeshMath {
 struct OrientedBoundingBox { NiTransform Transform; NiPoint3 MinLocalPos, MaxLocalPos; };
 struct AxisAlignedBoundingBox { NiPoint3 min, max; };

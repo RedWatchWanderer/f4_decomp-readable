@@ -1,5 +1,8 @@
 // Functions of shared/tesforms/objects/TESObjectMISC in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -506,7 +509,6 @@ void TESKey::TESObjectMISC_InitItemImpl()
 
 // @f4 0x140344c60
 namespace ns_TESObjectMISC_IsLockpick {
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* files; };
 class TESForm : public BaseFormComponent {
@@ -539,8 +541,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { protected: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 class TESObjectCELL;
 struct NiPoint3A { __m128 value; };
 struct OBJ_REFR {

@@ -43,11 +43,6 @@ public:
     float x, y, z, w;
 };
 
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
 
 class NiTransform
 {
@@ -238,11 +233,6 @@ class NiNode : public NiAVObject {};
 class BSGeometry : public NiAVObject {};
 class BSFaceGenAnimationData : public NiRefObject {};
 
-class NiPoint2
-{
-public:
-    float x, y;
-};
 
 class NiPoint3
 {
@@ -1394,24 +1384,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_EyeTracking()
 
 // @f4 0x142bc5ff0
 namespace ns_atexit_EyeRotationParents {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -1442,24 +1414,6 @@ void atexit_EyeRotationParents()
 
 // @f4 0x142bc6040
 namespace ns_atexit_EyesTracking {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -1490,24 +1444,6 @@ void atexit_EyesTracking()
 
 // @f4 0x142bc6090
 namespace ns_atexit_FaceAnimationDatas {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -1538,24 +1474,6 @@ void atexit_FaceAnimationDatas()
 
 // @f4 0x142bc60e0
 namespace ns_atexit_HeadTrackTargets {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -1586,24 +1504,6 @@ void atexit_HeadTrackTargets()
 
 // @f4 0x142bc6130
 namespace ns_atexit_spEyeTrackingDebugSphere {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

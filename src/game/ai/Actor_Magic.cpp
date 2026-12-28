@@ -1,5 +1,6 @@
 // Functions of game/ai/Actor_Magic in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <stdint.h>
@@ -4975,10 +4976,6 @@ class ActiveEffect;
 class Actor;
 class TESPackage;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent {
 public:
@@ -10283,10 +10280,6 @@ struct ForEachContainerLambda {
     }
 };
 
-class BaseFormComponent {
-public:
-    void* pVftable;
-};
 
 class TESContainer : public BaseFormComponent {
 public:

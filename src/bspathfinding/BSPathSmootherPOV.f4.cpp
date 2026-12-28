@@ -1,5 +1,6 @@
 // Functions of bspathfinding/BSPathSmootherPOV in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <new>
@@ -285,16 +286,6 @@ struct BSPathingActorAttributes {
 
 class BSPathingCell;
 
-// A place on a navmesh.  src: PC_PDB_2019 BSPathingLocation
-struct BSPathingLocation {
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const void* pNavMeshes;
-    BSPathingCell* spCell;
-    uint16_t usTriangle;
-    uint8_t uiFlags;
-    uint8_t uiClientData;
-};
 
 // Where a path starts.  src: PC_PDB_2019 BSPathingStart
 struct BSPathingStart {

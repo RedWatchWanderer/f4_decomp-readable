@@ -1,5 +1,8 @@
 // Functions of shared/sky/Clouds in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include <intrin.h>
 #include <stddef.h>
 #include "NiRefObject.h"
@@ -11,21 +14,6 @@
 
 // @f4 0x1406459c0
 namespace ns_Clouds_ctor {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t uiNewRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (uiNewRefCount == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;  // +0x08
-};
 
 template <class T>
 class NiPointer
@@ -167,16 +155,6 @@ template<> inline TextureHandle::~RHandleType() {
     }
 }
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void DecRefCount() {
-        unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (!newRefCount) DeleteThis();
-    }
-};
 class BSGeometry : public NiRefObject {};
 class NiTexture : public NiRefObject {};
 template<class T> class NiPointer {
@@ -386,20 +364,8 @@ struct NiColorA {
     float a;
 };
 
-struct NiMatrix3 {
-    float m_pEntry[3][4];
-};
 
-struct NiTransform {
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiObject : public NiRefObject {};
 

@@ -1,5 +1,6 @@
 // Functions of game/script/eventhandlers/BGSGameScriptDistanceEventHandler in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -606,11 +607,6 @@ namespace BSStorageDefs
 	};
 }
 
-// The engine's intrusively refcounted base.  src: PDB 1.10.155
-struct BSIntrusiveRefCounted
-{
-	unsigned int uiRefCount;
-};
 
 class BSStorage;
 

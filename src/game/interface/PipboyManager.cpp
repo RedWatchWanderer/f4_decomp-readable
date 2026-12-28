@@ -1,6 +1,8 @@
 // Functions of game/interface/PipboyManager in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSSoundHandle.h"
 #include <new>
 #include <string.h>
 #include "BSSpinLock.h"
@@ -301,22 +303,6 @@ public:
 };
 }
 
-class NiRefObject { // src: RTTI
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis(); // src: modding community
-
-    void DecRefCount() { // src: modding community
-        const long remaining = _InterlockedDecrement(&refCount);
-        if (remaining != 0) {
-            return;
-        }
-        DeleteThis();
-    }
-
-private:
-    long refCount; // src: modding community
-};
 
 class BSTriShape : public NiRefObject {}; // src: RTTI
 
@@ -959,10 +945,6 @@ private:
 };
 
 // src: PC_PDB_2019 0x140c1f420
-struct BSSoundHandle {
-    uint32_t soundID;
-    uint32_t state;
-};
 
 // src: PC_PDB_2019 0x140c1f420
 template <class T>

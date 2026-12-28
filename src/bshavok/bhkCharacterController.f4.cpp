@@ -316,17 +316,6 @@ static_assert(offsetof(bhkCollisionFilter, uiNextGroup) == 28, "uiNextGroup offs
 
 // @f4 0x141d966a0
 namespace ns_bhkCharacterControllerCinfo_dtor {
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  void DecRefCount() {
-    unsigned int count = _InterlockedDecrement(&m_uiRefCount);
-    if (count == 0)
-      DeleteThis();
-  }
-  volatile long m_uiRefCount;
-};
 class NiAVObject : public NiRefObject {};
 
 template <class T> class NiPointer {
@@ -380,17 +369,6 @@ struct MemoryContext {
   ~MemoryContext() { etMemContextS = previous; }
 };
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
-    if (newRefCount == 0)
-      DeleteThis();
-  }
-  volatile long m_uiRefCount;
-};
 
 template <class T> class NiPointer {
 public:

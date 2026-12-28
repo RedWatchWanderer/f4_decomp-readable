@@ -2,6 +2,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSTArray.h"
 #include <math.h>
 #include "NiPoint3.h"
@@ -9,20 +10,6 @@
 // @f4 0x1427d0ba0
 namespace ns_BSFadeNode_OnVisible_NiCullingProcess {
 class NiCullingProcess;
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  void Set(float a, float b, float c) {
-    x = a;
-    y = b;
-    z = c;
-  }
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    Set(p.x, p.y, p.z);
-    return *this;
-  }
-};
 class NiPlane {
 public:
   NiPoint3 normal;
@@ -84,9 +71,6 @@ class NiAVObject;
 struct SceneMethods {
   void *objectMethods[57];
   void (*OnVisible)(NiAVObject *, NiCullingProcess &);
-};
-struct __declspec(align(16)) NiMatrix3 {
-  float rows[3][4];
 };
 struct NiTransform {
   NiMatrix3 m_Rotate;

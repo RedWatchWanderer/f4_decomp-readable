@@ -1,5 +1,7 @@
 // Functions of shared/tesforms/world/TESLand in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "NiPoint2.h"
 #include <stdint.h>
 #include <intrin.h>
 #include <stddef.h>
@@ -379,18 +381,6 @@ namespace BGSMod
     }
 }
 
-// src: CommonLibF4 FormComponents.h
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                                                  // 00
-    virtual uint32_t GetFormComponentType() const;                                 // 01
-    virtual void InitializeDataComponent();                                        // 02
-    virtual void ClearDataComponent();                                             // 03
-    virtual void InitComponent();                                                  // 04
-    virtual void CopyComponent(BaseFormComponent* copy);                           // 06
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);           // 05
-};
 
 // src: RTTI (TESForm); slots and members after CommonLibF4 TESForms.h.
 class TESForm : public BaseFormComponent
@@ -3280,7 +3270,6 @@ public:
     NiAVObject** m_ppkData;
     unsigned short m_usMaxSize, m_usSize;
 };
-struct NiPoint2 { float x, y; };
 struct CFilter { unsigned uiFilter; };
 struct hknpBSMaterialProperties;
 class CellHfCollision {
@@ -3462,11 +3451,6 @@ void TESObjectLAND::GetVertex(int aiblock, int index, NiPoint3& vert) const
 
 // @f4 0x1403a6f20
 namespace ns_TESObjectLAND_GetNormal {
-class NiPoint3 {
-public:
-    float x, y, z;
-    void Unitize();
-};
 
 struct NormalTriplet {
     int8_t x, y, z;
@@ -3965,11 +3949,6 @@ struct CHAR_NORM
 	int8_t z;
 };
 
-struct NiPoint2
-{
-	float x;
-	float y;
-};
 
 struct LandShapeArray
 {

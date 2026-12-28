@@ -1,5 +1,6 @@
 // Functions of shared/formulas/CombatFormulas in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "Setting.h"
 #include "NiPoint3.h"
 #include "ActorValue.h"
@@ -63,13 +64,6 @@ inline float Length3(const NiPoint3A& arV)
     return _mm_cvtss_f32(_mm_and_ps(_mm_cmpneq_ps(vLen, DirectX_g_XMInfinity), vLen));
 }
 
-// src: PC_PDB_2019 (ActorValueOwner, slot 1 GetActorValue)
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo& arActorValue) const;
-};
 
 // src: PC_PDB_2019 class TESObjectREFR (0x110): only the members used here; ActorValueOwner base at 0x58, OBJ_REFR data at 0xc0.
 class TESObjectREFR

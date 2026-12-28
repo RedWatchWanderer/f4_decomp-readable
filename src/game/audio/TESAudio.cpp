@@ -1,5 +1,7 @@
 // Functions of game/audio/TESAudio in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSSoundHandle.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -585,9 +587,6 @@ void LocalFn(Obj* self) {
 namespace ns_TESAudio_ClearAcousticSpace {
 class BSIReverbType {};
 class BSISoundCategory {};
-struct BSSoundHandle {
-    uint8_t opaque;
-};
 struct BGSReverbParameters { uint8_t pad00[0x20]; BSIReverbType reverbType; };
 struct UIPanel { uint8_t unk00[0x1e0]; uint32_t itemCount; };
 
@@ -1098,14 +1097,6 @@ extern "C" void* TESAudio_QActiveCategorySnapshot()
 
 // @f4 0x140c8de10
 namespace ns_TESAudio_ActivateCategoryDucking {
-// A reader/writer spin lock.  src: modding community
-class BSReadWriteLock {
-public:
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    volatile int32_t lockValue;
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -1178,11 +1169,6 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int& crc, unsigned int length, unsigned int seed);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 class BGSScene {
     char m_pad[0x28];
@@ -4624,10 +4610,6 @@ class BGSSoundCategory {
 public:
   char formHeader[0x30];
   BSISoundCategory category;
-};
-class BSSoundHandle {
-  unsigned soundID;
-  unsigned state;
 };
 class Foo;
 class Bar;
@@ -10193,7 +10175,6 @@ public:
     typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > Handle;
     Handle GetHandle();
 };
-class BSSoundHandle { unsigned iSoundID; bool bAssumeSuccess; unsigned char eState; };
 class BGSScene;
 class TESTopic {
 public:

@@ -1,5 +1,9 @@
 // Functions of game/ai/combat/CombatBehaviorUseCover in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "NiRefObject.h"
+#include "AITimeStamp.h"
+#include "NiPoint3.h"
 #include "Actor.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
@@ -21,32 +25,6 @@ namespace ns_CombatBehaviorAttackFromCover_Enter {
 // time (the shorter failed-attack setting once an attack from cover has failed) and ask the cover
 // context to start the attack; a context that refuses fails the behaviour thread.
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    // src: PC_PDB_2019 0x1400118f0 (NiRefObject::DecRefCount returns the new count)
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if (uiCount == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -85,30 +63,6 @@ private:
     NiPointer(NiPointer&);
 };
 
-// src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)
-class NiPoint3
-{
-public:
-    NiPoint3() { }
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) { }
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    bool operator!=(const NiPoint3& arPoint) const
-    {
-        return x != arPoint.x || y != arPoint.y || z != arPoint.z;
-    }
-
-    float x;
-    float y;
-    float z;
-};
-
 // src: PC_PDB_2019 AITimer  (game/ai/aitimer.h)
 // AITimer::fTimer, the AI clock the timers are stamped from, is a static member of AITimer; its
 // address is not in the shared symbol map, so it keeps its placeholder name.
@@ -128,12 +82,6 @@ public:
     float fTargetTime;
 };
 
-// src: PC_PDB_2019 AITimeStamp  (game/ai/aitimer.h)
-class AITimeStamp
-{
-public:
-    float fTimeStamp;
-};
 
 class TESForm
 {
@@ -145,14 +93,6 @@ public:
     uint64_t unk018;
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk008;
-    uint64_t unk010;
-};
 
 class IMovementState
 {

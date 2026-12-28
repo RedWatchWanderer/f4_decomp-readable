@@ -66,10 +66,6 @@ extern __declspec(thread) unsigned seLastCycle;
 extern __declspec(thread) float sfLastHi, sfLastLo, sfLastTime,
     sfLastScaled;
 
-struct NiRefObject {
-  void *vtable;
-  unsigned referenceCount;
-};
 
 struct NiTimeController : NiRefObject {
   enum Cycle { Loop, Reverse, Clamp };

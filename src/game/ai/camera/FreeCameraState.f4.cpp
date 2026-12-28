@@ -1,6 +1,7 @@
 // Functions of game/ai/camera/FreeCameraState in the original source (src: PDB 1.10.155).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -86,10 +87,6 @@ void NiQuaternion_ToRotation(const NiQuaternion* apQuat, NiMatrix3& arMatrix)
     arMatrix.entry[2].z = 1.0f - (fXX + fYY);
 }
 
-class NiPoint2 {
-public:
-    float x, y;
-};
 
 class NiTimeController;
 class NiExtraData;

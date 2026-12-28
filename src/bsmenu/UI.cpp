@@ -254,14 +254,6 @@ extern "C" void UI_OnEnterExitItemMenu(UI_OnEnterExitItemMenu_Struct* self, uint
 
 // @f4 0x142042070
 namespace ns_UI_IsMenuVisible {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile int32_t iLock;
-};
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 auiKey, unsigned int auiStart);
@@ -894,12 +886,6 @@ public:
     void SetCaptureThreadID();
 };
 
-struct BSReadWriteLock
-{
-    void LockForRead();
-    void UnlockRead();
-    uint32_t m_state[2];
-};
 
 struct MenuMapEntry
 {
@@ -1048,13 +1034,6 @@ namespace ns_UI_IsMenuRegistered {
 // bool UI::IsMenuRegistered(const BSFixedString& aMenuName) (BSMenu/UI.cpp): looks the name up in the menu map
 // under the map's read lock.
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -1242,10 +1221,6 @@ void UI::UpdateControllerType()
 
 // @f4 0x142043f30
 namespace ns_UI_CloseAllMenus {
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern BSReadWriteLock MenuStackRWLock;
@@ -1659,11 +1634,6 @@ struct UIMenuEntry {
     void* pfStaticUpdate;
 };
 
-struct BSReadWriteLock {
-    void LockForWrite();
-    void UnlockWrite();
-    uint64_t unk00;
-};
 
 template <class T, class Allocator>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1732,9 +1702,6 @@ void UI::AddToMenuStack(UIMenuEntry& menuEntry)
 
 // @f4 0x142044740
 namespace ns_UI_RemoveFromMenuStack {
-struct BSReadWriteLock {
-    void UnlockWrite();
-};
 
 extern BSReadWriteLock MenuStackRWLock;
 
@@ -1781,15 +1748,6 @@ bool UI_RemoveFromMenuStack(Manager* self, Item* item)
 
 // @f4 0x142044af0
 namespace ns_UI_RemoveMenuEntry {
-class BSReadWriteLock {
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLockCount;
-};
 
 class BSAutoReadLock {
 public:
@@ -2815,10 +2773,6 @@ void Dispatcher::UI_EnumerateMenuStack_lambda_5be6560c(void* context)
 namespace ns_UI_EnumerateMenuStack_lambda_98c18928 {
 // src: reasoned name (UI::EnumerateMenuStack<lambda> from the PC PDB; the lambda type cannot be spelled, so the placeholder is kept)
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-};
 extern "C" {
     extern unsigned char Scaleform_System_HasMemoryLeaks[];
 }
@@ -3115,11 +3069,6 @@ void Dispatcher::UI_EnumerateMenuStack_lambda_cac9fe86(Event* event)
 namespace ns_UI_EnumerateMenuStack_lambda_ea11dcdf {
 class BSFixedString;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 namespace Scaleform {
 class RefCountVImpl {
@@ -3206,11 +3155,6 @@ void UI_EnumerateMenuStack_lambda_ea11dcdf(UI* ui)
 namespace ns_UI_EnumerateMenuStack_lambda_fbafdd68 {
 class BSFixedString;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 namespace Scaleform {
 class RefCountVImpl {

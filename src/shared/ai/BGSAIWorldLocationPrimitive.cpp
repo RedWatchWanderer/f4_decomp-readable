@@ -1,5 +1,6 @@
 // Functions of shared/ai/BGSAIWorldLocationPrimitive in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include <xmmintrin.h>
 #include <intrin.h>
@@ -1603,11 +1604,6 @@ bool BSPointerHandleManager_Entry_IsValid(uint32_t* handlePtr, uint32_t idx)
 
 // @f4 0x14000af90
 namespace ns_BSAutoLockWriteLockPolicy_BSReadWriteLock_Lock {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy;
@@ -1929,11 +1925,6 @@ void NiPoint4_SetXMVector(__m128* dst, const __m128* src) {
 
 // @f4 0x14000b190
 namespace ns_BSAutoLockWriteLockPolicy_BSReadWriteLock_Unlock {
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy;

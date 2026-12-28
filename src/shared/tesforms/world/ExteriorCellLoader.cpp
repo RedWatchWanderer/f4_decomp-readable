@@ -1,5 +1,7 @@
 // Functions of shared/tesforms/world/ExteriorCellLoader in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <stdint.h>
@@ -1113,12 +1115,6 @@ class TESObjectCELL;
 class TESDataHandler;
 class BGSAutoWater;
 
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 struct CELL_LOAD_DATA
 {
@@ -1320,14 +1316,6 @@ namespace ns_ExteriorCellLoader_AttachLoadedCell {
 class NiNode;
 class ExteriorCellLoader;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t unk00;
-    uint32_t unk04;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -1461,10 +1449,6 @@ void ExteriorCellLoader::AttachLoadedCell(TESObjectCELL* apCell, bool abPreload)
 
 // @f4 0x1403931e0
 namespace ns_ExteriorCellLoader_QQueuedCells {
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lock;
-};
 
 extern "C" void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern "C" void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);

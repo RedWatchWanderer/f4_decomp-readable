@@ -1,5 +1,6 @@
 // Functions of bsshader/shaders/BSLightingShaderMaterial in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -37,18 +38,6 @@ struct BSNonReentrantSpinLock {
   }
 };
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long m_uiRefCount;
-  void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-  void DecRefCount() {
-    unsigned int uiNewRefCount = _InterlockedDecrement(&m_uiRefCount);
-    if (uiNewRefCount == 0)
-      DeleteThis();
-  }
-};
 class NiTexture : public NiRefObject {};
 class BSTextureSet : public NiRefObject {};
 

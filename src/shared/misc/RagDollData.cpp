@@ -1,5 +1,6 @@
 // Functions of shared/misc/RagDollData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
@@ -739,12 +740,6 @@ public:
     float m_fScale;
 };
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 // src: reasoned names for the update time and optional update context.
 struct NiUpdateData

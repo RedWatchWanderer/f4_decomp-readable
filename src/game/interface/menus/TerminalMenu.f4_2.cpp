@@ -3,6 +3,8 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 #include "Setting.h"
 #include <string.h>
 #include <intrin.h>
@@ -1531,14 +1533,6 @@ void TerminalMenuUtils::StripCarriageReturns(BSStringT<char, -1, DynamicMemoryMa
 
 // @f4 0x140bcb820
 namespace ns_TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle {
-// A lock with readers and writers.  src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForRead();
-    void UnlockRead();
-    uint8_t pad00[8];
-};
 // Holds a read lock for its scope.  src: PC_PDB_2019 (class name)
 class BSAutoReadLock {
 public:
@@ -3183,10 +3177,6 @@ public:
     void* pHead;
 };
 
-class BSExtraData {
-public:
-    char pad00[0x18];
-};
 
 class ExtraTextDisplayData : public BSExtraData {
 public:

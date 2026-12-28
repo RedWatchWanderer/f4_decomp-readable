@@ -5548,26 +5548,6 @@ void CombatPathController_SaveGame(void* param_rcx, void* param_rdx) {
 
 // @f4 0x1411de820
 namespace ns_CombatPathController_LoadGame {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -6438,7 +6418,6 @@ CombatPath::STATE CombatPathManager::UpdatePath(const CombatPath* apPath)
 // @f4 0x1411df200
 namespace ns_CombatPathManager_SetPathData {
 // src: PC_PDB_2019 0x1411df200
-class BSReadWriteLock {};
 
 extern "C" {
     void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);

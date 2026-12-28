@@ -1,5 +1,6 @@
 // Functions of game/ai/movement/PlayerControls in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
@@ -167,10 +168,6 @@ protected:
     }
 };
 
-struct BSReadWriteLock {
-    uint32_t state;
-    uint32_t owner;
-};
 
 struct MenuEventSources {
     unsigned char prefix[0x18];
@@ -437,11 +434,6 @@ extern "C" int PlayerControls_ProcessEvent_UserEventEnabledEvent(void* self, uin
 
 // @f4 0x140f42a20
 namespace ns_PlayerControls_ProcessEvent_QuickContainerStateEvent {
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead

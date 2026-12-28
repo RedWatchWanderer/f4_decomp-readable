@@ -274,15 +274,6 @@ void TaskQueueInterface::ForceFlushQueues() {
 
 // @f4 0x140d58300
 namespace ns_TaskQueueInterface_QueueSkyEmittanceUpdate {
-// Reference-counted base of the scene graph objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 class NiNode : public NiAVObject {};
@@ -797,15 +788,6 @@ void TaskQueueInterface_QueueNodeRemoveAllChildren(Dispatcher* dispatcher, RefCo
 
 // @f4 0x140d58c80
 namespace ns_TaskQueueInterface_QueueBiped3DDetach {
-// Reference-counted base of the scene graph objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 class TESObjectREFR;
@@ -900,15 +882,6 @@ void TaskQueueInterface::QueueBiped3DDetach(BSPointerHandle<TESObjectREFR> ahOwn
 
 // @f4 0x140d58d70
 namespace ns_TaskQueueInterface_QueueSSNRemoveObject {
-// Reference-counted base of the scene graph objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 
@@ -980,15 +953,6 @@ void TaskQueueInterface::QueueSSNRemoveObject(NiAVObject* __restrict apObject, i
 
 // @f4 0x140d59100
 namespace ns_TaskQueueInterface_QueueMHEInstantiateHitEffects {
-// Reference-counted base of the scene graph objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 class ActiveEffect;
@@ -1113,15 +1077,6 @@ void TaskQueueInterface_QueueActiveEffectStart(Handler* handler, void* payload)
 
 // @f4 0x140d592a0
 namespace ns_TaskQueueInterface_QueueUpdateDestructibleObject {
-// Reference-counted base of the scene graph objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 // The common head of every form.
@@ -1835,15 +1790,6 @@ void TaskQueueInterface_QueueHavokRemove(Object* source, void* payload)
 
 // @f4 0x140d5a350
 namespace ns_TaskQueueInterface_QueueHavokCollisionLayerChange {
-// Reference-counted base of the scene graph objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 
@@ -1915,15 +1861,6 @@ void TaskQueueInterface::QueueHavokCollisionLayerChange(NiAVObject* __restrict a
 
 // @f4 0x140d5a430
 namespace ns_TaskQueueInterface_QueueHavokCollisionFilterChange {
-// Reference-counted base of the scene graph objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 class bhkNPCollisionObject : public NiRefObject {};
@@ -2069,15 +2006,6 @@ void TaskQueueInterface::QueueHavokCollisionLayerGroupChange(NiAVObject* ap3D, C
 
 // @f4 0x140d5a600
 namespace ns_TaskQueueInterface_QueueHavokScaleDynamicMass {
-// Reference-counted base of the scene graph objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 
@@ -2149,15 +2077,6 @@ void TaskQueueInterface::QueueHavokScaleDynamicMass(NiAVObject* __restrict ap3D,
 
 // @f4 0x140d5a6e0
 namespace ns_TaskQueueInterface_QueueHavokMove {
-// Reference-counted base of the scene graph objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 // The common head of every form.
@@ -2500,15 +2419,6 @@ void TaskQueueInterface::QueueHavokConstrainObjectsAndAdd(int32_t a, TESObjectRE
 
 // @f4 0x140d5ac10
 namespace ns_TaskQueueInterface_QueueKillHavok {
-// Reference-counted base of the scene graph objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 
@@ -2578,15 +2488,6 @@ void TaskQueueInterface::QueueKillHavok(NiAVObject* ap3D) {
 
 // @f4 0x140d5adb0
 namespace ns_TaskQueueInterface_QueueAttachEnchantmentVisuals {
-// Reference-counted base of the scene graph objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 // The common head of every form.

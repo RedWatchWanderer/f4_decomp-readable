@@ -545,19 +545,11 @@ struct ElementStore;
 struct IndexedElement;
 
 IndexedElement* BSScript_Stack_GetStackFrameVariable(ElementStore* a_store, void* a_owner, uint32_t a_index, uint32_t a_flags);
-void* BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings_2(IndexedElement* a_element, void* a_arg)
-#if defined(__clang__) && defined(_WIN32)
-    __asm__("?BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings_2@ns_BSScript_TypeTraits_BGSInstanceNamingRules_GetFromStackFrame@@YAHPEAUIndexedElement@1@PEAX@Z")
-#endif
-    ;
+void* BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings_2(IndexedElement* a_element, void* a_arg);
 
 struct IndexedOwner
 {
-#if defined(__clang__) && defined(_WIN32)
-    void* BSScript_TypeTraits_BGSInstanceNamingRules_GetFromStackFrame(uint32_t a_index, uint32_t a_flags, void* a_arg) __asm__("?BSScript_TypeTraits_BGSInstanceNamingRules_GetFromStackFrame@IndexedOwner@ns_BSScript_TypeTraits_BGSInstanceNamingRules_GetFromStackFrame@@QEAAHIIPEAX@Z");
-#else
     void* BSScript_TypeTraits_BGSInstanceNamingRules_GetFromStackFrame(uint32_t a_index, uint32_t a_flags, void* a_arg);
-#endif
 
     ElementStore* store;
     unsigned char pad08[0x30];

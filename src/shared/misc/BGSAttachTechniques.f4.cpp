@@ -1,6 +1,9 @@
 // Functions of shared/misc/BGSAttachTechniques in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <string.h>
@@ -571,17 +574,7 @@ namespace BSContainer {
     };
 }
 
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
-class NiTransform {
-public:
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
-};
 
 extern const NiTransform NiTransform_IDENTITY;
 
@@ -609,11 +602,6 @@ public:
     void* m_spExtra;
 };
 
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiAVObject : public NiObjectNET {
 public:

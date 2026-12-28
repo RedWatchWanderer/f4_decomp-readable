@@ -1,5 +1,7 @@
 // Functions of shared/water/BGSWaterCollisionManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
@@ -226,14 +228,6 @@ class TESWaterForm;
 class hknpBodyId;
 namespace BSCurrent { class ActionArray; }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    long m_uiRefCount;
-};
 
 class bhkNPCollisionObject : public NiRefObject
 {
@@ -1106,11 +1100,6 @@ public:
 hknpWorld* bhkNPCollisionObject_GetWorld(const bhkNPCollisionObject* collisionObject);
 hknpWorld* bhkNPCollisionObject_AccessWorld(bhkNPCollisionObject* collisionObject);
 
-// src: reasoned intrusive reference count from the water update smart pointers
-struct BSIntrusiveRefCounted {
-protected:
-    unsigned int refCount;
-};
 
 // src: PC_PDB_2019 0x1407d7800
 namespace BGSWaterCollisionManager {
@@ -1283,11 +1272,6 @@ public:
 hknpWorld* bhkNPCollisionObject_GetWorld(const bhkNPCollisionObject* collisionObject);
 hknpWorld* bhkNPCollisionObject_AccessWorld(bhkNPCollisionObject* collisionObject);
 
-// src: reasoned intrusive reference count from the water update smart pointers
-struct BSIntrusiveRefCounted {
-protected:
-    unsigned int refCount;
-};
 
 // src: PC_PDB_2019 0x1407d7800
 namespace BGSWaterCollisionManager {

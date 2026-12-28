@@ -1,5 +1,6 @@
 // Functions of game/ai/combat/CombatAnimation in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "Actor.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -182,7 +183,6 @@ CombatAnimation::CombatAnimation(Actor* apActor, BGSAction* apAction, ActionInpu
 
 // @f4 0x140ff9750
 namespace ns_CombatAnimation_ctor_TESObjectREFR_ANIM {
-class BaseFormComponent {public:virtual ~BaseFormComponent();};
 class TESForm:public BaseFormComponent {public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;};
 class BGSAction:public TESForm {};
 class TESObjectREFR {public:virtual ~TESObjectREFR();};

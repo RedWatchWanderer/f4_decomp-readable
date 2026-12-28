@@ -189,17 +189,6 @@ public:
     virtual BGSKeywordForm* Unknown08() const;
 };
 
-// src: PC_PDB_2019 BaseFormComponent
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
-};
 
 // src: PC_PDB_2019 IKeywordFormBase
 class IKeywordFormBase {
@@ -396,10 +385,6 @@ namespace ns_BGSKeywordForm_ModKeywords {
 struct BGSKeyword; // src: PDB 1.10.155
 struct TESBoundObject; // src: PDB 1.10.155
 
-struct BaseFormComponent // src: PDB 1.10.155
-{
-  void *vtable;
-};
 
 struct IKeywordFormBase // src: PDB 1.10.155
 {

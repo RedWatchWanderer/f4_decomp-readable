@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/world/TESObjectREFR_Sync in the original source (src: PDB 1.10.155).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -76,9 +77,6 @@ public:
     uint32_t uiHandle;
 };
 
-struct NiMatrix3 {
-    float entry[3][4];
-};
 
 struct NiTransform {
     NiTransform() : m_fScale(1.0f) {}

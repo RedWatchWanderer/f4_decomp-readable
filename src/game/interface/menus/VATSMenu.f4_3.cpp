@@ -1,6 +1,8 @@
 // Functions of game/interface/menus/VATSMenu in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
@@ -336,11 +338,6 @@ public:
     T m_bottom;
 };
 
-class NiPoint2 {
-public:
-    float x;
-    float y;
-};
 
 class __declspec(align(16)) NiPoint4 {
 public:
@@ -350,10 +347,6 @@ public:
     float w;
 };
 
-class NiMatrix3 {
-public:
-    NiPoint4 m_pEntry[3];
-};
 
 struct UIShaderColors {
     NiRect<float> BackgroundQuad;

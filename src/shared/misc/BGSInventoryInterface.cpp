@@ -1,5 +1,6 @@
 // Functions of shared/misc/BGSInventoryInterface in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <xmmintrin.h>
 #include <stdint.h>
 #include <intrin.h>
@@ -1898,11 +1899,6 @@ bool BGSInventoryItem_StackDataCompareFunctor_UseDefaultStackIfNoMatch()
 
 // @f4 0x1401a5420
 namespace ns_RemoveExtraFunctor_WriteDataImpl {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 

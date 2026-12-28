@@ -93,10 +93,6 @@ public:
 };
 
 // src: PC_PDB_2019 0x141607f80 and the reference count
-class BSIntrusiveRefCounted
-{
-    uint32_t referenceCount;
-};
 
 template <class First, class Second>
 struct BSTTuple

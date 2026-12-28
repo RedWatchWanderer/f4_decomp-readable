@@ -1,5 +1,10 @@
 // Functions of game/magic/SpawnHazardEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
+#include "BSSoundHandle.h"
+#include "BSIntrusiveRefCounted.h"
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
@@ -553,15 +558,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -594,10 +591,6 @@ public:
     virtual TESObjectREFR* GetTargetStatsObject();
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFullName : public BaseFormComponent {
 public:
@@ -699,10 +692,6 @@ public:
     EffectSetting* pEffectSetting;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 class ActiveEffectReferenceEffectController {
 public:
@@ -713,11 +702,6 @@ public:
     uint64_t uiUnknown18;
 };
 
-class BSSoundHandle {
-public:
-    uint32_t uiID;
-    uint32_t uiUnknown04;
-};
 
 class ActiveEffect : public BSIntrusiveRefCounted {
 public:

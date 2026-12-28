@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "TESForm.h"
 #include <math.h>
 #include "NiPoint3.h"
@@ -3436,10 +3437,6 @@ namespace ns_Workshop_FindCurrentPowerGenerator_IsValid {
 class ActorValueInfo;
 class BGSKeyword;
 class TBO_InstanceData;
-class BSExtraData {
-public:
-    virtual ~BSExtraData() throw();
-};
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {

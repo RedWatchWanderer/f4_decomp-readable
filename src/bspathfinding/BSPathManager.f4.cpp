@@ -1690,14 +1690,6 @@ static __forceinline bool TryLock(BSSpinLock& arLock)
     return bLocked;
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 class BSAutoReadLock {
 public:
@@ -2063,15 +2055,6 @@ void PathManagerImpl::Update(BSJobs::JobList* apPhysicsPathingJobList)
 
 // @f4 0x1424a75f0
 namespace ns_PathManagerImpl_GetRayCastPath {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -2237,15 +2220,6 @@ RAYCASTPATH_RESULT PathManagerImpl::GetRayCastPath(const BSTSmartPointer<BSPathi
 
 // @f4 0x1424a7730
 namespace ns_PathManagerImpl_GetRayCastPathToNavmesh {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -2414,15 +2388,6 @@ RAYCASTPATH_RESULT PathManagerImpl::GetRayCastPathToNavmesh(const BSTSmartPointe
 
 // @f4 0x1424a7880
 namespace ns_PathManagerImpl_QueueHavokPathRequest {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -3092,15 +3057,6 @@ struct BSTScatterTableDefaultHashPolicy<BSTSmartPointer<T, BSTSmartPointerIntrus
     }
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile unsigned int uiWriterThread;
-    volatile unsigned int uiLockValue;
-};
 
 class BSAutoReadLock
 {
@@ -3161,15 +3117,6 @@ void PathManagerImpl::SetRequestPathBuilder(const BSTSmartPointer<BSPathingReque
 
 // @f4 0x1424a8170
 namespace ns_PathManagerImpl_GetRequestPathBuilder {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -3349,10 +3296,6 @@ public:
     T* pPtr;
 };
 
-// The reference count every intrusively counted object starts with.  src: reasoned
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;   // 0x00
-};
 
 // One background pathing job.  src: reasoned
 class PathingTaskData : public BSIntrusiveRefCounted
@@ -4178,11 +4121,6 @@ struct BSNonReentrantSpinLock {
     long uiLock;   // 0x00
 };
 
-// src: PC_PDB_2019 (BSIntrusiveRefCounted)
-class BSIntrusiveRefCounted {
-public:
-    long uiRefCount;   // 0x00
-};
 
 // src: PC_PDB_2019 (BSTSmartPointer over an intrusive count)
 template <class T>

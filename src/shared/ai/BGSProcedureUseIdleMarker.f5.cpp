@@ -1,5 +1,6 @@
 // Functions of shared/ai/BGSProcedureUseIdleMarker in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <float.h>
@@ -261,10 +262,6 @@ public:
   void SetNodeFailed() throw();
 };
 
-class AITimeStamp {
-public:
-  float fTime;
-};
 class TESIdleForm;
 
 class BGSProcedureUseIdleMarkerExecState {

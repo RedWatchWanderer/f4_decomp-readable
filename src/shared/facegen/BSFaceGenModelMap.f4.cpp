@@ -1,6 +1,7 @@
 // Functions of shared/facegen/BSFaceGenModelMap in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "Setting.h"
 #include "BSFixedString.h"
@@ -25,15 +26,6 @@ namespace ns_BSFaceGenModelMap_SetAt_char {
 
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64(void);
 
-// src: PC_PDB_2019
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PC_PDB_2019
 class BSAutoWriteLock {
@@ -275,15 +267,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile unsigned int uiWriterThread;
-    volatile unsigned int uiLockValue;
-};
 
 class BSAutoReadLock
 {
@@ -454,13 +437,6 @@ bool BSFaceGenModelMap::GetAt(const char* apName, NiPointer<BSFaceGenModel>& rsp
 
 // @f4 0x1406803d0
 namespace ns_BSFaceGenModelMap_RemoveAllUnusedModels {
-class BSReadWriteLock {
-  unsigned writerThread;
-  volatile unsigned lockCount;
-
-public:
-  void UnlockWrite();
-};
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *);
 class BSWriteLockGuard {
   BSReadWriteLock *lock;
@@ -647,13 +623,6 @@ void BSFaceGenModelMap::RemoveAllUnusedModels() {
 
 // @f4 0x1406806a0
 namespace ns_BSFaceGenModelMap_UnloadAllMeshData {
-class BSReadWriteLock {
-  unsigned writerThread;
-  volatile unsigned lockCount;
-
-public:
-  void UnlockWrite();
-};
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *);
 class BSWriteLockGuard {
   BSReadWriteLock *lock;

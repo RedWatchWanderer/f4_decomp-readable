@@ -1,5 +1,6 @@
 // Functions of game/ai/ActorValueStorage in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 
 // @f4 0x140e25840
@@ -38,16 +39,6 @@ bool Modifiers_GetAllZero_Vector::Modifiers_GetAllZero() const
 
 // @f4 0x140e264c0
 namespace ns_ActorValueStorage_Compare {
-// The read/write lock the storage guards its arrays with.
-class BSReadWriteLock
-{
-public:
-	void LockForRead();      // 0x141b10930
-	void UnlockRead();       // 0x141b10bf0
-
-	uint32_t uiReaderThread;
-	uint32_t uiReaderCount;
-};
 
 // Takes a read lock on a lock and drops it again when the guard goes out of scope.
 class BSReadLockGuard

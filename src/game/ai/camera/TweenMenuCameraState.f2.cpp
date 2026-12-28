@@ -1,5 +1,6 @@
 // Functions of game/ai/camera/TweenMenuCameraState in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <math.h>
 #include <xmmintrin.h>
 #include "shared/NiQuaternion.h"
@@ -25,12 +26,6 @@ class NiMatrix3
 {
 public:
     float m_pEntry[3][3];
-};
-
-struct NiPoint2
-{
-    float x;
-    float y;
 };
 
 class TESCameraState

@@ -1,5 +1,7 @@
 // Functions of bsshader/ShadowSceneNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -75,12 +77,6 @@ class __declspec(align(16)) NiPoint4
     uint8_t unknown000[0x10];
 };
 
-// src: PDB 1.10.155 (member: three rows)
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
 
 // src: PDB 1.10.155 (the light shapes)
 class BSLight
@@ -1331,12 +1327,6 @@ struct NiRTTI;
 namespace BSStringPool { struct Entry; }
 class BSFixedString { BSStringPool::Entry* entry; };
 template <class T> class NiPointer { T* object; };
-struct NiBound { NiPoint3 center; float radius; };
-class NiTransform {
-    float rotation[3][4];
-    NiPoint3 translation;
-    float scale;
-};
 class NiObject : public NiRefObject {
 public:
     virtual const NiRTTI* GetRTTI() const;
@@ -1405,10 +1395,6 @@ class NiObjectNET : public NiObject {
     unsigned short m_usMaxSize;
 };
 
-class NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiAVObject : public NiObjectNET {
     NiNode* m_pkParent;
@@ -4544,16 +4530,6 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSPortal_BSTArr
 
 // @f4 0x142817280
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Add {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class BSLight : public NiRefObject {
@@ -5180,20 +5156,6 @@ void Cls::BSTArray_BSPortal_BSTArrayHeapAllocator_Remove(uint32_t p2, uint32_t p
 namespace ns_BSTArray_Remove_BSDeferredDecal {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 template <class T> class NiPointer {
 public:
@@ -5246,22 +5208,6 @@ void BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>, BSTArrayHeapAllocator>::Rem
 
 // @f4 0x142817d40
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Remove {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class BSLight : public NiRefObject {
@@ -5414,24 +5360,6 @@ Iterator SmartPtrArray::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_RemoveF
 
 // @f4 0x142817f50
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_RemoveFast_uint {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

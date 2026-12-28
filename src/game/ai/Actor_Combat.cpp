@@ -1,5 +1,8 @@
 // Functions of game/ai/Actor_Combat in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "ActorValueOwner.h"
+#include "NiTransform.h"
+#include "NiPoint2.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -1997,11 +2000,6 @@ void Actor_GetArmorRating(Owner* self)
 // @f4 0x140dff900
 namespace ns_Actor_GetBaseDamageResistance {
 class ActorValueInfo;
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 class ActorBaseParts
 {
 public:
@@ -2072,11 +2070,6 @@ struct BGSEquipIndex {
 
 struct NiNode;
 
-struct NiTransform {
-    unsigned char pad_0000[0x30];
-    NiPoint3 m_Translate;
-    float m_fScale;
-}; // src: PDB 1.10.155
 
 struct NiAVObject : NiRefObject {
     unsigned char pad_0010[0x18];
@@ -5328,12 +5321,6 @@ namespace ns_Actor_GetCurrentFireLocation {
 // and finally added to the actor's world position.
 
 // Private stand-ins until include/ has these types (Q5).
-class NiPoint2
-{
-public:
-    float x; // 0x00
-    float y; // 0x04
-};
 
 class NiPoint3
 {
@@ -12292,7 +12279,6 @@ bool TESObjectWEAP_GetNonHostile(Owner* owner, FlagHolder* holder)
 // @f4 0x140e0d790
 namespace ns_BSFlattenedBoneRef_GetWorldTranslate {
 extern const NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
-class NiTransform { public: float m_Rotate[12]; NiPoint3 m_Translate; float m_fScale; };
 class NiAVObject {
 public:
     uint64_t unk00;
@@ -13219,12 +13205,6 @@ public:
     uint64_t uiUnknownE0, uiUnknownE8, uiUnknownF0, uiUnknownF8, uiUnknown100, uiUnknown108;
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint64_t uiUnknown08, uiUnknown10;
-};
 
 enum SIT_SLEEP_STATE
 {

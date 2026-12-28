@@ -1,5 +1,6 @@
 // Functions of shared/misc/BGSDecalNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <immintrin.h>
@@ -574,23 +575,6 @@ extern "C" void BGSDecalNode_FadeSkinnedDecalAtIndex(Cls* self, uint32_t index)
 namespace ns_RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor {
 class NiRTTI;
 
-// Reference count at +0x08; slot 1 of the vtable frees the object, slot 2 returns its run-time type.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
-
-    long m_uiRefCount;
-};
 
 class NiObject : public NiRefObject
 {
@@ -729,23 +713,6 @@ namespace ns_RemoveFromDecalsListsWithFunctor_RemoveTempDecalFunctor {
 // are reasoned names (guesses).
 class NiRTTI;
 
-// Reference count at +0x08; slot 1 of the vtable frees the object, slot 2 returns its run-time type.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&refCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
-
-    long refCount;
-};
 
 class NiObject : public NiRefObject
 {

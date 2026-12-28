@@ -1,5 +1,6 @@
 // Functions of game/script/bindings/BGSIngredientItemBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "shared/VMRefHandle.h"
 #include "BSFixedString.h"
 
@@ -7,9 +8,6 @@
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_IngredientItem_0_BGSIngredientItemBindings {
 // src: PC_PDB_2019 0x1413cf680
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

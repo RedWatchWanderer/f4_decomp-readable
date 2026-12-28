@@ -4,6 +4,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "NiAVObject.h"
 #include "NiPoint3A.h"
 #include "OBJ_REFR.h"
@@ -162,12 +163,6 @@ public:
     MagicCaster magicCaster;
 };
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo& info) const;
-};
 
 class bhkWorld;
 class TESObjectCELL

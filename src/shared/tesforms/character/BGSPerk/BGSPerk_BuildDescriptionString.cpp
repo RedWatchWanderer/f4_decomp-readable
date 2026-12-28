@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "MemoryManager.h"
 struct FixedString {
   const char *entry;
@@ -20,12 +21,6 @@ extern const char *sLevelAbbrev_uValue_str;
 extern const char *sRequirementsText_uValue_str;
 struct ActorValueInfo {
   const char *QAbbreviation() const;
-};
-struct ActorValueOwner {
-  virtual ~ActorValueOwner();
-  virtual float GetActorValue(const ActorValueInfo &) const;
-  virtual float GetPermanentActorValue(const ActorValueInfo &) const;
-  virtual float GetBaseActorValue(const ActorValueInfo &) const;
 };
 struct Player {
   unsigned char reference[0x58];

@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
@@ -480,10 +481,6 @@ class NiPoint2 {
 public:
   float x, y;
   NiPoint2(float a, float b) : x(a), y(b) {}
-};
-class NiMatrix3 {
-public:
-  float row[3][4];
 };
 class NiQuaternion {
 public:

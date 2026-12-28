@@ -1,5 +1,7 @@
 // Functions of game/ai/Actor_ActorValueOwner in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
 #include <stdint.h>
 #include "NiPointer.h"
 #include "TESForm.h"
@@ -1133,10 +1135,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class TESObjectREFR :
     public TESForm,
@@ -1844,11 +1842,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -2511,13 +2504,6 @@ public:
     void* nodeName_b;
 };
 
-// MagicTarget: the caster-facing half of an actor's magic.
-class MagicTarget {
-public:
-    void* vtbl;
-    void* unk08;
-    void* unk10;
-};
 
 // ActorState: the shared state an actor and its reference share.
 class ActorState {
@@ -4945,11 +4931,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
