@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1424a0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -120,15 +121,6 @@ class BSTSmartPointer {
 
 class BSNavmeshInfo;
 class BSPathingCell;
-class BSPathingLocation {
-    NiPoint3 position;
-    const BSNavmeshInfo* navmeshInfo;
-    const BSTArray<const BSNavmeshInfo*>* navmeshInfos;
-    BSTSmartPointer<BSPathingCell> cell;
-    uint16_t triangleIndex;
-    uint8_t flags;
-    uint8_t userData;
-};
 class MovementMessage;
 class BSVirtualPathingNode {
     // The copy constructor at 0x1424fb530 copies the location, then retains the message.

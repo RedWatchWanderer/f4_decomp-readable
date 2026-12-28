@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -166,7 +167,6 @@ public:
 };
 class NiAVObject : public NiObject {};
 class NiNode : public NiAVObject {};
-class BSPathingLocation { public: NiPoint3 Location; };
 class BSPathingGoal {
 public:
     NiPoint3 TargetPoint;

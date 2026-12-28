@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1406e0000_c_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -216,18 +217,6 @@ public:
 
 private:
     BSTSmartPointer(const BSTSmartPointer& arRhs);
-};
-
-// A place on the navmesh.  src: PC_PDB_2019 BSPathingLocation
-class BSPathingLocation {
-public:
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pNavMeshes;
-    BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags;
-    unsigned char uiClientData;
 };
 
 // Where a path starts.  src: PC_PDB_2019 BSPathingStart

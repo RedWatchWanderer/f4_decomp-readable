@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "BaseFormComponent.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -227,17 +228,6 @@ public:
 class BSNavmeshInfo;
 class BSPathingCell;
 class TESObjectREFR;
-
-class BSPathingLocation {
-public:
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pNavMeshes;
-    BSPathingCell* spCell;
-    uint16_t usTriangle;
-    uint8_t uiFlags;
-    uint8_t uiClientData;
-};
 
 class BSPathingLOSGridMap {
 public:

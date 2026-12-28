@@ -77247,7 +77247,7 @@
 },
 {
 "address":"0x141010c20",
-"symbol":"?CheckThreatLOS@CombatCoverUtilities@f4m_141010c20@@SA_NAEAUBSPathingLocation@2@AEBU?$BSTArray@VNiPoint3@@@2@@Z",
+"symbol":"?CheckThreatLOS@CombatCoverUtilities@f4m_141010c20@@SA_NAEAVBSPathingLocation@@AEBU?$BSTArray@VNiPoint3@@@2@@Z",
 "size":176
 }
 ],
@@ -137639,7 +137639,7 @@
 }
 ],
 "symbols":{
-"??0BGSWorldLocation@f4m_1410f8180@@QEAA@AEBVBSPathingLocation@1@@Z":"0x140390c00",
+"??0BGSWorldLocation@f4m_1410f8180@@QEAA@AEBVBSPathingLocation@@@Z":"0x140390c00",
 "?Ascend@CombatBehaviorThread@f4m_1410f8180@@QEAAXXZ":"0x1410c7be0",
 "?CheckShouldStop@CombatBehaviorContextCloseMovement@f4m_1410f8180@@QEAA_NM@Z":"0x1410f7830",
 "?CheckTargetChanged@CombatBehavior@f4m_1410f8180@@IEAA_NXZ":"0x1410bf000",

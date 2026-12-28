@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1424f0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -335,15 +336,6 @@ class BSTSmartPointer
 {
 public:
     T* pPtr;
-};
-
-class BSPathingLocation
-{
-public:
-    uint8_t pad00[40];
-    uint16_t usTriangle;
-    uint8_t uiFlags;
-    uint8_t uiClientData;
 };
 
 class MovementMessage;

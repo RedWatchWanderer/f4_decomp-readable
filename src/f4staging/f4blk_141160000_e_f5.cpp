@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141160000_e_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
@@ -372,17 +373,6 @@ class BGSLoadGameBuffer;
 // Pathing request types (layouts from the PC_PDB_2019 types in other packs; only the members up to the goal).
 class BSNavmeshInfo;
 class BSPathingCell;
-class BSPathingLocation
-{
-public:
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const BSTArray<const BSNavmeshInfo*>* pNavMeshes;
-    BSPathingCell* spCell;  // BSTSmartPointer<BSPathingCell>
-    unsigned short usTriangle;
-    unsigned char uiFlags;
-    unsigned char uiClientData;
-};
 
 class BSPathingStart
 {
@@ -852,17 +842,6 @@ class BGSLoadGameBuffer;
 // Pathing request types (layouts from the PC_PDB_2019 types in other packs; only the members up to the goal).
 class BSNavmeshInfo;
 class BSPathingCell;
-class BSPathingLocation
-{
-public:
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const BSTArray<const BSNavmeshInfo*>* pNavMeshes;
-    BSPathingCell* spCell;  // BSTSmartPointer<BSPathingCell>
-    unsigned short usTriangle;
-    unsigned char uiFlags;
-    unsigned char uiClientData;
-};
 
 class BSPathingStart
 {

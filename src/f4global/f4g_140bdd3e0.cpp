@@ -6,6 +6,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -1071,16 +1072,6 @@ extern BGSPerk* DAT_1459dc4e8;
 
 // src: PC_PDB_2019 0x142488da0, 0x1424891c0, 0x1424891f0 (the constructor, the destructor and the assignment); src: PDB
 // 1.10.155 (member; the size, 0x30)
-class BSPathingLocation
-{
-public:
-    BSPathingLocation();
-    ~BSPathingLocation();
-    BSPathingLocation& operator=(const BSPathingLocation& arOther);
-
-    uint8_t unknown000[0x30];
-};
-
 // src: PC_PDB_2019 0x140768700, 0x140768570 (MakePathingLocation; the pathing singleton's instance pointer is read through
 // its placeholder, src: PDB 1.10.155)
 class Pathing

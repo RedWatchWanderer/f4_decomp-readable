@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142520000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 
@@ -13,15 +14,6 @@ class MovementMessage;
 class ScrapHeap;
 class MovementLog;
 template<class T> class BSTArray;
-class BSPathingLocation {
-public:
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const BSTArray<const BSNavmeshInfo*>* pNavMeshes;
-    BSPathingCell* spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags, uiClientData;
-};
 class BSVirtualPathingNode {
 public:
     BSPathingLocation Location;
@@ -105,13 +97,6 @@ tryCurrent:
 
 // @f4 0x1425253f0
 namespace f4m_1425253f0 {
-class BSPathingLocation {
-public:
-  NiPoint3 Location;
-  void *pNavMesh, *pNavMeshes, *spCell;
-  unsigned short usTriangle;
-  unsigned char uiFlags, uiClientData;
-};
 class BSVirtualPathingNode {
 public:
   BSPathingLocation Location;
