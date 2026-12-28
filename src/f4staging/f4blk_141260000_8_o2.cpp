@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141260000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <intrin.h>
 
@@ -495,11 +496,6 @@ void FUN_141268830(Owner* owner, Source* source)
 namespace f4m_1412688a0 {
 struct BGSKeyword; // src: PDB 1.10.155
 struct TBO_InstanceData; // src: PDB 1.10.155
-
-struct BaseFormComponent // src: PDB 1.10.155
-{
-  virtual ~BaseFormComponent();
-};
 
 struct IKeywordFormBase // src: PDB 1.10.155
 {

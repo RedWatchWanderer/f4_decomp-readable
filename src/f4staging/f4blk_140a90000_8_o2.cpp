@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140a90000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
@@ -448,7 +449,6 @@ public:
  TESBoundObject* pObject;BSTSmartPointer<Stack> spStackData;
 };
 class ContainerObject {public:unsigned int uiCount;TESBoundObject* pObject;};
-class BaseFormComponent {public:virtual ~BaseFormComponent();};
 class TESContainer:public BaseFormComponent {
 public:ContainerObject** pContainerObjectsA;unsigned int uiNumContainerObjects;
  template<class F>BSContainer::ForEachResult ForEachContainerObject(const F&);

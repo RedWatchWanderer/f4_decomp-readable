@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140550000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <string.h>
 
 // @f4 0x14055c0d0
@@ -19,15 +20,6 @@ public:
     // src: PC_PDB_2019 (bound name)
     BGSLocalizedString();
     void* pData;
-};
-// The base of the parts a form is built from.  src: PC_PDB_2019 (class name); virtual functions src: modding
-// community (CommonLibF4)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
 };
 // A model file name with its texture data.  src: PC_PDB_2019 (class name); layout src: reasoned
 class TESModel : public BaseFormComponent {

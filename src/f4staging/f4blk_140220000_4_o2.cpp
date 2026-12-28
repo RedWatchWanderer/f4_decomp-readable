@@ -793,11 +793,6 @@ struct TESFileContainer {
     TESFile** files;
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESForm : public BaseFormComponent {
 public:
     bool IsDeleted() const { return ((iFormFlags >> 5) & 1) != 0; }

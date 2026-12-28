@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140100000_2_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
@@ -35,12 +36,6 @@ public:
 
     NiPoint2(float fX, float fY) : x(fX), y(fY) {}
     NiPoint2 operator+(const NiPoint2& kPt) const { return NiPoint2(x + kPt.x, y + kPt.y); }
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
 };
 
 class TESForm : public BaseFormComponent

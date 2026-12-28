@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <string>
 
 // src: PC_PDB_2019 0x14128ef00
@@ -29,19 +30,6 @@ inline void __cdecl operator delete(void* apMemory)
 {
     MemoryManager::GetSingleton().Deallocate(apMemory, false);
 }
-
-// src: modding community (BaseFormComponent)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitializeData(void* apForm);
-    virtual void CopyComponent(BaseFormComponent* apComponent);
-    virtual void CopyComponent(BaseFormComponent* apComponent, void* apOwner);
-};
 
 // src: modding community (TESFullName)
 class TESFullName : public BaseFormComponent

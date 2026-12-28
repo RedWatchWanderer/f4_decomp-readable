@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140470000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
@@ -57,11 +58,6 @@ private:
 };
 
 extern "C" BSExtraData* FUN_1400436a0(ExtraDataList* list, unsigned char type);
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 class TESForm : public BaseFormComponent {
@@ -235,12 +231,6 @@ public:
     BSTArray<BSTEventSink<Event>*> PendingUnregisters;  // +30 guess
     BSSpinLock Lock;                                    // +48 guess
     bool bNotifying;                                    // +50 guess
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
 };
 
 class BSHandleRefObject : public NiRefObject

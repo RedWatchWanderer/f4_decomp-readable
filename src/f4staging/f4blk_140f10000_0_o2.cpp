@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f10000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -263,11 +264,6 @@ uint64_t FUN_140f10a20(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg
 
 // @f4 0x140f10a50
 namespace f4m_140f10a50 {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFileArray;
 class TESForm : public BaseFormComponent {
     const TESFileArray* sourceFiles;

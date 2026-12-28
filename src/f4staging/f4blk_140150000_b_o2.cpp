@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140150000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <string.h>
 #include <stdint.h>
@@ -8,7 +9,7 @@
 // @f4 0x14015b040
 namespace f4m_14015b040 {
 // src: FO4 RTTI identifies BaseFormComponent and TESImageSpaceModifiableForm.
-class BaseFormComponent{public:virtual ~BaseFormComponent();};class TESImageSpaceModifiableForm:public BaseFormComponent{public:void* imageSpace;void FUN_14015b040(BaseFormComponent*);};void TESImageSpaceModifiableForm::FUN_14015b040(BaseFormComponent* value){TESImageSpaceModifiableForm* other=dynamic_cast<TESImageSpaceModifiableForm*>(value);if(other)imageSpace=other->imageSpace;}
+class TESImageSpaceModifiableForm:public BaseFormComponent{public:void* imageSpace;void FUN_14015b040(BaseFormComponent*);};void TESImageSpaceModifiableForm::FUN_14015b040(BaseFormComponent* value){TESImageSpaceModifiableForm* other=dynamic_cast<TESImageSpaceModifiableForm*>(value);if(other)imageSpace=other->imageSpace;}
 }   // namespace f4m_14015b040
 
 // @f4 0x14015b090

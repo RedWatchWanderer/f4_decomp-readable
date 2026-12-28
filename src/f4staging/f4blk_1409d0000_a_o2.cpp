@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409d0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
@@ -797,18 +798,6 @@ public:
 
     const_iterator begin() const { return const_iterator(size == 0 ? 0 : (const T*)data); }
     const_iterator end() const { return const_iterator(size == 0 ? 0 : (const T*)data + size); }
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(class TESForm* apForm);
-    virtual void CopyComponent(BaseFormComponent* apComponent, class TESForm* apForm);
-    virtual void CopyComponent(BaseFormComponent* apComponent);
 };
 
 class IKeywordFormBase

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1406a0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -135,12 +136,6 @@ class TESFile;
 struct TESFileContainer
 {
     BSTArray<TESFile*>* array; // src: reasoned name for the source file array
-};
-
-class BaseFormComponent // src: RTTI
-{
-public:
-    virtual ~BaseFormComponent();
 };
 
 // src: modding community (record type IDs)

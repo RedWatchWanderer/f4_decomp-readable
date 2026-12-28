@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c70000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -485,11 +486,6 @@ void ReferenceEffect::Detach()
 
 // @f4 0x140c7c130
 namespace f4m_140c7c130 {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFileArray;
 class TESForm : public BaseFormComponent {
     const TESFileArray* sourceFiles;

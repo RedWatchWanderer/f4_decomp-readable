@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140bd0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -21,13 +22,6 @@ class IKeywordFormBase
 public:
     virtual ~IKeywordFormBase();
     virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const;
-};
-
-// Partial declarations. Field names below describe inferred roles.
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
 };
 
 class TESForm : public BaseFormComponent

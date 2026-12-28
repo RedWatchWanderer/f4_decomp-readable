@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ca0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -9,11 +10,6 @@
 
 // @f4 0x140ca2d00
 namespace f4m_140ca2d00 {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFileArray;
 class TESForm : public BaseFormComponent {
     const TESFileArray* sourceFiles;

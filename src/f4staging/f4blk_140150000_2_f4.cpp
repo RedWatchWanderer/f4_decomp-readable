@@ -10,13 +10,6 @@
 namespace f4m_140152150 {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-class BaseFormComponent
-{
-public:
-    virtual void unknown000();
-    virtual unsigned int unknown008() const;
-};
-
 class TESForm : public BaseFormComponent
 {
 public:

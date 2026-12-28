@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140400000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -102,7 +103,6 @@ public:
     static void AddObject(bhkNPCollisionObject* object, bhkWorldNS::ObjectRecData& data);
 };
 
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 enum ENUM_FORM_ID { kLIGH = 0x22 };
 

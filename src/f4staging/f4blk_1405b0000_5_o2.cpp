@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1405b0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 
@@ -582,17 +583,6 @@ class BGSTextureSet;
 class TESForm;
 enum SEX : int;
 enum BIPED_OBJECT : int;
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(TESForm* owner);
-    virtual void UnknownComponentOperation();
-    virtual void CopyComponent(BaseFormComponent* source);
-};
 
 class BGSBipedObjectForm : public BaseFormComponent {
 public:

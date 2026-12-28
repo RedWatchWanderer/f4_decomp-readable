@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140150000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <stdint.h>
 #include <stddef.h>
 
@@ -757,19 +758,6 @@ namespace f4m_14015ac60 {
 // Private stand-ins until include/ has the types.
 
 class TESForm;
-
-// src: CommonLibF4 FormComponents.h (BaseFormComponent slots 00-06)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                                                  // 00
-    virtual uint32_t GetFormComponentType() const;                                 // 01
-    virtual void InitializeDataComponent() = 0;                                    // 02
-    virtual void ClearDataComponent() = 0;                                         // 03
-    virtual void InitComponent();                                                  // 04
-    virtual void CopyComponent(BaseFormComponent* copy);                           // 06
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);           // 05
-};
 
 // src: RTTI (TESHealthForm), health after CommonLibF4 FormComponents.h
 class TESHealthForm : public BaseFormComponent

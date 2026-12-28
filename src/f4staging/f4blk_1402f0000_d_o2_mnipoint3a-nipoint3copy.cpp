@@ -3,6 +3,7 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSSimpleList.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
@@ -29,7 +30,6 @@ public:
     NiPoint3A operator-(NiPoint3A pt) const { return NiPoint3A(_mm_sub_ps(*this, pt)); }
     unsigned char pad_000c[0x4];
 };
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESForm : public BaseFormComponent { public: uint8_t formFields[0x18]; };
 class TESBoundObject;
 class TESObjectCELL;

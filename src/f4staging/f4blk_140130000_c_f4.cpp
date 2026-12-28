@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140130000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <intrin.h>
 #include <new>
 
@@ -372,11 +373,6 @@ struct DestructibleObjectData {
     uint8_t ucNumStages;
     uint8_t pad05[3];
     DestructionStageData** ppStages;
-};
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
 };
 
 class BGSDestructibleObjectForm : public BaseFormComponent {

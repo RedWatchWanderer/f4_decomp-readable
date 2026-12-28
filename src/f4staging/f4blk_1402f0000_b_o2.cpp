@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1402f0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "TESForm.h"
 #include <stdint.h>
 
@@ -1430,13 +1431,6 @@ unsigned int FUN_1402fbe50(const unsigned int* value)
 
 // @f4 0x1402fbf80
 namespace f4m_1402fbf80 {
-// src: reasoned name for the form component base and form identifier
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESForm : public BaseFormComponent
 {
 public:

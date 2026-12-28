@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1404e0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSSimpleList.h"
 #include <string.h>
 #include <ctype.h>
@@ -742,18 +743,6 @@ namespace f4m_1404e7e00 {
 class TESForm;
 class TESObjectREFR;
 class TESFile;
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent* copy);
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);
-};
 
 class TESForm : public BaseFormComponent
 {

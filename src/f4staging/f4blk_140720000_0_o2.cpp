@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140720000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 
@@ -78,12 +79,6 @@ namespace f4m_1407203c0 {
 class TESFile;
 class TESCustomPackageData;
 class IProcedureTreeVisitor;
-
-// src: PC_PDB_2019 (layout); virtual functions: modding community
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: PC_PDB_2019
 class TESForm : public BaseFormComponent {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1402c0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "TESForm.h"
@@ -1026,11 +1027,6 @@ extern "C" void FUN_141b0f450(void* a, void* b);
 extern "C" void FUN_141b0f2e0(void* a, void* b, void* c);
 extern "C" int DAT_1438cce00;
 extern "C" char DAT_1438cc980[];
-
-struct BaseFormComponent {
-    BaseFormComponent() {}
-    virtual void f();
-};
 
 void* FUN_1402cdeb0(void* p, int flags) {
     FUN_140049940((char*)p + 0x88);

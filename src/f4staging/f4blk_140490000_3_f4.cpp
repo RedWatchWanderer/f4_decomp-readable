@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140490000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "MemoryManager.h"
 #include "Setting.h"
 #include "BSSpinLock.h"
@@ -74,12 +75,6 @@ BGSTerrainManager* TESWorldSpace::GetTerrainManager(bool abAllowCreate)
 namespace f4m_1404937f0 {
 // src: PC_PDB_2019 0x1404937f0
 // Shared/TESForms/World/TESWorldSpace.cpp
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class BSFixedString
 {

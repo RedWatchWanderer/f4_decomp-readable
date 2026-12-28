@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1402c0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <new>
@@ -551,7 +552,6 @@ public:
     virtual bool DoResolve(Resolution&, float, ExtraResolutionData*) const;
 };
 
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; }; // inferred member name
 class TESForm : public BaseFormComponent {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140df0000_7_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <math.h>
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -470,12 +471,6 @@ public:
     ActorValueInfo* pRAD_HEALTH_MAX;
     ActorValueInfo* pRADS;
     ActorValueInfo* pFATIGUE_AP_MAX;
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
 };
 
 class TESFile;

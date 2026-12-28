@@ -9,10 +9,6 @@
 namespace f4m_1402fa050 {
 struct BSResource_ID;
 
-struct BaseFormComponent {
-    void *__vftable;
-};
-
 struct TESModel {
     void *__vftable;
     BSFixedString cModel;           // +0x08

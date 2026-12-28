@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fa0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "TESForm.h"
@@ -1171,13 +1172,6 @@ namespace f4m_140fa2db0 {
 
 void FUN_141b10fd0(BSTArrayHeapAllocator* allocator) throw();   // BSTArrayHeapAllocator::BSTArrayHeapAllocator
 void FUN_141b10d00(BSTArrayBase* base) throw();                 // BSTArrayBase::BSTArrayBase
-
-// src: RTTI (base classes and their subobject offsets in TESObjectREFR)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {

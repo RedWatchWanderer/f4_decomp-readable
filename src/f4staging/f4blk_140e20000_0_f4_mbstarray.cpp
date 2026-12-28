@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
@@ -189,19 +190,6 @@ public:
     const BGSEquipSlot* pEquipSlot;
     BGSEquipIndex equipIndex;
     NiPointer<EquippedItemData> spData;
-};
-
-// Placeholder slots 0x00-0x28 only put the named virtuals at their real offsets.
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual void UnknownVirtual08();
-    virtual void UnknownVirtual10();
-    virtual void UnknownVirtual18();
-    virtual void UnknownVirtual20();
-    virtual void UnknownVirtual28();
-    virtual void CopyComponent(BaseFormComponent* apComponent);
 };
 
 class BGSEquipType : public BaseFormComponent

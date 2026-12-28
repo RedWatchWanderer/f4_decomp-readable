@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1413e0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <utility>
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -1468,13 +1469,6 @@ public:
     virtual void Unk188();
     // src: PC_PDB_2019 (TESForm::IsReference, vtable slot 0x190)
     virtual const TESObjectREFR* IsReference() const;
-};
-
-// src: PC_PDB_2019 (BGSKeywordForm)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
 };
 
 // src: PC_PDB_2019 (BGSKeywordForm)

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140140000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
@@ -714,19 +715,6 @@ namespace f4m_14014c9a0 {
 
 class TESForm;
 
-// src: CommonLibF4 FormComponents.h (BaseFormComponent slots 00-06)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                                                  // 00
-    virtual uint32_t GetFormComponentType() const;                                 // 01
-    virtual void InitializeDataComponent() = 0;                                    // 02
-    virtual void ClearDataComponent() = 0;                                         // 03
-    virtual void InitComponent();                                                  // 04
-    virtual void CopyComponent(BaseFormComponent* copy);                           // 06
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);           // 05
-};
-
 // src: CommonLibF4 FormComponents.h (AIDATA_GAME is 0x10 bytes of bit-fields and values)
 struct AIDATA_GAME
 {
@@ -782,13 +770,6 @@ public:
     void FUN_140725a00();
 
     unsigned char unknown000[0x10];
-};
-
-// src: RTTI (BaseFormComponent)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
 };
 
 // src: RTTI (TESAIForm), members after CommonLibF4 FormComponents.h
@@ -990,13 +971,6 @@ public:
 
 extern Setting* DAT_1436d65f0[5];
 
-// src: RTTI (BaseFormComponent)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 // src: RTTI (TESAIForm; BaseFormComponent first)
 class TESAIForm : public BaseFormComponent
 {
@@ -1138,12 +1112,6 @@ struct AIDATA {
     uint32_t aggression : 2;
     uint32_t confidence : 3;
     uint32_t energyLevel : 8;
-};
-
-// src: RTTI
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
 };
 
 // src: RTTI

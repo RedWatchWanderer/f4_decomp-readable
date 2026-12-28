@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141400000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <stdint.h>
 
 // @f4 0x141405240
@@ -241,19 +242,6 @@ namespace f4m_141405ab0 {
 // <lambda_f0f57a000f897cf3460a25989eb48a00>::operator()  src: PDB 1.10.155
 // Collector body of the reference-binding pass: appends every bound object whose form
 // the pass visits to the caller's array, and always continues the walk.
-
-// Element vtable slots of the form hierarchy up to IsBoundObject (slot 0x2E, first at the
-// base component's destructor).  src: PDB 1.10.155
-class BaseFormComponent {
-public:
-    virtual void Destroy(bool a_delete);      // 00
-    virtual uint32_t GetFormComponentType();  // 01
-    virtual void InitializeDataComponent();   // 02
-    virtual void ClearDataComponent();        // 03
-    virtual void InitComponent();             // 04
-    virtual void CopyComponent();             // 05
-    virtual void CopyComponentTo();           // 06
-};
 
 class TESForm : public BaseFormComponent {
 public:

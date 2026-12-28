@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140720000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "MemoryManager.h"
 #include <stdint.h>
 
@@ -202,18 +203,6 @@ enum CONDITION_PARAM_TYPE {
 
 class TESFile;
 
-// src: PC_PDB_2019 (layout); virtual functions: modding community
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-};
-
 class TESForm : public BaseFormComponent {
 public:
     virtual void vf07();
@@ -395,18 +384,6 @@ enum CONDITION_PARAM_TYPE {
 };
 
 class TESFile;
-
-// src: PC_PDB_2019 (layout); virtual functions: modding community
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-};
 
 class TESForm : public BaseFormComponent {
 public:

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1404b0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "NiPoint3.h"
 
 // @f4 0x1404b23c0
@@ -109,16 +110,6 @@ public:
     ~BSFixedString();
 
     const char* pData;   // 00
-};
-
-// src: PC_PDB_2019 (BaseFormComponent: slot 3 is ClearDataComponent)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual void VirtualSlot01();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
 };
 
 // src: PC_PDB_2019 (TESModel)

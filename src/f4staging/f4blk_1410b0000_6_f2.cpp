@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1410b0000_6_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <math.h>
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -31,12 +32,6 @@ class BSHandleRefObject : public NiRefObject
 
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {

@@ -1,6 +1,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 
@@ -265,13 +266,6 @@ public:
     unsigned short sInGameFormFlags;      // 0x18
     unsigned char cFormType;              // 0x1a
     uint8_t unknown01B[0x5];
-};
-
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x8); a private stand-in until include/ has it
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
 };
 
 // src: PDB 1.10.155 (base and the member; the size, 0x28)
