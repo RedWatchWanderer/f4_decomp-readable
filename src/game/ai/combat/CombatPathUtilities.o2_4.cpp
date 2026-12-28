@@ -555,14 +555,22 @@ struct Object
 
 unsigned int CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
 
-unsigned int CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(Object* apThis, unsigned int auiArg1)
+#if defined(__clang__) && defined(_WIN32)
+// The result is a pointer. Visual C++ leaves all of it in rax; Clang cuts it to the declared type.
+typedef unsigned __int64 Result;
+Result CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(Object* apThis, unsigned int auiArg1)
+    __asm__("?CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow@ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow@@YAIPEAUObject@1@I@Z");
+#else
+typedef unsigned int Result;
+#endif
+Result CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(Object* apThis, unsigned int auiArg1)
 {
 	unsigned int r0 = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
 	if ((unsigned int)r0 == (unsigned int)auiArg1)
 	{
 	if (apThis)
 	{
-	return (unsigned int)&apThis->k118;
+	return (Result)&apThis->k118;
 	}
 	}
 	return 0;
@@ -991,14 +999,22 @@ struct Object
 
 unsigned int CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
 
-unsigned int CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(Object* apThis, unsigned int auiArg1)
+#if defined(__clang__) && defined(_WIN32)
+// The result is a pointer. Visual C++ leaves all of it in rax; Clang cuts it to the declared type.
+typedef unsigned __int64 Result;
+Result CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(Object* apThis, unsigned int auiArg1)
+    __asm__("?CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow@ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow@@YAIPEAUObject@1@I@Z");
+#else
+typedef unsigned int Result;
+#endif
+Result CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(Object* apThis, unsigned int auiArg1)
 {
 	unsigned int r0 = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
 	if ((unsigned int)r0 == (unsigned int)auiArg1)
 	{
 	if (apThis)
 	{
-	return (unsigned int)&apThis->ke0;
+	return (Result)&apThis->ke0;
 	}
 	}
 	return 0;
@@ -1453,14 +1469,22 @@ struct Object
 
 unsigned int CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
 
-unsigned int CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(Object* apThis, unsigned int auiArg1)
+#if defined(__clang__) && defined(_WIN32)
+// The result is a pointer. Visual C++ leaves all of it in rax; Clang cuts it to the declared type.
+typedef unsigned __int64 Result;
+Result CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(Object* apThis, unsigned int auiArg1)
+    __asm__("?CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow@ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow@@YAIPEAUObject@1@I@Z");
+#else
+typedef unsigned int Result;
+#endif
+Result CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(Object* apThis, unsigned int auiArg1)
 {
 	unsigned int r0 = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
 	if ((unsigned int)r0 == (unsigned int)auiArg1)
 	{
 	if (apThis)
 	{
-	return (unsigned int)&apThis->kc0;
+	return (Result)&apThis->kc0;
 	}
 	}
 	return 0;

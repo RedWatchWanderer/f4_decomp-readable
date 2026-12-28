@@ -28,6 +28,9 @@ CLANG = shutil.which('clang-cl') or shutil.which('clang') or 'C:/Program Files/L
 # What the original compiler left alone and Clang would use to drop code: signed overflow, checks of a pointer already used, functions without a return, types read as others;
 # and a placement new into a null pointer, which the original compiler skips
 SAFE = ['-fwrapv', '-fno-delete-null-pointer-checks', '-fno-strict-return', '-fno-strict-aliasing', '-fno-finite-loops', '-fcheck-new']
+# Stand-ins for a class (an array, or a class without its SIMD members) lie on 16 in the original's stack often enough that what they are passed to uses aligned moves. Clang puts them
+# at the alignment of their type. So every array and class on the stack gets 16, which costs a few bytes: the stack itself is aligned to that.
+LOCAL = re.compile(r'(?m)^(  %.* = alloca (?:\[|%|\{|<\{).*, align )[1248]\b')
 ARRAY = re.compile(r'\b(?:extern|static)\b[^;(){}=]*\[[^;(){}=]*\]\s*(?=;)')
 LINE = re.compile(r'(?m)^[ \t]*#[ \t]*line\b')
 CLASH = re.compile(r"(?:conflicting types for|(?:re)?declaration of|redefinition of|functions that differ only in their return type cannot be overloaded) ?'(\w+)'")   # part() did not see it: the other one is in a header, or data
@@ -439,18 +442,18 @@ def main():
                         else: c = [a.clang, '--driver-mode=cl', '--target=x86_64-pc-windows-msvc', '/c', '/nologo', *['/clang:' + x for x in SAFE], '-msse4.1', '-mpopcnt', '-Xclang', '-fno-access-control', '-fmsc-version=1700', '-Wno-everything', '-ferror-limit=0', '/Gy', '/FI' + str(ROOT / 'clang/windows/first.h'), *u['flags'], *common, *['/I' + str(x) for x in inc_dirs], '/Fo' + str(o), '--', str(f)]
                         # Fallout's small-block allocator can return 8-byte-aligned
                         # storage for ordinary new (e.g. a 24-byte BSTArray).
-                        if a.target == 'windows': c.insert(2, '/clang:-fnew-alignment=8')
+                        ll = d / 'u.ll'
+                        if not native: c.insert(2, '/clang:-fnew-alignment=8'); c[c.index('/Fo' + str(o))] = '/Fo' + str(ll); c[-2:-2] = ['-Xclang', '-emit-llvm', '-Xclang', '-disable-llvm-passes', '/clang:-fno-discard-value-names']
                         try: r = subprocess.run(c, env=env, capture_output=True, text=True, errors='replace', timeout=300, cwd=d)
                         except subprocess.TimeoutExpired: lost.update({i: 'timeout' for i in group if i not in lost}); break
                         if not r.returncode and not real: real = True; continue   # #line moves the errors, so it goes back in only when there are none
-                        if not r.returncode and u['source'] in facts:   # calls without their arguments: mended in the intermediate code
-                            w = [x for x in c if not x.startswith('/Fo')]; k = w.index('--'); said = set(); ll = d / 'u.ll'
-                            r = subprocess.run(w[:k] + ['-Xclang', '-emit-llvm', '-Xclang', '-disable-llvm-passes', '/clang:-fno-discard-value-names', '/Fo' + str(ll)] + w[k:], env=env, capture_output=True, text=True, errors='replace', cwd=d)
-                            if not r.returncode:
-                                ll.write_bytes(calls.fix(ll.read_bytes().decode('latin-1'), u, facts[u['source']], lambda *x: said.add(x)).encode('latin-1')); told.setdefault(u['source'], set()).update(said)
-                                r = subprocess.run([a.clang, '--driver-mode=cl', '--target=x86_64-pc-windows-msvc', '/c', '/nologo', '-Wno-everything', '/Gy', *[x for x in u['flags'] if x[:2] in ('/O', '/f')], '/Fo' + str(o), '--', str(ll)], env=env, capture_output=True, text=True, errors='replace', cwd=d)
+                        if not r.returncode and not native:   # the intermediate code: calls without their arguments are mended there
+                            code = ll.read_bytes().decode('latin-1'); mend_calls = u['source'] in facts
+                            if mend_calls: said = set(); code = calls.fix(code, u, facts[u['source']], lambda *x: said.add(x)); told.setdefault(u['source'], set()).update(said)
+                            ll.write_bytes(LOCAL.sub(r'\g<1>16', code).encode('latin-1'))
+                            r = subprocess.run([a.clang, '--driver-mode=cl', '--target=x86_64-pc-windows-msvc', '/c', '/nologo', '-Wno-everything', '/Gy', *[x for x in u['flags'] if x[:2] in ('/O', '/f')], '/Fo' + str(o), '--', str(ll)], env=env, capture_output=True, text=True, errors='replace', cwd=d)
                             if r.returncode:
-                                x = re.search(r'error: ([^\n]*)', r.stderr + r.stdout); lost.update({i: 'calls.py: ' + (x.group(1)[:180] if x else 'failed') for i in group if i not in lost}); header = True; break
+                                x = re.search(r'error: ([^\n]*)', r.stderr + r.stdout); lost.update({i: ('calls.py: ' if mend_calls else 'intermediate code: ') + (x.group(1)[:180] if x else 'failed') for i in group if i not in lost}); header = True; break
                         if not r.returncode:
                             if a.out: q = Path(a.out) / (u['source'].replace('/', '__') + ('.%d' % turn if turn else '') + '.obj'); q.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(o, q)
                             break

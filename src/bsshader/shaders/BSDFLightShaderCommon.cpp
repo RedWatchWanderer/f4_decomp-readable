@@ -127,38 +127,46 @@ extern unsigned char str_GoboSampler[];
 extern unsigned char str_HDRLuminance[];
 extern unsigned char str_Add_your_constant_to_BSDFLightShaderSamp[];
 
-uint32_t BSDFLightShaderSamplers_GetString(uint64_t arg1)
+#if defined(__clang__) && defined(_WIN32)
+// The result is a pointer. Visual C++ leaves all of it in rax; Clang cuts it to the declared type.
+typedef unsigned __int64 Result;
+Result BSDFLightShaderSamplers_GetString(uint64_t arg1)
+    __asm__("?BSDFLightShaderSamplers_GetString@ns_BSDFLightShaderSamplers_GetString@@YAI_K@Z");
+#else
+typedef unsigned int Result;
+#endif
+Result BSDFLightShaderSamplers_GetString(uint64_t arg1)
 {
     switch (static_cast<uint32_t>(arg1)) {
     case 0: {
-        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_DiffuseAlbedoSpecPowSampler));
+        return static_cast<Result>(reinterpret_cast<uintptr_t>(str_DiffuseAlbedoSpecPowSampler));
     }
     case 1: {
-        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_NormalSampler));
+        return static_cast<Result>(reinterpret_cast<uintptr_t>(str_NormalSampler));
     }
     case 2: {
-        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_AmbientMatIDSampler));
+        return static_cast<Result>(reinterpret_cast<uintptr_t>(str_AmbientMatIDSampler));
     }
     case 3: {
-        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_DepthSampler));
+        return static_cast<Result>(reinterpret_cast<uintptr_t>(str_DepthSampler));
     }
     case 4: {
-        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_ShadowMapSampler));
+        return static_cast<Result>(reinterpret_cast<uintptr_t>(str_ShadowMapSampler));
     }
     case 5: {
-        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_ShadowMapCompSampler));
+        return static_cast<Result>(reinterpret_cast<uintptr_t>(str_ShadowMapCompSampler));
     }
     case 6: {
-        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_AOSampler));
+        return static_cast<Result>(reinterpret_cast<uintptr_t>(str_AOSampler));
     }
     case 7: {
-        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_GoboSampler));
+        return static_cast<Result>(reinterpret_cast<uintptr_t>(str_GoboSampler));
     }
     case 8: {
-        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_HDRLuminance));
+        return static_cast<Result>(reinterpret_cast<uintptr_t>(str_HDRLuminance));
     }
     default: {
-        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_Add_your_constant_to_BSDFLightShaderSamp));
+        return static_cast<Result>(reinterpret_cast<uintptr_t>(str_Add_your_constant_to_BSDFLightShaderSamp));
     }
     }
 }
