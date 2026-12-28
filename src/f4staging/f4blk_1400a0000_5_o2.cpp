@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400a0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include <cstdint>
 
@@ -1069,15 +1070,6 @@ public:
 };
 
 // src: PC_PDB_2019 0x1400a5ef0
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
-    unsigned int type;
-};
-
 class BGSObjectInstanceExtra : public BSExtraData
 {
 public:

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403a0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -321,15 +322,6 @@ public:
     virtual void UnknownVirtual0B7();
     virtual void UnknownVirtual0B8();
     virtual void UpdateCellState();
-};
-
-// src: RTTI for the base and reasoned name for the count-bearing extra data
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
-    uint64_t unknown10;
 };
 
 struct CellLoadExtra : BSExtraData {

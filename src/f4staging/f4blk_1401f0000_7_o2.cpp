@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401f0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
@@ -53,13 +54,6 @@ public:
     iterator end() { return iterator(!size ? 0 : (T*)this->data + size); }
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned char type;
-};
-
 namespace Workshop {
 class ExtraData : public BSExtraData {
 public:
@@ -108,13 +102,6 @@ public:
     };
     iterator begin() { return iterator(!size ? 0 : (T*)this->data); }
     iterator end() { return iterator(!size ? 0 : (T*)this->data + size); }
-};
-
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned char type;
 };
 
 namespace Workshop {
@@ -479,19 +466,6 @@ class TESObjectREFR;
 class Actor;
 
 class BGSSaveFormBuffer;
-
-// src: PDB 1.10.155 (class and members)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    virtual bool CompareImpl(const BSExtraData& arOther) const;
-    virtual bool CompareForUI(const BSExtraData* apOther) const;
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 class BGSSaveLoadBuffer
 {

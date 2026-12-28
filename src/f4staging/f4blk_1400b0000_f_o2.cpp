@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400b0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 
 // @f4 0x1400bf0a0
@@ -196,16 +197,6 @@ struct SpectatorOverrideMap {
 };
 
 extern SpectatorOverrideMap DAT_1437142b0;
-
-class BSExtraData {
-public:
-    void* vtable;
-    BSExtraData* next;
-    uint8_t type;
-    uint8_t unk11;
-    uint16_t unk12;
-    uint32_t unk14;
-};
 
 class ExtraAliasInstanceArray : public BSExtraData {
 public:

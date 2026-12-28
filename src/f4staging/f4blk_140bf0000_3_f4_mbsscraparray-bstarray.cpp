@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
@@ -805,15 +806,6 @@ struct PowerConnection
 {
     unsigned int uiWireID;
     unsigned int uiType;
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;    // 0x08
-    uint64_t uiType;       // 0x10
 };
 
 class ExtraPowerLinks : public BSExtraData
