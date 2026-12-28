@@ -32,6 +32,8 @@ The output does **not** have to match the original bytes here. Behaviour has to 
   in it gets its first member at 16 from Clang (and from Visual C++ 2013), but at 8 from 2012. `build.py` moves the table pointer of these classes into a base class in its
   temporary copy, which puts the members back. `clang/layouts.py check` compares every class of the listed files with `cl.exe`'s own layout (`--all`: of all files), and
   `find` and `merge` write the list anew, which is needed when such a class is added. Do not correct the padding of such a class by hand under `#ifdef __clang__`.
+- `clang/wide.json` lists functions that are reached through tables, return a bool, char or short by their declaration and fill the whole of eax in the game. Some callers read all
+  of it. `build.py` makes these functions return all of it. `clang/wide.py <Fallout4.exe>` writes the list; it needs Capstone.
 - `clang/link_check.py FOLDER` reads the objects written with `--out FOLDER` and says what each name they need leads to.
 - The rest is `main`. Read `README.md` first ("Names and files", "What you need").
 

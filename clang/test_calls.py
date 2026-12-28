@@ -21,6 +21,16 @@ class ArgumentRepair(unittest.TestCase):
                 self.assertIn(f"call void @test_type(ptr %vm, {kind} %value)",
                               calls.fix(ir, unit, facts))
 
+    def test_narrow_result_fills_the_register(self):
+        unit = {"functions": [{"address": "1", "symbol": "own"}], "symbols": {}}
+        ir = """define zeroext i1 @own(ptr %p) {
+  %value = icmp eq ptr %p, null
+  ret i1 %value
+}"""
+        fixed = calls.fix(ir, unit, {"needs": {}, "calls": {}, "results": {"1": ["ret", 4, None]}})
+        self.assertRegex(fixed, r"define i64 @own")
+        self.assertRegex(fixed, r"zext i1 %value to i64\n  ret i64")
+
 
 if __name__ == "__main__":
     unittest.main()
