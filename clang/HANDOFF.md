@@ -28,6 +28,10 @@ The output does **not** have to match the original bytes here. Behaviour has to 
   `--list FILE` and `--again REPORT` compile only some files. A function that fails with the rest of its file is tried again alone and gets an object of its own (`name.N.obj`).
   With `--target linux` it compiles for native Linux (`x86_64-linux-gnu`) instead.
 - `clang/linux/` holds what the native target needs in place of Visual C++'s headers. Its functions are declarations: nothing implements them yet.
+- `clang/layouts.json` lists the classes that Clang lays out differently from Visual C++ 2012, by file. A class with a table pointer of its own and something aligned to 16
+  in it gets its first member at 16 from Clang (and from Visual C++ 2013), but at 8 from 2012. `build.py` moves the table pointer of these classes into a base class in its
+  temporary copy, which puts the members back. `clang/layouts.py check` compares every class of the listed files with `cl.exe`'s own layout (`--all`: of all files), and
+  `find` and `merge` write the list anew, which is needed when such a class is added. Do not correct the padding of such a class by hand under `#ifdef __clang__`.
 - `clang/link_check.py FOLDER` reads the objects written with `--out FOLDER` and says what each name they need leads to.
 - The rest is `main`. Read `README.md` first ("Names and files", "What you need").
 

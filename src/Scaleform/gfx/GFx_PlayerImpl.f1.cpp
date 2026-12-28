@@ -2006,7 +2006,7 @@ class MovieImpl : public Movie {
   } ScreenToWorld;
 
 public:
-  virtual bool HitTest(float, float, HitTestType, unsigned);
+  virtual bool HitTest(float, float, Movie::HitTestType, unsigned);
 };
 // src: PC_PDB_2019 0x1421029d0
 bool MovieImpl::HitTest(float x, float y, HitTestType testCond,

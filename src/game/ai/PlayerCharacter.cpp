@@ -10151,11 +10151,7 @@ public:
   virtual const void *GetRTTI() const;
   virtual void *IsFadeNode();
   virtual NiNode *IsNode();
-#if defined(__clang__) && defined(_WIN32)
-  char objectData[0x28 - 16];
-#else
   char objectData[0x28 - 8];
-#endif
   NiNode *m_pkParent;
   NiTransform m_kLocal;
   void SetLocalTransform(const NiTransform &transform) {
@@ -25672,12 +25668,7 @@ public:
     virtual void unknown620();
     virtual void unknown628();
 
-#if defined(__clang__) && defined(_WIN32)
-    // Clang rounds the vfptr prefix up to 16 bytes for this aligned class.
-    uint8_t referencePadding[0xB0];
-#else
     uint8_t unknown008[0xB8];
-#endif
     OBJ_REFR data;  // C0
     uint8_t unknown0F0[0x20];
 };

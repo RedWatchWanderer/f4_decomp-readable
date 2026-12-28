@@ -751,9 +751,7 @@ class bhkCharacterController
                                              bool abAbove, unsigned int auiShapeKey);
 
   public:
-#if !defined(__clang__) || !defined(_WIN32)
     hkUint64 unk008;
-#endif
     hkUint64 unk010;
     hkUint64 unk018;
     hkUint64 unk020;

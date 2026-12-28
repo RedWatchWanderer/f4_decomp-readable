@@ -6164,9 +6164,7 @@ class hclBuffer
 {
 public:
     virtual void v0();
-#if !defined(__clang__) || !defined(_WIN32)
     uint8_t pad08[8];
-#endif
     __m128* ptr10;           // 0x10
     uint8_t pad18[0x20];
     __m128* ptr38;           // 0x38

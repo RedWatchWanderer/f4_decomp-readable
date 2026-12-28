@@ -1304,12 +1304,7 @@ public:
     void SetPosition(hkVector4f const& pos, bool clear, bool teleport);
     void SetBSReference(unsigned int id, void* ref);
 
-#if defined(__clang__) && defined(_WIN32)
-    // Account for Clang's 16-byte vfptr area in this SIMD-aligned base.
-    unsigned char pad0[0x158 - 0x10];
-#else
     unsigned char pad0[0x158 - 8];
-#endif
     float m_f158;
     float m_f15c;
     unsigned char pad1[0x1d0 - 0x160];

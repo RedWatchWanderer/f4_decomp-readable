@@ -116,12 +116,7 @@ public:
     VSLOT(65)
     virtual const hkTransformf& GetTransform() const;     // slot 66 (+0x210)
 
-#if defined(__clang__) && defined(_WIN32)
-    // Clang's MS layout reserves 16 bytes before the first data member.
-    hkUint8 pad010[0x1a0 - 0x10];
-#else
     hkUint8 pad008[0x1a0 - 0x8];
-#endif
     hkVector4f kCenterOffset;                    // 1A0
     hkUint8 pad1b0[0x460 - 0x1b0];
     bhkCharacterRigidBody CharRigidBody;         // 460

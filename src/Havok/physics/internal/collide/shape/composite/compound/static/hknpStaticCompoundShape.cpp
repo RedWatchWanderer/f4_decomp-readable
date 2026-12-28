@@ -52434,9 +52434,7 @@ public:
     virtual void v2() = 0;                     // slot 2
     virtual void addHit(hknpCollisionResult const& hit) = 0;  // slot 3
 
-#if !defined(__clang__) || !defined(_WIN32)
     void* m_field8;                            // 0x08..0x10
-#endif
     hkVector4f m_field10;                      // 0x10..0x20
 };
 #if defined(__clang__) && defined(_WIN32)

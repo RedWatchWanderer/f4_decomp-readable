@@ -175,12 +175,7 @@ public:
 
     bool CalculatePitchAndRoll();
 
-#if defined(__clang__) && defined(_WIN32)
-    // Clang starts the first field at 0x10 in this SIMD-aligned class.
-    hkUint8 m_unk10[0x20];
-#else
     hkUint8 m_unk08[0x28];
-#endif
     BSTEventSource<bhkCharacterMoveFinishEvent> kMoveFinishEventSource;   // 30  src: reasoned
     hkUint8 m_unk88[0x108];
     hkVector4f kVelocityMod;                                             // 190 src: reasoned

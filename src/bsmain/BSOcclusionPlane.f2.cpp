@@ -25,11 +25,9 @@ class BSOcclusionShape {
 public:
   virtual ~BSOcclusionShape() throw();
   static bool TestQuadVisible(const NiFrustumPlanes &aViewPlanes, NiPoint3 *apQuadPoints, bool *apEdgeDisabled) throw();
-#if !defined(__clang__) || !defined(_WIN32)
   // The unused count and padding occupy Clang's aligned vfptr prefix.
   unsigned int m_uiRefCount;
   unsigned int pad_000c;
-#endif
   NiPoint3 kCenter;
   float kCenterW;
   NiMatrix3 kRotation;

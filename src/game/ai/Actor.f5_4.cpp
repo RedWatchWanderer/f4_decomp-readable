@@ -433,10 +433,8 @@ public:
 
     float GetRelevantWaterHeight() const;
 
-#ifndef __clang__
     // Clang reserves the whole first 16-byte slot for the vfptr.
     uint64_t unk008;
-#endif
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;

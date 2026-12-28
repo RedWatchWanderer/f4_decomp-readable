@@ -106,9 +106,7 @@ class NiAVObject {
 
     // On Windows Clang reserves the first 16 bytes before these fields.
     // The unused reference count already fits in that prefix.
-#if !defined(__clang__) || !defined(_WIN32)
     unsigned uiRefCount;
-#endif
     BSFixedString name;
     void *pad18[3];
     NiTransform local;

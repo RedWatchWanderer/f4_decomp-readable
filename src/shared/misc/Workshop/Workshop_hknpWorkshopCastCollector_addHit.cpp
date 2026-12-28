@@ -73,12 +73,7 @@ public:
   virtual ~hknpClosestHitCollector();
   virtual void reset();
   virtual void addHit(const hknpCollisionResult &);
-#if defined(__clang__) && defined(_WIN32)
-  // Clang rounds the vfptr prefix up to 16 bytes for this aligned class.
-  char collectorState[0x10];
-#else
   char collectorState[0x18];
-#endif
   hknpCollisionResult m_hit;
   hkBool m_hasHit;
 };

@@ -254,12 +254,7 @@ public:
   virtual const NiNode *IsNode() const;
   virtual void *IsSwitchNode();
   virtual BSFadeNode *IsFadeNode();
-#ifdef __clang__
-  // The implicit vfptr occupies the first aligned slot here.
-  char pad10[0x20];
-#else
   char pad8[0x28];
-#endif
   NiTransform local;
   char pad70[0x108 - 0x70];
   unsigned long long flags;

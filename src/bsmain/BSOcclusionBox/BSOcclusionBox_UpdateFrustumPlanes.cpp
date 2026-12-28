@@ -109,9 +109,7 @@ class BSMultiBoundShape;
 class BSOcclusionShape {
 public:
   virtual ~BSOcclusionShape();
-#if !defined(__clang__) || !defined(_WIN32)
   unsigned int m_uiRefCount;
-#endif
   NiPoint3A kCenter;
   NiMatrix3 kRotation;
   int kCullResult;

@@ -84,6 +84,55 @@ def adapt(t):
     return re.sub(r'~\(-1 << \(([^()]+)\)\)', r'((1 << (\1)) - 1)', t)
 
 
+TEMPLATE = re.compile(r'<[^<>]*>')
+HIDE = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', re.S)
+ATTR = r'(?:(?:__declspec\s*\((?:[^()]|\([^()]*\))*\)|alignas\s*\([^()]*\)|__attribute__\s*\(\((?:[^()]|\([^()]*\))*\)\))\s*)*'
+
+
+def closing(t, i):
+    """Where the brace that opens before i closes; t is without comments and strings."""
+    depth = 1
+    for m in re.compile(r'[{}]').finditer(t, i):
+        depth += 1 if m.group() == '{' else -1
+        if not depth: return m.start()
+    return len(t)
+
+
+def based(text, names):
+    """Puts the table pointer of these classes into a base class of their own (layouts.py says why). The base declares the class's first virtual function, so the
+    order of the table stays as it is. A class that is not in the text is passed over."""
+    for name in names:
+        t = HIDE.sub(lambda m: re.sub(r'[^\n]', ' ', m.group()), text); *outer, own = name.split('::'); spans = [(0, len(t))]
+        for x in outer:
+            spans = [(m.end(), closing(t, m.end())) for a, b in spans for m in re.compile(r'\b(?:namespace\s+%s|(?:class|struct)\s+%s%s\b[^;{}()]*?)\s*\{' % (x, ATTR, x)).finditer(t, a, b)]
+        find = re.compile(r'(?:\btemplate\s*<([^{};]*?)>\s*)?\b(class|struct)\s+%s%s\s*(:(?!:)[^;{}]*)?\{' % (ATTR, re.escape(own))); edits = []
+        for m in {m.start(): m for a, b in spans for m in find.finditer(t, a, b) if '{' not in t[a:m.start()] or closing(t, a) >= m.start()}.values():
+            i = m.end(); end = closing(t, i); flat = list(t[i:end]); depth = 0   # the class's own declarations, without what is inside braces
+            for k, c in enumerate(flat):
+                if c == '{': depth += 1; flat[k] = ';' if depth == 1 else ' '
+                elif c == '}': depth -= 1; flat[k] = ' '
+                elif depth and c != '\n': flat[k] = ' '
+            virtual = [re.sub(r'\s+', ' ', v.group()).strip() for v in re.finditer(r'\bvirtual\b[^;]*', ''.join(flat))]
+            if not virtual or 'f4vf_' + own in (m.group(3) or ''): continue
+            word = lambda v: (re.search(r'(~?\s*\w+|operator[^\w\s]+|operator \w+[ *]*)\s*\(', v) or [''])[0]; first = [v for v in virtual if word(v) == word(virtual[0])][-1]   # of several with one name the last comes first
+            first = re.sub(r'\s*=\s*0$', '', re.sub(r'\b(?:override|final)\b', '', first)).strip(); base = 'f4vf_' + own; args = ''
+            if m.group(1): args = '<%s>' % ', '.join(re.sub(r'=.*', '', x).split()[-1] for x in TEMPLATE.sub('', m.group(1)).split(','))
+            body = 'virtual ~%s() {}' % base if '~' in word(first) else first + ' = 0;'; head = 'template <%s> ' % re.sub(r'\s+', ' ', re.sub(r'\s*=[^,<>]*', '', m.group(1))) if m.group(1) else ''
+            edits.append((m.start(), m.start(), '%s%s %s; %sstruct __declspec(novtable) %s { %s }; ' % (head, m.group(2), own, head, base, body)))
+            edits.append((m.start(3) + 1, m.start(3) + 1, ' public %s%s,' % (base, args)) if m.group(3) else (m.end() - 1, m.end() - 1, ': public %s%s ' % (base, args)))
+        for a, b, x in sorted(edits, reverse=True): text = text[:a] + x + text[b:]
+    return text
+
+
+def headers(root, inc, system, facts):
+    """The headers with what Clang needs, for the Windows target."""
+    for p in system:   # Clang makes the common type of two long longs a reference
+        if (p / 'type_traits').is_file(): t = (p / 'type_traits').read_text('latin-1'); (inc / 'type_traits').parent.mkdir(parents=True, exist_ok=True); (inc / 'type_traits').write_text(re.sub(r'typedef (decltype\(_Always_false<_Ty0>::value\s*\? declval<_Ty0>\(\) : declval<_Ty1>\(\)\)) type;', r'typedef typename remove_reference<\1>::type type;', t), 'latin-1')
+    for p in system[-1].glob('DirectX*'): q = inc / p.name; q.parent.mkdir(parents=True, exist_ok=True); q.write_bytes(directx(p.read_bytes().decode('latin-1')).encode('latin-1'))
+    for p in (root / 'include').rglob('*'):
+        if p.is_file(): q = inc / p.relative_to(root / 'include'); q.parent.mkdir(parents=True, exist_ok=True); q.write_bytes(adapt(based(p.read_bytes().decode('latin-1'), facts.get(p.relative_to(root).as_posix(), []))).encode('latin-1'))
+
+
 TOKEN = re.compile(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|//[^\n]*|/\*.*?\*/|\b(?:long\s+long(?:\s+int)?|__int64|long\s+double|long(?:\s+int)?)\b|(?<![\w.])(0[xX][0-9a-fA-F]+|\d+)([uU]?)(i64|I64|ll|LL|l|L)\b', re.S)
 
 WIDE = re.compile(r'\b(_Interlocked(?:CompareExchange|Exchange|ExchangeAdd|Increment|Decrement|And|Or|Xor)64|_InterlockedCompareExchange128|_BitScan(?:Forward|Reverse)64|__rdtsc|__u?mulh|_u?mul128|__shift(?:left|right)128|__readgsqword|__(?:stos|movs)q)\b')
@@ -328,6 +377,7 @@ def main():
     a.add_argument('--target', choices=('windows', 'linux'), default='windows'); a.add_argument('--clang', default=CLANG); a.add_argument('--only'); a.add_argument('--sample', type=int); a.add_argument('--list', metavar='FILE', help='only the source files named in this file, one a line'); a.add_argument('--again', metavar='REPORT', help='only the files that had failures in this earlier report')
     a.add_argument('--jobs', type=int, default=os.cpu_count() or 4); a.add_argument('--out'); a.add_argument('--source', default=str(ROOT)); a.add_argument('--report', default='clang.json')
     a.add_argument('--registers', default=str(ROOT / 'clang/registers.json'), help=argparse.SUPPRESS); a = a.parse_args(); import calls; told = {}; facts = json.loads(Path(a.registers).read_text()) if a.target == 'windows' and Path(a.registers).exists() else {}
+    shapes = json.loads((ROOT / 'clang/layouts.json').read_text()) if (ROOT / 'clang/layouts.json').exists() else {}
     import msvc; root = Path(a.source).resolve(); var, folder, _, sdk = msvc.COMPILERS['vs2012']; native = a.target == 'linux'; system = []
     ahead = {n for p in (root / 'include').rglob('*') if p.is_file() for n in FORWARD.findall(p.read_bytes().decode('latin-1'))} if native else set()
     def tails(t):
@@ -353,17 +403,16 @@ def main():
             own = ROOT / 'clang/linux'; sdk = linux_sdk(system[1:], system[0], top / 'sdk') if system else []; common = ['-include', str(own / 'wide.h'), '-I' + str(own), *overlay([own, *sdk], top / 'case.json')]
             common += [y for x in sdk for y in ('-isystem', str(x))]
         else:
-            for p in system:   # Clang makes the common type of two long longs a reference
-                if (p / 'type_traits').is_file(): t = (p / 'type_traits').read_text('latin-1'); (inc / 'type_traits').parent.mkdir(parents=True, exist_ok=True); (inc / 'type_traits').write_text(re.sub(r'typedef (decltype\(_Always_false<_Ty0>::value\s*\? declval<_Ty0>\(\) : declval<_Ty1>\(\)\)) type;', r'typedef typename remove_reference<\1>::type type;', t), 'latin-1')
-            for p in system[-1].glob('DirectX*'): q = inc / p.name; q.parent.mkdir(parents=True, exist_ok=True); q.write_bytes(directx(p.read_bytes().decode('latin-1')).encode('latin-1'))
+            headers(root, inc, system, shapes)
             common = ['/X', *['/imsvc' + str(x) for x in system]] + (overlay(system, top / 'case.json') if os.name != 'nt' else [])
-        for p in (root / 'include').rglob('*'):
+        for p in (root / 'include').rglob('*') if native else ():
             if p.is_file(): q = inc / p.relative_to(root / 'include'); q.parent.mkdir(parents=True, exist_ok=True); q.write_bytes(fix(p.read_bytes().decode('latin-1')).encode('latin-1'))
 
         def one(u):
             """(functions compiled, {address: first error}) of one file"""
             src = root / u['source']
             source = src.read_bytes().decode('latin-1')
+            if not native: source = based(source, shapes.get(u['source'], []))
             if not native and 'nianimation' in src.parts:
                 source = animation_keys(src, source)
             if not native and 'interface' in src.parts and 'DisplayObject' in source:

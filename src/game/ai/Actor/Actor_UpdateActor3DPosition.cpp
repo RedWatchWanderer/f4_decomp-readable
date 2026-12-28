@@ -185,12 +185,7 @@ public:
     virtual void unresolved_vfunc_088(); virtual void unresolved_vfunc_089(); virtual void unresolved_vfunc_08a(); virtual void unresolved_vfunc_08b();
     virtual NiAVObject* Get3D();          // slot 140 (+0x460): 0x140405e50
 
-#if defined(__clang__) && defined(_WIN32)
-    // Clang reserves 16 bytes for the vfptr area of this aligned class.
-    unsigned char unk010[0xb8 - 0x10];
-#else
     unsigned char unk008[0xb0];   // 0x8: TESForm, the handle reference count and the interface bases
-#endif
     TESObjectCELL* pParentCell;   // 0xb8
     OBJ_REFR data;                // 0xc0
     LOADED_REF_DATA* pLoadedData;   // 0xf0

@@ -2175,11 +2175,7 @@ class bhkCharProxyController {
 
     void GetPredictedPositionImpl(hkVector4f &arPos, bool abApplyCenterOffset) const;
 
-#if defined(__clang__) && defined(_WIN32)
-    char padData10[0x1a0 - 0x10];
-#else
     char padData08[0x1a0 - 8];
-#endif
     hkVector4f CenterOffset;
     char pad1b0[0x1d0 - 0x1b0];
     hkVector4f UpVector;

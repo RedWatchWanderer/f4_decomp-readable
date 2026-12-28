@@ -12085,9 +12085,7 @@ public:
     virtual NiNode* IsNode();
     virtual const NiNode* IsNode() const;
 
-#if !defined(__clang__) || !defined(_WIN32)
     unsigned int m_uiRefCount;   // 0x08
-#endif
     BSFixedString m_kName;       // 0x10
     void* m_spControllers;       // 0x18
     void* m_pExtra;              // 0x20

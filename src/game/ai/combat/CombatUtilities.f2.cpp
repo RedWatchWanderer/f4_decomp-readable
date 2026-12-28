@@ -588,12 +588,7 @@ class Projectile {
 public:
     virtual ~Projectile();
     BGSProjectile* GetProjectileBase() const;
-#if defined(__clang__) && defined(_WIN32)
-    // Clang rounds the vfptr prefix up to 16 bytes for this aligned class.
-    char pad10[0xc0 - 0x10];
-#else
     char pad08[0xc0 - 8];
-#endif
     NiPoint3 angle;
     char padcc[4];
     NiPoint3A location;
