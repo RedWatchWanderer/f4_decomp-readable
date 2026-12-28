@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -136,15 +137,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     }
     return smartPointer != 0;
 }
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 class BSAutoWriteLock {
 public:

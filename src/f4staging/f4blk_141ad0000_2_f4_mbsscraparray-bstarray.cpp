@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
@@ -353,13 +354,6 @@ BSGameSound* BSAudioManager::GetFromCache(unsigned __int64 auiSoundHash, unsigne
 namespace f4m_141ad2fa0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 (class and member names)
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 extern BSReadWriteLock DAT_145b0d480;
 

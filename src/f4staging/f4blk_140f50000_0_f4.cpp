@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f50000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -8,11 +9,6 @@
 // @f4 0x140f50410
 namespace f4m_140f50410 {
 // src: PC_PDB_2019 0x140f50410
-
-struct BSReadWriteLock {
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 struct BSWriteLocker {
     BSWriteLocker(BSReadWriteLock* lock) : lock(lock) { lock->LockForWrite(); }
@@ -69,18 +65,6 @@ void AddtoActorKnowList(Registry* registry, const ActorHandle& handle)
 // @f4 0x140f504f0
 namespace f4m_140f504f0 {
 // Removes an actor from the list of actors that know about a crime.
-
-// src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 0x141b109b0
-    void LockForWrite();
-    // src: PC_PDB_2019 0x141b10c00
-    void UnlockWrite();
-
-    uint32_t unk00;
-    uint32_t unk04;
-};
 
 // src: PC_PDB_2019 (class name)
 template <class T>
@@ -306,11 +290,6 @@ public:
         }
         return arPointer.m_pObject != 0;
     }
-};
-
-struct BSReadWriteLock {
-    volatile long lockState;
-    uint32_t ownerThread;
 };
 
 void FUN_141b10930(BSReadWriteLock* lock);

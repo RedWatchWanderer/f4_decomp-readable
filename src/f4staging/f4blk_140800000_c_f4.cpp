@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140800000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -174,12 +175,6 @@ public:
       other.world = 0;
     }
   }
-};
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  unsigned data[2];
 };
 struct ReadGuard {
   BSReadWriteLock *lock;
@@ -399,19 +394,6 @@ public:
 };
 
 class Actor;
-
-// A read/write lock.
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;   // 0x0
-    volatile unsigned int uiLock;  // 0x4
-};
 
 // Holds a lock for reading for its scope.
 class BSAutoReadLock

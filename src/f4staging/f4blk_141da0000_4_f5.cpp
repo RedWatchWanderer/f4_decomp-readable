@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141da0000_4_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
@@ -44,12 +45,6 @@ public:
     bool operator==(const NiPoint3 &p) const { return x==p.x && y==p.y && z==p.z; }
 };
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
-class BSReadWriteLock {
-    unsigned m_writerThread, m_lockCount;
-public:
-    void LockForRead(); void UnlockRead();
-    void LockForWrite(); void UnlockWrite();
-};
 class BSReadLockGuard {
     BSReadWriteLock *m_lock;
 public:

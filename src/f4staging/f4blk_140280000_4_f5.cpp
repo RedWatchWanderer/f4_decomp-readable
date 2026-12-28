@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140280000_4_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
 
@@ -35,12 +36,6 @@ struct MovementHandlerOutputDataSmallDelta : MovementData {
 struct MovementTweenerAgentOutputData {
     NiPoint3 DeltaVector;
     NiPoint3 DeltaRotation;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 };
 
 template<class T>

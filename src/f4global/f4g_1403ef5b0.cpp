@@ -1,4 +1,5 @@
 #include "TESForm.h"
+#include "BSReadWriteLock.h"
 
 class TESBoundObject : public TESForm {};
 class TESObjectREFR;
@@ -19,12 +20,6 @@ public:
   bool HasChange(unsigned bit) const { return ((iChangeFlags >> bit) & 1) != 0; }
 };
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {};
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  unsigned int state[2];
-};
 struct ReadGuard {
   BSReadWriteLock *lock;
   ReadGuard(BSReadWriteLock &l) : lock(&l) { lock->LockForRead(); }

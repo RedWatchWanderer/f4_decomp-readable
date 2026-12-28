@@ -1,17 +1,13 @@
 // src/f4staging/f4blk_140080000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include <new>
 #include <intrin.h>
 
 // @f4 0x14008a080
 namespace f4m_14008a080 {
-class BSReadWriteLock {
-public:
-    void UnlockWrite();
-};
-
 class FUN_14008a080_Handler {
 public:
     virtual void Release(uint32_t flags);
@@ -170,16 +166,6 @@ void FUN_14008a180(Owner_14008a180* self, void* value)
 
 // @f4 0x14008a430
 namespace f4m_14008a430 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
-
 class BSAutoReadLock
 {
 public:

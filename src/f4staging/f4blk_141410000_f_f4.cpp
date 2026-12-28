@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141410000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -332,17 +333,6 @@ namespace f4m_14141f410 {
 // GameScript::(anonymous)::ReadExtraData<lambda>: runs a functor on the extra data of a script object, either the
 // reference's own list or, for an item inside a container, the list of the matching inventory stack.
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;            // 00
-    volatile uint32_t uiLockValue;      // 04
-};
-
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
 {
@@ -479,17 +469,6 @@ namespace BSContainer
         Continue = 1,
     };
 }
-
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -721,17 +700,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
 {
@@ -949,17 +917,6 @@ namespace BSContainer
         Continue = 1,
     };
 }
-
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock

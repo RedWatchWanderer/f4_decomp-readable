@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142500000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
@@ -33,18 +34,6 @@ inline MemoryManager& MemoryManager::Instance()
     }
     return DAT_1438cc980;
 }
-
-// src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 0x141b109b0
-    void LockForWrite();
-    // src: PC_PDB_2019 0x141b10c00
-    void UnlockWrite();
-
-    uint32_t threadID;
-    long lockCount;
-};
 
 // Holds a write lock for its lifetime.  src: PC_PDB_2019 (class name)
 class BSAutoWriteLock {
@@ -317,17 +306,6 @@ struct BSTSmartPointerIntrusiveRefCount
 {
 };
 
-// src: PC_PDB_2019 0x141b10930, 0x141b10bf0; src: PDB 1.10.155 (its members)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
 // src: PDB 1.10.155 (the read-lock policy, its two static members)
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -577,15 +555,6 @@ bool MovementAgentPathFollowerStandard::GetCurrentGoalAndRadius(NiPoint3& arRetG
 
 // @f4 0x142505e40
 namespace f4m_142505e40 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
-
 template <class T>
 struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -771,11 +740,6 @@ void FUN_141b10bf0(void*);
 void FUN_14249e9d0(const void*, float, float, float&, void*);
 bool FUN_14249e0b0(const void*, float, void*);
 }
-
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    volatile uint32_t lock;
-};
 
 struct BSAutoReadLock {
     BSReadWriteLock* lock;

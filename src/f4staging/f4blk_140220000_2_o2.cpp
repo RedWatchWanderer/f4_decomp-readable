@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140220000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -467,13 +468,6 @@ uint32_t ElementArray::FUN_140222590(Visitor* visitor)
 // @f4 0x140222660
 namespace f4m_140222660 {
 // src: PC_PDB_2019 0x140222660
-
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-    uint32_t threadId;
-    uint32_t lockCount;
-};
 
 struct BSAutoReadLock {
     BSReadWriteLock* pLock;

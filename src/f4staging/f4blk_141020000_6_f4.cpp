@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141020000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -133,13 +134,6 @@ extern "C" unsigned DAT_1438cce04;           // hNull.iBits // src: PDB 1.10.155
 extern "C" unsigned __int64 DAT_1459d9dc8;    // CombatManager instance // src: PDB 1.10.155
 
 struct Actor;                                 // src: PDB 1.10.155
-
-// BSReadWriteLock  // src: PDB 1.10.155
-struct BSReadWriteLock
-{
-    uint32_t writerThread;
-    volatile uint32_t lock;
-};
 
 extern "C" void FUN_141b10930(BSReadWriteLock* lock);  // LockForRead
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);  // LockForWrite
@@ -424,16 +418,6 @@ class CombatTarget {
 public:
     BSPointerHandle<Actor> handle;
     uint8_t targetData[0xcc];
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t owningThread;
-    uint32_t lockCount;
 };
 
 template <class T>

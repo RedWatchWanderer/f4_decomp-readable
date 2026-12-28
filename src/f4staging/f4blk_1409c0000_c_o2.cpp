@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409c0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -138,12 +139,6 @@ public:
   bool SetMarkerReserved(unsigned int aiMarkerIndex, Actor *apActor, bool abVal, bool abAllowOverwriting) throw();
 };
 
-class BSReadWriteLock {
-public:
-  unsigned state[2];
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-};
 struct BSAutoWriteLock {
   BSReadWriteLock *lock;
   explicit BSAutoWriteLock(BSReadWriteLock &arLock) throw() : lock(&arLock) { lock->LockForWrite(); }
@@ -406,15 +401,6 @@ public:
 
     char pad00[0x60];
     bool bInBorderRegion;
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
 };
 
 struct ExitBlockedFunctor

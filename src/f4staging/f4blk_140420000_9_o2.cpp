@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140420000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
@@ -981,12 +982,6 @@ class BaseExtraList {
     BSExtraData* head;
     BSExtraData** tail;
     void* presence;
-};
-
-// src: PC_PDB_2019 0x141b10910
-class BSReadWriteLock {
-    unsigned int writerThread;
-    unsigned int lockState;
 };
 
 // src: PC_PDB_2019 0x140080750

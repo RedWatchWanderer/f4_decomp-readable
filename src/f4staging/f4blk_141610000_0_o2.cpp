@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141610000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "BSTEventSink.h"
 #include "MemoryManager.h"
@@ -27,17 +28,6 @@ namespace BSCRC32
 {
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
 }
-
-// the lock's member functions, which the shared header does not declare yet
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 class BSWriteLocker
 {

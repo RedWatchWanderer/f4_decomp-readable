@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142040000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <stdarg.h>
 #include "MemoryManager.h"
 #include "Setting.h"
@@ -113,17 +114,6 @@ void UI::DisplayLoadingText(const char* apFormat, ...)
 
 // @f4 0x1420447e0
 namespace f4m_1420447e0 {
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
 {
@@ -457,12 +447,6 @@ public:
     iterator rend() { return iterator(size == 0 ? 0 : static_cast<T*>(data) - 1); }
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
-
 extern BSReadWriteLock DAT_1465774b0;   // MenuStackRWLock
 extern BSSpinLock DAT_1465774c0;        // GFxStateChangeLock
 
@@ -562,15 +546,6 @@ inline const BSFixedString& EmptyString()
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& aruiCRC, unsigned __int64 auiData, uint32_t auiSeed);
 }
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 class BSAutoReadLock {
 public:

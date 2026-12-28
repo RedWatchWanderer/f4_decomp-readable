@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140810000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
@@ -9,11 +10,6 @@
 
 // @f4 0x140812330
 namespace f4m_140812330 {
-struct BSReadWriteLock {
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
 void FUN_141b10930(BSReadWriteLock* lock) throw();
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();
 

@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
@@ -192,17 +193,6 @@ public:
     T* operator->() const { return m_pObject; }
 
     T* m_pObject;
-};
-
-// src: PC_PDB_2019 0x141b10930, 0x141b10bf0; src: PDB 1.10.155 (its members)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
 };
 
 // src: PDB 1.10.155 (the read-lock policy: its two static members)

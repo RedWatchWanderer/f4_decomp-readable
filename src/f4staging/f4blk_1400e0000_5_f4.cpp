@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400e0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -80,13 +81,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > Handle;
 class IOManager;
-class BSReadWriteLock {
-  unsigned writerThread;
-  volatile unsigned lockCount;
-
-public:
-  void UnlockWrite();
-};
 extern void FUN_141b109b0(BSReadWriteLock *);
 class BSWriteLockGuard {
   BSReadWriteLock *lock;
@@ -584,15 +578,6 @@ void ModelLoader::LoadAddons(NiNode *apNode) {
 
 // @f4 0x1400e5880
 namespace f4m_1400e5880 {
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-
-    uint32_t threadID;
-    uint32_t lockCount;
-};
-
 void FUN_141b109b0(BSReadWriteLock* lock);
 
 struct BSAutoWriteLock

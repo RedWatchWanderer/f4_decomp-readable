@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140680000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -1111,16 +1112,6 @@ private:
 class NiExtraData : public NiObject {};
 class BSFaceGenAnimationData : public NiExtraData {};
 extern "C" const NiRTTI DAT_1459de7c0; // BSFaceGenAnimationData RTTI.
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
 #include "Setting.h"
@@ -59,12 +60,6 @@ public:
 };
 
 class bhkIWorldStepListener;
-
-class BSReadWriteLock {
-public:
-    uint32_t uiWriterThread;
-    volatile long iLock;
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {

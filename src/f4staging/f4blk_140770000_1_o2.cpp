@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140770000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -323,13 +324,6 @@ void FUN_140771800(void* array, void* arFunctor)
 namespace f4m_140771840 {
 // src: PC_PDB_2019 0x140771840
 struct NavMesh;
-
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-    uint32_t threadId;
-    uint32_t lockCount;
-};
 
 extern BSReadWriteLock DAT_145a05fd0;
 

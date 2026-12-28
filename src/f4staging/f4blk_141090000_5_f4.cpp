@@ -1,19 +1,11 @@
 // src/f4staging/f4blk_141090000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 
 
 // @f4 0x1410954b0
 namespace f4m_1410954b0 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
-
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& aruiCRC, unsigned int auiValue, unsigned int auiSeed);

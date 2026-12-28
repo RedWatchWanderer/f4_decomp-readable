@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141d70000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <new>
@@ -16,15 +17,6 @@ struct MemoryContextScope {
     ~MemoryContextScope() { DAT_146a8c9c0 = uiPrevious; }
 
     uint32_t uiPrevious;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
 };
 
 // Holds a write lock for the length of a scope.
@@ -91,16 +83,6 @@ void bhkWorld::AddPhysicsStepListener(bhkIWorldStepListener& arListener)
 
 // @f4 0x141d72190
 namespace f4m_141d72190 {
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
-
 template <class T> struct BSAutoLockWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
     static void Unlock(T& lock) { lock.UnlockWrite(); }
@@ -183,15 +165,6 @@ bool bhkWorld::RemovePhysicsStepListener(bhkIWorldStepListener& listener)
 namespace f4m_141d72510 {
 // The thread is inside a Havok world step (the world is already locked for it).
 extern __declspec(thread) bool DAT_146a8d539;
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-};
 
 class hknpWorld
 {
@@ -289,13 +262,6 @@ void bhkWorld::AddPhysicsSystem(hknpPhysicsSystem& system, bool activate)
 
 // @f4 0x141d72770
 namespace f4m_141d72770 {
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-};
-
 extern __declspec(thread) bool DAT_146a8d539;
 
 class hknpWorld {

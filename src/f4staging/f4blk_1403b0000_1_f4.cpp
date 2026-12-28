@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403b0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -56,12 +57,6 @@ class NavMesh;
 struct PtrHolder {
     NavMesh* pPtr;
     PtrHolder(NavMesh* p);
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 };
 
 extern "C" void FUN_1403c4720(void* self);

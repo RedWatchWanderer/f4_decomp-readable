@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142540000_0_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <math.h>
 #include <intrin.h>
@@ -33,17 +34,6 @@ public:
     float x;   // 00
     float y;   // 04
     float z;   // 08
-};
-
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;     // 00
-    volatile long iLockCount;        // 04
 };
 
 // src: PC_PDB_2019 (BSAutoWriteLock: write-locks a non-null lock for its scope)

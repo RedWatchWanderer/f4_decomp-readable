@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142500000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
@@ -665,12 +666,6 @@ void FUN_142502b70(Self_142502b70* object, void* context)
 // @f4 0x142502c60
 namespace f4m_142502c60 {
 class MovementAgentActorState;
-
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead

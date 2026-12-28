@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140470000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -9,19 +10,6 @@
 namespace f4m_14047c180 {
 class BSExtraData;
 class Actor;
-
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -249,12 +237,6 @@ bool TESObjectREFR::SetMarkerReserved(unsigned int aiMarkerIndex, Actor* apActor
 
 // @f4 0x14047c640
 namespace f4m_14047c640 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
-
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 
 struct AutoWriteLock {
@@ -306,12 +288,6 @@ int32_t FUN_14047c640(Obj_14047c640* self, void* arg2, bool arg3) {
 
 // @f4 0x14047c6e0
 namespace f4m_14047c6e0 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
-
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 
 struct AutoWriteLock {
@@ -380,18 +356,6 @@ public:
 
 protected:
     static void UpdateInitState(char* storage, unsigned int* state);
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
 };
 
 template <class T> struct BSAutoLockReadLockPolicy {

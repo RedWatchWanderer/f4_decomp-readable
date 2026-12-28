@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -18,15 +19,6 @@ struct MemoryContextScope {
     ~MemoryContextScope() { DAT_146a8c9c0 = uiPrevious; }
 
     uint32_t uiPrevious;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile long iLock;
 };
 
 class BSAutoWriteLock {

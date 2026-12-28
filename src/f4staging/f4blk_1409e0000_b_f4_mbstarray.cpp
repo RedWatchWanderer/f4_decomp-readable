@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -34,15 +35,6 @@ struct BSTTuple {
 
     A first;
     B second;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    int32_t iWriterThread;
-    int32_t iLock;
 };
 
 class BSAutoReadLock {

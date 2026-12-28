@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142500000_8_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 
@@ -103,11 +104,6 @@ struct IMovementSetPathFollowing { virtual ~IMovementSetPathFollowing(); };
 struct IMovementPlayIdleResult { virtual ~IMovementPlayIdleResult(); };
 struct IMovementHandlerAgent { virtual ~IMovementHandlerAgent(); };
 struct IMovementTweenerAgent { virtual ~IMovementTweenerAgent(); };
-
-class BSReadWriteLock {
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {

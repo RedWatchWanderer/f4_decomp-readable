@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140080000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <new>
@@ -20,15 +21,6 @@ struct AllocatorContext
 
 void* AllocateDefaultAlignedBytes(size_t size);
 void DispatchIfValid(const void* source, void* argument, void* result);
-
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 void FUN_141b109b0(BSReadWriteLock* lock);
 
@@ -178,18 +170,6 @@ inline MemoryManager& MemoryManager::Instance()
     }
     return DAT_1438cc980;
 }
-
-// A reader/writer lock.  src: PC_PDB_2019
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 0x141b109b0
-    void LockForWrite();
-    // src: PC_PDB_2019 0x141b10c00
-    void UnlockWrite();
-
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 // Write-lock policy of BSAutoLock.  src: PC_PDB_2019 (BSAutoLockWriteLockPolicy<BSReadWriteLock>)
 template <class T>

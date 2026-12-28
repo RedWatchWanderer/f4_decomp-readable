@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiRefObject.h"
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
@@ -251,17 +252,6 @@ public:
     T* operator->() const { return pPtr; }
 
     T* pPtr;  // 00
-};
-
-// src: PC_PDB_2019 0x141b10930 (LockForRead), 0x141b10bf0 (UnlockRead); src: PDB 1.10.155 (class, members)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;  // 00
-    unsigned int uiLock;  // 04
 };
 
 // src: PDB 1.10.155 (the read-lock policy: its two static members)

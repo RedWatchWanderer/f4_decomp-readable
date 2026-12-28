@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 
 // @f4 0x1408c0660
@@ -14,17 +15,6 @@ inline void CopyPoint(NiPoint3& arTo, const NiPoint3& arFrom)
 {
     arTo = NiPoint3(arFrom.x, arFrom.y, arFrom.z);
 }
-
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    long iLock;
-};
 
 // Holds a read lock for its scope.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock

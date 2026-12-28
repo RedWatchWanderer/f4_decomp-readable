@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140750000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -15,11 +16,6 @@ struct TESObjectREFR {
     uint32_t formID;
     bool IsDisabled() const { return (flags >> 11) & 1; }
     bool IsDeleted() const { return (flags >> 5) & 1; }
-};
-
-struct BSReadWriteLock {
-    void LockForWrite();
-    void UnlockWrite();
 };
 
 struct RefArray {
@@ -61,11 +57,6 @@ public:
 };
 class bhkNPCollisionObject;
 
-class BSReadWriteLock {
-public:
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-};
 struct BSAutoWriteLock {
   BSReadWriteLock *lock;
   explicit BSAutoWriteLock(BSReadWriteLock &arLock) throw() : lock(&arLock) { lock->LockForWrite(); }
@@ -244,11 +235,6 @@ public:
 };
 class bhkNPCollisionObject;
 
-class BSReadWriteLock {
-public:
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-};
 struct BSAutoWriteLock {
   BSReadWriteLock *lock;
   explicit BSAutoWriteLock(BSReadWriteLock &arLock) throw() : lock(&arLock) { lock->LockForWrite(); }
@@ -424,10 +410,6 @@ void FUN_1407578d0(UnkObject* self) {
 
 // @f4 0x1407578e0
 namespace f4m_1407578e0 {
-class BSReadWriteLock {
-public:
-  unsigned owner, count;
-};
 extern BSReadWriteLock DAT_145a06010;
 extern void FUN_141b109b0(BSReadWriteLock *) throw();
 extern void FUN_141b10c00(BSReadWriteLock *) throw();

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1412a0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -14,14 +15,6 @@ void FUN_141b10fc0(void* base);
 void FUN_141b11250(void* allocator);
 
 extern void* DAT_1458d0ae8;
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t writerThread;
-    volatile uint32_t lockValue;
-};
 
 struct BSAutoWriteLock {
     BSReadWriteLock* pLock;
@@ -207,16 +200,6 @@ public:
             new (static_cast<T*>(pBuffer) + index) T(apString);
         }
     }
-};
-
-// A reader-writer lock.  src: PC_PDB_2019 BSReadWriteLock
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
 };
 
 // Locks a BSReadWriteLock for reading.  src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSReadLockPolicy>)

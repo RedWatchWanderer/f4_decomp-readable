@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401a0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
@@ -10,16 +11,6 @@ namespace BSContainer
 {
     enum ForEachResult { kStop, kContinue };
 }
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLockValue;
-};
 
 class BSAutoReadLock
 {
@@ -133,10 +124,6 @@ class BaseExtraList {
     BSExtraData* pHead;
     BSExtraData** ppTail;
     unsigned char* pPresenceBits;
-};
-class BSReadWriteLock {
-    unsigned uiWriterThread;
-    volatile unsigned uiLockCount;
 };
 class BSIntrusiveRefCounted {
     unsigned uiRefCount;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140640000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "NiObject.h"
@@ -615,12 +616,6 @@ template <class T>
 class Unknown140640f80RefPtr {
 public:
     T* m_pntr;
-};
-
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
 };
 
 // A BSTHashMap.  src: PC_PDB_2019 (BSTHashMap<K,V,BSTDefaultScatterTable> layout, 0x30 bytes)

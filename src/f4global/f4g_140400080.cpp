@@ -1,6 +1,7 @@
 // Source: disassembly of 0x140400080 + PC_PDB_2019 layouts (pdb TESObjectREFR, TESForm) + the verified inventory walk of
 // TESObjectREFR::HasAliasedObject (0x1403f5de0)
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "ActorValueOwner.h"
 #include "BaseFormComponent.h"
 #include "BSHandleRefObject.h"
@@ -145,17 +146,6 @@ namespace BSContainer {
         FOR_EACH_CONTINUE = 1
     };
 }
-
-// BSReadWriteLock.h layout (Q5 debt: flag-only)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;   // 0x4
-};
 
 class BSAutoReadLock   // src: reasoned (scoped read lock)
 {

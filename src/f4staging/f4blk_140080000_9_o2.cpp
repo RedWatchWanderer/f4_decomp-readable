@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140080000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
@@ -21,17 +22,6 @@ public:
 template <class T, class Handle>
 class BSPointerHandle : public Handle
 {
-};
-
-// src: F4SE
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	volatile int32_t threadID;	// 00
-	volatile int32_t lockValue;	// 04
 };
 
 // Takes the read lock and keeps its address for the matching unlock.  src: reasoned
@@ -156,13 +146,6 @@ extern __declspec(thread) uint32_t DAT_146a8c9c0;
 class BSIntrusiveRefCounted {
 public:
     uint32_t refCount;
-};
-
-struct BSReadWriteLock {
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t threadID;
-    uint32_t lockCount;
 };
 
 template <class T>
@@ -308,7 +291,6 @@ class BGSMessage;
 
 struct BSIntrusiveRefCounted { unsigned int refCount; };
 struct BaseExtraList { void* pData; char pad[0x10]; };
-struct BSReadWriteLock { char data[0x18]; };
 
 struct ExtraTextDisplayData {
     void* vtable;
@@ -678,7 +660,6 @@ void ExtraDataList::AddLargeRefOwnerCell(TESObjectCELL* apCell)
 namespace f4m_140089d30 {
 class BGSKeyword;
 template <class T> class BSScrapArray { public: T* pData; unsigned uCount; unsigned uCapacity; };
-class BSReadWriteLock { public: void LockForRead() throw(); void UnlockRead() throw(); };
 class BSAutoReadLock
 {
 public:

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401a0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 
 // @f4 0x1401ad4a0
@@ -24,15 +25,6 @@ class BSPointerHandle : public Handle {
 public:
     BSPointerHandle() : Handle() {}
     BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
 };
 
 struct BSAutoReadLock {

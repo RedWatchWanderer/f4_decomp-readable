@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403e0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -764,12 +765,6 @@ public:
   void RemoveExtra(BSExtraData *, bool) throw();
   void RemoveAllDefault(bool) throw();
   void RemoveAll(bool) throw();
-};
-class BSReadWriteLock {
-public:
-  unsigned uiWriterThread, uiLock;
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
 };
 template <class T> struct WritePolicy {
   static void Lock(T &lock) { lock.LockForWrite(); }

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141020000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "Setting.h"
 
 // @f4 0x141022f20
@@ -64,16 +65,6 @@ struct CombatDialogueTopicData
     SettingT<GameSettingCollection>* pDistanceMultSetting; // 0x28
     int eTimer;                                           // 0x30
     int eFailureTimer;                                    // 0x34
-};
-
-// The engine's read/write lock as the PDB has it.  // src: PDB 1.10.155
-struct BSReadWriteLock
-{
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;    // 0x00
-    unsigned int uiLock;            // 0x04
 };
 
 // src: reasoned name (holds a write lock for its scope; no lock when given none)

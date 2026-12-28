@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403f0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include "ActorValueOwner.h"
 #include "BSHandleRefObject.h"
@@ -25,11 +26,6 @@ namespace f4m_1403f5d70 {
 
 
 // Private stand-ins until include/ has the types; members after CommonLibF4 TESObjectREFRs.h and BSLock.h.
-struct BSReadWriteLock
-{
-    uint8_t unknown000[0x8];
-};
-
 void FUN_141b10930(BSReadWriteLock* lock);  // BSReadWriteLock::lock_read (src: CommonLibF4 BSLock.h, id 1573164)
 void FUN_141b10bf0(BSReadWriteLock* lock);  // BSReadWriteLock::UnlockRead (src: F4SE 0.6.23 GameTypes.h)
 
@@ -146,17 +142,6 @@ namespace BSContainer {
 
 enum EXTRA_DATA_TYPE {
     EXTRA_ALIAS_INSTANCE_ARRAY = 0x88   // src: reasoned (the extra this function looks for: an aliased object)
-};
-
-// BSReadWriteLock.h layout, plus its members (Q5 debt: flag-only; the PDB marks uiLock volatile, the shared header leaves it out)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;   // 0x4
 };
 
 class BSAutoReadLock   // src: reasoned (scoped read lock: LockForRead in the constructor, null-tested UnlockRead at the end)

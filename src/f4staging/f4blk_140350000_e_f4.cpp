@@ -31,15 +31,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
-};
-
 class BSAutoReadLock {
 public:
     BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }

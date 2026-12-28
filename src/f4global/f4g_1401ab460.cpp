@@ -1,5 +1,6 @@
 #include "BSTArray.h"
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 
 class TESBoundObject;
@@ -143,16 +144,6 @@ public:
   void Notify(const E &arEvent) throw();
 
   char eventSourceState[0x58];
-};
-
-class BSReadWriteLock {
-public:
-  bool IsWritingThread() throw();
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-
-  unsigned int uiWriterThread;
-  volatile unsigned int uiLock;
 };
 
 class BSAutoWriteLock {

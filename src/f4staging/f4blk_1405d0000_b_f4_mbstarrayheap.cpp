@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -235,16 +236,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 {
 public:
     BSTSmallArray() {}
-};
-
-// src: PC_PDB_2019 (LockForWrite and UnlockWrite); src: PDB 1.10.155 (members, the size 0x8)
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
 };
 
 // src: PDB 1.10.155 (class BGSDynamicPersistenceManager, the nested RefPromoteAutoLock struct of size 0x1 and its constructor and destructor)

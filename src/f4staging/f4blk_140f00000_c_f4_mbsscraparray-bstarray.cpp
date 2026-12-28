@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -309,13 +310,6 @@ template <class T, class F, class A> inline void ArrayQuickSort(BSTArray<T, A> &
     ArrayQuickSortRecursive(arArray, arFunctor, 0, arArray.size - 1);
 }
 
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  unsigned uiWriterThread;
-  volatile unsigned uiLock;
-};
 struct BSAutoReadLock {
   explicit BSAutoReadLock(BSReadWriteLock &arLock) : pLock(&arLock) { pLock->LockForRead(); }
   ~BSAutoReadLock() {

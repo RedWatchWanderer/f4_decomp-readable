@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140570000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -90,16 +91,6 @@ struct BaseExtraList {
     BSExtraData* pHead;
     BSExtraData** ppTail;
     unsigned char* pFlags;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    unsigned owningThread;
-    unsigned lockState;
 };
 
 class ExtraDataList {
@@ -412,12 +403,6 @@ class SpellItem;
 class BGSMessage;
 class TESBoundObject;
 class BGSRefAlias;
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  unsigned state[2];
-};
 struct BSReadLockGuard {
   BSReadWriteLock *pLock;
   explicit BSReadLockGuard(BSReadWriteLock *lock) : pLock(lock) {

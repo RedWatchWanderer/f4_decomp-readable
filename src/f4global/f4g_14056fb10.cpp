@@ -5,6 +5,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BaseFormComponent.h"
@@ -91,17 +92,6 @@ public:
     bool operator!() const { return m_pObject == 0; }
 
     T* m_pObject; // 0x0
-};
-
-// Layout at PC_PDB_2019 offsets; methods bound in the shared symbol map.
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();  // 0x141b109b0
-    void UnlockWrite();   // 0x141b10c00
-
-    unsigned int uiWriterThread; // 0x0
-    unsigned int uiLock;         // 0x4
 };
 
 template <class T>

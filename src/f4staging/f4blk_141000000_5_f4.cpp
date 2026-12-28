@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141000000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -10,17 +11,6 @@
 
 // @f4 0x1410050f0
 namespace f4m_1410050f0 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
 class BSAutoReadLock {
 public:
     BSAutoReadLock(BSReadWriteLock& target) : lock(&target) { lock->LockForRead(); }
@@ -316,13 +306,6 @@ CombatCoverLocation* CombatCoverMap::ReserveCover(const CombatCoverEdge& arCover
 
 // @f4 0x1410052a0
 namespace f4m_1410052a0 {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
-
 template <class T>
 struct BSAutoLockWriteLockPolicy
 {
@@ -557,17 +540,6 @@ void CombatCoverMap::UnreserveCover(CombatCoverLocation* apCoverLocation)
 
 // @f4 0x141005410
 namespace f4m_141005410 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
 class BSAutoReadLock {
 public:
     BSAutoReadLock(BSReadWriteLock& target) : lock(&target) { lock->LockForRead(); }
@@ -869,15 +841,6 @@ namespace f4m_1410055a0 {
 namespace BSCRC32 {
     void GenerateCRC(uint32_t& aruiCRC, uint32_t auiData, uint32_t auiSeed);
 }
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

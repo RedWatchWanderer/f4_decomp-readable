@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140010000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 
 // @f4 0x14001a710
@@ -237,14 +238,6 @@ class RangeLeaderInfo
 {
 public:
     void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
-};
-
-// The lock the game holds while it uses the two maps
-struct BSReadWriteLock
-{
-    unsigned int owningThread;
-    unsigned int readCount;
-    unsigned int writeCount;
 };
 
 template <class T, class Op>

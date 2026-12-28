@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141030000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -229,11 +230,6 @@ namespace f4m_141036d50 {
 // GetIsElement (in comments), the pointer handle types with iBits; the lock scope after CommonLibF4 BSLock.h
 // (BSAutoReadLock), lock callees after F4SE 0.6.23 GameTypes.h. The types are private stand-ins until include/ has
 // them, with offset names for the ranges this function does not touch.
-
-struct BSReadWriteLock
-{
-    uint8_t unknown000[8];
-};
 
 void FUN_141b10930(BSReadWriteLock* lock);  // BSReadWriteLock::LockForRead (src: F4SE 0.6.23 GameTypes.h)
 void FUN_141b10bf0(BSReadWriteLock* lock);  // BSReadWriteLock::UnlockRead (src: F4SE 0.6.23 GameTypes.h)

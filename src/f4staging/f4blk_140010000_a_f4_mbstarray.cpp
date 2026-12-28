@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
@@ -336,12 +337,6 @@ public:
 
     AITimeStamp fExpiration;
     BSTArray<BSPointerHandle<Actor> > FollowersA;
-};
-
-class BSReadWriteLock {
-public:
-    uint32_t writerThread;
-    uint32_t lockCount;
 };
 
 class BGSRangeFormationsSingleton {

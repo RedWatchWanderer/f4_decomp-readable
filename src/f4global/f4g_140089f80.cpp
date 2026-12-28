@@ -1,6 +1,7 @@
 // src: PC_PDB_2019 0x140089f80 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts, the lock policy)
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 
@@ -16,17 +17,6 @@ inline void* operator new(unsigned __int64 aSize)
 enum EXTRA_DATA_TYPE
 {
     EXTRA_CELL_TRANSCOUNT = 0x7f
-};
-
-// src: PDB 1.10.155 (members and methods this function uses; the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
 };
 
 // src: PDB 1.10.155 (Lock and Unlock with their parameter): the write-lock policy of the shared header's BSAutoLock

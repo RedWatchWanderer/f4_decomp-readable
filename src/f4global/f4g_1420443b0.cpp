@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "Setting.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -99,12 +100,6 @@ public:
     typedef BSTArrayIterator<T> iterator;
     iterator rbegin() { return iterator(size == 0 ? 0 : static_cast<T*>(data) + (size - 1)); }
     iterator rend() { return iterator(size == 0 ? 0 : static_cast<T*>(data) - 1); }
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 };
 
 extern BSReadWriteLock DAT_1465774b0;   // MenuStackRWLock

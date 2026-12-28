@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 
@@ -7,17 +8,6 @@
 // loaded-idle read lock, finds the loaded idle entry of the animation graph (and file, when given) that is still free.
 
 bool operator==(const BSFixedString& arString, const char* apString);
-
-// src: PC_PDB_2019 (BSReadWriteLock, reduced)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;           // 00
-    volatile uint32_t uiLockCount;     // 04
-};
 
 // src: PC_PDB_2019 (LoadedIdleAnimData, reduced to what this search reads)
 struct LoadedIdleAnimData

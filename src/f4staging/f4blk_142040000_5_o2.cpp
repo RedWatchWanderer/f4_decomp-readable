@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142040000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include <stdint.h>
@@ -828,10 +829,6 @@ void Dispatcher_142045c00::FUN_142045c00(void* context)
 namespace f4m_142045e70 {
 // src: reasoned name (UI::EnumerateMenuStack<lambda> from the PC PDB; the lambda type cannot be spelled, so the placeholder is kept)
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-};
 extern "C" {
     extern unsigned char DAT_1465774a0[];
 }

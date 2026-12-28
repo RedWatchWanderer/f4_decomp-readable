@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <string.h>
 
@@ -30,14 +31,6 @@ inline void* operator new[](size_t size)
     return MemoryManager::GetSingleton().Allocate(size, 0, false);
 }
 
-// A lock with readers and writers.  src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForRead();
-    void UnlockRead();
-    uint8_t pad00[8];
-};
 // Holds a read lock for its scope.  src: PC_PDB_2019 (class name)
 class BSAutoReadLock {
 public:

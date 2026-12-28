@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140b50000_5_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <math.h>
@@ -157,14 +158,6 @@ public:
 }  // namespace Scaleform
 
 using Scaleform::GFx::Value;
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 class BSAutoWriteLock {
 public:

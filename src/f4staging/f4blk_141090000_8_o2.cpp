@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141090000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 
 // @f4 0x141098070
@@ -10,11 +11,6 @@ namespace f4m_141098070 {
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& crc, unsigned int key, unsigned int seed);
 }
-
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-};
 
 struct ArcEntry {
     unsigned int key;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c80000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include <emmintrin.h>
 #include <intrin.h>
@@ -731,15 +732,6 @@ extern "C" void* FUN_140c8ddb0()
 
 // @f4 0x140c8de10
 namespace f4m_140c8de10 {
-// A reader/writer spin lock.  src: modding community
-class BSReadWriteLock {
-public:
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    volatile int32_t lockValue;
-};
-
 void FUN_141b109b0(BSReadWriteLock* lock);
 
 extern BSReadWriteLock DAT_145a6b408;
@@ -810,12 +802,6 @@ namespace f4m_140c8df00 {
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& crc, unsigned int length, unsigned int seed);
 }
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 class BGSScene {
     char m_pad[0x28];

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "Setting.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -212,12 +213,6 @@ public:
 };
 
 extern char DAT_146594838;
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  unsigned uiWriterThread, uiLock;
-};
 struct BSReadLockGuard {
   BSReadWriteLock *pLock;
   explicit BSReadLockGuard(BSReadWriteLock &lock) : pLock(&lock) { lock.LockForRead(); }

@@ -4,6 +4,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
@@ -571,17 +572,6 @@ public:
     void AttachObjectToMultibounds(TESObjectREFR* apObject, bool abDismembered, bool abAttach);
 
     uint8_t unknown000[0xf0];
-};
-
-// src: PDB 1.10.155 (class BSReadWriteLock, LockForRead and UnlockRead, members, the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
 };
 
 // src: PDB 1.10.155 (class BaseExtraList, HasExtra with its parameter, the size, 0x18)

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141000000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
@@ -229,13 +230,6 @@ extern void FUN_141b11250(BSTArrayHeapAllocator *) throw();
 extern void FUN_141b107a0(unsigned int &aiCRC, unsigned int auiData,
                           unsigned int aInitialValue) throw();
 
-class BSReadWriteLock {
-public:
-  void LockForRead() throw();
-  void UnlockRead() throw();
-  unsigned threadId;
-  volatile unsigned lockValue;
-};
 class BSAutoReadLock {
 public:
   BSAutoReadLock(BSReadWriteLock *apLock) : pLock(apLock) {

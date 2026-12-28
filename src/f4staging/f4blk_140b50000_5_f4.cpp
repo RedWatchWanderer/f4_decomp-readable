@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140b50000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <functional>
 #include "BSTArray.h"
 
@@ -448,16 +449,6 @@ public:
 
 
 
-// The engine's reader-writer lock.  src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t threadID;
-    volatile int lockValue;
-};
-
 template <class T>
 class BSTArrayIterator {
 public:
@@ -731,16 +722,6 @@ public:
 
 
 
-
-// The engine's reader-writer lock.  src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForRead();
-    void UnlockRead();
-    uint32_t threadID;
-    int lockValue;
-};
 
 // A position in a BSTArray.  src: PC_PDB_2019 (class name; the game passes it by address, so it has a copy
 // constructor)

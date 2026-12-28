@@ -3,6 +3,7 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
@@ -13,17 +14,6 @@
 namespace f4m_142502960 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 BSReadWriteLock (bscore/bsreadwritelock.h; LockForRead 0x141b10930, UnlockRead 0x141b10bf0)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
-};
 
 // Holds a lock for reading for its scope.
 class BSAutoReadLock

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141600000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -24,17 +25,6 @@ inline MemoryManager& GetMemoryManager()
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& auiCRC, uint64_t auiData, uint32_t auiSeed);
 }
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 class BSReadLocker {
 public:

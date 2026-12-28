@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d70000_2_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 
 
 // @f4 0x140d72380
@@ -8,13 +9,6 @@ namespace f4m_140d72380 {
 class ActorValueInfo;
 class ActorValue { public: ActorValueInfo* unk00; ActorValueInfo* unk08; };
 template <class T> class BSTSingletonImplicit { public: static T& QInstance(); };
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
-};
 class BaseExtraList {
 public:
     bool HasExtra(uint8_t type) const;

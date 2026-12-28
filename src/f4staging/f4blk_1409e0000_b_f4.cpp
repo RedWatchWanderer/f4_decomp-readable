@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409e0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -16,17 +17,6 @@ class TESObjectCELL;
 struct LOADED_REF_DATA;
 
 // src: PC_PDB_2019, with layout inferred from the extra-data lookup.
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
-
 // src: PC_PDB_2019, with layout inferred from the extra-data lookup.
 class BaseExtraList
 {

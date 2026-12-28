@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -70,17 +71,6 @@ public:
             size = 0;
         }
     }
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
 };
 
 // Holds a read lock for its scope.

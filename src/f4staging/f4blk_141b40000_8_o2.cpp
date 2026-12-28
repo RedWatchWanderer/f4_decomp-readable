@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141b40000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <windows.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -190,14 +191,6 @@ public:
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
-};
-
-// Only the size (8 bytes) is known here.
-class BSReadWriteLock
-{
-public:
-    unsigned int uiUnknown00;
-    unsigned int uiUnknown04;
 };
 
 class BSCriticalSection

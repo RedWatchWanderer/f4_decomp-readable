@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140810000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -8,15 +9,6 @@
 
 // @f4 0x140811490
 namespace f4m_140811490 {
-struct BSReadWriteLock
-{
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
-
 struct BSAutoWriteLock_140811490
 {
     explicit BSAutoWriteLock_140811490(BSReadWriteLock* l) throw() : lock(l) { lock->LockForWrite(); }
@@ -225,17 +217,6 @@ bool BGSSynchronizedAnimationManager::IsSynchronizedEvent(TESObjectREFR* referen
 
 // @f4 0x140811690
 namespace f4m_140811690 {
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
-
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>)
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -358,17 +339,6 @@ bool BGSSynchronizedAnimationManager::FindSceneCharacters(BSPointerHandle<TESObj
 
 // @f4 0x140811750
 namespace f4m_140811750 {
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
-
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>)
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -510,17 +480,6 @@ void BGSSynchronizedAnimationManager::PrintDebugText(IDebugText& arText, BSPoint
 
 // @f4 0x140811920
 namespace f4m_140811920 {
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
-
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>)
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -634,17 +593,6 @@ bool BGSSynchronizedAnimationManager::PlayerSwitchedBehaviorGraphs(Actor& arPlay
 
 // @f4 0x1408119e0
 namespace f4m_1408119e0 {
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
-
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>)
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -778,17 +726,6 @@ void BGSSynchronizedAnimationManager::FlagActorForEarlyExit(Actor& arActor)
 
 // @f4 0x140811e50
 namespace f4m_140811e50 {
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForWrite();
-	void UnlockWrite();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
-
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockWriteLockPolicy>)
 template <class T>
 struct BSAutoLockWriteLockPolicy
@@ -891,17 +828,6 @@ bool BGSSynchronizedAnimationManager::DisableSynchronizationForReference(BSPoint
 
 // @f4 0x140811f00
 namespace f4m_140811f00 {
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
-
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>)
 template <class T>
 struct BSAutoLockReadLockPolicy

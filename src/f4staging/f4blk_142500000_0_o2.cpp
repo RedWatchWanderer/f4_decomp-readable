@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142500000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <atomic>
@@ -155,12 +156,6 @@ void FUN_142500020(Object2* apArg1, Object* apArg2)
 namespace f4m_142500190 {
 class MovementPathManagerArbiter;
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
-
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
@@ -191,12 +186,6 @@ bool FUN_142500190(MovementPathManagerArbiter* object)
 namespace f4m_1425001e0 {
 class MovementPathManagerArbiter;
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
-
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
@@ -226,11 +215,6 @@ bool FUN_1425001e0(MovementPathManagerArbiter* object)
 // @f4 0x142500230
 namespace f4m_142500230 {
 // src: PC_PDB_2019 0x142500230
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 // src: reasoned
 struct AutoReadLock {
@@ -307,12 +291,6 @@ bool FUN_142500290(MovementPathManagerArbiter* self)
 // @f4 0x1425002e0
 namespace f4m_1425002e0 {
 class MovementPathManagerArbiter;
-
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead

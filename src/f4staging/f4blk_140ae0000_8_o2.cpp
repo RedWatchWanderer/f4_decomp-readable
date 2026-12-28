@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ae0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -28,16 +29,6 @@ namespace BSStringPool
 {
     struct Entry;
 }
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;  // name is a guess
-    uint32_t uiLockCount;     // name is a guess
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -464,12 +455,6 @@ void Interface3D::Renderer::RenderMain(unsigned int auiDestTarget)
 
 // @f4 0x140ae8b60
 namespace f4m_140ae8b60 {
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
-
 extern BSReadWriteLock DAT_145a66b50;
 extern char DAT_145a66b58;
 extern unsigned int DAT_145a66b68;

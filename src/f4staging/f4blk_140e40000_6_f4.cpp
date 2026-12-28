@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e40000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -578,12 +579,6 @@ template <class K, class V> struct BSTTuple {
   }
 };
 typedef BSTTuple<unsigned, NiPointer<ActorKnowledge> > KnowledgeEntry;
-
-class BSReadWriteLock {
-public:
-  void LockForWrite();
-  void UnlockWrite();
-};
 
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 struct MemoryContext {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
@@ -32,18 +33,6 @@ struct SubgraphIdentifier
 };
 
 namespace BSCRC32 { void GenerateCRC(unsigned int& auiCRC, unsigned __int64 aulKey, unsigned int auiStart); }
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

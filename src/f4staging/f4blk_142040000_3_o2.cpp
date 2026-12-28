@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142040000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <type_traits>
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -327,13 +328,6 @@ public:
     void SetCaptureThreadID();
 };
 
-struct BSReadWriteLock
-{
-    void LockForRead();
-    void UnlockRead();
-    uint32_t m_state[2];
-};
-
 struct MenuMapEntry
 {
     uint64_t m_key;
@@ -480,14 +474,6 @@ namespace f4m_142043e20 {
 // src: PC_PDB_2019 0x142043e20
 // bool UI::IsMenuRegistered(const BSFixedString& aMenuName) (BSMenu/UI.cpp): looks the name up in the menu map
 // under the map's read lock.
-
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -675,11 +661,6 @@ void UI::UpdateControllerType()
 
 // @f4 0x142043f30
 namespace f4m_142043f30 {
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
 extern void* DAT_1458d0ac8;
 extern BSReadWriteLock DAT_1465774b0;
 extern BSReadWriteLock DAT_1465774b8;

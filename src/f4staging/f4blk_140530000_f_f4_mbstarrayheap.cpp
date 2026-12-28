@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
@@ -111,16 +112,6 @@ class ActorKnowledge
 {
 public:
     void ClearDetectionState();
-};
-
-// src: PDB 1.10.155 (LockForRead, UnlockRead; the size); a private stand-in until include/ has it
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint8_t unknown000[0x8];
 };
 
 // src: PDB 1.10.155 (Lock and Unlock): the read-lock policy of the shared BSAutoLock; the parameter name is ours

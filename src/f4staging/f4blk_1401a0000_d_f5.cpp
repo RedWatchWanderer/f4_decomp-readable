@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401a0000_d_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -199,11 +200,6 @@ public:
 
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(data)[auiIndex]; }
     const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(data)[auiIndex]; }
-};
-
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
 };
 
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event> {

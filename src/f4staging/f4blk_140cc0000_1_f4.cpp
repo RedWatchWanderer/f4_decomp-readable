@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140cc0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
 
@@ -13,10 +14,6 @@ struct MemoryContext {
     DAT_146a8c9c0 = current;
   }
   ~MemoryContext() { DAT_146a8c9c0 = previous; }
-};
-class BSReadWriteLock {
-public:
-  void UnlockWrite();
 };
 extern BSReadWriteLock DAT_145a6d678;
 void FUN_141b109b0(BSReadWriteLock *);
@@ -240,13 +237,6 @@ public:
     ~AutoMemContext() { DAT_146a8c9c0 = eOldContext; }
 
     MEM_CONTEXT eOldContext;
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
 };
 
 template <class T>
@@ -584,11 +574,6 @@ public:
     ObjectRefHandle GetHandle();
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 extern "C" BSReadWriteLock DAT_145a6d678;
 
 struct ReceiverData;
@@ -700,16 +685,6 @@ typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 class TESObjectREFR {
 public:
     ObjectRefHandle GetHandle();
-};
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
 };
 
 template <class T> struct BSAutoLockWriteLockPolicy {
@@ -825,14 +800,6 @@ class BSPointerHandle : public H
 {
 public:
     BSPointerHandle(const BSPointerHandle& o) : H(o) {}
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    volatile long data[2];
 };
 
 namespace BSCRC32

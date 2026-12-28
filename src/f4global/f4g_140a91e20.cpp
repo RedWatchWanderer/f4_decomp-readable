@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include "TESForm.h"
@@ -20,17 +21,6 @@ class BSPointerHandle : public Handle
 {
 public:
     BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t uiWriterThread;
-    int32_t iLock;
 };
 
 class BSAutoReadLock

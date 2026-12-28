@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142510000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <new>
 #include <string.h>
@@ -30,9 +31,6 @@ public:
 };
 class BSPathingLOSMap;
 class BSNavmeshInfo;
-class BSReadWriteLock {
-  unsigned writer, state;
-};
 class BSTObjectArenaScrapAlloc {
 public:
   void *heap;
@@ -193,15 +191,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
 namespace BSCRC32 {
     void GenerateCRC(uint32_t& arCRC, uint32_t auiData, uint32_t auiSeed);
 }
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 

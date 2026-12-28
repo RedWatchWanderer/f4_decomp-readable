@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141cb0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
@@ -108,7 +109,6 @@ struct TextureHandle {
   }
 };
 struct BSEventFlag { void *handle; ~BSEventFlag() { CloseHandle(handle); } };
-class BSReadWriteLock { unsigned uiWriterThread; volatile unsigned uiLock; };
 namespace BSBTreeFile { class MemoryPager { unsigned uiPageSize; protected: ~MemoryPager(); }; }
 namespace BSResource {
 class Stream {

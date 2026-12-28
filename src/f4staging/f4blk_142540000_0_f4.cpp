@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142540000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 
@@ -29,18 +30,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     }
     return DAT_1438cc980;
 }
-
-// src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 0x141b109b0
-    void LockForWrite();
-    // src: PC_PDB_2019 0x141b10c00
-    void UnlockWrite();
-
-    uint32_t unk00;
-    uint32_t unk04;
-};
 
 // src: modding community
 template <class T>
@@ -266,16 +255,6 @@ public:
     virtual ~IMovementQueryPathFollowing();
     virtual bool CalculateAnticipatedLocationAndDirection(float seconds, NiPoint3& location,
                                                           NiPoint3& direction) const = 0;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
 };
 
 template <class T> struct BSAutoLockReadLockPolicy {

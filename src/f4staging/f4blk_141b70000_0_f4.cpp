@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141b70000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSFixedString.h"
@@ -83,12 +84,6 @@ public:
     const BSTSmartPointer& operator=(T*);
 };
 extern void FUN_141b41d70(BSFixedString*, const BSFixedString&);
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned writer, readers;
-};
 namespace BSResource {
 enum ErrorCode { EC_UNSUPPORTED = 8 };
 class AsyncStream;

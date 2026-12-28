@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140470000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
@@ -8,11 +9,6 @@
 
 // @f4 0x14047bbd0
 namespace f4m_14047bbd0 {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
-
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);
 
@@ -57,11 +53,6 @@ bool fn_14047bbd0(Obj47bbd0* self) {
 
 // @f4 0x14047bc70
 namespace f4m_14047bc70 {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
-
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);
 
@@ -130,10 +121,6 @@ bool fn_14047bc70(Obj47bc70* self, uint32_t val, uint8_t flag) {
 
 // @f4 0x14047bd90
 namespace f4m_14047bd90 {
-struct BSReadWriteLock {
-    uint8_t unk[8];
-};
-
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);
 
@@ -198,19 +185,6 @@ uint32_t* fn_14047bd90(Obj47bd90* self, uint32_t* pOut, uint32_t arg3, uint8_t a
 namespace f4m_14047bec0 {
 class BSExtraData;
 class Actor;
-
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock

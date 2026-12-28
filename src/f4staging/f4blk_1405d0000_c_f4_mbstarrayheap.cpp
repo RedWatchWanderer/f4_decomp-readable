@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "TESForm.h"
@@ -172,17 +173,6 @@ public:
 template <class T, unsigned int ItemCount>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * ItemCount> >
 {
-};
-
-// src: PDB 1.10.155 (class, LockForRead, UnlockRead and the members)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
 };
 
 // src: PDB 1.10.155 (Lock and Unlock): the read-lock policy of the shared BSAutoLock

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1413b0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -646,17 +647,6 @@ namespace BSScript
 {
 class IVirtualMachine;
 }
-
-// A read/write lock.  src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
-};
 
 // Holds a lock for reading for its scope.
 class BSAutoReadLock

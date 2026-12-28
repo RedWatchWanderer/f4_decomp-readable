@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c70000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -366,12 +367,6 @@ struct AITimeStamp
 struct BSNonReentrantSpinLock
 {
     uint32_t uiLock;   // name is a guess
-};
-
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;   // name is a guess
-    uint32_t uiLock;           // name is a guess
 };
 
 enum ACTOR_CRITICAL_STAGE

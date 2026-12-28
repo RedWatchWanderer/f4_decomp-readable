@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140400000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
@@ -92,13 +93,6 @@ typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREF
 typedef BSSimpleList<ObjectRefHandle> ObjectRefHandleList;
 extern void FUN_1400b4c40(ObjectRefHandleList *self, void *apDeallocateFn, void *apArg); // BSSimpleList::RemoveAll
 
-class BSReadWriteLock {
-  public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T &lock) { lock.LockForRead(); }
     static void Unlock(T &lock) { lock.UnlockRead(); }

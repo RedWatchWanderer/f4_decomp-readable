@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
@@ -159,16 +160,6 @@ public:
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiOwningThread;   // name is a guess
-    long iLockCount;           // name is a guess
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140030000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "BSExtraData.h"
 #include <string.h>
@@ -171,18 +172,6 @@ struct AttachModFunctor;
 namespace BGSMod { namespace Attachment { class Mod; } }
 
 enum IO_TASK_PRIORITY {};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    volatile int32_t iWriterThread;
-    volatile uint32_t uiLockValue;
-};
 
 class BSAutoReadLock
 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1405d0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -13,14 +14,6 @@ public:
 };
 
 void FUN_14018cb20(GlobalLock_14018ca80* lock);
-
-class BSReadWriteLock {
-public:
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    volatile int32_t lockValue;
-};
 
 void FUN_141b109b0(BSReadWriteLock* lock);
 
@@ -74,12 +67,6 @@ void PackageRegistry::FUN_1405db3c0(Actor* actor, Package* package) {
 
 // @f4 0x1405db540
 namespace f4m_1405db540 {
-// Read/write lock guarding the quest's alias tables.  // src: PDB 1.10.155
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lock;
-};
-
 // One aliased ref collection: a small array of object handles (24 bytes).  // src: PDB 1.10.155
 struct RefCollectionEntry {
     uint32_t flags;
@@ -148,15 +135,6 @@ unsigned int TESQuest::FUN_1405db540(const BGSRefCollectionAlias* arAlias)
 
 // @f4 0x1405db5b0
 namespace f4m_1405db5b0 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    volatile unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
-
 class BSAutoReadLock
 {
 public:
@@ -531,15 +509,6 @@ public:
     uint64_t unk00;
     BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
 };
 
 class BSAutoWriteLock {
@@ -1018,15 +987,6 @@ public:
     void FUN_1405e81e0(const ReserveHandleFunctor& functor);
 
     uint32_t uiSize;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
 };
 
 class BSAutoReadLock {

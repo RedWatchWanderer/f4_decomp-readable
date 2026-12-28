@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141020000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "TESObjectREFR.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
@@ -10,16 +11,6 @@ namespace f4m_141028db0 {
 extern "C" NiPoint3 DAT_145c08da0;
 extern "C" float DAT_143723870;
 extern "C" float DAT_143723888;
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t m_uiThreadID;
-    volatile uint32_t m_uiLockValue;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

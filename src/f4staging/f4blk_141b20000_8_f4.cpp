@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141b20000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSSpinLock.h"
@@ -16,15 +17,6 @@ public:
     bool operator==(const BSFixedString& arString) const { return pData == arString.pData; }
 
     void* pData;   // 0x0
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
 };
 
 inline const BSFixedString& BSShaderDataEmptyPath()
@@ -209,12 +201,6 @@ namespace f4m_141b28690 {
 namespace UserEvents {
 enum INPUT_CONTEXT_ID : int;
 }
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 extern BSReadWriteLock DAT_145b5be70;
 

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409d0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -350,17 +351,6 @@ namespace f4m_1409ddfa0 {
 // src: PC_PDB_2019 0x1409ddfa0
 // ViewCasterData ViewCasterBase::GetViewCasterData() const: copies the view caster's current data under its
 // read lock.
-
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 // Read-lock scope guard.  Reasoned name.
 struct BSReadLockGuard1409ddfa0

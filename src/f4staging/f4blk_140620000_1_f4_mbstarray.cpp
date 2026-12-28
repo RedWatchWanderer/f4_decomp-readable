@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <string.h>
@@ -314,16 +315,6 @@ public:
 
 template <class T, class Allocator>
 unsigned int AddUnique(BSTArray<T, Allocator>& arArray, const T& arItem);
-
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;    // 00
-    unsigned int uiLock;            // 04
-};
 
 class BSAutoWriteLock
 {

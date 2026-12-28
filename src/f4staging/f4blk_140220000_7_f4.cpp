@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140220000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -11,11 +12,6 @@ namespace f4m_1402276a0 {
 // FUN_1402008c0 with the visitor, as the handle of the entry's form (the null handle when the form id is not loaded)
 // and the entry's value, as long as the visitor answers 1. The owner, the item and its entries are private stand-ins
 // in own words; the handle after CommonLibF4 BSPointerHandle (a 32-bit value class).
-
-struct BSReadWriteLock
-{
-    uint8_t unknown000[0x8];
-};
 
 void FUN_141b10930(BSReadWriteLock* lock);   // takes the lock for reading
 void FUN_141b10bf0(BSReadWriteLock* lock);   // gives the read lock back
@@ -132,18 +128,6 @@ class TESObjectREFR;
 
 // src: reasoned name (the handle that stands for no reference, kept by the game as a data object of its own)
 extern BSPointerHandle<TESObjectREFR> DAT_1438cce04;
-
-// src: PC_PDB_2019 (BSReadWriteLock; 8 bytes)
-// src: modding-community layout (the writing thread, then the lock count)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();   // src: PC_PDB_2019 0x141b10930
-    void UnlockRead();    // src: PC_PDB_2019 0x141b10bf0
-
-    uint32_t uiWriterThread;    // 00
-    uint32_t uiLock;            // 04
-};
 
 // src: reasoned name (holds a read lock on a BSReadWriteLock for its scope)
 class BSAutoReadLock
@@ -445,11 +429,6 @@ namespace f4m_1402278c0 {
 // and the entry's value, as long as the visitor answers 1. The owner, the item and its entries are private stand-ins
 // in own words; the handle after CommonLibF4 BSPointerHandle (a 32-bit value class).
 
-struct BSReadWriteLock
-{
-    uint8_t unknown000[0x8];
-};
-
 void FUN_141b10930(BSReadWriteLock* lock);   // takes the lock for reading
 void FUN_141b10bf0(BSReadWriteLock* lock);   // gives the read lock back
 
@@ -569,12 +548,6 @@ public:
 class TESObjectREFR : public TESForm {
 public:
     BSPointerHandle<TESObjectREFR> GetHandle();
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 };
 
 template <class T>

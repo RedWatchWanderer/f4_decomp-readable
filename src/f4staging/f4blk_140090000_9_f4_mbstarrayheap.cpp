@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -20,17 +21,6 @@ namespace f4m_1400992c0 {
 enum EXTRA_DATA_TYPE
 {
     EXTRA_CELL_GRASS_DATA = 0xa7
-};
-
-// src: PDB 1.10.155 (members, the write-lock methods, their parameters; the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
 };
 
 // src: PDB 1.10.155 (Lock and Unlock with their parameter): the write-lock policy of the shared header's BSAutoLock
@@ -169,17 +159,6 @@ namespace f4m_140099510 {
 enum EXTRA_DATA_TYPE
 {
     EXTRA_CELL_GRASS_DATA = 0xa7
-};
-
-// src: PDB 1.10.155 (members, the write-lock methods, their parameters; the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
 };
 
 // src: PDB 1.10.155 (Lock and Unlock with their parameter): the write-lock policy of the shared header's BSAutoLock

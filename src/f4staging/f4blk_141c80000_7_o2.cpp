@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c80000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <cstring>
 #include "BSTArray.h"
 #include <intrin.h>
@@ -155,11 +156,6 @@ namespace f4m_141c87210 {
 // Registry, the manager's instance pointer (in a comment; the global keeps its placeholder). The B+ tree types are
 // written as plain classes for this one instance (the game's are templates). Private stand-ins until include/ has
 // them; the lock callee after F4SE 0.6.23 GameTypes.h.
-
-struct BSReadWriteLock
-{
-    uint8_t unknown000[8];
-};
 
 void FUN_141b10930(BSReadWriteLock* lock);  // BSReadWriteLock::LockForRead (src: F4SE 0.6.23 GameTypes.h)
 
@@ -979,10 +975,6 @@ void StaticTriShapeManager::FUN_141c87bc0()
 
 // @f4 0x141c87c40
 namespace f4m_141c87c40 {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
-
 extern void FUN_141b10bf0(BSReadWriteLock* lock);
 
 struct Sub68 {
@@ -1045,12 +1037,6 @@ void fn_141c87c40(Obj1c87c40* self) {
 
 // @f4 0x141c87ce0
 namespace f4m_141c87ce0 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
-
 struct LockHolder_141c87ce0 {
     uint8_t unk00[0x20];
     BSReadWriteLock lock;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1402b0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -13,11 +14,6 @@
 // @f4 0x1402b92d0
 namespace f4m_1402b92d0 {
 // src: PC_PDB_2019 0x1402b92d0
-
-struct BSReadWriteLock {
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 template <class T>
 struct BSAutoWriteLockPolicy {
@@ -101,15 +97,6 @@ extern int DAT_1438cce00;
 extern MemoryManager DAT_1438cc980;
 
 void FUN_141b0f450(MemoryManager* a_manager, int* a_state);
-
-class BSReadWriteLock
-{
-public:
-	void UnlockWrite();
-
-	volatile long writerThread;
-	volatile long lockCount;
-};
 
 void FUN_141b109b0(BSReadWriteLock* a_lock);
 

@@ -1,18 +1,13 @@
 // src/f4staging/f4blk_140540000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "TESForm.h"
 
 // @f4 0x14054baf0
 namespace f4m_14054baf0 {
-class BSReadWriteLock {
-public:
-    void LockForRead();   // src: PC_PDB_2019 0x141b10930
-    void UnlockRead();    // src: PC_PDB_2019 0x141b10bf0
-};
-
 class ReadGuard {
     BSReadWriteLock* lock;
 public:

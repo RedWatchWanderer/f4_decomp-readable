@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSScrapArray.h"
 #include "TESForm.h"
 
@@ -31,9 +32,6 @@ class PlayerCharacter {
 
 protected:
   void PreloadLinkedAreas() throw();
-};
-struct BSReadWriteLock {
-  unsigned state[2];
 };
 struct LoadedReferenceMap {
   BSReadWriteLock Lock;

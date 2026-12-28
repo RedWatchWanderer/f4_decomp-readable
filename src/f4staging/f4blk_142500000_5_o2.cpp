@@ -216,12 +216,6 @@ void FUN_1425059e0(MovementAgentPathFollowerStandard* object, void* unused, uint
 
 // @f4 0x142505a30
 namespace f4m_142505a30 {
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
-
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
@@ -337,12 +331,6 @@ bool IsFinished(MovementAgentPathFollowerStandard* follower)
 namespace f4m_142505ab0 {
 class MovementAgentPathFollowerStandard;
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
-
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
@@ -379,11 +367,6 @@ float FUN_142505b00(const void* self)
 
 // @f4 0x142505b10
 namespace f4m_142505b10 {
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lock;
-};
-
 extern "C" void FUN_141b10930(BSReadWriteLock* lock);
 extern "C" void FUN_141b10bf0(BSReadWriteLock* lock);
 
@@ -417,15 +400,6 @@ bool fn_142505b10(const MovementAgentPathFollowerStandard* self) {
 
 // @f4 0x142505b70
 namespace f4m_142505b70 {
-// The engine's read/write lock.  src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    char m_pad000[8];
-};
-
 // A path-following movement agent.  src: PC_PDB_2019 (MovementAgentPathFollowerStandard)
 class MovementAgentPathFollowerStandard
 {
@@ -479,12 +453,6 @@ bool MovementAgentPathFollowerStandard::IsMoving() const
 
 // @f4 0x142505bd0
 namespace f4m_142505bd0 {
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
-
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 

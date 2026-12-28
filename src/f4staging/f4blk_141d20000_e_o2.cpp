@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141d20000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <DirectXMath.h>
 #include <DirectXPackedVector.h>
 #include <stdint.h>
@@ -752,11 +753,6 @@ namespace f4m_141d2eae0 {
 // Class names from RTTI; the container (CommonLibF4 NiObjectNET.h names it NiExtraDataContainer; its entries laid out
 // as include/BSTArray.h, the lock at +0x18) and the visitor are private stand-ins; the lock scope after CommonLibF4
 // BSLock.h (BSAutoReadLock).
-
-struct BSReadWriteLock
-{
-    uint8_t unknown000[8];
-};
 
 void FUN_141b10930(BSReadWriteLock* lock);  // BSReadWriteLock::LockForRead (src: F4SE 0.6.23 GameTypes.h)
 void FUN_141b10bf0(BSReadWriteLock* lock);  // BSReadWriteLock::UnlockRead (src: F4SE 0.6.23 GameTypes.h)

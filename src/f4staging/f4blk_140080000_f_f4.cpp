@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140080000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "Setting.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
@@ -105,16 +106,6 @@ public:
     virtual ~ExtraActivateRefChildren();
 
     BSSimpleList<REF_ACTIVATE_DATA*> kChildren;  // 18
-};
-
-// src: PC_PDB_2019 (class and member names)
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
 };
 
 // src: PC_PDB_2019 (class name)

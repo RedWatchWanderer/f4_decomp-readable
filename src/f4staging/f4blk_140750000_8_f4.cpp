@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140750000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -54,15 +55,6 @@ template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
     T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
 };
 
 class BSAutoReadLock {

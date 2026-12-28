@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "ActorValueOwner.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
@@ -38,18 +39,6 @@ public:
     unsigned short usRefScale;   // 0x108
     unsigned char eModelState;   // 0x10a
     bool bPredestroyed;   // 0x10b
-};
-
-// BSReadWriteLock.h layout, plus its members (Q5 debt: flag-only).
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;   // 0x4
 };
 
 class BSAutoReadLock {

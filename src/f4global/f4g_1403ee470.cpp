@@ -1,5 +1,6 @@
 extern const char DAT_142c5fa3c[];
 #include "Setting.h"
+#include "BSReadWriteLock.h"
 extern SettingT<GameSettingCollection> fSubtitleSpeechDelay;
 #include "BSFixedString.h"
 #include "NiPoint3.h"
@@ -98,9 +99,6 @@ public:
   BSISoundCategory category;
 };
 class BGSScene : public TESForm {};
-class BSReadWriteLock {
-  unsigned data[2];
-};
 struct BSReadLockGuard {
   BSReadWriteLock *lock;
   BSReadLockGuard(BSReadWriteLock *p) : lock(p) { FUN_141b10930(lock); }

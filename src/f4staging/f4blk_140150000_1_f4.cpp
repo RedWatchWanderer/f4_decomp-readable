@@ -1,20 +1,11 @@
 // src/f4staging/f4blk_140150000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "Setting.h"
 
 // @f4 0x140151e30
 namespace f4m_140151e30 {
-// A lock that many readers or one writer can hold.  src: PC_PDB_2019 (class name); layout src: reasoned
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForWrite();
-    void UnlockWrite();
-    volatile uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
-
 // The engine's CRC-32.  src: PC_PDB_2019 (namespace name)
 namespace BSCRC32 {
     // src: PC_PDB_2019 (bound name); parameter names src: reasoned

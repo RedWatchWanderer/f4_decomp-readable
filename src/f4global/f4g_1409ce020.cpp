@@ -1,4 +1,5 @@
 #include "MemoryManager.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
@@ -62,13 +63,6 @@ namespace TESModelDB {
 class TESQueuedHandles : public QueuedFile {};
 } // namespace TESModelDB
 typedef BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles> ModelQueue;
-struct BSReadWriteLock {
-    unsigned writer, state;
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    void LockForRead() throw();
-    void UnlockRead() throw();
-};
 template <class T> struct ReadPolicy {
     static void Lock(T &l) { l.LockForRead(); }
     static void Unlock(T &l) { l.UnlockRead(); }

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400e0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <new>
 
@@ -8,12 +9,6 @@
 namespace f4m_1400e4240 {
 extern __declspec(thread) bool DAT_146a8c6d0;
 extern unsigned int DAT_1438cce04;
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 class BSAutoWriteLock {
 public:
@@ -436,13 +431,6 @@ void ModelLoader::CancelReferencesForCell(TESObjectCELL* apCell)
 
 // @f4 0x1400e4810
 namespace f4m_1400e4810 {
-class BSReadWriteLock {
-  unsigned writerThread;
-  volatile unsigned lockCount;
-
-public:
-  void UnlockWrite();
-};
 extern void FUN_141b109b0(BSReadWriteLock *);
 class BSWriteLockGuard {
   BSReadWriteLock *lock;

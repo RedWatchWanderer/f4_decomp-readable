@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140370000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
 
@@ -157,17 +158,6 @@ namespace BSCRC32
 	void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForWrite();
-	void UnlockWrite();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
-
 template <class T>
 struct BSAutoLockWriteLockPolicy
 {
@@ -292,14 +282,6 @@ void FUN_141b109b0(void*);
 void FUN_141b107a0(void*, int, int);
 void FUN_141b10c00(void*);
 extern "C" __declspec(dllimport) int __stdcall memcpy_s(void*, size_t, const void*, size_t);
-
-struct BSReadWriteLock
-{
-    uint32_t writerThread;
-    uint32_t locks;
-    void LockForWrite() { FUN_141b109b0(this); }
-    void UnlockWrite() { FUN_141b10c00(this); }
-};
 
 template <class T>
 struct BSAutoWriteLockPolicy

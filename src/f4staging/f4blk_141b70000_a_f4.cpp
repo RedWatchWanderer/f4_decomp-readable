@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141b70000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <cstdint>
 #include <cstring>
 #include <intrin.h>
@@ -11,14 +12,6 @@
 // @f4 0x141b7a0c0
 namespace f4m_141b7a0c0 {
 extern "C" unsigned int DAT_143845978;
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t m_threadId;
-    uint32_t m_lock;
-};
 
 struct BSAutoWriteLock {
     BSReadWriteLock* m_lock;
@@ -197,15 +190,6 @@ struct Unknown141b7a2b0ContextScope {
     ~Unknown141b7a2b0ContextScope() { DAT_146a8c9c0 = saved; }
 
     uint32_t saved;
-};
-
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock, f4decomp_symbols.json
-struct BSReadWriteLock {
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
 };
 
 // Locks a BSReadWriteLock for writing through the engine's scoped guard.
@@ -410,7 +394,6 @@ template<class T,class Policy=BSTSmartPointerIntrusiveRefCount>class BSTSmartPoi
 {
 public:T* p;
 };
-class BSReadWriteLock {public: void LockForWrite(); void UnlockWrite(); unsigned int uiWriterThread,uiLock;};
 namespace BSResource
 {
  enum ErrorCode:unsigned int {kNone=0,kNotExist=1,kInvalidPath=2,kFileError=3,kInvalidType=4,kMemoryError=5,kBusy=6,kInvalidParam=7,kUnsupported=8};

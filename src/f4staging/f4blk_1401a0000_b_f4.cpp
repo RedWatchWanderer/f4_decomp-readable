@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401a0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
@@ -108,17 +109,6 @@ namespace f4m_1401aba60 {
 // src: PC_PDB_2019 0x1401aba60
 // void BGSInventoryList::Clear() (Shared/misc/BGSInventoryList.cpp): under the write lock, destroys every item stack,
 // frees the array, drops the owner's inventory agents and tells the listeners the list was cleared.
-
-// src: PC_PDB_2019 (BSReadWriteLock, reduced to what this function uses)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;   // 00
-    uint32_t uiLockCount;      // 04
-};
 
 // src: PC_PDB_2019 (BSAutoWriteLock)
 class BSAutoWriteLock
@@ -257,17 +247,6 @@ void BGSInventoryList::Clear()
 
 // @f4 0x1401abb40
 namespace f4m_1401abb40 {
-// The engine's reader/writer lock.  src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the owning thread's id,
-// then the lock count). LockForRead is 0x141b10930 and UnlockRead is 0x141b10bf0.
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
-
 // The scoped guard policy that takes the reader side of the lock.
 // src: PC_PDB_2019 (BSAutoLockReadLockPolicy<BSReadWriteLock>; the game inlines both halves at the call site,
 // its out-of-line forms are 0x14000af90-style entries in the symbol registry).
@@ -360,16 +339,6 @@ unsigned int BGSInventoryList::GetCount(const TESBoundObject* apObject) const
 // @f4 0x1401abbb0
 namespace f4m_1401abbb0 {
 class TESObjectREFR;
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile int32_t iLock;
-};
 
 class BSAutoReadLock
 {
@@ -494,18 +463,6 @@ class BSPointerHandle
 {
 public:
     Handle m_handle;
-};
-
-// src: PC_PDB_2019 (BSReadWriteLock; 8 bytes)
-// src: modding-community layout (the writing thread, then the lock count)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();   // src: PC_PDB_2019 0x141b10930
-    void UnlockRead();    // src: PC_PDB_2019 0x141b10bf0
-
-    uint32_t uiWriterThread;    // 00
-    uint32_t uiLock;            // 04
 };
 
 // src: PC_PDB_2019 (BGSEquipIndex; 4 bytes)

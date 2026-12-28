@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f30000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
@@ -94,9 +95,6 @@ float FUN_140f3c130(Owner_140f3c130* self)
 
 // @f4 0x140f3c180
 namespace f4m_140f3c180 {
-struct BSReadWriteLock {
-  void UnlockWrite();
-};
 extern void FUN_141b109b0(BSReadWriteLock *lock);
 
 class ScopedWriteLock {
@@ -160,16 +158,6 @@ void FUN_140f3c1e0(Owner140f3c1e0_140f3c1e0* self, float value)
 
 // @f4 0x140f3c2c0
 namespace f4m_140f3c2c0 {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
-
 class BSAutoWriteLock
 {
 public:

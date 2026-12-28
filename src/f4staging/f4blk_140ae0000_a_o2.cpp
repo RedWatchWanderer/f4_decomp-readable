@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ae0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <functional>
 #include <intrin.h>
 #include "BSTArray.h"
@@ -431,12 +432,6 @@ int Owner_140aea930::FUN_140aea930()
 
 // @f4 0x140aea9b0
 namespace f4m_140aea9b0 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
-
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 
 struct AutoWriteLock {
@@ -866,11 +861,6 @@ uint32_t FUN_140aeae10(Query_140aeae10* query, uint8_t skipFlagged)
 // @f4 0x140aeafc0
 namespace f4m_140aeafc0 {
 // src: PC_PDB_2019 0x140aeafc0
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 class Interface3DEnumHelper;
 

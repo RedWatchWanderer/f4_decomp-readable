@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141db0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -760,12 +761,6 @@ public:
     uint32_t uiUnknown4c;
 
     bhkCollisionQueryRequest& operator=(const bhkCollisionQueryRequest& arOther);
-};
-
-struct BSReadWriteLock
-{
-    void LockForRead();
-    void UnlockRead();
 };
 
 extern BSReadWriteLock DAT_1465443b0;

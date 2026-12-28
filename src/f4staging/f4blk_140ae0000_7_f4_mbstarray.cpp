@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
@@ -135,20 +136,6 @@ class BSTAlignedHeapArrayAllocator<ByteAlignment>::Allocator : public BSTAligned
 {
 public:
     typedef typename BSTAlignedHeapArrayAllocator<ByteAlignment>::AllocatorFunctor Functor;
-};
-
-// src: PDB 1.10.155 (class, members, the two lock methods, the size, 0x8); a private stand-in of the flag-only kit
-// class (the header declares no methods)
-class BSReadWriteLock
-{
-public:
-    BSReadWriteLock();
-
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
 };
 
 // src: PDB 1.10.155 (the write-lock policy: its two static members)

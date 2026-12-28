@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140090000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "Setting.h"
 #include "NiRefObject.h"
 #include <new>
@@ -452,18 +453,6 @@ public:
 
 // ExtraDataList::GetByType (bound in the shared symbol map)
 BSExtraData* FUN_1400436a0(class ExtraDataList* apList, uint8_t aeType);
-
-// src: PC_PDB_2019 (class and member names)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 // Read-locking policy for BSAutoLock.  src: PC_PDB_2019 (BSAutoReadLockPolicy)
 template <class T>

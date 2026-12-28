@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400c0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -9,15 +10,6 @@
 
 // @f4 0x1400c0110
 namespace f4m_1400c0110 {
-struct BSReadWriteLock
-{
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
-
 struct AliasForm_1400c0110
 {
     uint8_t pad00[0x1c];
@@ -83,15 +75,6 @@ bool ExtraAliasInstanceArray::HasQuestObject() const
 
 // @f4 0x1400c01b0
 namespace f4m_1400c01b0 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
 class BSAutoReadLock {
 public:
     BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
@@ -208,15 +191,6 @@ bool ExtraAliasInstanceArray::HasNonStartsEnabledAlias() const
 
 // @f4 0x1400c0260
 namespace f4m_1400c0260 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
 class BSAutoReadLock {
 public:
     BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
@@ -297,15 +271,6 @@ bool ExtraAliasInstanceArray::IsEssential() const
 
 // @f4 0x1400c0300
 namespace f4m_1400c0300 {
-struct BSReadWriteLock
-{
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
-
 struct AliasForm_1400c0300
 {
     uint8_t pad00[0x1c];
@@ -371,15 +336,6 @@ bool ExtraAliasInstanceArray::IsProtected() const
 // @f4 0x1400c03a0
 namespace f4m_1400c03a0 {
 class TESQuest;
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t threadId;
-    uint32_t lockState;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

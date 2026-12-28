@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
@@ -20,15 +21,6 @@ public:
     ~AutoMemContext() { DAT_146a8c9c0 = previous; }
 
     uint32_t previous;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
 };
 
 class BSAutoWriteLock {
@@ -369,15 +361,6 @@ public:
     ~AutoMemContext() { DAT_146a8c9c0 = previous; }
 
     uint32_t previous;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
 };
 
 class BSAutoWriteLock {

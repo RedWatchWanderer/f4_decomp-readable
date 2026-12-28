@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140db0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
@@ -1359,14 +1360,6 @@ void Unknown140db5cc0::FUN_140db5cc0()
 
 // @f4 0x140db5fd0
 namespace f4m_140db5fd0 {
-// src: Bethesda's BSReadWriteLock (UnlockWrite is a named function)
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-    uint8_t unk00[8];
-};
-
 void FUN_141b109b0(BSReadWriteLock* lock); // LockForWrite
 void FUN_1400804c0(void* list, uint8_t flags);
 

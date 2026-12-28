@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403a0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -72,12 +73,6 @@ public:
 };
 
 extern const NiPoint3 DAT_1438487b0;      // NiPoint3::UNIT_Y
-
-class BSReadWriteLock {
-public:
-    uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
 
 extern void FUN_141b10930(BSReadWriteLock* self);
 extern void FUN_141b10bf0(BSReadWriteLock* self);

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1416a0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
@@ -531,16 +532,6 @@ namespace f4m_1416a7df0 {
 // src: PC_PDB_2019 (class names)
 class hkbNode;
 class hkbAnimationBindingWithTriggers : public hkReferencedObject {
-};
-
-// src: PC_PDB_2019 (class and member names, bound in the shared symbol map)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile int iWriterThread;
-    volatile int iLock;
 };
 
 // An idle animation loaded for the behaviour graphs: its handle, binding and template node.  Reasoned layout.

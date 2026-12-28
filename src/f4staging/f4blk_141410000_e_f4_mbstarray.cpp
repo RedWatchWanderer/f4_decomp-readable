@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -378,17 +379,6 @@ unsigned int AddUnique(BSTArray<Item, BlockAllocator>& arArray, const Item& arVa
         index = arArray.Add(arValue);
     return index;
 }
-
-// src: PDB 1.10.155 (LockForRead and UnlockRead); a private stand-in until include/ has it
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint8_t unknown000[0x8];
-};
 
 // src: PDB 1.10.155 (Lock and Unlock with their parameter): the read-lock policy of the shared header's BSAutoLock
 template <class T>

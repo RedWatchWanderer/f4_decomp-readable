@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140390000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <new>
@@ -130,15 +131,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& aCRC, unsigned int auiData, unsigned int auiSeed);
 }  // namespace BSCRC32
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    int32_t iLock;
-};
-
 // Holds a read lock on a BSReadWriteLock for the lifetime of the scope.
 class BSAutoReadLock {
 public:
@@ -226,17 +218,6 @@ bool ExteriorCellLoader::CellIsQueued(TESObjectCELL* apInterior) const {
 
 // @f4 0x140391cc0
 namespace f4m_140391cc0 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
 class BSAutoReadLock {
 public:
     BSAutoReadLock(BSReadWriteLock& target) : lock(&target) { lock->LockForRead(); }
@@ -694,17 +675,6 @@ public:
 class IOManager { public: bool AddTask(IOTask *); };
 extern IOManager *DAT_145fff088;
 
-// src: PC_PDB_2019 BSReadWriteLock
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
 template<class T> struct BSAutoLockReadLockPolicy
 {
     static void Lock(T &lock) { lock.LockForRead(); }

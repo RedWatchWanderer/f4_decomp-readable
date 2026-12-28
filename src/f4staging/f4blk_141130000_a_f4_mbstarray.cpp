@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
@@ -434,16 +435,6 @@ class CombatBehaviorFleeBase
 public:
 	NiPointer<CombatPath> spPath;
 	NiPointer<CombatDisableAimController> spAimController;
-};
-
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiThreadID;
-	volatile uint32_t uiLockCount;
 };
 
 class BSAutoReadLock

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140030000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -215,9 +216,6 @@ UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* U
 
 // @f4 0x14003a5e0
 namespace f4m_14003a5e0 {
-class BSReadWriteLock {
-  unsigned state, writer;
-};
 extern void FUN_141b10930(BSReadWriteLock *self);
 extern void FUN_141b10bf0(BSReadWriteLock *self);
 extern void FUN_141b107a0(unsigned &aiCRC, unsigned auiData,

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140040000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <new>
@@ -145,14 +146,6 @@ InitActionFactory& BSTSingletonImplicit<InitActionFactory>::QInstance()
 // @f4 0x140046150
 namespace f4m_140046150 {
 // src: PC_PDB_2019 0x140046150
-struct BSReadWriteLock
-{
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock_140046150
 {

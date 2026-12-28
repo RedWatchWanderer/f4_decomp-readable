@@ -297,15 +297,6 @@ void CDX::QueueMaterials(Tree::Cursor &aCursor, const CDXInfoKey &aCellKey, IO_T
 namespace f4m_14036df80 {
 // src: PC_PDB_2019 0x14036df80
 
-class BSReadWriteLock {
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-    unsigned int uiWriterThread;   // 00
-    unsigned int uiLockValue;      // 04
-};
-
 class BSAutoWriteLock {
 public:
     BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
