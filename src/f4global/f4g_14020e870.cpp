@@ -1,4 +1,5 @@
 #include "TESForm.h"
+#include "ActorValueOwner.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 template<class T, class U> struct BSTTuple;
@@ -20,11 +21,6 @@ class ActorValueInfo;
 class Projectile;
 class BGSKeyword;
 class TESBoundObject : public TESForm {};
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo&) const;
-};
 class BSHandleRefObject : public NiRefObject {
 public:
     void DecRef() {

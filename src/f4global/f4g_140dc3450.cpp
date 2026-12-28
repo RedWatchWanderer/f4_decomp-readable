@@ -3,6 +3,7 @@
 // the looking-height multiplier setting.
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "NiPoint3.h"
 #include "OBJ_REFR.h"
@@ -158,16 +159,6 @@ class IKeywordFormBase
 {
 public:
     virtual ~IKeywordFormBase();
-};
-
-// src: PDB 1.10.155 (class ActorValueOwner: the virtual destructor and its accessors)
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo&) const;
-    virtual float GetPermanentActorValue(const ActorValueInfo&) const;
-    virtual float GetBaseActorValue(const ActorValueInfo&) const;
 };
 
 // src: PDB 1.10.155 (class IPostAnimationChannelUpdateFunctor: the virtual destructor)

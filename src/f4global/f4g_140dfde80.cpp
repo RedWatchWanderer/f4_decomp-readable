@@ -1,5 +1,6 @@
 // src: PC_PDB_2019 0x140dfde80
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -296,11 +297,6 @@ namespace BGSInventoryListEvent {
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>

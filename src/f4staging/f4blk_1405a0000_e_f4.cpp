@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1405a0000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "BSTArray.h"
 #include <new>
 #include <stdlib.h>
@@ -198,11 +199,6 @@ public:
     void SetConfidence(unsigned char confidence, bool modified);
     void SetEnergyLevel(unsigned char energyLevel, bool modified);
     uint8_t pad08[0x20];
-};
-// Something that has actor values.  src: PC_PDB_2019 (class name)
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 // The base of the actor forms.  src: PC_PDB_2019 (class name); bases src: the game's vtables

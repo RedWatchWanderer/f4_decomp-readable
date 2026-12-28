@@ -1873,7 +1873,7 @@
 "??0TESRaceForm@f4m_1405ae800@@QEAA@XZ":"0x140164ce0",
 "??4BSFixedStringCS@f4m_1405aece0@@QEAAAEAV01@AEBV01@@Z":"0x141b42850",
 "??_7TESNPC@f4m_1405ae800@@6B?$BSTEventSink@VMenuOpenCloseEvent@f4m_1405ae800@@@1@@":"0x142cba5d8",
-"??_7TESNPC@f4m_1405ae800@@6BActorValueOwner@1@@":"0x142cba2b8",
+"??_7TESNPC@f4m_1405ae800@@6BActorValueOwner@@@":"0x142cba2b8",
 "??_7TESNPC@f4m_1405ae800@@6BBGSAttackDataForm@1@@":"0x142cba408",
 "??_7TESNPC@f4m_1405ae800@@6BBGSDestructibleObjectForm@1@@":"0x142cba318",
 "??_7TESNPC@f4m_1405ae800@@6BBGSForcedLocRefType@1@@":"0x142cba558",
@@ -34799,7 +34799,7 @@
 },
 {
 "address":"0x140660220",
-"symbol":"?CalcStagger@CombatFormulas@f4m_140660220@@SA?AW4STAGGER_MAGNITUDE@2@PEAVActorValueOwner@2@0H@Z",
+"symbol":"?CalcStagger@CombatFormulas@f4m_140660220@@SA?AW4STAGGER_MAGNITUDE@2@PEAVActorValueOwner@@0H@Z",
 "size":316
 },
 {

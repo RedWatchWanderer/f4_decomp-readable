@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141030000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -133,16 +134,6 @@ struct HandleEntry {
 extern HandleEntry DAT_1438cd030[];
 
 class ActorValueInfo;
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner() throw();
-  virtual float GetActorValue(const ActorValueInfo *) const;
-  virtual float GetPermanentActorValue(const ActorValueInfo *) const;
-  virtual float GetBaseActorValue(const ActorValueInfo *) const;
-  float GetBaseActorValueNoThrow(const ActorValueInfo *apInfo) const throw() {
-    return GetBaseActorValue(apInfo);
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0x58 - 0x30];

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fa0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "BSTArray.h"
 
 // @f4 0x140fa2f20
@@ -51,12 +52,6 @@ class IKeywordFormBase
 {
 public:
     virtual ~IKeywordFormBase();
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
