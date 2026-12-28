@@ -144,15 +144,6 @@ public:
     uint64_t unk018;
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk008;
-    uint64_t unk010;
-};
-
 class IMovementState
 {
 public:

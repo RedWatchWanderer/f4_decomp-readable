@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141080000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
@@ -570,13 +571,6 @@ public:
     bool bPredestroyed;
 };
 class IPostAnimationChannelUpdateFunctor { public: virtual ~IPostAnimationChannelUpdateFunctor(); };
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    void* pUnknown08; // meaning unknown
-    unsigned char ucUnknown10; // meaning unknown
-};
 class ActorState
 {
 public:

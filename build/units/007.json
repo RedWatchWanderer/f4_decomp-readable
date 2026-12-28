@@ -148110,7 +148110,7 @@
 "??_7PlayerCharacter@f4m_140e986d0@@6BIKeywordFormBase@@@":"0x142d443e0",
 "??_7PlayerCharacter@f4m_140e986d0@@6BIMovementPlayerControlsFilter@1@@":"0x142d44758",
 "??_7PlayerCharacter@f4m_140e986d0@@6BIPostAnimationChannelUpdateFunctor@@@":"0x142d446a8",
-"??_7PlayerCharacter@f4m_140e986d0@@6BMagicTarget@1@@":"0x142d44468",
+"??_7PlayerCharacter@f4m_140e986d0@@6BMagicTarget@@@":"0x142d44468",
 "??_7PlayerCharacter@f4m_140e986d0@@6BTESForm@@@":"0x142d438e8",
 "?Clear@?$BSTArray@V?$hkRefPtr@VhknpBSMouseSpringAction@f4m_140e986d0@@@@VBSTArrayHeapAllocator@@@f4m_140e986d0@@QEAAX_N@Z":"0x140ee1c30",
 "?Clear@Entries@BGSCharacterTint@f4m_140e986d0@@QEAAXXZ":"0x1402aa9c0",

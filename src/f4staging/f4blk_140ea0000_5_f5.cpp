@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ea0000_5_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSFixedString.h"
 
 // @f4 0x140ea5ab0
@@ -330,14 +331,6 @@ public:
     unsigned int nInteractingState : 2;
     unsigned int bHeadTrackRotation : 1;
     unsigned int bInSyncAnim : 1;
-};
-
-class MagicTarget {
-public:
-    virtual void unkvf000() = 0;
-
-    uint64_t unk008;
-    uint64_t unk010;
 };
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState {

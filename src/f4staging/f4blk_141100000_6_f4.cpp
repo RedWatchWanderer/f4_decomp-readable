@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141100000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -692,14 +693,6 @@ public:
     void* pUnknown0F8;
     void* pUnknown100;
     void* pUnknown108;
-};
-
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-    void* pUnknown08;
-    void* pUnknown10;
 };
 
 class IMovementState {

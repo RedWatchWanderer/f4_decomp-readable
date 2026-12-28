@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140580000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -543,13 +544,6 @@ public:
 };
 extern MenuTopicManager* DAT_1458ceb30; // MenuTopicManager::pinstanceS
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 class ActorState
 {
 public:

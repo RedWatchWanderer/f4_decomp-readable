@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f40000_a_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -338,13 +339,6 @@ public:
         const unsigned stateOffset = GetGunState() - GUN_STATE_SIGHTED;
         return (stateOffset & ~firingOffset) == 0;
     }
-};
-
-struct MagicTarget
-{
-    virtual ~MagicTarget();
-    void* postUpdateDispelList;
-    unsigned char ucFlags;
 };
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState

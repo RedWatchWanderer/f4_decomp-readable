@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140db0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -522,7 +523,6 @@ class AIProcess;
 
 
 
-class MagicTarget { public: virtual ~MagicTarget(); unsigned __int64 unk08, unk10; };
 class ActorState { public: virtual ~ActorState(); unsigned __int64 state; };
 class IPostAnimationChannelUpdateFunctor { public: virtual ~IPostAnimationChannelUpdateFunctor(); };
 struct BSMovementDataChangedEvent;

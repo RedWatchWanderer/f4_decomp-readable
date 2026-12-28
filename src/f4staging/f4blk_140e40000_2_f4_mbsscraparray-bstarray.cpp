@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <intrin.h>
 #include "Setting.h"
 #include "BSTArray.h"
@@ -225,13 +226,6 @@ public:
     unsigned char pad_0030[0xe0 - 0x30];
     TESBoundObject* pObjectReference;   // e0
     unsigned char pad_00e8[0x110 - 0xe8];
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    unsigned char pad_0008[0x10];
 };
 
 class ActorState

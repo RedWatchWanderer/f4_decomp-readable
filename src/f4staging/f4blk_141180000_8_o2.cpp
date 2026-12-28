@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141180000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "TESForm.h"
@@ -22,14 +23,6 @@ class TESObjectREFR : public TESForm
     uint64_t unknownC0, unknownC8, unknownD0, unknownD8;
     uint64_t unknownE0, unknownE8, unknownF0, unknownF8;
     uint64_t unknown100, unknown108;
-};
-
-// src: RTTI. Partial base declarations for the Actor adjustment.
-class MagicTarget
-{
-protected:
-    virtual ~MagicTarget();
-    uint64_t unknown08, unknown10;
 };
 
 class ActorState

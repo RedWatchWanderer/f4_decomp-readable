@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f00000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -660,11 +661,6 @@ public:
 
 private:
     std::aligned_storage<264, 8>::type referenceState;
-};
-
-// src: PC_PDB_2019 (base layouts preceding the fields used here)
-class MagicTarget {
-    std::aligned_storage<24, 8>::type magicTargetState;
 };
 
 class ActorState {

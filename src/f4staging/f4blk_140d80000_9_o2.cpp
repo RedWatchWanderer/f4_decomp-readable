@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d80000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -651,15 +652,6 @@ private:
     uint64_t unidentified108;
 };
 
-// src: PC_PDB_2019 (Actor base class).
-class MagicTarget {
-protected:
-    virtual ~MagicTarget();
-
-    uint64_t unidentified008;
-    uint64_t unidentified010;
-};
-
 // src: reasoned names for the movement states.
 enum ActorLifeState {
     kAlive = 0,
@@ -1023,15 +1015,6 @@ namespace f4m_140d89d40 {
 
 
 // Private stand-ins until include/ has the types.
-
-// src: RTTI (MagicTarget)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    unsigned char unknown008[0x10];
-};
 
 // src: RTTI (IMovementState)
 class IMovementState

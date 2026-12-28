@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e70000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "NiPoint3.h"
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
@@ -737,14 +738,6 @@ public:
 
 private:
     uint8_t referenceData[0x110 - 0x30];
-};
-
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-private:
-    uint8_t targetData[0x10];
 };
 
 enum SIT_SLEEP_STATE { kNotSittingOrSleeping = 0 };

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409c0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -1381,15 +1382,6 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(const BSPointerHandle<TESObjec
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, spref);
     return spref;
 }
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;  // +08 guess
-    unsigned char ucFlags;        // +10 guess
-};
 
 class ActorState
 {

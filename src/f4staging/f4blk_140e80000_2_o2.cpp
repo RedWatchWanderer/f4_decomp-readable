@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e80000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
@@ -179,15 +180,6 @@ struct MiddleHighProcessData
     uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
     uint64_t : 64; uint32_t : 32;
     ObjectRefHandle hCurrentFurniture;
-};
-
-// src: PC_PDB_2019, Actor base names and positions.
-class MagicTarget
-{
-protected:
-    virtual ~MagicTarget();
-    uint64_t : 64;
-    uint64_t : 64;
 };
 
 class ActorState

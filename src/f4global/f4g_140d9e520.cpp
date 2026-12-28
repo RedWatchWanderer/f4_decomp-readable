@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -194,17 +195,6 @@ private:
     uint64_t unresolved100;
     uint64_t unresolved108;
 
-};
-
-// src: PC_PDB_2019 base classes and the actor life-state comparison
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-private:
-    uint64_t unresolved08;
-    uint64_t unresolved10;
 };
 
 class ActorState

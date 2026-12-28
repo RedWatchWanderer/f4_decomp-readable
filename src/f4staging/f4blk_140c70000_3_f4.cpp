@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c70000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <intrin.h>
 
 // @f4 0x140c73b00
@@ -185,16 +186,6 @@ enum ACTOR_LIFE_STATE
 {
     ACTOR_LIFE_STATE_ALIVE = 0,
     ACTOR_LIFE_STATE_ESSENTIAL_DOWN = 7
-};
-
-// src: RTTI (MagicTarget: Actor base sub-object at 110, 0x18 bytes)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk08;                         // 08
-    uint64_t unk10;                         // 10
 };
 
 // src: RTTI (ActorState: Actor base sub-object at 128, 0x10 bytes)

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141180000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
@@ -166,21 +167,6 @@ public:
     void* spExtraList;             // 100
     uint64_t unk108;                        // 108
 
-};
-
-// src: RTTI (MagicTarget: Actor base sub-object at 110, 0x18 bytes)
-// src: modding-community layout (IsInvulnerable in virtual slot 4)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual bool IsInvulnerable() const;
-
-    uint64_t unk08;                         // 08
-    uint64_t unk10;                         // 10
 };
 
 

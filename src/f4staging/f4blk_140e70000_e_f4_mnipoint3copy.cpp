@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BaseFormComponent.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -496,30 +497,6 @@ public:
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
     uint8_t unknown0f0[0x20];
-};
-
-// src: PDB 1.10.155 (class, virtual slots, the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-
-private:
-    void* pPostUpdateDispelList;
-    unsigned char ucFlags;
-    uint8_t unknown011[0x7];
 };
 
 // src: PDB 1.10.155 (the flag word)

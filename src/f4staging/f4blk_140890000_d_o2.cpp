@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140890000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <intrin.h>
 #include "Actor.h"
 #include "BSTArray_inst.h"
@@ -158,12 +159,6 @@ public:
     char referenceState[0xf0 - 0x30];
     LOADED_REF_DATA *pLoadedData;
     char referenceTail[0x110 - 0xf8];
-};
-
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-    char magicTargetData[0x10];
 };
 
 class ActorState {

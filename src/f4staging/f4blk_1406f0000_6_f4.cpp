@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1406f0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "TESForm.h"
@@ -288,16 +289,6 @@ public:
     NiPoint3 kLocation;         // d0
     float fUnknownDC;           // dc
     uint8_t padE0[0x110 - 0xe0];
-};
-
-// src: RTTI (MagicTarget, the base sub-object of Actor at 110)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;
-    uint64_t uiUnknown10;
 };
 
 // src: PC_PDB_2019 (FLY_STATE)

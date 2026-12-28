@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "MagicTarget.h"
 // The shared header's own switch: it declares the array base's and the heap allocator's destructors, which the game's
 // code calls.
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -182,16 +183,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 private:
     uint8_t unknown030[0xE0];
-};
-
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-private:
-    uint8_t unknown008[0x10];
 };
 
 // src: PDB 1.10.155 (enumerators)

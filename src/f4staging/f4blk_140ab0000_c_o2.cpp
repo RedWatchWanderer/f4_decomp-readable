@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ab0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <string.h>
 #include <stdint.h>
 #include "BSSpinLock.h"
@@ -1340,13 +1341,6 @@ public:
     unsigned int bHeadTrackRotation : 1;
     unsigned int bInSyncAnim : 1;
     unsigned int : 10;
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint8_t unknown008[0x10];
 };
 
 class TESObjectREFR : public TESForm
