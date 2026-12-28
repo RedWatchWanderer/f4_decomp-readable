@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1408b0000_c_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 
 
 // @f4 0x1408bc1c0
@@ -19,16 +20,6 @@ template <class T>
 class NiPointer {
 public:
     T* m_pObject;
-};
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arRhs) : x(arRhs.x), y(arRhs.y), z(arRhs.z) {}
 };
 
 template <class T>
@@ -393,16 +384,6 @@ public:
     T* m_pObject;
 };
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arRhs) : x(arRhs.x), y(arRhs.y), z(arRhs.z) {}
-};
-
 template <class T>
 class CombatFlagsT {
 public:
@@ -763,16 +744,6 @@ template <class T>
 class NiPointer {
 public:
     T* m_pObject;
-};
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arRhs) : x(arRhs.x), y(arRhs.y), z(arRhs.z) {}
 };
 
 template <class T>

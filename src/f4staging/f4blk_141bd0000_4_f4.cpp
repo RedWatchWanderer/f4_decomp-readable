@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141bd0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <new>
 #include "BSFixedString.h"
 #include "NiObject.h"
@@ -122,18 +123,6 @@ class NiObjectNET : public NiObject {
     BSFixedString name;
     NiPointer<NiTimeController> controllers;
     NiExtraDataContainer* extra;
-};
-
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    float x, y, z;
 };
 
 struct NiPoint4 { float x, y, z, w; };

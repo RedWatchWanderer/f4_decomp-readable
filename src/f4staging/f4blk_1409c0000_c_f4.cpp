@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409c0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -1260,14 +1261,6 @@ public:
     unsigned int iFormID;             // +14
     unsigned short sInGameFormFlags;  // +18
     unsigned char cFormType;          // +1A
-};
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
 };
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3

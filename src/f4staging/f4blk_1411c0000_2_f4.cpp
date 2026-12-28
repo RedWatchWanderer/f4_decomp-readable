@@ -734,10 +734,6 @@ public:
   char formState[8];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-class NiPoint3 {
-public:
-  float x, y, z;
-};
 class Actor : public TESObjectREFR {
 public:
   char refState[0x134 - sizeof(TESObjectREFR)];
@@ -820,7 +816,6 @@ struct ActorRef {
 struct AITimeStamp {
   float fTimeStamp;
 };
-class NiPoint3;
 struct CombatState;
 struct CombatState {
   bool GetTargetLastSuspectedLocation(NiPoint3 &) const;

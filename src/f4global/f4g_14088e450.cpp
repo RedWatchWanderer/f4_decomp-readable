@@ -12,6 +12,7 @@
 // intelligence.
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include <float.h>
 #include <intrin.h>
@@ -283,15 +284,6 @@ class ActorStance;
 class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 class CombatController;
-
-// src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 // src: PC_PDB_2019 NiPoint2  (gamebryo/corelibs/nimain/nipoint2.h)
 class NiPoint2

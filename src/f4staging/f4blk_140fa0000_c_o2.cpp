@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fa0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
@@ -899,14 +900,6 @@ struct ScopedMemoryContext {
   uint32_t saved;
 };
 
-struct NiPoint3 {
-  float x, y, z;
-  void operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-  }
-};
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {
   void operator=(const NiPoint3 &p) {
     x = p.x;

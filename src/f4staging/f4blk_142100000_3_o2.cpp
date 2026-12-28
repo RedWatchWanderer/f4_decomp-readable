@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142100000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <stdint.h>
 #include <cstdarg>
 
@@ -73,20 +74,6 @@ template Rect<float>& Rect<float>::Intersect(float l, float t, float r, float b)
 
 // @f4 0x142103240
 namespace f4m_142103240 {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
-
 struct Rows_142103240 {
     NiPoint3 row0;
     NiPoint3 row1;

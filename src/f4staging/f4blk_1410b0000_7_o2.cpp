@@ -30,7 +30,6 @@ class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
 class BSFixedString;
 class BGSLocation;
-class NiPoint3;
 class NiPoint3A;
 class NiTransform;
 class NiNode;
@@ -143,14 +142,6 @@ public:
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
     uint8_t cFormType;
-};
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
 };
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
@@ -663,7 +654,6 @@ class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
 class BSFixedString;
 class BGSLocation;
-class NiPoint3;
 class NiPoint3A;
 class NiTransform;
 class NiNode;
@@ -776,14 +766,6 @@ public:
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
     uint8_t cFormType;
-};
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
 };
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3

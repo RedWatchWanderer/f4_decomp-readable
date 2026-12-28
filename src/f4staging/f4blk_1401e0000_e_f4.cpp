@@ -410,14 +410,6 @@ public:
     T* m_pObject;
 };
 
-// src: PC_PDB_2019 (class name)
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-
-    float x, y, z;
-};
-
 extern const NiPoint3 DAT_145c08da0;  // a zero point
 extern const NiPoint3 DAT_1438487b0;  // a zero angle
 

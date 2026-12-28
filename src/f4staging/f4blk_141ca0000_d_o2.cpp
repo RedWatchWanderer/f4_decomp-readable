@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141ca0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <cstring>
 #include "NiTransform.h"
 #include <intrin.h>
@@ -9,15 +10,6 @@
 
 // @f4 0x141cad5c0
 namespace f4m_141cad5c0 {
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    float Dot(const NiPoint3& point) const {
-        return x * point.x + y * point.y + z * point.z;
-    }
-};
-
 class NiPlane {
 public:
     enum Side { OnPlane, Positive, Negative };
@@ -91,15 +83,6 @@ bool BSMultiBoundOBB::WithinFrustum(const NiFrustumPlanes& frustum) const {
 
 // @f4 0x141cad790
 namespace f4m_141cad790 {
-class NiPoint3
-{
-public:
-    float x, y, z;
-
-    NiPoint3() {}
-    float operator*(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
-};
-
 enum PlaneSide
 {
     NO_SIDE,

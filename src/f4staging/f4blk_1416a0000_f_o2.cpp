@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1416a0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <new>
 #include <string.h>
 #include "BSTArray.h"
@@ -525,8 +526,6 @@ struct AnimationStanceStorage {
   }
 };
 
-class NiPoint3 {};
-
 class AnimationStanceDataBase {
 public:
   AnimationStanceDataBase() : value(0) {}
@@ -574,7 +573,6 @@ class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class IAnimationStanceData;
-class NiPoint3;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -702,7 +700,6 @@ class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class IAnimationStanceData;
-class NiPoint3;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>

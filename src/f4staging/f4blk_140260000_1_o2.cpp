@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140260000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
@@ -580,20 +581,6 @@ uint32_t FUN_1402617d0(ItemContainer_1402617d0* array, void* source)
 
 // @f4 0x140261850
 namespace f4m_140261850 {
-// NiPoint3
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& other)
-    {
-        value0 = other.value0;
-        value1 = other.value1;
-        value2 = other.value2;
-    }
-
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
-};
-
 // BSTArray<NiPoint3, BSTArrayHeapAllocator>
 struct NiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {
     uint32_t Add(NiPoint3&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
@@ -702,8 +689,6 @@ uint32_t BSTArrayNVFlex_DebrisTemplateBSTArrayHeapAllocatorArray::AddUninitializ
 
 // @f4 0x140261a00
 namespace f4m_140261a00 {
-struct NiPoint3;  // NiPoint3
-
 // BSTArray<NiPoint3, BSTArrayHeapAllocator>
 struct NiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {
     uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)

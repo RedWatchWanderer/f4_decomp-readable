@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140400000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 
 
 // @f4 0x140402270
@@ -104,15 +105,6 @@ bool FUN_140402350(const TESObjectREFR*)
 
 // @f4 0x140402360
 namespace f4m_140402360 {
-// A point in space.  src: Gamebryo naming
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& other) throw() : x(other.x), y(other.y), z(other.z) {}
-    float x;
-    float y;
-    float z;
-};
-
 class TESObjectCELL;
 bool FUN_1403b4b60(TESObjectCELL* cell, const NiPoint3* position, float* height) throw();
 

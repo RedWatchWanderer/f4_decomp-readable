@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142830000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <xutility>
 #include "MemoryManager.h"
 #include <vector>
@@ -515,10 +516,6 @@ bool FUN_14283a6a0(void* apArg)
 
 // @f4 0x14283a6d0
 namespace f4m_14283a6d0 {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-};
 struct NiMatrix3 {
     __declspec(align(16)) float rows[3][4];
     NiMatrix3(const NiMatrix3& rhs) {

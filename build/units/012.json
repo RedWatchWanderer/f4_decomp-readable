@@ -38219,7 +38219,7 @@
 },
 {
 "address":"0x141bd3270",
-"symbol":"?Sort@SortData@NiParticlesData@f4m_141bd3270@@QEAAXIPEBVNiPoint3@3@@Z",
+"symbol":"?Sort@SortData@NiParticlesData@f4m_141bd3270@@QEAAXIPEBVNiPoint3@@@Z",
 "size":479
 },
 {
@@ -51855,7 +51855,7 @@
 "?DAT_142e1ce4c@f4m_141c2ba20@@3MB":"0x142e1ce4c",
 "?DAT_142e1ee7c@f4m_141c2b8c0@@3MB":"0x142e1ee7c",
 "?DAT_142e1ee7c@f4m_141c2ba20@@3MB":"0x142e1ee7c",
-"?DAT_14384a538@f4m_141c2ba20@@3VNiPoint3@1@B":"0x14384a538",
+"?DAT_14384a538@f4m_141c2ba20@@3VNiPoint3@@B":"0x14384a538",
 "?DAT_145c0a848@f4m_141c2ba20@@3VNiQuaternion@1@B":"0x145c0a848",
 "?FUN_141c2be10@f4m_141c2b120@@YAXPEAUInterp_141c2b120@1@PEAM1H@Z":"0x141c2be10",
 "__real@3f800000":"0x142c48d60"
@@ -85456,7 +85456,7 @@
 "?FUN_142936bcc@f4m_141cadd80@@YAPEAXP6AXXZ@Z":"0x142936bcc",
 "?FUN_142b57d10@f4m_141cadd80@@YAXXZ":"0x142b57d10",
 "?GetOrientedBoxCorners@f4m_141cad5c0@@YAXAEBUBSMultiBoundOBB@1@PEAUBoxCorner@1@@Z":"0x141cacc90",
-"?GetVertices@BSMultiBoundOBB@f4m_141cad790@@QEBAXPEAVNiPoint3@2@@Z":"0x141cacc90"
+"?GetVertices@BSMultiBoundOBB@f4m_141cad790@@QEBAXPEAVNiPoint3@@@Z":"0x141cacc90"
 }
 },
 {
@@ -91338,7 +91338,7 @@
 },
 {
 "address":"0x141cc9880",
-"symbol":"?FUN_141cc9880@f4m_141cc9880@@YAPEAUBSOcclusionShape@1@PEAU21@PEBUNiPoint3@1@PEBUNiMatrix3@1@@Z",
+"symbol":"?FUN_141cc9880@f4m_141cc9880@@YAPEAUBSOcclusionShape@1@PEAU21@PEBVNiPoint3@@PEBUNiMatrix3@1@@Z",
 "size":109
 },
 {

@@ -756,11 +756,6 @@ void CombatBehaviorSearchCenter::Enter()
 
 // @f4 0x141198ce0
 namespace f4m_141198ce0 {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 class BGSWorldLocation {
 public:
   NiPoint3 Point;

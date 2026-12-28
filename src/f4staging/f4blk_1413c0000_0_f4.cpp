@@ -144,15 +144,6 @@ public:
     T* m_pObject;
 };
 
-// src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
-
 class BSFixedString
 {
 public:
