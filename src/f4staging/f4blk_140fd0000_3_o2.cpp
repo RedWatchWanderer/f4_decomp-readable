@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fd0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -41,15 +42,6 @@ public:
 };
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
-
-// src: PC_PDB_2019
-class __declspec(align(16)) NiTransform {
-public:
-    void MakeIdentity();
-    float rotation[3][4];
-    NiPoint3 translation;
-    float scale;
-};
 
 // src: RTTI
 class EffectSetting;

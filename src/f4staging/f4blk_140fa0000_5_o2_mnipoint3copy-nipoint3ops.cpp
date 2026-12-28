@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -29,15 +30,6 @@ public:
     }
 
     float m_pEntry[3][4];
-};
-
-// src: PC_PDB_2019 (NiTransform, 0x40 bytes)
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;      // 0x00
-    NiPoint3 m_Translate;    // 0x30
-    float m_fScale;          // 0x3c
 };
 
 // src: reasoned layout (NiBound, 0x10 bytes: center and radius; the radius slot also has an int view, as the game

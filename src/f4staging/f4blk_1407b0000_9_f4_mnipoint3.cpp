@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include <new>
 #include <stdlib.h>
 #include "NiRefObject.h"
@@ -75,13 +76,6 @@ public:
     BSFixedString m_kName;
     void* m_spControllers;
     void* m_pkExtra;
-};
-
-class NiTransform {
-public:
-    float m_Rotate[3][4];
-    NiPoint3 m_Translate;
-    float m_fScale;
 };
 
 class NiAVObject : public NiObjectNET {

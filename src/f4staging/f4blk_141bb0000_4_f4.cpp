@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141bb0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
@@ -30,23 +31,6 @@ public:
     static const NiMatrix3 IDENTITY;
 
     NiPoint4 m_pEntry[3];
-};
-
-// src: PDB 1.10.155 (class NiTransform: its constructors, the static members, its members at their offsets, the size, 0x40)
-class NiTransform
-{
-public:
-    NiTransform(const NiTransform&);
-    NiTransform(const NiMatrix3& arRotate, NiPoint3 aTranslate, float afScale);
-    NiTransform();
-
-    static NiPoint3A PlayerAdjust;
-    static const NiTransform ZERO;
-    static const NiTransform IDENTITY;
-
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
 };
 
 template <class T> class NiPointer;

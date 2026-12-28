@@ -2,18 +2,10 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "NiPoint3.h"
 
 extern const NiPoint3 DAT_145c08da0;   // NiPoint3::ZERO
-
-// src: PC_PDB_2019 (NiTransform: rotation, translation, uniform scale)
-class NiTransform
-{
-public:
-    float m_Rotate[3][4];    // 0x00
-    NiPoint3 m_Translate;    // 0x30
-    float m_fScale;          // 0x3C
-};
 
 // src: PC_PDB_2019 (NiAVObject; only the local transform is modelled)
 class NiAVObject

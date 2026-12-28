@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "NiPoint3.h"
 
 // @f4 0x141cfb120
@@ -11,13 +12,6 @@
 namespace f4m_141cfb120 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
-
-struct NiTransform
-{
-    char m_Rotate[0x30];
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 class NiAVObject
 {

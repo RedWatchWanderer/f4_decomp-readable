@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142810000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
@@ -39,15 +40,6 @@ class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
-
-// src: PDB 1.10.155 (virtual slots 0 to 39, the reference count)
-class NiTransform
-{
-public:
-    uint8_t unknown000[0x30];
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 class NiFrustum
 {

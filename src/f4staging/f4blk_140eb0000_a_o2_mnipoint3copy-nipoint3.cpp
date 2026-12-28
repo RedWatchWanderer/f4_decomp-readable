@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 
@@ -45,15 +46,6 @@ class NiMatrix3
 {
 public:
     NiPoint4 m_pEntry[3];
-};
-
-// src: PDB 1.10.155 (members)
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;      // 00
-    NiPoint3 m_Translate;    // 30
-    float m_fScale;          // 3C
 };
 
 // src: PDB 1.10.155 (member)

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fd0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -10,15 +11,6 @@ namespace f4m_140fd7470 {
 class BGSProjectile;
 class HandleManager;
 class TESObjectCELL;
-
-// src: modding-community layout (NiTransform: a rotation of three 16-byte rows, the translation, the scale)
-class NiTransform
-{
-public:
-    float m_Rotate[12];         // 00
-    NiPoint3 m_Translate;       // 30
-    float m_fScale;             // 3c
-};
 
 // src: RTTI (NiAVObject)
 // src: modding-community layout (parent at 10, local transform at 30, world transform at 70)

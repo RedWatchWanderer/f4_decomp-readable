@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
@@ -108,12 +109,6 @@ struct NiPoint2 {
 
 struct NiMatrix3 {
     float entry[3][4];
-};
-
-struct NiTransform {
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
 };
 
 struct NiBound {

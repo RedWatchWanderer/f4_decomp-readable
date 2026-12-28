@@ -6,6 +6,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -713,15 +714,6 @@ public:
     operator T*() const { return pPtr; }
 
     T* pPtr;
-};
-
-// src: PDB 1.10.155 (members, m_Translate and m_fScale; the size, 0x40)
-class NiTransform
-{
-public:
-    uint8_t unknown000[0x30];
-    NiPoint3 m_Translate;  // 30
-    float m_fScale;        // 3c
 };
 
 // src: PDB 1.10.155 (base, member; the size, 0x120)

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142810000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
@@ -864,11 +865,6 @@ namespace BSStringPool { struct Entry; }
 class BSFixedString { BSStringPool::Entry* entry; };
 template <class T> class NiPointer { T* object; };
 struct NiBound { NiPoint3 center; float radius; };
-class NiTransform {
-    float rotation[3][4];
-    NiPoint3 translation;
-    float scale;
-};
 class NiObject : public NiRefObject {
 public:
     virtual const NiRTTI* GetRTTI() const;

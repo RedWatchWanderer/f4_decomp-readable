@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c70000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "NiObject.h"
 #include "Setting.h"
 #include "NiRefObject.h"
@@ -76,14 +77,6 @@ class NiMatrix3
 {
 public:
     NiPoint4 m_pEntry[3];
-};
-
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
 };
 
 // The points (1, 0, 0) and (0, 1, 0) in .data; likely the unit X and Y axis constants (guess).

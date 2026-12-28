@@ -4,6 +4,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "NiObject.h"
@@ -30,13 +31,6 @@ public:
 class NiMatrix3 {
 public:
     NiPoint4 m_pEntry[3];
-};
-
-class NiTransform {
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
 };
 
 class NiBound {

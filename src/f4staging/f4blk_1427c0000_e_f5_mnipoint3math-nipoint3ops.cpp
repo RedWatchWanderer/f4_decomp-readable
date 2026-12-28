@@ -3,6 +3,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 
@@ -44,12 +45,6 @@ class BSShader {
 class BSUtilityShader : public BSShader {
 public:
     void* CreateCommandBuffer(BSRenderPass* apCurrentPass);
-};
-
-struct NiTransform {
-    float m_Rotate[12];
-    NiPoint3 m_Translate;
-    float m_fScale;
 };
 
 struct NiBound {

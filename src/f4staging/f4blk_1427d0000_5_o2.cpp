@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1427d0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiTransform.h"
 #include <atomic>
 
 // @f4 0x1427d5c60
@@ -113,11 +114,6 @@ struct NiColorA {
 
 struct NiPoint2 {
     float x, y;
-};
-
-struct __declspec(align(16)) NiTransform {
-    unsigned char pad[0x3c];
-    float m_fScale;
 };
 
 // BSShaderManager::State (src: PDB 1.10.155)

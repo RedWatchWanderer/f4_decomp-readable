@@ -1,6 +1,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "NiObject.h"
@@ -69,19 +70,6 @@ public:
         float m_fRadius;      // 0c
         int m_iRadiusAsInt;   // 0c
     };
-};
-
-// src: PDB 1.10.155 (members; the size, 0x40)
-class NiTransform
-{
-public:
-    NiTransform(const NiTransform& aRhs);
-    NiTransform();
-    const NiTransform& operator=(const NiTransform& aRhs);
-
-    uint8_t unknown000[0x30];
-    NiPoint3 m_Translate;   // 30
-    float m_fScale;         // 3c
 };
 
 // src: PDB 1.10.155 (base; the size, 0x28)

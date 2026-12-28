@@ -65073,7 +65073,7 @@
 "?GetAVEffect@MagicItem@f4m_140fd33f0@@QEAAPEAVEffectSetting@2@XZ":"0x140078040",
 "?GetCurrentWeaponHealthPct@Actor@f4m_140fd33f0@@QEBAMVBGSEquipIndex@2@@Z":"0x140e00170",
 "?HandleAmmoRefLaunch@Projectile@f4m_140fd33f0@@IEAAPEAVTESBoundObject@2@AEBVProjectileLaunchData@2@@Z":"0x140fd3680",
-"?MakeIdentity@NiTransform@f4m_140fd33f0@@QEAAXXZ":"0x141b8fdd0",
+"?MakeIdentity@NiTransform@@QEAAXXZ":"0x141b8fdd0",
 "?SetAngleOnReferenceX@TESObjectREFR@f4m_140fd33f0@@QEAAXM@Z":"0x14040be70",
 "?SetAngleOnReferenceY@TESObjectREFR@f4m_140fd33f0@@QEAAXM@Z":"0x14040bf00",
 "?SetAngleOnReferenceZ@TESObjectREFR@f4m_140fd33f0@@QEAAXM@Z":"0x14040bf90",

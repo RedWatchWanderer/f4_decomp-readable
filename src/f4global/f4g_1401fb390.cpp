@@ -1,4 +1,5 @@
 #include "BSTArray.h"
+#include "NiTransform.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "TESForm.h"
@@ -13,12 +14,6 @@ public:
     if (!(remaining & 0x3ff))
       DeleteThis();
   }
-};
-class NiTransform {
-public:
-  __declspec(align(16)) float m_Rotate[3][4];
-  NiPoint3 m_Translate;
-  float m_fScale;
 };
 class BSExtraData {};
 class BSReadWriteLock {

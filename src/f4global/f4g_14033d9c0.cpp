@@ -1,5 +1,6 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "NiPoint3.h"
+#include "NiTransform.h"
 #include "Actor.h"
 
 class BGSSoundDescriptorForm;
@@ -36,12 +37,6 @@ public:
     BGSSoundDescriptorForm *pCloseSound;   // 0x120
 
     static void DoorTeleportPlayerArrivalCallback(__int64 aiArrivalData);
-};
-
-struct NiTransform {
-    float m_Rotate[12];
-    NiPoint3 m_Translate;   // 0x30
-    float m_fScale;
 };
 
 struct NiAVObject {

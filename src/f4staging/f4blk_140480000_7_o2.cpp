@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140480000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiTransform.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -705,12 +706,6 @@ public:
   float m_fStartTime, m_fLastTime, m_fWeightedLastTime, m_fScaledTime;
   NiObjectNET *m_pkTarget;
   NiTimeController *m_spNext;
-};
-class NiTransform {
-public:
-  float m_Rotate[3][4];
-  NiPoint3 m_Translate;
-  float m_fScale;
 };
 inline void *AllocateDefaultAlignedBytes(size_t size) throw() {
   return MemoryManager::Instance().Allocate(size, 0, false);

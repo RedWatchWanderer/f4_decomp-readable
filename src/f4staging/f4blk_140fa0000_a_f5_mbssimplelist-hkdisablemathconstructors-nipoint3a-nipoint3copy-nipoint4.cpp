@@ -6,6 +6,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -716,13 +717,6 @@ class ProjectileLaunchData
     bool alwaysHit, noDamageOutsideCombat, autoAim, useOrigin, deferInitialization, tracer, forceConeOfFire,
         intentionalMiss, allow3D, penetrates, ignoreNearCollisions;
     ProjectileLaunchData();
-};
-class NiTransform
-{
-  public:
-    NiMatrix3 rotation;
-    NiPoint3 translation;
-    float scale;
 };
 class Projectile : public TESObjectREFR
 {
