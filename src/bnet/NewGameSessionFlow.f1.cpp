@@ -181,7 +181,7 @@ NewGameSessionFlow::NewGameSessionFlow(const RequestContext *ctx,
   if (globals->online && globals->session) {
     auto method = &NewGameSessionFlow::OnEventLogged;
     void *target = globals->target;
-    bnet_detail_Composite_Push(bnet_TransportFactory_Create(
+    IJobCollection::bnet_detail_Composite_Push(bnet_TransportFactory_Create(
         bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(MakeRequest(
             ctx, token, data, 1, 1, std::chrono::system_clock::now(), target,
             MakeCallback(this, method))),
@@ -193,7 +193,7 @@ NewGameSessionFlow::NewGameSessionFlow(const RequestContext *ctx,
   if (globals->online && globals->session) {
     auto method = &NewGameSessionFlow::OnEventLogged;
     void *target = globals->target;
-    bnet_detail_Composite_Push(bnet_TransportFactory_Create(
+    IJobCollection::bnet_detail_Composite_Push(bnet_TransportFactory_Create(
         bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(MakeRequest(
             ctx, token, data, 0, 1, std::chrono::system_clock::now(), target,
             MakeCallback(this, method))),

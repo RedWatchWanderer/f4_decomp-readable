@@ -174609,7 +174609,7 @@
 },
 {
 "address":"0x1412c6540",
-"symbol":"?GameScript_FormOrInventoryObj_GetContainer@ns_GameScript_FormOrInventoryObj_GetContainer@@YAIPEAD@Z",
+"symbol":"?GameScript_FormOrInventoryObj_GetContainer@ns_GameScript_FormOrInventoryObj_GetContainer@@YAPEAXPEAD@Z",
 "size":23
 },
 {

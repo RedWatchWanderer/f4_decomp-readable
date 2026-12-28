@@ -26,6 +26,7 @@ def calls(O):
         for d, h in by.items():
             row = {}
             for p in ('1', '2', '3', '1f', '2f', '3f'):
+                if any(x.get(p) and x.get(p) == x['table'] for x in h): continue   # only there to find the function
                 v = [G.plain(x.get(p), sites) for x in h]
                 if v[0] and all(x == v[0] for x in v) and 'result' not in json.dumps(v[0]): row[p] = v[0]
             for p in '123':   # one of the two: a float only where nothing else is

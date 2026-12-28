@@ -129,9 +129,9 @@ struct TargetStruct
     uint32_t unk04;
 };
 
-extern "C" uint32_t TESForm_GetFormByNumericID(uint32_t val);
+extern "C" void* TESForm_GetFormByNumericID(uint32_t val);
 
-extern "C" uint32_t BGSTopicSubtypeUnion_QTopicSpecific(TargetStruct* self)
+extern "C" void* BGSTopicSubtypeUnion_QTopicSpecific(TargetStruct* self)
 {
     if (self->unk00 == 0)
     {

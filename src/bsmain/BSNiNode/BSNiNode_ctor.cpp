@@ -221,7 +221,7 @@ BSNiNode::BSNiNode(NiNode *apNode, bool abKeepChildren) throw() : NiNode(0) {
   if (abKeepChildren &&
       (apNode->m_spControllers || apNode->IsKindOf(&NiBillboardNode_ms_RTTI))) {
     SetNewName(apNode, "Anim");
-    AttachChild(apNode, true);
+    NiNode::AttachChild(apNode, true);
   } else {
     for (NiTimeController *ctrl = apNode->m_spControllers; ctrl;) {
       NiTimeController *next = ctrl->m_spNext;
@@ -236,7 +236,7 @@ BSNiNode::BSNiNode(NiNode *apNode, bool abKeepChildren) throw() : NiNode(0) {
     for (unsigned i = 0; i < apNode->m_kChildren.size; ++i) {
       NiAVObject *child = apNode->m_kChildren.data[i];
       if (child)
-        AttachChild(child, true);
+        NiNode::AttachChild(child, true);
     }
     m_kLocal.translate = apNode->m_kLocal.translate;
     m_kLocal.rotate = apNode->m_kLocal.rotate;
@@ -251,5 +251,5 @@ BSNiNode::BSNiNode(NiNode *apNode, bool abKeepChildren) throw() : NiNode(0) {
   }
   if (parent)
     parent->AttachChild(this, true);
-  UpdateWorldBound();
+  NiNode::UpdateWorldBound();
 }

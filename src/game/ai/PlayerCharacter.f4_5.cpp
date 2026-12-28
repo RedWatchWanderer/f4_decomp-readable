@@ -1014,14 +1014,14 @@ PlayerCharacter::~PlayerCharacter()
     }
 
     DestroyMouseSprings();
-    DestroyActorMover();
+    Actor::DestroyActorMover();
 
     listQuestLog.Clear();
     QuestTargets.Clear();
     listObjectives.Clear(true);
     PlayerLights.Clear(true);
 
-    Set3D(nullptr, true);
+    PlayerCharacter::Set3D(nullptr, true);
 
     if (BSSoundHandle_IsValid(&MagicFailureSound))
     {

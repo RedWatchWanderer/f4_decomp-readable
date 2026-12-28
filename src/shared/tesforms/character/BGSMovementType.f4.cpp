@@ -89,7 +89,7 @@ public:
 BGSMovementType::~BGSMovementType()
 {
     BGSMovementType_MovementTypeMap_at_8.erase(MovementTypeData.typeName);
-    ClearData();
+    TESForm::ClearData();
 }
 }   // namespace ns_BGSMovementType_dtor
 

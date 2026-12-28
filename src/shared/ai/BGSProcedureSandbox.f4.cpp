@@ -1305,7 +1305,7 @@ public:
 // src: PC_PDB_2019 0x1406f43e0
 BGSProcedureSandboxExecState::~BGSProcedureSandboxExecState()
 {
-    RecycleChildren();
+    BGSProcedureSandboxExecState::RecycleChildren();
 }
 }   // namespace ns_BGSProcedureSandboxExecState_dtor
 

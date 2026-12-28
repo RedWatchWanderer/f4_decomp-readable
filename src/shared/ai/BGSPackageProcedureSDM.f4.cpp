@@ -150,7 +150,7 @@ public:
 // src: PC_PDB_2019 0x1406b9760
 BGSProcedureTreeSimultaneousExecState::~BGSProcedureTreeSimultaneousExecState()
 {
-    RecycleChildren();
+    BGSProcedureTreeSimultaneousExecState::RecycleChildren();
 }
 }   // namespace ns_BGSProcedureTreeSimultaneousExecState_dtor
 

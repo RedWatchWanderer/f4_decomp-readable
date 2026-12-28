@@ -123,7 +123,7 @@ public:
 // src: PC_PDB_2019 0x140c74a20
 ModelReferenceEffect::~ModelReferenceEffect()
 {
-    Detach();
+    ReferenceEffect::Detach();
 }
 }   // namespace ns_ModelReferenceEffect_dtor
 

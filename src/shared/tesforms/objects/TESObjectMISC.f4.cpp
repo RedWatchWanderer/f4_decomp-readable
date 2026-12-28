@@ -105,7 +105,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1403444d0
-TESObjectMISC::~TESObjectMISC() { ClearData(); }
+TESObjectMISC::~TESObjectMISC() { TESObjectMISC::ClearData(); }
 }   // namespace ns_TESObjectMISC_dtor
 
 // @f4 0x140345720

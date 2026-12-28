@@ -119,7 +119,7 @@ public:
 
 BGSListForm::~BGSListForm()
 {
-    ClearData();
+    BGSListForm::ClearData();
 }
 }   // namespace ns_BGSListForm_dtor
 

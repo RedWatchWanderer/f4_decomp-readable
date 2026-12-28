@@ -361,9 +361,9 @@ unsigned int TES::GetMaterialType(const NiPoint3& center)
 // @f4 0x1400fa9b0
 namespace ns_TES_GetMaterial {
 int TES_GetMaterialType(void* a);
-int BGSMaterialType_GetMaterialFromID(int value);
+void* BGSMaterialType_GetMaterialFromID(int value);
 
-int TES_GetMaterial(void* a)
+void* TES_GetMaterial(void* a)
 {
     int value = TES_GetMaterialType(a);
     if (value != 0)

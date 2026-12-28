@@ -128642,7 +128642,7 @@
 },
 {
 "address":"0x1400fa9b0",
-"symbol":"?TES_GetMaterial@ns_TES_GetMaterial@@YAHPEAX@Z",
+"symbol":"?TES_GetMaterial@ns_TES_GetMaterial@@YAPEAXPEAX@Z",
 "size":31
 },
 {
@@ -128676,7 +128676,7 @@
 "?AddMasterParticleAddonNodes@TESObjectREFR@ns_TES_AttachModel@@SA_NPEAVNiNode@2@_N@Z":"0x1403f62f0",
 "?AttachLights@TESObjectCELL@ns_TES_UpdateGridLights@@QEAAX_N@Z":"0x1403b9530",
 "?AttachReference3D@TESObjectCELL@ns_TES_AttachModel@@QEAAXPEAVTESObjectREFR@2@_N1@Z":"0x1403e0090",
-"?BGSMaterialType_GetMaterialFromID@ns_TES_GetMaterial@@YAHH@Z":"0x1404b3580",
+"?BGSMaterialType_GetMaterialFromID@ns_TES_GetMaterial@@YAPEAXH@Z":"0x1404b3580",
 "?BSTSingletonSDMBase_pinstanceS_ProcessLists@ns_TES_AttachModel@@3PEAVProcessLists@1@EA":"0x1458cee98",
 "?CanAttach3D@TES@ns_TES_AttachModel@@QEAA_NPEAVTESObjectREFR@2@@Z":"0x1400fa9e0",
 "?CleanTemp3D@TES@ns_TES_AttachModel@@QEAAXPEAVTESObjectREFR@2@@Z":"0x1400face0",
@@ -150122,7 +150122,7 @@
 },
 {
 "address":"0x1400531b0",
-"symbol":"?BGSModelMaterialSwap_Apply@ns_BGSModelMaterialSwap_Apply@@YAXPEAX0MMH@Z",
+"symbol":"?BGSModelMaterialSwap_Apply@ns_BGSModelMaterialSwap_Apply@@YAXPEAX0MM0@Z",
 "size":123
 }
 ],

@@ -198,7 +198,7 @@ public:
 BGSLocation::~BGSLocation()
 {
     MemoryContextScope kScope(0x68);
-    ClearData();
+    TESForm::ClearData();
     SpecialRefsA.Free();
     UniqueNPCsA.Free();
     delete pOverrideData;

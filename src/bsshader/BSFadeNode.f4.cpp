@@ -595,7 +595,7 @@ BSFadeNode::BSFadeNode(NiNode *apNode) : NiNode(0)
         NiAVObject *child = apNode->m_kChildren.m_pBase[i].get();
         if (child)
         {
-            AttachChild(child, true);
+            NiNode::AttachChild(child, true);
             if (child->IsGeometry() || child->IsNiGeometry())
                 child->m_uFlags.SetBit(10, m_uFlags.GetBit(10));
         }

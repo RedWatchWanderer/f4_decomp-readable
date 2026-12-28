@@ -711,7 +711,7 @@ void GameScript_ObjectBindPolicy_ObjectNoLongerNeeded(uint8_t* self, uint64_t a1
 {
     uint64_t l48[2];
     uint64_t l38[2];
-    uint64_t l28[2];
+    uint64_t l28[3];
     bool r0;
     uint64_t t1;
     GameScript_RefrOrInventoryObj_ctor_uint64(((uint8_t*)l28), a1);
@@ -1073,9 +1073,11 @@ struct ArgumentTable
     void* entries;
 };
 
+// The table the arguments are prepared in: a word, then the table itself.
 struct PreparedArguments
 {
-    ArgumentTable* table;
+    void* unknown000;
+    ArgumentTable table;
 };
 
 struct ScriptDispatcher;
@@ -1114,14 +1116,13 @@ void BSTScatterTableBase_dtor_Variable(ArgumentTable* table);
 void ScriptCall::GameScript_ObjectBindPolicy_ResolveProperties_MergedBoundScript(ScriptRequest* request, ScriptContext* context,
                               const ArgumentList* arguments, bool deferred)
 {
-    ArgumentTable table;
-    BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(&table, BSScript_MergedBoundScript_GetMaxPropertyCount(arguments));
     PreparedArguments prepared;
+    BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(&prepared.table, BSScript_MergedBoundScript_GetMaxPropertyCount(arguments));
     uint32_t argumentCount = 0;
 
     operations->prepare(this, request, arguments, deferred, &prepared, &argumentCount);
     dispatcher->operations->dispatch(dispatcher, context, &prepared, argumentCount, !deferred);
-    BSTScatterTableBase_dtor_Variable(&table);
+    BSTScatterTableBase_dtor_Variable(&prepared.table);
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ResolveProperties_MergedBoundScript
 
@@ -3329,6 +3330,7 @@ struct StackObj20
     int m0;
     uint8_t pad4[0x4];
     void* m8;
+    StackObj30 m10;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -3345,7 +3347,6 @@ int BSScript_Object_DecRef(void*);
 void BSTScatterTableBase_KillTable_ClearQueuedObjects(Object* apArg1, void* apArg2, unsigned char apArg3)
 {
     StackObj20 tmp;
-    StackObj30 tmp2;
     Object2* table;
     int count;
     Object3* cur;
@@ -3380,13 +3381,13 @@ void BSTScatterTableBase_KillTable_ClearQueuedObjects(Object* apArg1, void* apAr
                             BSScript_Object_IncRef(obj);
                         }
                         value2 = ((Object3*)((uint8_t*)cur - 0x10))->m10;
-                        (&tmp2.m0)[0] = value2;
+                        (&tmp.m10.m0)[0] = value2;
                         if (value2 != 0)
                         {
                             _InterlockedIncrement((long*)&((Object4*)value2)->m0);
                         }
                         value3 = ((Object3*)((uint8_t*)cur - 0x10))->m18;
-                        (&tmp2.m8)[0] = value3;
+                        (&tmp.m10.m8)[0] = value3;
                         if (value3 != 0)
                         {
                             _InterlockedIncrement((long*)&((Object5*)value3)->m0);
@@ -3400,7 +3401,7 @@ void BSTScatterTableBase_KillTable_ClearQueuedObjects(Object* apArg1, void* apAr
                     BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject_Clear(&tmp);
                     if (tmp.m0 == 1)
                     {
-                        BSScript_MergedBoundScript_dtor(&tmp2);
+                        BSScript_MergedBoundScript_dtor(&tmp.m10);
                         value4 = tmp.m8;
                         if (value4 != 0)
                         {

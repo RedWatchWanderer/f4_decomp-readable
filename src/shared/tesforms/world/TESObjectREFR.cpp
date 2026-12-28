@@ -16289,9 +16289,9 @@ struct TESObjectREFR_HasContainer_Object
     void* unk_e0;
 };
 
-extern "C" int32_t TESForm_GetFormComponent_2(void* rcx, int32_t edx);
+extern "C" void* TESForm_GetFormComponent_2(void* rcx, int32_t edx);
 
-extern "C" int32_t TESObjectREFR_HasContainer(TESObjectREFR_HasContainer_Object* self)
+extern "C" void* TESObjectREFR_HasContainer(TESObjectREFR_HasContainer_Object* self)
 {
     void* target = self->unk_e0;
 

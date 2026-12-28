@@ -15761,6 +15761,7 @@ struct StackObj20
     int m18;
     uint8_t pad1c[0x4];
     void* m20;
+    unsigned char m28[40]; // +0x28
 };
 
 extern unsigned char BGSLoadFormBuffer_vftable[];
@@ -15774,9 +15775,8 @@ void* ScrapHeap_Deallocate(void*, void*);
 void InitJL_DoIntInit()
 {
     StackObj20 tmp;
-    unsigned char tmp2[40];
     BGSLoadGameBuffer_ctor(&tmp);
-    BGSLoadFormData_ctor(tmp2);
+    BGSLoadFormData_ctor(tmp.m28);
     tmp.m0 = (void*)BGSLoadFormBuffer_vftable;
     Object2* value8 = (Object2*)(*((uint64_t*)InitJL_spInitJL + 1));
     int count = value8->mf6a;

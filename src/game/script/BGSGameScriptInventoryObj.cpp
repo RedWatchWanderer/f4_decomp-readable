@@ -60,13 +60,13 @@ void* GameScript_FormOrInventoryObj_GetForm(Obj* self) { return self->m_type == 
 // @f4 0x1412c6540
 namespace ns_GameScript_FormOrInventoryObj_GetContainer {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t GameScript_FormOrInventoryObj_GetContainer(char* arg0)
+void* GameScript_FormOrInventoryObj_GetContainer(char* arg0)
 {
     uint16_t value1 = *reinterpret_cast<uint16_t*>((arg0 + 0x8));
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>(arg0);
         char* value3 = *reinterpret_cast<char**>(value2);
-        return (*reinterpret_cast<uint32_t (***)(char*)>(value2))[51](value2);
+        return (*reinterpret_cast<void* (***)(char*)>(value2))[51](value2);
     }
     return 0;
 }

@@ -60,6 +60,7 @@ def function(lines, at, facts, names, told):
         k = int(p.rstrip('f')); f = p.endswith('f')
         if varargs: raise Bad('varargs')
         if (k, f) not in new:
+            if (extra.get(k) == 'double') == (not f) and k in extra: raise Bad('one of its arguments is of another kind')
             if k >= len(params): extra[k] = 'double' if f else 'i64'; new[k, f] = ('%%f4p%d' % k, -64 if f else 64)
             elif (kinds[k] < 0) != f and k < 4: raise Bad('one of its arguments is of another kind')
             else: new[k, f] = (values[k], kinds[k])

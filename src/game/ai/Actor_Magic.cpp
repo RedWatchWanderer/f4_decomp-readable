@@ -3955,8 +3955,7 @@ void Actor_HandleMustStopTrigger(Actor* this_)
     if (r9 == 0) return;
     Frame frame;
     float zero = 0.0f;
-    (*(float*)((uint8_t*)&frame + 0xa8)) = zero;
-    uint32_t eax = *(uint32_t*)((uint8_t*)&frame + 0xa8);
+    uint32_t eax = *(uint32_t*)&zero;
     ActionInput_ctor(&frame, 2, this_, r9, 0, eax);
     BSFixedString_ctor(&frame.bsFixed1);
     BSFixedString_ctor(&frame.bsFixed2);

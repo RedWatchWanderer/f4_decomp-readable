@@ -4940,6 +4940,12 @@ extern "C" void BSResource_EntryDBBase_OnWaitForEntry_BSModelDB(void* self, void
 
 // @f4 0x140197420
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSModelDB {
+// The name a request holds.  src: reasoned name
+struct RefGuard {
+    void* value;
+    uint8_t pad[8];
+};
+
 // The result of a lookup: the found entry plus the query options it was found with.  src: reasoned name
 struct QueryResult {
     void* entry;      // 0x00
@@ -4953,12 +4959,7 @@ struct QueryResult {
     uint8_t rest : 2;
 
     uint8_t pad[7];
-};
-
-// Keeps the global lookup table alive for the duration of the query.  src: reasoned name
-struct RefGuard {
-    void* value;
-    uint8_t pad[8];
+    RefGuard guard;   // 0x10
 };
 
 struct QueryOwner {
@@ -4985,8 +4986,7 @@ bool queryEntries(QueryOwner* self, uint32_t id, bool flag)
     query.flag4 = false;
     query.flag5 = true;
 
-    RefGuard guard;
-    BSFixedString_ctor(&guard);
+    BSFixedString_ctor(&query.guard);
 
     void* entry = BSResource_Streamer_PopRequestIfSameOrBetter_NiNode(self->map, id, &query);
     bool found = entry != 0;
@@ -5001,7 +5001,7 @@ bool queryEntries(QueryOwner* self, uint32_t id, bool flag)
         }
     }
 
-    BSFixedString_dtor(&guard);
+    BSFixedString_dtor(&query.guard);
     return found;
 }
 }   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSModelDB

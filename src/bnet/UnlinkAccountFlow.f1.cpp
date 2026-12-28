@@ -202,7 +202,7 @@ UnlinkAccountFlow::UnlinkAccountFlow(const SessionContext& session, const void* 
     UpgradeDetails details(1, username, password, 0, str_empty);
 
 
-    bnet_detail_Composite_Push(bnet_TransportFactory_Create(
+    IJobCollection::bnet_detail_Composite_Push(bnet_TransportFactory_Create(
         OwnedRequest_bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(MakeRequest(session, token, details, GetCurrentPlatform(),
             CompletionCallback(this, &UnlinkAccountFlow::OnTokenUpgraded))),
         JobOptions()));
@@ -407,7 +407,7 @@ UnlinkAccountFlow::UnlinkAccountFlow(const SessionContext& session, const void* 
     UpgradeDetails details(2, str_empty, str_empty, question, answer);
 
 
-    bnet_detail_Composite_Push(bnet_TransportFactory_Create(
+    IJobCollection::bnet_detail_Composite_Push(bnet_TransportFactory_Create(
         OwnedRequest_bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(MakeRequest(session, token, details, GetCurrentPlatform(),
             CompletionCallback(this, &UnlinkAccountFlow::OnTokenUpgraded))),
         JobOptions()));

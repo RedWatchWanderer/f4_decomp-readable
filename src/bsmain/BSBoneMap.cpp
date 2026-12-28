@@ -891,7 +891,7 @@ int FillBoneMapFunctor_operator_call(__int64 a0, __int64 a1)
     unsigned int v1041;
     __int64 v1042;
     unsigned int v1056;
-    int v_lh3;
+    unsigned int v_lh3[8];
     __int64 v1057;
     __int64 v1058;
     __int64 v1059;

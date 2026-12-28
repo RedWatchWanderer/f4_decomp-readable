@@ -29,6 +29,7 @@ CLANG = shutil.which('clang-cl') or shutil.which('clang') or 'C:/Program Files/L
 # and a placement new into a null pointer, which the original compiler skips
 SAFE = ['-fwrapv', '-fno-delete-null-pointer-checks', '-fno-strict-return', '-fno-strict-aliasing', '-fno-finite-loops', '-fcheck-new']
 LOCAL = re.compile(r'(?m)^(  %.* = alloca )(.*), align (\d+)$')
+COUNT = re.compile(r'(?m)^(  (%[\w.]+) = getelementptr inbounds i8, ptr %[\w.]+, i64 -\d+\n)  %([\w.]+) = load i64, ptr \2, align \d+$(?=\n  %delete\.end)')
 ARRAY = re.compile(r'\b(?:extern|static)\b[^;(){}=]*\[[^;(){}=]*\]\s*(?=;)')
 LINE = re.compile(r'(?m)^[ \t]*#[ \t]*line\b')
 CLASH = re.compile(r"(?:conflicting types for|(?:re)?declaration of|redefinition of|functions that differ only in their return type cannot be overloaded) ?'(\w+)'")   # part() did not see it: the other one is in a header, or data
@@ -107,6 +108,7 @@ def mend_code(path, u, facts):
     """Mends a file of intermediate code; returns what calls.py said. This is most of the work here, so it runs in processes of its own."""
     import calls; code = path.read_bytes().decode('latin-1'); said = set()
     if facts: code = calls.fix(code, u, facts, lambda *x: said.add(x))
+    code = COUNT.sub(r'\1  %f4n.\3 = load i32, ptr \2, align 4\n  %\3 = sext i32 %f4n.\3 to i64', code)   # Visual C++ writes and reads the number of elements in front of an array as an int; the rest of its place is not set
     path.write_bytes(LOCAL.sub(locals_, code).encode('latin-1')); return said
 
 

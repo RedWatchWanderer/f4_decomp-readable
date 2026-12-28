@@ -25,10 +25,10 @@ void BGSModelMaterialSwap_SwapMaterials(S* self, void* p)
 
 // @f4 0x1400531b0
 namespace ns_BGSModelMaterialSwap_Apply {
-struct Caps { float* d; void** b; int* e; void** a; float* c; };
+struct Caps { float* d; void** b; void** e; void** a; float* c; };
 extern float real_7f7fffff;
 void BSVisit_TraverseScenegraphGeometries_lambda_c3b424f4(void*, const Caps&);
-void BGSModelMaterialSwap_Apply(void* a, void* b, float c, float d, int e) {
+void BGSModelMaterialSwap_Apply(void* a, void* b, float c, float d, void* e) {
     if (a) {
         if (b || c != real_7f7fffff || d != real_7f7fffff) {
             Caps caps = { &d, &b, &e, &a, &c };

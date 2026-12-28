@@ -6904,7 +6904,7 @@ hknpStaticCompoundShapeKeyMask::hknpStaticCompoundShapeKeyMask(
     if (subShape->m_dispatchType == 2)
       m_instanceMasks[id.value()] = instance.m_shape->createShapeKeyMask();
   }
-  commitChanges();
+  hknpStaticCompoundShapeKeyMask::commitChanges();
 }
 }   // namespace ns_hknpStaticCompoundShapeKeyMask_ctor
 

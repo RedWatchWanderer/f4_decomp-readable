@@ -190,7 +190,7 @@ TESObjectCELL::~TESObjectCELL() {
     pLastCheckedPointCell = (this == pLastCheckedPointCell) ? 0 : pLastCheckedPointCell;
     if (BSTSingletonSDMBase_pinstanceS_TESWaterSystem->pCell == this)
       BSTSingletonSDMBase_pinstanceS_TESWaterSystem->pCell = 0;
-    ClearData();
+    TESObjectCELL::ClearData();
   }
   if (void *entry = hVisibilityData) {
     VisibilityDB *db = BSTSingletonSDMBase_pinstanceS_BSVisDB;

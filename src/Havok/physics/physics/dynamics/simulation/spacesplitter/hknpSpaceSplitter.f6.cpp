@@ -42,7 +42,7 @@ hknpGridSpaceSplitter::hknpGridSpaceSplitter(float cellSize,int numCells):hknpSp
     setNumCells(numCells);
     initSortedLinks(numCells);
     m_origin=hkVector4f::getConstant<HK_QUADREAL_0>();
-    onShiftWorld(hkVector4f::getConstant<HK_QUADREAL_0>());
+    hknpGridSpaceSplitter::onShiftWorld(hkVector4f::getConstant<HK_QUADREAL_0>());
 }
 
 }   // namespace ns_hknpGridSpaceSplitter_ctor

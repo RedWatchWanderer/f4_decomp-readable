@@ -358,7 +358,7 @@ TESTopic::~TESTopic()
     {
         delete pInfoTree;
     }
-    ClearData();
+    TESForm::ClearData();
     TESTopic_pLastTopic = (this == TESTopic_pLastTopic) ? 0 : TESTopic_pLastTopic;
 }
 }   // namespace ns_TESTopic_dtor

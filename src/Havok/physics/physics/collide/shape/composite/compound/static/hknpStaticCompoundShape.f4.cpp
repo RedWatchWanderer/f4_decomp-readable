@@ -727,7 +727,7 @@ hknpStaticCompoundShape::hknpStaticCompoundShape(const hknpCompoundShapeCinfo& c
     : hknpCompoundShape(cinfo), m_boundingVolumeData(0)
 {
     buildBoundingVolume();
-    updateAabb();
+    hknpStaticCompoundShape::updateAabb();
     if (cinfo.m_massConfig) {
         setMassProperties(*cinfo.m_massConfig);
     }

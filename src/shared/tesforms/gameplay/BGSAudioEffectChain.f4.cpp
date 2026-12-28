@@ -56,7 +56,7 @@ public:
 // src: PC_PDB_2019 0x1402c9b80
 BGSAudioEffectChain::~BGSAudioEffectChain()
 {
-    ClearData();
+    BGSAudioEffectChain::ClearData();
 }
 }   // namespace ns_BGSAudioEffectChain_dtor
 

@@ -1090,7 +1090,7 @@ Projectile::~Projectile()
         delete pParticles;
         pParticles = 0;
     }
-    Set3D(0, false);
+    Projectile::Set3D(0, false);
     hSndCountdown.Stop();
     hSndHandle.Stop();
     if (BSTSingletonSDMBase_pinstanceS_VATS)
@@ -1117,5 +1117,5 @@ Projectile::~Projectile()
     if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData)
         BSTSingletonSDMBase_pinstanceS_CombatThreatMap->RemoveThreat(this);
     spActorCause = 0;
-    Predestroy();
+    TESObjectREFR::Predestroy();
 }

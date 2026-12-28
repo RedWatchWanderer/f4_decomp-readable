@@ -653,10 +653,10 @@ Hazard::Hazard(BGSHazard* apHazard, TESObjectCELL* apCell, NiPoint3 const& arLoc
     , uiFlags(0)
 {
     formType = 0x49;
-    SetObjectReference(reinterpret_cast<TESBoundObject*>(apHazard));
+    TESObjectREFR::SetObjectReference(reinterpret_cast<TESBoundObject*>(apHazard));
     SetLocationOnReference(arLocation);
     hOwnerActor.handle = apActorCause ? apActorCause->hActor.handle : BSUntypedPointerHandle_21_5_hNull;
-    SetActorCause(apActorCause);
+    TESObjectREFR::SetActorCause(apActorCause);
     if (apCell) {
         apCell->AddReference(this, false);
     }

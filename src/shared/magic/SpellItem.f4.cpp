@@ -153,7 +153,7 @@ SpellItem::SpellItem()
     data.eDelivery = 5;
     data.fRange = 0.0f;
     data.pCastingPerk = 0;
-    InitializeData();
+    MagicItem::InitializeData();
     BGSEquipType* pEquipType = this;
     pEquipType->SetEquipSlot(SpellEquipSlot_pForm);
 }

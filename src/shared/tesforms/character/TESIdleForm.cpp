@@ -1336,18 +1336,18 @@ int TESIdleForm_GetChildCount(Obj* self) { return self->m_value ? *(int*)(self->
 // @f4 0x1405a94e0
 namespace ns_TESIdleForm_GetChildByIndex {
 struct TESIdleForm_GetChildByIndex_Object;
-uint32_t NiFormArray_GetFormAt(TESIdleForm_GetChildByIndex_Object* object);
+void* NiFormArray_GetFormAt(TESIdleForm_GetChildByIndex_Object* object);
 
 // Reasoned: NiFormArray_GetFormAt of the object at 0x30, or 0.
 struct TESIdleForm_GetChildByIndex_Owner
 {
-    uint32_t TESIdleForm_GetChildByIndex() const;
+    void* TESIdleForm_GetChildByIndex() const;
 
     uint8_t         unk00[0x30];
     TESIdleForm_GetChildByIndex_Object* object; // 0x30
 };
 
-uint32_t TESIdleForm_GetChildByIndex_Owner::TESIdleForm_GetChildByIndex() const
+void* TESIdleForm_GetChildByIndex_Owner::TESIdleForm_GetChildByIndex() const
 {
     return object ? NiFormArray_GetFormAt(object) : 0;
 }

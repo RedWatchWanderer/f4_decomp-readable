@@ -597,7 +597,7 @@ ListLegalDocumentsFlow::ListLegalDocumentsFlow(
   output->observer = GetObserver();
   CompletionCallback::Method method = &ListLegalDocumentsFlow::OnLegalDocumentsListed;
   unsigned language = GetCurrentPlatform();
-  bnet_detail_Composite_Push(bnet_TransportFactory_Create(
+  IJobCollection::bnet_detail_Composite_Push(bnet_TransportFactory_Create(
       bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(MakeRequest(session, application, platform, language,
                                 CompletionCallback(this, method))),
       JobOptions()));
@@ -805,7 +805,7 @@ ListLegalDocumentsFlow::ListLegalDocumentsFlow(
   output->observer = GetObserver();
   CompletionCallback::Method method = &ListLegalDocumentsFlow::OnLegalDocumentsListed;
   unsigned language = GetCurrentPlatform();
-  bnet_detail_Composite_Push(bnet_TransportFactory_Create(
+  IJobCollection::bnet_detail_Composite_Push(bnet_TransportFactory_Create(
       bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(MakeRequest(session, application, platform, language,
                                 CompletionCallback(this, method))),
       JobOptions()));
@@ -1011,7 +1011,7 @@ ListLegalDocumentsFlow::ListLegalDocumentsFlow(
   output->observer = GetObserver();
   CompletionCallback::Method method = &ListLegalDocumentsFlow::OnLegalDocumentsListed;
   unsigned language = GetCurrentPlatform();
-  bnet_detail_Composite_Push(bnet_TransportFactory_Create(
+  IJobCollection::bnet_detail_Composite_Push(bnet_TransportFactory_Create(
       bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(MakeRequest(session, user, application, document, platform, language,
                                 CompletionCallback(this, method))),
       JobOptions()));

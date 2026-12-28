@@ -144,7 +144,7 @@ namespace Scaleform
             mMouseFlags = 0;
             MouseState = 0;
             Render::Rect<float> r = def->GetScale9Grid() ? *def->GetScale9Grid() : Render::Rect<float>();
-            SetScale9Grid(r);
+            Button::SetScale9Grid(r);
             SetTrackAsMenuFlag(pDef->Menu);
         }
     }

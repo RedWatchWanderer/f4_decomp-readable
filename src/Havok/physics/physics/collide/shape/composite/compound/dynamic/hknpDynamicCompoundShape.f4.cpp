@@ -728,7 +728,7 @@ hknpDynamicCompoundShape::hknpDynamicCompoundShape(const hknpCompoundShapeCinfo&
 {
     m_isMutable = true;
     buildBoundingVolume();
-    updateAabb();
+    hknpDynamicCompoundShape::updateAabb();
     if (cinfo.m_massConfig) {
         setMassProperties(*cinfo.m_massConfig);
     }

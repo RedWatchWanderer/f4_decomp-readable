@@ -608,7 +608,7 @@ Scaleform::Render::D3D1x::Texture::~Texture() throw()
         RemoveNode();
         pPrev = 0;
         pNext = 0;
-        ReleaseHWTextures();
+        Texture::ReleaseHWTextures();
     }
 
     if (pTextures != &Texture0 && pTextures)

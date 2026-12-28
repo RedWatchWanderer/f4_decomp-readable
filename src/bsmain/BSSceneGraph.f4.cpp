@@ -224,7 +224,7 @@ BSSceneGraph::BSSceneGraph(const char* apSceneGraphName, bool abMenuSceneGraph, 
     NiNode* pCameraNode = new (MemoryManager::Instance().Allocate(sizeof(NiNode), 16, true)) NiNode(0);
     BSsprintf(message, 512, "%sRoot CameraNode", apSceneGraphName);
     NiObjectNET_SetName_2(pCameraNode, BSFixedString(message));
-    AttachChild(pCameraNode, true);
+    NiNode::AttachChild(pCameraNode, true);
 
     if (apCamera)
     {

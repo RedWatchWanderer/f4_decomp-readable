@@ -185206,7 +185206,7 @@
 },
 {
 "address":"0x1405a94e0",
-"symbol":"?TESIdleForm_GetChildByIndex@TESIdleForm_GetChildByIndex_Owner@ns_TESIdleForm_GetChildByIndex@@QEBAIXZ",
+"symbol":"?TESIdleForm_GetChildByIndex@TESIdleForm_GetChildByIndex_Owner@ns_TESIdleForm_GetChildByIndex@@QEBAPEAXXZ",
 "size":16
 },
 {
@@ -185633,7 +185633,7 @@
 "?MemoryManager_UpdateInitState@ns_TESIdleForm_scalar_deleting_dtor@@YAXPEAXPEAH@Z":"0x141b0f450",
 "?MorphRegionMap_at_8@ns_atexit_MorphRegionMap@@3DA":"0x1437156d0",
 "?NextChunk@TESFile@ns_TESIdleForm_Load@@QEAA_NXZ":"0x140131730",
-"?NiFormArray_GetFormAt@ns_TESIdleForm_GetChildByIndex@@YAIPEAUTESIdleForm_GetChildByIndex_Object@1@@Z":"0x1401e21e0",
+"?NiFormArray_GetFormAt@ns_TESIdleForm_GetChildByIndex@@YAPEAXPEAUTESIdleForm_GetChildByIndex_Object@1@@Z":"0x1401e21e0",
 "?NiFormArray_GetFormAt@ns_TESIdleForm_GetChildByIndex_2@@YAIPEAUTESIdleForm_GetChildByIndex_2_Object@1@@Z":"0x1401e21e0",
 "?NiFormArray_GetFormAt@ns_TESIdleForm_RemoveChildAtIndex@@YA_K_K0@Z":"0x1401e21e0",
 "?NiFormArray_GetFormAt@ns_TESIdleForm_dtor@@YAPEAEPEAEI@Z":"0x1401e21e0",
@@ -186990,7 +186990,7 @@
 "?MorphRegionMap_at_8@ns_atexit_MorphRegionMap@@3DA":"0x1437156d0",
 "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z":"0x141b10d10",
 "?NiFormArray_GetFormAt@?$NiTLargePrimitiveArray@PEAVTESForm@ns_TESIdleManager_RemoveAsActionRoot@@@ns_TESIdleManager_RemoveAsActionRoot@@QEBAPEAVTESForm@2@I@Z":"0x1401e21e0",
-"?NiFormArray_GetFormAt@ns_TESIdleForm_GetChildByIndex@@YAIPEAUTESIdleForm_GetChildByIndex_Object@1@@Z":"0x1401e21e0",
+"?NiFormArray_GetFormAt@ns_TESIdleForm_GetChildByIndex@@YAPEAXPEAUTESIdleForm_GetChildByIndex_Object@1@@Z":"0x1401e21e0",
 "?NiFormArray_GetFormAt@ns_TESIdleForm_GetChildByIndex_2@@YAIPEAUTESIdleForm_GetChildByIndex_2_Object@1@@Z":"0x1401e21e0",
 "?NiFormArray_GetFormAt@ns_TESIdleForm_RemoveChildAtIndex@@YA_K_K0@Z":"0x1401e21e0",
 "?NiFormArray_GetFormAt@ns_TESIdleManager_GetIdleToPlay_TESObjectREFR@@YAPEAUEntry@1@PEAXI@Z":"0x1401e21e0",

@@ -742,7 +742,7 @@ hkDefaultMemoryTracker::hkDefaultMemoryTracker(hkMemoryAllocator* allocator)
     : m_classAllocFreeList(sizeof(ClassAlloc), 8, 4096, allocator, 0), m_criticalSection(0)
 {
     for (int i = 0; i < 27; i++) {
-        addTypeDefinition(s_defaultTypes[i]);
+        hkDefaultMemoryTracker::addTypeDefinition(s_defaultTypes[i]);
     }
     m_assertOnRemove = 0;
     m_trackingEnabled = false;

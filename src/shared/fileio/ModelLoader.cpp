@@ -1845,8 +1845,8 @@ void IOManager_ProcessQueue_Pop(void*, void*);
 
 bool ModelLoader_UpdateAttachDistant3DQueue(ModelLoader* apThis)
 {
-    void* dummy;
-    void** taskSlot = &dummy + 1;
+    void* task;
+    void** taskSlot = &task;
     *taskSlot = 0;
     IOManager_ProcessQueue_Pop(&apThis->m80, taskSlot);
     if (*taskSlot != 0)
@@ -11518,6 +11518,7 @@ struct LookupOptions
 {
     uint64_t unk00;
     uint8_t unk08;
+    LocalString unk10;   // 0x10
 };
 
 struct OwnerObject
@@ -11533,18 +11534,17 @@ void BSFixedString_dtor(void**);
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB(OwnerObject* owner, void* key)
 {
-    LocalString localString;
     LookupOptions options;
     options.unk00 = 0;
     options.unk08 = 1;
 
-    BSFixedString_ctor(&localString);
+    BSFixedString_ctor(&options.unk10);
 
     void* entry = BSResource_Streamer_PopMatchingEntry_NiTexture((void*)((uint8_t*)owner + 0x100), key, &options);
     if (entry != 0)
         BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(owner, key, &options, 0);
 
-    BSFixedString_dtor((void**)&localString);
+    BSFixedString_dtor((void**)&options.unk10);
 }
 }   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB
 
@@ -11590,6 +11590,7 @@ struct StackObj20
     uint8_t mc;
     uint8_t mc_hi; // +0xc
     unsigned char me; // +0xe
+    unsigned char m10[16]; // +0x10
 };
 
 void BSResource_EntryDBBase_LoadEntryFromQueue_BSFaceGenDB(void*, void*, void*, int);
@@ -11600,17 +11601,16 @@ void BSFixedString_dtor(void*);
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(Object* apEntry, void* apArg1)
 {
     StackObj20 tmp;
-    unsigned char tmp2[16];
     BSFixedString_ctor(&tmp);
     tmp.m8 = 0;
     tmp.mc = 0x0; tmp.mc_hi = 0x0;
     tmp.me = 0;
-    BSFixedString_ctor(tmp2);
+    BSFixedString_ctor(tmp.m10);
     if ((BSResource_Streamer_PopMatchingEntry_BSTSmartPointer(&apEntry->m100, apArg1, &tmp)) != 0)
     {
         BSResource_EntryDBBase_LoadEntryFromQueue_BSFaceGenDB(apEntry, apArg1, &tmp, 0);
     }
-    BSFixedString_dtor(tmp2);
+    BSFixedString_dtor(tmp.m10);
     BSFixedString_dtor(&tmp);
 }
 }   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_ModelLoader

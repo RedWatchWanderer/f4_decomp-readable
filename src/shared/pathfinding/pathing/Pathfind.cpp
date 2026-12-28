@@ -3069,7 +3069,7 @@ int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 // scrap-array twin of 0x14076d7b0).
 int BSTArray_Add_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator_NavMesh(Object* apArg1, Object2* apArg2)
 {
-    void* functor[2];
+    void* functor[5];
     StackObj20* tmp = (StackObj20*)functor;
     int value;
     unsigned int result;
@@ -3185,7 +3185,7 @@ int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 
 int BSTArray_Add_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_NavMesh(Object* apArg1, Object2* apArg2)
 {
-    void* functor[2];
+    void* functor[5];
     StackObj20* tmp = (StackObj20*)functor;
     int value;
     unsigned int result;

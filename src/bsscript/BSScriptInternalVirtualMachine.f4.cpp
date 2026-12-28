@@ -539,7 +539,7 @@ BSScript::Internal::VirtualMachine::VirtualMachine(ErrorLogger& arkErrorLogger, 
     rkObjectBindPolicy.pVM = this;
     rkObjectBindPolicy.pBindInterface = this;
     kLinker.pVM = this;
-    RegisterObjectType(static_cast<unsigned int>(-1), sBaseObjectNameC_BSScriptInternalVirtualMachine.QString());
+    VirtualMachine::RegisterObjectType(static_cast<unsigned int>(-1), sBaseObjectNameC_BSScriptInternalVirtualMachine.QString());
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

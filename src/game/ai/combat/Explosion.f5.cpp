@@ -938,7 +938,7 @@ Explosion::Explosion(SpawnExplosionData &arData)
       fDamageMult(1), TargetList(0), iFrameCount(0), fCalculatedDamage(-1), uiFlags(0)
 {
     hOwner = BSPointerHandle<TESObjectREFR>(arData.pOwnerRef);
-    SetObjectReference(arData.pExplosionBase);
+    TESObjectREFR::SetObjectReference(arData.pExplosionBase);
     if (arData.pCell)
         arData.pCell->AddReference(this, false);
     if (arData.pExplosionBase && arData.pExplosionBase->data.IsAlwaysUseWorldOrientation())

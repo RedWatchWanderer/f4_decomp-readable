@@ -221,7 +221,7 @@ AccountQuickCreateFlow::AccountQuickCreateFlow(GlobalInfo &global, BeamHost *hos
       flags(info.optionsHi), options(info.optionsLo) {
     if (host->Has(1)) {
         QuickCreateCallback::Method method = &AccountQuickCreateFlow::OnUserCreated;
-        bnet_detail_Composite_Push(bnet_TransportFactory_Create(
+        IJobCollection::bnet_detail_Composite_Push(bnet_TransportFactory_Create(
             bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(MakeRequest(global, info, GetCurrentPlatform(), QuickCreateCallback(this, method))),
             JobOptions()));
     } else {

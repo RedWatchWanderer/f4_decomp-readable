@@ -18693,9 +18693,9 @@ namespace InstanceTraits
         SetIsAbcObject(true);
         const Abc::Instance& ii = info.GetInstanceInfo();
         SetIsInterface(ii.IsInterface());
-        if (!AddSlots(ii, file, pt ? pt->GetMemSize() : GetFixedMemSize()))
+        if (!AddSlots(ii, file, pt ? pt->GetMemSize() : RTraits::GetFixedMemSize()))
             return;
-        AddInterfaceSlots2This(&file, *this);
+        UserDefined::AddInterfaceSlots2This(&file, *this);
     }
 }
 }}}

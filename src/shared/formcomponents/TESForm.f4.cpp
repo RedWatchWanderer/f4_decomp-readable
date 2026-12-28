@@ -186,7 +186,7 @@ TESForm::TESForm() : SourceFiles(0)
         if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->pActiveFile)
             SetFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler->pActiveFile);
         if (iFormID <= 0x7ff)
-            SetFormID(0x800, true);
+            TESForm::SetFormID(0x800, true);
     }
     if (iFormID) {
         TESForm_AllFormsMapLock.LockForWrite();

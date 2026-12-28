@@ -81,7 +81,7 @@ public:
 NavMeshObstacleCoverManager::NavMeshObstacleCoverManager()
 {
 	cFormType = 0x9a;
-	SetFormID(0x26, true);
+	TESForm::SetFormID(0x26, true);
 }
 }   // namespace ns_NavMeshObstacleCoverManager_ctor
 

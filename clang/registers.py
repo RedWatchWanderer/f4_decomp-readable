@@ -65,7 +65,8 @@ def function(at, code):
         def go(t):
             old = state.get(t)
             if old is None: state[t] = dict(st); todo.append(t); return
-            new = {k: v if st[k] == v else ('phi', t, k) for k, v in old.items() if k in st}
+            new = {k: v if st[k] == v else ('phi', t, k) for k, v in old.items() if k in st}; known = {x for s in (old, st) for x in s.get('known', ())}
+            if known: new['known'] = ('known', *sorted(x for x in known if x != 'known'))
             if new != old: state[t] = new; todo.append(t)
 
         def place(i):   # the address a memory operand means
@@ -80,11 +81,16 @@ def function(at, code):
             if e[0] == 'sp': return st[e] if e in st else ('in', str(4 + (e[1] - 0x28) // 8)) if 0x28 <= e[1] < 0x80 and not e[1] & 7 else None
             return ('load', e, n)
 
+        def known(*vs):   # variables on the stack whose address others have: any call can change what is there. How long they are is not known; what the function was given lies elsewhere
+            old = set(st.get('known', ())) - {'known'}; now = old | {v[1] for v in vs if v and v[0] == 'sp'}
+            if now != old: st['known'] = ('known', *sorted(now))
+            return now
+
         def leave(ip, to, jump):
             sp = st.get(R.RSP); held = {p: st.get(r) for r, p in PLACE.items()}
             if sp and sp[0] == 'sp':
                 for k in range(8): held[str(4 + k)] = value(('sp', sp[1] + (0x28 if jump else 0x20) + 8 * k), 8) if jump else st.get(('sp', sp[1] + 0x20 + 8 * k))
-            if to is None and (d := slot(ins[ip])) is not None: held['slot'] = ('slot', d)
+            if to is None and (d := slot(ins[ip])) is not None: held['slot'] = ('slot', d); held['table'] = st.get(whole(ins[ip].memory_base)) if ins[ip].op0_kind == K.MEMORY else split(st[ins[ip].op0_register][1])[0]
             sites[ip] = (to, held)
 
         def slot(i):   # the place in its table of what a call through one leads to
@@ -109,6 +115,8 @@ def function(at, code):
                 leave(ip, i.near_branch_target if kind == F.CALL and i.op0_kind == K.NEAR_BRANCH64 else None, False)
                 for r in VOLATILE: st.pop(r, None)
                 for k in [k for k, v in st.items() if stale(v, None)]: st[k] = None
+                near = known(*(v for p, v in sites[ip][1].items() if p not in ('slot', 'table')))
+                for k in [k for k, v in st.items() if isinstance(k, tuple) and v and not given(v) and any(x <= k[1] < x + 0x100 for x in near)]: st[k] = None
                 st[R.RAX] = ('ret', ip); st[R.XMM0] = ('fret', ip)
             elif kind == F.RETURN: rets[ip] = (st.get(R.RAX), st.get(R.XMM0)); break
             elif kind in (F.CONDITIONAL_BRANCH, F.UNCONDITIONAL_BRANCH):
@@ -144,6 +152,7 @@ def function(at, code):
                 elif m in (M.ADD, M.SUB) and immediate and n == 8 and st.get(to):
                     v = st[to]; d = signed(i.immediate(1)) * (1 if m == M.ADD else -1); new = (v[0], v[1] + d) if v[0] in ('sp', 'at') else ('add', split(v)[0], split(v)[1] + d) if split(v)[1] + d else split(v)[0]
                 if not skip:
+                    if memory == 0 and m == M.MOV and source: known(source)
                     if memory == 0 and m not in (M.CMP, M.TEST, M.COMISS, M.UCOMISS, M.COMISD, M.UCOMISD) and not (m == M.BT):
                         if e and e[0] == 'sp': st[e] = source if m == M.MOV and i.op1_kind == K.REGISTER and width(i.op1_register) == 8 else ('trunc', source, width(i.op1_register)) if m == M.MOV and source and width(i.op1_register) >= 4 else ('const', i.immediate(1)) if m == M.MOV and immediate else None
                         else:
@@ -158,6 +167,12 @@ def function(at, code):
                 if ip in ins: go(ip)
                 break
     return reads, sites, rets, used
+
+
+def given(v):
+    """Whether a value is an argument, or a part of one: it is kept on the stack by the compiler, not in a variable."""
+    while v and v[0] in ('zext', 'sext', 'trunc'): v = v[1]
+    return bool(v) and v[0] == 'in'
 
 
 def stale(v, to):
@@ -208,6 +223,7 @@ def plain(v, sites):
     if v[0] == 'at' and not 0x1000 <= v[1] - BASE < 0x7000000: return None   # the start of a table, less its first index
     if v[0] in ('in', 'const', 'at'): return [*v]
     if v[0] in ('ret', 'fret'): return ['result', [hex(sites[v[1]][0])]] if v[1] in sites and sites[v[1]][0] else None
+    if v[0] == 'load' and split(v[1])[0][0] == 'const': return None   # nothing lies there
     if v[0] in ('add', 'load', 'zext', 'sext', 'trunc'): x = plain(v[1], sites); return x and [v[0], x, v[2]]
     return None
 

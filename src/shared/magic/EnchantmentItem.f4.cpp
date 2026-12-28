@@ -65,7 +65,7 @@ public:
     }
 };
 // src: PC_PDB_2019 0x140073440
-EnchantmentItem::EnchantmentItem() {data.eSpellType=6;cFormType=24;InitializeData();}
+EnchantmentItem::EnchantmentItem() {data.eSpellType=6;cFormType=24;MagicItem::InitializeData();}
 
 }   // namespace ns_EnchantmentItem_ctor
 

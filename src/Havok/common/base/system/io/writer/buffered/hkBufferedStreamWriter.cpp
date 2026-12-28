@@ -141,7 +141,7 @@ public:
 // src: PC_PDB_2019 0x141897270
 hkBufferedStreamWriter::~hkBufferedStreamWriter() throw()
 {
-    flush();
+    hkBufferedStreamWriter::flush();
     if (m_stream)
         m_stream->removeReference();
     if (m_ownBuffer)

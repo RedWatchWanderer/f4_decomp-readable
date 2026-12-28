@@ -9459,7 +9459,8 @@ void GameScript_mem_ObjectReference_Lock(Object* object, int unused, Object* oth
     REFR_LOCK_SetLocked(target, flag);
     TESObjectREFR_AddLockChange(other);
 
-    if (*(uint8_t*)((uint8_t*)&flag + 0x08) != 0) {
+    // the fifth argument, which the declaration lacks
+    if (*((uint8_t*)_AddressOfReturnAddress() + 0x28) != 0) {
         void* extra = TESObjectREFR_GetTeleport(other);
         if (extra != 0)
             DoorTeleportData_SetConnectedCellsPublic(extra, other, !flag);

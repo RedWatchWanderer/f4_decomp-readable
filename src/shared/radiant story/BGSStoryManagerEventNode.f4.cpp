@@ -197,7 +197,7 @@ public:
 BGSStoryManagerEventNode::BGSStoryManagerEventNode()
 {
     formType = 0x76;
-    InitializeData();
+    BGSStoryManagerNodeBase::InitializeData();
     pEvent = 0;
 }
 }   // namespace ns_BGSStoryManagerEventNode_ctor

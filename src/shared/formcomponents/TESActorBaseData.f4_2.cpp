@@ -74,7 +74,7 @@ public:
 // src: PC_PDB_2019 0x140148170
 TESActorBaseData::~TESActorBaseData()
 {
-    ClearDataComponent();
+    TESActorBaseData::ClearDataComponent();
 }
 }   // namespace ns_TESActorBaseData_dtor
 
