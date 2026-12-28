@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141190000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "NiRefObject.h"
@@ -375,13 +376,6 @@ public:
 
     float fStartTime;                   // 00
     float fTargetTime;                  // 04
-};
-
-// src: PC_PDB_2019 (AITimeStamp)
-class AITimeStamp
-{
-public:
-    float fTimeStamp;                   // 00
 };
 
 // src: PC_PDB_2019 (CombatBehaviorContextSearch; 0x30 bytes)

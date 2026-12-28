@@ -274,14 +274,6 @@ struct PathingStreamLoadGame
     BGSLoadGameBuffer* m_buffer;    // 08
 };
 
-// src: PC_PDB_2019 (AITimeStamp)
-struct AITimeStamp
-{
-    void LoadGame(BGSLoadGameBuffer* buffer);
-
-    float m_time;
-};
-
 // src: PC_PDB_2019 (IProcedureTreeExecState)
 class IProcedureTreeExecState
 {

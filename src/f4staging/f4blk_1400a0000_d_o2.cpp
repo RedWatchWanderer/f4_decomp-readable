@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400a0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
@@ -516,11 +517,6 @@ uint64_t* Object_1400ad3b0::FUN_1400ad3b0(uint32_t a_index)
 
 // @f4 0x1400ad3c0
 namespace f4m_1400ad3c0 {
-// src: PDB 1.10.155
-struct AITimeStamp {
-    uint32_t value;
-};
-
 // BSTArray<AITimeStamp, BSTArrayHeapAllocator>: the buffer pointer is the first member.  src: PDB 1.10.155
 struct AITimeStampArray {
     AITimeStamp* pBuffer; // +0

@@ -99,13 +99,6 @@ public:
     float fTargetTime;
 };
 
-// src: PC_PDB_2019 AITimeStamp  (game/ai/aitimer.h)
-class AITimeStamp
-{
-public:
-    float fTimeStamp;
-};
-
 // src: PC_PDB_2019 BSUntypedPointerHandle<21,5>  (bscore/bspointerhandlemanager.h)
 template <unsigned int FREE_LIST_BITS, unsigned int AGE_SHIFT>
 class BSUntypedPointerHandle

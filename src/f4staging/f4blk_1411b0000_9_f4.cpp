@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1411b0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
@@ -769,12 +770,6 @@ extern float DAT_145ac7a08;
 extern float DAT_143721518;
 extern float DAT_143720ca8;
 extern ActorHandle DAT_1438cce04;
-
-class AITimeStamp
-{
-public:
-    float fTimeStamp;
-};
 
 class AITimer
 {

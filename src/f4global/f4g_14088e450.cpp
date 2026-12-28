@@ -12,6 +12,7 @@
 // intelligence.
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include "BSTArray.h"
 #include <float.h>
 #include <intrin.h>
@@ -200,15 +201,6 @@ public:
 };
 
 class BGSEquipSlot;
-
-// src: PC_PDB_2019 AITimeStamp  (game/ai/aitimer.h)
-class AITimeStamp
-{
-public:
-    AITimeStamp() : fTimeStamp(-FLT_MAX) { }
-
-    float fTimeStamp;
-};
 
 // The time the combat AI is running on.
 extern float DAT_145ac7a08;

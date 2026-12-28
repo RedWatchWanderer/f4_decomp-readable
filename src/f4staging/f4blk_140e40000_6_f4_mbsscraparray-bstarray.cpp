@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -120,10 +121,6 @@ public:
     unsigned flags;
     float minDelay, maxDelay;
   } Data;
-};
-class AITimeStamp {
-public:
-  float fTimeStamp;
 };
 class BGSAttractionObject {
 public:

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f50000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -460,9 +461,6 @@ class Actor : public TESObjectREFR {};
 class TESBoundObject : public TESForm {};
 class TESFaction : public TESForm {};
 class BGSSaveGameBuffer;
-class AITimeStamp {
-  float fTimeStamp;
-};
 extern void FUN_140d0a110(BGSSaveGameBuffer *self, unsigned auiMinSize);
 extern void FUN_140d09eb0(BGSSaveGameBuffer *self, const void *apData,
                           unsigned auiSize, unsigned auiElementSize,
