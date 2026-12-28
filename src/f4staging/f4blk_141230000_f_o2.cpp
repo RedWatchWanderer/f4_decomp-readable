@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141230000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include "Setting.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -745,7 +746,6 @@ template <class T, class Owner> struct NiTFlags
 {
     T flags;   // name is a guess
 };
-struct AITimeStamp { float fTimeStamp; };
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState,
     public BSTEventSink<BSMovementDataChangedEvent>, public BSTEventSink<BSTransformDeltaEvent>,

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1410a0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include <intrin.h>
 
 // @f4 0x1410a92f0
@@ -101,11 +102,6 @@ template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 struct BSTSingletonSDMBase {};
 template <class T, template <class> class Policy>
 struct BSTSingletonSDM : public Policy<T>, public BSTSingletonSDMBase {};
-
-class AITimeStamp {
-public:
-  float fTime;
-};
 
 class CombatThreatMap : public BSTSingletonSDM<CombatThreatMap, BSTSingletonSDMOpStaticBuffer> {
 public:

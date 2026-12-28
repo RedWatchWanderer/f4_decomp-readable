@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140890000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include <intrin.h>
 
 // @f4 0x14089b500
@@ -92,11 +93,6 @@ public:
 struct BGSEquipIndex
 {
     uint32_t uiIndex;
-};
-
-struct AITimeStamp
-{
-    float fTime;
 };
 
 template <class T>

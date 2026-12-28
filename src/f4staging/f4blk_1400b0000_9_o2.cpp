@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400b0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -165,9 +166,6 @@ class BSUntypedPointerHandle {
 };
 template<class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {};
-class AITimeStamp {
-    float fTimeStamp;
-};
 struct MarkerUsedData {
     BSPointerHandle<Actor> hActorinMarker;
     unsigned uiMarkerId;

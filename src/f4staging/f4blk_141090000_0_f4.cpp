@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141090000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -486,10 +487,6 @@ bool FUN_141090700(CallbackTable* table, void* argument)
 // @f4 0x1410908f0
 namespace f4m_1410908f0 {
 class TESObjectREFR; // src: RTTI
-
-class AITimeStamp { // src: PC_PDB_2019 0x1410908f0
-    float time; // src: reasoned name for the stored timestamp
-};
 
 template <class First, class Second>
 struct BSTTuple { // src: PC_PDB_2019 0x1410908f0

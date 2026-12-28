@@ -696,18 +696,6 @@ private:
 extern float DAT_145ac7a08;
 extern const float DAT_142c4b1f4;
 
-// src: PC_PDB_2019 AITimeStamp  (game/ai/aitimer.h)
-class AITimeStamp
-{
-public:
-    AITimeStamp() { }
-    AITimeStamp(float afTimeStamp) : fTimeStamp(afTimeStamp) { }
-
-    float ElapsedTime() const { return DAT_145ac7a08 - fTimeStamp; }
-
-    float fTimeStamp;
-};
-
 class AITimer
 {
 public:

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141190000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -568,13 +569,6 @@ class CombatBlackboard;
 class BSPathingLOSGridMap;
 class CombatSearchLocation;
 class CombatSearchDoor;
-
-// A point in time on the AI clock (member name is a guess).
-class AITimeStamp
-{
-public:
-    float fTime;
-};
 
 // Members after SearchCenter are not used here.
 class CombatGroup
