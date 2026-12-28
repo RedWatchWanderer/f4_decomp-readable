@@ -33,5 +33,21 @@ class NamespaceOperators(unittest.TestCase):
         self.assertIsNone(self.repair('delete', 'FreeDefaultAlignedAllocation(p);', native=True))
 
 
+class Layouts(unittest.TestCase):
+    def test_table_pointer_goes_to_a_base(self):
+        fixed = build.based('struct A : P { int r; virtual void g(int); virtual ~A(); virtual void g(float) const; V v; };', ['A'])
+        self.assertIn('struct __declspec(novtable) f4vf_A { virtual void g(float) const = 0; };', fixed)   # of two with one name the last has the first place
+        self.assertIn('struct A : public f4vf_A, P {', fixed)
+        self.assertEqual(build.based(fixed, ['A']), fixed)
+        self.assertEqual(build.based('struct B { int r; };', ['A', 'B']), 'struct B { int r; };')
+
+    def test_room_on_the_stack(self):
+        fix = lambda x: build.LOCAL.sub(build.locals_, x)
+        self.assertEqual(fix('  %a = alloca [48 x i8], align 1'), '  %a = alloca { [48 x i8], [32 x i8] }, align 16')
+        self.assertEqual(fix('  %"b c" = alloca i8, align 1'), '  %"b c" = alloca { i8, [8 x i8] }, align 8')
+        self.assertEqual(fix('  %c = alloca <4 x float>, align 16'), '  %c = alloca { <4 x float>, [8 x i8] }, align 16')
+        self.assertEqual(fix('  %d = alloca i8, i64 %n, align 16'), '  %d = alloca i8, i64 %n, align 16')
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -34,6 +34,10 @@ The output does **not** have to match the original bytes here. Behaviour has to 
   `find` and `merge` write the list anew, which is needed when such a class is added. Do not correct the padding of such a class by hand under `#ifdef __clang__`.
 - `clang/wide.json` lists functions that are reached through tables, return a bool, char or short by their declaration and fill the whole of eax in the game. Some callers read all
   of it. `build.py` makes these functions return all of it. `clang/wide.py <Fallout4.exe>` writes the list; it needs Capstone.
+- `clang/tables.json` holds what the original has in the argument registers at calls through a table. `calls.py` passes on what such a call lacks. `clang/tables.py <Fallout4.exe>`
+  writes it; it needs iced-x86.
+- For the Windows target every file goes through the intermediate code. There `build.py` puts arrays and classes on the stack at 16 and leaves room behind every variable, for stand-ins
+  that are smaller or less aligned than the class they stand for (`locals_()`).
 - `clang/link_check.py FOLDER` reads the objects written with `--out FOLDER` and says what each name they need leads to.
 - The rest is `main`. Read `README.md` first ("Names and files", "What you need").
 

@@ -10,7 +10,7 @@ adapted in a temporary folder first (adapt() says how). When a function does not
 Writes clang.json (what compiled, and the first error of each function that did not) and, with --out, the object files.
 """
 import argparse, collections, hashlib, json, os, random, re, shutil, subprocess, sys, tempfile, time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]; sys.path[:0] = [str(ROOT / 'clang'), str(ROOT / 'tools')]
@@ -28,9 +28,7 @@ CLANG = shutil.which('clang-cl') or shutil.which('clang') or 'C:/Program Files/L
 # What the original compiler left alone and Clang would use to drop code: signed overflow, checks of a pointer already used, functions without a return, types read as others;
 # and a placement new into a null pointer, which the original compiler skips
 SAFE = ['-fwrapv', '-fno-delete-null-pointer-checks', '-fno-strict-return', '-fno-strict-aliasing', '-fno-finite-loops', '-fcheck-new']
-# Stand-ins for a class (an array, or a class without its SIMD members) lie on 16 in the original's stack often enough that what they are passed to uses aligned moves. Clang puts them
-# at the alignment of their type. So every array and class on the stack gets 16, which costs a few bytes: the stack itself is aligned to that.
-LOCAL = re.compile(r'(?m)^(  %.* = alloca (?:\[|%|\{|<\{).*, align )[1248]\b')
+LOCAL = re.compile(r'(?m)^(  %.* = alloca )(.*), align (\d+)$')
 ARRAY = re.compile(r'\b(?:extern|static)\b[^;(){}=]*\[[^;(){}=]*\]\s*(?=;)')
 LINE = re.compile(r'(?m)^[ \t]*#[ \t]*line\b')
 CLASH = re.compile(r"(?:conflicting types for|(?:re)?declaration of|redefinition of|functions that differ only in their return type cannot be overloaded) ?'(\w+)'")   # part() did not see it: the other one is in a header, or data
@@ -88,8 +86,28 @@ def adapt(t):
 
 
 TEMPLATE = re.compile(r'<[^<>]*>')
+
+
+def locals_(m):
+    """A variable on the stack, in the intermediate code. Stand-ins for a class are sometimes too small, or not aligned as the class is, for the function they are passed to. In the
+    original's stack there was room behind them and they lay on 16 often enough. So arrays and classes get 16 and 32 bytes behind them, others 8. What is not passed on is optimized as before."""
+    kind, align = m.group(2), int(m.group(3)); depth = 0
+    for c in kind:
+        depth += (c in '[{<(') - (c in ']}>)')
+        if c == ',' and not depth: return m.group()   # a number of them, which is only known when it runs
+    whole = kind[0] in '[{%<' and not re.match(r'<\d+ x ', kind)
+    return '%s{ %s, [%d x i8] }, align %d' % (m.group(1), kind, 32 if whole else 8, max(align, 16 if whole else 8))
+
+
 HIDE = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', re.S)
 ATTR = r'(?:(?:__declspec\s*\((?:[^()]|\([^()]*\))*\)|alignas\s*\([^()]*\)|__attribute__\s*\(\((?:[^()]|\([^()]*\))*\)\))\s*)*'
+
+
+def mend_code(path, u, facts):
+    """Mends a file of intermediate code; returns what calls.py said. This is most of the work here, so it runs in processes of its own."""
+    import calls; code = path.read_bytes().decode('latin-1'); said = set()
+    if facts: code = calls.fix(code, u, facts, lambda *x: said.add(x))
+    path.write_bytes(LOCAL.sub(locals_, code).encode('latin-1')); return said
 
 
 def closing(t, i):
@@ -450,9 +468,8 @@ def main():
                         except subprocess.TimeoutExpired: lost.update({i: 'timeout' for i in group if i not in lost}); break
                         if not r.returncode and not real: real = True; continue   # #line moves the errors, so it goes back in only when there are none
                         if not r.returncode and not native:   # the intermediate code: calls without their arguments are mended there
-                            code = ll.read_bytes().decode('latin-1'); mend_calls = u['source'] in facts
-                            if mend_calls: said = set(); code = calls.fix(code, u, facts[u['source']], lambda *x: said.add(x)); told.setdefault(u['source'], set()).update(said)
-                            ll.write_bytes(LOCAL.sub(r'\g<1>16', code).encode('latin-1'))
+                            mend_calls = u['source'] in facts; said = helpers.submit(mend_code, ll, u, facts.get(u['source'])).result()
+                            if mend_calls: told.setdefault(u['source'], set()).update(said)
                             r = subprocess.run([a.clang, '--driver-mode=cl', '--target=x86_64-pc-windows-msvc', '/c', '/nologo', '-Wno-everything', '/Gy', *[x for x in u['flags'] if x[:2] in ('/O', '/f')], '/Fo' + str(o), '--', str(ll)], env=env, capture_output=True, text=True, errors='replace', cwd=d)
                             if r.returncode:
                                 x = re.search(r'error: ([^\n]*)', r.stderr + r.stdout); lost.update({i: ('calls.py: ' if mend_calls else 'intermediate code: ') + (x.group(1)[:180] if x else 'failed') for i in group if i not in lost}); header = True; break
@@ -489,7 +506,7 @@ def main():
             e = {x['address']: missing[at[x['address'].lower()]] for x in u['functions'] if at.get(x['address'].lower()) in missing}; return len(u['functions']) - len(e), e
 
         good = whole = total = 0; failed = {}; why = collections.Counter()
-        with ThreadPoolExecutor(a.jobs) as pool:
+        with ProcessPoolExecutor(max(1, a.jobs // 3)) as helpers, ThreadPoolExecutor(a.jobs) as pool:
             for n, (u, (g, e)) in enumerate(zip(units, pool.map(one, units)), 1):
                 good += g; total += len(u['functions']); whole += not e
                 if e: failed[u['source']] = e; why.update(re.sub(r"'[^']*'", "'#'", w)[:90] for w in e.values())
