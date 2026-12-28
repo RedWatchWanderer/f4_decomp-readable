@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141bb0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -175,17 +176,6 @@ NiStream::~NiStream() {
 
 // @f4 0x141bb92f0
 namespace f4m_141bb92f0 {
-class NiObject {
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        uint32_t newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0) DeleteThis();
-    }
-};
 template<class T> class NiPointer {
 public:
     T* m_pObject;
@@ -246,13 +236,6 @@ void NiStream::InsertObject(NiObject* pkObject) {
 
 // @f4 0x141bb93c0
 namespace f4m_141bb93c0 {
-// src: PDB 1.10.155 (class, member, method and parameter names, bases, layouts and virtual slots of the stand-in types)
-class NiObject : public NiRefObject
-{
-public:
-    virtual ~NiObject();
-};
-
 // src: PDB 1.10.155 (the class template and its members; template parameter name ours)
 template <class T>
 class NiPointer
@@ -845,18 +828,6 @@ void NiStream::LoadCStringAsFixedString(BSFixedString& kString)
 
 // @f4 0x141bb9d40
 namespace f4m_141bb9d40 {
-class NiObject {
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0) DeleteThis();
-    }
-};
-
 template<class T> class NiPointer {
 public:
     T* m_pObject;
@@ -950,13 +921,6 @@ namespace f4m_141bb9e80 {
 // NiStream::ChangeObject
 // src: PC_PDB_2019 0x141bb9e80
 // src: New Vegas twin NiStream::ChangeObject (fnv_decomp gamebryo2.2/corelibs/nimain/nistream.cpp), CC0
-
-class NiObject : public NiRefObject
-{
-public:
-	void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-	void DecRefCount() { unsigned int uiCount = _InterlockedDecrement((long*)&m_uiRefCount); if (!uiCount) DeleteThis(); }
-};
 
 template <class T>
 class NiPointer
