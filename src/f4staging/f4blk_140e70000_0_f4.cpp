@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e70000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -476,13 +477,6 @@ class BSSimpleList {
 public:
     T item;
     BSSimpleList* pNext;
-};
-
-// A timer.  src: PC_PDB_2019 AITimer
-class AITimer {
-public:
-    float fStartTime;
-    float fTargetTime;
 };
 
 // The process data of an actor.  src: PC_PDB_2019 AIProcess

@@ -10,6 +10,7 @@
 // player included) get an avoid node around them so the landing keeps clear of them, then the path
 // is started and the attacker's own actions are disabled for the length of the behaviour.
 #include "f4_common.h"
+#include "AITimer.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "NiPoint3.h"
@@ -835,14 +836,6 @@ template <class TAction>
 class CombatBehaviorTrackedFlightAction
     : public CombatBehaviorContextAction<CombatBehaviorContextFlight>
 {
-};
-
-// src: PC_PDB_2019 AITimer  (game/ai/aitimer.h)
-class AITimer
-{
-public:
-    float fStartTime;
-    float fTargetTime;
 };
 
 // src: PC_PDB_2019 CombatBehaviorGroundAttack  (game/ai/combat/combatbehaviorflight.h)

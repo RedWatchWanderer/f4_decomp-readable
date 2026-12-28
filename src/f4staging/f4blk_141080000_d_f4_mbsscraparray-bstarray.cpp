@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
@@ -189,12 +190,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 struct AITimeStamp
 {
     float fTimeStamp;
-};
-
-struct AITimer
-{
-    float fStartTime;
-    float fTargetTime;
 };
 
 class CombatThreat : public NiRefObject

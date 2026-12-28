@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1410f0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -259,14 +260,6 @@ class CombatEventSource
 };
 
 enum COMBAT_STANCE : int;
-
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {
@@ -722,11 +715,6 @@ public:
     template <class Goal>
     static CombatPath* CreateGenericPath(Actor* actor, const Goal& policy,
                                          CombatFlagsT<__int64> flags);
-};
-
-struct AITimer {
-    float fStartTime;
-    float fTargetTime;
 };
 
 class __declspec(novtable) CombatPathController : public CombatObject {

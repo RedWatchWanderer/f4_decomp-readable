@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 
@@ -181,13 +182,6 @@ class CombatUtilities
 public:
 	static float CalculateDistanceSquared(const TESObjectREFR* apRef1, const TESObjectREFR* apRef2);
 	static bool IsTargetWithinStrikeAngle(Actor* apAttacker, TESObjectREFR* apTarget, BGSAttackData* apAttackData, float afAngle, float* apfAngleOut, bool abFlag);
-};
-
-class AITimer
-{
-public:
-	float fStart;
-	float fEnd;
 };
 
 class CombatAttackData

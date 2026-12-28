@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1411c0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include <float.h>
 #include "BSTArray.h"
@@ -147,12 +148,6 @@ class CombatSuppressiveFireBehavior;
 
 // The AI clock the timers measure against (bss, runtime-updated).
 extern float DAT_145ac7a08;
-
-class AITimer {
-public:
-    float fStartTime;
-    float fDuration;
-};
 
 class AITimeStamp {
 public:

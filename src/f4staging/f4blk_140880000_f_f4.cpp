@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140880000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -476,12 +477,6 @@ public:
     typename T::InstanceData* pInstanceData;
 };
 
-class AITimer
-{
-public:
-    float fStartTime, fDuration; // names inferred
-};
-
 class CombatProjectileAimController;
 template <class T> class CombatBehaviorContext {};
 
@@ -825,12 +820,6 @@ extern SettingT<GameSettingCollection> fCombatRangedGunBlindFireFiringArc;
 extern SettingT<GameSettingCollection> fCombatRangedGunSuppressionFiringArc;
 extern SettingT<GameSettingCollection> fCombatRangedGunProjectileFiringArc;
 
-class AITimer {
-public:
-    float fStartTime;
-    float fDuration;
-};
-
 class CombatProjectileAimController : public NiRefObject {
 public:
     virtual void VirtualSlot02();
@@ -1112,13 +1101,6 @@ namespace BSRandom
 
 // The shortest burst the suppression path keeps firing for.
 extern const float DAT_14371e008;
-
-class AITimer
-{
-public:
-	float fStartTime;   // 00
-	float fTargetTime;  // 04
-};
 
 class CombatBehaviorContextGun
 {

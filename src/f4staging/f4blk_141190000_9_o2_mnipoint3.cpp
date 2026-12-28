@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -191,9 +192,6 @@ static inline CombatController *GetCombatController() {
   return DAT_146a8c8f0->pController->pCombatController;
 }
 
-struct AITimer {
-  float fStartTime, fTargetTime;
-};
 class CombatAimController : public NiRefObject {
 public:
   CombatController *pCombatController;

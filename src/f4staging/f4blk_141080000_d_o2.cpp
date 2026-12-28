@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141080000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -485,11 +486,6 @@ public:
 
 private:
     float time;
-};
-
-class AITimer {
-    AITimeStamp startTime;
-    float duration;
 };
 
 // src: PC_PDB_2019 0x14108d250

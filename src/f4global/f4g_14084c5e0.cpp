@@ -14,6 +14,7 @@
 // attacker does not have to turn away from the target to reach, becomes the path's goal; when none of
 // them does, the object is remembered as a problematic one and the behaviour fails.
 #include "f4_common.h"
+#include "AITimer.h"
 #include "hkPlanarPrelude.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
@@ -945,14 +946,6 @@ class AITimeStamp
 {
 public:
     float fTime;
-};
-
-// A timer that is started once and finishes when its interval has run out.
-class AITimer
-{
-public:
-    float fStartTime;
-    float fInterval;
 };
 
 // src: PC_PDB_2019 CombatBehaviorContextCloseMovement  (game/ai/combat/combatbehaviorclosemovement.h)

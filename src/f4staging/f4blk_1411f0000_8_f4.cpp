@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1411f0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "OBJ_REFR.h"
@@ -381,13 +382,6 @@ namespace f4m_1411f8e20 {
 extern const char DAT_142d09110[]; // "CombatCoveredPath"
 extern unsigned int DAT_145a59524; // CombatCoveredPath::GetClassType class type
 extern unsigned int DAT_145a59528; // CombatCoveredPath::GetClassType static guard
-
-// src: PDB 1.10.155
-struct AITimer
-{
-    int iTimer;
-    float fTimer;
-};
 
 // src: PDB 1.10.155
 struct BSUntypedPointerHandle

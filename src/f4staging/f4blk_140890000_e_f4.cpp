@@ -1292,13 +1292,6 @@ public:
     unsigned int nextDelegateID;
 };
 
-class AITimer
-{
-public:
-    float startTime;
-    float targetTime;
-};
-
 class BSFixedString
 {
 public:

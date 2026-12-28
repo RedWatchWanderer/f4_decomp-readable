@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141180000_e_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
@@ -138,9 +139,6 @@ struct ActorRef {
   }
 };
 
-struct AITimer {
-  float fStartTime, fTargetTime;
-};
 class CombatPath : public NiRefObject {
 public:
   virtual void Initialize();

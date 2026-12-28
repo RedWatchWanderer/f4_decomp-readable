@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f10000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
@@ -424,13 +425,6 @@ public:
     unsigned short iModifiedInterruptFlag;      // +0x28
     unsigned char ucActorPackageFlags;          // +0x2A
     unsigned char ucPreferredSpeed;             // +0x2B
-};
-
-class AITimer
-{
-public:
-    float fUnknown00;   // meaning unknown
-    float fUnknown04;   // meaning unknown
 };
 
 class AIProcess

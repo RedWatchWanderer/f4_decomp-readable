@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141020000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
@@ -1002,10 +1003,6 @@ class BSFixedString;
 class CombatBehaviorTree;
 
 enum COMBAT_STANCE : int;
-struct AITimer {
-    float startTime;
-    float duration;
-};
 
 // src: PC_PDB_2019 0x141022d00
 class CombatController : public CombatEventSource {

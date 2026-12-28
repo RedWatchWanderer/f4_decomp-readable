@@ -3996,7 +3996,7 @@
 "?FUN_140898ec0@f4m_140898100@@YAPEAUSizedInfo@1@PEAVSizedSource@1@@Z":"0x140898ec0",
 "?FUN_140d06e20@f4m_140898860@@YAXPEAX0II@Z":"0x140d06e20",
 "?FUN_140e8f110@f4m_1408989d0@@YAXPEAEPEAX@Z":"0x140e8f110",
-"?FUN_140e8f110@f4m_140898c60@@YAXPEAUAITimer@1@PEAX@Z":"0x140e8f110",
+"?FUN_140e8f110@f4m_140898c60@@YAXPEAVAITimer@@PEAX@Z":"0x140e8f110",
 "?FUN_141b10d00@f4m_140898ec0@@YAXPEAUBSTArrayBase@@@Z":"0x141b10d00",
 "?FUN_141b10fd0@f4m_140898ec0@@YAXPEAVBSTArrayHeapAllocator@@@Z":"0x141b10fd0",
 "?FUN_141b41d40@f4m_1408981e0@@YAXPEAXPEBD@Z":"0x141b41d40",
@@ -43755,7 +43755,7 @@
 },
 {
 "address":"0x1409bb070",
-"symbol":"??$Set@VAITimer@f4m_1409bb070@@@CombatBlackboard@f4m_1409bb070@@QEAAXAEBV?$CombatBlackboardKey@VAITimer@f4m_1409bb070@@@1@AEBVAITimer@1@@Z",
+"symbol":"??$Set@VAITimer@@@CombatBlackboard@f4m_1409bb070@@QEAAXAEBV?$CombatBlackboardKey@VAITimer@@@1@AEBVAITimer@@@Z",
 "size":484
 },
 {

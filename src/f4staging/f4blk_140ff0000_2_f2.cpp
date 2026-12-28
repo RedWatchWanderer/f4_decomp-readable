@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ff0000_2_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include <float.h>
 #include <math.h>
 
@@ -81,13 +82,6 @@ public:
     uint64_t uiUnknownB0;  // 0xB0 meaning unknown
     uint64_t uiUnknownB8;  // 0xB8 meaning unknown
     BGSProjectileData data;  // 0xC0
-};
-
-class AITimer
-{
-public:
-    float fStartTime;  // 0x00 name inferred
-    float fDuration;   // 0x04 name inferred
 };
 
 extern float DAT_145ac7a08;  // current AI time (guess)
