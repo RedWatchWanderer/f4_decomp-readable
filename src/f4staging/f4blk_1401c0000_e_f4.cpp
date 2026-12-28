@@ -13,23 +13,6 @@ class NiAVObject;
 class NiNode;
 class NiObjectNET;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    volatile long m_uiRefCount;
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount()
-    {
-        long l = _InterlockedDecrement(&m_uiRefCount);
-        if (l == 0)
-            DeleteThis();
-        return l;
-    }
-    virtual void DeleteThis();
-};
-
 template <class T>
 class NiPointer
 {

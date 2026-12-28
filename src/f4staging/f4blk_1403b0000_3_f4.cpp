@@ -18,14 +18,6 @@ public:
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-    long uiRefCount;
-};
-
 template <class T>
 class NiPointer
 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140be0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <new>
 #include "Actor.h"
@@ -113,23 +114,6 @@ namespace f4m_140be5f20 {
 // src: PC_PDB_2019 0x140be5f20
 // void BSTArray<VATSMenuPrivate::ActionInfo, BSTSmallArrayHeapAllocator<168> >::Clear(bool abFreeMemory)
 // (Game/Interface/Menus/VATSMenu.cpp): releases each action's references and, when asked, frees the storage.
-
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
 
 // src: modding community (NiPointer<T>)
 template <class T>

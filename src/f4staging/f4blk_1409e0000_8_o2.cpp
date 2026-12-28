@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409e0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include <cstdint>
 #include <emmintrin.h>
@@ -561,21 +562,6 @@ uint32_t FUN_1409e89a0(VisitedItem* const& item)
 
 // @f4 0x1409e8a80
 namespace f4m_1409e8a80 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf(); // name is a guess
-    long DecRefCount()
-    {
-        long remaining = _InterlockedDecrement(&uiRefCount);
-        if (!remaining)
-            DeleteSelf();
-        return remaining;
-    }
-    long uiRefCount;
-};
-
 class NiAVObject : public NiRefObject {};
 class BSGeometry : public NiAVObject {};
 

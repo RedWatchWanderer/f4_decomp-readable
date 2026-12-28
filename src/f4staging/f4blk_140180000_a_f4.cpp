@@ -129,18 +129,6 @@ BGSDecalNode::BGSDecalNode(NiNode* apNode, bool abSkinnedNode)
 
 // @f4 0x14018a790
 namespace f4m_14018a790 {
-// PC_PDB_2019 measured layouts: Mathisto edec9b8, lane2
-// library/600-decal274-layout0..3.json. Array bases use the current shared header.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    unsigned int m_uiRefCount;
-    void DecRefCount() {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0) DeleteThis();
-    }
-};
 template<class T> class NiPointer {
 public:
     T* pObject;

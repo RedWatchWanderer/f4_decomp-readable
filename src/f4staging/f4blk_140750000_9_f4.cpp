@@ -471,24 +471,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiValue, unsigned int auiSeed);
 }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&uiRefCount);
-        if (lRefCount == 0)
-            DeleteSelf();
-        return lRefCount;
-    }
-
-    long uiRefCount;
-};
-
 class BSNavmeshObstacleData : public NiRefObject
 {
 public:

@@ -1355,27 +1355,6 @@ void SavedRecord::FUN_141188bf0(SaveStream* a_stream)
 
 // @f4 0x141188c30
 namespace f4m_141188c30 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {

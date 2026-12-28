@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
@@ -12,22 +13,6 @@
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_140e20060 {
 #define BSTARRAY_SPECIAL_MEMBERS
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&uiRefCount);
-        if (lCount == 0)
-            DeleteSelf();
-        return lCount;
-    }
-    long uiRefCount;
-};
 
 template <class T>
 class NiPointer

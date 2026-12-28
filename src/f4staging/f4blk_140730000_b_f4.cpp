@@ -34,24 +34,6 @@ private:
     long refCountAndHandle;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
-
 class NiAVObject : public NiRefObject {};
 
 template <class T>

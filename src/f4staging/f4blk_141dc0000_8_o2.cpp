@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141dc0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -376,24 +377,6 @@ protected:
     uint8_t unknown000[0x8];
     void* pBuffer;
     unsigned int uiAllocSize;
-};
-
-// src: PDB 1.10.155 (members, virtual slots 0 and 1, DecRefCount); the decremented count in a named local
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-protected:
-    unsigned int m_uiRefCount;
 };
 
 // src: PDB 1.10.155 (the first base's size, 0x10; its members are not used here)

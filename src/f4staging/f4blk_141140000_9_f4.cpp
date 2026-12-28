@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141140000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <new>
 #include <intrin.h>
 
@@ -49,23 +50,6 @@ void FUN_141149140(Node_141149140* node, Stack_141149140* stack)
 
 // @f4 0x1411497e0
 namespace f4m_1411497e0 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 template <class T>
 class NiPointer {

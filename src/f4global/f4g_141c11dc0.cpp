@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 
 // src: PC_PDB_2019 0x141c11dc0 (function name, parameter names)
@@ -50,25 +51,6 @@ public:
 
 private:
     void* pData;
-};
-
-// src: PDB 1.10.155 (members, virtual slots 0 and 1, IncRefCount, DecRefCount); the decremented count in a named local
-// as CommonLibF4 NiRefObject.h spells it
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
 };
 
 // src: PDB 1.10.155 (member, constructor, destructor, both assignments, Acquire, Release and their parameters); an

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140180000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <emmintrin.h>
@@ -743,23 +744,6 @@ void Cls140188410::FUN_140188410(uint32_t p2, uint32_t p3)
 
 // @f4 0x140188470
 namespace f4m_140188470 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
 // src: RTTI (class key)
 class BGSDecalNode : public NiRefObject {
 };
@@ -809,23 +793,6 @@ void NiPointerBGSDecalNodeArray::Remove(uint32_t index, uint32_t count)
 
 // @f4 0x140188550
 namespace f4m_140188550 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
 // src: RTTI (class key)
 class BSTempEffect : public NiRefObject {
 };
@@ -1249,21 +1216,6 @@ Iterator SmartPtrArray::EraseUnordered(Iterator pos)
 namespace f4m_140188a40 {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
-
 template <class T> class NiPointer {
 public:
     ~NiPointer() {
@@ -1356,21 +1308,6 @@ Iterator SmartPtrArray::FUN_140188ae0(Iterator pos)
 // @f4 0x140188ba0
 namespace f4m_140188ba0 {
 extern "C" long _InterlockedDecrement(long volatile* value);
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 template <class T> class NiPointer {
 public:

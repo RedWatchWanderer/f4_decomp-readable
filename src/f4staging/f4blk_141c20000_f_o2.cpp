@@ -1035,13 +1035,6 @@ public:
 struct NiPosKey;
 
 // src: PDB 1.10.155
-struct NiRefObject
-{
-    void* m_pkVTable;
-    unsigned int m_uiRefCount;
-};
-
-// src: PDB 1.10.155
 struct NiObject : NiRefObject
 {
 };

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400a0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <new>
@@ -30,15 +31,6 @@ class NiNode;
 class NiCollisionObject;
 
 // Only the parts of the scene graph classes this function reads.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();                  // name is a guess
-
-    unsigned int uiRefCount;
-};
-
 class NiObject : public NiRefObject
 {
 public:

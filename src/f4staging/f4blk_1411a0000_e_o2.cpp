@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1411a0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <new>
 #include <float.h>
 #include <intrin.h>
@@ -589,22 +590,6 @@ void FUN_1411ae300(void* owner, PopStack8* stack)
 
 // @f4 0x1411ae340
 namespace f4m_1411ae340 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 template <class T>
 class NiPointer {
@@ -690,17 +675,6 @@ struct CombatBehaviorThread {
 
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 extern void FUN_14089ed60(CombatController*);
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;
-    void DecRefCount() {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-};
 
 class CombatBehaviorTreeNode {
     const char* Name;

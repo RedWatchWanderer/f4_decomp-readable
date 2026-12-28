@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <DirectXMath.h>
@@ -56,14 +57,6 @@ public:
     BSTArray<BSTEventSink<Event>*> PendingUnregisters;  // +30 guess
     BSSpinLock Lock;                                    // +48 guess
     bool bNotifying;                                    // +50 guess
-};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    unsigned int m_uiRefCount;  // +08
 };
 
 class BSHandleRefObject : public NiRefObject

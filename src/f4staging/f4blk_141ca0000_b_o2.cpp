@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141ca0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -480,25 +481,6 @@ void BSLightPtrArray::Clear(bool freeMemory)
 
 // @f4 0x141cab610
 namespace f4m_141cab610 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {
@@ -694,23 +676,6 @@ void FUN_141cab720(NodeList_141cab720* list)
 
 // @f4 0x141cab780
 namespace f4m_141cab780 {
-// Ref-counted object; the release path is the engine's
-// DecRefCount(): atomic decrement, DeleteThis() at zero.
-struct NiRefObject
-{
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;   // +0x08
-
-    void DecRefCount()
-    {
-        long refCount = _InterlockedDecrement(&m_uiRefCount);
-        if (refCount == 0)
-            DeleteThis();
-    }
-};
-
 struct NiTListItem
 {
     NiTListItem* m_pkNext;    // +0x00

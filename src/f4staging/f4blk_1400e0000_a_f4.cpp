@@ -332,18 +332,6 @@ class NiNode;
 class TESNPC;
 class TESObjectREFR;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void DecRefCount() {
-        long count0 = _InterlockedDecrement(&m_uiRefCount);
-        if (count0 == 0)
-            DeleteThis();
-    }
-};
-
 class BSFaceGenNiNode : public NiRefObject {
 public:
     uint8_t unk010[0x100];

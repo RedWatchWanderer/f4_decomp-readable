@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403f0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
 
@@ -517,26 +518,6 @@ bool FUN_1403f3930_Ref::FUN_1403f3930() const
 
 // @f4 0x1403f3950
 namespace f4m_1403f3950 {
-// An object shared through a reference count; the second virtual function destroys it.
-class NiRefObject {
-public:
-    virtual void Unk00() throw();
-    virtual void DeleteThis() throw();
-
-    void DecRefCount() throw()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (IsZero(count)) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-
-private:
-    static bool IsZero(const long& count) throw() { return count == 0; }
-};
-
 // Holds one reference to a counted object; starts out null.
 struct NiPointer {
     NiPointer() throw() : object(0) {}

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401e0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -230,20 +231,6 @@ void VatsEffectControl::RenderMask(NiCamera* apCamera)
 
 // @f4 0x1401e9a50
 namespace f4m_1401e9a50 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
-    long refCount;
-
-    long DecRefCount() {
-        long remaining = _InterlockedDecrement(&refCount);
-        if (remaining == 0)
-            DeleteThis();
-        return remaining;
-    }
-};
-
 template <class T>
 struct NiPointer {
     T* ptr;

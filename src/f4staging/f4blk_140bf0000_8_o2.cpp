@@ -170,15 +170,6 @@ void FUN_140bf84d0(Obj_140bf84d0* pThis, Array_140bf84d0* pArray) {
 
 // @f4 0x140bf85b0
 namespace f4m_140bf85b0 {
-// Gamebryo reference counted object: vtable, then the count.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
-
-    uint32_t m_uiRefCount;
-};
-
 // Reference counted object whose upper count bits hold the handle data.
 class BSHandleRefObject : public NiRefObject {
 public:

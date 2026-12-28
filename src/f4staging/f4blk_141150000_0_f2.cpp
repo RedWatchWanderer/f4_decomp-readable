@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141150000_0_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include <float.h>
@@ -18,31 +19,6 @@ namespace f4m_141150870 {
 // attack timer.  While the timer runs the attacker paths back to its target whenever it is further
 // away than its weapon reaches.  When the time is up the attacker drops its path and asks to fly
 // again.
-
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    // src: PC_PDB_2019 0x1400118f0 (NiRefObject::DecRefCount returns the new count)
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount =
-            static_cast<unsigned int>(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-        if (uiCount == 0)
-            DeleteThis();
-        return uiCount;
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // The handled objects keep the free-list bits of their handle in the low bits of the count.
 class BSHandleRefObject : public NiRefObject

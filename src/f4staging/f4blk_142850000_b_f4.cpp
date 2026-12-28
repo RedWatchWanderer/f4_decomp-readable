@@ -181,15 +181,6 @@ void BSLight::AddFadeNode(BSFadeNode* apFadeNode)
 
 // @f4 0x14285b9c0
 namespace f4m_14285b9c0 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    uint32_t GetRefCount() const { return uiRefCount; }
-
-    uint32_t uiRefCount;  // +0x08
-};
-
 template <class T>
 class NiPointer {
 public:

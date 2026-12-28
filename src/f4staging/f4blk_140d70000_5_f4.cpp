@@ -724,14 +724,6 @@ public:
     uint8_t ucFormType;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    volatile long lRefCount;
-};
-
 class BSHandleRefObject : public NiRefObject
 {
 };

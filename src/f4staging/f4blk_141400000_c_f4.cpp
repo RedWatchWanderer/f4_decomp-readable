@@ -41,23 +41,6 @@ public:
     void* pData;
 };
 
-// src: PC_PDB_2019 (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement((long*)&uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement((long*)&uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    unsigned int uiRefCount;
-};
-
 class NiAVObject : public NiRefObject
 {
 };

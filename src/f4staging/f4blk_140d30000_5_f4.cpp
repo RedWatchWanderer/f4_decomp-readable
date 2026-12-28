@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d30000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <new>
 #include <windows.h>
@@ -301,21 +302,6 @@ public:
             size = 0;
         }
     }
-};
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    uint32_t DecRefCount() {
-        uint32_t uiCount = _InterlockedDecrement(&uiRefCount);
-        if (uiCount == 0)
-            DeleteThis();
-        return uiCount;
-    }
-
-    long uiRefCount;
 };
 
 template <class T>

@@ -53,14 +53,6 @@ public:
     }
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    uint32_t refCount;  // 08
-};
-
 class BSHandleRefObject : public NiRefObject
 {
 };

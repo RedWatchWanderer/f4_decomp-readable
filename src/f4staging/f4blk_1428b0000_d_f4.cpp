@@ -230,25 +230,6 @@ struct XMFLOAT4X4
     float m[4][4];
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    long DecRefCount()
-    {
-        long l = _InterlockedDecrement(&m_uiRefCount);
-        if (l == 0)
-            DeleteThis();
-        return l;
-    }
-};
-
 template <class T>
 class NiPointer
 {

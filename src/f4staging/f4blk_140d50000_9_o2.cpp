@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d50000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <windows.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -10,16 +11,6 @@
 
 // @f4 0x140d59100
 namespace f4m_140d59100 {
-// Reference-counted base of the scene graph objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
-
 class NiAVObject : public NiRefObject {};
 class ActiveEffect;
 
@@ -143,16 +134,6 @@ void FUN_140d591d0(Handler_140d591d0* handler, void* payload)
 
 // @f4 0x140d592a0
 namespace f4m_140d592a0 {
-// Reference-counted base of the scene graph objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
-
 class NiAVObject : public NiRefObject {};
 // The common head of every form.
 class TESForm {

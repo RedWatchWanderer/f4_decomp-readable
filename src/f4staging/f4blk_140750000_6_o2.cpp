@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140750000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -859,17 +860,6 @@ extern BSReadWriteLock DAT_145a06010;
 extern unsigned __declspec(thread) DAT_146a8c9c0;
 extern MemoryManager DAT_1438cc980;
 extern unsigned DAT_1438cce00;
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void DecRefCount() throw() {
-    const long remaining = _InterlockedDecrement(&refCount);
-    if (!remaining)
-      DeleteThis();
-  }
-};
 class BSNavmeshReferenceObstacleArray : public NiRefObject {};
 class BSNavmeshObstacleData : public NiRefObject {};
 template <class T> struct NiPointer {

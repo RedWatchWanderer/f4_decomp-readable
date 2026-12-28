@@ -135,19 +135,6 @@ struct NiBound {
     float m_fRadius;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount() {
-        long c = _InterlockedDecrement(&m_uiRefCount);
-        if (c == 0) DeleteThis();
-        return c;
-    }
-};
-
 struct TextureHeader {
     unsigned int uiBits0;
     unsigned int uiBits1;
@@ -635,20 +622,6 @@ void* FUN_1428325d0(UnkObject* self) {
 // @f4 0x1428326d0
 namespace f4m_1428326d0 {
 class NiCloningProcess;
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        long lNewCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lNewCount == 0)
-            DeleteThis();
-    }
-    long m_uiRefCount;
-};
 
 class NiSourceTexture : public NiRefObject {
 };

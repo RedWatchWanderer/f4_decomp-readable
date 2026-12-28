@@ -364,22 +364,6 @@ class NiCollisionObject;
 class NiCullingProcess;
 class NiUpdateData;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long m_uiRefCount;
-};
-
 class NiObject : public NiRefObject {
 public:
     virtual const NiRTTI* GetRTTI() const;

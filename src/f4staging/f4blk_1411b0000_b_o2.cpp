@@ -480,21 +480,6 @@ private:
     float time;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
-
 template <class T> class NiPointer {
 public:
     T* get() const { return object; }

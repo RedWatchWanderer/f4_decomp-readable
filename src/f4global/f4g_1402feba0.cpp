@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSSimpleList.h"
 #include <new>
@@ -6,23 +7,6 @@
 #include "NiPoint3.h"
 
 // Scene graph
-
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-
-  inline void IncRefCount() {
-    _InterlockedIncrement(reinterpret_cast<long *>(&m_uiRefCount));
-  }
-  inline void DecRefCount() {
-    unsigned count = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (count == 0)
-      DeleteThis();
-  }
-
-  uint32_t m_uiRefCount;
-};
 
 class NiCloningProcess;
 class NiObject : public NiRefObject {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1428c0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
 
@@ -33,13 +34,6 @@ struct ShaderList_1428c8150 {
             }
         }
     }
-};
-
-class __declspec(novtable) NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint32_t refCount;
-    uint32_t pad0c;
 };
 
 class __declspec(novtable) BSReloadShaderI {
@@ -116,27 +110,6 @@ public:
     void SetCurrentViewportForceToRenderTargetDimensions();
 };
 }
-
-// src: RTTI and reference-counted geometry lifetime.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&refCount);
-    }
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 class BSGeometry : public NiRefObject {};
 class BSTriShape : public BSGeometry {};

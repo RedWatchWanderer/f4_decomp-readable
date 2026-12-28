@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140670000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -17,19 +18,6 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class Policy> class BSTSmartPointer { public: T *pObject; };
 template<class T> class BSTAtomicValue { public: T value; };
 
-// src: PC_PDB_2019 NiRefObject, BSHandleRefObject. Used reference operations inferred from native call sites.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) == 0) DeleteThis();
-    }
-    unsigned int m_uiRefCount;
-};
 class BSHandleRefObject : public NiRefObject
 {
 public:

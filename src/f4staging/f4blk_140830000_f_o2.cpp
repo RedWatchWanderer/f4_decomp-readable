@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140830000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "TESForm.h"
@@ -366,23 +367,6 @@ ActorLookCameraState::~ActorLookCameraState() throw()
 
 // @f4 0x14083f930
 namespace f4m_14083f930 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        unsigned int uiNewRefCount = _InterlockedDecrement((long*)&m_uiRefCount);
-        if (uiNewRefCount == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
-
 template <class T>
 class NiPointer
 {

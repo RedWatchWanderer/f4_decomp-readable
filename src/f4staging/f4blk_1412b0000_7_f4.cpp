@@ -1,33 +1,12 @@
 // src/f4staging/f4blk_1412b0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 
 // @f4 0x1412b7170
 namespace f4m_1412b7170 {
 // src: PC_PDB_2019 0x1412b7170
-
-// The reference-counted head of every engine object: its virtual table, the
-// destroy slot the counts reach through it, and the count itself.
-class NiRefObject
-{
-public:
-	virtual void Unk_00();
-	virtual void DeleteThis();
-
-	void IncRefCount()
-	{
-		_InterlockedIncrement(&m_uiRefCount);
-	}
-
-	void DecRefCount()
-	{
-		if (_InterlockedDecrement(&m_uiRefCount) == 0)
-			DeleteThis();
-	}
-
-	volatile long m_uiRefCount;   // +0x8
-};
 
 class NiCamera : public NiRefObject
 {

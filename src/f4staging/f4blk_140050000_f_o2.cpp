@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140050000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -389,23 +390,6 @@ void FUN_14005f380(Object* apArg1, unsigned char apArg2)
 // @f4 0x14005f400
 namespace f4m_14005f400 {
 // src: PC_PDB_2019 0x14005f400
-
-// The reference-counted base of every engine object. The second vtable slot
-// frees the object once its last reference is gone.
-class NiRefObject
-{
-public:
-    virtual void Unused();     // vtable slot 0
-    virtual void DeleteThis(); // vtable slot 1
-
-    long refCount;             // 0x08
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-};
 
 class bhkNPCollisionObject;
 

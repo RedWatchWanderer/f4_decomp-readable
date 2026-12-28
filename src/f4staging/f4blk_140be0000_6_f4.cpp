@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140be0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -135,21 +136,6 @@ IMenu* TMenuFactory<VATSMenu, &VATSMenuPrivate::VATSMenuName>::CreateMenu(UIMess
 
 // @f4 0x140be6580
 namespace f4m_140be6580 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-protected:
-    long refCount;
-};
-
 template <class T> class NiPointer {
 public:
     ~NiPointer() {

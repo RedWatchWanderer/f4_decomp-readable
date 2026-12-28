@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1408b0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 
 // @f4 0x1408b8b10
@@ -165,20 +166,6 @@ void ObjectDeleter::FUN_1408b8bb0(DeletableObject* object) const
 // @f4 0x1408b8bd0
 namespace f4m_1408b8bd0 {
 extern "C" long _InterlockedDecrement(long volatile* value);
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 template <class T> class NiPointer {
 public:

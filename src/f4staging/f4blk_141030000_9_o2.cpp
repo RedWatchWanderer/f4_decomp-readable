@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141030000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -8,24 +9,6 @@
 
 // @f4 0x141039050
 namespace f4m_141039050 {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 template <class T>
 class NiPointer

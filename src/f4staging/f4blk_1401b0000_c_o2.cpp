@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401b0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <new>
 #include <intrin.h>
@@ -415,21 +416,6 @@ BSMultiBoundSphere::BSMultiBoundSphere(const NiPoint3& arCenter, float afRadius)
 namespace f4m_1401bcd80 {
 // src: RTTI (BSPortal). Constructor: base part (FUN_141cc9c70), then the portal's fields cleared, the flag at +0x54
 // set and its node pointer reset.
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() throw()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
 
 template <class T>
 class NiPointer

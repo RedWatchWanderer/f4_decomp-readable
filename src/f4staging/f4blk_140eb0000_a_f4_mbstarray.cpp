@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
 
@@ -245,17 +246,6 @@ private:
     uint8_t unknown008[0x12];
     unsigned char cFormType;
     uint8_t unknown01B[0x5];
-};
-
-// src: PDB 1.10.155 (members, virtual slots 0 and 1)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-protected:
-    unsigned int m_uiRefCount;
 };
 
 // src: PDB 1.10.155 (base)

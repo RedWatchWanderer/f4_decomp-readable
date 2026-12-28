@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f10000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
@@ -1473,17 +1474,6 @@ uint32_t FUN_140f19db0(CountedArray* array, Counted** value) {
 
 // @f4 0x140f19e20
 namespace f4m_140f19e20 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
-
 // src: RTTI (class key)
 class BSTempEffect : public NiRefObject {
 };

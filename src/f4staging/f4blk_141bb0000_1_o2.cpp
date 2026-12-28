@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141bb0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPoint3.h"
@@ -391,21 +392,6 @@ int FUN_141bb14b0(const BSGeometry*)
 
 // @f4 0x141bb14c0
 namespace f4m_141bb14c0 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (!_InterlockedDecrement(&m_uiRefCount))
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
-
 template <class T>
 class NiPointer {
 public:

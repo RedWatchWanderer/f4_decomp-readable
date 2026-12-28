@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141200000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 
 // @f4 0x14120b7f0
@@ -10,13 +11,6 @@ extern "C" long DAT_145c08e70;
 struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 DAT_145c08da0;
 extern "C" float DAT_142d79a04;
-
-class NiRefObject {
-public:
-    NiRefObject() : m_uiRefCount(0) { _InterlockedIncrement(&DAT_145c08e70); }
-    virtual ~NiRefObject();
-    volatile long m_uiRefCount;
-};
 
 struct Range2_ { float lo; float hi; Range2_() : lo(-3.402823466e+38f), hi(-3.402823466e+38f) {} };
 
@@ -114,13 +108,6 @@ struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z
 extern "C" NiPoint3 DAT_145c08da0;
 extern "C" float DAT_142d79a04;
 
-class NiRefObject {
-public:
-    NiRefObject() : m_uiRefCount(0) { _InterlockedIncrement(&DAT_145c08e70); }
-    virtual ~NiRefObject();
-    volatile long m_uiRefCount;
-};
-
 struct Range2_ { float lo; float hi; Range2_() : lo(-3.402823466e+38f), hi(-3.402823466e+38f) {} };
 
 struct Range2_b { float lo; float hi; Range2_b() : lo(-3.402823466e+38f), hi(-3.402823466e+38f) {} };
@@ -197,13 +184,6 @@ extern "C" long DAT_145c08e70;
 struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 DAT_145c08da0;
 extern "C" float DAT_142d79a04;
-
-class NiRefObject {
-public:
-    NiRefObject() : m_uiRefCount(0) { _InterlockedIncrement(&DAT_145c08e70); }
-    virtual ~NiRefObject();
-    volatile long m_uiRefCount;
-};
 
 struct Range2_ { float lo; float hi; Range2_() : lo(-3.402823466e+38f), hi(-3.402823466e+38f) {} };
 

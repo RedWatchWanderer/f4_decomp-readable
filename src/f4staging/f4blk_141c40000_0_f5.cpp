@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c40000_0_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 
 // @f4 0x141c40e20
@@ -30,24 +31,6 @@ public:
 
     bool operator==(const NiPoint3& pt) const { return x == pt.x && y == pt.y && z == pt.z; }
     bool operator!=(const NiPoint3& pt) const { return !(*this == pt); }
-};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
-
-    volatile long m_uiRefCount;
 };
 
 class NiObject : public NiRefObject

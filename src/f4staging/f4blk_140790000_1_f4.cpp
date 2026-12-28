@@ -119,22 +119,6 @@ unsigned long long PathingCoverLocation::GetDynamicCoverObstacleTimeStamp()
 
 // @f4 0x1407916c0
 namespace f4m_1407916c0 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount()
-    {
-        long l = _InterlockedDecrement(&m_uiRefCount);
-        if (l == 0)
-            DeleteThis();
-        return l;
-    }
-};
-
 template <class T>
 class NiPointer {
 public:

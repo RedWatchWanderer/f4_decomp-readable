@@ -1219,23 +1219,6 @@ namespace f4m_1427bcda0 {
 
 // Private stand-ins until include/ has these types (Q5).
 // Gamebryo's reference-counted base.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    uint32_t refCount;
-};
-
 // src: PC_PDB_2019 (NiTexture)
 class NiTexture : public NiRefObject
 {

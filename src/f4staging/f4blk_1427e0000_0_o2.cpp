@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1427e0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 
@@ -46,29 +47,6 @@ struct DynamicScreenVertex
     unsigned short usHalfU;   // 0x06
     unsigned short usHalfV;   // 0x08
     unsigned short usPad0A;   // 0x0a
-};
-
-// NiRefObject  // src: CommonLibF4
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();   // 0x00
-    virtual void DeleteThis(); // 0x08
-
-    unsigned int m_uiRefCount; // 0x08
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    unsigned int DecRefCount()
-    {
-        unsigned int uiCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (uiCount == 0)
-            DeleteThis();
-        return uiCount;
-    }
 };
 
 class BSDynamicTriShape;

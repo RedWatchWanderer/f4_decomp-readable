@@ -19,12 +19,6 @@ public:
     void SetSize(uint32_t newSize);
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
-
 class BSReloadShaderI {
 public:
     virtual void ReloadShaders();

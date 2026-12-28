@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c10000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <new>
 #include <string.h>
 #include "BSSpinLock.h"
@@ -987,23 +988,6 @@ public:
     void Release();                                      // src: PC_PDB_2019 0x140ae5ad0
 };
 }
-
-class NiRefObject { // src: RTTI
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis(); // src: modding community
-
-    void DecRefCount() { // src: modding community
-        const long remaining = _InterlockedDecrement(&refCount);
-        if (remaining != 0) {
-            return;
-        }
-        DeleteThis();
-    }
-
-private:
-    long refCount; // src: modding community
-};
 
 class BSTriShape : public NiRefObject {}; // src: RTTI
 

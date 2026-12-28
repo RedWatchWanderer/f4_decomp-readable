@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e70000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 
 // @f4 0x140e76980
@@ -8,27 +9,6 @@ namespace f4m_140e76980 {
 // src: PDB 1.10.155
 
 class BSLightingShaderProperty;
-
-// Intrusive reference-counted base: the count sits just past the vtable pointer,
-// and the virtual DeleteThis is the vtable slot at +0x08.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject() {}
-    virtual void DeleteThis() {}
-    void IncRefCount() { _InterlockedIncrement(&referenceCount); }
-    void IncRefCountFast() { ++referenceCount; }
-    void DecRefCount()
-    {
-        long r = _InterlockedDecrement(&referenceCount);
-        if (r == 0) {
-            DeleteThis();
-        }
-    }
-
-protected:
-    long referenceCount;   // +0x08
-};
 
 class BSLightingShaderProperty : public NiRefObject
 {

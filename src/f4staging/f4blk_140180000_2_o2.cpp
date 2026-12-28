@@ -646,24 +646,6 @@ bool FindDecal(BGSDecalManagerD* self, NiPointerD& arTempEffect, unsigned int ui
 namespace f4m_140182a40 {
 class NiRTTI;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-
-    long IncRefCount() { return _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&uiRefCount);
-        if (lRefCount == 0)
-            DeleteSelf();
-        return lRefCount;
-    }
-
-    long uiRefCount;
-};
-
 class NiObject : public NiRefObject
 {
 public:

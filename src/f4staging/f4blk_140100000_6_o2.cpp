@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140100000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -622,29 +623,6 @@ void FUN_1401067e0(Arr* self)
 
 // @f4 0x140106830
 namespace f4m_140106830 {
-// src: modding community
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    void DecRefCount()
-    {
-        const long remaining = _InterlockedDecrement(&m_uiRefCount);
-        if (!remaining) {
-            DeleteThis();
-        }
-    }
-
-private:
-    volatile long m_uiRefCount;
-};
-
 class NiAVObject : public NiRefObject {};
 
 // src: PC_PDB_2019 0x141b0f2e0, 0x141b0f450

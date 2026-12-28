@@ -19,12 +19,6 @@ public:
     void SetSize(uint32_t newSize);
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
-
 class BSReloadShaderI {
 public:
     virtual void ReloadShaders();
@@ -127,12 +121,6 @@ public:
     void SetSize(uint32_t newSize);
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
-
 class BSReloadShaderI {
 public:
     virtual void ReloadShaders();
@@ -231,12 +219,6 @@ public:
     void SetSize(uint32_t newSize);
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
-
 class BSReloadShaderI {
 public:
     virtual void ReloadShaders();
@@ -330,12 +312,6 @@ class NiTArray {
 public:
     uint8_t unk00[0x18];
     void SetSize(uint32_t newSize);
-};
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
 };
 
 class BSReloadShaderI {
@@ -700,12 +676,6 @@ public:
     void SetSize(uint32_t newSize);
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
-};
-
 class BSReloadShaderI {
 public:
     virtual void ReloadShaders();
@@ -802,12 +772,6 @@ class NiTArray {
 public:
     uint8_t unk00[0x18];
     void SetSize(uint32_t newSize);
-};
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    uint8_t unk08[0x08];
 };
 
 class BSReloadShaderI {

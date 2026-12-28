@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140690000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -12,16 +13,6 @@ namespace f4m_140695940 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long m_uiRefCount;
-  void DecRefCount() throw() {
-    if (_InterlockedDecrement(&m_uiRefCount) == 0)
-      DeleteThis();
-  }
-};
 template <class T> class NiPointer {
 public:
   T *m_pObject;

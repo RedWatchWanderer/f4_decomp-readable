@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141210000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
@@ -50,15 +51,6 @@ struct BSTDerivedCreator {
 
 // How many NiRefObjects exist.  src: reasoned (.data)
 extern long volatile DAT_145c08e70;
-
-// An object with a reference count.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class NiRefObject {
-public:
-    NiRefObject() : refCount(0) { _InterlockedIncrement(&DAT_145c08e70); }
-    virtual ~NiRefObject();
-
-    uint32_t refCount;
-};
 
 // The base of the combat AI objects.  src: modding community (Buffout 4 PDB, name)
 class CombatObjectBase : public NiRefObject {

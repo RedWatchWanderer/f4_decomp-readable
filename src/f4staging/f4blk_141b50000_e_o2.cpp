@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141b50000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <stddef.h>
 #include <string.h>
 #include <io.h>
@@ -530,22 +531,6 @@ void FUN_141b5ea90(void* self) {
 // @f4 0x141b5eab0
 namespace f4m_141b5eab0 {
 // Private stand-ins for the engine's file and archive classes.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        unsigned int newRefCount = (unsigned int)_InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
 
 class BSFile {
 public:

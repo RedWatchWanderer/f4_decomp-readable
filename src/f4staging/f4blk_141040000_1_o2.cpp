@@ -14,23 +14,6 @@
 
 // @f4 0x1410413c0
 namespace f4m_1410413c0 {
-// A reference-counted object.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    long uiRefCount;
-};
-
 template <class T>
 class NiPointer
 {

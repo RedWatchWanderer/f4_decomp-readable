@@ -474,25 +474,6 @@ CombatBehaviorFaceAngle::CombatBehaviorFaceAngle(float afAngle, bool abRelative)
 
 // @f4 0x14116d800
 namespace f4m_14116d800 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
 template <class T>
 class NiPointer
 {

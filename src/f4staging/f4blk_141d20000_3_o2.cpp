@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141d20000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "BSTArray.h"
@@ -192,25 +193,6 @@ namespace BSRandom
     // src: PC_PDB_2019 0x141b12d20
     uint32_t UnsignedInt(uint32_t low, uint32_t high);
 }
-
-// src: PC_PDB_2019
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-        {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: PC_PDB_2019
 template <class T>

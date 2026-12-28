@@ -248,23 +248,6 @@ uint16_t Object_141cfb390::FUN_141cfb390()
 
 // @f4 0x141cfb3a0
 namespace f4m_141cfb3a0 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
 // src: RTTI (class key)
 class NiAVObject : public NiRefObject {
 };

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141150000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -110,26 +111,6 @@ class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 public:
     // src: reasoned name (the flight state kept in bits 14 to 16 of the state flags)
     uint32_t GetFlyState() const { return (uiFlags01 >> 14) & 7; }
-};
-
-// src: RTTI (NiRefObject)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (adds one reference)
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    // src: reasoned name (drops one reference and deletes the object with the last one)
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
 };
 
 // src: PC_PDB_2019 (NiPointer<Actor>)

@@ -166,18 +166,6 @@ inline long AtomicDecrement(volatile long* v)
     return count;
 }
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void DecRefCount()
-    {
-        if (AtomicDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-    volatile long m_uiRefCount;
-};
-
 class NiAVObject : public NiRefObject {
 };
 
