@@ -4,6 +4,7 @@
 // TESObjectTREE, TESBoundObject, BGSModelMaterialSwap, TESModel, TESFullName, TESProduceForm, BaseTreeData, OBJ_TREE;
 // shared TESObjectREFR.h, NiRefObject.h, NiPoint3.h, BSFixedString.h, BSTArray.h, BSTArray_inst.h, BSSpinLock.h.
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -380,14 +381,6 @@ template<class T, class B> struct BSTSingletonSDMBase<BSTSDMTraits<T, B> > : pub
 };
 template<class T, template<class> class B> struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, B<T> > >
 {
-};
-
-// src: PC_PDB_2019 NiPoint2
-class NiPoint2
-{
-public:
-    float x;
-    float y;
 };
 
 // src: PC_PDB_2019 BSTreeManager

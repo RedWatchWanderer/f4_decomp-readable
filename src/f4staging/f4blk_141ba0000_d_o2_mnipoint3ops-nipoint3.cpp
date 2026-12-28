@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include <float.h>
 
@@ -12,13 +13,6 @@
 namespace f4m_141bad6a0 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
-
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 class NiPoint4
 {

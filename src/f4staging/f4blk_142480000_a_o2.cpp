@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142480000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include <string.h>
 #include "NiPoint3.h"
@@ -146,14 +147,6 @@ void FormatPathingLocation(const PathingLocation& location, char* output, int si
 // @f4 0x14248acf0
 namespace f4m_14248acf0 {
 // src: PC_PDB_2019 0x14248acf0
-
-class NiPoint2 {
-public:
-    float x;
-    float y;
-    NiPoint2() {}
-    NiPoint2(float ax, float ay) : x(ax), y(ay) {}
-};
 
 struct BSNavmeshInfo {
     uint8_t pad00[0x40];

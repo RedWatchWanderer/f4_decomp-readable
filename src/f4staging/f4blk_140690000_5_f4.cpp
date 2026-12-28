@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140690000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <new>
@@ -740,11 +741,6 @@ public:
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
-
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 class NiCamera {
 public:

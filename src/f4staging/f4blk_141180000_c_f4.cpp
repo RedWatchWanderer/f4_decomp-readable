@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141180000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -1109,12 +1110,6 @@ class CombatState
 {
 public:
     bool GetTargetLastSuspectedLocation(NiPoint3& arLocation) const;    // 0x14108d640
-};
-
-struct NiPoint2
-{
-    float x;
-    float y;
 };
 
 // src: PC_PDB_2019 CombatRange  (game/ai/combat/combatdefs.h)

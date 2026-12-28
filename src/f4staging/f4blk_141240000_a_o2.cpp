@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141240000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSPointerHandle.h"
 #include <cstddef>
 #include <stdint.h>
@@ -805,12 +806,6 @@ extern "C" void FUN_14124a6f0(Obj_14124a6b0* self, float* out)
 // @f4 0x14124a730
 namespace f4m_14124a730 {
 // src: PC_PDB_2019 0x14124a730
-
-struct NiPoint2
-{
-	float x;
-	float y;
-};
 
 class TESCameraState
 {

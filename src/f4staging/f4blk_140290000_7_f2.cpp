@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140290000_7_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSSimpleList.h"
 #include <math.h>
 #include <float.h>
@@ -108,11 +109,6 @@ bool TESRegionPointList::Add(TESRegionPoint *apPoint, float afMaxDelta) {
 // @f4 0x140297510
 namespace f4m_140297510 {
 // src: PC_PDB_2019 (layouts of the classes this function touches)
-class NiPoint2 {
-public:
-    float x;
-    float y;
-};
 
 class TESRegionPoint {
 public:
@@ -209,12 +205,6 @@ bool TESRegionPointList::AddBetweenPoints(TESRegionPoint* apPoint, float afDelta
 namespace f4m_1402978f0 {
 // src: PC_PDB_2019 0x1402978f0
 // Shared/Regions/TESRegionPointList.cpp
-
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 class TESRegionPoint
 {
@@ -315,10 +305,6 @@ Point2* FUN_140297a40(PointNode* list, Point2* point, float tolerance)
 
 // @f4 0x140297c10
 namespace f4m_140297c10 {
-class NiPoint2 {
-public:
-  float x, y;
-};
 class TESRegionPoint {
 public:
   NiPoint2 Point;

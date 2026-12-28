@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1407d0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -11,7 +12,6 @@ namespace f4m_1407df1d0 {
 class TESWaterObject; class TESWaterReflections; class TESWaterNormals; class TESWaterDisplacement;
 class TESWaterForm; class TESObjectCELL; class TESWorldSpace; class BSFixedString;
 class NiAVObject; class NiNode; class BSMultiBoundAABB;
-class NiPoint2 {public:float x,y;};
 class NiPlane {public:NiPoint3 m_kNormal;float m_fConstant;};
 
 class NiRefObject

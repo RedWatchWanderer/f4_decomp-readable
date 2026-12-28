@@ -1,17 +1,13 @@
 // src/f4staging/f4blk_1427e0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 
 // @f4 0x1427e0e70
 namespace f4m_1427e0e70 {
 // Geometry helper types of the renderer front end.
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 struct NiColorA
 {

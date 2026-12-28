@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include <math.h>
@@ -27,7 +28,6 @@ class NiNode;
 class bhkWorld;
 
 class NiQuaternion { public: float w, x, y, z; };
-class NiPoint2 { public: float x, y; };
 
 class TESCamera;
 

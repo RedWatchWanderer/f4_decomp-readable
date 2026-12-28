@@ -1,17 +1,12 @@
 // src/f4staging/f4blk_142830000_a_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <math.h>
 
 // @f4 0x14283abc0
 namespace f4m_14283abc0 {
 // src: PC_PDB_2019 0x14283abc0
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 class BSIntrusiveRefCounted
 {

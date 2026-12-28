@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e00000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <intrin.h>
 #include "Actor.h"
 #include "AIProcess.h"
@@ -184,13 +185,6 @@ namespace f4m_140e044d0 {
 // and finally added to the actor's world position.
 
 // Private stand-ins until include/ has these types (Q5).
-class NiPoint2
-{
-public:
-    float x; // 0x00
-    float y; // 0x04
-};
-
 class NiPoint3
 {
 public:

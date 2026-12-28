@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
@@ -216,12 +217,6 @@ inline NiPoint3 UnitCross(const NiPoint3& arLeft, const NiPoint3& arRight)
     }
     return NiPoint3(0.0f, 0.0f, 0.0f);
 }
-
-class NiPoint2 {
-public:
-    float x;   // 0x0
-    float y;   // 0x4
-};
 
 struct NiTransform {
     NiMatrix3 m_Rotate;      // 0x0

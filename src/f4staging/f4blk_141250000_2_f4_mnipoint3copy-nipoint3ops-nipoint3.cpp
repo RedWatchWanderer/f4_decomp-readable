@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "BSPointerHandle.h"
 #include "BSHandleRefObject.h"
@@ -456,11 +457,6 @@ struct NiQuaternion {
     float x;   // 0x4
     float y;   // 0x8
     float z;   // 0xc
-};
-
-struct NiPoint2 {
-    float x;   // 0x0
-    float y;   // 0x4
 };
 
 class ThirdPersonState : public TESCameraState {

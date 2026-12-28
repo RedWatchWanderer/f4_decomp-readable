@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ff0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -357,13 +358,6 @@ unsigned int FUN_140ff92e0(UnkObject* self) {
 
 // @f4 0x140ff92f0
 namespace f4m_140ff92f0 {
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
-
 // src: PC_PDB_2019 0x140ff92f0
 class BGSSaveGameBuffer
 {

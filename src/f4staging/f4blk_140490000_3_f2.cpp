@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140490000_3_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 
 // @f4 0x140493650
@@ -37,11 +38,6 @@ namespace f4m_1404936d0 {
 // Applies world-map offset and scale to a map marker coordinate.
 
 // Q5: private types the shared headers lack; layouts from the PDB.
-struct NiPoint2 {
-	float x;
-	float y;
-};
-
 struct WORLD_MAP_OFFSET_DATA {
 	float fMapScale;
 	float fOffsetX;

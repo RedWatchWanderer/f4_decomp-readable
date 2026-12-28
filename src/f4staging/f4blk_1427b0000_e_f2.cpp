@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1427b0000_e_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 
 // @f4 0x1427be6f0
@@ -8,12 +9,6 @@ namespace f4m_1427be6f0 {
 // Applies a material description to a lighting shader property: builds the matching
 // lighting material type on the stack, hands it to the property, then copies the
 // shared material settings (alpha, colours, texture offsets and scales).
-
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 struct NiColor
 {

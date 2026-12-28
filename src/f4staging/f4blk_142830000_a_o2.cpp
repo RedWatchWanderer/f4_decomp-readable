@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142830000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <xutility>
 #include "MemoryManager.h"
 #include <vector>
@@ -716,12 +717,6 @@ struct BSTArray {
     BSTArrayBase base;
 };
 
-// A point or a size in 2D.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct NiPoint2 {
-    float x;
-    float y;
-};
-
 // A count of the owners of an object.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 struct BSIntrusiveRefCounted {
     BSIntrusiveRefCounted() : refCount(0) {}
@@ -788,14 +783,6 @@ struct MemoryContextScope
     MemoryContextScope(uint32_t context) : saved(DAT_146a8c9c0) { DAT_146a8c9c0 = context; }
     ~MemoryContextScope() { DAT_146a8c9c0 = saved; }
     uint32_t saved;
-};
-
-// src: modding community (NiPoint2)
-class NiPoint2
-{
-public:
-    float x;
-    float y;
 };
 
 // src: PC_PDB_2019 (BSIntrusiveRefCounted)

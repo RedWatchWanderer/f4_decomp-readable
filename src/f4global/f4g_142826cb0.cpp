@@ -1,8 +1,8 @@
 #include "MemoryManager.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 class ScrapHeap { public: void *Allocate(size_t size, size_t alignment); void Deallocate(void *memory); };
 extern MemoryManager &FUN_1400048a0();
-struct NiPoint2 { float x, y; };
 struct NiColor { float r, g, b; };
 struct NiColorA { float r, g, b, a; };
 class NiTexture;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1428c0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -60,9 +61,6 @@ struct BSDFLightShader {
     char programState[0x104];
   } header;
   GeometryPtr quad, sphere, cone, lightVolume;
-};
-struct NiPoint2 {
-  float u, v;
 };
 struct NiColorA {
   float r, g, b, a;

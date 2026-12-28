@@ -1,12 +1,12 @@
 // src/f4staging/f4blk_141d20000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 
 // @f4 0x141d27060
 namespace f4m_141d27060 {
-class NiPoint2 { public: float x, y; };
 class NiColorA { public: float r, g, b, a; };
 class ScrapHeap {
 public:
@@ -78,7 +78,6 @@ BSSubIndexTriShape* CreateSubIndexTriShape(unsigned int auiNumTriangles, unsigne
 
 // @f4 0x141d27340
 namespace f4m_141d27340 {
-class NiPoint2 { public: float x, y; };
 class NiColorA { public: float r, g, b, a; };
 class ScrapHeap {
 public:

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "hkPlanarPrelude.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -30,12 +31,6 @@ template<class T> class NiPointer
 {
 public:
     T* m_pObject;
-};
-
-struct NiPoint2
-{
-    float x;
-    float y;
 };
 
 struct tagPOINT
