@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403b0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSSimpleList.h"
 #include "TESForm.h"
 #include <new>
@@ -24,10 +25,6 @@ public:
     unsigned __int64 (*size)(BSFile *);
   } *methods;
   unsigned __int64 position;
-};
-class NiMatrix3 {
-public:
-  __declspec(align(16)) float entry[3][4];
 };
 class TESObjectCELL : public TESForm {
 public:

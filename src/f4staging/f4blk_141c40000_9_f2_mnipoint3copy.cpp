@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -27,12 +28,6 @@ class NiPoint4
 {
 public:
     float x, y, z, w;
-};
-
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
 };
 
 class NiTransform

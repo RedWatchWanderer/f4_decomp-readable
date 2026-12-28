@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140990000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <xmmintrin.h>
 
 // @f4 0x140992110
@@ -11,15 +12,6 @@ public:
     NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
     NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
     NiPoint3 operator-(const NiPoint3& p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
-};
-
-struct NiMatrix3 {
-    __m128 rows[3];
-    NiMatrix3(const NiMatrix3& m) {
-        rows[0] = m.rows[0];
-        rows[1] = m.rows[1];
-        rows[2] = m.rows[2];
-    }
 };
 
 extern unsigned char DAT_145a5cfd4;

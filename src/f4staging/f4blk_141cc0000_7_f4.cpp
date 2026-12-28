@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141cc0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "MemoryManager.h"
 #include <new>
 #include "NiObject.h"
@@ -101,12 +102,6 @@ public:
     unsigned int uiUnknown64; // meaning unknown
 };
 
-class NiMatrix3
-{
-public:
-    NiPoint3A rows[3]; // Aligned rotation axes.
-};
-
 class BSOcclusionShape : public NiObject
 {
 public:
@@ -144,7 +139,6 @@ BSOcclusionBox::BSOcclusionBox()
 
 // @f4 0x141cc7ca0
 namespace f4m_141cc7ca0 {
-class NiMatrix3 { public: float m[12]; };
 class NiPoint3A { public: NiPoint3A() {} NiPoint3A(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {} float x, y, z, w; };
 class NiPlane { public: NiPlane(); float v[4]; };
 class BSMultiBoundShape;

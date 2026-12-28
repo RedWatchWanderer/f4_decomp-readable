@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d00000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <cstring>
 #include "TESObjectREFR.h"
 #include <stddef.h>
@@ -1131,11 +1132,6 @@ public:
     float y;
     float z;
     float w;
-};
-
-class NiMatrix3 {
-public:
-    NiPoint4 m_pEntry[3];
 };
 
 class NiQuaternion {

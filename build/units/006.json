@@ -44745,7 +44745,7 @@
 },
 {
 "address":"0x1409be340",
-"symbol":"?GetEyeWorldSpaceTransforms@?A0x@f4m_1409be340@@YAXPEBV?$NiPointer@VBSGeometry@f4m_1409be340@@@2@PEBV?$NiPointer@VNiNode@f4m_1409be340@@@2@IPEAVNiPoint3@2@PEAPEBVNiMatrix3@2@@Z",
+"symbol":"?GetEyeWorldSpaceTransforms@?A0x@f4m_1409be340@@YAXPEBV?$NiPointer@VBSGeometry@f4m_1409be340@@@2@PEBV?$NiPointer@VNiNode@f4m_1409be340@@@2@IPEAVNiPoint3@2@PEAPEBVNiMatrix3@@@Z",
 "size":439
 }
 ],
@@ -144703,10 +144703,10 @@
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?FUN_1401a6e50@f4m_140b90970@@YAPEBVExtraDataList@1@PEBVBGSInventoryItem@1@I@Z":"0x1401a6e50",
 "?GetDescription@TESDescription@f4m_140b90970@@QEBAXAEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@f4m_140b90970@@@2@PEBVTESForm@2@@Z":"0x14014faf0",
-"?GetModelRotation@Inventory3DManager@f4m_140b90970@@QEBA?AVNiMatrix3@2@XZ":"0x14128b4f0",
+"?GetModelRotation@Inventory3DManager@f4m_140b90970@@QEBA?AVNiMatrix3@@XZ":"0x14128b4f0",
 "?GetModelScale@Inventory3DManager@f4m_140b90970@@QEBAMXZ":"0x14128b5e0",
 "?GetModelTranslate@Inventory3DManager@f4m_140b90970@@QEBA?AVNiPoint3@@XZ":"0x14128b480",
-"?OpenBookMenu@BookMenu@f4m_140b90970@@SAXAEBV?$BSStringT@D$0?0VDynamicMemoryManagementPol@f4m_140b90970@@@2@PEBVExtraDataList@2@PEAVTESObjectREFR@2@PEAVTESObjectBOOK@2@VNiPoint3@@AEBVNiMatrix3@2@M_N@Z":"0x141258680",
+"?OpenBookMenu@BookMenu@f4m_140b90970@@SAXAEBV?$BSStringT@D$0?0VDynamicMemoryManagementPol@f4m_140b90970@@@2@PEBVExtraDataList@2@PEAVTESObjectREFR@2@PEAVTESObjectBOOK@2@VNiPoint3@@AEBVNiMatrix3@@M_N@Z":"0x141258680",
 "?Read@TESObjectBOOK@f4m_140b90970@@QEAA_NPEAVTESObjectREFR@2@@Z":"0x140336eb0",
 "?RequestInventoryItem@BGSInventoryInterface@f4m_140b90970@@QEBAPEBVBGSInventoryItem@2@AEBI@Z":"0x1401a3650",
 "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",

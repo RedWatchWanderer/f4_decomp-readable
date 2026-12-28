@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "ActorState.h"
 #include "ActorValueOwner.h"
 #include "AIProcess.h"
@@ -45,7 +46,6 @@ namespace ActorValueEvents { struct ActorValueChangedEvent; }
 namespace BGSInventoryListEvent { struct Event; }
 namespace PerkValueEvents { struct PerkEntryUpdatedEvent; struct PerkValueChangedEvent; }
 
-struct NiMatrix3 { float fEntry[3][4]; };   // three rows of four floats; names are guesses
 struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 

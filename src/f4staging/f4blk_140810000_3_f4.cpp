@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140810000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <xmmintrin.h>
@@ -35,15 +36,6 @@ struct SubgraphIdentifier {
   }
 };
 
-class __declspec(align(16)) NiMatrix3 {
-public:
-  __m128 rows[3];
-  NiMatrix3(const NiMatrix3 &o) {
-    rows[0] = o.rows[0];
-    rows[1] = o.rows[1];
-    rows[2] = o.rows[2];
-  }
-};
 struct NiTransform;
 extern const NiTransform DAT_145c08db0;
 struct NiTransform {

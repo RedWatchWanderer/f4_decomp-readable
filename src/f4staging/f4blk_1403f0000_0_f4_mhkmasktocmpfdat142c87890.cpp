@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define HK_MASKTOCMP_F DAT_142c87890
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 extern "C" { extern __declspec(align(16)) const int DAT_142c87890[16 * 4]; }
@@ -23,11 +24,6 @@ public:
     z = rhs.z;
     return *this;
   }
-};
-
-class NiMatrix3 {
-public:
-  float entry[3][4];
 };
 
 class NiTransform {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141bb0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -950,10 +951,6 @@ struct NiBound {
     NiBound() : center(DAT_145c08da0), radius(0.0f) {}
 };
 
-struct NiMatrix3 {
-    __declspec(align(16)) float rows[3][4];
-};
-
 struct NiTransform {
     NiMatrix3 rotate;
     NiPoint3 translate;
@@ -1082,11 +1079,6 @@ struct NiPoint3
 };
 
 extern NiPoint3 DAT_145c08da0;
-
-__declspec(align(16)) struct NiMatrix3
-{
-    float entry[3][4];
-};
 
 __declspec(align(16)) struct NiTransform
 {

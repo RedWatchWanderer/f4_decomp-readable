@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142850000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -405,10 +406,6 @@ public:
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 };
 
-class NiMatrix3 {
-    NiPoint3A m_aafEntry[3]; // src: reasoned name for the matrix rows.
-};
-
 // src: PC_PDB_2019, BSLight layout through FadeNodeListLock.
 class BSLight : public NiRefObject {
 public:
@@ -598,10 +595,6 @@ __declspec(align(16)) struct NiPoint3A { // src: PC_PDB_2019, BSLight::bPointPos
         z = point.z;
         return *this;
     }
-};
-
-struct NiMatrix3 { // src: PC_PDB_2019, BSLight::kShapeRotation
-    NiPoint3A rows[3]; // src: reasoned name from the matrix layout
 };
 
 struct NiTransform { // src: modding community

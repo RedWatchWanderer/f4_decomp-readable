@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141da0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
 #include "NiExtraData.h"
@@ -246,10 +247,6 @@ namespace f4m_141da6890 {
 #define hkSse_floatThree DAT_142db9ea0
 #define hkSse_floatHalf DAT_142db9eb0
 class NiAVObject;
-class NiMatrix3 {
-public:
-  __m128 rows[3];
-};
 class NiTransform {
 public:
   NiMatrix3 rotate;

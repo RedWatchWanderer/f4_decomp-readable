@@ -1,4 +1,5 @@
 #include "BSFixedString.h"
+#include "NiMatrix3.h"
 #include "TESObjectREFR.h"
 
 namespace BSScript {
@@ -63,10 +64,6 @@ extern void FUN_141359110(class TESForm const *apObj, char const *apError, void 
                           unsigned int aStackID, int aSeverity);
 
 #include <xmmintrin.h>
-class NiMatrix3 {
-public:
-  __m128 rows[3];
-};
 struct NiTransform {
   NiMatrix3 m_Rotate;
   NiPoint3 m_Translate;

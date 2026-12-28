@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include <float.h>
@@ -21,17 +22,6 @@ namespace f4m_140800740 {
 class __declspec(align(16)) NiPoint4 {
 public:
     float x, y, z, w;
-};
-class NiMatrix3 {
-public:
-    NiPoint4 m_pEntry[3];
-    bool ToEulerAnglesZXY(float &rfZAngle, float &rfXAngle, float &rfYAngle) const;
-    NiPoint3 operator*(const NiPoint3 &v) const
-    {
-        return NiPoint3(m_pEntry[0].x * v.x + m_pEntry[1].x * v.y + m_pEntry[2].x * v.z,
-                        m_pEntry[0].y * v.x + m_pEntry[1].y * v.y + m_pEntry[2].y * v.z,
-                        m_pEntry[0].z * v.x + m_pEntry[1].z * v.y + m_pEntry[2].z * v.z);
-    }
 };
 class NiQuaternion {
 public:

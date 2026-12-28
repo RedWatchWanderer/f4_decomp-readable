@@ -4,6 +4,7 @@
 // prediction projectile for missile and beam projectiles. Built on another
 // contributor's closest attempt on this row, reworked with the shared player pointer.
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "ActorValueOwner.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
@@ -53,13 +54,6 @@ namespace MagicSystem {
         kInstant = 3
     };
 }
-
-class NiMatrix3 {
-public:
-    bool ToEulerAnglesZXY(float& arfZAngle, float& arfXAngle, float& arfYAngle) const;   // src: reasoned parameter names
-
-    float entry[3][4];   // src: reasoned (rows padded to 16 bytes)
-};
 
 struct NiTransform {
     NiMatrix3 m_Rotate;      // 0x00

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define HK_MASKTOCMP_F DAT_142dc1ad0
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -17,11 +18,6 @@ namespace f4m_141704940 {
 
 // src: PC_PDB_2019 0x141704940
 
-
-class NiMatrix3 {
-public:
-    float m_pEntry[3][4];
-};
 
 class NiTransform {
 public:

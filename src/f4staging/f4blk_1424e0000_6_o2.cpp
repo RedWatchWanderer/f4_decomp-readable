@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1424e0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <stdint.h>
@@ -107,7 +108,6 @@ public:
     void FUN_1424e6250(unsigned, unsigned);
     BSTArrayIterator<T> RemoveFast(BSTArrayIterator<T> aWhere);
 };
-struct __declspec(align(16)) NiMatrix3 { float rows[3][4]; };
 struct NiTransform {
     NiMatrix3 rotate;
     NiPoint3 translate;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141bb0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
@@ -20,16 +21,6 @@ class NiPoint4
 {
 public:
     float m_pt[4];
-};
-
-// src: PDB 1.10.155 (class NiMatrix3: its member, the static members, the size, 0x30)
-class NiMatrix3
-{
-public:
-    static const NiMatrix3 ZERO;
-    static const NiMatrix3 IDENTITY;
-
-    NiPoint4 m_pEntry[3];
 };
 
 // src: PDB 1.10.155 (class NiTransform: its constructors, the static members, its members at their offsets, the size, 0x40)

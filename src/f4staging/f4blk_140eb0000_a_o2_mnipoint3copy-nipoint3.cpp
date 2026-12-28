@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 
@@ -38,13 +39,6 @@ class NiPoint4
 {
 public:
     float m_pt[4];
-};
-
-// src: PDB 1.10.155 (member)
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
 };
 
 // src: PDB 1.10.155 (members)

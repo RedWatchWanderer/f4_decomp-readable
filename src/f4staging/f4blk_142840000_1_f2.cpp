@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142840000_1_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "Setting.h"
 #include <math.h>
 
@@ -31,11 +32,6 @@ public:
     NiPoint3A() {}
     NiPoint3A(float fX, float fY, float fZ) : NiPoint3(fX, fY, fZ) {}
     NiPoint3A(const NiPoint3& kPoint) : NiPoint3(kPoint) {}
-};
-
-class __declspec(align(16)) NiMatrix3 {
-public:
-    float m_pEntry[3][4];
 };
 
 class NiTransform {

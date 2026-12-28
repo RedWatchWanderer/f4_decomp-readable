@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141ce0000_2_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <math.h>
 
 // @f4 0x141ce21a0
@@ -23,11 +24,6 @@ __declspec(align(16)) class NiPoint3A : public NiPoint3 {
 public:
     NiPoint3A(const NiPoint3& arPt) { x = arPt.x; y = arPt.y; z = arPt.z; }
     float w;
-};
-
-class NiMatrix3 {
-public:
-    float entry[3][3];
 };
 
 class NiColorA {
@@ -99,11 +95,6 @@ public:
     float w;
 };
 
-class NiMatrix3 {
-public:
-    float entry[3][3];
-};
-
 class NiColorA {
 public:
     float r;
@@ -171,11 +162,6 @@ __declspec(align(16)) class NiPoint3A : public NiPoint3 {
 public:
     NiPoint3A(const NiPoint3& arPt) { x = arPt.x; y = arPt.y; z = arPt.z; }
     float w;
-};
-
-class NiMatrix3 {
-public:
-    float entry[3][3];
 };
 
 class NiColorA {

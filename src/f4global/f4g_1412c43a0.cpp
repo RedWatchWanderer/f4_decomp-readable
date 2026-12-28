@@ -1,5 +1,6 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include "NiPoint3.h"
@@ -15,10 +16,6 @@ class TESObjectCELL;
 class TESDataHandler;
 class TaskQueueInterface;
 class BSFixedString;
-
-struct __declspec(align(16)) NiMatrix3 {
-    float entry[3][4];
-};
 
 class ExtraDataList {
 public:

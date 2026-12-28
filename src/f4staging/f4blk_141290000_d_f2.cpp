@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141290000_d_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <math.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -328,10 +329,6 @@ class GameMenuBase : public IMenu {
 };
 
 static_assert(sizeof(GameMenuBase) == 0xe0, "Game menu layout");
-
-class NiMatrix3 {
-    float rows[3][4];
-};
 
 // src: reasoned name for the sequence update slot
 class NiControllerSequence {

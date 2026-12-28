@@ -48888,7 +48888,7 @@
 "??$TraverseScenegraphAVObjectsPostOrder@VDoProcessMultiIndexGeometry@BSMultiIndexTriShapeUtils@f4m_142841650@@@BSVisit@f4m_142841650@@YA?AW4BSVisitControl@01@PEAVNiAVObject@1@AEAVDoProcessMultiIndexGeometry@BSMultiIndexTriShapeUtils@1@@Z":"0x142841d20",
 "?DAT_1438c50c6@f4m_142841650@@3_NA":"0x1438c50c6",
 "?DAT_1438c92fc@f4m_142841650@@3MB":"0x1438c92fc",
-"?GenerateModelSpaceFromWorldSpaceVector@BSShaderUtil@f4m_142841650@@SAXAEBVNiPoint3A@2@AEBVNiMatrix3@2@AEAV32@@Z":"0x14281cde0",
+"?GenerateModelSpaceFromWorldSpaceVector@BSShaderUtil@f4m_142841650@@SAXAEBVNiPoint3A@2@AEBVNiMatrix3@@AEAV32@@Z":"0x14281cde0",
 "__real@3c23d70a":"0x142c4b198",
 "__xmm@7fffffff7fffffff7fffffff7fffffff":"0x142c48f30",
 "__xmm@80000000800000008000000080000000":"0x142c49190",

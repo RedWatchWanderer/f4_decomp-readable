@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141290000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -151,10 +152,6 @@ struct ProcessObjectsCheck {
 
 struct ImageSpaceLUTData {
     uint64_t unk00[14];
-};
-
-struct NiMatrix3 {
-    float m[3][4];
 };
 
 struct NiPoint2 {
