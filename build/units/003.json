@@ -29910,7 +29910,7 @@
 "??_7AlchemyItem@f4m_140069920@@6BBGSModelMaterialSwap@1@@":"0x142c4d558",
 "??_7AlchemyItem@f4m_140069920@@6BBGSPickupPutdownSounds@1@@":"0x142c4d728",
 "??_7AlchemyItem@f4m_140069920@@6BBaseFormComponent@1@@":"0x142c4d4e8",
-"??_7AlchemyItem@f4m_140069920@@6BIKeywordFormBase@1@@":"0x142c4d530",
+"??_7AlchemyItem@f4m_140069920@@6BIKeywordFormBase@@@":"0x142c4d530",
 "??_7AlchemyItem@f4m_140069920@@6BTESBoundObject@1@@":"0x142c4d068",
 "??_7AlchemyItem@f4m_140069920@@6BTESDescription@1@@":"0x142c4d7a8",
 "??_7AlchemyItem@f4m_140069920@@6BTESFullName@1@@":"0x142c4d498",
@@ -34084,7 +34084,7 @@
 "??1TESBoundObject@f4m_140077740@@UEAA@XZ":"0x140324400",
 "??_7BaseFormComponent@f4m_140077740@@6B@":"0x142c4bf38",
 "??_7MagicItem@f4m_140077740@@6BBaseFormComponent@1@@":"0x142c4fba8",
-"??_7MagicItem@f4m_140077740@@6BIKeywordFormBase@1@@":"0x142c4fbf0",
+"??_7MagicItem@f4m_140077740@@6BIKeywordFormBase@@@":"0x142c4fbf0",
 "??_7MagicItem@f4m_140077740@@6BTESBoundObject@1@@":"0x142c4f728",
 "??_7MagicItem@f4m_140077740@@6BTESFullName@1@@":"0x142c4fb58",
 "??_R0?AVEffectSetting@f4m_140077e20@@@8":"0x1436cfaf0",
@@ -35954,7 +35954,7 @@
 "??_7SpellItem@f4m_14007d340@@6BBGSEquipType@1@@":"0x142c517d8",
 "??_7SpellItem@f4m_14007d340@@6BBGSMenuDisplayObject@1@@":"0x142c51828",
 "??_7SpellItem@f4m_14007d340@@6BBaseFormComponent@1@@":"0x142c51768",
-"??_7SpellItem@f4m_14007d340@@6BIKeywordFormBase@1@@":"0x142c517b0",
+"??_7SpellItem@f4m_14007d340@@6BIKeywordFormBase@@@":"0x142c517b0",
 "??_7SpellItem@f4m_14007d340@@6BTESBoundObject@1@@":"0x142c512e8",
 "??_7SpellItem@f4m_14007d340@@6BTESDescription@1@@":"0x142c51878",
 "??_7SpellItem@f4m_14007d340@@6BTESFullName@1@@":"0x142c51718",
@@ -58067,7 +58067,7 @@
 },
 {
 "address":"0x1400d7e70",
-"symbol":"?FUN_1400d7e70@f4m_1400d7e70@@YAIPEAUKeywordFormArray@1@PEAPEBUIKeywordFormBase@1@@Z",
+"symbol":"?FUN_1400d7e70@f4m_1400d7e70@@YAIPEAUKeywordFormArray@1@PEAPEBVIKeywordFormBase@@@Z",
 "size":90
 },
 {

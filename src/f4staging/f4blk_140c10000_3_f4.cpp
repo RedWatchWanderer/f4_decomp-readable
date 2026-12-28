@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c10000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSTArray.h"
 
 // @f4 0x140c13930
@@ -117,12 +118,6 @@ public:
     BGSMod::Template::Items ObjectTemplate;     // +30
     BGSPreviewTransform PreviewTransform;       // +50
     BGSSoundTagComponent SoundTagComponent;     // +60
-};
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
 };
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase

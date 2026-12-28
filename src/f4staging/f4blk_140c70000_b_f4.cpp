@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c70000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -229,12 +230,6 @@ public:
     BSTArray<BSTEventSink<Event>*> pPendingRegistersA;     // +20
     BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;   // +38
     char cNotifying;                                       // +50
-};
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
 };
 
 class ActorValueOwner
@@ -816,12 +811,6 @@ public:
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 
 // src: PC_PDB_2019 ActorValueOwner

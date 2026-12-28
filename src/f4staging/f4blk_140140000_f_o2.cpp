@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140140000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include <stdlib.h>
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -299,11 +300,6 @@ class BGSPropertySheet : public BaseFormComponent {
 class BGSOpenCloseForm : public BaseFormComponent {};
 class BGSKeyword;
 class TBO_InstanceData;
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const = 0;
-};
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
     BGSKeyword** pKeywordsA;
     uint32_t uiNumKeywords;

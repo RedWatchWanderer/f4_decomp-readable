@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BaseFormComponent.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -115,11 +116,6 @@ public:
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 
 class ActorValueOwner {

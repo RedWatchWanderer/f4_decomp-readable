@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "IKeywordFormBase.h"
 
 class ScrapHeap;
 class TESFile;
@@ -51,10 +52,6 @@ struct MemoryContext {
 class BaseFormComponent {
 public:
   virtual ~BaseFormComponent();
-};
-class IKeywordFormBase {
-public:
-  virtual ~IKeywordFormBase();
 };
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:

@@ -6,6 +6,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -175,11 +176,6 @@ class __declspec(novtable) IAnimationGraphManagerHolder
 {
   public:
     virtual ~IAnimationGraphManagerHolder();
-};
-class __declspec(novtable) IKeywordFormBase
-{
-  public:
-    virtual ~IKeywordFormBase();
 };
 class __declspec(novtable) ActorValueOwner
 {

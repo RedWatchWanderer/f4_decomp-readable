@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140300000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "MemoryManager.h"
 #include <new>
 #include <string.h>
@@ -128,7 +129,6 @@ unsigned __int64 field8;
 void FUN_14013f3b0();BGSEquipType(){FUN_14013f3b0();}};
 struct BGSPropertySheet:BaseFormComponent {virtual ~BGSPropertySheet();void* field8;BGSPropertySheet():field8(0){}};
 struct BGSOpenCloseForm:BaseFormComponent {virtual ~BGSOpenCloseForm();BGSOpenCloseForm(){}};
-struct __declspec(novtable) IKeywordFormBase {virtual ~IKeywordFormBase();virtual bool HasKeyword(const BGSKeyword*,const TBO_InstanceData*)const;virtual void CollectAllKeywords(BSScrapArray<const BGSKeyword*>&,const TBO_InstanceData*)const;};
 // BGSKeywordForm is a vptr-prefix view, not a complete class-size declaration.
 // KeywordComponent holds the complete verified 0x20-byte layout and invokes its original constructor.
 struct __declspec(novtable) BGSKeywordForm {virtual ~BGSKeywordForm();};

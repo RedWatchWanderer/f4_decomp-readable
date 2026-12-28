@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include <intrin.h>
 
 class HandleManager;
@@ -48,12 +49,6 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
 };
 
 class ActorValueOwner

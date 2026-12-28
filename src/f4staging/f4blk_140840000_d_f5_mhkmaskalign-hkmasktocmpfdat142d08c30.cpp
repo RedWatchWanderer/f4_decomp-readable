@@ -3,6 +3,7 @@
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F DAT_142d08c30
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "Setting.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
@@ -268,15 +269,6 @@ public:
 
 class BGSKeyword;
 class TBO_InstanceData;
-
-// src: PC_PDB_2019 IKeywordFormBase  (shared/formcomponents/ikeywordformbase.h)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword,
-                            const TBO_InstanceData* apInstanceData) const;
-};
 
 // The event sinks and the animation graph holder the reference carries between its handle base and
 // its keyword base.

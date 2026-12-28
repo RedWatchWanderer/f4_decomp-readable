@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include "BaseFormComponent.h"
@@ -316,12 +317,6 @@ class BGSBlockBashData : public BaseFormComponent
 public:
     BGSImpactDataSet* pBlockBashImpactDataSet;
     BGSMaterialType* pAltBlockMaterialType;
-};
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
 };
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase

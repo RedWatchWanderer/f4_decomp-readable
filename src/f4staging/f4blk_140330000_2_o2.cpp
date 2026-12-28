@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140330000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSimpleList.h"
@@ -224,12 +225,6 @@ public:
 
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
-};
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
 };
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase

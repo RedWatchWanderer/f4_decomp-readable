@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <string.h>
@@ -423,11 +424,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 
     bool LoadAnimationGraphManager(IAnimationStreamRead& arStream);
-};
-
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 
 class ActorValueOwner {

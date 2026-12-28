@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1405f0000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSTArray.h"
 
 // @f4 0x1405fe110
@@ -14,7 +15,6 @@ class TESDescription : public BaseFormComponent { public: char descriptionData[1
 class TESSpellList { public: virtual ~TESSpellList(); void* spellData; };
 class BGSSkinForm : public BaseFormComponent { public: void* pSkin; };
 class BGSBipedObjectForm { public: virtual ~BGSBipedObjectForm(); unsigned bipedObjectSlots; };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase() {} };
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:
     virtual ~BGSKeywordForm();

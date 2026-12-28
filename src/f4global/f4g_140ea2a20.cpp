@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "MemoryManager.h"
 #include "BaseFormComponent.h"
 #include "CHUNK_ID.h"
@@ -290,15 +291,6 @@ public:
     unsigned short sInGameFormFlags; // 0x18
     unsigned char cFormType;        // 0x1a
     unsigned char unknown01b[0x5];
-};
-
-// src: PDB 1.10.155 (class: the destructor, virtual slots 0 to 2; the size, 0x8)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const = 0;
-    virtual void CollectAllKeywords(BSScrapArray<const BGSKeyword*>& arKeywords, const TBO_InstanceData* apData) const = 0;
 };
 
 class ExtraDataList;

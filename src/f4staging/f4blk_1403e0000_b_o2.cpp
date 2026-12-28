@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403e0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -414,10 +415,6 @@ protected:
   IAnimationGraphManagerHolder() throw();
   virtual ~IAnimationGraphManagerHolder();
 };
-class IKeywordFormBase {
-public:
-  virtual ~IKeywordFormBase();
-};
 class ActorValueOwner {
 public:
   virtual ~ActorValueOwner() {}
@@ -577,10 +574,6 @@ class IAnimationGraphManagerHolder {
 protected:
   IAnimationGraphManagerHolder() throw();
   virtual ~IAnimationGraphManagerHolder();
-};
-class IKeywordFormBase {
-public:
-  virtual ~IKeywordFormBase();
 };
 class ActorValueOwner {
 public:

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -354,13 +355,6 @@ class TESCondition
 {
 public:
     class TESConditionItem* pHead;
-};
-
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x8)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
 };
 
 // src: PDB 1.10.155 (base)

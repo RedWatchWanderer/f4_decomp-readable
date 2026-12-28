@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSTArray.h"
 #include <intrin.h>
 
@@ -19,7 +20,6 @@ public:
     unsigned short sInGameFormFlags;
     unsigned char cFormType;
 };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 template<class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 template<class T, class Owner>
