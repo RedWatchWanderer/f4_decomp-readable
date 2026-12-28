@@ -6,6 +6,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -180,11 +181,6 @@ class __declspec(novtable) IKeywordFormBase
 {
   public:
     virtual ~IKeywordFormBase();
-};
-class __declspec(novtable) ActorValueOwner
-{
-  public:
-    virtual ~ActorValueOwner();
 };
 
 extern const DirectX::XMVECTORF32 DAT_142c5aeb0;

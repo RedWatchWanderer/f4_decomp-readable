@@ -1,6 +1,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
@@ -634,16 +635,6 @@ namespace nsContainerMenu
 class TESObjectCELL;
 struct LOADED_REF_DATA;
 class TESObjectREFR;
-
-// src: PDB 1.10.155 (the destructor, GetActorValue, GetPermanentActorValue and GetBaseActorValue)
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo&) const;
-    virtual float GetPermanentActorValue(const ActorValueInfo&) const;
-    virtual float GetBaseActorValue(const ActorValueInfo&) const;
-};
 
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
 // It is the lambda of the header template TESObjectREFR::ForEachInventoryItem that this function reaches, named as the shared map

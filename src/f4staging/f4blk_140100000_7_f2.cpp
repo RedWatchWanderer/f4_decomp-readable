@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140100000_7_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -48,7 +49,6 @@ class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHold
 class BGSKeyword;
 class TBO_InstanceData;
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const; };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 // The engine array: the count lives in the base, the elements are read through the allocator buffer.
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -165,7 +165,6 @@ namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 template<class Event> class BSTEventSource {
     BSSpinLock mLock;
@@ -308,8 +307,6 @@ namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
-
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
@@ -514,8 +511,6 @@ class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHold
 
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
-
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
 template<class Event> class BSTEventSource {
@@ -718,8 +713,6 @@ namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
-
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 

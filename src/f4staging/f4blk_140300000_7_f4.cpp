@@ -172,7 +172,6 @@ struct __declspec(novtable) BGSPerkRankArray:BaseFormComponent {virtual ~BGSPerk
 unsigned __int64 field8;
 unsigned __int64 field10;
 void FUN_1401463e0();BGSPerkRankArray(){FUN_1401463e0();}};
-struct ActorValueOwner {virtual ~ActorValueOwner();ActorValueOwner(){}};
 struct BGSForcedLocRefType:BaseFormComponent {virtual ~BGSForcedLocRefType();void* location;};
 struct BGSNativeTerminalForm:BaseFormComponent {virtual ~BGSNativeTerminalForm();void* terminal;};
 // TESFurniture above is a primary-prefix view; this adapter stores the complete 0x1a0-byte layout.

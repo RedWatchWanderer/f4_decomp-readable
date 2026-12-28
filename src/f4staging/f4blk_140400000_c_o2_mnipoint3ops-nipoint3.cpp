@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <DirectXMath.h>
@@ -80,12 +81,6 @@ class IKeywordFormBase
 {
 public:
     virtual ~IKeywordFormBase();
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class BSActiveGraphIfInactiveEvent;

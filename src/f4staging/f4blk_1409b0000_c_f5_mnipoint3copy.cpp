@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "AITimeStamp.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
@@ -69,15 +70,6 @@ public:
 };
 
 
-class ActorValueInfo;
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo& arInfo) const;
-    virtual float GetPermanentActorValue(const ActorValueInfo& arInfo) const;
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;

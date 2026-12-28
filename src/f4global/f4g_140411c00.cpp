@@ -1,6 +1,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -356,16 +357,6 @@ public:
 };
 
 class TESObjectREFR;
-
-// src: PDB 1.10.155 (class, the virtual functions up to GetBaseActorValue in the PDB's order)
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo&) const;
-    virtual float GetPermanentActorValue(const ActorValueInfo&) const;
-    virtual float GetBaseActorValue(const ActorValueInfo&) const;
-};
 
 // src: PDB 1.10.155 (class, the first eight bases, the new virtual functions up to InitDefaultWornImpl in slot order (each overload group in descending slot order), the members used at their offsets, the size, 0x110)
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,

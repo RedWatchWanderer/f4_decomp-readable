@@ -1,4 +1,5 @@
 #include "BSTArray.h"
+#include "ActorValueOwner.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "TESForm.h"
@@ -78,11 +79,6 @@ class IKeywordFormBase {
 public:
   virtual ~IKeywordFormBase();
   virtual bool HasKeyword(const BGSKeyword *, const void *) const;
-};
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner();
-  virtual float GetActorValue(const ActorValueInfo &) const;
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

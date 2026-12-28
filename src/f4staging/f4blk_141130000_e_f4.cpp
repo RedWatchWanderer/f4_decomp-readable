@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141130000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 
@@ -31,10 +32,6 @@ extern float DAT_145ad9500;
 extern float DAT_143722e20;
 
 class ActorState {
-public:
-    virtual void Unk00();
-};
-class ActorValueOwner {
 public:
     virtual void Unk00();
 };

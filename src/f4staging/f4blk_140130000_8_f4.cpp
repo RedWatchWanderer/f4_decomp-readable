@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140130000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include <intrin.h>
 
 // @f4 0x140138260
@@ -204,12 +205,6 @@ public:
     uint64_t uiUnknown10;   // meaning unknown
     uint64_t uiUnknown18;   // meaning unknown
     uint64_t uiUnknown20;   // meaning unknown
-};
-
-class ActorValueOwner
-{
-public:
-    virtual void UnknownVirtual0();   // slots are not used here
 };
 
 class BGSDestructibleObjectForm : public BaseFormComponent
