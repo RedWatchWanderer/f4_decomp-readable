@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140180000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiObject.h"
@@ -153,7 +154,6 @@ public: BSFixedString m_kName; NiPointer<NiTimeController> m_spControllers; NiEx
 };
 struct __declspec(align(16)) NiMatrix3 { float m[3][4]; };
 struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
-struct NiBound { NiPoint3 center; float radius; };
 template<class T,class Owner> class NiTFlags { public:T m_ulFlags; };
 class NiAVObject : public NiObjectNET {
 public:

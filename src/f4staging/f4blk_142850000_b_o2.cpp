@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142850000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -133,11 +134,6 @@ void FUN_14285b4c0(BSLight* self, NiAVObject* obj, BSCullingProcess* cull, bool 
 namespace f4m_14285b560 {
 class NiNode;
 class BSFadeNode;
-
-class NiBound {
-public:
-    float fData[4];
-};
 
 class NiAVObject {
 public:

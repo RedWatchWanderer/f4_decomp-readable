@@ -6,6 +6,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
@@ -114,11 +115,6 @@ public:
     BSFixedString m_kName;                  // 0x10
     NiTimeController* m_spControllers;      // 0x18
     NiExtraDataContainer* pExtra;           // 0x20
-};
-struct NiBound
-{
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 class NiCamera;
 class NiUpdateData;

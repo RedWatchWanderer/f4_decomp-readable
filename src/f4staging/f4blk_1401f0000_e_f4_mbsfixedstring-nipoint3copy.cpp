@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
@@ -82,13 +83,6 @@ public:
     NiMatrix3 m_Rotate;
     NiPoint3 m_Translate;
     float m_fScale;
-};
-
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 class NiExtraData;

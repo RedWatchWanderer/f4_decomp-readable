@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSimpleList.h"
@@ -506,14 +507,6 @@ public:
     NiMatrix3 m_Rotate;      // 00
     NiPoint3 m_Translate;    // 30
     float m_fScale;          // 3C
-};
-
-// src: PDB 1.10.155 (members, the size)
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;      // 00
-    float m_fRadius;         // 0C
 };
 
 class NiUpdateData;

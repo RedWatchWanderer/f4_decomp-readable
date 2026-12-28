@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -33,10 +34,6 @@ public:
     unsigned Flags, RenderObjects;
     unsigned FadeNodeDepth;
     NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-};
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 class NiAVObject : public NiRefObject {
 public:

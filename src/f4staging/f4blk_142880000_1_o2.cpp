@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142880000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include <stdint.h>
 #include <stdlib.h>
 #include "NiPoint3.h"
@@ -113,13 +114,6 @@ void FUN_1428813d0(Obj* self) { FUN_14287d8f0(&self->m_p->m_arr[0x8]); }
 // @f4 0x1428813f0
 namespace f4m_1428813f0 {
 // src: PC_PDB_2019 0x1428813f0
-
-// The world bound of a geometry: its center and its radius.  src: PC_PDB_2019 layout (BSGeometry + 0xb0)
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class BSGeometry {
 public:

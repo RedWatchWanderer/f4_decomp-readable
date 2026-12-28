@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
@@ -52,10 +53,6 @@ class NiUpdateData;
 class PerformOpFunc;
 class NiAVObject;
 class NiCamera;
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 class BSShaderProperty {
   public:
     char propertyData[0x30];

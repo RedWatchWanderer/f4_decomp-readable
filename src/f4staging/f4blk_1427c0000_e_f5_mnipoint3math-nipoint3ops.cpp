@@ -3,6 +3,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 
@@ -50,11 +51,6 @@ struct NiTransform {
     float m_Rotate[12];
     NiPoint3 m_Translate;
     float m_fScale;
-};
-
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 class NiAVObject : public NiRefObject {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141cc0000_a_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include <math.h>
 #include <string.h>
 #include "NiObject.h"
@@ -70,12 +71,6 @@ bool BSOcclusionPlane::WithinFrustum(const NiFrustumPlanes &aPlanes, bool abView
 
 // @f4 0x141ccacc0
 namespace f4m_141ccacc0 {
-class NiBound {
-public:
-  NiPoint3 m_kCenter;
-  float m_fRadius;
-};
-
 class NiMatrix3 {
 public:
   float m_pEntry[3][4];

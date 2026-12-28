@@ -6,6 +6,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -351,18 +352,6 @@ public:
 template <class T>
 class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> >
 {
-};
-
-// src: PC_PDB_2019 NiBound (the members, the size, 0x10)
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;        // 0x0
-    union
-    {
-        float m_fRadius;       // 0xc
-        int m_iRadiusAsInt;    // 0xc
-    };
 };
 
 // src: PDB 1.10.155 (base, the destructor, the constructors, the copy assignment, virtual slots 2 to 39)

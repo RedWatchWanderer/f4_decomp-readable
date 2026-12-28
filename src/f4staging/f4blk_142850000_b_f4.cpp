@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142850000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -105,14 +106,6 @@ public:
 template <class T>
 class FadeNodeListT : public NiTListBase<NiTPointerAllocator<unsigned __int64>, T>
 {
-};
-
-// src: PC_PDB_2019 (NiBound)
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;   // 0x0
-    float m_fRadius;   // 0xc
 };
 
 class BSLight;

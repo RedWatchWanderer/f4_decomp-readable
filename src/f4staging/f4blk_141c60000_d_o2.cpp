@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c60000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
@@ -1510,13 +1511,6 @@ public:
 	NiColorKey*              m_pkKeys;     // 18
 	NiAnimationKey::KeyType  m_eType;      // 20
 	unsigned char            m_ucKeySize;  // 24
-};
-
-class NiBound
-{
-public:
-	NiPoint3 m_kCenter;  // 00
-	float    m_fRadius;  // 0C
 };
 
 class NiParticlesData : public NiObject

@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -122,12 +123,6 @@ public:
     BSFixedString m_kName;   // 0x10
     NiObject* m_spControllers;   // 0x18
     NiExtraDataContainer* pExtra;   // 0x20
-};
-
-struct NiBound
-{
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 class NiAVObject : public NiObjectNET

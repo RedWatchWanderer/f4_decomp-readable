@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
@@ -28,12 +29,6 @@ public:
     unsigned int flags;
     unsigned int traversalState;
     unsigned int updateState;
-};
-
-class NiBound {
-public:
-    NiPoint3 center;
-    float radius;
 };
 
 class NiNode;

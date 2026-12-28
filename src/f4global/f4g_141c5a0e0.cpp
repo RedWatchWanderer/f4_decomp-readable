@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiExtraData.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -15,13 +16,6 @@
 #include "NiPointer.h"
 #include <DirectXMath.h>
 #include <DirectXPackedVector.h>
-
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    union { float m_fRadius; int m_iRadiusAsInt; };
-};
 
 template<class T, class Owner> class NiTFlags { public: T Flags; };
 class NiTimeController;

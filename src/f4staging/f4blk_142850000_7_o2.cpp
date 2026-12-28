@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142850000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 
 // @f4 0x1428570d0
@@ -1030,14 +1031,6 @@ namespace BSContainer
         FER_CONTINUE = 1
     };
 }
-
-// src: PC_PDB_2019 (NiBound)
-class NiBound
-{
-public:
-    float fCenter[3];
-    float fRadius;
-};
 
 // src: PC_PDB_2019 (NiAVObject, reduced)
 class NiAVObject

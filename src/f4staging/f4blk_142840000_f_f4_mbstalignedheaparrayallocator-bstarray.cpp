@@ -3,6 +3,7 @@
 #define BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTAlignedHeapArrayAllocator_16.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
@@ -17,11 +18,6 @@ namespace f4m_14284f350 {
 
 class NiCamera;
 class NiAccumulator;
-class NiBound {
-public:
-    NiPoint3 center;
-    float radius;
-};
 class NiFrustumPlanes;
 class BSCompoundFrustum {
 public:
