@@ -53924,7 +53924,7 @@
 "?FUN_1417043a0@f4m_141622310@@YAPEAUIndexData_141622310@1@PEAX@Z":"0x1417043a0",
 "?FUN_141b10830@f4m_141622310@@YAXPEAIPEBDI@Z":"0x141b10830",
 "?FUN_141b41ed0@f4m_141622310@@YAXPEAUBSFixedString_141622310@1@PEBU21@@Z":"0x141b41ed0",
-"?FUN_141ba94c0@f4m_141622190@@YAXPEAVNiQuaternion@1@AEBVNiMatrix3@1@@Z":"0x141ba94c0",
+"?FUN_141ba94c0@f4m_141622190@@YAXPEAVNiQuaternion@1@AEBVNiMatrix3@@@Z":"0x141ba94c0",
 "?hkSse_floatHalf@hkMath@@3QBHB":"0x142db9eb0",
 "?hkSse_floatThree@hkMath@@3QBHB":"0x142db9ea0"
 }
@@ -78929,7 +78929,7 @@
 "symbols":{
 "?DAT_14382e0a0@f4m_141704940@@3_NA":"0x14382e0a0",
 "?DAT_145c08db0@f4m_141704940@@3VNiTransform@1@A":"0x145c08db0",
-"?ToRotation@NiQuaternion@f4m_141704940@@QEBAXAEAVNiMatrix3@2@@Z":"0x1401a27b0",
+"?ToRotation@NiQuaternion@f4m_141704940@@QEBAXAEAVNiMatrix3@@@Z":"0x1401a27b0",
 "DAT_142dc1ad0":"0x142dc1ad0",
 "__real@3f800000":"0x142c48d60"
 }

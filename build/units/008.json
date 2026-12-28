@@ -53685,8 +53685,8 @@
 "?FUN_140f921f0@f4m_140f92190@@YA_NPEAUNamedLookup@1@PEBDAEBUFixedString@1@_N@Z":"0x140f921f0",
 "?FUN_141b41ca0@f4m_140f92190@@YAXPEAUFixedString@1@PEBD@Z":"0x141b41ca0",
 "?FUN_141b41e60@f4m_140f92190@@YAXPEAUFixedString@1@@Z":"0x141b41e60",
-"?FromRotation@NiQuaternion@f4m_140f92b90@@QEAAXAEBVNiMatrix3@2@@Z":"0x141ba94c0",
-"?FromRotation@NiQuaternion@f4m_140f92d10@@QEAAXAEBVNiMatrix3@2@@Z":"0x141ba94c0",
+"?FromRotation@NiQuaternion@f4m_140f92b90@@QEAAXAEBVNiMatrix3@@@Z":"0x141ba94c0",
+"?FromRotation@NiQuaternion@f4m_140f92d10@@QEAAXAEBVNiMatrix3@@@Z":"0x141ba94c0",
 "?GetActorTransform@Actor@f4m_140f92b90@@QEBAXAEAVNiTransform@2@@Z":"0x140d705e0",
 "?GetActorTransform@Actor@f4m_140f92d10@@QEBAXAEAVNiTransform@2@@Z":"0x140d705e0",
 "?g_XMMask3@DirectX@f4m_140f92b90@@3UXMVECTORI32@12@B":"0x142c49380",
@@ -53874,7 +53874,7 @@
 "?FUN_141b41ed0@f4m_140f93bf0@@YAXPEAXPEAUActionString_140f93bf0@1@@Z":"0x141b41ed0",
 "?FUN_141b41fe0@BSFixedString@f4m_140f93e30@@QEBAPEBDXZ":"0x141b41fe0",
 "?FUN_141b42170@BSFixedString@f4m_140f93e30@@QEBAIXZ":"0x141b42170",
-"?FromRotation@NiQuaternion@f4m_140f93170@@QEAAXAEBVNiMatrix3@2@@Z":"0x141ba94c0",
+"?FromRotation@NiQuaternion@f4m_140f93170@@QEAAXAEBVNiMatrix3@@@Z":"0x141ba94c0",
 "?GetActorTransform@Actor@f4m_140f93170@@QEBAXAEAVNiTransform@2@@Z":"0x140d705e0",
 "?g_vectorfConstants@@3QBT__m128@@B":"0x143828450",
 "?hkSse_floatHalf@hkMath@@3QBHB":"0x142db9eb0",
@@ -57366,7 +57366,7 @@
 "?FUN_141cade40@f4m_140fa3a60@@YAPEAVBSXFlags@1@PEAX@Z":"0x141cade40",
 "?FUN_141cade40@f4m_140fa3ac0@@YAPEAVBSXFlags@1@PEAX@Z":"0x141cade40",
 "?GetHavokWorld@TESObjectCELL@f4m_140fa3310@@QEAAPEAVbhkWorld@2@XZ":"0x1403b49a0",
-"?GetOrientation@TESObjectREFR@f4m_140fa3310@@QEBAAEAVNiMatrix3@2@AEAV32@@Z":"0x140408790",
+"?GetOrientation@TESObjectREFR@f4m_140fa3310@@QEBAAEAVNiMatrix3@@AEAV3@@Z":"0x140408790",
 "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z":"0x141b10d10",
 "DAT_1438cc980":"0x1438cc980",
 "DAT_1438cce00":"0x1438cce00",
@@ -64047,7 +64047,7 @@
 "?FUN_140d06bc0@f4m_140fcdaa0@@YA_NPEAVBGSLoadGameBuffer@1@AEAI@Z":"0x140d06bc0",
 "?FUN_140d06dc0@f4m_140fcdaa0@@YAIPEAVBGSLoadGameBuffer@1@@Z":"0x140d06dc0",
 "?FUN_140d06e20@f4m_140fcdaa0@@YAXPEAVBGSLoadGameBuffer@1@PEAXII@Z":"0x140d06e20",
-"?FUN_140d06e60@f4m_140fcdaa0@@YAXPEAVBGSLoadGameBuffer@1@PEAVNiMatrix3@1@I@Z":"0x140d06e60",
+"?FUN_140d06e60@f4m_140fcdaa0@@YAXPEAVBGSLoadGameBuffer@1@PEAVNiMatrix3@@I@Z":"0x140d06e60",
 "?FUN_140fc8680@f4m_140fcdaa0@@YAXPEAXPEAVBGSLoadFormBuffer@1@@Z":"0x140fc8680",
 "?FUN_140fdf0f0@f4m_140fcdaa0@@YA_NPEAXI@Z":"0x140fdf0f0",
 "__RTDynamicCast":"0x142936c62",
@@ -64158,14 +64158,14 @@
 "functions":[
 {
 "address":"0x140fce290",
-"symbol":"?SetProjectileOrientation@Projectile@f4m_140fce290@@QEAAXAEBVNiMatrix3@2@@Z",
+"symbol":"?SetProjectileOrientation@Projectile@f4m_140fce290@@QEAAXAEBVNiMatrix3@@@Z",
 "size":125
 }
 ],
 "symbols":{
 "?SetAngleOnReferenceX@TESObjectREFR@f4m_140fce290@@QEAAXM@Z":"0x14040be70",
 "?SetAngleOnReferenceZ@TESObjectREFR@f4m_140fce290@@QEAAXM@Z":"0x14040bf90",
-"?ToEulerAnglesZXY@NiMatrix3@f4m_140fce290@@QEBA_NAEAM00@Z":"0x141b926f0",
+"?ToEulerAnglesZXY@NiMatrix3@@QEBA_NAEAM00@Z":"0x141b926f0",
 "?g_145ad6f00@f4m_140fce290@@3MA":"0x145ad6f00",
 "__real@42b20000":"0x142d46024",
 "__xmm@80000000800000008000000080000000":"0x142c49190"
@@ -121475,7 +121475,7 @@
 "?DAT_145a5cfcc@f4m_1410b6e20@@3EA":"0x145a5cfcc",
 "?FUN_140390da0@f4m_1410b6ad0@@YAXPEAX_K@Z":"0x140390da0",
 "?FUN_140390da0@f4m_1410b6b00@@YAXXZ":"0x140390da0",
-"?FUN_140408790@Reference@f4m_1410b6e20@@QEBA?AUNiMatrix3@2@XZ":"0x140408790",
+"?FUN_140408790@Reference@f4m_1410b6e20@@QEBA?AVNiMatrix3@@XZ":"0x140408790",
 "?FUN_14040bcb0@f4m_1410b6ad0@@YAX_KPEAX@Z":"0x14040bcb0",
 "?FUN_140d866a0@f4m_1410b66f0@@YAMXZ":"0x140d866a0",
 "?FUN_1410b2450@f4m_1410b6950@@YAXPEAEM0@Z":"0x1410b2450",
@@ -121699,7 +121699,7 @@
 "symbols":{
 "?CalculateDistanceSquared@CombatMathUtilities@f4m_1410b7100@@YAMAEBVBox@12@AEBVNiPoint3@@@Z":"0x1408c6f50",
 "?DAT_145a5cfcc@f4m_1410b7100@@3IB":"0x145a5cfcc",
-"?GetOrientation@TESObjectREFR@f4m_1410b7100@@QEBAAEAVNiMatrix3@2@AEAV32@@Z":"0x140408790",
+"?GetOrientation@TESObjectREFR@f4m_1410b7100@@QEBAAEAVNiMatrix3@@AEAV3@@Z":"0x140408790",
 "__real@3f000000":"0x142c4b1a0"
 }
 },

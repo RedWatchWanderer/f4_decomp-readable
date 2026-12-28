@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include <DirectXMath.h>
@@ -24,14 +25,6 @@ class __declspec(align(16)) NiPoint4
 {
 public:
     float x, y, z, w;
-};
-
-class NiMatrix3
-{
-public:
-    bool ToEulerAnglesZXY(float& arfZAngle, float& arfXAngle, float& arfYAngle) const;
-
-    NiPoint4 m_pEntry[3];
 };
 
 class NiQuaternion

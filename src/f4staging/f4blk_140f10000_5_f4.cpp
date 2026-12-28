@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f10000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSTArray.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -86,8 +87,6 @@ public:
     }
 };
 
-class NiPoint4 { public: float x, y, z, w; };
-class NiMatrix3 { public: NiPoint4 m_pEntry[3]; };
 class BGSParticleObjectCloneTask;
 class BSTempEffectParticle : public BSTempEffect {
 public:

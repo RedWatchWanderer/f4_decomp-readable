@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141ce0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 
@@ -14,11 +15,6 @@ public:
     float g;
     float b;
     float a;
-};
-
-class NiMatrix3 {
-public:
-    float m_values[3][3];
 };
 
 extern NiPoint3 DAT_145c08da0;
@@ -52,10 +48,6 @@ struct NiColorA {
     float g;
     float b;
     float a;
-};
-
-struct NiMatrix3 {
-    float m[3][3];
 };
 
 class BSNiLinesConstructor {
@@ -115,21 +107,6 @@ void BSGeometryConstructor::AddWireTriangle(const NiPoint3* apVerts, const NiCol
 namespace f4m_141ce3390 {
 // src: PDB 1.10.155
 class NiNode;
-
-// src: PDB 1.10.155
-struct NiPoint4
-{
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-// src: PDB 1.10.155
-struct NiMatrix3
-{
-    NiPoint4 m_pEntry[3];
-};
 
 // src: PDB 1.10.155
 struct NiColorA
@@ -229,12 +206,6 @@ public:
     float r, g, b, a;
 };
 
-class NiMatrix3
-{
-public:
-    float m_afEntry[9];
-};
-
 class BSNiLinesConstructor
 {
 public:
@@ -280,7 +251,6 @@ public:
     float a;
 };
 
-class NiMatrix3;
 
 class BSNiLinesConstructor {
 public:

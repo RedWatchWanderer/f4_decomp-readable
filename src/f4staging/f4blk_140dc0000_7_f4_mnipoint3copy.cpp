@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
@@ -191,15 +192,6 @@ public:
 
 class NiAVObject : public NiRefObject
 {
-};
-
-// src: PC_PDB_2019 (NiMatrix3)
-class NiMatrix3
-{
-public:
-    bool ToEulerAnglesXYZ(float& arfXAngle, float& arfYAngle, float& arfZAngle) const;   // 0x141b906a0
-
-    float m_pEntry[3][4];
 };
 
 // src: Gamebryo NiTArray layout (vtable, m_pBase, m_usMaxSize, m_usSize, m_usESize, m_usGrowBy)

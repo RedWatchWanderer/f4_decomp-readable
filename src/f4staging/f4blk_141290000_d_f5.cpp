@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141290000_d_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -321,18 +322,6 @@ public:
     BSTArray<UIShaderFXInfo, BSTArrayHeapAllocator> CachedBackgroundFXInfosA;
     BSReadWriteLock CachedQuadsLock;
     BSTOptional<HUDModeType> MenuHUDMode;
-};
-
-struct NiPoint4 {
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-class NiMatrix3 {
-public:
-    NiPoint4 m_pEntry[3];
 };
 
 struct BSSoundHandle {

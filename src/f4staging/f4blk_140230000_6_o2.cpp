@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140230000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
@@ -1125,11 +1126,6 @@ Collector_140236b90* FUN_140236b90(Collector_140236b90* self)
 
 // @f4 0x140236ca0
 namespace f4m_140236ca0 {
-struct NiMatrix3 {
-    bool ToEulerAnglesZXY(float& z, float& x, float& y) const throw();
-    float entry[3][4];
-};
-
 struct NiTransform {
     NiTransform() throw() : m_fScale(1.0f) {}
     void MakeIdentity() throw();

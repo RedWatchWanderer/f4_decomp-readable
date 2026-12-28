@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141b90000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -315,8 +316,6 @@ struct NiPoint3 {
         return *this;
     }
 };
-struct NiPoint4 { float x, y, z, w; };
-struct NiMatrix3 { NiPoint4 m_pEntry[3]; }; // Rotation matrix rows.
 struct NiTransform
 {
     NiMatrix3 m_Rotate;

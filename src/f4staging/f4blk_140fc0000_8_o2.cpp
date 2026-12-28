@@ -732,7 +732,6 @@ extern const float DAT_1436e24a8;
 extern const float DAT_1437b2e58;   // 2*pi
 
 class Projectile;
-struct NiMatrix3 { float entry[3][4]; };
 class Projectile {
 public:
     class WobbleControl {

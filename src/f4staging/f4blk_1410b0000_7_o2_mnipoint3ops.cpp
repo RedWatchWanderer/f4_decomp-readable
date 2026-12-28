@@ -2,8 +2,8 @@
 // into their original files: standards Q8).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
-#include "NiPoint4.h"
 #include <xmmintrin.h>
 #include "OBJ_REFR.h"
 
@@ -20,22 +20,6 @@ class TESBoundObject;
 
 // The Box shape-type word in the game's data with no name in the shared map (ShapeT<Box>::uiShapeType).
 extern const unsigned int DAT_145a5cfcc;
-
-// src: PDB 1.10.155 (class NiMatrix3, the member m_pEntry, the copy constructor and its parameter)
-// The shared matrix header declares no copy constructor, so this stand-in carries the type with its recorded layout (the size, 0x30) and copy constructor.
-class NiMatrix3
-{
-public:
-    NiMatrix3() {}
-    NiMatrix3(const NiMatrix3& aRhs)
-    {
-        _mm_store_ps(m_pEntry[0].m_pt, _mm_load_ps(aRhs.m_pEntry[0].m_pt));
-        _mm_store_ps(m_pEntry[1].m_pt, _mm_load_ps(aRhs.m_pEntry[1].m_pt));
-        _mm_store_ps(m_pEntry[2].m_pt, _mm_load_ps(aRhs.m_pEntry[2].m_pt));
-    }
-
-    NiPoint4 m_pEntry[3];  // 00
-};
 
 // src: PDB 1.10.155 (member Flags, the constructors and their parameter)
 template <class T>

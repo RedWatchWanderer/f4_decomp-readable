@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include <emmintrin.h>
 #include "MemoryManager.h"
@@ -20,11 +21,6 @@ class ExtraDataList;
 class TESForm;
 class TESObjectREFR;
 class TESObjectBOOK;
-
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class BGSInventoryInterface {
 public:

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140180000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include <new>
@@ -395,8 +396,6 @@ public:
     }
 };
 
-class NiPoint4 { public: float x, y, z, w; };
-class NiMatrix3 { public: NiPoint4 m_pEntry[3]; };
 class BGSParticleObjectCloneTask;
 class BSTempEffectParticle : public BSTempEffect {
 public:
@@ -567,12 +566,6 @@ class NiAVObject : public NiObject {
 };
 
 class NiNode : public NiAVObject {
-};
-
-// src: PC_PDB_2019 NiMatrix3 / NiPoint3 / NiTransform
-class NiMatrix3 {
-public:
-    float m_pEntry[3][4];
 };
 
 class NiTransform {
@@ -1047,8 +1040,6 @@ public:
     }
 };
 
-class NiPoint4 { public: float x, y, z, w; };
-class NiMatrix3 { public: NiPoint4 m_pEntry[3]; };
 class BGSParticleObjectCloneTask;
 class BSTempEffectParticle : public BSTempEffect {
 public:

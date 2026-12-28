@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141cc0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -45,11 +46,6 @@ union __declspec(align(16)) NiPoint4
 {
     __m128 v;
     float m_pt[4];
-};
-
-struct __declspec(align(16)) NiMatrix3
-{
-    NiPoint4 m_pEntry[3];
 };
 
 enum BSMBCullResult  // src: PDB 1.10.155

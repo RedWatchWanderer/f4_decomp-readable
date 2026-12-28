@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f30000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "NiObject.h"
@@ -112,12 +113,6 @@ struct NiPoint3
 };
 
 extern const NiPoint3 DAT_145c08da0;   // a zero vector (name reasoned; unbound in the symbol map)
-
-class NiMatrix3
-{
-public:
-    float m_pEntry[3][4];   // three rows of four floats
-};
 
 class NiTransform
 {

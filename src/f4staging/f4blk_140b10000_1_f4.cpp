@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140b10000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
@@ -1104,11 +1105,6 @@ public:
 struct NiPoint2 {
     float x;
     float y;
-};
-
-// A 3x3 rotation.  src: PC_PDB_2019 NiMatrix3
-struct NiMatrix3 {
-    NiPoint3 entry[3];
 };
 
 // A rotation quaternion.  src: PC_PDB_2019 NiQuaternion

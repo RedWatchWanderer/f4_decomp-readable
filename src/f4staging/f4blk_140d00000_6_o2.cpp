@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d00000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <stdint.h>
 #include <string.h>
 
@@ -1022,16 +1023,6 @@ void BGSLoadGameBuffer::LoadDataHalf(float* apData, unsigned int auiSize)
 
 // @f4 0x140d06f80
 namespace f4m_140d06f80 {
-class NiPoint4 {
-public:
-    float x, y, z, w;
-};
-
-class NiMatrix3 {
-public:
-    NiPoint4 m_pEntry[3];
-};
-
 class NiQuaternion {
 public:
     float x;

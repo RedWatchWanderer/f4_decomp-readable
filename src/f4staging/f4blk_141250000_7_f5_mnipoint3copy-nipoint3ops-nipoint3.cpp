@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSTEventSink.h"
@@ -32,26 +33,6 @@ public:
 
     float x;
     float y;
-};
-
-class NiPoint4 {
-public:
-    union {
-        struct {
-            float x;
-            float y;
-            float z;
-            float w;
-        };
-        __m128 m_kQuad;
-    };
-};
-
-class NiMatrix3 {
-public:
-    void FromEulerAnglesXYZ(float fXAngle, float fYAngle, float fZAngle);
-
-    NiPoint4 m_pEntry[3];
 };
 
 // src: reasoned (NiMatrix3::IDENTITY, not bound by name in the symbol map)

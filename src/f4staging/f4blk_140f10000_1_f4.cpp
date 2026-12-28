@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f10000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiObject.h"
@@ -688,11 +689,6 @@ public:
     bool bRaceSwitchPending : 1;
     char cSoundCallBackSet;
     bool bTrespassing;
-};
-
-// src: PC_PDB_2019 NiMatrix3
-struct NiMatrix3 {
-    float entry[3][4];
 };
 
 // src: PC_PDB_2019 NiTransform

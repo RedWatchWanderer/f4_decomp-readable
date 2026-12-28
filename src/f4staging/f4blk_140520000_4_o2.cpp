@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140520000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 
 
 // @f4 0x1405245b0
@@ -88,21 +89,6 @@ public:
     float x;
     float y;
     float z;
-};
-
-// One row of a rotation matrix (padded to 16 bytes).
-struct Unknown140524850MatrixRow {
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-// src: PC_PDB_2019 NiMatrix3
-struct NiMatrix3 {
-    Unknown140524850MatrixRow entry0;
-    Unknown140524850MatrixRow entry1;
-    Unknown140524850MatrixRow entry2;
 };
 
 // src: PC_PDB_2019 NiTransform

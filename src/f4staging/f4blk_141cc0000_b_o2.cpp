@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141cc0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -27,19 +28,6 @@ const NiRTTI* BSOcclusionPlane::GetRTTI() const
 
 // @f4 0x141ccb010
 namespace f4m_141ccb010 {
-struct NiPoint4
-{
-    struct
-    {
-        float x, y, z, w;
-    } v;
-};
-
-struct NiMatrix3
-{
-    NiPoint4 m_pEntry[3];
-};
-
 // NiMatrix3::GetRow  // src: PDB 1.10.155
 void FUN_141ccb010(NiMatrix3* pThis, unsigned int uiRow, float* pRow)
 {

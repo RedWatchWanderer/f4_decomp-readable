@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include <math.h>
 
@@ -9,11 +10,6 @@
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace f4m_141cff370 {
 #define NIPOINT3_SPECIAL_MEMBERS
-
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiQuaternion {
 public:

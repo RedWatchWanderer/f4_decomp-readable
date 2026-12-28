@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140510000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
@@ -355,27 +356,6 @@ public:
         w = fW;
     }
     float x, y, z, w;  // src: reasoned (NiPoint3's x, y, z plus w)
-};
-
-class NiMatrix3
-{
-public:
-    NiMatrix3() {}
-    NiMatrix3(const NiMatrix3& arMat)
-    {
-        _mm_store_ps(&m_pEntry[0].x, _mm_load_ps(&arMat.m_pEntry[0].x));
-        _mm_store_ps(&m_pEntry[1].x, _mm_load_ps(&arMat.m_pEntry[1].x));
-        _mm_store_ps(&m_pEntry[2].x, _mm_load_ps(&arMat.m_pEntry[2].x));
-    }
-    NiMatrix3& operator=(const NiMatrix3& arMat)
-    {
-        for (int i = 0; i < 3; ++i)
-            m_pEntry[i] = arMat.m_pEntry[i];
-        return *this;
-    }
-
-    NiPoint4 m_pEntry[3];  // src: reasoned (Gamebryo NiMatrix3 rows)
-
 };
 
 class NiTransform

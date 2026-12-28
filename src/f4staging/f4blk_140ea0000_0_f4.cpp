@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ea0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "Setting.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -939,7 +940,6 @@ public:
     unsigned int FadeNodeDepth;
 };
 
-struct NiMatrix3 { NiPoint3A entry[3]; };
 struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 
 // Layout not modelled before +0x30.

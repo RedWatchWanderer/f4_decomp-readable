@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403f0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -1166,18 +1167,6 @@ public:
     NiPointer<NiTimeController> m_spControllers;
     NiExtraDataContainer* pExtra;
     NiTimeController* GetControllers() const { return m_spControllers; }   // src: reasoned (reads m_spControllers, disasm 0x1403f59c0)
-};
-
-class NiPoint4
-{
-public:
-    float m_pt[4];
-};
-
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
 };
 
 class NiTransform
