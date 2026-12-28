@@ -132,6 +132,11 @@ DisplayObject* DisplayList::GetDisplayObjectByName(const ASString& name, bool ca
 }   // namespace ns_Scaleform_GFx_DisplayList_GetDisplayObjectByName
 
 // @f4 0x1422065a0
+#ifdef __clang__
+namespace ns_Scaleform_Render_TreeContainer_GetAt {
+    void* Scaleform_Render_TreeContainer_GetAt(void*, unsigned __int64);
+}
+#endif
 namespace ns_Scaleform_GFx_DisplayList_InsertIntoRenderTree {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayList.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -644,7 +649,14 @@ public:
     void        Remove(UPInt index, UPInt count);
     TreeNode* GetAt(UPInt index) const
     {
+#ifdef __clang__
+        // The reduced Entry and SnapshotPage above omit the page metadata.
+        // Use the same out-of-line lookup as the original call at 0x142206732.
+        return static_cast<TreeNode*>(ns_Scaleform_Render_TreeContainer_GetAt::
+            Scaleform_Render_TreeContainer_GetAt(const_cast<TreeContainer*>(this), index));
+#else
         return GetReadOnlyData()->Children.GetAt(index);
+#endif
     }
 };
 }}

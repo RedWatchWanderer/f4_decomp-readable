@@ -10157,7 +10157,11 @@ public:
   virtual const void *GetRTTI() const;
   virtual void *IsFadeNode();
   virtual NiNode *IsNode();
+#if defined(__clang__) && defined(_WIN32)
+  char objectData[0x28 - 16];
+#else
   char objectData[0x28 - 8];
+#endif
   NiNode *m_pkParent;
   NiTransform m_kLocal;
   void SetLocalTransform(const NiTransform &transform) {
@@ -10188,6 +10192,11 @@ class NiNode : public NiAVObject {
 public:
   NiTObjectArray<NiPointer<NiAVObject>> m_children;
   NiAVObject *GetAt(unsigned i) const {
+#if defined(__clang__) && defined(_WIN32)
+    static_assert(__builtin_offsetof(NiAVObject, m_kLocal) == 0x30, "local transform");
+    static_assert(__builtin_offsetof(NiNode, m_children.m_pBase) == 0x128, "children");
+    static_assert(__builtin_offsetof(NiNode, m_children.m_usSize) == 0x132, "child count");
+#endif
     return m_children.m_usSize > i ? m_children.m_pBase[i].m_pObject : 0;
   }
 };
@@ -24067,18 +24076,32 @@ void PlayerCharacter_UpdatePipboyRadNeedle(GameObject* object)
 // @f4 0x140eb99b0
 namespace ns_PlayerCharacter_QHoloTapeScene {
 struct PlayerCharacter_QHoloTapeScene_Object;
+#ifdef __clang__
+void* BGSNote_GetNoteScene(PlayerCharacter_QHoloTapeScene_Object* object)
+    __asm__("?BGSNote_GetNoteScene@ns_PlayerCharacter_QHoloTapeScene@@YAIPEAUPlayerCharacter_QHoloTapeScene_Object@1@@Z");
+#else
 uint32_t BGSNote_GetNoteScene(PlayerCharacter_QHoloTapeScene_Object* object);
+#endif
 
 // Reasoned: BGSNote_GetNoteScene of the object at 0xa40, or 0.
 struct PlayerCharacter_QHoloTapeScene_Owner
 {
+#ifdef __clang__
+    void* PlayerCharacter_QHoloTapeScene() const
+    __asm__("?PlayerCharacter_QHoloTapeScene@PlayerCharacter_QHoloTapeScene_Owner@ns_PlayerCharacter_QHoloTapeScene@@QEBAIXZ");
+#else
     uint32_t PlayerCharacter_QHoloTapeScene() const;
+#endif
 
     uint8_t               unk000[0xa40];
     PlayerCharacter_QHoloTapeScene_Object* object; // 0xa40
 };
 
+#ifdef __clang__
+void* PlayerCharacter_QHoloTapeScene_Owner::PlayerCharacter_QHoloTapeScene() const
+#else
 uint32_t PlayerCharacter_QHoloTapeScene_Owner::PlayerCharacter_QHoloTapeScene() const
+#endif
 {
     return object ? BGSNote_GetNoteScene(object) : 0;
 }
@@ -25679,7 +25702,12 @@ public:
     virtual void unknown620();
     virtual void unknown628();
 
+#if defined(__clang__) && defined(_WIN32)
+    // Clang rounds the vfptr prefix up to 16 bytes for this aligned class.
+    uint8_t referencePadding[0xB0];
+#else
     uint8_t unknown008[0xB8];
+#endif
     OBJ_REFR data;  // C0
     uint8_t unknown0F0[0x20];
 };
@@ -25786,6 +25814,10 @@ public:
 // of the first-person body, at the height of that node over the player's location; otherwise as for any actor.
 NiPoint3 PlayerCharacter::CalculateLOSLocation(ACTOR_LOS_LOCATION aeLocation) const
 {
+#if defined(__clang__) && defined(_WIN32)
+    static_assert(__builtin_offsetof(TESObjectREFR, data) == 0xc0, "reference data");
+    static_assert(__builtin_offsetof(PlayerCharacter, p1stPersonEye) == 0xb88, "eye node");
+#endif
     NiPoint3 location = NiPoint3_ZERO;
     switch (aeLocation)
     {

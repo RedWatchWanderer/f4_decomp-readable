@@ -11952,7 +11952,9 @@ public:
     mutable BSReadWriteLock extraLock;
 };
 
-class TESObjectREFR {
+// An 8-byte primary base keeps the aligned transform at its original offset.
+struct ReferenceBase { virtual BGSLocation* GetEditorLocation() const; };
+class TESObjectREFR : public ReferenceBase {
 public:
     virtual BGSLocation* GetEditorLocation() const;
 

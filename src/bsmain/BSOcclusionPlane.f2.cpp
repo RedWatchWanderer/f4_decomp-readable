@@ -24,8 +24,11 @@ class BSOcclusionShape {
 public:
   virtual ~BSOcclusionShape() throw();
   static bool TestQuadVisible(const NiFrustumPlanes &aViewPlanes, NiPoint3 *apQuadPoints, bool *apEdgeDisabled) throw();
+#if !defined(__clang__) || !defined(_WIN32)
+  // The unused count and padding occupy Clang's aligned vfptr prefix.
   unsigned int m_uiRefCount;
   unsigned int pad_000c;
+#endif
   NiPoint3 kCenter;
   float kCenterW;
   NiMatrix3 kRotation;
@@ -47,6 +50,12 @@ public:
 
 // src: PC_PDB_2019 0x141cca4e0
 bool BSOcclusionPlane::WithinFrustum(const NiFrustumPlanes &aPlanes, bool abViewHitPlane, const NiPoint3 &akViewIntersection) throw() {
+#if defined(__clang__) && defined(_WIN32)
+  static_assert(__builtin_offsetof(BSOcclusionPlane, kCenter) == 0x10, "center");
+  static_assert(__builtin_offsetof(BSOcclusionPlane, kHalfExtents) == 0x60, "extents");
+  static_assert(__builtin_offsetof(BSOcclusionPlane, kCachedVertices) == 0xd8, "vertices");
+  static_assert(__builtin_offsetof(BSOcclusionPlane, bDisabledPlanes) == 0x108, "planes");
+#endif
   UpdateVertices();
   NiPoint3 kpoints[4];
   memcpy_s(kpoints, sizeof(kpoints), kCachedVertices, sizeof(kpoints));

@@ -4022,7 +4022,9 @@ struct TextMeshLayer
     unsigned                Start;
     unsigned                Count;
 };
-class TextMeshProvider : public ListNode<TextMeshProvider>, public MeshProvider
+// Keep the list at +8 and the glyph cache at +0x18 despite the aligned clip box.
+struct TextMeshBase : MeshProvider { virtual ~TextMeshBase(); };
+class TextMeshProvider : public ListNode<TextMeshProvider>, public TextMeshBase
 {
 public:
     enum BatchFlags

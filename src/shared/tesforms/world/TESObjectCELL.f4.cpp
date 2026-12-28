@@ -10511,7 +10511,7 @@ void TESObjectCELL::MoveExteriorWorld(NiPoint3 const & arCenter)
     MemoryContextScope ctx0(0x33);
     v3 = BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
     if ((uint8_t *)*v3 != (uint8_t *)0x0) {
-        struct { float f0; float f1; float f2; float f3; } m_s18;
+        struct __declspec(align(16)) { float f0; float f1; float f2; float f3; } m_s18;
         m_s18.f0 = fBS2HkScaleSC_TESObjectCELL * *(float *)a1;
         m_s18.f1 = fBS2HkScaleSC_TESObjectCELL * *(float *)(a1 + 4);
         m_s18.f2 = fBS2HkScaleSC_TESObjectCELL * *(float *)(a1 + 8);

@@ -577,17 +577,33 @@ bool NiObjectNET::AddExtraData(NiExtraData* pkExtra)
 // @f4 0x141b97a10
 namespace ns_NiObjectNET_GetExtraData {
 int BSFixedString_QLength(const char* s);
+#ifdef __clang__
+// BSXFlags::Find consumes the entire pointer, including the high 32 bits.
+void* NiExtraDataContainer_FindExtra(void* target, const char* s)
+    __asm__("?NiExtraDataContainer_FindExtra@ns_NiObjectNET_GetExtraData@@YAHPEAXPEBD@Z");
+#else
 int NiExtraDataContainer_FindExtra(void* target, const char* s);
+#endif
 
 struct Owner_NiObjectNET_GetExtraData
 {
     char pad0[0x20];
     void* target;   // 0x20
 
+#ifdef __clang__
+    void* NiObjectNET_GetExtraData(const char* name)
+        __asm__("?NiObjectNET_GetExtraData@Owner_NiObjectNET_GetExtraData@ns_NiObjectNET_GetExtraData@@QEAAHPEBD@Z");
+#else
     int NiObjectNET_GetExtraData(const char* name);
+#endif
 };
 
-int Owner_NiObjectNET_GetExtraData::NiObjectNET_GetExtraData(const char* name)
+#ifdef __clang__
+void*
+#else
+int
+#endif
+Owner_NiObjectNET_GetExtraData::NiObjectNET_GetExtraData(const char* name)
 {
     if (BSFixedString_QLength(name) && target)
         return NiExtraDataContainer_FindExtra(target, name);

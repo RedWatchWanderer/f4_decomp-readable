@@ -722,7 +722,12 @@ namespace Scaleform
     namespace Render
     {
         // src: PDB 1.10.155 (bases, members, slots, flag accessors, updateCulling)
+#ifdef __clang__
+        struct CacheNodeVptr { virtual ~CacheNodeVptr(); };
+        class TreeCacheNode : public CacheNodeVptr, public ListNode<TreeCacheNode>
+#else
         class TreeCacheNode : public ListNode<TreeCacheNode>
+#endif
         {
         public:
             virtual ~TreeCacheNode();
@@ -929,7 +934,12 @@ public:
     virtual void UpdateMesh(BundleEntry* entry);
 };
 
+#ifdef __clang__
+struct LayerNodeVptr { virtual ~LayerNodeVptr(); };
+class TreeCacheNode : public LayerNodeVptr {
+#else
 class TreeCacheNode {
+#endif
 public:
     virtual ~TreeCacheNode();
     virtual void HandleChanges(unsigned changes);

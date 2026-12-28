@@ -104,7 +104,11 @@ namespace ns_FreeCameraState_GetRotation {
 // src: modding community (NiMatrix3)
 struct NiMatrix3
 {
+#if defined(__clang__) && defined(_WIN32)
+    alignas(16) float entry[3][4];
+#else
     float entry[3][3];
+#endif
 };
 
 void NiMatrix3_FromEulerAnglesZXY(NiMatrix3* matrix, float x, float y, float z); // FromEulerAnglesXYZ

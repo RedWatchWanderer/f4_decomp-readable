@@ -621,18 +621,32 @@ bool ValueModifierEffect_GetAllowMultipleCastingSourceStacking(const AbsorbEffec
 // @f4 0x140c8ac50
 namespace ns_ValueModifierEffect_GetTarget {
 struct ValueModifierEffect_GetTarget_Object;
+#ifdef __clang__
+void* MagicTarget_GetTargetAsActor(ValueModifierEffect_GetTarget_Object* object)
+    __asm__("?MagicTarget_GetTargetAsActor@ns_ValueModifierEffect_GetTarget@@YAIPEAUValueModifierEffect_GetTarget_Object@1@@Z");
+#else
 uint32_t MagicTarget_GetTargetAsActor(ValueModifierEffect_GetTarget_Object* object);
+#endif
 
 // Reasoned: MagicTarget_GetTargetAsActor of the object at 0x58, or 0.
 struct ValueModifierEffect_GetTarget_Owner
 {
+#ifdef __clang__
+    void* ValueModifierEffect_GetTarget() const
+    __asm__("?ValueModifierEffect_GetTarget@ValueModifierEffect_GetTarget_Owner@ns_ValueModifierEffect_GetTarget@@QEBAIXZ");
+#else
     uint32_t ValueModifierEffect_GetTarget() const;
+#endif
 
     uint8_t               unk00[0x58];
     ValueModifierEffect_GetTarget_Object* object; // 0x58
 };
 
+#ifdef __clang__
+void* ValueModifierEffect_GetTarget_Owner::ValueModifierEffect_GetTarget() const
+#else
 uint32_t ValueModifierEffect_GetTarget_Owner::ValueModifierEffect_GetTarget() const
+#endif
 {
     return object ? MagicTarget_GetTargetAsActor(object) : 0;
 }

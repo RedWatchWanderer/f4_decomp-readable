@@ -751,7 +751,9 @@ class bhkCharacterController
                                              bool abAbove, unsigned int auiShapeKey);
 
   public:
+#if !defined(__clang__) || !defined(_WIN32)
     hkUint64 unk008;
+#endif
     hkUint64 unk010;
     hkUint64 unk018;
     hkUint64 unk020;
@@ -886,6 +888,12 @@ extern const float real_3eaaaaab; // the share of the step height a contact may 
 // src: PC_PDB_2019 0x141d9ce30
 bool bhkCharacterController::IsStep(hknpCharacterProxy::Contact const &arResult)
 {
+#if defined(__clang__) && defined(_WIN32)
+    static_assert(__builtin_offsetof(bhkCharacterController, Context) == 0x2a0, "context");
+    static_assert(__builtin_offsetof(bhkCharacterController, iFlags) == 0x300, "flags");
+    static_assert(__builtin_offsetof(bhkCharacterController, fStepHeight) == 0x424, "step");
+    static_assert(__builtin_offsetof(bhkCharacterController, fCastDepthC) == 0x430, "depth");
+#endif
     const hknpBSWorld *pWorld = GetWorldImpl()->spWorldNP;
     const hknpBody *pCharBody = GetBodyImpl();
     const hknpBody &body = const_cast<hknpBSWorld *>(pWorld)->getBody(arResult.m_bodyB);

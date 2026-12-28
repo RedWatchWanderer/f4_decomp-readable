@@ -640,8 +640,13 @@ class IOManagerThread;
 class IOSystemTask;
 typedef CRITICAL_SECTION BSCriticalSection;
 
+#ifdef __clang__
+struct IOManagerVptr { virtual ~IOManagerVptr(); };
+class IOManager : public IOManagerVptr, public BSTEventSource<enum BSTaskManagerWaitAction>
+#else
 class IOManager
     : public BSTEventSource<enum BSTaskManagerWaitAction>
+#endif
     , public BSTEventSource<BSTaskManagerTaskCycleComleteEvent>
 {
 public:
@@ -766,6 +771,9 @@ extern float BSPrecisionTimer_fFrequencyMS;
 // src: PC_PDB_2019 0x141ca37d0
 bool IOManager::UpdateQueue()
 {
+#ifdef __clang__
+    static_assert(offsetof(IOManager, pUpdateSecondaryQueueCallback) == 0x13f8, "queue callback offset");
+#endif
     AutoMemContext memContext(MC_FILE_DBOVERHEAD, false, __FILE__, __LINE__);
     bool bResult = true;
     if (_InterlockedCompareExchange(&bupdating, 1, 0) == 0)
@@ -1049,8 +1057,13 @@ public:
 typedef CRITICAL_SECTION BSCriticalSection;
 
 // src: PC_PDB_2019 (class IOManager, size 5248)
+#ifdef __clang__
+struct IOManagerVptr { virtual ~IOManagerVptr(); };
+class IOManager : public IOManagerVptr, public BSTEventSource<BSTaskManagerWaitAction>
+#else
 class IOManager
     : public BSTEventSource<BSTaskManagerWaitAction>
+#endif
     , public BSTEventSource<BSTaskManagerTaskCycleComleteEvent>
 {
 public:

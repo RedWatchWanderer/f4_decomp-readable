@@ -212,7 +212,11 @@ struct CameraQuaternion {
 
 // src: modding community (NiMatrix3: three rows of three floats)
 struct CameraMatrix3 {
+#if defined(__clang__) && defined(_WIN32)
+    alignas(16) float entry[3][4];
+#else
     float entry[3][3];
+#endif
 };
 
 extern CameraQuaternion NiQuaternion_IDENTITY;  // the identity rotation
@@ -223,7 +227,11 @@ void NiQuaternion_FromRotation(CameraQuaternion* rotation, const CameraMatrix3* 
 // src: reasoned layout from this function: the first-person node (its rotation at +0x70)
 struct FirstPersonNode {
     uint8_t unk00[0x70];
+#if defined(__clang__) && defined(_WIN32)
+    uint8_t rotation[0x30];
+#else
     uint8_t rotation[0x24];   // 70
+#endif
 };
 
 // src: RTTI (.?AVFirstPersonState@@, a TESCameraState); fields from this function

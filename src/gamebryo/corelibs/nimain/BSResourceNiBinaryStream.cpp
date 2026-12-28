@@ -340,7 +340,14 @@ public:
     virtual void v2();
     virtual void v3();
     virtual void v4();
+#ifdef __clang__
+    // The virtual caller consumes the byte count in RAX. Keep the unit's
+    // original decorated name, which encodes the reconstructed void return.
+    virtual uint64_t BSResourceNiBinaryStream_DoRead(void* buffer, uint64_t size)
+        __asm__("?BSResourceNiBinaryStream_DoRead@LocalBSResourceNiBinaryStream@ns_BSResourceNiBinaryStream_DoRead@@UEAAXPEAX_K@Z");
+#else
     virtual void BSResourceNiBinaryStream_DoRead(void* buffer, uint64_t size);
+#endif
 
     char pad08[8];
     Source* source;   // 0x10
@@ -349,7 +356,12 @@ public:
     uint32_t status;            // 0x28
 };
 
-void LocalBSResourceNiBinaryStream::BSResourceNiBinaryStream_DoRead(void* buffer, uint64_t size)
+#ifdef __clang__
+uint64_t
+#else
+void
+#endif
+LocalBSResourceNiBinaryStream::BSResourceNiBinaryStream_DoRead(void* buffer, uint64_t size)
 {
     uint64_t bytesRead = 0;
     if (stream)
@@ -367,6 +379,9 @@ void LocalBSResourceNiBinaryStream::BSResourceNiBinaryStream_DoRead(void* buffer
         position += bytesRead;
         status = result;
     }
+#ifdef __clang__
+    return bytesRead;
+#endif
 }
 }   // namespace ns_BSResourceNiBinaryStream_DoRead
 

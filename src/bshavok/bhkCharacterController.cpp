@@ -1356,6 +1356,10 @@ public:
 // Sets the character velocity, converting to Havok units.
 void CharacterProxy::bhkCharacterController_SetPosition_NiPoint3(const NiPoint3& velocity) {
     float scale = fBS2HkScaleSC_bhkCharacterController;
+#ifdef __clang__
+    // The virtual implementation reads all four floats with an aligned ADDPS.
+    alignas(16)
+#endif
     hkVector4 scaled(scale * velocity.x, scale * velocity.y, scale * velocity.z, 0.0f);
     bool activate = true;
     SetLinearVelocity(scaled, activate, activate);

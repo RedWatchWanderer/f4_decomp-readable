@@ -258,9 +258,9 @@ void MovementAgentActorState::UpdateSmallDelta(const MovementPlannerUpdateDataSm
     {
         if (CurrentFaceTarget.HasFaceTarget())
         {
-            NiPoint3A targetAngle;
+            __declspec(align(16)) NiPoint3A targetAngle;
             CurrentFaceTarget.ComputeTargetAngle(*pMovementState, targetAngle);
-            NiPoint3A outputAngle = NiPoint3::ZERO;
+            __declspec(align(16)) NiPoint3A outputAngle = NiPoint3::ZERO;
             ComputeOutputAngle(targetAngle, outputAngle);
             float fWeight = 1.0f;
             if (CanIgnoreFaceTarget())

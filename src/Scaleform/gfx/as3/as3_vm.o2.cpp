@@ -12250,7 +12250,12 @@ void Scaleform_GFx_AS3_Tracer_dtor(uint8_t *self)
         **(int64_t **)(v4 + 8) = *(int64_t *)v4;
         *(int64_t *)v4 = -1;
         *(int64_t *)(v4 + 8) = -1;
+#ifdef __clang__
+        // The original loop keeps the unlinked node in RDX for MemoryHeap::Free.
+        (*(vfunc_t *)(*(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60)))(Scaleform_Memory_pGlobalHeap, v4);
+#else
         (*(vfunc_t *)(*(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60)))(Scaleform_Memory_pGlobalHeap);
+#endif
         v4 = v2;
     }
     *(uint8_t **)v1 = v1;
@@ -13787,7 +13792,11 @@ extern "C" Obj* Scaleform_HashNode_operator_assign_ulong_AS3_All(Obj* self, Obj*
 
 // @f4 0x14206fd30
 namespace ns_Scaleform_HashNode_operator_assign_ulong_GFx_AS3_SPtr_InstanceTraits_Function_FixedSizeHash_NodeRef {
+#ifdef __clang__
+extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* self);
+#else
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
+#endif
 
 void Scaleform_HashNode_operator_assign_ulong_GFx_AS3_SPtr_InstanceTraits_Function_FixedSizeHash_NodeRef(uint32_t *argument1,uint64_t *argument2)
 
@@ -13833,7 +13842,11 @@ void Scaleform_HashNode_operator_assign_ulong_GFx_AS3_SPtr_InstanceTraits_Functi
 
         *(uint32_t *)(value3 + 0x20) = *(uint32_t *)(value3 + 0x20) - 1;
 
+#ifdef __clang__
+        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(reinterpret_cast<void*>(value3));
+#else
         Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
+#endif
 
       }
 
@@ -14524,7 +14537,11 @@ extern "C" Obj* Scaleform_HashNode_operator_assign_GFx_AS3_Abc_AS3_All(Obj* self
 
 // @f4 0x1420703a0
 namespace ns_Scaleform_HashNode_operator_assign_GFx_AS3_Abc_AS3_All_2 {
+#ifdef __clang__
+extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* self);
+#else
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
+#endif
 
 void Scaleform_HashNode_operator_assign_GFx_AS3_Abc_AS3_All_2(uint32_t *argument1,uint64_t *argument2)
 
@@ -14570,7 +14587,12 @@ void Scaleform_HashNode_operator_assign_GFx_AS3_Abc_AS3_All_2(uint32_t *argument
 
         *(uint32_t *)(value3 + 0x20) = *(uint32_t *)(value3 + 0x20) - 1;
 
+#ifdef __clang__
+        // Pass the old traits object, not the address of the hash slot.
+        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(reinterpret_cast<void*>(value3));
+#else
         Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
+#endif
 
       }
 

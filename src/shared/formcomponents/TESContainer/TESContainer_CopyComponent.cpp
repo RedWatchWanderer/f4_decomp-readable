@@ -12,14 +12,21 @@ void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool a
 void ContainerObject_Copy(void* item, void* sourceItem);
 extern "C" void* RTDynamicCast(void* object, long unused, void* fromType, void* toType, long flags);
 
-inline void* operator new[](size_t size, void* heap)
+#ifdef __clang__
+// Clang treats (size_t, void*) as standard placement new and writes
+// directly into the manager. Use a distinct allocator argument type.
+typedef uint64_t* HeapArg;
+#else
+typedef void* HeapArg;
+#endif
+inline void* operator new[](size_t size, HeapArg heap)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(heap, &MemoryManager_Instance_uiinitFence);
     return MemoryManager_Allocate(heap, size, 0, false);
 }
 
-inline void* operator new(size_t size, void* heap)
+inline void* operator new(size_t size, HeapArg heap)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(heap, &MemoryManager_Instance_uiinitFence);
@@ -59,12 +66,12 @@ void TESContainer_CopyComponent(LocalOutput* output, void* source)
     if (count == 0)
         return;
 
-    void** items = new ((void*)&MemoryManager_Instance_cbuffer) void*[count];
+    void** items = new (&MemoryManager_Instance_cbuffer) void*[count];
 
     uint32_t destIndex = count - 1;
     for (uint32_t i = 0; i < count; ++i)
     {
-        LocalItem* raw = new ((void*)&MemoryManager_Instance_cbuffer) LocalItem;
+        LocalItem* raw = new (&MemoryManager_Instance_cbuffer) LocalItem;
         LocalItem* item;
         if (raw != 0)
         {

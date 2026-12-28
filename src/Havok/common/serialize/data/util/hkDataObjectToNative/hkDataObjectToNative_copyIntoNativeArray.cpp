@@ -338,6 +338,8 @@ void hkDataObjectToNative::CopyInfoOut::addAlloc(void* address, int size)
 	allocs.expandOne().set(address, size);
 }
 
+// Use the complete class check and member copy from their own units on Windows.
+#if !defined(__clang__) || !defined(_WIN32)
 // Q14: stand-in body (the declared data-object type attribute check is left out)
 const hkClass* hkDataObjectToNative::getMemberClassAndCheck(const hkClassMember& member, const hkDataObject& obj)
 {
@@ -381,6 +383,7 @@ hkResult hkDataObjectToNative::fillNativeMembers(void* dst, const hkDataObject& 
 	return HK_SUCCESS;
 }
 
+#endif
 // src: PC_PDB_2019 0x1419398b0
 hkResult hkDataObjectToNative::copyIntoNativeArray(void* address, const hkClassMember& member, const hkDataArray& srcArray, CopyInfoOut& copyInfoOut)
 {

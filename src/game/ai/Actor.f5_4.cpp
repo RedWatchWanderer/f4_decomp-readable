@@ -433,7 +433,10 @@ public:
 
     float GetRelevantWaterHeight() const;
 
+#ifndef __clang__
+    // Clang reserves the whole first 16-byte slot for the vfptr.
     uint64_t unk008;
+#endif
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
@@ -1024,6 +1027,13 @@ namespace NavMeshMovement
 // src: PC_PDB_2019 0x140dc85a0
 MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const NiPoint3& arDeltaMove, SIT_SLEEP_STATE aeSitState)
 {
+#ifdef __clang__
+    static_assert(__builtin_offsetof(TESObjectREFR, pParentCell) == 0xb8, "cell");
+    static_assert(__builtin_offsetof(TESObjectREFR, data) == 0xc0, "reference data");
+    static_assert(__builtin_offsetof(Actor, pCurrentProcess) == 0x300, "AI process");
+    static_assert(__builtin_offsetof(Actor, spMovementController) == 0x318, "movement");
+    static_assert(__builtin_offsetof(bhkCharacterController, uiFlags) == 0x300, "flags");
+#endif
     MOVE_RESULTS eResult = MOVE_RESULT_NOT_MOVED;
     bhkCharacterController* pController = arActor.pCurrentProcess ? arActor.pCurrentProcess->GetCharController() : 0;
     NiAVObject* p3D = arActor.Get3D();

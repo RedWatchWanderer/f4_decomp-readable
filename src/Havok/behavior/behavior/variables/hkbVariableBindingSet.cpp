@@ -414,14 +414,21 @@ struct hkbVariableBindingSet
 extern "C"
 {
 extern const char str_hkb_RoleAttribute[]; // "hkb.RoleAttribute"
-void* hkbUtils_findMemberByPath(hkbBindable* bindable, const char* path, unsigned char* type, const hkClass** memberClass, const hkClassMember** classMember, hkArrayChar** arrayPtr);
+// findMemberByPath writes a full hkClassMember::Type enum. Only the
+// destination in Binding is packed into one byte.
+#if defined(__clang__) && defined(_WIN32)
+typedef int MemberTypeOut;
+#else
+typedef unsigned char MemberTypeOut;
+#endif
+void* hkbUtils_findMemberByPath(hkbBindable* bindable, const char* path, MemberTypeOut* type, const hkClass** memberClass, const hkClassMember** classMember, hkArrayChar** arrayPtr);
 const hkVariant* hkClassMember_getAttribute(const hkClassMember* member, const char* attributeName);
 }
 
 void hkbVariableBindingSet::initMemberOffsetsInternal(Binding& binding, hkbBindable* bindable)
 {
     const char* memberPath = binding.m_memberPath;
-    unsigned char type;
+    MemberTypeOut type;
     const hkClassMember* classMember = nullptr;
     hkArrayChar* arrayPtr = nullptr;
 

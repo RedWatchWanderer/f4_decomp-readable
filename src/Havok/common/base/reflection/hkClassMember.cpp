@@ -248,6 +248,16 @@ struct Holder
     void* target;
 };
 
+#ifdef __clang__
+const void* hkCustomAttributes_getAttribute(void*, const char*)
+    __asm__("?hkCustomAttributes_getAttribute@ns_hkClassMember_getAttribute@@YAHPEAX@Z");
+const void* hkClassMember_getAttribute(Holder*, const char*)
+    __asm__("?hkClassMember_getAttribute@ns_hkClassMember_getAttribute@@YAHPEAUHolder@1@@Z");
+const void* hkClassMember_getAttribute(Holder* holder, const char* name)
+{
+    return holder->target ? hkCustomAttributes_getAttribute(holder->target, name) : nullptr;
+}
+#else
 int hkCustomAttributes_getAttribute(void* target);
 
 int hkClassMember_getAttribute(Holder* holder)
@@ -257,6 +267,7 @@ int hkClassMember_getAttribute(Holder* holder)
         return hkCustomAttributes_getAttribute(target);
     return 0;
 }
+#endif
 }   // namespace ns_hkClassMember_getAttribute
 
 // @f4 0x1417c5180

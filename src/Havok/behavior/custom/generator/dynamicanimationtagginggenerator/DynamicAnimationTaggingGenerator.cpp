@@ -127,7 +127,14 @@ struct Obj {
     void* m_value;
 };
 
+#ifdef __clang__
+// GraphTraverser::Next reads the full child count in EAX.
+int DynamicAnimationTaggingGenerator_getMaxNumChildren(Obj* self)
+    __asm__("?DynamicAnimationTaggingGenerator_getMaxNumChildren@ns_DynamicAnimationTaggingGenerator_getMaxNumChildren@@YA_NPEAUObj@1@@Z");
+int DynamicAnimationTaggingGenerator_getMaxNumChildren(Obj* self) { return self->m_value != 0; }
+#else
 bool DynamicAnimationTaggingGenerator_getMaxNumChildren(Obj* self) { return self->m_value != 0; }
+#endif
 }   // namespace ns_DynamicAnimationTaggingGenerator_getMaxNumChildren
 
 // @f4 0x141f771d0

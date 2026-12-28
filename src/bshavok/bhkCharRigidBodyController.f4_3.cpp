@@ -175,7 +175,12 @@ public:
 
     bool CalculatePitchAndRoll();
 
+#if defined(__clang__) && defined(_WIN32)
+    // Clang starts the first field at 0x10 in this SIMD-aligned class.
+    hkUint8 m_unk10[0x20];
+#else
     hkUint8 m_unk08[0x28];
+#endif
     BSTEventSource<bhkCharacterMoveFinishEvent> kMoveFinishEventSource;   // 30  src: reasoned
     hkUint8 m_unk88[0x108];
     hkVector4f kVelocityMod;                                             // 190 src: reasoned
@@ -207,6 +212,13 @@ private:
 public:
     bhkCharacterRigidBody CharRigidBody;   // 460
 };
+
+#if defined(__clang__) && defined(_WIN32)
+static_assert(__builtin_offsetof(bhkCharacterController, kMoveFinishEventSource) == 0x30, "movement lock");
+static_assert(__builtin_offsetof(bhkCharacterController, kVelocityMod) == 0x190, "velocity");
+static_assert(__builtin_offsetof(bhkCharacterController, uiFlags) == 0x300, "flags");
+static_assert(__builtin_offsetof(bhkCharRigidBodyController, CharRigidBody) == 0x460, "rigid body");
+#endif
 
 // src: PC_PDB_2019 0x141dca1a0
 void bhkCharRigidBodyController::AfterWholePhysicsUpdate(BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>* apDeferredReleaseColObjs)

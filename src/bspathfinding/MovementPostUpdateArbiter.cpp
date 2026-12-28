@@ -533,10 +533,21 @@ public:
     void ReadPoint(NiPoint3& p) { Read(p.x); Read(p.y); Read(p.z); }
 };
 struct __declspec(align(16)) MovementVector { NiPoint3 value; };
+#ifdef __clang__
+// The interface portion ends at 0x30 before the aligned state.
+struct ArbiterHeader {
+    virtual void LoadGame(BSPathingStreamRead&) = 0;
+    char movementInterfaces[40];
+};
+class MovementPostUpdateArbiter : public ArbiterHeader {
+public:
+    virtual void LoadGame(BSPathingStreamRead&);
+#else
 class MovementPostUpdateArbiter {
 public:
     virtual void LoadGame(BSPathingStreamRead&);
     char movementInterfaces[40];
+#endif
     struct StateData {
         MovementVector delta, angle;
         float time;
@@ -552,6 +563,10 @@ extern const NiPoint3 NiPoint3_ZERO;
 
 // src: PC_PDB_2019 0x1425397e0
 void MovementPostUpdateArbiter::LoadGame(BSPathingStreamRead& arStream) {
+#ifdef __clang__
+    static_assert(__builtin_offsetof(MovementPostUpdateArbiter, State) == 0x30, "state");
+    static_assert(__builtin_offsetof(MovementPostUpdateArbiter, bLastDeltaRequestedStored) == 0x9c, "flag");
+#endif
     arStream.ReadPoint(State.delta.value);
     arStream.Read(State.time);
     arStream.ReadPoint(State.angle.value);

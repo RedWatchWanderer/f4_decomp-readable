@@ -108,7 +108,21 @@ BSBatchRenderer::~BSBatchRenderer() throw() {
     for (unsigned i = 0; i < 23; ++i)
         delete groups[i];
     delete alphaGroup;
+#ifdef __clang__
+    // The game's MSVC 2012 new[] stores a 32-bit count in an 8-byte
+    // cookie. Clang's delete[] also reads the uninitialized high word.
+    if (alphaGroups) {
+        static_assert(sizeof(GeometryGroup) == 0x28, "geometry group stride");
+        char* cookie = reinterpret_cast<char*>(alphaGroups) - 8;
+        unsigned count;
+        __builtin_memcpy(&count, cookie, sizeof(count));
+        while (count)
+            alphaGroups[--count].~GeometryGroup();
+        GeometryGroup::operator delete[](cookie);
+    }
+#else
     delete[] alphaGroups;
+#endif
     for (CommandBufferEntry &entry : pending) {
         if (entry.data)
             FreeRenderMemory(entry.data);

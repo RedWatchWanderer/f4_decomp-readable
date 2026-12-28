@@ -1096,16 +1096,32 @@ int hkClass_getDescribedVersion(const UnknownRecord* record)
 // @f4 0x141500280
 namespace ns_hkClass_getAttribute {
 struct Part;
+#ifdef __clang__
+const void* hkCustomAttributes_getAttribute(Part*, const char*)
+    __asm__("?hkCustomAttributes_getAttribute@ns_hkClass_getAttribute@@YAHPEAUPart@1@@Z");
+#else
 int hkCustomAttributes_getAttribute(Part* part);
+#endif
 
 // An object with an optional part at +0x40.  src: reasoned name
 struct Owner {
     char unknown000[0x40];
     Part* part;
 
+#ifdef __clang__
+    const void* hkClass_getAttribute(const char* name)
+        __asm__("?hkClass_getAttribute@Owner@ns_hkClass_getAttribute@@QEAAHXZ");
+#else
     int hkClass_getAttribute();
+#endif
 };
 
+#ifdef __clang__
+const void* Owner::hkClass_getAttribute(const char* name)
+{
+    return part ? hkCustomAttributes_getAttribute(part, name) : nullptr;
+}
+#else
 // Hands the part on when there is one.
 int Owner::hkClass_getAttribute()
 {
@@ -1113,6 +1129,7 @@ int Owner::hkClass_getAttribute()
         return hkCustomAttributes_getAttribute(part);
     return 0;
 }
+#endif
 }   // namespace ns_hkClass_getAttribute
 
 // @f4 0x1415002a0

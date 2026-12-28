@@ -3600,7 +3600,11 @@ struct Lock;
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
+#ifdef __clang__
+    void* __fastcall BSResource_REntryCache_AcquireIfAvailImpl_NiTexture(Lock* self, void* arg);
+#else
     void __fastcall BSResource_REntryCache_AcquireIfAvailImpl_NiTexture(Lock* self, void* arg);
+#endif
 }
 
 struct Lock {
@@ -3628,14 +3632,27 @@ struct Lock {
 
     // Acquires shared read spin lock, invokes helper, and releases lock.
     // src: reasoned name
+#ifdef __clang__
+    void* WithReadLock(void*) __asm__("?WithReadLock@Lock@ns_BSResource_REntryCache_AcquireIfAvail_NiTexture@@QEAAXPEAX@Z");
+#else
     void WithReadLock(void* arg);
+#endif
 };
 
+#ifdef __clang__
+void* Lock::WithReadLock(void* arg) {
+    LockRead();
+    void* entry = BSResource_REntryCache_AcquireIfAvailImpl_NiTexture(this, arg);
+    _InterlockedDecrement(&lock.v);
+    return entry;
+}
+#else
 void Lock::WithReadLock(void* arg) {
     LockRead();
     BSResource_REntryCache_AcquireIfAvailImpl_NiTexture(this, arg);
     _InterlockedDecrement(&lock.v);
 }
+#endif
 }   // namespace ns_BSResource_REntryCache_AcquireIfAvail_NiTexture
 
 // @f4 0x141c9a4f0
@@ -3654,12 +3671,22 @@ struct Key {
 extern "C" {
 extern uint8_t BSResource_REntryCache_deadbeef_NiTexture[];
 Key** BSResource_REntryCache_Search_NiTexture(void* self, const Key* key, void* sentinel);
+#ifdef __clang__
+void* BSResource_Entry_ReplicateIfAvailable_NiTexture(void* node);
+#else
 uint32_t BSResource_Entry_ReplicateIfAvailable_NiTexture(void* node);
+#endif
 }
 
 // Looks up a 12-byte key in a tree against a sentinel and dispatches an action on exact match.
 // src: reasoned name
+#ifdef __clang__
+void* LookupAndApply(void*, const Key*)
+    __asm__("?LookupAndApply@ns_BSResource_REntryCache_AcquireIfAvailImpl_NiTexture@@YAIPEAXPEBUKey@1@@Z");
+void* LookupAndApply(void* self, const Key* key) {
+#else
 uint32_t LookupAndApply(void* self, const Key* key) {
+#endif
     Key** p = BSResource_REntryCache_Search_NiTexture(self, key, BSResource_REntryCache_deadbeef_NiTexture);
     if (p && *p && *p != (Key*)BSResource_REntryCache_deadbeef_NiTexture) {
         if (*key == **p) {
@@ -3680,7 +3707,11 @@ struct Lock;
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
+#ifdef __clang__
+    void* __fastcall BSResource_REntryCache_AcquireIfAvailOrBusyImpl_NiTexture(Lock* self, void* arg);
+#else
     void __fastcall BSResource_REntryCache_AcquireIfAvailOrBusyImpl_NiTexture(Lock* self, void* arg);
+#endif
 }
 
 struct Lock {
@@ -3708,14 +3739,27 @@ struct Lock {
 
     // Acquires shared read spin lock, invokes helper, and releases lock.
     // src: reasoned name
+#ifdef __clang__
+    void* WithReadLock(void*) __asm__("?WithReadLock@Lock@ns_BSResource_REntryCache_AcquireIfAvailOrBusy_NiTexture@@QEAAXPEAX@Z");
+#else
     void WithReadLock(void* arg);
+#endif
 };
 
+#ifdef __clang__
+void* Lock::WithReadLock(void* arg) {
+    LockRead();
+    void* entry = BSResource_REntryCache_AcquireIfAvailOrBusyImpl_NiTexture(this, arg);
+    _InterlockedDecrement(&lock.v);
+    return entry;
+}
+#else
 void Lock::WithReadLock(void* arg) {
     LockRead();
     BSResource_REntryCache_AcquireIfAvailOrBusyImpl_NiTexture(this, arg);
     _InterlockedDecrement(&lock.v);
 }
+#endif
 }   // namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusy_NiTexture
 
 // @f4 0x141c9a620
@@ -3734,12 +3778,22 @@ struct Key {
 extern "C" {
 extern uint8_t BSResource_REntryCache_deadbeef_NiTexture[];
 Key** BSResource_REntryCache_Search_NiTexture(void* self, const Key* key, void* sentinel);
+#ifdef __clang__
+void* BSResource_Entry_ReplicateIfAvailableOrBusy_NiTexture(void* node);
+#else
 uint32_t BSResource_Entry_ReplicateIfAvailableOrBusy_NiTexture(void* node);
+#endif
 }
 
 // Looks up a 12-byte key in a tree against a sentinel and dispatches an action on exact match.
 // src: reasoned name
+#ifdef __clang__
+void* LookupAndApply(void*, const Key*)
+    __asm__("?LookupAndApply@ns_BSResource_REntryCache_AcquireIfAvailOrBusyImpl_NiTexture@@YAIPEAXPEBUKey@1@@Z");
+void* LookupAndApply(void* self, const Key* key) {
+#else
 uint32_t LookupAndApply(void* self, const Key* key) {
+#endif
     Key** p = BSResource_REntryCache_Search_NiTexture(self, key, BSResource_REntryCache_deadbeef_NiTexture);
     if (p && *p && *p != (Key*)BSResource_REntryCache_deadbeef_NiTexture) {
         if (*key == **p) {

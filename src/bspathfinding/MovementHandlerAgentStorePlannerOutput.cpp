@@ -371,11 +371,12 @@ extern "C" void MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle(v
     void** vtable = *reinterpret_cast<void***>(sub);
     typedef void (*VFunc)(MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle_Sub*, void*);
     VFunc func = reinterpret_cast<VFunc>(vtable[4]);
-    uint8_t local[8];
+    // Slot 4 writes all three angles, including the heading at +8.
+    __declspec(align(16)) float local[3];
     func(sub, local);
     out->unk00 = *reinterpret_cast<uint32_t*>(base + 0x10);
     out->unk04 = *reinterpret_cast<uint32_t*>(base + 0x14);
-    out->unk08 = *reinterpret_cast<float*>(base + 0x18) - *reinterpret_cast<float*>(local + 8);
+    out->unk08 = *reinterpret_cast<float*>(base + 0x18) - local[2];
 }
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle
 

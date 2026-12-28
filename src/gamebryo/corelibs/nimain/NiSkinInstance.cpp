@@ -1050,7 +1050,7 @@ void NiSkinInstance_GetBoneToRPHelper(void* owner, BoneNode* node, BoneNode* end
     else
     {
         NiSkinInstance_GetBoneToRPHelper(owner, node->parent, end, out);
-        Matrix44 result;
+        __declspec(align(16)) Matrix44 result;
         Matrix44* r = NiTransform_operator_mul_BGSInteractionUtils(out, &result, &node->localTransform);
         for (int i = 0; i < 3; ++i) {
             uint32_t* src = (uint32_t*)((char*)r + i*16);

@@ -5672,6 +5672,11 @@ public:
     class LoadTaskDataBase : public RefCountBase<LoadTaskDataBase, StatMD_Other_Mem>
     {
     protected:
+#ifdef __clang__
+        // Keep the vptr in the base. A vptr introduced by LoadTaskData
+        // shifts the allocator from 0x10 to 0x18 with Clang.
+        virtual ~LoadTaskDataBase();
+#endif
         DataAllocator        TagMemAllocator;
         class PathAllocator* pPathAllocator;
     };

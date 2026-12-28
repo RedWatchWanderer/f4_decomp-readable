@@ -693,8 +693,9 @@ void BGSDismembermentManager::PostprocessCut(NiPointer<NiNode>& aOutput, Dismemb
 {
     BSTAlignedArray<LimbEntry> limbA(32);
     char limbGeomName[] = "Limb";
-    NiPoint3A stumpCenter(NiPoint3::ZERO);
-    NiPoint3A limbCenter(NiPoint3::ZERO);
+    // Both functors pass these through to aligned SIMD operations.
+    __declspec(align(16)) NiPoint3A stumpCenter(NiPoint3::ZERO);
+    __declspec(align(16)) NiPoint3A limbCenter(NiPoint3::ZERO);
     NiPointer<NiNode> spResult;
     int intersectedSubSegment = -1;
 

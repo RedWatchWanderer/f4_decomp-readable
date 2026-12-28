@@ -7138,7 +7138,12 @@ struct Object3;
 
 struct TextField
 {
+#ifdef __clang__
+    const void* GetStyleSheet() const
+        __asm__("?GetStyleSheet@TextField@ns_Scaleform_GFx_TextField_GetStyleSheet@@QEBAHXZ");
+#else
     int GetStyleSheet() const;
+#endif
     uint8_t pad0[0x6d];
     unsigned char m6d; // +0x6d
 };
@@ -7176,12 +7181,20 @@ struct Object3
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
+#ifdef __clang__
+    virtual const void* vf22();
+#else
     virtual int vf22();
+#endif
 };
 
 
 // src: PC_PDB_2019 0x142294720
+#ifdef __clang__
+const void* TextField::GetStyleSheet() const
+#else
 int TextField::GetStyleSheet() const
+#endif
 {
     if (this->m6d != 0)
     {

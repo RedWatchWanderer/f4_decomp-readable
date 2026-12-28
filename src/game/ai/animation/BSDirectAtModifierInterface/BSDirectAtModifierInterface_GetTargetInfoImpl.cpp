@@ -360,7 +360,7 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
             sptarget.ptr->handleRef.DecRef();
         }
     }
-    NiTransform characterNiTransform;
+    __declspec(align(16)) NiTransform characterNiTransform;
     characterNiTransform.scale = real_3f800000;
     if (actor)
         actor->GetActorTransform(characterNiTransform);

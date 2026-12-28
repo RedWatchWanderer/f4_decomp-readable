@@ -902,7 +902,12 @@ void* SysAllocMapper::allocMem(UPInt pos, UPInt size, UPInt alignment)
         }
     }
 
+#ifdef __clang__
+    // Match the full-width sentinel used to initialize the page index.
+    if (found != ~UPInt(0))
+#else
     if (found != ~UInt32(0))
+#endif
     {
         ptr = getAlignedPtr(seg->Memory + found*PageSize, alignment);
         UPInt head = (ptr - (seg->Memory + found*PageSize)) >> PageShift;

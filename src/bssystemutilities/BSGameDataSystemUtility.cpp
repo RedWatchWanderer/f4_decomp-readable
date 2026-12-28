@@ -349,9 +349,19 @@ int BSGameDataSystemUtility_IsCCFile(__int64 filename)
 namespace ns_BSGameDataSystemUtility_GetCCFile {
 extern unsigned int CCFileNamesA_iSize;
 extern unsigned __int64 CCFileNamesA;
+#ifdef __clang__
+// Both routines return the same 64-bit string pointer. The original tail
+// jump preserved RAX despite the reconstructed 32-bit declarations.
+const char* BSFixedString_QString(unsigned __int64)
+    __asm__("?BSFixedString_QString@ns_BSGameDataSystemUtility_GetCCFile@@YAI_K@Z");
+const char* BSGameDataSystemUtility_GetCCFile(unsigned int)
+    __asm__("?BSGameDataSystemUtility_GetCCFile@ns_BSGameDataSystemUtility_GetCCFile@@YAII@Z");
+const char* BSGameDataSystemUtility_GetCCFile(unsigned int auiArg0)
+#else
 unsigned int BSFixedString_QString(unsigned __int64);
 
 unsigned int BSGameDataSystemUtility_GetCCFile(unsigned int auiArg0)
+#endif
 {
 	if ((unsigned int)auiArg0 < CCFileNamesA_iSize)
 	{

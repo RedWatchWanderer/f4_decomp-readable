@@ -184,10 +184,14 @@ public:
     void SetStaggerDirection(float afMagnitude); // AIProcess::SetStaggerMagnitude
 };
 
-class TESObjectREFR
+struct ReferenceBase
+{
+    virtual void vf000();
+};
+
+class TESObjectREFR : public ReferenceBase
 {
 public:
-    virtual void vf000();
     char pad08[0x40];
     IAnimationGraphManagerHolder kGraphHolder;  // +0x48
     char pad49[0x87];
@@ -202,6 +206,9 @@ public:
     char padE0[0x220];
     AIProcess* pCurrentProcess;                 // +0x300
 };
+
+static_assert(sizeof(TESObjectREFR) == 0xe0, "Hit direction reference layout");
+static_assert(sizeof(Actor) == 0x310, "Actor process at 0x300");
 
 void Actor::SetHitDirection(TESObjectREFR* apSource)
 {

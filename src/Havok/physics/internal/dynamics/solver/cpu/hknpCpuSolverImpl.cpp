@@ -98,6 +98,10 @@ class hknpMotionProperties;
 struct hknpSpaceSplitterData;
 struct hknpSolverStep
 {
+#ifdef __clang__
+    // init writes a SIMD vector at offset 0x10.
+    alignas(16)
+#endif
     char data[48];
 };
 struct hknpSolverInfo

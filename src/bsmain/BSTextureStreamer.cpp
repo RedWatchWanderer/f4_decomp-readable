@@ -8910,7 +8910,11 @@ void BSTArray_DestructItems_Stream(ReferenceArrayOwner* owner, uint32_t firstInd
 // @f4 0x141cb65d0
 namespace ns_BSTextureStreamer_Manager_EscalateHandle {
 extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_TextureEscalateRequest(void* self);
+#ifdef __clang__
+extern "C" void BSResource_RHandleType_operator_assign_TESDataHandler(void* self, void* entry);
+#else
 extern "C" void BSResource_RHandleType_operator_assign_TESDataHandler(void* self);
+#endif
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_TextureEscalateRequest(void* self, void* ptr);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);
 
@@ -8934,7 +8938,12 @@ extern "C" bool BSTextureStreamer_Manager_EscalateHandle(Cls* self, void** param
     if (bl) {
         RefCounted* rc = *reinterpret_cast<RefCounted**>(param);
         _InterlockedIncrement(&rc->refCount);
+#ifdef __clang__
+        // The original keeps the incremented entry in RDX for operator=.
+        BSResource_RHandleType_operator_assign_TESDataHandler(rsi, rc);
+#else
         BSResource_RHandleType_operator_assign_TESDataHandler(rsi);
+#endif
         BSTLocklessQueue_PtrMultiProdCons_Add_TextureEscalateRequest(&self->unk98580, rsi);
         SetEvent(self->unk98da0);
     }

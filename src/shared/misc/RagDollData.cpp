@@ -253,7 +253,12 @@ public:
   virtual const NiNode *IsNode() const;
   virtual void *IsSwitchNode();
   virtual BSFadeNode *IsFadeNode();
+#ifdef __clang__
+  // The implicit vfptr occupies the first aligned slot here.
+  char pad10[0x20];
+#else
   char pad8[0x28];
+#endif
   NiTransform local;
   char pad70[0x108 - 0x70];
   unsigned long long flags;
@@ -275,6 +280,11 @@ class NiNode : public NiAVObject {
 public:
   NiTObjectArray<NiAVObject *> children;
 };
+#ifdef __clang__
+static_assert(__builtin_offsetof(NiAVObject, local) == 0x30, "local");
+static_assert(__builtin_offsetof(NiAVObject, flags) == 0x108, "flags");
+static_assert(__builtin_offsetof(NiNode, children) == 0x120, "children");
+#endif
 
 class CFilter {
   unsigned int iFilter;

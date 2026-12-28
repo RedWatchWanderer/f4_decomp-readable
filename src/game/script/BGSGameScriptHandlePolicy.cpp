@@ -1793,9 +1793,19 @@ struct Result0
 };
 
 Result0* TESForm_GetFormByNumericID(unsigned int);
+#ifdef __clang__
+// HandleIsType consumes the complete alias pointer returned by TESQuest.
+struct BGSBaseAlias;
+BGSBaseAlias* TESQuest_GetAlias_uint(Result0*, unsigned int)
+    __asm__("?TESQuest_GetAlias_uint@ns_GameScript_GetAlias@@YAIPEAUResult0@1@I@Z");
+BGSBaseAlias* GameScript_GetAlias(unsigned short, unsigned int)
+    __asm__("?GameScript_GetAlias@ns_GameScript_GetAlias@@YAIGI@Z");
+BGSBaseAlias* GameScript_GetAlias(unsigned short auiArg0, unsigned int auiArg1)
+#else
 unsigned int TESQuest_GetAlias_uint(Result0*, unsigned int);
 
 unsigned int GameScript_GetAlias(unsigned short auiArg0, unsigned int auiArg1)
+#endif
 {
 	Result0* r0 = TESForm_GetFormByNumericID((unsigned int)auiArg1);
 	Result0* v0 = r0;

@@ -2027,6 +2027,10 @@ namespace Scaleform
 
             if (!pGeomData)
             {
+#ifdef __clang__
+                // Matrix2x4::SetIdentity uses aligned stores at offsets 0x20 and 0x30.
+                alignas(16)
+#endif
                 GeomDataType geomData;
                 UpdateAndGetGeomData(&geomData, true);
             }

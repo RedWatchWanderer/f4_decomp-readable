@@ -1065,7 +1065,13 @@ public:
 };
 class NiAVObject {
 public:
+#ifdef __clang__
+  // A synthetic virtual destructor shifts the aligned transform by 16
+  // bytes under the Clang MS ABI. Only the data layout is used here.
+  void* vptr;
+#else
   virtual ~NiAVObject();
+#endif
   char pad8[0x68];
   NiTransform m_kWorld;
 };
@@ -1096,6 +1102,10 @@ protected:
   void UpdateBoneArray();
 };
 
+#ifdef __clang__
+static_assert(offsetof(NiAVObject, m_kWorld) == 0x70, "world transform offset");
+static_assert(offsetof(BSFlattenedBoneTree, pBoneA) == 0x148, "bone array offset");
+#endif
 // src: PC_PDB_2019 0x141ba2090
 void BSFlattenedBoneTree::UpdateBoneArray() {
   unsigned int uiCount = iBoneCount;

@@ -1308,7 +1308,10 @@ public:
     void* unk40;
     void* unk48;
     void* unk50;
+    // The constructor at 0x141720530 stores its third argument here.
+    hkbAttachmentManager* m_attachmentManager;
 };
+static_assert(sizeof(hkbContext) == 0x60, "Havok activation context");
 
 class hkbBehaviorGraph
 {
@@ -1493,11 +1496,13 @@ class hkbContext {
 public:
     void *contextState[8];
     hkBool m_eventTriggeredTransition;
+    void *nodeIdToInternalState;
     void *physics;
     void *attachments;
     hkbContext(hkbCharacter *, hkbPhysicsInterface *, hkbAttachmentManager *) throw();
     ~hkbContext() throw();
 };
+static_assert(sizeof(hkbContext) == 0x60, "Havok request context");
 
 class hkbEventBase {
 public:
@@ -4068,12 +4073,18 @@ struct TlsGuard
     ~TlsGuard() { etMemContextS = m_uiSaved; }
 };
 
-// The 0x58-byte stack block filled by the constructor and released by the
-// destructor.  src: reasoned name
+// The context constructor writes its final pointer at offset 0x58.
 struct ScriptStack
 {
+#ifdef __clang__
+    alignas(8) uint8_t m_auBytes[0x60];
+#else
     uint8_t m_auBytes[0x58];
+#endif
 };
+#ifdef __clang__
+static_assert(sizeof(ScriptStack) == 0x60, "Havok deactivation context");
+#endif
 
 // The handler stored at owner+0x378; only its slot 0x50 and flag byte are used.
 // src: reasoned name

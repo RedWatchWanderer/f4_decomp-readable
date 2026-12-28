@@ -6445,8 +6445,15 @@ void Json_Value_dtor(Variant* value)
         if (ptr)
         {
             void* first = *(void**)ptr;
+#ifdef __clang__
+            // The hidden TreeIterator result contains a full pointer.
+            // Preserve the existing declaration while reserving eight bytes.
+            uint64_t local;
+            std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(ptr, reinterpret_cast<uint32_t*>(&local), *(void**)first, first);
+#else
             uint32_t local;
             std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(ptr, &local, *(void**)first, first);
+#endif
             operator_delete_BGSAIWorldLocation(*(void**)ptr);
             operator_delete_BGSAIWorldLocation(ptr);
         }

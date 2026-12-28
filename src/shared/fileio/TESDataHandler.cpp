@@ -2070,10 +2070,18 @@ public:
   WIN32_FIND_DATAA entry;
   bool firstEntry;
   int error;
+#ifdef __clang__
+  // BSSystemDir_ctor clears this field at 0x258. Without it the store
+  // overwrites the caller's saved RBX in FindAndInsertFiles.
+  unsigned __int64 totalSize;
+#endif
   explicit BSSystemDir(const char *path) { BSSystemDir_ctor(this, path); }
   ~BSSystemDir() throw();
   BSSystemFile::ErrorCode NextEntry(bool &) throw();
 };
+#ifdef __clang__
+static_assert(offsetof(BSSystemDir, totalSize) == 0x258, "directory size field");
+#endif
 struct FileInfo {
   FILETIME accessTime, writeTime, creationTime;
   unsigned __int64 size;

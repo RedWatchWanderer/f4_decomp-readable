@@ -841,7 +841,7 @@ K* BSTIntrusiveRBTree<K, V, A>::Iterate(K* apNode)
 typedef BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<ScaleformFile::FileData*, BSResource::EntryDBTraits<ScaleformFile::DBTraits, BSResource::EntryDB<ScaleformFile::DBTraits> >::CArgs>, BSResource::EntryDB<ScaleformFile::DBTraits> >, 2> ST;
 typedef BSTIntrusiveRBTree<ST::StreamRequest, ST::StreamRequestKey, ST::RBTNodeAccess> TREE;
 
-ST::StreamRequest* (*forceIter)(ST::StreamRequest*) = &TREE::Force::get();
+ST::StreamRequest* (*forceIter)(ST::StreamRequest*) = TREE::Force::get();
 }   // namespace ns_BSTIntrusiveRBTree_Iterate_ScaleformFile
 
 // @f4 0x142115480

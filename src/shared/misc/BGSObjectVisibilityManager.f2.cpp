@@ -332,6 +332,16 @@ private:
 };
 
 // src: PC_PDB_2019 0x1401bb420
+#ifdef __clang__
+// The standalone implementation allocates a new entry array before reinserting.
+void RehashVisibilityBounds(void*)
+    __asm__("?BSTScatterTableBase_Rehash_CombatMathUtilities@BSTScatterTable@ns_BSTScatterTableBase_Rehash_CombatMathUtilities@@QEAAXXZ");
+template<class Traits>
+void BSTScatterTableBase<Traits>::Rehash()
+{
+    RehashVisibilityBounds(this);
+}
+#else
 template<class Traits>
 void BSTScatterTableBase<Traits>::Rehash()
 {
@@ -351,6 +361,7 @@ void BSTScatterTableBase<Traits>::Rehash()
     }
 }
 
+#endif
 typedef BSTTuple<CombatMathUtilities::Box, float> VisibilityBounds;
 
 template<class K, class V> struct BSTDefaultScatterTable

@@ -9165,7 +9165,11 @@ struct Lock;
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
+#ifdef __clang__
+    void* __fastcall BSResource_REntryCache_AcquireIfAvailImpl_BGSCombinedCellGeometryDB(Lock* self, void* arg);
+#else
     void __fastcall BSResource_REntryCache_AcquireIfAvailImpl_BGSCombinedCellGeometryDB(Lock* self, void* arg);
+#endif
 }
 
 struct Lock {
@@ -9193,14 +9197,27 @@ struct Lock {
 
     // Acquires shared read spin lock, invokes helper, and releases lock.
     // src: reasoned name
+#ifdef __clang__
+    void* WithReadLock(void*) __asm__("?WithReadLock@Lock@ns_BSResource_REntryCache_AcquireIfAvail_BGSCombinedCellGeometryDB@@QEAAXPEAX@Z");
+#else
     void WithReadLock(void* arg);
+#endif
 };
 
+#ifdef __clang__
+void* Lock::WithReadLock(void* arg) {
+    LockRead();
+    void* entry = BSResource_REntryCache_AcquireIfAvailImpl_BGSCombinedCellGeometryDB(this, arg);
+    _InterlockedDecrement(&lock.v);
+    return entry;
+}
+#else
 void Lock::WithReadLock(void* arg) {
     LockRead();
     BSResource_REntryCache_AcquireIfAvailImpl_BGSCombinedCellGeometryDB(this, arg);
     _InterlockedDecrement(&lock.v);
 }
+#endif
 }   // namespace ns_BSResource_REntryCache_AcquireIfAvail_BGSCombinedCellGeometryDB
 
 // @f4 0x140366f30
@@ -9219,12 +9236,22 @@ struct Key {
 extern "C" {
 extern uint8_t BSResource_REntryCache_deadbeef_Data[];
 Key** BSResource_REntryCache_Search_Data(void* self, const Key* key, void* sentinel);
+#ifdef __clang__
+void* BSResource_Entry_ReplicateIfAvailable_BGSCombinedCellGeometryDB(void* node);
+#else
 uint32_t BSResource_Entry_ReplicateIfAvailable_BGSCombinedCellGeometryDB(void* node);
+#endif
 }
 
 // Looks up a 12-byte key in a tree against a sentinel and dispatches an action on exact match.
 // src: reasoned name
+#ifdef __clang__
+void* LookupAndApply(void*, const Key*)
+    __asm__("?LookupAndApply@ns_BSResource_REntryCache_AcquireIfAvailImpl_BGSCombinedCellGeometryDB@@YAIPEAXPEBUKey@1@@Z");
+void* LookupAndApply(void* self, const Key* key) {
+#else
 uint32_t LookupAndApply(void* self, const Key* key) {
+#endif
     Key** p = BSResource_REntryCache_Search_Data(self, key, BSResource_REntryCache_deadbeef_Data);
     if (p && *p && *p != (Key*)BSResource_REntryCache_deadbeef_Data) {
         if (*key == **p) {
@@ -9245,7 +9272,11 @@ struct Lock;
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
+#ifdef __clang__
+    void* __fastcall BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BGSCombinedCellGeometryDB(Lock* self, void* arg);
+#else
     void __fastcall BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BGSCombinedCellGeometryDB(Lock* self, void* arg);
+#endif
 }
 
 struct Lock {
@@ -9273,14 +9304,27 @@ struct Lock {
 
     // Acquires shared read spin lock, invokes helper, and releases lock.
     // src: reasoned name
+#ifdef __clang__
+    void* WithReadLock(void*) __asm__("?WithReadLock@Lock@ns_BSResource_REntryCache_AcquireIfAvailOrBusy_BGSCombinedCellGeometryDB@@QEAAXPEAX@Z");
+#else
     void WithReadLock(void* arg);
+#endif
 };
 
+#ifdef __clang__
+void* Lock::WithReadLock(void* arg) {
+    LockRead();
+    void* entry = BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BGSCombinedCellGeometryDB(this, arg);
+    _InterlockedDecrement(&lock.v);
+    return entry;
+}
+#else
 void Lock::WithReadLock(void* arg) {
     LockRead();
     BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BGSCombinedCellGeometryDB(this, arg);
     _InterlockedDecrement(&lock.v);
 }
+#endif
 }   // namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusy_BGSCombinedCellGeometryDB
 
 // @f4 0x140367060
@@ -9299,12 +9343,22 @@ struct Key {
 extern "C" {
 extern uint8_t BSResource_REntryCache_deadbeef_Data[];
 Key** BSResource_REntryCache_Search_Data(void* self, const Key* key, void* sentinel);
+#ifdef __clang__
+void* BSResource_Entry_ReplicateIfAvailableOrBusy_BGSCombinedCellGeometryDB(void* node);
+#else
 uint32_t BSResource_Entry_ReplicateIfAvailableOrBusy_BGSCombinedCellGeometryDB(void* node);
+#endif
 }
 
 // Looks up a 12-byte key in a tree against a sentinel and dispatches an action on exact match.
 // src: reasoned name
+#ifdef __clang__
+void* LookupAndApply(void*, const Key*)
+    __asm__("?LookupAndApply@ns_BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BGSCombinedCellGeometryDB@@YAIPEAXPEBUKey@1@@Z");
+void* LookupAndApply(void* self, const Key* key) {
+#else
 uint32_t LookupAndApply(void* self, const Key* key) {
+#endif
     Key** p = BSResource_REntryCache_Search_Data(self, key, BSResource_REntryCache_deadbeef_Data);
     if (p && *p && *p != (Key*)BSResource_REntryCache_deadbeef_Data) {
         if (*key == **p) {
@@ -11984,7 +12038,7 @@ namespace BSBTreeFile
 bool BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3>::CursorInsertSplitNonRoot(
     Cursor& arCursor, PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>::LeafNode* apLeaf,
     const BGSCombinedCellGeometryDB::CDXInfoKey& arEntry, unsigned int auiLeafPos, unsigned int auiParentIndex) {
-  TTree *self = this;
+  auto *self = this;
   PageLink handle = 0;
   TreePage *newPage = 0;
   bool success = BSBTreeFile_MemoryPager_AllocatePage((PageAllocator*)self->allocator, newPage, handle);

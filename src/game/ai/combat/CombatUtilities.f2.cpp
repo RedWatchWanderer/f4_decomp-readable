@@ -590,7 +590,12 @@ class Projectile {
 public:
     virtual ~Projectile();
     BGSProjectile* GetProjectileBase() const;
+#if defined(__clang__) && defined(_WIN32)
+    // Clang rounds the vfptr prefix up to 16 bytes for this aligned class.
+    char pad10[0xc0 - 0x10];
+#else
     char pad08[0xc0 - 8];
+#endif
     NiPoint3 angle;
     char padcc[4];
     NiPoint3A location;
@@ -600,6 +605,12 @@ public:
     float fRange;
     float fLifetime;
 };
+#if defined(__clang__) && defined(_WIN32)
+static_assert(__builtin_offsetof(Projectile, angle) == 0xc0, "projectile angle");
+static_assert(__builtin_offsetof(Projectile, location) == 0xd0, "projectile location");
+static_assert(__builtin_offsetof(Projectile, velocity) == 0x18c, "projectile velocity");
+static_assert(__builtin_offsetof(Projectile, fRange) == 0x220, "projectile range");
+#endif
 
 class CombatUtilities {
 public:

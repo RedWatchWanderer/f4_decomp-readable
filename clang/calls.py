@@ -107,6 +107,11 @@ def function(lines, at, facts, names, told):
                     try: args[k] = 'i64 ' + incoming(v[1], n); continue
                     except Bad: pass
                 out.append('  %s = %s i%d %s to i64' % (r, 'sext' if ' signext ' in args[k] else 'zext', b, args[k].split()[-1])); args[k] = 'i64 ' + r
+            elif k < len(args) and str(k) in need and str(k) + 'f' in need:
+                # Windows x64 uses one argument position for either register bank.
+                # A forwarded XMM value must not replace an explicit pointer
+                # (or vice versa) when analysis reports both as live.
+                continue
             elif v != 'any' or k not in missing and k >= len(args): missing[k] = missing.get(k, []) + [(p, n, f, v)]
         for k in sorted(missing):
             real = [x for x in missing[k] if x[3] != 'any'] or missing[k][:1]

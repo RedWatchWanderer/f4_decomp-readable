@@ -539,7 +539,17 @@ static inline bool ReadPoint(BSPathingStreamRead& stream, NiPoint3& point)
     return read;
 }
 
+#ifdef __clang__
+// Keep the vfptr in an eight-byte-aligned base so the aligned points
+// don't push the movement state into the controller pointer at 0x80.
+struct AgentHeader {
+    virtual void LoadGame(BSPathingStreamRead& stream) = 0;
+    unsigned char agentData[0x28];
+};
+class MovementHandlerAgentStandard : public AgentHeader {
+#else
 class MovementHandlerAgentStandard {
+#endif
 public:
     virtual void LoadGame(BSPathingStreamRead& stream);
 
@@ -551,7 +561,9 @@ private:
         kEnteringMovement = 7
     };
 
+#ifndef __clang__
     unsigned char agentData[0x28];
+#endif
     MovementLargeDelta::IdleSelectionData idleSelection;
     NiPoint3A lastPositionDelta;
     NiPoint3A lastRotationDelta;
@@ -563,6 +575,11 @@ private:
 // src: PC_PDB_2019 0x1425527e0
 void MovementHandlerAgentStandard::LoadGame(BSPathingStreamRead& stream)
 {
+#ifdef __clang__
+    static_assert(__builtin_offsetof(MovementHandlerAgentStandard, idleSelection) == 0x30, "idle");
+    static_assert(__builtin_offsetof(MovementHandlerAgentStandard, currentState) == 0x70, "state");
+    static_assert(__builtin_offsetof(MovementHandlerAgentStandard, useRequestedMovement) == 0x74, "movement");
+#endif
     idleSelection.LoadGame(stream);
     ReadPoint(stream, lastPositionDelta);
     ReadPoint(stream, lastRotationDelta);

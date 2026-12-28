@@ -1384,6 +1384,10 @@ struct TypeSet_BSTScatterTableBase_ctor_Object {
 
 __declspec(noalias) void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(TypeSet_BSTScatterTableBase_ctor_Object* set, void (*release)(void*), bool freeMemory);
 void BSTScatterTableBase_Rehash_Object_BSTSetKeyValuePolicy(TypeSet_BSTScatterTableBase_ctor_Object* set)
+#if defined(__clang__) && defined(_WIN32)
+// Use the shared implementation so collision paths preserve ownership.
+;
+#else
 {
     uint32_t oldCap = set->capacity;
     uint32_t newCap = oldCap ? (oldCap * 2) : 8;
@@ -1409,6 +1413,7 @@ void BSTScatterTableBase_Rehash_Object_BSTSetKeyValuePolicy(TypeSet_BSTScatterTa
         HeapFree(oldEntries);
     }
 }
+#endif
 
 inline TypeSet_BSTScatterTableBase_ctor_Object::~TypeSet_BSTScatterTableBase_ctor_Object()
 {
@@ -1479,6 +1484,10 @@ struct MapEntry {
     MapEntry* next;
 };
 bool BSTScatterTableKernel_SetAt_BGSGameScriptCustomEventHandler(TypeMap_BSTScatterTableBase_ctor_CustomEventTargets* map, MapEntry* entries, uint32_t hash, const CachedString_BSFixedString_ctor* key, const TypeSetPtr* value, bool* inserted)
+#if defined(__clang__) && defined(_WIN32)
+// Use the shared implementation so collision paths preserve ownership.
+;
+#else
 {
     if (!entries)
         return false;
@@ -1528,6 +1537,7 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptCustomEventHandler(TypeMap_BSTScat
     }
     return true;
 }
+#endif
 __declspec(noalias) void BSTScatterTableBase_Rehash_CustomEventTargets(TypeMap_BSTScatterTableBase_ctor_CustomEventTargets* map);
 
 inline TypeMap_BSTScatterTableBase_ctor_CustomEventTargets::~TypeMap_BSTScatterTableBase_ctor_CustomEventTargets()

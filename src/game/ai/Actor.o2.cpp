@@ -1318,23 +1318,40 @@ extern "C" bool Actor_IsInAir(Cls* self)
 // @f4 0x140da8e60
 namespace ns_Actor_GetCurrentPackage {
 struct Part;
+#ifdef __clang__
+void* AIProcess_GetPackageThatIsRunning_2(Part* part)
+    __asm__("?AIProcess_GetPackageThatIsRunning_2@ns_Actor_GetCurrentPackage@@YAHPEAUPart@1@@Z");
+#else
 int AIProcess_GetPackageThatIsRunning_2(Part* part);
+#endif
 
 // An object with an optional part at +0x300.  src: reasoned name
 struct Owner {
     char unknown000[0x300];
     Part* part;
 
+#ifdef __clang__
+    void* Actor_GetCurrentPackage()
+        __asm__("?Actor_GetCurrentPackage@Owner@ns_Actor_GetCurrentPackage@@QEAAHXZ");
+#else
     int Actor_GetCurrentPackage();
+#endif
 };
 
 // Hands the part on when there is one.
+#ifdef __clang__
+void* Owner::Actor_GetCurrentPackage()
+{
+    return part ? AIProcess_GetPackageThatIsRunning_2(part) : nullptr;
+}
+#else
 int Owner::Actor_GetCurrentPackage()
 {
     if (part)
         return AIProcess_GetPackageThatIsRunning_2(part);
     return 0;
 }
+#endif
 }   // namespace ns_Actor_GetCurrentPackage
 
 // @f4 0x140da8e80
@@ -2278,23 +2295,40 @@ void Actor_UpdatePackageStartLocation(Object* apArg1)
 // @f4 0x140daa2c0
 namespace ns_Actor_GetActorKnowledge {
 struct Part;
+#ifdef __clang__
+void* AIProcess_GetActorKnowledge(Part* part, void* target)
+    __asm__("?AIProcess_GetActorKnowledge@ns_Actor_GetActorKnowledge@@YAHPEAUPart@1@@Z");
+#else
 int AIProcess_GetActorKnowledge(Part* part);
+#endif
 
 // An object with an optional part at +0x300.  src: reasoned name
 struct Owner {
     char unknown000[0x300];
     Part* part;
 
+#ifdef __clang__
+    void* Actor_GetActorKnowledge(void* target)
+        __asm__("?Actor_GetActorKnowledge@Owner@ns_Actor_GetActorKnowledge@@QEAAHXZ");
+#else
     int Actor_GetActorKnowledge();
+#endif
 };
 
 // Hands the part on when there is one.
+#ifdef __clang__
+void* Owner::Actor_GetActorKnowledge(void* target)
+{
+    return part ? AIProcess_GetActorKnowledge(part, target) : nullptr;
+}
+#else
 int Owner::Actor_GetActorKnowledge()
 {
     if (part)
         return AIProcess_GetActorKnowledge(part);
     return 0;
 }
+#endif
 }   // namespace ns_Actor_GetActorKnowledge
 
 // @f4 0x140daa2e0

@@ -577,7 +577,11 @@ struct Entry
     virtual void v4();
     virtual void v5();
     virtual void v6();
+#ifdef __clang__
+    virtual const char* Apply();
+#else
     virtual int Apply();
+#endif
     uint8_t pad08[0x28];
 };
 
@@ -587,10 +591,19 @@ struct Table
 {
     Entry entries[8];
 
+#ifdef __clang__
+    const char* TESRace_GetModel(int index, bool alt)
+        __asm__("?TESRace_GetModel@Table@ns_TESRace_GetModel@@QEAAHH_N@Z");
+#else
     int TESRace_GetModel(int index, bool alt);
+#endif
 };
 
+#ifdef __clang__
+const char* Table::TESRace_GetModel(int index, bool alt)
+#else
 int Table::TESRace_GetModel(int index, bool alt)
+#endif
 {
     int64_t i = index;
     if (alt)

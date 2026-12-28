@@ -299,7 +299,7 @@ void hkVector4f_setTransformedPos_hkQsTransformf(Vec4* out, const Transform* tra
 
 // hclCharacterUtils_transferMotionPrevBufferOnly: builds a transform once, then applies it to every element.
 void hclCharacterUtils_transferMotionPrevBufferOnly(Context* context, void* arg2, void* arg3, float arg4, float arg5) {
-    Transform local;
+    __declspec(align(16)) Transform local;
     hclCharacterUtils_calculateWorldDelta(arg2, arg3, arg4, arg5, &local);
 
     uint32_t count = context->counts->count;

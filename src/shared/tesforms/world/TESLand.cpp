@@ -823,7 +823,11 @@ void TESObjectLAND_AssignTexture(Self* self, void* a2)
 // @f4 0x14039d760
 namespace ns_TESObjectLAND_GetMainTexture_NiPoint3 {
 extern "C" bool TESObjectLAND_GetCoordData(void* self, void* out, void* arg, int count);
+#ifdef __clang__
+extern "C" void* TESObjectLAND_GetMainTexture_uchar(void* self, unsigned char b, unsigned short w);
+#else
 extern "C" int TESObjectLAND_GetMainTexture_uchar(void* self, unsigned char b, unsigned short w);
+#endif
 
 struct Local {
     void* a; void* b; void* c;
@@ -835,7 +839,13 @@ struct Local {
 
 struct Self { void* unused; };
 
+#ifdef __clang__
+void* TESObjectLAND_GetMainTexture_NiPoint3(Self* self, void* arg)
+    __asm__("?TESObjectLAND_GetMainTexture_NiPoint3@ns_TESObjectLAND_GetMainTexture_NiPoint3@@YAHPEAUSelf@1@PEAX@Z");
+void* TESObjectLAND_GetMainTexture_NiPoint3(Self* self, void* arg)
+#else
 int TESObjectLAND_GetMainTexture_NiPoint3(Self* self, void* arg)
+#endif
 {
     Local local;
     if (TESObjectLAND_GetCoordData(self, &local, arg, 6))

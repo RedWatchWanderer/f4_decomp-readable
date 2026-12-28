@@ -1753,6 +1753,12 @@ void bhkCharacterProxy::Integrate(hkStepInfo& arInfo, hkArray<hknpCharacterProxy
         hknpBSWorld* pBSWorld = GethknpBSWorld();
         bhkWorld* pWorld = pBSWorld ? pBSWorld->pbhkWorld : 0;
         bhkWorldLock lock(pWorld, bhkWorldLock::kWrite);
+#ifdef __clang__
+        // The constructor uses aligned stores at +0x10. Align only the
+        // temporary so the vfptr padding cannot move pWorld.
+        static_assert(__builtin_offsetof(bhkCharacterPointCollector, pWorld) == 0x400, "collector world");
+        alignas(16)
+#endif
         bhkCharacterPointCollector castCollector(pProxy->m_bodyId, pWorld, &m_ignoredCollisionStartCollector);
         m_ignoredCollisionStartCollector.pWorld = pWorld;
         pProxy->integrateWithCollectors(arInfo, GethknpBSWorld()->getGravity(), castCollector, m_ignoredCollisionStartCollector, apObjectInteractionsOut);

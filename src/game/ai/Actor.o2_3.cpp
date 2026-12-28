@@ -9209,8 +9209,9 @@ extern "C" bool LoadGameMagicCasterVisitor_operator_call(Cls* self, uint32_t bit
     if ((self->flags10 & (1 << bit)) != 0) {
         void* p = self->obj08;
         void** vt = *reinterpret_cast<void***>(p);
-        typedef void* (__fastcall *Fn3e0)(void*);
-        void* r = reinterpret_cast<Fn3e0>(vt[0x3e0 / 8])(p);
+        // Actor::GetMagicCaster takes the casting source in EDX.
+        typedef void* (__fastcall *Fn3e0)(void*, uint32_t);
+        void* r = reinterpret_cast<Fn3e0>(vt[0x3e0 / 8])(p, bit);
         void* arg = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x18);
         void** vt2 = *reinterpret_cast<void***>(r);
         typedef void (__fastcall *Fnd0)(void*, void*);
@@ -9274,7 +9275,7 @@ uint8_t RevertSelectedSpellFunctor_operator_call(char* p0, void* p1)
 
 // @f4 0x140de6af0
 namespace ns_SaveGameMagicCasterVisitor_operator_call {
-extern "C" void* Actor_GetMagicCasterAt(void* self);
+extern "C" void* Actor_GetMagicCasterAt(void* self, int32_t slot);
 
 struct Cls {
     uint8_t unk00[8];
@@ -9288,7 +9289,7 @@ struct Cls {
 extern "C" uint8_t SaveGameMagicCasterVisitor_operator_call(Cls* self, int bit)
 {
     if (self->unk20 != 0) {
-        void* rax = Actor_GetMagicCasterAt(self->unk08);
+        void* rax = Actor_GetMagicCasterAt(self->unk08, bit);
         if (rax == nullptr) {
             return 1;
         }
@@ -9300,7 +9301,7 @@ extern "C" uint8_t SaveGameMagicCasterVisitor_operator_call(Cls* self, int bit)
     if ((self->unk10 & mask) == 0) {
         return 1;
     }
-    void* rax = Actor_GetMagicCasterAt(self->unk08);
+    void* rax = Actor_GetMagicCasterAt(self->unk08, bit);
     void* rdx = self->unk18;
     void** vtbl = *reinterpret_cast<void***>(rax);
     reinterpret_cast<void(*)(void*, void*)>(vtbl[0x19])(rax, rdx);

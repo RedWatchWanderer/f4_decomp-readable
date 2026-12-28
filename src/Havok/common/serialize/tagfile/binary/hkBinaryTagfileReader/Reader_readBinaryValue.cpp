@@ -286,6 +286,9 @@ public:
 };
 }
 
+// Windows Clang links the type-aware reader at 0x1417e47f0. Consuming
+// each element as a size loses the stream position for nested arrays.
+#if !defined(__clang__) || !defined(_WIN32)
 // Q14: stand-in body; it only reads the array handle, like the original.
 void Reader::_readArrayItems(hkDataArray& arr, int nelem)
 {
@@ -295,6 +298,7 @@ void Reader::_readArrayItems(hkDataArray& arr, int nelem)
     }
 }
 
+#endif
 // src: PC_PDB_2019 0x1417e5e90
 void Reader::readBinaryValue(hkDataObject_Value value, const hkDataClass_MemberInfo& minfo)
 {

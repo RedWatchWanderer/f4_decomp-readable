@@ -403,8 +403,16 @@ class NiMatrix3
 {
 public:
 	void FromEulerAnglesXYZ(float x, float y, float z) throw();
+#if defined(__clang__) && defined(_WIN32)
+	// FromEulerAnglesXYZ writes three aligned SIMD rows.
+	alignas(16) float entry[3][4];
+#else
 	float entry[3][3];
+#endif
 };
+#if defined(__clang__) && defined(_WIN32)
+static_assert(sizeof(NiMatrix3) == 48 && alignof(NiMatrix3) == 16, "occlusion rotation");
+#endif
 
 extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 

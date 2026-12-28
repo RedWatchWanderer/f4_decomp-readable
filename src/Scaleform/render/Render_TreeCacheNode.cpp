@@ -4320,7 +4320,14 @@ enum TransformFlags
 struct TransformArgs
 {
 };
+#ifdef __clang__
+// Put the vptr before the list links without inheriting the bounds'
+// 16-byte alignment for the vptr itself.
+struct CacheNodeVptr { virtual ~CacheNodeVptr(); };
+class TreeCacheNode : public CacheNodeVptr, public ListNode<TreeCacheNode>,
+#else
 class TreeCacheNode : public ListNode<TreeCacheNode>,
+#endif
                       public NewOverrideBase<StatRender_TreeCache_Mem>
 {
 public:
@@ -4370,6 +4377,10 @@ public:
     List<TreeCacheNode> Children;
     virtual void    propagateEdgeAA(EdgeAAMode parentEdgeAA);
 };
+#ifdef __clang__
+static_assert(offsetof(TreeCacheNode, pNode) == 0x20, "node offset");
+static_assert(offsetof(TreeCacheContainer, Children) == 0x70, "child list offset");
+#endif
 template<class C>
 class FixedSizeArray
 {

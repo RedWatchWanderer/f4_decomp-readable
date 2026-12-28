@@ -82,23 +82,40 @@ void* Object::TES_GetCurrentCell()
 // @f4 0x1400f5350
 namespace ns_TES_GetSkyCell {
 struct Part;
+#ifdef __clang__
+void* TESWorldSpace_GetSkyCell(Part* part)
+    __asm__("?TESWorldSpace_GetSkyCell@ns_TES_GetSkyCell@@YAHPEAUPart@1@@Z");
+#else
 int TESWorldSpace_GetSkyCell(Part* part);
+#endif
 
 // An object with an optional part at +0xd8.  src: reasoned name
 struct Owner {
     char unknown000[0xd8];
     Part* part;
 
+#ifdef __clang__
+    void* TES_GetSkyCell()
+        __asm__("?TES_GetSkyCell@Owner@ns_TES_GetSkyCell@@QEAAHXZ");
+#else
     int TES_GetSkyCell();
+#endif
 };
 
 // Hands the part on when there is one.
+#ifdef __clang__
+void* Owner::TES_GetSkyCell()
+{
+    return part ? TESWorldSpace_GetSkyCell(part) : nullptr;
+}
+#else
 int Owner::TES_GetSkyCell()
 {
     if (part)
         return TESWorldSpace_GetSkyCell(part);
     return 0;
 }
+#endif
 }   // namespace ns_TES_GetSkyCell
 
 // @f4 0x1400f53f0

@@ -173,7 +173,9 @@ struct FindCharacterWorldObjFunctor {
 };
 
 // Our names for the virtual slots and flag accessors.
-class bhkCharacterControllerCinfo {
+// Keep the vfptr in its own base so RotCenter's alignment does not
+// shift pObject onto the collision filter at 0x10 under Clang.
+class ControllerInfoBase {
 public:
     virtual void vfunc0();
     virtual void vfunc1();
@@ -182,7 +184,10 @@ public:
     virtual void vfunc4();
     virtual void vfunc5();
     virtual float GetHeightImpl();         // 0x30
+};
 
+class bhkCharacterControllerCinfo : public ControllerInfoBase {
+public:
     NiAVObject* pObject;              // 0x08
     unsigned int iColFilter;          // 0x10
     void* pWorld;                     // 0x18
@@ -221,6 +226,11 @@ public:
     bool GetShrinkConvex() const { return bShrinkConvex; }
     void Init();
 };
+#ifdef __clang__
+static_assert(__builtin_offsetof(bhkCharacterControllerCinfo, pObject) == 8, "Scene object");
+static_assert(__builtin_offsetof(bhkCharacterControllerCinfo, uiFlags) == 0x64, "Controller flags");
+static_assert(__builtin_offsetof(bhkCharacterControllerCinfo, RotCenter) == 0x70, "Rotation center");
+#endif
 
 // Q14: our Instance getter keeps the argument evaluation order.
 inline bhkCharacterControllerShapeManager* Instance() { return BSTSingletonSDMBase_pinstanceS_bhkCharacterControllerShapeManager; }

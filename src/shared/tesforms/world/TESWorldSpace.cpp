@@ -2018,11 +2018,21 @@ uint32_t TESWorldSpace_GetKeyForWorldCoord(const Point2& point)
 
 // @f4 0x140493df0
 namespace ns_TESWorldSpace_GetCellFromWorldCoord {
+#ifdef __clang__
+extern "C" void* TESWorldSpace_GetCellFromKey(void* a1, int a2);
+#else
 extern "C" int TESWorldSpace_GetCellFromKey(void* a1, int a2);
+#endif
 
 // TESWorldSpace_GetCellFromWorldCoord: packs a world X/Z position into a signed 16.16 grid cell key
 // and hands it to the cell lookup; positions outside the key range are rejected.
+#ifdef __clang__
+void* TESWorldSpace_GetCellFromWorldCoord(void* a1, const float* pos)
+    __asm__("?TESWorldSpace_GetCellFromWorldCoord@ns_TESWorldSpace_GetCellFromWorldCoord@@YAHPEAXPEBM@Z");
+void* TESWorldSpace_GetCellFromWorldCoord(void* a1, const float* pos)
+#else
 int TESWorldSpace_GetCellFromWorldCoord(void* a1, const float* pos)
+#endif
 {
     float x = pos[0];
     float tx = (float)(int)x;

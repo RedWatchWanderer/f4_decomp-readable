@@ -109,7 +109,9 @@ class BSMultiBoundShape;
 class BSOcclusionShape {
 public:
   virtual ~BSOcclusionShape();
+#if !defined(__clang__) || !defined(_WIN32)
   unsigned int m_uiRefCount;
+#endif
   NiPoint3A kCenter;
   NiMatrix3 kRotation;
   int kCullResult;
@@ -136,6 +138,10 @@ public:
 
 // src: PC_PDB_2019 0x141cc81d0
 bool BSOcclusionBox::UpdateFrustumPlanes(const NiCamera &aCamera) {
+#if defined(__clang__) && defined(_WIN32)
+  static_assert(__builtin_offsetof(BSOcclusionBox, kCullResult) == 0x50, "culling");
+  static_assert(__builtin_offsetof(BSOcclusionBox, kCachedVertices) == 0x150, "vertices");
+#endif
   bool bret = true;
   if (kCullResult == 0) {
     const NiPoint3 &kviewpos = aCamera.m_kWorld.m_Translate;

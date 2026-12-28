@@ -2316,7 +2316,8 @@ public:
 
     struct ScriptScopeData
     {
-        uint64_t m_data[3];
+        // ScriptScopeData saves quest, event, actor and package data list.
+        uint64_t m_data[4];
 
         ScriptScopeData(ConditionCheckParams& arParams) throw()
         {

@@ -104,7 +104,11 @@ class NiAVObject {
     virtual NiNode *IsFadeNode();
     NiNode *GetAsFadeNode() { return IsFadeNode(); }
 
+    // On Windows Clang reserves the first 16 bytes before these fields.
+    // The unused reference count already fits in that prefix.
+#if !defined(__clang__) || !defined(_WIN32)
     unsigned uiRefCount;
+#endif
     BSFixedString name;
     void *pad18[3];
     NiTransform local;
@@ -119,6 +123,13 @@ class NiNode : public NiAVObject {
     unsigned short usSize;
     NiAVObject *GetAt(unsigned int i) const { return usSize > i ? pChildren[i] : 0; }
 };
+
+#if defined(__clang__) && defined(_WIN32)
+static_assert(__builtin_offsetof(NiAVObject, name) == 0x10, "node name");
+static_assert(__builtin_offsetof(NiAVObject, world) == 0x70, "world transform");
+static_assert(__builtin_offsetof(NiNode, pChildren) == 0x128, "children");
+static_assert(__builtin_offsetof(NiNode, usSize) == 0x132, "child count");
+#endif
 
 extern float fBS2HkScaleSC_Actor;
 

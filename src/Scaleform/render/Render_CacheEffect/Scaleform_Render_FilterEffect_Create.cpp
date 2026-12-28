@@ -351,6 +351,8 @@ struct EntryHandle
 class DataHeader : public HMatrixConstants
 {
 public:
+    EntryHandle* pHandle;
+    unsigned RefCount;
     void   Release();
 };
 inline void      EntryHandle::Release()             { pHeader->Release(); }
@@ -359,6 +361,12 @@ class HMatrix : public HMatrixConstants
     EntryHandle *pHandle;
     static EntryHandle NullHandle;
 public:
+    // Clang can inline effect construction before the temporary releases its handle.
+    HMatrix(const HMatrix& other) : pHandle(other.pHandle)
+    {
+        if (pHandle != &NullHandle)
+            ++pHandle->pHeader->RefCount;
+    }
     ~HMatrix()
     {
         if (pHandle != &NullHandle)

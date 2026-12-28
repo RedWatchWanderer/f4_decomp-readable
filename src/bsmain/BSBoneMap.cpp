@@ -443,8 +443,16 @@ bool BSBoneMap_RemoveBone(BoneMap* apArg1, Name* apArg2)
 {
     uint64_t tmp;
     ScatterTable* table = &apArg1->m20;
+#ifdef __clang__
+    // The original compiler put the hash in a separate stack slot.
+    // tmp + 16 bytes overlaps the saved actor register under Clang.
+    uint32_t hash;
+    BSCRC32_GenerateCRC_uint64(&hash, apArg2->m0, 0);
+    bool result = BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchFunctor(table, table->m20, hash, apArg2, &tmp);
+#else
     BSCRC32_GenerateCRC_uint64((uint32_t*)((uint8_t*)&tmp + 0x10), apArg2->m0, 0);
     bool result = BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchFunctor(table, table->m20, *(uint32_t*)((uint8_t*)&tmp + 0x10), apArg2, &tmp);
+#endif
     return result;
 }
 }   // namespace ns_BSBoneMap_RemoveBone

@@ -1784,7 +1784,8 @@ public:
 
 class InteractiveObject : public DisplayObjectBase { };
 
-class MovieImpl {
+struct MovieBase { virtual ~MovieBase(); };
+class MovieImpl : public MovieBase {
 public:
     struct LevelInfo {
         int Level;
@@ -1841,6 +1842,7 @@ public:
                                         bool testAll, const InteractiveObject* ignoreMC);
 };
 
+static_assert(offsetof(MovieImpl, TopmostLevelCharacters) == 0x2900, "mouse hit-test list offset");
 InteractiveObject* MovieImpl::GetTopMostEntity(const Render::PointF& mousePos, unsigned controllerIdx,
                                                bool testAll, const InteractiveObject* ignoreMC)
 {

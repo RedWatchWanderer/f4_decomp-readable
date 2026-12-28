@@ -5517,10 +5517,18 @@ public:
 }
 using namespace BGSCharacterTint::Template;
 TextureSet* TextureSet::BGSCharacterTint_Template_TextureSet_ctor(unsigned int newId, unsigned short newSlot) {
+#ifndef __clang__
     reinterpret_cast<Entry*>(this)->Entry::~Entry();
+#endif
     BGSLocalizedString_ctor(&name);
     TESCondition_ctor(&extra);
+#ifdef __clang__
+    // Empty destructor calls do not install a vptr under Clang.
+    extern void* textureSetTable[] __asm__("??_7TextureSet@Template@BGSCharacterTint@ns_BGSCharacterTint_Template_TextureSet_ctor@@6B@");
+    *reinterpret_cast<void***>(this) = textureSetTable;
+#else
     this->TextureSet::~TextureSet();
+#endif
     id = newId;
     slot = newSlot;
     flag = false;

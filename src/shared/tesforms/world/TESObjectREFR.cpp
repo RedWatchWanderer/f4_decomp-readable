@@ -14803,7 +14803,13 @@ struct SlotTable
 };
 
 uint32_t BGSInventoryList_FindItemIndex(SlotTable* table, void* key);
+#ifdef __clang__
+// Preserve the manifest symbols while returning TBO_InstanceData* in RAX.
+void* BGSInventoryItem_GetInstanceData(TableSlot* slot, uint32_t value)
+    __asm__("?BGSInventoryItem_GetInstanceData@ns_TESObjectREFR_GetInventoryItemInstanceData@@YAIPEAUTableSlot@1@I@Z");
+#else
 uint32_t BGSInventoryItem_GetInstanceData(TableSlot* slot, uint32_t value);
+#endif
 
 // Owner of a slot table at 0xf8.
 struct SlotTableOwner
@@ -14813,7 +14819,13 @@ struct SlotTableOwner
 };
 
 // Looks up the slot for key and applies value to it; returns 0 when there is no slot.
+#ifdef __clang__
+void* TESObjectREFR_GetInventoryItemInstanceData(SlotTableOwner* owner, void* key, uint32_t value)
+    __asm__("?TESObjectREFR_GetInventoryItemInstanceData@ns_TESObjectREFR_GetInventoryItemInstanceData@@YAIPEAUSlotTableOwner@1@PEAXI@Z");
+void* TESObjectREFR_GetInventoryItemInstanceData(SlotTableOwner* owner, void* key, uint32_t value)
+#else
 uint32_t TESObjectREFR_GetInventoryItemInstanceData(SlotTableOwner* owner, void* key, uint32_t value)
+#endif
 {
     if (owner->table) {
         uint32_t index = BGSInventoryList_FindItemIndex(owner->table, key);
@@ -20562,7 +20574,9 @@ struct OBJ_REFR
 
 // src: PDB 1.10.155 (the destructor in slot 0, GetBoundMin / GetBoundMax in slots 147 / 148, GetOrientation,
 // GetObjectCenter, member); the other slots by their offset
-class TESObjectREFR
+// An 8-byte primary base keeps the aligned transform at its original offset.
+struct ReferenceBase { virtual ~ReferenceBase(); };
+class TESObjectREFR : public ReferenceBase
 {
 public:
     virtual ~TESObjectREFR();
@@ -22362,7 +22376,8 @@ struct NiMatrix3
     NiPoint4 mRow[3];
 };
 
-struct Object3
+struct Object3Base { virtual void vf0(); };
+struct Object3 : Object3Base
 {
     virtual void vf0();
     virtual void vf1();
@@ -24432,7 +24447,9 @@ public:
 extern PlayerCharacter* pPlayer_2;
 
 // src: RTTI (TESObjectREFR); fields and slot BE after CommonLibF4 TESObjectREFRs.h and TESForms.h (TESForm formID)
-class TESObjectREFR
+// Keep the vfptr in an 8-byte base so Clang starts unknown008 before the aligned OBJ_REFR.
+struct ReferenceBase { virtual ~ReferenceBase(); };
+class TESObjectREFR : public ReferenceBase
 {
 public:
     virtual ~TESObjectREFR();
@@ -24642,6 +24659,7 @@ BGSLocation* TESObjectCELL_GetLocation(TESObjectCELL* cell);                    
 BGSLocation* TESWorldSpace_GetLocationForWorldCoord(TESWorldSpace* worldSpace, const NiPoint3& position);   // the location at a position
 BGSLocation* ExtraDataList_GetLocation(ExtraDataList* extraList);                              // the location the extra data holds
 
+static_assert(offsetof(TESObjectREFR, parentCell) == 0xB8, "parent cell offset");
 BGSLocation* TESObjectREFR::GetCurrentLocation() const
 {
     if (formID == 0x14) {

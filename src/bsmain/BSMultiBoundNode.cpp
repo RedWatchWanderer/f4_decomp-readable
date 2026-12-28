@@ -352,7 +352,14 @@ BSMultiBoundNode* BSMultiBoundNode_CreateObject()
     BSMultiBoundNode* node = static_cast<BSMultiBoundNode*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x150, 0x10, true));
     if (node) {
         node->BSNiNode_ctor();
+#ifdef __clang__
+        // The empty destructor emits no vptr store under Clang. The loader
+        // must dispatch to BSMultiBoundNode to consume its two extra fields.
+        extern void* BSMultiBoundNode_vftable[];
+        *reinterpret_cast<void***>(node) = BSMultiBoundNode_vftable;
+#else
         node->BSMultiBoundNode::~BSMultiBoundNode();
+#endif
         node->multiBound = 0;
         *reinterpret_cast<unsigned long long*>(&node->cullingMode) = 0;
         return node;

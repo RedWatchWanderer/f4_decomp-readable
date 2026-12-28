@@ -2169,7 +2169,12 @@ class BSTEventSource
 };
 
 // src: PC_PDB_2019 0x141ca4660
+#ifdef __clang__
+struct IOManagerVptr { virtual ~IOManagerVptr(); };
+class IOManager : public IOManagerVptr, public BSTEventSource<BSTaskManagerWaitAction>,
+#else
 class IOManager : public BSTEventSource<BSTaskManagerWaitAction>,
+#endif
                   public BSTEventSource<BSTaskManagerTaskCycleComleteEvent>
 {
 public:
@@ -2210,6 +2215,10 @@ private:
 // src: PC_PDB_2019 0x141ca4660
 bool IOManager::OnProcessResources(unsigned __int64 aiKey)
 {
+#ifdef __clang__
+    // Keep the queue's 128-byte alignment from padding the vptr itself.
+    static_assert(offsetof(IOManager, ResourceDBA) == 0x1380, "resource database offset");
+#endif
     const uint8_t keyPriority = static_cast<uint8_t>(aiKey >> 56);
     const unsigned int priority = keyPriority < 7 ? keyPriority : 7;
 

@@ -1740,6 +1740,10 @@ extern "C" void bhkWorld_SethkOrigin(void* object, Vector4* value);
 void bhkWorld_SetOrigin(void* object, Vector4* source)
 {
     float scale = fBS2HkScaleSC_bhkWorld;
+#ifdef __clang__
+    // shiftBroadPhase reads this as an aligned hkVector4f.
+    alignas(16)
+#endif
     Vector4 result;
     result.x = scale * source->x;
     result.y = scale * source->y;
@@ -2780,11 +2784,22 @@ public:
   char StepListenerA[24];
   hkRefPtr<hkbnpPhysicsInterface> spBehaviorInterface;
   char managerLocks[24];
+#ifdef __clang__
+  // Init never accesses Origin. Its vector alignment makes Clang insert
+  // extra padding after the vptr in this reduced class.
+  char Origin[16];
+#else
   hkVector4f Origin;
+#endif
   hkRefPtr<hknpBSWorld> spWorldNP;
   // No exception cleanup runs during world construction.
   virtual void Init(const hknpWorldCinfo &) throw();
 };
+#ifdef __clang__
+static_assert(offsetof(bhkWorld, spTaskQueue) == 0x10, "task queue offset");
+static_assert(offsetof(bhkWorld, spBehaviorInterface) == 0x30, "behavior offset");
+static_assert(offsetof(bhkWorld, spWorldNP) == 0x60, "physics world offset");
+#endif
 
 extern __declspec(thread) unsigned etMemContextS;
 extern hkBlockStreamAllocator *pPersistentStreamAlloc, *pStepLocalAlloc;

@@ -4796,23 +4796,40 @@ TESTopicInfo * Actor::GetForceGreetTopic()
 // @f4 0x140d714d0
 namespace ns_Actor_GetReplayDelayArray {
 struct Part;
+#ifdef __clang__
+void* AIProcess_GetReplayDelayArray(Part* part)
+    __asm__("?AIProcess_GetReplayDelayArray@ns_Actor_GetReplayDelayArray@@YAHPEAUPart@1@@Z");
+#else
 int AIProcess_GetReplayDelayArray(Part* part);
+#endif
 
 // An object with an optional part at +0x300.  src: reasoned name
 struct Owner {
     char unknown000[0x300];
     Part* part;
 
+#ifdef __clang__
+    void* Actor_GetReplayDelayArray()
+        __asm__("?Actor_GetReplayDelayArray@Owner@ns_Actor_GetReplayDelayArray@@QEAAHXZ");
+#else
     int Actor_GetReplayDelayArray();
+#endif
 };
 
 // Hands the part on when there is one.
+#ifdef __clang__
+void* Owner::Actor_GetReplayDelayArray()
+{
+    return part ? AIProcess_GetReplayDelayArray(part) : nullptr;
+}
+#else
 int Owner::Actor_GetReplayDelayArray()
 {
     if (part)
         return AIProcess_GetReplayDelayArray(part);
     return 0;
 }
+#endif
 }   // namespace ns_Actor_GetReplayDelayArray
 
 // @f4 0x140d714f0
@@ -7580,23 +7597,40 @@ extern "C" void Actor_SetBribedbyPlayer(Cls* self, uint8_t flag)
 // @f4 0x140d73a00
 namespace ns_Actor_GetCharController {
 struct Part;
+#ifdef __clang__
+void* AIProcess_GetCharController(Part* part)
+    __asm__("?AIProcess_GetCharController@ns_Actor_GetCharController@@YAHPEAUPart@1@@Z");
+#else
 int AIProcess_GetCharController(Part* part);
+#endif
 
 // An object with an optional part at +0x300.  src: reasoned name
 struct Owner {
     char unknown000[0x300];
     Part* part;
 
+#ifdef __clang__
+    void* Actor_GetCharController()
+        __asm__("?Actor_GetCharController@Owner@ns_Actor_GetCharController@@QEAAHXZ");
+#else
     int Actor_GetCharController();
+#endif
 };
 
 // Hands the part on when there is one.
+#ifdef __clang__
+void* Owner::Actor_GetCharController()
+{
+    return part ? AIProcess_GetCharController(part) : nullptr;
+}
+#else
 int Owner::Actor_GetCharController()
 {
     if (part)
         return AIProcess_GetCharController(part);
     return 0;
 }
+#endif
 }   // namespace ns_Actor_GetCharController
 
 // @f4 0x140d73a20
@@ -11258,7 +11292,13 @@ public:
     bhkCharacterController* GetCharController();
 };
 
-class TESObjectREFR {
+// Keep the vfptr in an eight-byte base. Otherwise Clang adds eight
+// bytes before beforeData when OBJ_REFR raises the alignment to 16.
+struct ReferenceBase {
+    virtual void Update3DPosition(bool update);
+};
+
+class TESObjectREFR : public ReferenceBase {
 public:
     virtual void Update3DPosition(bool update);
 
@@ -11283,6 +11323,9 @@ private:
     char beforeCurrentProcess[0x300 - 0x110];
     AIProcess* pCurrentProcess;
 };
+
+static_assert(sizeof(TESObjectREFR) == 0x110, "Actor reference layout");
+static_assert(sizeof(Actor) == 0x310, "Actor process at 0x300");
 
 // src: PC_PDB_2019 0x140d78200
 void Actor::Update3DPosition(bool update)
@@ -22046,7 +22089,8 @@ extern "C" float Actor_GetDesirability(Cls* self, void* arg2, void* arg3)
         if (reinterpret_cast<Fn>(vtbl[0x170 / 8])(arg3)) {
             void* rbx = TESObjectREFR_GetInventoryItem(self, arg3);
             if (rbx != nullptr) {
-                uint8_t buf[0x10];
+                // ArmorRatingVisitorBase stores its last flag at +0x18.
+                __declspec(align(8)) uint8_t buf[0x20];
                 ActorUtils_ArmorRatingVisitorBase_ctor(buf, self, 1);
                 ActorUtils_ArmorRatingVisitorBase_operator_call(buf, rbx, -1);
                 return *reinterpret_cast<float*>(buf + 0x10);

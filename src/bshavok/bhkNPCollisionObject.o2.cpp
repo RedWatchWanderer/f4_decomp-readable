@@ -125,7 +125,7 @@ struct bhkNPCollisionObject_GetbhkNPCollisionObject_Target
     void* func;
 };
 
-extern "C" int32_t bhkNPCollisionObject_GetbhkNPCollisionObject(bhkNPCollisionObject_GetbhkNPCollisionObject_Object* self)
+extern "C" void* bhkNPCollisionObject_GetbhkNPCollisionObject(bhkNPCollisionObject_GetbhkNPCollisionObject_Object* self)
 {
     if (self != nullptr)
     {
@@ -134,7 +134,7 @@ extern "C" int32_t bhkNPCollisionObject_GetbhkNPCollisionObject(bhkNPCollisionOb
         {
             bhkNPCollisionObject_GetbhkNPCollisionObject_Target* targetObj = (bhkNPCollisionObject_GetbhkNPCollisionObject_Target*)target;
             void** vtable = (void**)targetObj->vtable;
-            typedef int32_t (*VFn)(void*);
+            typedef void* (*VFn)(void*);
             return ((VFn*)vtable)[0xc8 / 8](targetObj);
         }
     }
@@ -598,45 +598,79 @@ extern "C" void* bhkNPCollisionObject_GetShape(Cls* self)
 // @f4 0x141d7f860
 namespace ns_bhkNPCollisionObject_GetWorld {
 struct Part;
+#ifdef __clang__
+void* bhkPhysicsSystem_getWorld(Part* part)
+    __asm__("?bhkPhysicsSystem_getWorld@ns_bhkNPCollisionObject_GetWorld@@YAHPEAUPart@1@@Z");
+#else
 int bhkPhysicsSystem_getWorld(Part* part);
+#endif
 
 // An object with an optional part at +0x20.  src: reasoned name
 struct Owner {
     char unknown000[0x20];
     Part* part;
 
+#ifdef __clang__
+    void* bhkNPCollisionObject_GetWorld()
+        __asm__("?bhkNPCollisionObject_GetWorld@Owner@ns_bhkNPCollisionObject_GetWorld@@QEAAHXZ");
+#else
     int bhkNPCollisionObject_GetWorld();
+#endif
 };
 
 // Hands the part on when there is one.
+#ifdef __clang__
+void* Owner::bhkNPCollisionObject_GetWorld()
+{
+    return part ? bhkPhysicsSystem_getWorld(part) : nullptr;
+}
+#else
 int Owner::bhkNPCollisionObject_GetWorld()
 {
     if (part)
         return bhkPhysicsSystem_getWorld(part);
     return 0;
 }
+#endif
 }   // namespace ns_bhkNPCollisionObject_GetWorld
 
 // @f4 0x141d7f880
 namespace ns_bhkNPCollisionObject_AccessWorld {
 struct Part;
+#ifdef __clang__
+void* bhkPhysicsSystem_accessWorld(Part* part)
+    __asm__("?bhkPhysicsSystem_accessWorld@ns_bhkNPCollisionObject_AccessWorld@@YAHPEAUPart@1@@Z");
+#else
 int bhkPhysicsSystem_accessWorld(Part* part);
+#endif
 
 // An object with an optional part at +0x20.  src: reasoned name
 struct Owner {
     char unknown000[0x20];
     Part* part;
 
+#ifdef __clang__
+    void* bhkNPCollisionObject_AccessWorld()
+        __asm__("?bhkNPCollisionObject_AccessWorld@Owner@ns_bhkNPCollisionObject_AccessWorld@@QEAAHXZ");
+#else
     int bhkNPCollisionObject_AccessWorld();
+#endif
 };
 
 // Hands the part on when there is one.
+#ifdef __clang__
+void* Owner::bhkNPCollisionObject_AccessWorld()
+{
+    return part ? bhkPhysicsSystem_accessWorld(part) : nullptr;
+}
+#else
 int Owner::bhkNPCollisionObject_AccessWorld()
 {
     if (part)
         return bhkPhysicsSystem_accessWorld(part);
     return 0;
 }
+#endif
 }   // namespace ns_bhkNPCollisionObject_AccessWorld
 
 // @f4 0x141d7f8a0

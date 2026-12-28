@@ -37,8 +37,8 @@ void hkLocalFrame_getTransformToRoot(Object* object, void* dest)
 {
     if (object->unk48() != 0)
     {
-        Transform local60;
-        Transform local20;
+        __declspec(align(16)) Transform local60;
+        __declspec(align(16)) Transform local20;
         Object* node = object->unk48();
         hkLocalFrame_getTransformToRoot(node, &local60);
         object->unk20(&local20);

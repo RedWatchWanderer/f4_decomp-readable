@@ -1153,7 +1153,7 @@ bool GameScript::DirectLOSToTarget(const TESObjectREFR* apViewerRefr, const BSFi
         CFilter kPickFilter;
         kPickFilter.uiFilter = (kViewerFilter.GetSystemGroup() << 16) | 0x29;   // the viewer's system group, layer 41 (line of sight)
 
-        bhkPickData kPickData(kPickFilter, kStart, kEnd);
+        __declspec(align(16)) bhkPickData kPickData(kPickFilter, kStart, kEnd);
         NiAVObject* pHit = tes_2->Pick(kPickData);
         TESObjectREFR* pHitRefr = TESObjectREFR::FindReferenceFor3D(pHit);
         if (pHitRefr == apTargetRefr)

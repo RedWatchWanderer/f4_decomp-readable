@@ -109,7 +109,14 @@ struct Obj {
     void* m_value;
 };
 
+#ifdef __clang__
+// GraphTraverser::Next reads the full child count in EAX.
+int BSiStateTaggingGenerator_getMaxNumChildren(Obj* self)
+    __asm__("?BSiStateTaggingGenerator_getMaxNumChildren@ns_BSiStateTaggingGenerator_getMaxNumChildren@@YA_NPEAUObj@1@@Z");
+int BSiStateTaggingGenerator_getMaxNumChildren(Obj* self) { return self->m_value != 0; }
+#else
 bool BSiStateTaggingGenerator_getMaxNumChildren(Obj* self) { return self->m_value != 0; }
+#endif
 }   // namespace ns_BSiStateTaggingGenerator_getMaxNumChildren
 
 // @f4 0x14171c600

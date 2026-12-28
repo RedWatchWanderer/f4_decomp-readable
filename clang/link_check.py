@@ -15,12 +15,20 @@ def main():
     root = Path(a.source); sys.path.insert(0, str(root / 'tools')); from build_and_match import Obj
     units = [u for p in sorted((root / 'build/units').glob('*.json')) for u in json.loads(p.read_text(encoding='utf-8'))['units']]
     code = {f['address'].lower() for u in units for f in u['functions']}; c = collections.Counter(); unknown = collections.Counter(); games = set(); short = lambda n: re.sub(r'__\d+(?=@|$)', '', n.removeprefix('f4fit$')).replace('f4_unnamed@', '?A0x@')
+    # build.py may compile individual functions into numbered retry objects.
+    # Group them even when the primary object did not compile.
+    files = collections.defaultdict(list)
+    for p in sorted(Path(a.folder).glob('*.obj')):
+        files[re.sub(r'\.\d+$', '', p.stem)].append(p)
     for u in units:
-        p = Path(a.folder) / (u['source'].replace('/', '__') + '.obj')
-        if not p.exists(): continue
-        o = Obj(p.read_bytes()); c['objects'] += 1; have = {short(n) for n, v, s, k in o.symbols.values() if s > 0 and k in (2, 3)}; know = {f['symbol']: f['address'] for f in u['functions']}; know.update(u['symbols'])
+        paths = files.get(u['source'].replace('/', '__'))
+        if not paths: continue
+        symbols = [symbol for p in paths for symbol in Obj(p.read_bytes()).symbols.values()]
+        c['objects'] += len(paths)
+        have = {short(n) for n, v, s, k in symbols if s > 0 and k in (2, 3)}
+        know = {f['symbol']: f['address'] for f in u['functions']}; know.update(u['symbols'])
         for f in u['functions']: c['functions found' if f['symbol'] in have else 'functions missing'] += 1
-        for n, v, s, k in o.symbols.values():
+        for n, v, s, k in symbols:
             if s != 0 or k != 2 or v: continue
             x = know.get(n) or know.get(short(n)) or (n.startswith('f4at$') and '0x' + n[5:]) or None;   # both from calls.py
             c['names needed'] += 1

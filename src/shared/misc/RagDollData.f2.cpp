@@ -255,8 +255,9 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-struct NiMatrix3 {
-    float data[3][3];
+// FromEulerAnglesXYZ stores three full SIMD columns.
+struct __declspec(align(16)) NiMatrix3 {
+    float data[3][4];
 };
 
 struct RagDollBone;

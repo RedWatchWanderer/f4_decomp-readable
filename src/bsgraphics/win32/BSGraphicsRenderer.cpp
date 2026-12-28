@@ -8577,7 +8577,13 @@ void BSGraphics_Renderer_DecRef_Texture(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141d0f4d0
 namespace ns_BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer {
+#ifdef __clang__
+// ID3D11Texture2D::GetDesc writes 44 bytes, including the final MiscFlags.
+struct Pair { uint32_t first; uint32_t second; char pad[0x24]; };
+static_assert(sizeof(Pair) == 44, "D3D11_TEXTURE2D_DESC size");
+#else
 struct Pair { uint32_t first; uint32_t second; char pad[0x20]; };
+#endif
 
 struct Inner
 {
@@ -8985,17 +8991,33 @@ public:
 	virtual void V10(void*);
 };
 
+#ifdef __clang__
+// CopyPendingTexturesToArray passes this result directly to IncRef(Texture*).
+class Texture;
+Texture* BSGraphics_CreateTextureArrayHelper(void*, void*)
+    __asm__("?BSGraphics_CreateTextureArrayHelper@ns_BSGraphics_Renderer_CreateTextureArrayEmpty_Texture_BSGraphicsRenderer_2@@YAIPEAX0@Z");
+
+Texture* BSGraphics_Renderer_CreateTextureArrayEmpty_Texture(void*, Arg1*, unsigned int)
+    __asm__("?BSGraphics_Renderer_CreateTextureArrayEmpty_Texture@ns_BSGraphics_Renderer_CreateTextureArrayEmpty_Texture_BSGraphicsRenderer_2@@YAIPEAXPEAUArg1@1@I@Z");
+
+Texture* BSGraphics_Renderer_CreateTextureArrayEmpty_Texture(void*, Arg1* apArg1, unsigned int auiArg2)
+#else
 unsigned int BSGraphics_CreateTextureArrayHelper(void*, void*);
 
 unsigned int BSGraphics_Renderer_CreateTextureArrayEmpty_Texture(void*, Arg1* apArg1, unsigned int auiArg2)
+#endif
 {
 	Localm38 kLocalm38;
 	if ((unsigned int)auiArg2)
 	{
 	apArg1->p8->V10(&kLocalm38);
 	kLocalm38.uc = kLocalm38.uc * (unsigned int)auiArg2;
+#ifdef __clang__
+	return BSGraphics_CreateTextureArrayHelper(&kLocalm38, &apArg1->k28);
+#else
 	unsigned int r1 = BSGraphics_CreateTextureArrayHelper(&kLocalm38, &apArg1->k28);
 	return (unsigned int)r1;
+#endif
 	}
 	return 0;
 }

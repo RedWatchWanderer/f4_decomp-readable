@@ -2793,23 +2793,40 @@ void Actor_HitMe(void* apArg1, void* apArg2)
 // @f4 0x140e006e0
 namespace ns_Actor_GetLastHitData {
 struct Part;
+#ifdef __clang__
+void* AIProcess_GetLastHitData(Part* part)
+    __asm__("?AIProcess_GetLastHitData@ns_Actor_GetLastHitData@@YAHPEAUPart@1@@Z");
+#else
 int AIProcess_GetLastHitData(Part* part);
+#endif
 
 // An object with an optional part at +0x300.  src: reasoned name
 struct Owner {
     char unknown000[0x300];
     Part* part;
 
+#ifdef __clang__
+    void* Actor_GetLastHitData()
+        __asm__("?Actor_GetLastHitData@Owner@ns_Actor_GetLastHitData@@QEAAHXZ");
+#else
     int Actor_GetLastHitData();
+#endif
 };
 
 // Hands the part on when there is one.
+#ifdef __clang__
+void* Owner::Actor_GetLastHitData()
+{
+    return part ? AIProcess_GetLastHitData(part) : nullptr;
+}
+#else
 int Owner::Actor_GetLastHitData()
 {
     if (part)
         return AIProcess_GetLastHitData(part);
     return 0;
 }
+#endif
 }   // namespace ns_Actor_GetLastHitData
 
 // @f4 0x140e00700

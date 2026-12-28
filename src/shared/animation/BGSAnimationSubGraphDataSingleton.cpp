@@ -537,9 +537,20 @@ struct Object
 };
 #pragma pack(pop)
 
-unsigned int RaceSubGraphData_RetrieveDataFromIdentifier(Blob1*, unsigned __int64);
+#ifdef __clang__
+// Preserve the pointer in RAX across the lookup while keeping the manifest symbol.
+struct SubGraphData;
+typedef const SubGraphData* LookupResult;
+LookupResult BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(Object*, unsigned int, unsigned __int64)
+    __asm__("?BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper@ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper@@YAIPEAUObject@1@I_K@Z");
+LookupResult RaceSubGraphData_RetrieveDataFromIdentifier(Blob1*, unsigned __int64)
+    __asm__("?RaceSubGraphData_RetrieveDataFromIdentifier@ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper@@YAIPEAUBlob1@1@_K@Z");
+#else
+typedef unsigned int LookupResult;
+LookupResult RaceSubGraphData_RetrieveDataFromIdentifier(Blob1*, unsigned __int64);
+#endif
 
-unsigned int BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+LookupResult BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
 {
 	unsigned int hv0;
 	bool r0 = Get(apThis->k8, (unsigned int)auiArg1, hv0);
@@ -547,8 +558,7 @@ unsigned int BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(Object
 	{
 	if (hv0 < apThis->u48)
 	{
-	unsigned int r1 = RaceSubGraphData_RetrieveDataFromIdentifier((Blob1*)((char*)apThis->u38 + ((unsigned __int64)(hv0) << 9)), auiArg2);
-	return (unsigned int)r1;
+	return RaceSubGraphData_RetrieveDataFromIdentifier((Blob1*)((char*)apThis->u38 + ((unsigned __int64)(hv0) << 9)), auiArg2);
 	}
 	}
 	return 0;

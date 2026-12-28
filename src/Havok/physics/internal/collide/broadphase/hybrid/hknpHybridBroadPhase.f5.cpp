@@ -209,6 +209,9 @@ public:
 		unsigned int leafNodeIdx, hkAabb16& localRootVolume, hknpBody* bodies, hknpBodyId* idxArray, int numObjects );
 };
 
+// The linker binds this call to 0x141793100. Clang must see only the
+// declaration or it drops the bodies and idxArray arguments as unused.
+#ifndef __clang__
 // Q14: stand-in body for the same-unit tree builder; it only reads the root volume
 void hknpHybridBroadPhaseUtils::buildInternal( hknpHybridAabbTree< unsigned int, unsigned int, hkAabb16 >* tree,
 	unsigned int leafNodeIdx, hkAabb16& localRootVolume, hknpBody* bodies, hknpBodyId* idxArray, int numObjects )
@@ -216,6 +219,7 @@ void hknpHybridBroadPhaseUtils::buildInternal( hknpHybridAabbTree< unsigned int,
 	tree->m_nodeManager.getNode( leafNodeIdx ).m_volume = localRootVolume;
 	tree->m_numObjects += numObjects;
 }
+#endif
 
 // src: PC_PDB_2019 0x141794460
 void hknpHybridBroadPhaseUtils::insertToLeaf( hknpBodyId* idx, int numIdx, hknpBody* bodies,

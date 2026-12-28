@@ -1958,7 +1958,7 @@ struct ValidationManager {
     virtual void slot9();
     virtual void slot10();
     virtual void slot11();
-    virtual int32_t finish(int32_t code, uint64_t value);     // 0x60
+    virtual void* finish(int32_t code, uint64_t value);     // 0x60
 };
 
 extern "C" int32_t BSScript_TypeInfo_GetRawType(ValidationTarget* target);
@@ -1967,7 +1967,11 @@ extern "C" uint64_t BSScript_Object_GetHandle(ValidationComponent* component);
 extern ValidationManager* BSScript_Object_pHandlePolicy;
 
 // Runs the target through the manager's validation steps.  src: reasoned name
-int32_t ValidationTarget_Validate(ValidationTarget* target)
+#if defined(__clang__) && defined(_WIN32)
+// Preserve the unit manifest name while returning the full pointer.
+void* ValidationTarget_Validate(ValidationTarget* target) __asm__("?ValidationTarget_Validate@ns_BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable@@YAHPEAUValidationTarget@1@@Z");
+#endif
+void* ValidationTarget_Validate(ValidationTarget* target)
 {
     bool valid = BSScript_TypeInfo_GetRawType(target) == 1;
     if (valid)
@@ -1976,19 +1980,19 @@ int32_t ValidationTarget_Validate(ValidationTarget* target)
         if (component != 0)
         {
             if (!BSScript_Object_pHandlePolicy->checkCode(0x3f, BSScript_Object_GetHandle(component)))
-                return false;
+                return 0;
             component = *BSScript_Variable_AsObjectReference(target);
             if (component == 0)
-                return false;
+                return 0;
             uint64_t value = BSScript_Object_GetHandle(component);
             if (BSScript_Object_pHandlePolicy->checkValue(value))
                 return BSScript_Object_pHandlePolicy->finish(0x3f, value);
             else
-                return false;
+                return 0;
         }
-        return false;
+        return 0;
     }
-    return valid;
+    return 0;
 }
 }   // namespace ns_BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable
 

@@ -13209,9 +13209,19 @@ struct Object
     void* unk70;
 };
 
+#ifdef __clang__
+// RecreateRenderNode consumes the entire image pointer, including the high half.
+struct ImageResource;
+ImageResource* Scaleform_GFx_AS3_Instances_fl_display_BitmapData_GetImageResource(void*)
+    __asm__("?Scaleform_GFx_AS3_Instances_fl_display_BitmapData_GetImageResource@ns_Scaleform_GFx_AS3_Instances_fl_display_Bitmap_GetImageResource@@YAIPEAX@Z");
+ImageResource* Scaleform_GFx_AS3_Instances_fl_display_Bitmap_GetImageResource(Object*)
+    __asm__("?Scaleform_GFx_AS3_Instances_fl_display_Bitmap_GetImageResource@ns_Scaleform_GFx_AS3_Instances_fl_display_Bitmap_GetImageResource@@YAIPEAUObject@1@@Z");
+ImageResource* Scaleform_GFx_AS3_Instances_fl_display_Bitmap_GetImageResource(Object* obj)
+#else
 uint32_t Scaleform_GFx_AS3_Instances_fl_display_BitmapData_GetImageResource(void* ptr);
 
 uint32_t Scaleform_GFx_AS3_Instances_fl_display_Bitmap_GetImageResource(Object* obj)
+#endif
 {
     void* ptr = obj->unk70;
     if (ptr != 0)

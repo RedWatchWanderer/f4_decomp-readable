@@ -181,7 +181,12 @@ public:
 BGSHeadPart::BGSHeadPart()
 {
     formType = 0xf;
+#ifdef __clang__
+    // The reduced class declaration omits virtual slots before InitializeData.
+    BGSHeadPart::InitializeData();
+#else
     InitializeData();
+#endif
 }
 }   // namespace ns_BGSHeadPart_ctor
 

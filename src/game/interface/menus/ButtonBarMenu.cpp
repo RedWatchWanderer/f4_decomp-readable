@@ -718,7 +718,12 @@ ButtonBarMenu::ButtonBarMenu()
 
     BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(msgHolder, 2, 1.0f);
 
+#ifdef __clang__
+    // ScopedUpdate constructs two DisplayInfo objects with aligned matrices.
+    alignas(16) unsigned char displayInfo[0x1d0];
+#else
     BSDisplayInfo displayInfo;
+#endif
     BSGFxDisplayObjectScopedUpdate_SetVisible(BSGFxDisplayObjectScopedUpdate_ctor(&displayInfo, msgHolder), false);
     BSGFxDisplayObjectScopedUpdate_dtor(&displayInfo);
 

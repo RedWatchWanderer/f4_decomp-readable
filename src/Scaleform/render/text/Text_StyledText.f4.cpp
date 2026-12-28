@@ -7064,6 +7064,7 @@ protected:
     UInt32                          ColorV;
     SInt16                          LetterSpacing;
     UInt16                          FontSize;
+    unsigned char                   FormatFlags;
     UInt16       PresentMask;
 public:
     TextFormat(MemoryHeap* pheap = 0);

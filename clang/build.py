@@ -33,12 +33,50 @@ LINE = re.compile(r'(?m)^[ \t]*#[ \t]*line\b')
 CLASH = re.compile(r"(?:conflicting types for|(?:re)?declaration of|redefinition of|functions that differ only in their return type cannot be overloaded) ?'(\w+)'")   # part() did not see it: the other one is in a header, or data
 
 
+def animation_keys(src, t):
+    """Match the four-byte array count consumed by the original DeleteArray callbacks."""
+    if not re.fullmatch(r'Ni(?:Lin|Bez|Step|TCB)(?:Rot|Pos|Float|Bool|Color)Key(?:\.f4|_Insert|_CreateFromStream)\.cpp', src.name):
+        return t
+    # The standalone units declare their heap operators at global scope.
+    def allocate(m):
+        typ, count = m.groups()
+        scope = typ if '.f4.' in src.name else ''
+        return 'f4_keys<%s>(%s, [](size_t n) { return %s::operator new[](n); })' % (typ, count, scope)
+    t = re.sub(r'\bnew (\w+)\[([^\]]+)\]', allocate, t)
+    release = 'T::operator delete[](block)' if '.f4.' in src.name else '::operator delete[](block)'
+    if src.name == 'NiBezFloatKey.f4.cpp':
+        release = 'T::operator delete[](block, sizeof(unsigned) + sizeof(T) * *block)'
+    t = re.sub(r'delete\[\] (\w+);', r'f4_free_keys(\1);', t)
+    return '''#include <new>
+template<class T, class Alloc>
+static T* f4_keys(unsigned count, Alloc alloc) {
+    static_assert(alignof(T) <= 4, "key array requires a different cookie");
+    unsigned* block = static_cast<unsigned*>(alloc(sizeof(unsigned) + sizeof(T) * count));
+    if (!block) return nullptr;
+    *block = count;
+    T* keys = reinterpret_cast<T*>(block + 1);
+    for (unsigned i = 0; i < count; ++i) ::new (keys + i) T;
+    return keys;
+}
+template<class T> static void f4_free_keys(T* keys) {
+    if (!keys) return;
+    unsigned* block = reinterpret_cast<unsigned*>(keys) - 1;
+    for (unsigned i = *block; i; --i) keys[i - 1].~T();
+    %s;
+}
+''' % release + t
+
+
 def adapt(t):
     """Clang's vector types have no member arrays, and shifting -1 is not a constant expression for it. It drops the functions of an unnamed namespace that the
     file does not call, so the namespace gets a name; clang/link_check.py and f4_decomp_exe know it. It takes any array of 16 bytes or more to lie at a multiple of 16,
     which is not so in the game."""
     t = ARRAY.sub(lambda m: m.group() if 'align' in m.group() and re.search(r'\balign\(|\baligned\(', m.group()) else m.group() + ' __attribute__((aligned(1)))', t)
     t = re.sub(r'\bnamespace(\s*)\{', r'inline namespace f4_unnamed\1{', t)
+    # The MSVC matching sources return a reference to a temporary key.
+    # Clang can then discard the entire update of the streamer's first node.
+    t = t.replace('static const StreamRequestKey& GetKey(StreamRequest* apReq)',
+                  'static StreamRequestKey GetKey(StreamRequest* apReq)')
     t = MEMBER.sub(lambda m: '((%s*)&%s)' % (KIND[m.group(2)], m.group(1)) if m.group(2) in KIND else m.group(), t)
     t = RESULT.sub(lambda m: '((%s __attribute__((__vector_size__(16))))%s)' % (KIND[m.group(2)], m.group(1)) if m.group(2) in KIND else m.group(), t)
     t = re.sub(r'\.(?:m128_f32|m128d_f64)(?=\s*\[)', '', t)
@@ -72,7 +110,11 @@ def enums(t, known=()):
 
 
 # Linux puts a derived class's first members into the padding at the end of its base, which Visual C++ leaves alone: the padding gets a name
-TAIL = [('unsigned short m_contactCacheLinearTim;   // 0x60', 'unsigned short m_contactCacheLinearTim; unsigned char f4_tail[14];')]
+TAIL = [
+    ('unsigned short m_contactCacheLinearTim;   // 0x60', 'unsigned short m_contactCacheLinearTim; unsigned char f4_tail[14];'),
+    ('hkRefCountedProperties* m_properties;   // 0x20', 'hkRefCountedProperties* m_properties; unsigned char f4_shape_tail[8];'),
+    ('hkRelArray<hkcdVertex> m_vertices;   // 0x30', 'hkRelArray<hkcdVertex> m_vertices; unsigned char f4_convex_tail[12];'),
+]
 
 
 def directx(t):
@@ -123,6 +165,12 @@ MEND = [(re.compile(a), re.compile(b), c) for a, b, c in [
 ATOMIC = re.compile(r'(?:extern\s+"C"\s+)?(?:__declspec\(\w+\)\s+)?([A-Za-z_][\w\s*]*?)\s*(?:\b__cdecl\s+)?\b((?:f4)?_Interlocked(?!\w*Pointer|\w*128)\w+)\s*\(([^(){};]*)\)\s*;')
 ENGINE = re.compile(r'\bAllocate\(\s*\w+\s*,\s*0\s*,\s*false\s*\)|\bDeallocate\(\s*\w+\s*,\s*false\s*\)')   # what the game's global new and delete do
 USES = {'new': re.compile(r'(?<!operator )\bnew\s+(?!\()'), 'delete': re.compile(r'(?<!operator )\bdelete\b')}
+# These two wrappers forward to the global operators at 0x1400030d0 and
+# 0x140003110. Only accept an unchanged argument and no other statements.
+GLOBAL_WRAPPER = {
+    'new': re.compile(r'operator\s+new\s*\(\s*size_t\s+(\w+)\s*\)\s*\{\s*return\s+AllocateDefaultAlignedBytes\(\1\);\s*\}'),
+    'delete': re.compile(r'operator\s+delete\s*\(\s*void\s*\*\s*(\w+)\s*\)\s*\{\s*FreeDefaultAlignedAllocation\(\1\);\s*\}'),
+}
 
 
 def errors(text):
@@ -196,6 +244,7 @@ def mend(text, k, message, tag, native, col=0, notes=''):
     if m:   # the original compiler takes it, and new and delete in that namespace use it. It may go only where that makes no difference
         d = re.search(r'\boperator\s+%s\s*(?:\[\])?\s*\(([^()]*)' % m.group(1), rows[k])
         if d and re.match(r'[^{]*;', rows[k][d.end():]): pass   # only declared: means the global one
+        elif d and not native and GLOBAL_WRAPPER[m.group(1)].match('\n'.join(rows[k:k + 7]), d.start()): pass
         elif not d or ',' not in d.group(1) and not ENGINE.search('\n'.join(rows[k:k + 7])) and USES[m.group(1)].search('\n'.join(re.sub(r'//.*', '', x) for x in rows)): return None
         rows[k] = re.sub(r'\boperator\s+(new|delete)\s*(?:\[\])?(?=\s*\()', r'f4_\1', rows[k]); return re.sub(r'(?<![\w:*&] )(?<!\w)(?<!::)operator (new|delete)(?=\()', r'f4_\1', '\n'.join(rows))
     if message.startswith("template specialization requires 'template<>'"):   # goes to the start of the declaration, which may be lines above
@@ -313,7 +362,20 @@ def main():
 
         def one(u):
             """(functions compiled, {address: first error}) of one file"""
-            src = root / u['source']; parts = [x for x in BLOCK.split(fix(src.read_bytes().decode('latin-1')))]; parts = part(parts)
+            src = root / u['source']
+            source = src.read_bytes().decode('latin-1')
+            if not native and 'nianimation' in src.parts:
+                source = animation_keys(src, source)
+            if not native and 'interface' in src.parts and 'DisplayObject' in source:
+                # DisplayInfo contains aligned SIMD matrices. Some callers
+                # model it as opaque storage, losing alignment and tail padding.
+                source = re.sub(r'\b(class|struct) (BSGFxDisplayObjectScopedUpdate|DisplayObjectInit)(?=\s*\{)',
+                                r'\1 alignas(16) \2', source)
+                # Other callers only declare byte buffers for the same object.
+                if '0x14210dbe0' in u['symbols'].values() and src.name.startswith('HUD'):
+                    source = re.sub(r'(?m)^([ \t]*)((?:unsigned char|char|uint8_t) \w+\s*\[)(?:0x1c8|0x1d0|464)\];',
+                                    r'\1alignas(16) \g<2>0x1d0];', source)
+            parts = part(BLOCK.split(fix(source)))
             at = {('0x' + re.match(r'// @f4 0x([0-9a-f]+)', p).group(1)): i for i, p in enumerate(parts) if i}; fresh = list(parts); groups = [set(range(1, len(parts)))]; missing = {}; tag = hashlib.md5(u['source'].encode()).hexdigest(); d = top / tag; d.mkdir()
             try:
                 for turn, group in enumerate(groups):   # the whole file; then each function that failed by itself, where the rest of the file cannot clash with it
@@ -323,6 +385,9 @@ def main():
                         inc_dirs = [inc, *[root / x for x in u.get('include', [])], src.parent]
                         if native: c = [a.clang, '--driver-mode=g++', '--target=x86_64-linux-gnu', '-c', *SAFE, '-msse4.1', '-mpopcnt', '-fno-access-control', '-fms-extensions', '-fms-compatibility', '-fms-compatibility-version=19.00', '-fgnuc-version=4.2.1', '-fexceptions', '-fcxx-exceptions', '-fdeclspec', '-fshort-wchar', '-mms-bitfields', '-w', '-Wno-c++11-narrowing', '-D__STDC__=1', '-ferror-limit=0', '-fdiagnostics-format=msvc', '-ffunction-sections', *linux_flags(u['flags']), *common, *['-I' + str(x) for x in inc_dirs], '-o', str(o), str(f)]
                         else: c = [a.clang, '--driver-mode=cl', '--target=x86_64-pc-windows-msvc', '/c', '/nologo', *['/clang:' + x for x in SAFE], '-msse4.1', '-mpopcnt', '-Xclang', '-fno-access-control', '-fmsc-version=1700', '-Wno-everything', '-ferror-limit=0', '/Gy', '/FI' + str(ROOT / 'clang/windows/first.h'), *u['flags'], *common, *['/I' + str(x) for x in inc_dirs], '/Fo' + str(o), '--', str(f)]
+                        # Fallout's small-block allocator can return 8-byte-aligned
+                        # storage for ordinary new (e.g. a 24-byte BSTArray).
+                        if a.target == 'windows': c.insert(2, '/clang:-fnew-alignment=8')
                         try: r = subprocess.run(c, env=env, capture_output=True, text=True, errors='replace', timeout=300, cwd=d)
                         except subprocess.TimeoutExpired: lost.update({i: 'timeout' for i in group if i not in lost}); break
                         if not r.returncode and not real: real = True; continue   # #line moves the errors, so it goes back in only when there are none

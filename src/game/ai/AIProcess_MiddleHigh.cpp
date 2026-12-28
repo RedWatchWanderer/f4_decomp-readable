@@ -2555,14 +2555,28 @@ struct Source
 };
 
 void* ActorUtils_GetWeaponBoneName(void* a, uint32_t b);
+#ifdef __clang__
+void* BSUtilities_GetObjectByName(void* a, void* b, bool c, bool d)
+    __asm__("?BSUtilities_GetObjectByName@ns_AIProcess_GetWeaponBone@@YAHPEAX0_N1@Z");
+#else
 int BSUtilities_GetObjectByName(void* a, void* b, bool c, bool d);
+#endif
 
 struct Owner
 {
+#ifdef __clang__
+    void* AIProcess_GetWeaponBone(Source* source, Target** target, Value value)
+    __asm__("?AIProcess_GetWeaponBone@Owner@ns_AIProcess_GetWeaponBone@@QEAAHPEAUSource@2@PEAPEAUTarget@2@UValue@2@@Z");
+#else
     int AIProcess_GetWeaponBone(Source* source, Target** target, Value value);
+#endif
 };
 
+#ifdef __clang__
+void* Owner::AIProcess_GetWeaponBone(Source* source, Target** target, Value value)
+#else
 int Owner::AIProcess_GetWeaponBone(Source* source, Target** target, Value value)
+#endif
 {
     void* thing = ActorUtils_GetWeaponBoneName(source->GetThing(), value.value);
     if (*target)

@@ -15014,23 +15014,40 @@ void AIProcess_ClearPathLookTarget(uint64_t arg1, uint64_t arg2)
 // @f4 0x140e46370
 namespace ns_AIProcess_GetActorKnowledge {
 struct Part;
+#ifdef __clang__
+void* GetActorKnowledge_Util(Part* part, void* target)
+    __asm__("?GetActorKnowledge_Util@ns_AIProcess_GetActorKnowledge@@YAHPEAUPart@1@@Z");
+#else
 int GetActorKnowledge_Util(Part* part);
+#endif
 
 // An object with an optional part at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
     Part* part;
 
+#ifdef __clang__
+    void* AIProcess_GetActorKnowledge(void* target)
+        __asm__("?AIProcess_GetActorKnowledge@Owner@ns_AIProcess_GetActorKnowledge@@QEAAHXZ");
+#else
     int AIProcess_GetActorKnowledge();
+#endif
 };
 
 // Hands the part on when there is one.
+#ifdef __clang__
+void* Owner::AIProcess_GetActorKnowledge(void* target)
+{
+    return part ? GetActorKnowledge_Util(part, target) : nullptr;
+}
+#else
 int Owner::AIProcess_GetActorKnowledge()
 {
     if (part)
         return GetActorKnowledge_Util(part);
     return 0;
 }
+#endif
 }   // namespace ns_AIProcess_GetActorKnowledge
 
 // @f4 0x140e46930

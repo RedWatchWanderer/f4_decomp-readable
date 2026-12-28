@@ -89213,6 +89213,17 @@ public:
         const ScopeStackType& _saved_scope,
         const Traits& ot
         );
+#ifdef __clang__
+    // Only the copy in CallStack releases the VM registers on return.
+    CallFrame(const CallFrame& other)
+        : DiscardResult(other.DiscardResult), ACopy(true),
+          ScopeStackBaseInd(other.ScopeStackBaseInd), CP(other.CP),
+          pRegisterFile(other.pRegisterFile), pHeap(other.pHeap), pFile(other.pFile),
+          MBIIndex(other.MBIIndex), pSavedScope(other.pSavedScope),
+          OriginationTraits(other.OriginationTraits), pScopeStack(other.pScopeStack),
+          PrevInitialStackPos(other.PrevInitialStackPos), DefXMLNamespace(other.DefXMLNamespace),
+          PrevFirstStackPos(other.PrevFirstStackPos), Invoker(other.Invoker) {}
+#endif
     ~CallFrame();
 public:
     Abc::MbiInd GetMethodBodyInd() const

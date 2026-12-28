@@ -210,7 +210,12 @@ TESObjectARMA::TESObjectARMA()
     BSTArrayHeapAllocator_ctor(&additionalRacesAlloc);
     BSTArrayBase_ctor(&additionalRacesBase);
     formType = 0x69;
+#ifdef __clang__
+    // The reduced class declaration omits virtual slots before InitializeData.
+    TESObjectARMA::InitializeData();
+#else
     InitializeData();
+#endif
 }
 }   // namespace ns_TESObjectARMA_ctor
 

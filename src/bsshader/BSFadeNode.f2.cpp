@@ -93,7 +93,8 @@ struct NiTransform {
   NiPoint3 m_Translate;
   float m_fScale;
 };
-class NiAVObject {
+struct SceneBase { virtual ~SceneBase(); };
+class NiAVObject : public SceneBase {
 public:
   virtual ~NiAVObject();
   SceneMethods *Methods() const {

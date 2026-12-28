@@ -296,8 +296,8 @@ struct __declspec(align(16)) SceneVector {
 struct SceneType;
 extern SceneType NiDirectionalLight_ms_RTTI;
 extern const __m128 DirectX_g_XMInfinity;
-struct SourceLight {
-  virtual void destroy() = 0;
+struct LightBase { virtual void destroy() = 0; };
+struct SourceLight : LightBase {
   virtual void release() = 0;
   virtual SceneType *type() const = 0;
   char transformState[0x98];
@@ -459,8 +459,8 @@ struct __declspec(align(16)) SceneVector {
 struct SceneType;
 extern SceneType NiDirectionalLight_ms_RTTI;
 extern const __m128 DirectX_g_XMInfinity;
-struct SourceLight {
-  virtual void destroy() = 0;
+struct LightBase { virtual void destroy() = 0; };
+struct SourceLight : LightBase {
   virtual void release() = 0;
   virtual SceneType *type() const = 0;
   char transformState[0x98];

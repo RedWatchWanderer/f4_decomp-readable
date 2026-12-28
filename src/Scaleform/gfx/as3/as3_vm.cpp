@@ -19414,12 +19414,24 @@ extern uint8_t* Scaleform_GFx_AS3_ShapeObject_vftable_LogBase;
 extern uint8_t* Scaleform_GFx_AS3_ShapeObject_vftable;
 uint8_t Scaleform_GFx_AS3_AvmDisplayObj_ctor(uint8_t *, uint8_t *);
 
+#ifdef __clang__
+// ResourceId has a copy constructor, so the Windows ABI passes a pointer to
+// a temporary. Keep the name used by the unit's original symbol table.
+void Scaleform_GFx_DisplayObject_ctor(uint8_t *, uint8_t *, uint8_t *, uint32_t *)
+    __asm__("?Scaleform_GFx_DisplayObject_ctor@ns_Scaleform_GFx_AS3_ShapeObject_ctor@@YAEPEAE00E@Z");
+#else
 uint8_t Scaleform_GFx_DisplayObject_ctor(uint8_t *, uint8_t *, uint8_t *, uint8_t);
+#endif
 
 uint8_t * Scaleform_GFx_AS3_ShapeObject_ctor(uint8_t *self,uint8_t *a1,uint64_t a2,uint64_t a3, uint32_t *a5)
 {
+#ifdef __clang__
+    uint32_t id = *a5;
+    Scaleform_GFx_DisplayObject_ctor(self, (uint8_t *)a2, (uint8_t *)a3, &id);
+#else
     (*(uint32_t *)((uint8_t *)&a5 + 0)) = *a5;
     Scaleform_GFx_DisplayObject_ctor((uint8_t *)self,(uint8_t *)(a2),(uint8_t *)(a3),(uint8_t)(&a5));
+#endif
     Scaleform_GFx_AS3_AvmDisplayObj_ctor((uint8_t *)(self + 0x90),(uint8_t *)self);
     *(uint8_t ***)self = &Scaleform_GFx_AS3_ShapeObject_vftable_RefCountBaseWeakSupport;
     *(uint8_t ***)(self + 0x18) = &Scaleform_GFx_AS3_ShapeObject_vftable_LogBase;

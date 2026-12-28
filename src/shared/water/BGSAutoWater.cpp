@@ -201,18 +201,30 @@ WaterMesh *CreateWaterQuad(float width, float height, unsigned repeats, bool use
 // @f4 0x1407d16f0
 namespace ns_BGSAutoWater_CloneWaterRipples {
 struct Part;
+#ifdef __clang__
+typedef Part* CloneResult;
+CloneResult NiObject_Clone(Part*)
+    __asm__("?NiObject_Clone@ns_BGSAutoWater_CloneWaterRipples@@YAHPEAUPart@1@@Z");
+#else
+typedef int CloneResult;
 int NiObject_Clone(Part* part);
+#endif
 
 // An object with an optional part at +0x28.  src: reasoned name
 struct Owner {
     char unknown000[0x28];
     Part* part;
 
-    int BGSAutoWater_CloneWaterRipples();
+#ifdef __clang__
+    CloneResult BGSAutoWater_CloneWaterRipples()
+        __asm__("?BGSAutoWater_CloneWaterRipples@Owner@ns_BGSAutoWater_CloneWaterRipples@@QEAAHXZ");
+#else
+    CloneResult BGSAutoWater_CloneWaterRipples();
+#endif
 };
 
 // Hands the part on when there is one.
-int Owner::BGSAutoWater_CloneWaterRipples()
+CloneResult Owner::BGSAutoWater_CloneWaterRipples()
 {
     if (part)
         return NiObject_Clone(part);

@@ -3769,10 +3769,20 @@ struct LocalD {
     uint8_t index;
 };
 
+#ifdef __clang__
+// The original tail call returns the component pointer in the full RAX.
+typedef void* (*LocalFn)(void*, int, int);
+extern LocalFn pComponentAccessFuncA[]
+    __asm__("?pComponentAccessFuncA@ns_TESForm_GetFormComponent_2@@3PAP6AHPEAXHH@ZA");
+void* TESForm_GetFormComponent_2(LocalD*, int, int)
+    __asm__("?TESForm_GetFormComponent_2@ns_TESForm_GetFormComponent_2@@YAHPEAULocalD@1@HH@Z");
+void* TESForm_GetFormComponent_2(LocalD* self, int a, int b)
+#else
 typedef int (*LocalFn)(void*, int, int);
 extern LocalFn pComponentAccessFuncA[];
 
 int TESForm_GetFormComponent_2(LocalD* self, int a, int b)
+#endif
 {
     auto callAt = [](uint8_t i, LocalD* s, int x, int y) { return pComponentAccessFuncA[i](s, x, y); };
     if (pComponentAccessFuncA[self->index])

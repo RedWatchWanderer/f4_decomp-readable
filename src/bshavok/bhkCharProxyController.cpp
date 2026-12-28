@@ -2175,7 +2175,11 @@ class bhkCharProxyController {
 
     void GetPredictedPositionImpl(hkVector4f &arPos, bool abApplyCenterOffset) const;
 
+#if defined(__clang__) && defined(_WIN32)
+    char padData10[0x1a0 - 0x10];
+#else
     char padData08[0x1a0 - 8];
+#endif
     hkVector4f CenterOffset;
     char pad1b0[0x1d0 - 0x1b0];
     hkVector4f UpVector;
@@ -2187,6 +2191,12 @@ class bhkCharProxyController {
 
 // src: PC_PDB_2019 0x141dc5720
 void bhkCharProxyController::GetPredictedPositionImpl(hkVector4f &arPos, bool abApplyCenterOffset) const {
+#if defined(__clang__) && defined(_WIN32)
+    static_assert(__builtin_offsetof(bhkCharProxyController, CenterOffset) == 0x1a0, "center");
+    static_assert(__builtin_offsetof(bhkCharProxyController, UpVector) == 0x1d0, "up");
+    static_assert(__builtin_offsetof(bhkCharProxyController, CachedPredictedPosition) == 0x450, "cache");
+    static_assert(__builtin_offsetof(bhkCharProxyController, pProxy) == 0x470, "proxy");
+#endif
     hkVector4f cntr;
     if (IsPredictionEnabled()) {
         const hkVector4f &invalid = hkVector4f::getConstant<HK_QUADREAL_MAX>();

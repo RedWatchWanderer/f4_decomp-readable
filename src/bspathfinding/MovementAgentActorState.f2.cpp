@@ -24,7 +24,13 @@ public: virtual bool CanIgnoreFaceTarget() const;
 };
 // src: PC_PDB_2019 0x142502ca0
 bool MovementAgentActorState::CanIgnoreFaceTarget() const {
+#ifdef __clang__
+    // The path follower loads the entire output with movaps.
+    struct alignas(16) PointOutput : NiPoint3 {};
+    PointOutput targetAngle, pathTangent;
+#else
     NiPoint3 targetAngle,pathTangent;
+#endif
     CurrentFaceTarget.ComputeTargetAngle(*state,targetAngle);
     float heading=targetAngle.z;
     if(pRegisterInterface) {

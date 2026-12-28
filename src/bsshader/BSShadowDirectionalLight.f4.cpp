@@ -221,7 +221,13 @@ BSShadowDirectionalLight::BSShadowDirectionalLight(unsigned int aiSplitCount) {
         const float degrees=clampAngle(fSunUpdateThreshold_uValue_str,0.0f,90.0f);
         fCosSunUpdateThreshold=cosf(DEG_TO_RAD_BSShadowDirectionalLight*degrees);
     }
+#ifdef __clang__
+    // The partial vtable puts this at slot 4 (GetProjection), not slot 11.
+    // Match the direct base call in the original constructor.
+    BSShadowLight::SetShadowMapCount(aiSplitCount);
+#else
     SetShadowMapCount(aiSplitCount);
+#endif
     for(unsigned int i=0;i<shadowMapCount;++i) {
         void* storage=MemoryManager::Instance().Allocate(0x1a0,0,false);
         shadowMapData[i].cullingProcess=storage ? new(storage) BSCullingProcess(0) : 0;

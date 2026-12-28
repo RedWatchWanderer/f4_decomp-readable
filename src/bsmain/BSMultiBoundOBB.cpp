@@ -530,7 +530,8 @@ struct VTable
     void (*transform)(BSMultiBoundOBB* object, NiPoint3A* point);
 };
 
-class BSMultiBoundOBB
+struct BoundBase { virtual ~BoundBase(); };
+class BSMultiBoundOBB : public BoundBase
 {
 public:
     virtual bool MoveToWorld(const NiTransform& akWorld);
@@ -541,6 +542,7 @@ public:
     NiMatrix3 Axis;
 };
 
+static_assert(offsetof(BSMultiBoundOBB, Center) == 0x20, "aligned bound center");
 struct Splat3
 {
     __m128 x;

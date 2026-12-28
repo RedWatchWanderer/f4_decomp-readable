@@ -17850,7 +17850,7 @@ public:
     virtual void Slot09();
     virtual void Slot10();
     virtual void Slot11();
-    virtual int ProcessEventSource(uint32_t type, void* source);
+    virtual void* ProcessEventSource(uint32_t type, void* source);
 };
 
 extern EventSourceManager* BSScript_Object_pHandlePolicy;
@@ -17859,25 +17859,29 @@ extern int BSScript_TypeInfo_GetRawType(void* form);
 extern void** BSScript_Variable_AsObjectReference(void* ref);
 extern void* BSScript_Object_GetHandle(void* object);
 
-int BSScript_TypeTraits_TESIdleForm_ExtractFromVariable(void* ref)
+#if defined(__clang__) && defined(_WIN32)
+// Preserve the unit manifest name while returning the full pointer.
+void* BSScript_TypeTraits_TESIdleForm_ExtractFromVariable(void* ref) __asm__("?BSScript_TypeTraits_TESIdleForm_ExtractFromVariable@ns_BSScript_TypeTraits_TESIdleForm_ExtractFromVariable@@YAHPEAX@Z");
+#endif
+void* BSScript_TypeTraits_TESIdleForm_ExtractFromVariable(void* ref)
 {
     bool isReference = BSScript_TypeInfo_GetRawType(ref) == 1;
     void* source;
     if (isReference && isReference && (source = *BSScript_Variable_AsObjectReference(ref)) != 0)
     {
         if (!BSScript_Object_pHandlePolicy->AddEventSource(0x51, BSScript_Object_GetHandle(source)))
-            return false;
+            return 0;
 
         source = *BSScript_Variable_AsObjectReference(ref);
         if (!source)
-            return false;
+            return 0;
 
         void* handle = BSScript_Object_GetHandle(source);
         if (BSScript_Object_pHandlePolicy->RemoveEventSource(handle))
             return BSScript_Object_pHandlePolicy->ProcessEventSource(0x51, handle);
-        return false;
+        return 0;
     }
-    return false;
+    return 0;
 }
 }   // namespace ns_BSScript_TypeTraits_TESIdleForm_ExtractFromVariable
 

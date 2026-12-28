@@ -4138,8 +4138,22 @@ struct MeshBuilder {
     unsigned short triangleCount;
 };
 
+#ifdef __clang__
+// Mesh storage has a 12-byte stride. The intersection routine takes
+// references to aligned 16-byte copies and writes a full vector.
+struct alignas(16) AlignedPoint : MeshPoint {
+    float w;
+    AlignedPoint() = default;
+    AlignedPoint(const MeshPoint& p) : MeshPoint(p), w(0) {}
+};
+static_assert(sizeof(MeshPoint) == 12 && sizeof(AlignedPoint) == 16, "mesh point layout");
+extern bool BSNavmeshMath_GetIntersectionOfPlaneAndSegment(const AlignedPoint&, float,
+                          const AlignedPoint&, const AlignedPoint&, AlignedPoint&)
+    __asm__("?BSNavmeshMath_GetIntersectionOfPlaneAndSegment@ns_BSNavmesh_ClipByPlane@@YA_NUMeshPoint@1@M00AEAU21@@Z");
+#else
 extern bool BSNavmeshMath_GetIntersectionOfPlaneAndSegment(MeshPoint point, float tolerance, MeshPoint start,
                           MeshPoint end, MeshPoint& intersection);
+#endif
 extern unsigned short BSNavmesh_GetOrCreateVertexAt(MeshBuilder* mesh, const MeshPoint& point, float tolerance);
 extern void BSNavmesh_BreakTriangleOnEdge(MeshBuilder* mesh, unsigned short triangle, unsigned edge,
                           unsigned short vertex);
@@ -4155,7 +4169,11 @@ void BSNavmesh_ClipByPlane(MeshBuilder* mesh, const MeshPoint& point, float edge
         unsigned short c = triangle.vertices[2];
         MeshPoint corners[] = {mesh->points[a], mesh->points[b], mesh->points[c]};
         for (unsigned edge = 0; edge < 3; ++edge) {
+#ifdef __clang__
+            AlignedPoint intersection;
+#else
             MeshPoint intersection;
+#endif
             if (BSNavmeshMath_GetIntersectionOfPlaneAndSegment(point, edgeTolerance, corners[edge], corners[(edge + 1) % 3],
                               intersection)) {
                 unsigned short vertex = BSNavmesh_GetOrCreateVertexAt(mesh, intersection, vertexTolerance);
@@ -5918,8 +5936,14 @@ int BSNavmesh_lambda_7d0a68da_operator_call(Lambda* closure, uint32_t precutId, 
     if (count == 1)
     {
         ScrapAllocator* allocator = closure->allocator;
+#ifdef __clang__
+        Functor functor(allocator);
+        uint32_t newIndex = allocator->ids.AddUninitialized(
+            reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor),
+#else
         uint32_t newIndex = allocator->ids.AddUninitialized(
             (BSTArrayBase::IAllocatorFunctor&)Functor(allocator),
+#endif
             (&allocator->heap.capacity)[0],
             sizeof(uint32_t));
         if (newIndex == UINT32_MAX)

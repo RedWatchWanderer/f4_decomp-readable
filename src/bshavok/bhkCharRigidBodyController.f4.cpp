@@ -116,11 +116,20 @@ public:
     VSLOT(65)
     virtual const hkTransformf& GetTransform() const;     // slot 66 (+0x210)
 
+#if defined(__clang__) && defined(_WIN32)
+    // Clang's MS layout reserves 16 bytes before the first data member.
+    hkUint8 pad010[0x1a0 - 0x10];
+#else
     hkUint8 pad008[0x1a0 - 0x8];
+#endif
     hkVector4f kCenterOffset;                    // 1A0
     hkUint8 pad1b0[0x460 - 0x1b0];
     bhkCharacterRigidBody CharRigidBody;         // 460
 };
+#ifdef __clang__
+static_assert(__builtin_offsetof(bhkCharRigidBodyController, kCenterOffset) == 0x1a0, "controller center");
+static_assert(__builtin_offsetof(bhkCharRigidBodyController, CharRigidBody.pCharacterRigidBody) == 0x470, "controller body");
+#endif
 
 // src: PC_PDB_2019 0x141dcb240
 void bhkCharRigidBodyController::GetPositionImpl(hkVector4f& arPos, bool abApplyCenterOffset) const

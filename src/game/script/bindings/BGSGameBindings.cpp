@@ -1467,9 +1467,20 @@ unsigned __int64 BSFixedString_QString(unsigned __int64);
 unsigned __int64 TESDataHandler_GetListFile(unsigned __int64, unsigned __int64);
 unsigned char TESFile_IsCompiledFile(unsigned __int64);
 void TESFile_AdjustFormIDFileIndex(unsigned __int64, void*);
+#ifdef __clang__
+// The script binder receives a TESForm pointer. Keep the unit's symbol
+// names while preserving the entire pointer returned by the lookup.
+struct TESForm;
+TESForm* TESForm_GetFormByNumericID(unsigned int)
+    __asm__("?TESForm_GetFormByNumericID@ns_GameScript_st_Game_GetFormFromFile@@YAII@Z");
+TESForm* GameScript_st_Game_GetFormFromFile(void*, void*, void*, unsigned int, unsigned __int64)
+    __asm__("?GameScript_st_Game_GetFormFromFile@ns_GameScript_st_Game_GetFormFromFile@@YAIPEAX00I_K@Z");
+TESForm* GameScript_st_Game_GetFormFromFile(void*, void*, void*, unsigned int auiArg3, unsigned __int64 auiArg4)
+#else
 unsigned int TESForm_GetFormByNumericID(unsigned int);
 
 unsigned int GameScript_st_Game_GetFormFromFile(void*, void*, void*, unsigned int auiArg3, unsigned __int64 auiArg4)
+#endif
 {
 	unsigned __int64 r0 = BSFixedString_QString(auiArg4);
 	unsigned __int64 r1 = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, r0);
@@ -1479,8 +1490,12 @@ unsigned int GameScript_st_Game_GetFormFromFile(void*, void*, void*, unsigned in
 	if ((unsigned char)r2)
 	{
 	TESFile_AdjustFormIDFileIndex(r1, &auiArg3);
+#ifdef __clang__
+	return TESForm_GetFormByNumericID(auiArg3);
+#else
 	unsigned int r4 = TESForm_GetFormByNumericID(auiArg3);
 	return (unsigned int)r4;
+#endif
 	}
 	}
 	return 0;

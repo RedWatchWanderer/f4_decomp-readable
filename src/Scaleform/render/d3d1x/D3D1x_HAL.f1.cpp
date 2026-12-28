@@ -1663,13 +1663,13 @@ public:
 };
 template<> void ShaderInterfaceBase<D3D1x::Uniform,D3D1x::ShaderPair>::SetMatrix(const D3D1x::ShaderPair& sd,unsigned var,const Matrix2x4<float>& m1,const MatrixPoolImpl::HMatrix& m2,const MatrixState* matrices,unsigned index,unsigned batch) {
     if (m2.Has3D()) {
-        Matrix3x4<float> model;
+        __declspec(align(16)) Matrix3x4<float> model;
         model.MultiplyMatrix(m2.Get<Matrix3x4<float> >(),m1);
-        Matrix4x4<float> final;
+        __declspec(align(16)) Matrix4x4<float> final;
         final.MultiplyMatrix(matrices->GetUVP(),model);
         SetUniform(sd,var,final.rows[0],16,index,batch);
     } else {
-        Matrix2x4<float> final;
+        __declspec(align(16)) Matrix2x4<float> final;
         final.SetToAppend(m1,m2.Get<Matrix2x4<float> >(),matrices->viewport);
         SetUniform(sd,var,final.rows[0],8,index*2,batch);
     }

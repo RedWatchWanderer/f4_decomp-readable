@@ -1304,7 +1304,12 @@ public:
     void SetPosition(hkVector4f const& pos, bool clear, bool teleport);
     void SetBSReference(unsigned int id, void* ref);
 
+#if defined(__clang__) && defined(_WIN32)
+    // Account for Clang's 16-byte vfptr area in this SIMD-aligned base.
+    unsigned char pad0[0x158 - 0x10];
+#else
     unsigned char pad0[0x158 - 8];
+#endif
     float m_f158;
     float m_f15c;
     unsigned char pad1[0x1d0 - 0x160];
@@ -1339,6 +1344,10 @@ extern "C" hknpBSWorld* bhkNPCollisionObject_AccessWorld(void* obj);
 // src: PC_PDB_2019 0x141dca7d0
 void bhkCharRigidBodyController::Init(bhkCharRigidBodyControllerCinfo& arInfo)
 {
+#ifdef __clang__
+    static_assert(__builtin_offsetof(bhkCharRigidBodyController, m_v1d0) == 0x1d0, "controller vector");
+    static_assert(__builtin_offsetof(bhkCharRigidBodyController, body) == 0x460, "rigid body");
+#endif
     bhkCharacterRigidBodyCinfo& info = arInfo.RBInfo;
     info.m_v70 = m_v1d0;
     info.m_f58 = 4.0f;

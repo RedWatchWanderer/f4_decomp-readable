@@ -62,7 +62,7 @@ void UpdateVectors(UpdateTarget* target, GameObject* obj)
 {
     if (!bhkCharacterController_GetShape(obj))
         return;
-    Matrix matrix;
+    __declspec(align(16)) Matrix matrix;
     ((TransformFn)obj->vtbl[0x1b8 / sizeof(void*)])(obj, &matrix);
     for (int i = 0; i < 4; ++i) {
         __m128 v = _mm_set_ps(0.0f, obj->field424, 0.0f, 0.0f);

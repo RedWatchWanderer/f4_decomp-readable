@@ -716,7 +716,9 @@ struct LoadedData {
   void *root;
   NiAVObject *data3D;
 };
-class TESObjectREFR {
+// An 8-byte primary base keeps the aligned transform at its original offset.
+struct ReferenceBase { virtual void ReservedSlot00(); };
+class TESObjectREFR : public ReferenceBase {
 public:
   virtual void ReservedSlot00();
   virtual void ReservedSlot01();
@@ -1256,7 +1258,9 @@ struct TESObjectCELL
 };
 
 // src: PDB 1.10.155: TESObjectREFR, with the vtable slots this file needs.
-class __declspec(novtable) TESObjectREFR
+// An 8-byte primary base keeps the aligned transform at its original offset.
+struct ReferenceBase { virtual void slot000(); };
+class __declspec(novtable) TESObjectREFR : public ReferenceBase
 {
 public:
     virtual void slot000();
@@ -1891,7 +1895,9 @@ struct OBJ_REFR
 extern BSFixedString FixedStrings_strLookAtNode;
 extern const NiPoint3 NiPoint3_ZERO;
 
-class TESObjectREFR
+// An 8-byte primary base keeps the aligned transform at its original offset.
+struct ReferenceBase { virtual void VirtualSlot000(); };
+class TESObjectREFR : public ReferenceBase
 {
 public:
     virtual void VirtualSlot000();

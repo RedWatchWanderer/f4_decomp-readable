@@ -816,6 +816,11 @@ public:
     class NodeData : public ContextData_ImplMixin<NodeData, TreeContainer::NodeData>
     {
     public:
+#ifdef __clang__
+        // Use the shared root constructor at 0x1420f7e30. The reduced
+        // declarations here leave the child array and viewport uninitialized.
+        NodeData();
+#endif
         Viewport VP;
         Color    BGColor;
     };

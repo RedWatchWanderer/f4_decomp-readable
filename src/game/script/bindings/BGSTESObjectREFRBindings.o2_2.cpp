@@ -4656,7 +4656,7 @@ struct IHandler {
     virtual bool Unk48();
     virtual bool Unk50();
     virtual bool Unk58();
-    virtual int Commit(int id, void* data);
+    virtual void* Commit(int id, void* data);
 };
 
 extern IHandler* BSScript_Object_pHandlePolicy;
@@ -4664,7 +4664,11 @@ extern int BSScript_TypeInfo_GetRawType(void* self);
 extern void** BSScript_Variable_AsObjectReference(void* self);
 extern void* BSScript_Object_GetHandle(void* self);
 
-int BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSTESObjectREFRBindings(void* self)
+#if defined(__clang__) && defined(_WIN32)
+// Preserve the unit manifest name while returning the full pointer.
+void* BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSTESObjectREFRBindings(void* self) __asm__("?BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSTESObjectREFRBindings@ns_BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSTESObjectREFRBindings@@YAHPEAX@Z");
+#endif
+void* BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSTESObjectREFRBindings(void* self)
 {
     bool ok = BSScript_TypeInfo_GetRawType(self) == 1;
     if (!ok)

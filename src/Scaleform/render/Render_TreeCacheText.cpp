@@ -797,7 +797,13 @@ class CacheEffectChain
 };
 }}
 namespace Scaleform { namespace Render {
+#ifdef __clang__
+// Keep the list links immediately after the vptr, as in TreeCacheContainer.
+struct CacheNodeVptr { virtual ~CacheNodeVptr(); };
+class TreeCacheNode : public CacheNodeVptr, public ListNode<TreeCacheNode>,
+#else
 class TreeCacheNode : public ListNode<TreeCacheNode>,
+#endif
                       public NewOverrideBase<StatRender_TreeCache_Mem>
 {
 public:
@@ -833,6 +839,10 @@ public:
     inline TreeNode*       GetNode() const     { return pNode; }
     inline const NodeData* GetNodeData() const { return GetNode()->GetDisplayData(); }
 };
+#ifdef __clang__
+static_assert(offsetof(TreeCacheNode, pNode) == 0x20, "node offset");
+static_assert(sizeof(TreeCacheNode) == 0x70, "tree cache base size");
+#endif
 class TreeCacheMeshBase : public TreeCacheNode
 {
 public:

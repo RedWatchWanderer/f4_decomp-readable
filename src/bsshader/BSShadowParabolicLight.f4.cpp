@@ -154,7 +154,12 @@ public:
 // src: PC_PDB_2019 0x1428da760
 BSShadowParabolicLight::BSShadowParabolicLight(bool abOmni) {
   MemoryContext context(0x1b);
+#ifdef __clang__
+  // The partial base class omits virtual slots. The original calls this directly.
+  BSShadowLight::SetShadowMapCount(abOmni ? 2 : 1);
+#else
   SetShadowMapCount(abOmni ? 2 : 1);
+#endif
   Map(0).spCamera = new NiCamera;
   Map(0).spAccumulator = new BSShaderAccumulator(BCM_DEFAULT);
   Map(0).spAccumulator->field560 = 0x11;

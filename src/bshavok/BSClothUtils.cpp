@@ -979,7 +979,12 @@ struct TransformOwner
 void TransformOwner::BSClothUtils_BSTransformSet_TransformUnparentedBones(const TransformSource* source)
 {
     if (unk38) {
+#ifdef __clang__
+        // HK2NINS_NiTransform stores four aligned SIMD rows.
+        alignas(16) Transform4 transform;
+#else
         Transform4 transform;
+#endif
         transform.m33 = 1.0f;
         HK2NINS_NiTransform(&transform, source);
         Transform4* transformPtr = &transform;
@@ -6178,7 +6183,9 @@ class hclBuffer
 {
 public:
     virtual void v0();
+#if !defined(__clang__) || !defined(_WIN32)
     uint8_t pad08[8];
+#endif
     __m128* ptr10;           // 0x10
     uint8_t pad18[0x20];
     __m128* ptr38;           // 0x38
@@ -6208,6 +6215,14 @@ public:
 // src: PC_PDB_2019 0x141db3e60
 hkResult BSTriShapeBuffer::notifyBeginAccess(const hclBufferUsage&)
 {
+#if defined(__clang__) && defined(_WIN32)
+    static_assert(__builtin_offsetof(hclBuffer, ptr10) == 0x10, "positions");
+    static_assert(__builtin_offsetof(hclBuffer, ptr38) == 0x38, "normals");
+    static_assert(__builtin_offsetof(hclBuffer, ptr50) == 0x50, "tangents");
+    static_assert(__builtin_offsetof(hclBuffer, ptr68) == 0x68, "binormals");
+    static_assert(__builtin_offsetof(hclBuffer, m80) == 0x80, "transform");
+    static_assert(__builtin_offsetof(BSTriShapeBuffer, spTriShape) == 0x110, "shape");
+#endif
     ptr10 = pPositionBuffer;
     ptr38 = pNormalBuffer;
     ptr68 = pBiNormalBuffer;

@@ -772,8 +772,20 @@ void BSFixedString_dtor(void*);
 
 void BShkbAnimationGraph_PopSpeedContour(Object* apArg1, void* apArg2, void* apArg3)
 {
+#if defined(__clang__) && defined(_WIN32)
+    // The queue functions access the identifier, name and flag as one record.
+    struct ContourInfo {
+        uint64_t identifier;
+        StackObj28 nameAndFlag;
+    } contour;
+    static_assert(sizeof(ContourInfo) == 24, "speed contour queue stride");
+    static_assert(__builtin_offsetof(ContourInfo, nameAndFlag) == 8, "contour name");
+    void* tmp = &contour;
+    StackObj28& tmp2 = contour.nameAndFlag;
+#else
     unsigned char tmp[8];
     StackObj28 tmp2;
+#endif
     int tmp3;
     SubgraphIdentifier_ctor_BSSubGraphDataTypes(tmp, apArg2, apArg3);
     BSFixedString_ctor(&tmp2);

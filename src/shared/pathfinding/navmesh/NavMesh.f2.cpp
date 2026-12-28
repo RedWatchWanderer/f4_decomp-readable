@@ -100,6 +100,10 @@ float NavMesh_HavokPick(void* cell, const Point3* point1, const Point3* point2)
     float dx = point1->x - point2->x;
     float dy = point1->y - point2->y;
     float dz = point1->z - point2->z;
+#ifdef __clang__
+    // GetHitFraction loads the vector at query + 0x30 with movaps.
+    alignas(16)
+#endif
     Query query;
     bhkPickData_ctor_NiPoint3(&query, 0x6002a, point1, point2);
 

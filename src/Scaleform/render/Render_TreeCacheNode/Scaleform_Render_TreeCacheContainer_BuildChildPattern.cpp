@@ -957,10 +957,20 @@ public:
 };
 
 // src: Render/Render_TreeCacheNode.h:215
+#ifdef __clang__
+// Keep the list links at +8 and avoid padding from empty base classes.
+struct CacheNodeVptr { virtual ~CacheNodeVptr(); };
+class TreeCacheNode : public CacheNodeVptr
+{
+public:
+    TreeCacheNode* pPrev;
+    TreeCacheNode* pNext;
+#else
 class TreeCacheNode : public ListNode<TreeCacheNode>,
                       public NewOverrideBase<StatRender_TreeCache_Mem>
 {
 public:
+#endif
     TreeCacheRoot*          pRoot;
     TreeNode*               pNode;
     Renderer2DImpl*         pRenderer2D;
@@ -1016,6 +1026,10 @@ public:
     virtual bool    IsPatternChainValid() const;
     virtual void    forceUpdateImages();
 };
+#ifdef __clang__
+static_assert(offsetof(TreeCacheNode, pNode) == 0x20, "node offset");
+static_assert(offsetof(TreeCacheNode, UpdateFlags) == 0x4c, "flags offset");
+#endif
 
 // src: Render/Render_TreeCacheNode.h:412
 class TreeCacheContainer : public TreeCacheNode

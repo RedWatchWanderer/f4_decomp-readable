@@ -310,9 +310,16 @@ struct BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
         ScrapFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         functor.allocator = this;
+#ifdef __clang__
+        // AddUninitialized can allocate the first buffer or move an existing one.
+        const uint32_t index = AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), capacity, sizeof(T));
+        if (index != 0xffffffff)
+            static_cast<T*>(data)[index] = 0;
+#else
         T* slot = &static_cast<T*>(data)[AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), capacity, sizeof(T))];
         if (slot)
             *slot = 0;
+#endif
     }
     __forceinline void RemoveFirst() {
         if (size == 1) {

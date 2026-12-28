@@ -12117,7 +12117,9 @@ public:
     virtual NiNode* IsNode();
     virtual const NiNode* IsNode() const;
 
+#if !defined(__clang__) || !defined(_WIN32)
     unsigned int m_uiRefCount;   // 0x08
+#endif
     BSFixedString m_kName;       // 0x10
     void* m_spControllers;       // 0x18
     void* m_pExtra;              // 0x20
@@ -12150,6 +12152,13 @@ class NiNode : public NiAVObject
 public:
     NiTObjectArray m_kChildren;   // 0x120
 };
+
+#if defined(__clang__) && defined(_WIN32)
+static_assert(__builtin_offsetof(NiAVObject, m_kName) == 0x10, "child name");
+static_assert(__builtin_offsetof(NiAVObject, m_pkParent) == 0x28, "parent");
+static_assert(__builtin_offsetof(NiAVObject, m_kLocal) == 0x30, "local transform");
+static_assert(__builtin_offsetof(NiNode, m_kChildren) == 0x120, "child array");
+#endif
 
 struct ChildIterator
 {

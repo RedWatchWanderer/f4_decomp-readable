@@ -215,18 +215,32 @@ void Sky_SetWetnessEnvMap_Owner::Sky_SetWetnessEnvMap()
 // @f4 0x14064c9a0
 namespace ns_Sky_GetFog {
 struct Sky_GetFog_Object;
+#ifdef __clang__
+void* Atmosphere_GetFog(Sky_GetFog_Object* object)
+    __asm__("?Atmosphere_GetFog@ns_Sky_GetFog@@YAIPEAUSky_GetFog_Object@1@@Z");
+#else
 uint32_t Atmosphere_GetFog(Sky_GetFog_Object* object);
+#endif
 
 // Reasoned: Atmosphere_GetFog of the object at 0x70, or 0.
 struct Sky_GetFog_Owner
 {
+#ifdef __clang__
+    void* Sky_GetFog() const
+    __asm__("?Sky_GetFog@Sky_GetFog_Owner@ns_Sky_GetFog@@QEBAIXZ");
+#else
     uint32_t Sky_GetFog() const;
+#endif
 
     uint8_t         unk00[0x70];
     Sky_GetFog_Object* object; // 0x70
 };
 
+#ifdef __clang__
+void* Sky_GetFog_Owner::Sky_GetFog() const
+#else
 uint32_t Sky_GetFog_Owner::Sky_GetFog() const
+#endif
 {
     return object ? Atmosphere_GetFog(object) : 0;
 }

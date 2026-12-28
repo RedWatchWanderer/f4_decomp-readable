@@ -185,7 +185,12 @@ public:
     virtual void unresolved_vfunc_088(); virtual void unresolved_vfunc_089(); virtual void unresolved_vfunc_08a(); virtual void unresolved_vfunc_08b();
     virtual NiAVObject* Get3D();          // slot 140 (+0x460): 0x140405e50
 
+#if defined(__clang__) && defined(_WIN32)
+    // Clang reserves 16 bytes for the vfptr area of this aligned class.
+    unsigned char unk010[0xb8 - 0x10];
+#else
     unsigned char unk008[0xb0];   // 0x8: TESForm, the handle reference count and the interface bases
+#endif
     TESObjectCELL* pParentCell;   // 0xb8
     OBJ_REFR data;                // 0xc0
     LOADED_REF_DATA* pLoadedData;   // 0xf0
@@ -196,6 +201,13 @@ public:
     bool bPredestroyed;           // 0x10b
     unsigned char pad010c[0x4];
 };
+
+#if defined(__clang__) && defined(_WIN32)
+static_assert(__builtin_offsetof(TESObjectREFR, pParentCell) == 0xb8, "parent cell");
+static_assert(__builtin_offsetof(TESObjectREFR, data.Location) == 0xd0, "position");
+static_assert(__builtin_offsetof(TESObjectREFR, spExtraList) == 0x100, "extra data");
+static_assert(sizeof(TESObjectREFR) == 0x110, "actor base");
+#endif
 
 // Actor: the shared header gives the layout but neither the virtual table nor the two members this function needs.
 // The bases are the shared ones, so ActorState's bitfields keep their offsets (ActorState at 0x128).

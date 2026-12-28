@@ -11835,6 +11835,18 @@ public:
 class NiNode;
 
 // src: PC_PDB_2019 (vtable slots from the code)
+#if defined(__clang__) && defined(_WIN32)
+// Isolate the 8-aligned prefix from the SIMD transform.
+struct SceneObjectRef
+{
+    virtual ~SceneObjectRef();
+    volatile long m_uiRefCount;
+    uint8_t pad0c[0x28 - 0x0c];
+};
+class NiAVObject : public SceneObjectRef
+{
+public:
+#else
 class NiAVObject
 {
 public:
@@ -11842,9 +11854,15 @@ public:
 
     volatile long m_uiRefCount;     // 08
     uint8_t pad0c[0x28 - 0x0c];
+#endif
     NiNode* m_pkParent;             // 28
     NiTransform m_kLocal;           // 30
 };
+#if defined(__clang__) && defined(_WIN32)
+static_assert(__builtin_offsetof(NiAVObject, m_uiRefCount) == 8, "references");
+static_assert(__builtin_offsetof(NiAVObject, m_pkParent) == 0x28, "parent");
+static_assert(__builtin_offsetof(NiAVObject, m_kLocal) == 0x30, "local");
+#endif
 
 // src: PC_PDB_2019
 class bhkNPCollisionObject;
