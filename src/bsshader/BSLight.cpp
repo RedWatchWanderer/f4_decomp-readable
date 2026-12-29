@@ -14,6 +14,17 @@
 #include "NiPoint2.h"
 #include "BSTSingletonSDM.h"
 #include "BSIntrusiveRefCounted.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
+#include <DirectXMath.h>
+#include "shared/NiTObjectArray.h"
+#include <xmmintrin.h>
+#include "NiTransform.h"
+#include "shared/NiFrustum.h"
+#include "shared/NiColorA.h"
+#include "shared/BSShader.h"
+#include <stdlib.h>
+#include <windows.h>
 
 // @f4 0x14285a930
 namespace ns_BSLight_ctor {
@@ -1628,3 +1639,1143 @@ void atexit_BSLight_spFadeNodeListFenceObject()
         object->DeleteThis();
 }
 }   // namespace ns_atexit_BSLight_spFadeNodeListFenceObject
+
+// @f4 0x14285b250
+namespace ns_BSLight_RemoveLightFromRoomAndPortals {
+template <class T>
+struct SceneLinks : BSTArrayHeapAllocator, BSTArrayBase {
+    int find(T* item) const {
+        int index = -1;
+        for (unsigned i = 0; i < size && index == -1; ++i)
+            if (static_cast<T**>(data)[i] == item)
+                index = i;
+        return index;
+    }
+    void removeAt(unsigned index) {
+        unsigned remaining = size - index - 1;
+        unsigned moved = remaining < 1u ? remaining : 1u;
+        MoveItems(data, index, size - moved, moved, sizeof(T*));
+        --size;
+    }
+};
+
+struct SceneGroup;
+struct SceneMember;
+struct SceneOwner {
+    char sceneState[0xf0];
+    SceneLinks<SceneGroup> groups;
+    SceneLinks<SceneMember> members;
+};
+struct SceneObject {
+    char objectState[0x140];
+    SceneLinks<SceneOwner> owners;
+};
+struct SceneMember {
+    char memberState[0x140];
+    SceneObject* object;
+};
+struct SceneLink {
+    SceneLink* next;
+    SceneLink* previous;
+    SceneMember* member;
+};
+struct SceneGroup {
+    char groupState[0x150];
+    SceneLink* first;
+    char listState[0x40];
+    SceneLinks<SceneOwner> owners;
+};
+struct SceneFilter;
+void* BSPortalGraphEntry_GetVisibilityFromMap(SceneFilter*, SceneObject*);
+
+void BSLight_RemoveLightFromRoomAndPortals(SceneOwner* owner, SceneFilter* filter, SceneGroup* group)
+{
+    int ownerIndex = group->owners.find(owner);
+    if (ownerIndex != -1)
+        group->owners.removeAt(ownerIndex);
+    int groupIndex = owner->groups.find(group);
+    if (groupIndex != -1)
+        owner->groups.removeAt(groupIndex);
+    SceneLink* link = group->first;
+    while (link) {
+        SceneMember*& value = link->member;
+        link = link->next;
+        SceneMember* member = value;
+        if (member && (!filter || !BSPortalGraphEntry_GetVisibilityFromMap(filter, member->object))) {
+            int objectOwnerIndex = member->object->owners.find(owner);
+            if (objectOwnerIndex != -1)
+                member->object->owners.removeAt(objectOwnerIndex);
+            int memberIndex = owner->members.find(member);
+            if (memberIndex != -1)
+                owner->members.removeAt(memberIndex);
+        }
+    }
+}
+}   // namespace ns_BSLight_RemoveLightFromRoomAndPortals
+
+// @f4 0x14285b4c0
+namespace ns_BSLight_AddObject {
+// src: reasoned 0x14285b4c0
+class BSCullingProcess;
+class NiGeometry_x { public: char pad[0xbc]; int vertexCount; };
+class NiAVObject {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual NiGeometry_x* AsGeometry();
+    char pad[0x108 - 8];
+    unsigned __int64 flags;
+};
+class NiRefObject { public: virtual ~NiRefObject(); virtual void v1(); virtual void v2(); };
+class BSLight : public NiRefObject {
+public:
+    virtual bool IsDisabled();
+    void AddObject(NiAVObject* apAVObject, BSCullingProcess* apCullingProcess, bool abActiveOnly);
+    friend void BSLight_AddObject(BSLight*, NiAVObject*, BSCullingProcess*, bool);
+protected:
+    void ParseObjectAddRadius(NiAVObject* apAVObject, BSCullingProcess* apCullingProcess, bool abActiveOnly);
+};
+void BSLight_AddObject(BSLight* self, NiAVObject* obj, BSCullingProcess* cull, bool activeOnly)
+{
+    if (self->IsDisabled())
+        return;
+    if (!obj)
+        return;
+    NiGeometry_x* geom = obj->AsGeometry();
+    if (!geom)
+        return;
+    if (activeOnly) {
+        unsigned __int64 f = obj->flags;
+        unsigned char b42 = (unsigned char)(f >> 42) & 1;
+        if (!b42) {
+            unsigned char b11 = (unsigned char)(f >> 11) & 1;
+            if (!b11)
+                return;
+        }
+    }
+    if (obj->flags & 1)
+        return;
+    if (geom->vertexCount == 0)
+        return;
+    self->ParseObjectAddRadius((NiAVObject*)geom, cull, activeOnly);
+}
+}   // namespace ns_BSLight_AddObject
+
+// @f4 0x14285b560
+namespace ns_BSLight_AddObjectCullVis {
+class NiNode;
+class BSFadeNode;
+
+
+class NiAVObject {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual NiNode* IsNode();          // 20
+    virtual void Unk05();
+    virtual BSFadeNode* IsFadeNode();  // 30
+
+    bool GetFlag(unsigned int uiBit) const { return ((m_uFlags >> uiBit) & 1) != 0; }
+
+    char pad08[0xb0 - 0x08];
+    NiBound m_kWorldBound;       // B0
+    char padc0[0x108 - 0xc0];
+    unsigned __int64 m_uFlags;   // 108
+};
+
+template <class T>
+class NiPointer {
+public:
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+class NiNode : public NiAVObject {
+public:
+    char pad110[0x120 - 0x110];
+    NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;  // 120
+};
+
+class BSFadeNode : public NiNode {
+};
+
+class BSCullingProcess {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk30();
+    virtual bool TestBaseVisibility(const NiBound& kBound);  // F8
+};
+
+class BSLight : public NiRefObject {
+public:
+    void AddObjectCullVis(NiAVObject* apAVObject, BSCullingProcess* apCullingProcess, bool abActiveOnly);
+    void AddFadeNode(BSFadeNode* apFadeNode);
+};
+
+// src: PC_PDB_2019 0x14285b560
+void BSLight::AddObjectCullVis(NiAVObject* apAVObject, BSCullingProcess* apCullingProcess, bool abActiveOnly)
+{
+    if (abActiveOnly && !apAVObject->GetFlag(42) && !apAVObject->GetFlag(11))
+        return;
+    if (!apAVObject)
+        return;
+
+    NiNode* pNode = apAVObject->IsNode();
+    if (!pNode || !apCullingProcess->TestBaseVisibility(apAVObject->m_kWorldBound))
+        return;
+
+    unsigned int uiCount = pNode->m_kChildren.m_usSize;
+    for (unsigned int i = 0; i < uiCount; ++i) {
+        NiAVObject* pChild = pNode->m_kChildren.m_pBase[i];
+        if (!pChild)
+            continue;
+        if (pChild->GetFlag(14)) {
+            BSFadeNode* pFadeNode = pChild->IsFadeNode();
+            if (pFadeNode) {
+                if (apCullingProcess->TestBaseVisibility(apAVObject->m_kWorldBound))
+                    AddFadeNode(pFadeNode);
+                continue;
+            }
+        }
+        AddObjectCullVis(pChild, apCullingProcess, abActiveOnly);
+    }
+}
+}   // namespace ns_BSLight_AddObjectCullVis
+
+// @f4 0x14285b860
+namespace ns_BSLight_AddFadeNodeLocked {
+extern "C" __declspec(dllimport) int __stdcall SwitchToThread();
+
+struct Request;
+
+struct GuardedQueue;
+void BSLight_AddFadeNode(GuardedQueue* queue, Request* request);
+
+// Queue guarded by a simple yield lock at 0x160.
+struct GuardedQueue
+{
+    uint8_t pad000[0x160];
+    long lock;  // 0x160
+
+    void BSLight_AddFadeNodeLocked(Request* request);
+};
+
+// Runs the queue operation while holding the lock, yielding the thread while it is taken.
+void GuardedQueue::BSLight_AddFadeNodeLocked(Request* request)
+{
+    while (_InterlockedCompareExchange(&lock, 1, 0) == 1)
+        SwitchToThread();
+    _mm_mfence();
+    BSLight_AddFadeNode(this, request);
+    lock = 0;
+}
+}   // namespace ns_BSLight_AddFadeNodeLocked
+
+// @f4 0x14285b8d0
+namespace ns_BSLight_RemoveObject {
+class Item {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void* Get();  // slot 4
+};
+void BSLight_ParseObjectRemove(void* object, void* value);
+
+// Passes the item's slot-4 value to BSLight_ParseObjectRemove when there is one.
+void BSLight_RemoveObject(void* object, Item* item)
+{
+    if (item) {
+        void* value = item->Get();
+        if (value) {
+            BSLight_ParseObjectRemove(object, value);
+        }
+    }
+}
+}   // namespace ns_BSLight_RemoveObject
+
+// @f4 0x14285b910
+namespace ns_BSLight_RemoveFadeNode {
+// src: RTTI, the scene graph's primary inheritance chain.
+class NiObject : public NiRefObject {};
+class NiAVObject : public NiObject {};
+class NiNode : public NiAVObject {};
+class BSFadeNode : public NiNode {
+    template <class T> friend class NiPointer;
+};
+class NiLight;
+
+// src: PC_PDB_2019, reference-counted scene object pointer.
+template <class T>
+class NiPointer {
+public:
+    NiPointer(T* object) : m_pObject(object)
+    {
+        if (m_pObject)
+            m_pObject->IncRefCount();
+    }
+
+    // src: reasoned name for initializing a lookup view.
+    enum Borrowed { Borrow };
+    NiPointer(T* object, Borrowed) : m_pObject(object) {}
+
+    // Q14: Keep the pointer load in the deletion path after the reference-count update.
+    ~NiPointer() throw()
+    {
+        if (m_pObject) {
+            const long count = DecrementReference(m_pObject);
+            if (count == 0)
+                m_pObject->DeleteThis();
+        }
+    }
+
+private:
+    // src: reasoned name for the atomic reference count update.
+    static long DecrementReference(T* object)
+    {
+        return _InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount));
+    }
+
+    T* m_pObject; // src: reasoned name for the retained object.
+};
+
+// src: PC_PDB_2019, list type and specialization in the Remove symbol.
+template <class T>
+class NiTPointerAllocator;
+template <class T>
+class NiTListItem;
+
+template <class Allocator, class T>
+class NiTListBase {
+protected:
+    virtual ~NiTListBase();
+
+    // src: reasoned names for the doubly linked list state.
+    NiTListItem<T>* m_pkHead;
+    NiTListItem<T>* m_pkTail;
+    unsigned int m_uiCount;
+};
+
+template <class Allocator, class T>
+class NiTPointerListBase : public NiTListBase<Allocator, T> {
+public:
+    // src: PC_PDB_2019 0x14285f3a0
+    T Remove(const T& item) throw(); // Q14: The removal call has no exception cleanup in this build.
+    T RemovePos(void*& position) throw(); // src: PC_PDB_2019 0x14285f860
+};
+
+template <class T>
+class FadeNodeListT : public NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, T> {
+public:
+    // src: PC_PDB_2019 0x14285f7b0
+    void RemoveItem(BSFadeNode* node, void* position) throw()
+    {
+        if (!position) {
+            // Q14: The scoped reference owns the node while the list reads the lookup key.
+            static_assert(sizeof(T) == sizeof(position), "Lookup key must fit in the cursor storage");
+            static_assert(__alignof(T) <= __alignof(void*), "Lookup key must use pointer alignment");
+            const T* key = ::new (&position) T(node, T::Borrow);
+            const T retainedNode(node);
+            const T removed = this->Remove(*key);
+        } else {
+            this->RemovePos(position);
+        }
+    }
+
+};
+
+// src: PC_PDB_2019, aligned position and rotation types in BSLight.
+class __declspec(align(16)) NiPoint3A : public NiPoint3 {
+};
+
+
+// src: PC_PDB_2019, BSLight layout through FadeNodeListLock.
+class BSLight : public NiRefObject {
+public:
+    void RemoveFadeNode(BSFadeNode* apGeom);
+
+private:
+    float fLODDimmer;
+    float fLuminance;
+    unsigned int usFrustumCull;
+    DirectX::XMFLOAT4X4A kGoboProjection;
+    NiMatrix3 kShapeRotation;
+    NiPoint3A bPointPosition;
+    union {
+        float fCenterAndHalfExtents[6];
+        float fRadius;
+        float fSpotParam[2];
+    };
+    NiPointer<NiLight> spLight;
+    FadeNodeListT<NiPointer<BSFadeNode> > lFadeNodeList;
+    BSSpinLock FadeNodeListLock;
+};
+
+// src: PC_PDB_2019 0x14285b910
+void BSLight::RemoveFadeNode(BSFadeNode* apGeom)
+{
+    BSAutoLock<BSSpinLock> lock(FadeNodeListLock);
+    lFadeNodeList.RemoveItem(apGeom, nullptr);
+}
+}   // namespace ns_BSLight_RemoveFadeNode
+
+// @f4 0x14285bb70
+namespace ns_BSLight_InitSDM {
+struct vc0 {
+    virtual void s0();
+    virtual void s1();
+};
+
+extern "C" {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern void* BSLight_spFadeNodeListFenceObject;
+void MemoryManager_UpdateInitState(void*, void*);
+void* MemoryManager_Allocate(void*, int, int, unsigned char);
+__int64 BSFadeNode_ctor(__int64);
+__int64 BSFixedString_ctor_char(__int64, __int64);
+void NiObjectNET_SetName_2(__int64, __int64);
+void BSFixedString_dtor(__int64);
+}
+
+void BSLight_InitSDM(__int64 dummy)
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    __int64 result = (__int64)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1c0, 0x10, 1);
+    if (result != 0) {
+        result = BSFadeNode_ctor(result);
+    }
+    __int64 old = (__int64)BSLight_spFadeNodeListFenceObject;
+    if (old != result) {
+        __int64 prev = old;
+        if (result != 0) {
+            _InterlockedIncrement((long*)((char*)result + 8));
+        }
+        old = result;
+        BSLight_spFadeNodeListFenceObject = (void*)result;
+        if (prev != 0) {
+            if (_InterlockedDecrement((long*)((char*)prev + 8)) == 0) {
+                ((vc0*)prev)->s1();
+            }
+            old = (__int64)BSLight_spFadeNodeListFenceObject;
+        }
+    }
+    __int64 temp;
+    __int64 str = BSFixedString_ctor_char((__int64)&temp, (__int64)"fence");
+    NiObjectNET_SetName_2(old, str);
+    BSFixedString_dtor((__int64)&temp);
+}
+}   // namespace ns_BSLight_InitSDM
+
+// @f4 0x14285bc30
+namespace ns_BSLight_KillSDM {
+struct RefCounted
+{
+	virtual void* Dtor(unsigned int auiFlags);
+	virtual void DeleteThis();
+	long iRefCount;
+};
+
+extern RefCounted* BSLight_spFadeNodeListFenceObject;
+
+void BSLight_KillSDM()
+{
+	RefCounted* pObject = BSLight_spFadeNodeListFenceObject;
+	if (pObject)
+	{
+		BSLight_spFadeNodeListFenceObject = 0;
+		if (_InterlockedDecrement(&pObject->iRefCount) == 0)
+			pObject->DeleteThis();
+	}
+}
+}   // namespace ns_BSLight_KillSDM
+
+// @f4 0x14285bc60
+namespace ns_BSLight_SetLight {
+struct NiRTTI {
+    const char* m_pcName;           // src: reasoned name from the type descriptor
+    const NiRTTI* m_pkBaseRTTI;     // src: reasoned name from the base type chain
+};
+
+extern const NiRTTI NiPointLight_ms_RTTI;
+extern const NiRTTI NiAmbientLight_ms_RTTI;
+
+class NiRefObject { // src: RTTI
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis(); // src: reasoned name from the reference release
+
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+
+    void DecRefCount() {
+        const unsigned int count = static_cast<unsigned int>(_InterlockedDecrement(&m_uiRefCount));
+        if (count == 0)
+            DeleteThis();
+    }
+
+private:
+    volatile long m_uiRefCount; // src: reasoned name from the atomic reference count
+};
+
+template <class T>
+class NiPointer { // src: PC_PDB_2019, BSLight::spLight
+public:
+    NiPointer& operator=(T* object) {
+        T* previous = m_pObject;
+        if (previous != object) {
+            if (object)
+                object->IncRefCount();
+            m_pObject = object;
+            if (previous)
+                previous->DecRefCount();
+        }
+        return *this;
+    }
+
+private:
+    T* m_pObject; // src: reasoned name from the reference assignment
+};
+
+class NiObject : public NiRefObject { // src: RTTI
+public:
+    virtual const NiRTTI* GetRTTI() const; // src: PC_PDB_2019, NiLight vtable slot 2
+
+    static bool IsKindOf(const NiRTTI* type, const NiObject* object) {
+        if (!object)
+            return false;
+        return object->IsKindOf(type);
+    }
+
+    bool IsKindOf(const NiRTTI* type) const { // src: reasoned name from the base type search
+        for (const NiRTTI* current = GetRTTI(); current; current = current->m_pkBaseRTTI) {
+            if (current == type)
+                return true;
+        }
+        return false;
+    }
+};
+
+class NiExtraData;
+class NiTimeController;
+class NiNode;
+
+class NiObjectNET : public NiObject { // src: RTTI
+    const char* m_kName;                      // src: modding community
+    NiPointer<NiTimeController> m_spControllers;
+    NiExtraData** m_ppkExtraData;
+};
+
+__declspec(align(16)) struct NiPoint3A { // src: PC_PDB_2019, BSLight::bPointPosition
+    float x;
+    float y;
+    float z;
+
+    NiPoint3A& operator=(const NiPoint3& point) {
+        x = point.x;
+        y = point.y;
+        z = point.z;
+        return *this;
+    }
+};
+
+
+struct NiTransform { // src: modding community
+    NiMatrix3 rotate;
+    NiPoint3 translate;
+    float scale;
+};
+
+class NiAVObject : public NiObjectNET { // src: RTTI
+public:
+    NiNode* m_pkParent;     // src: modding community
+    NiTransform m_kLocal;
+    NiTransform m_kWorld;
+};
+
+class NiLight : public NiAVObject {}; // src: RTTI
+
+namespace DirectX {
+__declspec(align(16)) struct XMFLOAT4X4A { // src: PC_PDB_2019, BSLight::kGoboProjection
+    float m[4][4];
+};
+}
+
+class BSFadeNode;
+class BSMultiBoundNode;
+class BSPortal;
+class BSPortalGraph;
+class BSCullingProcess;
+class BSGeometry;
+class NiCamera;
+class NiTexture;
+
+template <class T>
+class FadeNodeListT { // src: PC_PDB_2019, BSLight::lFadeNodeList
+    struct Node {
+        T item;
+        Node* next;
+    };
+
+    Node* head; // src: reasoned names for the list state
+    Node* tail;
+    Node* freeNodes;
+    unsigned int size;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {}; // src: PC_PDB_2019, BSLight::kPortals
+
+class BSLight : public NiRefObject { // src: PC_PDB_2019, BSLight layout
+public:
+    virtual void SetLight(NiLight* apLight);
+
+private:
+    float fLODDimmer;
+    float fLuminance;
+    unsigned int usFrustumCull;
+    DirectX::XMFLOAT4X4A kGoboProjection;
+    NiMatrix3 kShapeRotation;
+    NiPoint3A bPointPosition;
+    union {
+        float fCenterAndHalfExtents[6];
+        float fRadius;
+        float fSpotParam[2];
+    };
+    NiPointer<NiLight> spLight;
+    FadeNodeListT<NiPointer<BSFadeNode> > lFadeNodeList;
+    BSSpinLock FadeNodeListLock;
+    void* kGeomListFence;
+    BSTArray<BSMultiBoundNode*, BSTArrayHeapAllocator> kMultiboundRooms;
+    BSTArray<BSPortal*, BSTArrayHeapAllocator> kPortals;
+    BSTArray<NiNode*, BSTArrayHeapAllocator> kProcessedNodes;
+    BSPortalGraph* pPortalGraph;
+    BSCullingProcess* pCullingProcess;
+    NiPointer<BSGeometry> spGeometry;
+    NiPointer<NiCamera> spCamera;
+    NiPointer<NiTexture> spGoboTexture;
+    unsigned int uiAddFadeNodeLock;
+    unsigned int LensFlareLastFrame;
+    unsigned int LensFlareFrameCount;
+    unsigned int LensFlareIndex;
+    bool bPointLight;
+    bool bAmbientLight;
+    bool bDynamicLight;
+};
+
+// src: PC_PDB_2019 0x14285bc60
+void BSLight::SetLight(NiLight* apLight) {
+    spLight = apLight;
+    bPointLight = NiObject::IsKindOf(&NiPointLight_ms_RTTI, apLight);
+    if (bPointLight && bDynamicLight)
+        bPointPosition = apLight->m_kWorld.translate;
+    if (!bPointLight)
+        fLODDimmer = 1.0f;
+    if (!apLight) {
+        bAmbientLight = false;
+        return;
+    }
+    bAmbientLight = apLight->IsKindOf(&NiAmbientLight_ms_RTTI);
+}
+}   // namespace ns_BSLight_SetLight
+
+// @f4 0x14285c3c0
+namespace ns_BSLight_InsertUnusedFence {
+struct ListNode {
+    ListNode* prev;
+    ListNode* next;
+};
+
+struct ListOwner {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    uint64_t unkA0;
+    uint64_t unkA8;
+    uint64_t unkB0;
+    uint64_t unkB8;
+    ListNode* head;
+    ListNode* tail;
+    uint32_t count;
+    uint32_t unkD4;
+    ListNode* newNode;
+    BSSpinLock lock;
+    uint64_t unkE8;
+};
+
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t mode);
+
+void BSLight_InsertUnusedFence(ListOwner* owner)
+{
+    BSSpinLock* lock = &owner->lock;
+    BSSpinLock_Lock(lock, 0);
+
+    ListNode* node = owner->newNode;
+    node->next = 0;
+    node->prev = owner->head;
+
+    if (owner->head != 0)
+        owner->head->next = node;
+    else
+        owner->tail = node;
+
+    ++owner->count;
+    owner->head = node;
+    owner->unkE8 = (uint64_t)node;
+
+    if (lock != 0) {
+        uint32_t previous = lock->lockCount;
+        uint32_t remaining = previous - 1;
+        if (remaining == 0) {
+            lock->owningThread = 0;
+            _mm_mfence();
+            _InterlockedCompareExchange((long*)&lock->lockCount, remaining, previous);
+        } else {
+            _InterlockedDecrement((long*)&lock->lockCount);
+        }
+    }
+}
+}   // namespace ns_BSLight_InsertUnusedFence
+
+// @f4 0x14285c460
+namespace ns_BSLight_RemoveUnusedGeom {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
+
+// Holds the spin lock for its scope.
+struct BSAutoLock
+{
+    explicit BSAutoLock(BSSpinLock* lock) throw() : lock(lock) { BSSpinLock_Lock(lock, 0); }
+    ~BSAutoLock() throw()
+    {
+        if (lock)
+        {
+            uint32_t expected = lock->lockCount;
+            uint32_t count = expected - 1;
+            if (count == 0)
+            {
+                lock->owningThread = 0;
+                _mm_mfence();
+                _InterlockedCompareExchange((long*)&lock->lockCount, count, expected);
+            }
+            else
+            {
+                _InterlockedDecrement((long*)&lock->lockCount);
+            }
+        }
+    }
+
+    BSSpinLock* lock;
+};
+
+struct Table
+{
+    void FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence(void* key, void* owner) throw();
+};
+
+struct Owner
+{
+    void BSLight_RemoveUnusedGeom();
+
+    char pad00[0xc0];
+    Table table;          // 0xc0
+    char padc1[0xe0 - 0xc1];
+    BSSpinLock lock;                // 0xe0
+    char pade8[8];                  // 0xe8
+};
+
+void Owner::BSLight_RemoveUnusedGeom()
+{
+    BSAutoLock guard(&lock);
+    table.FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence(pade8, this);
+}
+}   // namespace ns_BSLight_RemoveUnusedGeom
+
+// @f4 0x14285c740
+namespace ns_BSLight_ComputeProjection {
+class NiCamera {
+  public:
+    NiPoint3 GetAxis(int i) const {
+        const NiPoint4 &axis = m_kWorld.m_Rotate.m_pEntry[i];
+        NiPoint3 point = {axis.v.x, axis.v.y, axis.v.z};
+        return point;
+    }
+
+    char objectData[0x70];
+    NiTransform m_kWorld;
+};
+
+namespace DirectX {
+struct XMMATRIX {
+    __m128 rows[4];
+
+    __m128 transform(const __m128 &row) const {
+        // Pair the Y and W products, then X and Z, before the final sum.
+        return _mm_add_ps(
+            _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(row, row, 0x55), rows[1]),
+                       _mm_mul_ps(_mm_shuffle_ps(row, row, 0xff), rows[3])),
+            _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(row, row, 0x00), rows[0]),
+                       _mm_mul_ps(_mm_shuffle_ps(row, row, 0xaa), rows[2])));
+    }
+};
+
+inline XMMATRIX operator*(const XMMATRIX &a, const XMMATRIX &b) {
+    XMMATRIX result = {{
+        b.transform(a.rows[0]), b.transform(a.rows[1]),
+        b.transform(a.rows[2]), b.transform(a.rows[3])
+    }};
+    return result;
+}
+
+struct __declspec(align(16)) XMFLOAT4X4A {
+    float m[4][4];
+};
+} // namespace DirectX
+
+using DirectX::XMMATRIX;
+
+class BSLight {
+  public:
+    void ComputeProjection(DirectX::XMFLOAT4X4A &, const NiCamera *, const NiFrustum &, bool) const;
+};
+
+namespace BSGraphics {
+class State {
+  public:
+    void CalculateCameraViewProj(DirectX::XMMATRIX &, DirectX::XMMATRIX &, DirectX::XMMATRIX &,
+                                 const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, const NiFrustum &) const;
+};
+} // namespace BSGraphics
+
+extern BSGraphics::State BSGraphics_gState;
+extern const __m128 xmm_0000000000000000000000003f000000, xmm_00000000000000003f00000000000000, DirectX_g_XMIdentityR2, xmm_3f800000000000003f0000003f000000;
+
+// src: PC_PDB_2019 0x14285c740
+void BSLight::ComputeProjection(DirectX::XMFLOAT4X4A &aOutProj, const NiCamera *apCamera,
+                                const NiFrustum &akFrustum, bool abParabolic) const {
+    NiFrustum kfrustum = akFrustum;
+    kfrustum.m_fBottom = akFrustum.m_fTop;
+    kfrustum.m_fTop = akFrustum.m_fBottom;
+
+    NiPoint3 forward = apCamera->GetAxis(0);
+    NiPoint3 up = apCamera->GetAxis(1);
+    NiPoint3 right = apCamera->GetAxis(2);
+    XMMATRIX kview, kproj, kviewproj;
+    BSGraphics_gState.CalculateCameraViewProj(kview, kproj, kviewproj, forward, up, right, kfrustum);
+    if (kfrustum.m_bOrtho && !abParabolic) {
+        // Map clip-space X and Y into texture coordinates.
+        XMMATRIX bias;
+        bias.rows[0] = xmm_0000000000000000000000003f000000;
+        bias.rows[1] = xmm_00000000000000003f00000000000000;
+        bias.rows[2] = DirectX_g_XMIdentityR2;
+        bias.rows[3] = xmm_3f800000000000003f0000003f000000;
+        kproj = kproj * bias;
+    }
+
+    // The view axes are right, up and forward.
+    const NiPoint3 &position = apCamera->m_kWorld.m_Translate;
+    const float cameraY = position.y;
+    const float forwardY = forward.y;
+    const float forwardX = forward.x;
+    const float forwardZ = forward.z;
+    float tz = forwardY * cameraY;
+    tz += forwardX * position.x;
+    tz = -(tz + forwardZ * position.z);
+    const float tx = -(right.y * position.y + right.x * position.x + right.z * position.z);
+    const float ty = -(up.y * position.y + up.x * position.x + up.z * position.z);
+    kview.rows[3].m128_f32[0] = tx;
+    kview.rows[3].m128_f32[1] = ty;
+    kview.rows[3].m128_f32[2] = tz;
+
+    XMMATRIX &result = *reinterpret_cast<XMMATRIX *>(&aOutProj);
+    result = kview * kproj;
+}
+}   // namespace ns_BSLight_ComputeProjection
+
+// @f4 0x14285cb80
+namespace ns_BSLight_RemoveFromPortalGraph {
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    struct iterator
+    {
+        T* p;
+        iterator(T* ptr = 0) : p(ptr) {}
+        T& operator*() const { return *p; }
+        iterator& operator++() { ++p; return *this; }
+        bool operator!=(const iterator& o) const { return p != o.p; }
+    };
+    iterator begin() { T* p = 0; if (size) p = static_cast<T*>(this->data); return iterator(p); }
+    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
+
+    T& operator[](uint32_t i)
+    {
+        return static_cast<T*>(this->data)[i];
+    }
+
+    uint32_t Find(const T& item) const
+    {
+        uint32_t idx = ~0u;
+        uint32_t n = size;
+        for (uint32_t i = 0; i < n && idx == ~0u; ++i) {
+            if (static_cast<const T*>(this->data)[i] == item)
+                idx = i;
+        }
+        return idx;
+    }
+
+    void RemoveAt(uint32_t idx)
+    {
+        if (size == 1) {
+            if (this->data)
+                size = 0;
+        } else {
+            MoveItems(this->data, idx, idx + 1, size - idx - 1, sizeof(T));
+            --size;
+        }
+    }
+
+    void Remove(const T& item)
+    {
+        uint32_t idx = Find(item);
+        if (idx != ~0u)
+            RemoveAt(idx);
+    }
+};
+
+class BSLight;
+class NiNode;
+
+struct Block64
+{
+    uint64_t q0, q1, q2, q3, q4, q5, q6, q7;
+};
+
+class BSPortalGraph
+{
+public:
+    Block64 b0;
+    uint64_t f40;
+    uint64_t f48;
+    uint32_t uiCount;
+};
+
+class BSMultiBoundNode
+{
+public:
+    // 0x198 = 408 = 6 * 64 (384) + 3 * 8 (24)
+    Block64 b0, b1, b2, b3, b4, b5;
+    uint64_t f180, f188, f190;
+    BSTArray<BSLight*> kLights;
+};
+
+class BSPortalSharedNode
+{
+public:
+    // 0x140 = 320 = 5 * 64
+    Block64 b0, b1, b2, b3, b4;
+    BSTArray<BSLight*> kLights;
+};
+
+class BSPortal
+{
+public:
+    // 0x140 = 320 = 5 * 64
+    Block64 b0, b1, b2, b3, b4;
+    BSPortalSharedNode* pSharedNode;
+};
+
+class BSLight : public NiRefObject
+{
+public:
+    void RemoveFromPortalGraph();
+
+    // 0x10..0xf0 = 224 bytes = 3 * 64 (192) + 4 * 8 (32)
+    Block64 b0, b1, b2;
+    uint64_t fD0, fD8, fE0, fE8;
+    BSTArray<BSMultiBoundNode*> kMultiboundRooms;
+    BSTArray<BSPortal*> kPortals;
+    BSTArray<NiNode*> kProcessedNodes;
+    BSPortalGraph* pPortalGraph;
+};
+
+// src: PC_PDB_2019 0x14285cb80
+void BSLight::RemoveFromPortalGraph()
+{
+    if (pPortalGraph->uiCount > 0) {
+        for (uint32_t i = 0; i < kMultiboundRooms.size; ++i) {
+            BSMultiBoundNode* pRoom = kMultiboundRooms[i];
+            if (pRoom && pRoom->kLights.size != 0)
+                pRoom->kLights.Remove(this);
+        }
+
+        for (BSPortal* pPortal : kPortals) {
+            if (pPortal && pPortal->pSharedNode && pPortal->pSharedNode->kLights.size != 0)
+                {
+                uint32_t idx = pPortal->pSharedNode->kLights.Find(this);
+                if (idx != ~0u)
+                    pPortal->pSharedNode->kLights.RemoveAt(idx);
+            }
+        }
+    }
+}
+}   // namespace ns_BSLight_RemoveFromPortalGraph
+
+// @f4 0x14285cd80
+namespace ns_BSLight_SetShape {
+struct NiBound {
+    NiPoint3 m_kCenter;
+    float m_fRadius;
+    void Set(const NiPoint3& center, float radius) {
+        m_kCenter = center;
+        m_fRadius = radius;
+    }
+};
+class BSGeometry {
+public:
+    virtual ~BSGeometry();
+    virtual void DeleteThis();
+    long refCount;
+    char sceneState[0x114];
+    NiBound kModelBound;
+};
+class NiLight {
+public:
+    char lightData[0x150];
+    NiBound ModelBound;
+    void SetModelBound(const NiBound& bound) { ModelBound.Set(bound.m_kCenter, bound.m_fRadius); }
+};
+class BSDFLightShader {
+public:
+    char shaderState[0x120];
+    BSGeometry* spScreenShape;
+    BSGeometry* spSphereShape;
+    BSGeometry* spHemisphereShape;
+    BSGeometry* spBoxShape;
+};
+extern BSShader* BSShaderManager_GetShader(int);
+extern void* NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(void*, BSGeometry*);
+extern bool BSGraphics_Renderer_TryLock(void*);
+extern void BSGraphics_Renderer_Unlock(void*);
+extern BSGeometry* BSShaderUtil_GenerateCone(float, float, float, unsigned short, NiColorA, bool);
+extern char BSGraphics_gRenderer[];
+extern NiColorA NiColorA_WHITE;
+
+class BSLight {
+public:
+    enum eShape { None, Screen, Sphere, Hemisphere, Custom, Box, Cone };
+    char transforms[0xa0];
+    float fCenterAndHalfExtents[6];
+    NiLight* spLight;
+    char geometryLists[0x88];
+    BSGeometry* spGeometry;
+    char lightFlags[0x2d];
+    bool bStencilVolume;
+    bool bTemporary;
+    eShape kShape;
+    void SetShape(eShape aShape, float afParamX, float afParamY, float afParamZ,
+                  float afParamHX, float afParamHY, float afParamHZ);
+};
+
+// src: PC_PDB_2019 0x14285cd80
+void BSLight::SetShape(eShape aShape, float afParamX, float afParamY, float afParamZ,
+                       float afParamHX, float afParamHY, float afParamHZ) {
+    if (kShape == aShape) return;
+    kShape = aShape;
+    bStencilVolume = false;
+    BSDFLightShader* shader = reinterpret_cast<BSDFLightShader*>(BSShaderManager_GetShader(5));
+    if (!shader) return;
+    switch (kShape) {
+    case Screen: NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, shader->spScreenShape); break;
+    case Sphere: NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, shader->spSphereShape); break;
+    case Hemisphere:
+        NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, shader->spHemisphereShape);
+        bStencilVolume = true;
+        break;
+    case Box:
+        NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, shader->spBoxShape);
+        fCenterAndHalfExtents[0] = afParamX;
+        fCenterAndHalfExtents[1] = afParamY;
+        fCenterAndHalfExtents[2] = afParamZ;
+        fCenterAndHalfExtents[3] = afParamHX;
+        fCenterAndHalfExtents[4] = afParamHY;
+        fCenterAndHalfExtents[5] = afParamHZ;
+        bStencilVolume = true;
+        break;
+    case Cone:
+        if (BSGraphics_Renderer_TryLock(BSGraphics_gRenderer)) {
+            NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, BSShaderUtil_GenerateCone(afParamX, afParamY, afParamZ, 18, NiColorA_WHITE, false));
+            spLight->SetModelBound(spGeometry->kModelBound);
+            BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
+        }
+        bStencilVolume = true;
+        break;
+    case Custom: break;
+    default:
+        BSGeometry* previous = spGeometry;
+        if (previous) {
+            spGeometry = 0;
+            if (!_InterlockedDecrement(&previous->refCount)) previous->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_BSLight_SetShape
+
+// @f4 0x142b4ca90
+void atexit_atonexit(void (*)());
+void atexit_BSLight_spFadeNodeListFenceObject();
+
+void init_BSLight_spFadeNodeListFenceObject()
+{
+    atexit_atonexit(atexit_BSLight_spFadeNodeListFenceObject);
+}

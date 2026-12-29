@@ -855,3 +855,22 @@ void bnet_detail_Optional_bnet_VCCS_Fulfillment_DetailsType_dtor(StandInStruct* 
     }
 }
 }   // namespace ns_bnet_detail_Optional_bnet_VCCS_Fulfillment_DetailsType_dtor
+
+// @f4 0x14262c930
+namespace ns_bnet_detail_Optional_bnet_Ugc_CreationClubAuthorData_dtor {
+struct TargetObject {
+    uint8_t unk00[0x128];
+    uint8_t flag_128;
+};
+
+extern "C" {
+    void bnet_Ugc_CreationClubAuthorData_dtor(TargetObject* self);
+}
+
+void bnet_detail_Optional_bnet_Ugc_CreationClubAuthorData_dtor(TargetObject* self) {
+    if (self->flag_128 != 0) {
+        bnet_Ugc_CreationClubAuthorData_dtor(self);
+        self->flag_128 = 0;
+    }
+}
+}   // namespace ns_bnet_detail_Optional_bnet_Ugc_CreationClubAuthorData_dtor
