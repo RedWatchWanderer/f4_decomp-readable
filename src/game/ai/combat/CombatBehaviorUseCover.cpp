@@ -434,50 +434,50 @@ public:
     uint64_t unk0;                      // 0
     uint64_t unk8;                      // 8
     uint64_t unk10;                     // 10
-    uint64_t unk18;                     // 18
+    uint64_t Map_pTerminator;                     // 18
     uint64_t unk20;                     // 20
-    uint64_t unk28;                     // 28
+    uint64_t Map_pTable;                     // 28
     uint64_t unk30;                     // 30
     uint64_t unk38;                     // 38
-    uint64_t unk40;                     // 40
-    uint64_t unk48;                     // 48
-    uint64_t unk50;                     // 50
-    uint64_t unk58;                     // 58
-    uint64_t unk60;                     // 60
+    uint64_t pCombatGroup;                     // 40
+    uint64_t pCombatState;                     // 48
+    uint64_t pCombatInventory;                     // 50
+    uint64_t pCombatBlackboard;                     // 58
+    uint64_t pBehaviorController;                     // 60
     BSPointerHandle<Actor> hAttacker;   // 68
-    uint32_t unk6c;                     // 6c
+    uint32_t hTarget_iBits;                     // 6c
     uint64_t unk70;                     // 70
     uint64_t unk78;                     // 78
-    uint64_t unk80;                     // 80
+    uint64_t pCurrentCombatStyle;                     // 80
     uint64_t unk88;                     // 88
     uint64_t unk90;                     // 90
-    uint64_t unk98;                     // 98
+    uint64_t AimControllerArray_pBuffer;                     // 98
     uint64_t unka0;                     // a0
     uint64_t unka8;                     // a8
-    uint64_t unkb0;                     // b0
-    uint64_t unkb8;                     // b8
-    uint64_t unkc0;                     // c0
+    uint64_t pActiveAimController;                     // b0
+    uint64_t pCurrentAimController;                     // b8
+    uint64_t ViewControllerArray_pBuffer;                     // c0
     uint64_t unkc8;                     // c8
     uint64_t unkd0;                     // d0
-    uint64_t unkd8;                     // d8
-    uint64_t unke0;                     // e0
+    uint64_t pActiveViewController;                     // d8
+    uint64_t CombatAreaArray_pBuffer;                     // e0
     uint64_t unke8;                     // e8
     uint64_t unkf0;                     // f0
-    uint64_t unkf8;                     // f8
-    uint64_t unk100;                    // 100
+    uint64_t pActiveCombatArea;                     // f8
+    uint64_t TargetSelectorArray_pBuffer;                    // 100
     uint64_t unk108;                    // 108
     uint64_t unk110;                    // 110
-    uint64_t unk118;                    // 118
-    uint64_t unk120;                    // 120
-    uint64_t unk128;                    // 128
+    uint64_t spDefaultTargetSelector_m_pObject;                    // 118
+    uint64_t pActiveTargetSelector;                    // 120
+    uint64_t CombatObjectArray_pBuffer;                    // 128
     uint64_t unk130;                    // 130
     uint64_t unk138;                    // 138
     uint64_t unk140;                    // 140
     uint64_t unk148;                    // 148
     uint64_t unk150;                    // 150
-    uint64_t unk158;                    // 158
+    uint64_t BehaviorTreeMap_pTerminator;                    // 158
     uint64_t unk160;                    // 160
-    uint64_t unk168;                    // 168
+    uint64_t BehaviorTreeMap_pTable;                    // 168
     uint64_t unk170;                    // 170
     Actor* pAttacker;                   // 178
 };
@@ -490,16 +490,16 @@ public:
     uint64_t unk0;                      // 0
     uint64_t unk8;                      // 8
     uint64_t unk10;                     // 10
-    uint64_t unk18;                     // 18
+    uint64_t ResourceMap_pTerminator;                     // 18
     uint64_t unk20;                     // 20
-    uint64_t unk28;                     // 28
-    uint64_t unk30;                     // 30
+    uint64_t ResourceMap_pTable;                     // 28
+    uint64_t ThreadArray_pBuffer;                     // 30
     uint64_t unk38;                     // 38
     uint64_t unk40;                     // 40
-    uint64_t unk48;                     // 48
+    uint64_t CurrentThreadStack_pBuffer;                     // 48
     uint64_t unk50;                     // 50
     uint64_t unk58;                     // 58
-    uint64_t unk60;                     // 60
+    uint64_t pDefaultThread;                     // 60
     CombatController* pCombatController;    // 68
 };
 
@@ -508,7 +508,7 @@ public:
 class CombatBehaviorThread
 {
 public:
-    uint64_t unk0;                      // 0
+    uint64_t Stack_pBuffer;                      // 0
     uint64_t unk8;                      // 8
     uint64_t unk10;                     // 10
     uint64_t unk18;                     // 18
@@ -545,13 +545,13 @@ public:
     uint64_t unk110;                    // 110
     uint64_t unk118;                    // 118
     uint64_t unk120;                    // 120
-    uint64_t unk128;                    // 128
+    uint64_t ContextPtr_pThread;                    // 128
     uint64_t unk130;                    // 130
-    uint64_t unk138;                    // 138
-    uint64_t unk140;                    // 140
+    uint64_t pCurrentNode;                    // 138
+    uint64_t pPreviousNode;                    // 140
     uint64_t unk148;                    // 148
     uint32_t uiFlags;                   // 150  state flags
-    uint32_t unk154;                    // 154
+    uint32_t uiThreadID;                    // 154
     CombatBehaviorController* pController;  // 158
 };
 
@@ -594,7 +594,7 @@ public:
 
     uint32_t uiRefCount;                // 08
     uint32_t unkc;                      // 0c
-    uint64_t unk10;                     // 10
+    uint64_t CoverEdge_hEdge_pNavMeshInfo;                     // 10
     uint64_t unk18;                     // 18
     uint64_t unk20;                     // 20
     uint64_t unk28;                     // 28
@@ -606,11 +606,11 @@ public:
     uint64_t unk58;                     // 58
     uint64_t unk60;                     // 60
     uint64_t unk68;                     // 68
-    uint64_t unk70;                     // 70
-    uint64_t unk78;                     // 78
+    uint64_t CoverEdgeSegment_fOffsetArray;                     // 70
+    uint64_t CoverEdgeSegment_fLOSOffsetArray;                     // 78
     NiPoint3 kLocation;                 // 80
     NiPoint3 kStanceLocation;           // 8c
-    uint32_t unk98;                     // 98
+    uint32_t ThreatLocation_x;                     // 98
     uint64_t unka0;                     // a0
     uint64_t unka8;                     // a8
     float fHeight;                      // b0
@@ -2023,7 +2023,7 @@ struct CombatCoverSearch
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t SearchData_hActor_iBits;
     uint32_t searchState;
     uint32_t resultState;
 };
@@ -2053,9 +2053,9 @@ struct CombatController
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t Map_pTerminator;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t Map_pTable;
     uint64_t unk30;
     uint64_t unk38;
     CombatGroupData* pGroupData;
@@ -2081,7 +2081,7 @@ struct CombatBehaviorThreadData
 
 struct CombatBehaviorThread
 {
-    uint64_t unk000;
+    uint64_t Stack_pBuffer;
     uint64_t unk008;
     uint64_t unk010;
     uint64_t unk018;
@@ -2118,10 +2118,10 @@ struct CombatBehaviorThread
     uint64_t unk110;
     uint64_t unk118;
     uint64_t unk120;
-    uint64_t unk128;
+    uint64_t ContextPtr_pThread;
     uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
+    uint64_t pCurrentNode;
+    uint64_t pPreviousNode;
     uint64_t unk148;
     uint64_t unk150;
     CombatBehaviorThreadData* pData;
@@ -4509,10 +4509,10 @@ namespace ns_CombatBehaviorUseCover_lambda_75ca4eea_operator_call {
 struct TESForm
 {
     uint64_t vtable;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint16_t unk18;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
     uint8_t formType;
 };
 
@@ -8753,7 +8753,7 @@ struct Object2
 struct Actor
 {
     void** m0;
-    int* m8;
+    int* SourceFiles_pArray;
 };
 
 struct Object6
@@ -8805,7 +8805,7 @@ int CombatGroup_ForEachActiveMemberT_lambda_8843e561(Object* arFunctor, Actor* a
                         unsigned char result4 = Actor_IsPointInAimCone(hoist0, &spmember->md0, DEG_1_CombatBehaviorUseCover * fCombatCoverFlankTargetAimCone_uValue_str);
                         if (result4 != 0)
                         {
-                            ++apIgnoreMember->m8[0];
+                            ++apIgnoreMember->SourceFiles_pArray[0];
                         }
                     }
                 }

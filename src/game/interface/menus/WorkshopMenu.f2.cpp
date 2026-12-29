@@ -30,9 +30,9 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pNext;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strUserEvent_pData;
     uint64_t unk30;
     int iMouseInputX;   // 38
     int iMouseInputY;   // 3c

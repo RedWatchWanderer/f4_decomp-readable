@@ -27,7 +27,7 @@ class NiObjectNET : public NiRefObject {};
 class NiAVObject : public NiObjectNET
 {
 public:
-    virtual void Unk02();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual NiNode* IsNode();
 };
@@ -44,9 +44,9 @@ public:
 class NiControllerSequence
 {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
-    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14();
+    virtual void V00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void V03(); virtual void V04();
+    virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode(); virtual void IsGeometry(); virtual void IsTriStrips();
+    virtual void IsTriShape(); virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry();
     virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
     virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint();
     virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables();
@@ -222,10 +222,10 @@ namespace
 class BShkbAnimationGraph
 {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
-    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13();
-    virtual void V14(bool abFlag);
+    virtual void V00(); virtual void HasRagdollImpl(); virtual void GetWroteTransformToCharacterImpl(); virtual void AddRagdollToPhysicsWorldImpl(); virtual void RemoveRagdollFromPhysicsWorldImpl();
+    virtual void SetPhysicsWorldImpl(); virtual void ResetRagdollImpl(); virtual void InitRagdollImpl(); virtual void UpdateRagdollConstraintsImpl(); virtual void ChangeMotionOnAttachmentsImpl();
+    virtual void RemoveAttachmentsFromWorldImpl(); virtual void RestoreOriginalMassInRagdollImpl(); virtual void SetRagdollTargetSyncImpl(); virtual void EaseInConstraintsImpl();
+    virtual void SetConstraintsEnabledForUnlockedBonesImpl(bool abFlag);
 
     char pad008[0x1C0];
     hkbCharacter CharacterInstance;                                        // 0x1C8
@@ -302,7 +302,7 @@ void BShkbAnimationGraph::SetTargetImpl(NiAVObject& arRoot, bool abMapBonesC)
         }
         else
         {
-            V14(true);
+            SetConstraintsEnabledForUnlockedBonesImpl(true);
             if (pOutput)
                 ResetOutput(*pOutput, *CharacterInstance.m_setup->m_animationSkeleton);
             if (pLastOutput)

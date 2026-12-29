@@ -754,12 +754,12 @@ public:
     void LoadGame(BGSLoadFormBuffer* buffer);   // LoadGame
 
     unsigned char unknown008[0x98];
-    bool unknown0A0;   // 0A0
+    bool bGettingUp;   // 0A0
 };
 
 void ReanimateEffect::LoadGame(BGSLoadFormBuffer* buffer)
 {
-    buffer->BGSLoadGameBuffer_LoadDataEndian(&unknown0A0, 1, 1);
+    buffer->BGSLoadGameBuffer_LoadDataEndian(&bGettingUp, 1, 1);
     CommandEffect::LoadGame(buffer);
 }
 }   // namespace ns_ReanimateEffect_LoadGame
@@ -816,12 +816,12 @@ public:
     void SaveGame(BGSSaveFormBuffer* buffer);   // SaveGame
 
     unsigned char unknown008[0x98];
-    bool unknown0A0;   // 0A0
+    bool bGettingUp;   // 0A0
 };
 
 void ReanimateEffect::SaveGame(BGSSaveFormBuffer* buffer)
 {
-    buffer->Write(unknown0A0);
+    buffer->Write(bGettingUp);
     CommandEffect::SaveGame(buffer);
 }
 }   // namespace ns_ReanimateEffect_SaveGame
@@ -850,12 +850,12 @@ public:
     bool ShouldDispelOnDeath() const;
 
     unsigned char unknown008[0x98];
-    bool unknown0A0;   // 0A0
+    bool bGettingUp;   // 0A0
 };
 
 bool ReanimateEffect::ShouldDispelOnDeath() const
 {
-    return !unknown0A0 && ActiveEffect::ShouldDispelOnDeath();
+    return !bGettingUp && ActiveEffect::ShouldDispelOnDeath();
 }
 }   // namespace ns_ReanimateEffect_ShouldDispelOnDeath
 

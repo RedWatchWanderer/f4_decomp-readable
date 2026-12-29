@@ -831,38 +831,38 @@ class bhkNPCollisionObject
 struct NiCollisionObject
 {
     virtual void Unknown00() = 0;
-    virtual void Unknown01() = 0;
-    virtual void Unknown02() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void GetRTTI() = 0;
     virtual void Unknown03() = 0;
     virtual void Unknown04() = 0;
-    virtual void Unknown05() = 0;
-    virtual void Unknown06() = 0;
-    virtual void Unknown07() = 0;
-    virtual void Unknown08() = 0;
-    virtual void Unknown09() = 0;
-    virtual void Unknown0A() = 0;
-    virtual void Unknown0B() = 0;
-    virtual void Unknown0C() = 0;
-    virtual void Unknown0D() = 0;
-    virtual void Unknown0E() = 0;
-    virtual void Unknown0F() = 0;
-    virtual void Unknown10() = 0;
-    virtual void Unknown11() = 0;
-    virtual void Unknown12() = 0;
-    virtual void Unknown13() = 0;
-    virtual void Unknown14() = 0;
-    virtual void Unknown15() = 0;
-    virtual void Unknown16() = 0;
-    virtual void Unknown17() = 0;
-    virtual void Unknown18() = 0;
+    virtual void IsSwitchNode() = 0;
+    virtual void IsFadeNode() = 0;
+    virtual void IsMultiBoundNode() = 0;
+    virtual void IsGeometry() = 0;
+    virtual void IsTriStrips() = 0;
+    virtual void IsTriShape() = 0;
+    virtual void IsDynamicTriShape() = 0;
+    virtual void IsSegmentedTriShape() = 0;
+    virtual void IsSubIndexTriShape() = 0;
+    virtual void IsNiGeometry() = 0;
+    virtual void IsNiTriBasedGeom() = 0;
+    virtual void IsNiTriShape() = 0;
+    virtual void IsParticlesGeom() = 0;
+    virtual void IsParticleSystem() = 0;
+    virtual void IsLinesGeom() = 0;
+    virtual void IsLight() = 0;
+    virtual void IsBhkNiCollisionObject() = 0;
+    virtual void IsBhkBlendCollisionObject() = 0;
+    virtual void IsBhkRigidBody() = 0;
+    virtual void IsBhkLimitedHingeConstraint() = 0;
     virtual bhkNPCollisionObject* IsbhkNPCollisionObject() = 0;
 };
 
 struct NiAVObject
 {
     virtual void Unknown00() = 0;
-    virtual void Unknown01() = 0;
-    virtual void Unknown02() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void GetRTTI() = 0;
     virtual void Unknown03() = 0;
     virtual NiNode* IsNode_2() = 0;
 
@@ -1857,7 +1857,7 @@ class InitActionI
 {
 public:
     virtual ~InitActionI();
-    virtual void vf01();
+    virtual void OnInit();
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, ExtraInitActions& arActions);   // slot 2
 
     uint8_t pad08[0x10 - 0x08];
@@ -2336,8 +2336,8 @@ class InitActionI
 {
 public:
     virtual ~InitActionI();
-    virtual void vf01();
-    virtual void vf02();
+    virtual void OnInit();
+    virtual void OnDetach();
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;    // slot 3
 
     uint8_t pad08[0x10 - 0x08];

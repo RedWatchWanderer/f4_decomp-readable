@@ -99,12 +99,12 @@ public:
 struct SetCustomMapMarkerCommand {
     const void* const* vtable;
     void* unk08;
-    void* unk10;
-    void* unk18;
+    void* pValidationResult;
+    void* pExecutionResult;
     void* unk20;
     float x;
     float y;
-    bool unk30;
+    bool isLocalMap;
 
     void Init(Json::Value& arguments);
 };
@@ -115,7 +115,7 @@ void SetCustomMapMarkerCommand::Init(Json::Value& arguments)
     x = arguments.Json_Value_operator_index_uint_jsoncpp(0).asFloat();
     y = arguments.Json_Value_operator_index_uint_jsoncpp(1).asFloat();
     if (arguments.Json_Value_size() >= 3) {
-        unk30 = arguments.Json_Value_operator_index_uint_jsoncpp(2).asBool();
+        isLocalMap = arguments.Json_Value_operator_index_uint_jsoncpp(2).asBool();
     }
 }
 }   // namespace ns_SetCustomMapMarkerCommand_Init

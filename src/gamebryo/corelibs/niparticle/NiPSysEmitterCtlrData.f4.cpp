@@ -50,22 +50,22 @@ protected:
 // src: RTTI
 class NiPSysEmitterCtlrData : public NiObject {
 public:
-    NiPSysEmitterCtlrData() : field010(0), field018(0), field020(0), field024(0), field028(0), field030(0), field038(0), field03c(0) {}
+    NiPSysEmitterCtlrData() : m_uiNumBirthRateKeys(0), m_pkBirthRateKeys(0), m_eBirthRateKeyType(0), m_ucBirthRateSize(0), m_uiNumEmitterActiveKeys(0), m_pkEmitterActiveKeys(0), m_eEmitterActiveKeyType(0), m_ucEmitterActiveSize(0) {}
     static NiObject* CreateObject();
 
-    uint32_t field010;  // src: reasoned (+0x10)
+    uint32_t m_uiNumBirthRateKeys;  // src: reasoned (+0x10)
     uint32_t unk014;  // src: reasoned (not set by the constructor)
-    void* field018;  // src: reasoned (+0x18)
-    uint32_t field020;  // src: reasoned (+0x20)
-    uint8_t field024;  // src: reasoned (+0x24)
+    void* m_pkBirthRateKeys;  // src: reasoned (+0x18)
+    uint32_t m_eBirthRateKeyType;  // src: reasoned (+0x20)
+    uint8_t m_ucBirthRateSize;  // src: reasoned (+0x24)
     uint8_t unk025;  // src: reasoned (not set by the constructor)
     uint8_t unk026;  // src: reasoned (not set by the constructor)
     uint8_t unk027;  // src: reasoned (not set by the constructor)
-    uint32_t field028;  // src: reasoned (+0x28)
+    uint32_t m_uiNumEmitterActiveKeys;  // src: reasoned (+0x28)
     uint32_t unk02c;  // src: reasoned (not set by the constructor)
-    void* field030;  // src: reasoned (+0x30)
-    uint32_t field038;  // src: reasoned (+0x38)
-    uint8_t field03c;  // src: reasoned (+0x3c)
+    void* m_pkEmitterActiveKeys;  // src: reasoned (+0x30)
+    uint32_t m_eEmitterActiveKeyType;  // src: reasoned (+0x38)
+    uint8_t m_ucEmitterActiveSize;  // src: reasoned (+0x3c)
     uint8_t unk03d;  // src: reasoned (not set by the constructor)
     uint8_t unk03e;  // src: reasoned (not set by the constructor)
     uint8_t unk03f;  // src: reasoned (not set by the constructor)

@@ -4902,17 +4902,17 @@ class MovementParameters {
 public:
     virtual float Scaleform_Render_Text_ImageDesc_GetBaseLineY();
 
-    int unk08;
+    int uiRefCount;
     int unk0C;
-    int unk10;
-    int unk14;
-    int unk18;
-    float unk1C;
+    int MaxRotationSpeedMult_x;
+    int MaxRotationSpeedMult_y;
+    int MaxRotationSpeedMult_z;
+    float fMaxSpeed;
 };
 
 // Read-only accessor for the float stored at +0x1c.
 float MovementParameters::Scaleform_Render_Text_ImageDesc_GetBaseLineY() {
-    return unk1C;
+    return fMaxSpeed;
 }
 }   // namespace ns_Scaleform_Render_Text_ImageDesc_GetBaseLineY
 

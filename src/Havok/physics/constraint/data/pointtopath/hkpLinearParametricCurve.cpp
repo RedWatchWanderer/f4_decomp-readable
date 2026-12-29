@@ -421,16 +421,16 @@ class hkpParametricCurve
 public:
     virtual ~hkpParametricCurve();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getPoint();
+    virtual void getNearestPoint();
+    virtual void getTangent();
+    virtual void getStart();
+    virtual void getEnd();
+    virtual void getLengthFromStart();
+    virtual void getBinormal();
+    virtual void isClosedLoop();
     virtual void getPointsToDraw(hkArrayVector4f& pathPoints) const;
 };
 

@@ -263,9 +263,9 @@ class NiBinaryStream {
 public:
     virtual ~NiBinaryStream();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual unsigned __int64 DoRead(void* apBuffer, unsigned __int64 auiBytes);
 
     unsigned __int64 Read(void* apBuffer, unsigned int auiBytes)

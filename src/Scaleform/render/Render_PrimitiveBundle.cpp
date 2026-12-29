@@ -1839,17 +1839,17 @@ class MemoryHeap
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
+	virtual void Size();
+	virtual void GetMemoryStats();
+	virtual void ContainsBlockImpl();
+	virtual void AllocateAlignImpl();
+	virtual void DeallocateAlignImpl();
+	virtual void TryAllocateImpl();
+	virtual void GetName();
+	virtual void Allocate();
 	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
+	virtual void PointerInHeap();
+	virtual void TotalSize();
 	virtual void Deallocate(void* apMemory);
 };
 
@@ -1871,17 +1871,17 @@ class MemoryHeap
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
+	virtual void Size();
+	virtual void GetMemoryStats();
+	virtual void ContainsBlockImpl();
+	virtual void AllocateAlignImpl();
+	virtual void DeallocateAlignImpl();
+	virtual void TryAllocateImpl();
+	virtual void GetName();
+	virtual void Allocate();
 	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
+	virtual void PointerInHeap();
+	virtual void TotalSize();
 	virtual void Deallocate(void* apMemory);
 };
 
@@ -1903,17 +1903,17 @@ class MemoryHeap
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
+	virtual void Size();
+	virtual void GetMemoryStats();
+	virtual void ContainsBlockImpl();
+	virtual void AllocateAlignImpl();
+	virtual void DeallocateAlignImpl();
+	virtual void TryAllocateImpl();
+	virtual void GetName();
+	virtual void Allocate();
 	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
+	virtual void PointerInHeap();
+	virtual void TotalSize();
 	virtual void Deallocate(void* apMemory);
 };
 
@@ -6555,19 +6555,19 @@ class MemoryHeap
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08();
-	virtual void Unk09();
-	virtual void Unk0A();
-	virtual void Unk0B();
-	virtual void Unk0C();
-	virtual void Unk0D();
+	virtual void Size();
+	virtual void GetMemoryStats();
+	virtual void ContainsBlockImpl();
+	virtual void AllocateAlignImpl();
+	virtual void DeallocateAlignImpl();
+	virtual void TryAllocateImpl();
+	virtual void GetName();
+	virtual void Allocate();
+	virtual void Deallocate();
+	virtual void PointerInHeap();
+	virtual void TotalSize();
+	virtual void GetHeapStats();
+	virtual void ShouldTrySmallBlockPools();
 	virtual void* AllocAutoHeap(const void* a_heapAddr, uint64_t a_size, const AllocInfo* a_info);
 };
 
@@ -6617,19 +6617,19 @@ namespace ns_Scaleform_Render_SKI_ViewMatrix3D_UpdateBundleEntry {
 struct MemoryHeap
 {
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
+    virtual void Size();
+    virtual void GetMemoryStats();
+    virtual void ContainsBlockImpl();
+    virtual void AllocateAlignImpl();
+    virtual void DeallocateAlignImpl();
+    virtual void TryAllocateImpl();
+    virtual void GetName();
+    virtual void Allocate();
+    virtual void Deallocate();
+    virtual void PointerInHeap();
+    virtual void TotalSize();
+    virtual void GetHeapStats();
+    virtual void ShouldTrySmallBlockPools();
     virtual void* AllocAutoHeap(const void* owner, size_t size, const AllocInfo* info);
 };
 

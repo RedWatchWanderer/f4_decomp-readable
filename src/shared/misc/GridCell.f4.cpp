@@ -151,14 +151,14 @@ public:
 
     GridCell* cells;  // src: reasoned name
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t QueuedAttachA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t QueuedDetachA_pBuffer;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint32_t unk60;
+    uint32_t WorldCenter_z;
     bool landAttached;  // src: reasoned name
 };
 

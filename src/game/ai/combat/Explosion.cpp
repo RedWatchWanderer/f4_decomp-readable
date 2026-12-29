@@ -1418,30 +1418,30 @@ class MagicCaster
 {
 public:
     virtual ~MagicCaster();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    virtual void vf0d();
-    virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
+    virtual void Update();
+    virtual void CastSpellImmediate();
+    virtual void FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual void StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl();
+    virtual void SpellCast();
+    virtual void CheckCast();
+    virtual void GetCasterStatsObject();
+    virtual void GetCasterAsActor();
+    virtual void GetCasterObjectReference();
+    virtual void GetMagicNode();
+    virtual void ClearMagicNode();
+    virtual void SetCurrentSpellImpl();
+    virtual void SelectSpellImpl();
+    virtual void DeselectSpellImpl();
+    virtual void SetSkipCheckCast();
+    virtual void SetCastingTimerForCharge();
+    virtual void GetCastingSource();
+    virtual void GetIsDualCasting();
+    virtual void SetDualCasting();
     // src: reasoned name (slot 25, writes the caster to the save)
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
@@ -3233,9 +3233,9 @@ struct QueryTarget {
 struct hknpShapeTagCodec {
     virtual void vf00();
     virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void overrideInitialFilterData();
     virtual void decode(uint16_t shapeTag, int context, const void* body, const hknpShape* rootShape,
         const hknpShape* parentShape, uint32_t shapeKey, const hknpShape* shape, hknpQueryFilterData* filterData);
 };
@@ -4825,7 +4825,7 @@ struct BSTObjectArenaScrapAlloc
 {
     void* Allocate(unsigned int size) const;
 
-    void* unk00;
+    void* pScrapHeap;
 };
 
 template <class Key>

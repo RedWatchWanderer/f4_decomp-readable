@@ -636,55 +636,55 @@ public:
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 
     virtual void Slot000();
-    virtual void Slot001();
-    virtual void Slot002();
-    virtual void Slot003();
-    virtual void Slot004();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot005();
     virtual void Slot006();
-    virtual void Slot007();
-    virtual void Slot008();
-    virtual void Slot009();
-    virtual void Slot010();
-    virtual void Slot011();
-    virtual void Slot012();
-    virtual void Slot013();
-    virtual void Slot014();
-    virtual void Slot015();
-    virtual void Slot016();
-    virtual void Slot017();
-    virtual void Slot018();
-    virtual void Slot019();
-    virtual void Slot020();
-    virtual void Slot021();
-    virtual void Slot022();
-    virtual void Slot023();
-    virtual void Slot024();
-    virtual void Slot025();
-    virtual void Slot026();
-    virtual void Slot027();
-    virtual void Slot028();
-    virtual void Slot029();
-    virtual void Slot030();
-    virtual void Slot031();
-    virtual void Slot032();
-    virtual void Slot033();
-    virtual void Slot034();
-    virtual void Slot035();
-    virtual void Slot036();
-    virtual void Slot037();
-    virtual void Slot038();
-    virtual void Slot039();
-    virtual void Slot040();
-    virtual void Slot041();
-    virtual void Slot042();
-    virtual void Slot043();
-    virtual void Slot044();
-    virtual void Slot045();
-    virtual void Slot046();
-    virtual void Slot047();
-    virtual void Slot048();
-    virtual void Slot049();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Slot050();
     virtual TESObjectREFR* AsReference();
 
@@ -2665,19 +2665,19 @@ public:
 
 class BSExtraData {
 public:
-    char unk00[0x18];
+    char pHead[0x18];
     char unk18[0x08];
 };
 
 class BaseExtraList {
 public:
     BSExtraData* GetExtraData(unsigned char type) const;
-    void* unk00;
-    void* unk08;
+    void* pHead;
+    void* ppTail;
 };
 
 struct ExtraDataList {
-    char unk00[0x08];
+    char pHead[0x08];
     BaseExtraList list;
     char unk18[0x08];
     BSReadWriteLock lock;
@@ -2693,7 +2693,7 @@ extern "C" void BSTArray_ForEach_lambda_05377137(void* unk18, LocRefFunctor* fun
 
 class TESObjectREFR {
 public:
-    char unk00[0x100];
+    char pHead[0x100];
     ExtraDataList* extraList;
 
     BGSLocationRefType* GetBaseLocationRefType() const;
@@ -3080,8 +3080,8 @@ enum ForEachResult {
 
 struct UnloadedRefData {
     unsigned int iRefID;
-    unsigned int unk04;
-    unsigned int unk08;
+    unsigned int iParentSpaceID;
+    unsigned int uiCellKey;
 };
 
 struct SpecialRefData {

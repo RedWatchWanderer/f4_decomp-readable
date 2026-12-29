@@ -15,15 +15,15 @@ namespace ns_NiPSysCylinderEmitter_IsEqual {
 struct NiPSysCylinderEmitter
 {
 	char pad00[0x78];
-	float field78;  // +0x78
-	float field7C;  // +0x7C
+	float m_fEmitterRadius;  // +0x78
+	float m_fEmitterHeight;  // +0x7C
 };
 
 bool NiPSysVolumeEmitter_IsEqual(NiPSysCylinderEmitter* self, NiPSysCylinderEmitter* other);
 
 bool NiPSysCylinderEmitter_IsEqual(NiPSysCylinderEmitter* self, NiPSysCylinderEmitter* other)
 {
-	return NiPSysVolumeEmitter_IsEqual(self, other) && self->field78 == other->field78 && self->field7C == other->field7C;
+	return NiPSysVolumeEmitter_IsEqual(self, other) && self->m_fEmitterRadius == other->m_fEmitterRadius && self->m_fEmitterHeight == other->m_fEmitterHeight;
 }
 }   // namespace ns_NiPSysCylinderEmitter_IsEqual
 

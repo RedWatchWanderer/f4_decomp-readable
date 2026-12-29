@@ -535,7 +535,7 @@ class IMovementPlayIdleResult
 {
 public:
     virtual ~IMovementPlayIdleResult();
-    virtual void unk08();
+    virtual void OnPlayIdleResult();
     virtual void IncRef();             // src: reasoned name (vtable +0x10, called to acquire)
     virtual unsigned int DecRef();     // src: reasoned name (vtable +0x18, the count left after a release)
 };
@@ -1030,7 +1030,7 @@ class IMovementPlayIdleResult
 {
 public:
     virtual ~IMovementPlayIdleResult();
-    virtual void v08();
+    virtual void OnPlayIdleResult();
     virtual void IncRef();
     virtual int DecRef();
 };

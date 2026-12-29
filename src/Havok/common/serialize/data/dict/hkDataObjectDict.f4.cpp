@@ -723,7 +723,7 @@ public:
 class hkDataClassImpl : public hkDataRefCounted
 {
 public:
-    virtual void v1();
+    virtual void getWorld();
     virtual const char* getName() const;
     virtual int getVersion() const;
     virtual hkDataClassImpl* getParent() const;
@@ -995,7 +995,7 @@ public:
 class hkDataClassImpl : public hkDataRefCounted
 {
 public:
-    virtual void v1();
+    virtual void getWorld();
     virtual const char* getName() const;
     // virtual list not emitted: slot 1 (+0x8) holds _purecall, not a hkDataClassImpl member (folded code or pure virtual)
 };
@@ -1330,7 +1330,7 @@ public:
 class hkDataClassImpl : public hkDataRefCounted
 {
 public:
-    virtual void v1();
+    virtual void getWorld();
     virtual const char* getName() const;
     // virtual list not emitted: slot 1 (+0x8) holds _purecall, not a hkDataClassImpl member (folded code or pure virtual)
 };
@@ -1812,14 +1812,14 @@ class hkDataClassImpl
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
+    virtual void getWorld();
+    virtual void getName();
+    virtual void getVersion();
+    virtual void getParent();
+    virtual void isSuperClass();
+    virtual void getNumDeclaredMembers();
+    virtual void getDeclaredMemberInfo();
+    virtual void getDeclaredMemberIndexByName();
     virtual int getNumMembers() const;     // 0x48
     int pad08;
     mutable int m_referenceCount;          // 0x0C
@@ -2311,16 +2311,16 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 struct hkMemoryRouter
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_stack_m_impl;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_stack_m_cur;
+    uint64_t m_stack_m_end;
+    uint64_t m_stack_m_firstNonLifoEnd;
+    uint64_t m_stack_m_cachedEmptySlab;
+    uint64_t m_stack_m_slabAllocator;
+    uint64_t m_stack_m_largeAllocator;
+    uint64_t m_stack_m_internalAllocator;
+    uint64_t m_temp;
     hkMemoryAllocator* heap;
 };
 
@@ -2346,7 +2346,7 @@ struct hkDataWorldDict
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_tracker;
     hkMemoryAllocator* m_allocator;
 };
 
@@ -2380,7 +2380,7 @@ public:
 
     hkArrayBase<T> m_array;
     hkDataWorldDict* m_world;
-    uint64_t unk28;
+    uint64_t m_stack_m_firstNonLifoEnd;
 };
 
 template class BasicArrayImplementation<char*>;

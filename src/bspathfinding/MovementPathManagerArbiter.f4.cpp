@@ -339,7 +339,7 @@ class MovementArbiter
 public:
     virtual ~MovementArbiter();
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
 };
 
 class IMovementSetGoal
@@ -678,7 +678,7 @@ class IMovementPathManagerDataTracker
 {
 public:
     virtual ~IMovementPathManagerDataTracker();
-    virtual void v1();
+    virtual void TrackAgentData();
     virtual void SetRequest(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>&);
     virtual void SetPath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>&, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>&);
 };
@@ -694,8 +694,8 @@ class IMovementSetGoal
 {
 public:
     virtual ~IMovementSetGoal();
-    virtual void v1();
-    virtual void v2();
+    virtual void SetGoal();
+    virtual void SetRequestRestrictions();
     virtual void SetPath(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& aspPath, const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest) = 0;
 };
 
@@ -811,7 +811,7 @@ public:
 class IMovementControllerRegisterInterface {
 public:
     virtual ~IMovementControllerRegisterInterface();
-    virtual void Unk01();
+    virtual void RegisterInterface();
     virtual void Unk02();
     virtual IMovementPathingState* QueryInterface(const MovementInterfaceID& arID);
 };
@@ -960,7 +960,7 @@ public:
 class IMovementMessageInterface {
 public:
     virtual ~IMovementMessageInterface();
-    virtual void Unk08();
+    virtual void PostWarpToMessage();
     virtual void PostMessage(const BSTSmartPointer<MovementMessage>& aspMessage);
     virtual void SendMessageImmediate(MovementMessage& aMessage);
 };
@@ -968,7 +968,7 @@ public:
 class IMovementControllerRegisterInterface {
 public:
     virtual ~IMovementControllerRegisterInterface();
-    virtual void Unk08();
+    virtual void RegisterInterface();
     virtual void Unk10();
     virtual IMovementMessageInterface* GetInterface(const char* apName);
 };
@@ -976,15 +976,15 @@ public:
 class IMovementPathManagerAgent {
 public:
     virtual ~IMovementPathManagerAgent();
-    virtual void Unk08();
+    virtual void GetPathManagerAgentType();
     virtual void SetCurrentPath(const BSTSmartPointer<BSPathingRequest>& aspRequest, const BSTSmartPointer<BSPathingSolution>& aspPath);
 };
 
 class IMovementPathManagerDataTracker {
 public:
     virtual ~IMovementPathManagerDataTracker();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void TrackAgentData();
+    virtual void TrackPathingRequest();
     virtual void SetCurrentPath(const BSTSmartPointer<BSPathingRequest>& aspRequest, const BSTSmartPointer<BSPathingSolution>& aspPath);
 };
 
@@ -1303,7 +1303,7 @@ public:
 class IMovementMessageInterface {
 public:
   virtual ~IMovementMessageInterface();
-  virtual void Unk08();
+  virtual void PostWarpToMessage();
   virtual void PostMessage(const BSTSmartPointer<MovementMessage> &aspMessage);
   virtual void SendMessageImmediate(MovementMessage &aMessage);
 };
@@ -1311,7 +1311,7 @@ public:
 class IMovementControllerRegisterInterface {
 public:
   virtual ~IMovementControllerRegisterInterface();
-  virtual void Unk08();
+  virtual void RegisterInterface();
   virtual void Unk10();
   virtual IMovementMessageInterface *GetInterface(const char *apName);
 };
@@ -1319,7 +1319,7 @@ public:
 class IMovementPathManagerAgent {
 public:
   virtual ~IMovementPathManagerAgent();
-  virtual void Unk08();
+  virtual void GetPathManagerAgentType();
   virtual void SetCurrentPath(const BSTSmartPointer<BSPathingRequest> &aspRequest,
                               const BSTSmartPointer<BSPathingSolution> &aspPath);
   virtual void UpdatePath();
@@ -1331,8 +1331,8 @@ public:
 class IMovementPathManagerDataTracker {
 public:
   virtual ~IMovementPathManagerDataTracker();
-  virtual void Unk08();
-  virtual void Unk10();
+  virtual void TrackAgentData();
+  virtual void TrackPathingRequest();
   virtual void SetCurrentPath(const BSTSmartPointer<BSPathingRequest> &aspRequest,
                               const BSTSmartPointer<BSPathingSolution> &aspPath);
 };

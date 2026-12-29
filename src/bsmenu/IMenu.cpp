@@ -650,14 +650,14 @@ const BSFixedString& InterfaceStrings_QPauseMenu();
 class GameMenuBase {
 public:
     virtual ~GameMenuBase();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
+    virtual void PassesRenderConditionText();
+    virtual void SetIsTopButtonBar();
     virtual void Unk09();
     virtual void OnMenuDisplayStateChanged();
 
@@ -665,7 +665,7 @@ public:
 
     char unk08[0x50];
     uint32_t menuFlags;
-    uint32_t unk5C;
+    uint32_t AdvanceWithoutRenderCount_Value;
     bool passesTopMenuTest;
 };
 
@@ -806,7 +806,7 @@ public:
 
     char unk00[0x58];
     uint32_t flags;
-    uint32_t unk5C;
+    uint32_t AdvanceWithoutRenderCount_Value;
     uint32_t unk60;
     uint8_t depth;
 };

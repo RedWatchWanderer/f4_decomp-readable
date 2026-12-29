@@ -279,20 +279,20 @@ bool HUDActionPointMeter_CanPlaySoundEffects(ActionPointMeter* meter)
 namespace ns_HUDActionPointMeter_OnBeginFlashingMeter {
 struct HUDActionPointMeter {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
+    virtual void AppendShaderFXInfos();
+    virtual void ProcessHUDMessage();
+    virtual void Reinitialize();
+    virtual void UpdateDisplayObject();
+    virtual void UpdateHUDMode();
+    virtual void SetColor();
+    virtual void CanBeVisible();
+    virtual void IsValidHUDMode();
+    virtual void SetPercent();
+    virtual void SetForceVisible();
+    virtual void CalculatePercent();
     virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
+    virtual void OnFinishedFlashingMeter();
+    virtual void GetValueInfo();
     virtual bool ShouldRefresh();
 
     char unknown[0x4d0];

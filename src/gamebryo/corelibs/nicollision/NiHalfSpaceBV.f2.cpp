@@ -60,7 +60,7 @@ struct NiPlane {
 class NiHalfSpaceBV {
 public:
     virtual ~NiHalfSpaceBV();
-    virtual void Unk01();
+    virtual void SaveBinary();
     virtual void Unk02();
     virtual int Type() const;
 

@@ -1487,27 +1487,27 @@ class hkDataArrayImpl
 {
 public:
     virtual ~hkDataArrayImpl();
-    virtual void Slot08();
-    virtual void Slot10();
-    virtual void Slot18();
-    virtual void Slot20();
-    virtual void Slot28();
-    virtual void Slot30();
-    virtual void Slot38();
-    virtual void Slot40();
-    virtual void Slot48();
-    virtual void Slot50();
-    virtual void Slot58();
-    virtual void Slot60();
-    virtual void Slot68();
-    virtual void Slot70();
-    virtual void Slot78();
-    virtual void Slot80();
-    virtual void Slot88();
-    virtual void Slot90();
-    virtual void Slot98();
-    virtual void SlotA0();
-    virtual void SlotA8();
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
+    virtual void getSize();
+    virtual void getClass();
+    virtual void getWorld();
+    virtual void asStridedBasicArray();
+    virtual void getUnderlyingIntegerSize();
+    virtual void swizzleObjectMember();
+    virtual void asVec();
+    virtual void setVec();
+    virtual void asString();
+    virtual void setString();
+    virtual void asReal();
+    virtual void setReal();
+    virtual void asInt();
+    virtual void setInt();
+    virtual void asInt64();
+    virtual void setInt64();
+    virtual void asObject();
     virtual void setObject(int index, void* obj);
 };
 
@@ -1619,22 +1619,22 @@ class hkDataArrayImpl
 {
 public:
     virtual ~hkDataArrayImpl();
-    virtual void Slot08();
-    virtual void Slot10();
-    virtual void Slot18();
-    virtual void Slot20();
-    virtual void Slot28();
-    virtual void Slot30();
-    virtual void Slot38();
-    virtual void Slot40();
-    virtual void Slot48();
-    virtual void Slot50();
-    virtual void Slot58();
-    virtual void Slot60();
-    virtual void Slot68();
-    virtual void Slot70();
-    virtual void Slot78();
-    virtual void Slot80();
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
+    virtual void getSize();
+    virtual void getClass();
+    virtual void getWorld();
+    virtual void asStridedBasicArray();
+    virtual void getUnderlyingIntegerSize();
+    virtual void swizzleObjectMember();
+    virtual void asVec();
+    virtual void setVec();
+    virtual void asString();
+    virtual void setString();
+    virtual void asReal();
+    virtual void setReal();
     virtual void setHandle(const void* handle, void* obj);
 };
 

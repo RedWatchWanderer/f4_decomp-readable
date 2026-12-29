@@ -56,7 +56,7 @@ public:
     virtual ~hkbGenerator();
 
     Member unk50;          // 50
-    void* unk78;                    // 78
+    void* m_syncInfo;                    // 78
 };
 
 // src: RTTI (BSiStateTaggingGenerator)
@@ -150,9 +150,9 @@ public:
     {
         hkArray<hkbNodeChildInfo>& m_childInfos;
     };
-    virtual void v0();  virtual void v1();  virtual void v2();  virtual void v3();
-    virtual void v4();  virtual void v5();  virtual void v6();  virtual void v7();
-    virtual void v8();  virtual void v9();  virtual void v10(); virtual void v11();
+    virtual void v0();  virtual void v1();  virtual void getClassType();  virtual void deleteThisReferencedObject();
+    virtual void collectBindables();  virtual void copyVariablesToMembers();  virtual void copyVariableToEnable();  virtual void activate();
+    virtual void update();  virtual void handleEvent();  virtual void deactivate(); virtual void getMaxNumChildren();
     virtual void getChildren(int, ChildrenInfo& arChildrenInfo);
 };
 
@@ -1254,8 +1254,8 @@ class IiStateTaggingListenerSingleton
 {
 public:
     virtual void unknown000() = 0;
-    virtual void unknown008(const hkbContext& context, const hkbStateMachine& machine, int state, int priority) = 0;
-    virtual void unknown010(const hkbContext& context, const hkbStateMachine& machine, int state, int priority) = 0;
+    virtual void OnStateListenerEnterImpl(const hkbContext& context, const hkbStateMachine& machine, int state, int priority) = 0;
+    virtual void OnStateListenerExitImpl(const hkbContext& context, const hkbStateMachine& machine, int state, int priority) = 0;
 };
 
 extern IiStateTaggingListenerSingleton* IiStateTaggingListenerSingleton_pInstance;
@@ -1265,7 +1265,7 @@ void IiStateTaggingListenerSingleton_OnStateListenerEnter(const hkbContext& arCo
     IiStateTaggingListenerSingleton* instance = IiStateTaggingListenerSingleton_pInstance;
     if (instance != nullptr)
     {
-        instance->unknown008(arContext, arStateMachine, aiState, aiPriority);
+        instance->OnStateListenerEnterImpl(arContext, arStateMachine, aiState, aiPriority);
     }
 }
 }   // namespace ns_IiStateTaggingListenerSingleton_OnStateListenerEnter

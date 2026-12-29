@@ -73,13 +73,13 @@ public:
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
@@ -110,7 +110,7 @@ public:
     // src: PC_PDB_2019 (base sub-objects: MagicTarget at 110, ActorState at 128, six event sinks from 138,
     // IPostAnimationChannelUpdateFunctor at 168 and four event sources of 0x58 bytes each from 170)
     void* magicTarget;                      // 110  MagicTarget (its virtual table pointer)
-    uint64_t unk118;                        // 118
+    uint64_t pPostUpdateDispelList;                        // 118
     uint64_t unk120;                        // 120
     void* actorState;                       // 128  ActorState (its virtual table pointer)
     // src: modding-community layout (the two flag words of ActorState)
@@ -131,7 +131,7 @@ public:
     uint64_t unk190;                        // 190
     uint64_t unk198;                        // 198
     uint64_t unk1a0;                        // 1a0
-    uint64_t unk1a8;                        // 1a8
+    uint64_t pPendingUnregistersA_pBuffer;                        // 1a8
     uint64_t unk1b0;                        // 1b0
     uint64_t unk1b8;                        // 1b8
     uint64_t unk1c0;                        // 1c0
@@ -161,10 +161,10 @@ public:
     uint64_t unk270;                        // 270
     // BSTEventSource<ActorCPMEvent>, 278 to 2d0
     uint64_t unk278;                        // 278
-    uint64_t unk280;                        // 280
+    uint64_t pSinksA_pBuffer;                        // 280
     uint64_t unk288;                        // 288
     uint64_t unk290;                        // 290
-    uint64_t unk298;                        // 298
+    uint64_t pPendingRegistersA_pBuffer;                        // 298
     uint64_t unk2a0;                        // 2a0
     uint64_t unk2a8;                        // 2a8
     uint64_t unk2b0;                        // 2b0
@@ -482,10 +482,10 @@ public:
     virtual ~NiAVObject();
 
     uint64_t unk08;                         // 08
-    uint64_t unk10;                         // 10
-    uint64_t unk18;                         // 18
-    uint64_t unk20;                         // 20
-    uint64_t unk28;                         // 28
+    uint64_t m_kName_pData;                         // 10
+    uint64_t m_spControllers_m_pObject;                         // 18
+    uint64_t pExtra;                         // 20
+    uint64_t m_pkParent;                         // 28
     uint64_t unk30;                         // 30
     uint64_t unk38;                         // 38
     uint64_t unk40;                         // 40
@@ -595,13 +595,13 @@ public:
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
@@ -2104,7 +2104,7 @@ struct BSReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
-class BaseExtraList { public: bool HasExtra(unsigned char aeType) const; uint64_t unk00, unk08, unk10; };
+class BaseExtraList { public: bool HasExtra(unsigned char aeType) const; uint64_t unk00, SourceFiles_pArray, unk10; };
 class ExtraDataList {
 public:
     bool HasType(unsigned char aeType) const {
@@ -2120,7 +2120,7 @@ public:
     virtual ~Actor();
     bool IsBeingRidden() const;
     bool IsMountable() const { return ((uiBoolFlags >> 1) & 1) != 0; }
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -2142,19 +2142,19 @@ public:
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
-    uint64_t unkb8;
+    uint64_t pParentCell;
     uint64_t unkc0;
     uint64_t unkc8;
     uint64_t unkd0;
     uint64_t unkd8;
-    uint64_t unke0;
+    uint64_t data_pObjectReference;
     uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
     ExtraDataList* extraList;   // 100
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
@@ -2183,12 +2183,12 @@ public:
     uint64_t unk1e8;
     uint64_t unk1f0;
     uint64_t unk1f8;
-    uint64_t unk200;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk208;
     uint64_t unk210;
     uint64_t unk218;
     uint64_t unk220;
-    uint64_t unk228;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk230;
     uint64_t unk238;
     uint64_t unk240;
@@ -2202,7 +2202,7 @@ public:
     uint64_t unk280;
     uint64_t unk288;
     uint64_t unk290;
-    uint64_t unk298;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk2a0;
     uint64_t unk2a8;
     uint64_t unk2b0;
@@ -2213,23 +2213,23 @@ public:
     uint64_t unk2d8;
     uint64_t unk2e0;
     uint64_t unk2e8;
-    uint64_t unk2f0;
-    uint64_t unk2f8;
-    uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
-    uint64_t unk318;
-    uint64_t unk320;
-    uint64_t unk328;
-    uint64_t unk330;
-    uint64_t unk338;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
+    uint64_t pCurrentProcess;
+    uint64_t pActorMover;
+    uint64_t pSpeakingAnimArchType;
+    uint64_t spMovementController_pPtr;
+    uint64_t pInitialPackage;
+    uint64_t pCombatController;
+    uint64_t pVendorFaction;
+    uint64_t AVStorage_BaseValuesA_pBuffer;
     uint64_t unk340;
     uint64_t unk348;
-    uint64_t unk350;
+    uint64_t AVStorage_ModifiersA_pBuffer;
     uint64_t unk358;
     uint64_t unk360;
     uint64_t unk368;
-    uint64_t unk370;
+    uint64_t pExclusiveBranch;
     uint64_t unk378;
     uint64_t unk380;
     uint64_t unk388;
@@ -2248,13 +2248,13 @@ public:
     uint64_t unk3f0;
     uint64_t unk3f8;
     uint64_t unk400;
-    uint64_t unk408;
-    uint64_t unk410;
-    uint64_t unk418;
-    uint64_t unk420;
-    uint64_t unk428;
+    uint64_t pCastPowerItems;
+    uint64_t pSelectedPower;
+    uint64_t pRace;
+    uint64_t pPerks;
+    uint64_t spBiped_pPtr;
     uint64_t unk430;
-    uint32_t unk438;
+    uint32_t PerkArrayLock_uiLock;
     uint32_t uiBoolFlags;      // 43c
 };
 

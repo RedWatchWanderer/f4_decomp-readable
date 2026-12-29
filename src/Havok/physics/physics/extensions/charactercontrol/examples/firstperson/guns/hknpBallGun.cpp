@@ -43,15 +43,15 @@ struct hknpBallGun
     void reset(hknpWorld* world);
 
     uint8_t pad0[0x28];
-    hknpBallBody** m28;
-    int m30;
+    hknpBallBody** m_listeners_m_data;
+    int m_listeners_m_size;
     uint8_t pad34[0x3c];
-    hknpBodyQueue* m70;
+    hknpBodyQueue* m_addedBodyIds;
 };
 
 void hknpBallGun::reset(hknpWorld* world)
 {
-    hknpBodyQueue* queue = m70;
+    hknpBodyQueue* queue = m_addedBodyIds;
     if (queue->m14 == 0)
         return;
 
@@ -64,20 +64,20 @@ void hknpBallGun::reset(hknpWorld* world)
             queue->mc = 0;
         --queue->m14;
 
-        int lastBody = m30 - 1;
+        int lastBody = m_listeners_m_size - 1;
         int64_t bodyIndex = lastBody;
         if (lastBody >= 0)
         {
             do
             {
-                hknpBallBody* body = m28[bodyIndex];
+                hknpBallBody* body = m_listeners_m_data[bodyIndex];
                 body->vf5(bodyId, world);
                 --bodyIndex;
             } while (bodyIndex >= 0);
         }
 
         hknpWorld_removeBodies(world, &bodyId, 1, 1);
-        queue = m70;
+        queue = m_addedBodyIds;
     } while (queue->m14 != 0);
 }
 }   // namespace ns_hknpBallGun_reset

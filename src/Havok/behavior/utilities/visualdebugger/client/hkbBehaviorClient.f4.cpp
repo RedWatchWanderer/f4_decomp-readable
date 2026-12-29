@@ -58,7 +58,7 @@ public:
     void* m_pA0;
     void* m_pA8;
     hkbClientSub16* m_pB0;
-    bool m_bB8;
+    bool m_visible_m_bool;
     int m_iBC;
     void* m_pC0;
     unsigned long long m_uC8;
@@ -77,7 +77,7 @@ hkbClientCharacterState::hkbClientCharacterState(unsigned long long characterId)
       m_pA0(0),
       m_pA8(0),
       m_pB0(0),
-      m_bB8(false),
+      m_visible_m_bool(false),
       m_iBC(0),
       m_pC0(0) {
     m_pB0 = new hkbClientSub16();
@@ -335,7 +335,7 @@ public:
 class hkbBehaviorClient : public hkReferencedObject, public hkRemoteObjectClientSideListener {
 public:
     virtual ~hkbBehaviorClient();
-    uint64_t unk18;                                                  // +0x18
+    uint64_t m_sendFunc;                                                  // +0x18
     hkObjArray<hkRefPtr<hkReferencedObject> > m_unk20;               // +0x20
     hkPodArray<uint64_t> m_unk30;                                    // +0x30
     hkRefPtr<hkReferencedObject> m_unk40;                            // +0x40
@@ -978,18 +978,18 @@ class hkbBehaviorClient;
 class hkbBehaviorClientListener {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
+    virtual void onCharacterAdded();
+    virtual void onCharacterRemoved();
+    virtual void onCharacterHidden();
+    virtual void onCharacterShown();
+    virtual void onCharacterActivated();
+    virtual void onCharacterDeactivated();
+    virtual void onCharacterSkinChanged();
+    virtual void onCharacterBehaviorChanged();
+    virtual void OnCharacterStepped();
+    virtual void onCharacterSelectedChanged();
+    virtual void onSimulationStateChanged();
+    virtual void onBehaviorEventsChanged();
     // src: reasoned name
     virtual void eventRaisedCallback(hkbBehaviorClient* client, hkUint64 characterId, const char* eventName, bool raisedBySdk, int senderId);
 };
@@ -999,7 +999,7 @@ class hkRemoteObjectClientSideListener {
 public:
     virtual ~hkRemoteObjectClientSideListener();
 
-    void* unk08;
+    void* m_sendFunc;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -1066,8 +1066,8 @@ public:
 class hkVtableClassRegistry : public hkReferencedObject
 {
 public:
-    virtual void unknown020(const void* vtable, const hkClass* klass);          // 20
-    virtual const hkClass* unknown028(const void* vtable);                      // 28
+    virtual void registerVtable(const void* vtable, const hkClass* klass);          // 20
+    virtual const hkClass* getClassFromVtable(const void* vtable);                      // 28
     virtual const hkClass* getClassFromVirtualInstance(const void* obj) const;  // 30
 };
 
@@ -1075,8 +1075,8 @@ public:
 class hkBuiltinTypeRegistry : public hkReferencedObject
 {
 public:
-    virtual void unknown020();                       // 20
-    virtual void unknown028();                       // 28
+    virtual void getTypeInfoRegistry();                       // 20
+    virtual void getClassNameRegistry();                       // 28
     virtual hkVtableClassRegistry* getVtableClassRegistry(); // 30
 };
 
@@ -1291,16 +1291,16 @@ public:
 class hkbBehaviorClientListener : public hkReferencedObject
 {
 public:
-    virtual void unknown020(); // 20
-    virtual void unknown028(); // 28
-    virtual void unknown030(); // 30
-    virtual void unknown038(); // 38
-    virtual void unknown040(); // 40
-    virtual void unknown048(); // 48
-    virtual void unknown050(); // 50
-    virtual void unknown058(); // 58
-    virtual void unknown060(); // 60
-    virtual void unknown068(); // 68
+    virtual void onCharacterShown(); // 20
+    virtual void onCharacterActivated(); // 28
+    virtual void onCharacterDeactivated(); // 30
+    virtual void onCharacterSkinChanged(); // 38
+    virtual void onCharacterBehaviorChanged(); // 40
+    virtual void OnCharacterStepped(); // 48
+    virtual void onCharacterSelectedChanged(); // 50
+    virtual void onSimulationStateChanged(); // 58
+    virtual void onBehaviorEventsChanged(); // 60
+    virtual void onEventRaised(); // 68
     virtual void onVariableValueChanged(hkbBehaviorClient* client, unsigned __int64 characterId, int variableId); // 70
     virtual void onActiveNodesChanged(hkbBehaviorClient* client, unsigned __int64 characterId);                    // 78
     virtual void onBehaviorInternalStateChanged(hkbBehaviorClient* client, unsigned __int64 characterId, hkbBehaviorGraphInternalState* internalState); // 80
@@ -1555,9 +1555,9 @@ class hkbBehaviorClient;
 class hkbBehaviorClientListener {
 public:
   virtual ~hkbBehaviorClientListener();
-  virtual void v08(); virtual void v10(); virtual void v18(); virtual void v20(); virtual void v28();
-  virtual void v30(); virtual void v38(); virtual void v40(); virtual void v48(); virtual void v50();
-  virtual void v58();
+  virtual void onCharacterAdded(); virtual void onCharacterRemoved(); virtual void onCharacterHidden(); virtual void onCharacterShown(); virtual void onCharacterActivated();
+  virtual void onCharacterDeactivated(); virtual void onCharacterSkinChanged(); virtual void onCharacterBehaviorChanged(); virtual void OnCharacterStepped(); virtual void onCharacterSelectedChanged();
+  virtual void onSimulationStateChanged();
   virtual void onBehaviorEventsChanged(hkbBehaviorClient *client, hkUint64 characterId, const char *name);
 };
 

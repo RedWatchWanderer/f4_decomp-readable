@@ -209,7 +209,7 @@ class BleedoutCameraState
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void ShouldHandleEvent();
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();
@@ -217,7 +217,7 @@ public:
     virtual void Unk06();
     virtual void Unk07();
     virtual void Unk08();
-    virtual void Unk09();
+    virtual void Begin();
     virtual void End(); // slot 10
 
     uint8_t                unk008[0x178];

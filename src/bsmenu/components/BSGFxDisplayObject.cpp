@@ -230,7 +230,7 @@ extern "C" float BSGFxObject_GetMemberFloat(void* object, const char* property);
 struct BSGFxDisplayObject {
     void* vtable;      // +0x00
     char object[0x38]; // +0x08
-    void* unk40;       // +0x40
+    void* pParentDisplayObject;       // +0x40
     float width;       // +0x48
     float height;      // +0x4c
 
@@ -241,7 +241,7 @@ BSGFxDisplayObject::BSGFxDisplayObject()
 {
     BSGFxObject_ctor_Scaleform_Value(this->object);
     this->vtable = &BSGFxDisplayObject_vftable;
-    this->unk40 = nullptr;
+    this->pParentDisplayObject = nullptr;
     float height = BSGFxObject_GetMemberFloat(this->object, "height");
     float width = BSGFxObject_GetMemberFloat(this->object, "width");
     this->height = height;
@@ -258,7 +258,7 @@ extern "C" void* BSGFxDisplayObject_vftable;
 struct BSGFxDisplayObject {
     void* vtable;
     uint64_t unk08[7];
-    uint64_t unk40;
+    uint64_t pParentDisplayObject;
     float width;
     float height;
 };
@@ -267,7 +267,7 @@ extern "C" BSGFxDisplayObject* BSGFxDisplayObject_ctor_Value_char(BSGFxDisplayOb
 {
     BSGFxObject_ctor_Value_char(&self->unk08[0]);
     self->vtable = &BSGFxDisplayObject_vftable;
-    self->unk40 = 0;
+    self->pParentDisplayObject = 0;
     float height = BSGFxObject_GetMemberFloat(&self->unk08[0], "height");
     float width = BSGFxObject_GetMemberFloat(&self->unk08[0], "width");
     self->height = height;
@@ -285,7 +285,7 @@ extern "C" void* BSGFxDisplayObject_vftable;
 struct BSGFxDisplayObject {
     void* vtable;
     uint64_t unk08[7];
-    uint64_t unk40;
+    uint64_t pParentDisplayObject;
     float width;
     float height;
 };
@@ -294,7 +294,7 @@ extern "C" BSGFxDisplayObject* BSGFxDisplayObject_ctor_Movie(BSGFxDisplayObject*
 {
     BSGFxObject_ctor_Movie_char(&self->unk08[0]);
     self->vtable = &BSGFxDisplayObject_vftable;
-    self->unk40 = 0;
+    self->pParentDisplayObject = 0;
     float height = BSGFxObject_GetMemberFloat(&self->unk08[0], "height");
     float width = BSGFxObject_GetMemberFloat(&self->unk08[0], "width");
     self->height = height;
@@ -312,14 +312,14 @@ extern const char str_width[];
 struct BSGFxDisplayObject
 {
     const void* const* vtable;
-    uint64_t unk08;
+    uint64_t pObjectInterface;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t mValue;
+    uint64_t DataAux;
+    uint64_t pFunctionsA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
-    void* unk40;
+    void* pParentDisplayObject;
     float width;
     float height;
 };
@@ -345,17 +345,17 @@ BSGFxDisplayObject* BSGFxDisplayObject_ctor_DisplayObjectInit(BSGFxDisplayObject
         src = (char*)src + 8;
 
     void* value = BSGFxDisplayObject_CreateChildDisplayObject(&holder, src);
-    BSGFxObject_ctor_Scaleform_Value(&object->unk08, value);
+    BSGFxObject_ctor_Scaleform_Value(&object->pObjectInterface, value);
 
     uint32_t flags = holder.flags;
     if ((uint8_t)((flags >> 6) & 1))
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(holder.unk00, &holder, holder.unk10);
 
     object->vtable = BSGFxDisplayObject_vftable;
-    object->unk40 = source;
+    object->pParentDisplayObject = source;
 
-    float height = BSGFxObject_GetMemberFloat(&object->unk08, str_height);
-    float width = BSGFxObject_GetMemberFloat(&object->unk08, str_width);
+    float height = BSGFxObject_GetMemberFloat(&object->pObjectInterface, str_height);
+    float width = BSGFxObject_GetMemberFloat(&object->pObjectInterface, str_width);
 
     object->height = height;
     object->width = width;

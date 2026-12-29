@@ -371,10 +371,10 @@ public:
     virtual ~NiSwitchNode();
 
     void* unk008;
-    void* unk010;
-    void* unk018;
-    void* unk020;
-    void* unk028;
+    void* m_kName_pData;
+    void* m_spControllers_m_pObject;
+    void* pExtra;
+    void* m_pkParent;
     void* unk030;
     void* unk038;
     void* unk040;
@@ -401,16 +401,16 @@ public:
     void* unk0E8;
     void* unk0F0;
     void* unk0F8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
+    void* m_spCollisionObject_m_pObject;
+    void* m_uFlags_Flags;
+    void* uiUserData;
     void* unk118;
     void* unk120;
-    void* unk128;
+    void* m_kChildren_m_pBase;
     void* unk130;
     void* unk138;
     void* unk140;
-    uint32_t unk148;
+    uint32_t m_fSavedTime;
     uint32_t updateControllers;    // 14C
     NiUIntArray childUpdateTimes;  // 150
 };
@@ -905,9 +905,9 @@ class NiTimeController : public NiObject
 {
 public:
     // Slots 0x140-0x148 are not used here; named by their offsets.
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150(NiUpdateData& data);   // updates the controller
+    virtual void Start();
+    virtual void Stop();
+    virtual void Update(NiUpdateData& data);   // updates the controller
 
     unsigned char unknown010[0x30];
     NiTimeController* next;
@@ -989,7 +989,7 @@ void NiSwitchNode::NiSwitchNode_UpdateDownwardPass(NiUpdateData& data, uint32_t 
         if (data.flags & 1)
         {
             for (NiTimeController* controller = controllers; controller; controller = controller->next)
-                controller->unknown150(data);
+                controller->Update(data);
         }
         UpdateWorldData(&data);
         int32_t selected = index;
@@ -1083,9 +1083,9 @@ class NiTimeController : public NiObject
 {
 public:
     // Slots 0x140-0x148 are not used here; named by their offsets.
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150(NiUpdateData& data);   // updates the controller
+    virtual void Start();
+    virtual void Stop();
+    virtual void Update(NiUpdateData& data);   // updates the controller
 
     unsigned char unknown010[0x30];
     NiTimeController* next;
@@ -1172,7 +1172,7 @@ void NiSwitchNode::NiSwitchNode_UpdateSelectedDownwardPass(NiUpdateData& data, u
         if (data.flags & 1)
         {
             for (NiTimeController* controller = controllers; controller; controller = controller->next)
-                controller->unknown150(data);
+                controller->Update(data);
         }
         if (selective)
             data.flags |= 1;
@@ -1274,9 +1274,9 @@ class NiTimeController : public NiObject
 {
 public:
     // Slots 0x140-0x148 are not used here; named by their offsets.
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150(NiUpdateData& data);   // updates the controller
+    virtual void Start();
+    virtual void Stop();
+    virtual void Update(NiUpdateData& data);   // updates the controller
 
     unsigned char unknown010[0x30];
     NiTimeController* next;
@@ -1363,7 +1363,7 @@ void NiSwitchNode::NiSwitchNode_UpdateRigidDownwardPass(NiUpdateData& data, uint
         if (data.flags & 1)
         {
             for (NiTimeController* controller = controllers; controller; controller = controller->next)
-                controller->unknown150(data);
+                controller->Update(data);
         }
         if (selective)
             data.flags |= 1;

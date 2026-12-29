@@ -278,7 +278,7 @@ public:
 // src: Havok (class name)
 class hkReferencedObject : public hkBaseObject {
 public:
-    uint32_t unk08;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0C;
 };
 
@@ -288,8 +288,8 @@ class hkbContext;
 // src: Havok (class name)
 class hkbBindable : public hkReferencedObject {
 public:
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
 };
@@ -299,15 +299,15 @@ class hkbNode : public hkbBindable {
 public:
     virtual void activate(const hkbContext& context);
 
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk40;
 };
 
 // src: Havok (class name)
 class hkbModifier : public hkbNode {
 public:
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
 };
 
@@ -466,7 +466,7 @@ namespace ns_hkbEventsFromRangeModifier_isValid {
 extern const char str_The_first_range_s_upper_bound_must_be_la[];   // error: first upper bound below lower bound
 extern const char str_Each_range_s_upper_bound_must_be_larger[];   // error: upper bounds not increasing
 class hkbCharacter;
-struct hkbEventRangeData { float m_upperBound; uint32_t unk04; uint64_t unk08; uint64_t unk10; uint64_t unk18; };
+struct hkbEventRangeData { float m_upperBound; uint32_t unk04; uint64_t unk08; uint64_t m_variableBindingSet_m_pntr; uint64_t m_cachedBindables_m_data; };
 class hkbEventRangeDataArray {
 public:
     uint64_t unk00;
@@ -479,16 +479,16 @@ class hkbEventsFromRangeModifier {
 public:
     virtual bool isValid(const hkbCharacter* character, hkStringPtr& errorString) const;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
-    uint32_t unk58;
+    uint32_t m_inputValue;
     float m_lowerBound;                        // 5c
     hkbEventRangeDataArray* m_eventRanges;     // 60
 };

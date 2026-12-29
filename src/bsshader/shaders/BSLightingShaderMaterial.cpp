@@ -741,13 +741,13 @@ public:
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t spDiffuseTexture_m_pObject;
+    uint64_t spNormalTexture_m_pObject;
+    uint64_t spRimSoftLightingTexture_m_pObject;
+    uint64_t spSmoothnessSpecMaskTexture_m_pObject;
+    uint64_t spLookupTexture_m_pObject;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t spTextureSet_m_pObject;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
@@ -1297,9 +1297,9 @@ public:
     NiSourceTexture* normalTexture;              // 50
     NiSourceTexture* rimSoftLightingTexture;     // 58
     NiSourceTexture* smoothnessSpecMaskTexture;  // 60
-    void* unk68;
+    void* spLookupTexture_m_pObject;
     void* unk70;
-    void* unk78;
+    void* spTextureSet_m_pObject;
     void* unk80;
     void* unk88;
     void* unk90;
@@ -1985,46 +1985,46 @@ class BSTextureSet
 {
 public:
     virtual ~BSTextureSet();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0A0();
-    virtual void unknown0A8();
-    virtual void unknown0B0();
-    virtual void unknown0B8();
-    virtual void unknown0C0();
-    virtual void unknown0C8();
-    virtual void unknown0D0();
-    virtual void unknown0D8();
-    virtual void unknown0E0();
-    virtual void unknown0E8();
-    virtual void unknown0F0();
-    virtual void unknown0F8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void GetTextureFilenameFS();
     virtual const char* GetTextureFilename(TextureTypeEnum type) const = 0;
 };
 
@@ -2067,7 +2067,7 @@ public:
 
     uint8_t unknown000[0x78];
     NiPointer<BSTextureSet> spTextureSet;  // 78
-    uint8_t unknown080[0x40];
+    uint8_t IsNiTriShape[0x40];
 };
 
 // src: RTTI (BSLightingShaderMaterialEye); the members as F4SE 0.6.23 NiMaterials.h names them, at the offsets this
@@ -2077,7 +2077,7 @@ class BSLightingShaderMaterialEye : public BSLightingShaderMaterialBase
 public:
     uint32_t ComputeCRC32(uint32_t unique, bool combining) const;
 
-    uint8_t unknown0C0[0x10];
+    uint8_t IsBhkLimitedHingeConstraint[0x10];
     NiPoint3 kEyeCenter[2];  // D0
     float fEnvmapScale;      // E8
 };
@@ -2271,9 +2271,9 @@ public:
     NiSourceTexture* normalTexture;              // 50
     NiSourceTexture* rimSoftLightingTexture;     // 58
     NiSourceTexture* smoothnessSpecMaskTexture;  // 60
-    void* unk68;
+    void* spLookupTexture_m_pObject;
     void* unk70;
-    void* unk78;
+    void* spTextureSet_m_pObject;
     void* unk80;
     void* unk88;
     void* unk90;
@@ -3396,9 +3396,9 @@ public:
     NiSourceTexture* normalTexture;              // 50
     NiSourceTexture* rimSoftLightingTexture;     // 58
     NiSourceTexture* smoothnessSpecMaskTexture;  // 60
-    void* unk68;
+    void* spLookupTexture_m_pObject;
     void* unk70;
-    void* unk78;
+    void* spTextureSet_m_pObject;
     void* unk80;
     void* unk88;
     void* unk90;
@@ -4243,9 +4243,9 @@ public:
     NiSourceTexture* normalTexture;              // 50
     NiSourceTexture* rimSoftLightingTexture;     // 58
     NiSourceTexture* smoothnessSpecMaskTexture;  // 60
-    void* unk68;
+    void* spLookupTexture_m_pObject;
     void* unk70;
-    void* unk78;
+    void* spTextureSet_m_pObject;
     void* unk80;
     void* unk88;
     void* unk90;
@@ -5185,9 +5185,9 @@ public:
     NiSourceTexture* normalTexture;              // 50
     NiSourceTexture* rimSoftLightingTexture;     // 58
     NiSourceTexture* smoothnessSpecMaskTexture;  // 60
-    void* unk68;
+    void* spLookupTexture_m_pObject;
     void* unk70;
-    void* unk78;
+    void* spTextureSet_m_pObject;
     void* unk80;
     void* unk88;
     void* unk90;
@@ -6197,9 +6197,9 @@ public:
     NiSourceTexture* normalTexture;              // 50
     NiSourceTexture* rimSoftLightingTexture;     // 58
     NiSourceTexture* smoothnessSpecMaskTexture;  // 60
-    void* unk68;
+    void* spLookupTexture_m_pObject;
     void* unk70;
-    void* unk78;
+    void* spTextureSet_m_pObject;
     void* unk80;
     void* unk88;
     void* unk90;
@@ -7212,9 +7212,9 @@ public:
     NiSourceTexture* normalTexture;              // 50
     NiSourceTexture* rimSoftLightingTexture;     // 58
     NiSourceTexture* smoothnessSpecMaskTexture;  // 60
-    void* unk68;
+    void* spLookupTexture_m_pObject;
     void* unk70;
-    void* unk78;
+    void* spTextureSet_m_pObject;
     void* unk80;
     void* unk88;
     void* unk90;
@@ -8807,9 +8807,9 @@ public:
     NiSourceTexture* normalTexture;              // 50
     NiSourceTexture* rimSoftLightingTexture;     // 58
     NiSourceTexture* smoothnessSpecMaskTexture;  // 60
-    void* unk68;
+    void* spLookupTexture_m_pObject;
     void* unk70;
-    void* unk78;
+    void* spTextureSet_m_pObject;
     void* unk80;
     void* unk88;
     void* unk90;
@@ -8942,7 +8942,7 @@ class BSLightingShaderMaterialSnow
 {
 public:
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void Create();
     virtual void CopyMembers(const BSLightingShaderMaterialSnow* a_other);
 
     void BSLightingShaderMaterialBase_CopyMembers(const BSLightingShaderMaterialSnow* a_other);
@@ -9348,46 +9348,46 @@ class BSTextureSet
 {
 public:
     virtual ~BSTextureSet();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0A0();
-    virtual void unknown0A8();
-    virtual void unknown0B0();
-    virtual void unknown0B8();
-    virtual void unknown0C0();
-    virtual void unknown0C8();
-    virtual void unknown0D0();
-    virtual void unknown0D8();
-    virtual void unknown0E0();
-    virtual void unknown0E8();
-    virtual void unknown0F0();
-    virtual void unknown0F8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void GetTextureFilenameFS();
     virtual const char* GetTextureFilename(TextureTypeEnum type) const = 0;
 };
 
@@ -9413,7 +9413,7 @@ public:
 
     uint8_t unknown000[0x78];
     NiPointer<BSTextureSet> spTextureSet;  // 78
-    uint8_t unknown080[0x40];
+    uint8_t IsNiTriShape[0x40];
 };
 
 // src: RTTI (BSLightingShaderMaterialMultiLayerParallax); the members as F4SE 0.6.23 NiMaterials.h names them
@@ -9422,7 +9422,7 @@ class BSLightingShaderMaterialMultiLayerParallax : public BSLightingShaderMateri
 public:
     uint32_t ComputeCRC32(uint32_t unique, bool combining) const;
 
-    uint8_t unknown0C0[0x18];
+    uint8_t IsBhkLimitedHingeConstraint[0x18];
     float fParallaxLayerThickness;    // D8
     float fParallaxRefractionScale;   // DC
     float fParallaxInnerLayerUScale;  // E0
@@ -9627,9 +9627,9 @@ public:
     NiSourceTexture* normalTexture;              // 50
     NiSourceTexture* rimSoftLightingTexture;     // 58
     NiSourceTexture* smoothnessSpecMaskTexture;  // 60
-    void* unk68;
+    void* spLookupTexture_m_pObject;
     void* unk70;
-    void* unk78;
+    void* spTextureSet_m_pObject;
     void* unk80;
     void* unk88;
     void* unk90;
@@ -9822,47 +9822,47 @@ struct TexturePointer
 struct BSTextureSet
 {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Slot3();
     virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot40();
-    virtual void Slot41();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void GetTextureFilenameFS();
+    virtual void GetTextureFilename();
     virtual void Slot42();
     virtual void LoadTexture(uint32_t index, TexturePointer& texture, bool srgb);  // slot 43
 };

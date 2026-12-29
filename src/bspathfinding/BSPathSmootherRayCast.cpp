@@ -62,20 +62,20 @@ struct Source
 struct PathSmootherRayCastUsePreferredTris
 {
     virtual void unknown000();
-    uint32_t unknown008;
+    uint32_t Params_fPreferredCostMultiplier;
     uint8_t unknown00c[4];
-    RefCounted* unknown010;
-    uint8_t unknown018;
-    uint8_t unknown019;
+    RefCounted* Params_spActorLockData_pPtr;
+    uint8_t Params_ucTraversalFlags;
+    uint8_t Params_IgnoreLocks;
 
     PathSmootherRayCastUsePreferredTris(const Source* source)
     {
-        unknown008 = source->unknown000;
-        unknown010 = source->unknown008;
+        Params_fPreferredCostMultiplier = source->unknown000;
+        Params_spActorLockData_pPtr = source->unknown008;
         if (source->unknown008 != nullptr)
             _InterlockedIncrement(&source->unknown008->unknown008);
-        unknown018 = source->unknown010;
-        unknown019 = source->unknown011;
+        Params_ucTraversalFlags = source->unknown010;
+        Params_IgnoreLocks = source->unknown011;
     }
 };
 

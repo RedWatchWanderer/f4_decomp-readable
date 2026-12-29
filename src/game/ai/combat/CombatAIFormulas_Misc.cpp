@@ -70,7 +70,7 @@ float CombatAIFormulas_CalcDefensiveMultOffset(Actor* apActor);
 class TESCombatStyle {
 public:
     uint64_t f00[0xb8 / 8];
-    float fB8;
+    float LongRangeData_fRangeMult;
 };
 
 struct Slot790Ret {
@@ -123,7 +123,7 @@ float CombatAIFormulas::CalcOptimalRangeMult(Actor* apActor)
         fCombatMaximumOptimalRangeMultMid_uValue_str,
         fCombatMaximumOptimalRangeMultMax_uValue_str);
     float fStyleMult = Interpolate(
-        pStyle->fB8 * 2.0f - 1.0f,
+        pStyle->LongRangeData_fRangeMult * 2.0f - 1.0f,
         fCombatOptimalRangeMultMin_uValue_str,
         fCombatOptimalRangeMultMid_uValue_str,
         fCombatOptimalRangeMultMax_uValue_str);

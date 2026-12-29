@@ -100,13 +100,13 @@ public:
 class BGSInventoryList {
 public:
     uint64_t m00;
-    uint64_t m08;
+    uint64_t pSinksA_pBuffer;
     uint64_t m10;
     uint64_t m18;
-    uint64_t m20;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t m28;
     uint64_t m30;
-    uint64_t m38;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t m40;
     uint64_t m48;
     uint64_t m50;
@@ -117,13 +117,13 @@ public:
 
 struct ConditionCheckParams {
     ConditionCheckParams(TESObjectREFR* apActionRef);
-    uint64_t m00;
-    uint64_t m08;
-    uint64_t m10;
-    uint64_t m18;
-    uint64_t m20;
-    uint64_t m28;
-    uint64_t m30;
+    uint64_t pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t m38;
     uint64_t m40;
     uint64_t m48;
@@ -143,7 +143,7 @@ class MagicTarget {
 public:
     void Dispel(TESBoundObject* apObj, bool abNoEvent);
     uint64_t m00;
-    uint64_t m08;
+    uint64_t pPostUpdateDispelList;
     uint64_t m10;
 };
 

@@ -58,8 +58,8 @@ public:
     };
 
     virtual ~TESRegionObject();
-    virtual void vf01();
-    virtual void* vf02();                                         // the placed object, if valid
+    virtual void GetID();
+    virtual void* GetObjectA();                                         // the placed object, if valid
 
     TESRegionObject* TESRegionObject_ctor_REGION_OBJECT_FILE_DATA(TESRegionObject* parent, REGION_OBJECT_FILE_DATA* data);   // constructor
     TESRegionObject* TESRegionObject_ctor_REGION_OBJECT_FILE_DATA_OLD(TESRegionObject* parent, REGION_OBJECT_FILE_DATA_OLD* data);   // constructor
@@ -163,8 +163,8 @@ class TESRegionDataObjects
 {
 public:
     virtual ~TESRegionDataObjects();
-    virtual void vf01();
-    virtual void vf02();
+    virtual void LoadRegionData();
+    virtual void Initialize();
     virtual void GetID();
     virtual void Copy();
     virtual void Blend();
@@ -206,7 +206,7 @@ bool TESRegionDataObjects::LoadRegionDataObjectsOld(TESFile* file)
         void* memory = GetMemoryManager().Allocate(sizeof(TESRegionObject), 0, false);
         TESRegionObject* object = memory ? static_cast<TESRegionObject*>(memory)->TESRegionObject_ctor_REGION_OBJECT_FILE_DATA_OLD(parent, &data[i]) : 0;
         objects[i] = object;
-        if (object && object->vf02()) {
+        if (object && object->GetObjectA()) {
             if (parent)
                 parent->m_children->Add(objects[i]);
             else {

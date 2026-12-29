@@ -305,7 +305,7 @@ public:
 
     uint32_t unk08;    // 0x08
     uint32_t unk0c;    // 0x0C
-    uint32_t unk10;    // 0x10
+    uint32_t iFormFlags;    // 0x10
     uint32_t formID;   // 0x14
     uint32_t unk18;    // 0x18
     uint32_t unk1c;    // 0x1C
@@ -2074,7 +2074,7 @@ class TESObjectLAND {
 public:
     uint64_t f00[0x30 / 8];
     TESObjectCELL* pParentCell; // +0x30
-    uint64_t f38;
+    uint64_t spQueuedTextures_m_pObject;
     LoadedLandData* pLoadedData; // +0x40
 
     void GetVertexLocation(
@@ -4949,7 +4949,7 @@ void* hknpBSMaterialProperties_scalar_deleting_dtor(hkReferencedObject* self, un
 namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_Add_TESLand {
 class BSScrapArrayAllocator {
 public:
-    void* unk0;
+    void* pScrapHeap;
     uint64_t* data;
     uint32_t capacity;
 };

@@ -43,14 +43,14 @@ struct hkbGeneratorPartitionInfo {
 
 struct hkbGenerator : hkbNode {
     hkbGeneratorPartitionInfo m_partitionInfo;
-    void* m78;
+    void* m_syncInfo;
     uint8_t pad80[0x8];
 
     hkbGenerator(int type)
         : hkbNode(type)
         , m_partitionInfo((vftable = &hkbGenerator_vftable, 0))
     {
-        m78 = 0;
+        m_syncInfo = 0;
     }
 };
 
@@ -122,8 +122,8 @@ class hkbBindable {
 public:
     virtual ~hkbBindable();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void collectBindables(hkbBindableCollector& collector);
 
     uint8_t bindableData[0x28];
@@ -804,8 +804,8 @@ namespace ns_hkAlgorithm_bubbleSort_short_LessThan {
 struct hkbBlenderGeneratorChild {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
+    unsigned __int64 m_variableBindingSet_m_pntr;
+    unsigned __int64 m_cachedBindables_m_data;
     unsigned __int64 unk20;
     unsigned __int64 unk28;
     void* m_generator;
@@ -954,7 +954,7 @@ namespace ns_hkArray_hkbBlenderGeneratorChild_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -992,7 +992,7 @@ namespace ns_hkArray_hkbGenerator_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1030,7 +1030,7 @@ namespace ns_hkArray_hkbGeneratorSyncInfo_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1563,9 +1563,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

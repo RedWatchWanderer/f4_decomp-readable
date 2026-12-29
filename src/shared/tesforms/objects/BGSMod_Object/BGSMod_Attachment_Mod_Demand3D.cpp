@@ -159,7 +159,7 @@ public:
 class Mod : public TESForm, public TESFullName, public TESDescription, public BGSModelMaterialSwap
 {
 public:
-    NiNode* Demand3D(LoadData& arData, bool abHighResLODModel, bool abFirstPerson) const;
+    NiNode* Demand3D(class LoadData& arData, bool abHighResLODModel, bool abFirstPerson) const;
 };
 
 }
@@ -185,7 +185,7 @@ void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(CloneSca
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(BSResource::ModelEntry* apEntry);
 
 // src: PC_PDB_2019 0x1402f2f80
-NiNode* BGSMod::Attachment::Mod::Demand3D(LoadData& arData, bool abHighResLODModel, bool abFirstPerson) const
+NiNode* BGSMod::Attachment::Mod::Demand3D(class LoadData& arData, bool abHighResLODModel, bool abFirstPerson) const
 {
     NiPointer<NiNode> spResult;
 

@@ -202,32 +202,32 @@ public:
     };
 
     virtual ~ActiveEffect();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
-    virtual void Unk028();
-    virtual void Unk030();
-    virtual void Unk038();
-    virtual void Unk040();
-    virtual void Unk048();
-    virtual void Unk050();
-    virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068();
-    virtual void Unk070();
-    virtual void Unk078();
-    virtual void Unk080();
-    virtual void Unk088();
-    virtual void Unk090();
-    virtual void Unk098();
-    virtual void Unk0a0();
-    virtual void Unk0a8();
-    virtual void Unk0b0();
-    virtual void Unk0b8();
-    virtual void Unk0c0();
-    virtual void Unk0c8();
-    virtual void Unk0d0();
+    virtual void AdjustForPerks();
+    virtual void OnAdd();
+    virtual void OnRemove();
+    virtual void GetVisualsTarget();
+    virtual void Update();
+    virtual void EvaluateConditions();
+    virtual void EvaluateActiveStatus();
+    virtual void IsCausingHealthDamage();
+    virtual void IsCausingRadDamage();
+    virtual void SetLocation();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void Compare();
+    virtual void HandleEvent();
+    virtual void SwitchAttachedRoot();
+    virtual void HandleQueuedStart();
+    virtual void ShouldDispelOnDeath();
+    virtual void GetAllowMultipleCastingSourceStacking();
+    virtual void ClearTargetImpl();
+    virtual void Start();
+    virtual void Finish();
+    virtual void CanFinish();
+    virtual void CheckCustomSkillUseConditions();
+    virtual void GetCustomSkillUseMagnitudeMultiplier();
     virtual void Unk0d8();
     virtual void Unk0e0();
     virtual void Unk0e8();
@@ -259,7 +259,7 @@ class ValueModifierEffect : public ActiveEffect {
 protected:
     // src: PC_PDB_2019 0x140c8ae70
     virtual void ModifyOnUpdate(float afSecondsElapsed);
-    virtual void Unk0f8();
+    virtual void ShouldModifyOnFinish();
     // src: PC_PDB_2019 0x140c8af50
     virtual void ModifyOnFinish(Actor* apTarget, Actor* apCaster, float afValue);
     // src: PC_PDB_2019 0x140c8b180

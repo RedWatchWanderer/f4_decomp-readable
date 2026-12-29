@@ -3453,6 +3453,7 @@ void TESNPC_GetFacialBoneRegionTransform(__int64 self, int auiRegionID, __int64 
 
 // @f4 0x1405b4890
 namespace ns_TESNPC_SetFacialBoneRegionTransform {
+class TESNPC;
 namespace BGSCharacterMorph {
     // src: PC_PDB_2019 0x1405b4890
     struct Transform {

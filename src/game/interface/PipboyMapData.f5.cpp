@@ -87,10 +87,10 @@ class PipboyValue
 {
 public:
     virtual ~PipboyValue();
-    virtual void vfunc1();
-    virtual void vfunc2();
-    virtual void vfunc3();
-    virtual void vfunc4();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     virtual void MarkDirty();
 
     unsigned char pad_08[0x10];

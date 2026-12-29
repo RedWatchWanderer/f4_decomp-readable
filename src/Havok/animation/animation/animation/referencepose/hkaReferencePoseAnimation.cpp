@@ -19,8 +19,8 @@ class hkaReferencePoseAnimation
 public:
     virtual void hkaReferencePoseAnimation_sampleTracks(float time, void* transformTracksOut, float* floatTracksOut) const;
     virtual void vfunc1() = 0;
-    virtual void vfunc2() = 0;
-    virtual void vfunc3() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
     virtual void vfunc4() = 0;
     virtual void sampleTracks(float time, int numTransformTracks, void* transformTracksOut, int numFloatTracks, float* floatTracksOut) const = 0;
 
@@ -393,7 +393,7 @@ class __declspec(novtable) hkReferencedObject : public hkBaseObject
 public:
     hkReferencedObject() { m_countAndSize = (long)0xFFFF0001; }
     virtual void V1();
-    virtual void V2();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject() const; // slot 3
     void addReference() const;
     void removeReference() const
@@ -987,9 +987,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -1040,9 +1040,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -1161,8 +1161,8 @@ class hkaAnnotationTrack
 public:
     ~hkaAnnotationTrack();
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_trackName_m_stringAndFlag;
+    uint64_t m_annotations_m_data;
     uint64_t unk10;
 };
 
@@ -1415,8 +1415,8 @@ class hkaAnnotationTrack
 public:
     ~hkaAnnotationTrack();
 
-    void* unk00;
-    void* unk08;
+    void* m_trackName_m_stringAndFlag;
+    void* m_annotations_m_data;
     void* unk10;
 };
 

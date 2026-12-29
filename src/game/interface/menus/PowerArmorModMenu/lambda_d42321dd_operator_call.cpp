@@ -132,10 +132,10 @@ class BGSInventoryList
 {
 public:
     void* unk00;
-    void* unk08;
+    void* pSinksA_pBuffer;
     void* unk10;
     void* unk18;
-    void* unk20;
+    void* pPendingRegistersA_pBuffer;
     void* unk28;
     void* unk30;
     void* pPendingUnregistersA_pBuffer;

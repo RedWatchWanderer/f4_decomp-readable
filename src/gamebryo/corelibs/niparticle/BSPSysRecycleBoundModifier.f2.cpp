@@ -18,9 +18,9 @@ public:
     virtual ~BSPSysRecycleBoundModifier();
 
     void* unk08;
-    void* unk10;
+    void* m_kName_pData;
     void* unk18;
-    void* unk20;
+    void* m_pkTarget;
     void* unk28;
     NiPoint3 boundOffset;   // 30
     NiPoint3 boundExtent;   // 3C

@@ -166,16 +166,16 @@ struct AnimationSourcePointer
 struct AnimationObject
 {
     const void* const* vtable;  // 00
-    void* unk08;                // 08
-    void* unk10;                // 10
+    void* spAnimationGraphManager_pPtr;                // 08
+    void* spLoadingTask_m_pObject;                // 10
     uint32_t refCount;          // 18
-    uint32_t unk1C;             // 1C
-    void* unk20;                // 20
+    uint32_t hRef_iBits;             // 1C
+    void* pTESAnimObject;                // 20
     AnimationGraphPointer graph;    // 28
     AnimationSourcePointer source;  // 30
-    void* unk38;                // 38
-    bool unk40;                 // 40
-    bool unk41;                 // 41
+    void* BackupCheckOnRelease;                // 38
+    bool bAttachVisible;                 // 40
+    bool bLoadOnFinishLoadSave;                 // 41
 
     AnimationObject* AnimationObject_ctor_AnimationObjects(const AnimationObject& other);
 };
@@ -188,13 +188,13 @@ AnimationObject* AnimationObject::AnimationObject_ctor_AnimationObjects(const An
     SimpleAnimationGraphManagerHolder_ctor(this);
     refCount = 0;
     vtable = AnimationObject_vftable;
-    unk1C = other.unk1C;
-    unk20 = other.unk20;
+    hRef_iBits = other.hRef_iBits;
+    pTESAnimObject = other.pTESAnimObject;
     graph.CopyFrom(other.graph);
     source.CopyFrom(other.source);
-    unk38 = other.unk38;
-    unk40 = other.unk40;
-    unk41 = false;
+    BackupCheckOnRelease = other.BackupCheckOnRelease;
+    bAttachVisible = other.bAttachVisible;
+    bLoadOnFinishLoadSave = false;
     return this;
 }
 }   // namespace ns_AnimationObject_ctor_AnimationObjects_2
@@ -352,11 +352,11 @@ public:
     BSTArray objects;
     void* current;
     uint32_t lowestIndex;
-    uint32_t unknown2c;
+    uint32_t ObjectALock_uiLock;
 };
 
 // src: modding community (Buffout 4 PDB)
-AnimationObjects::AnimationObjects() : current(0), lowestIndex(0x7fffffff), unknown2c(0)
+AnimationObjects::AnimationObjects() : current(0), lowestIndex(0x7fffffff), ObjectALock_uiLock(0)
 {
 }
 }   // namespace ns_AnimationObjects_ctor
@@ -1037,7 +1037,7 @@ extern BSFixedString NiVisController_ms_RTTI;
 class NiObject {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI() const;
 };
 
@@ -1074,50 +1074,50 @@ namespace ns_AnimationObjects_lambda_9220d0f5_operator_call {
 class TESObjectREFR {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk05();
     virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
     virtual void* Get3D();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
-    virtual void Unk2B();
-    virtual void Unk2C();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
     virtual void Update3D(bool force);
 };
 
@@ -1784,8 +1784,8 @@ class AnimationObject
 public:
     virtual ~AnimationObject();
 
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t spAnimationGraphManager_pPtr;
+    uint64_t spLoadingTask_m_pObject;
     long refCount;
 };
 

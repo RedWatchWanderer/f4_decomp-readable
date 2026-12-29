@@ -200,7 +200,7 @@ public:
 class IMovementPlannerAgent {
 public:
   virtual ~IMovementPlannerAgent();
-  virtual void vf1();
+  virtual void GetPlannerAgentType();
   virtual void UpdateSmallDelta(const MovementPlannerUpdateDataSmallDelta &arUpdateData,
                                 MovementPlannerAgentReturnDataSmallDelta &arReturnData);
 };
@@ -225,7 +225,7 @@ struct InterfaceID { char id; };
 extern InterfaceID IMovementQueryPathFollowing_TypeString;
 class IMovementControllerRegisterInterface {
 public:
-  virtual void vf0(); virtual void vf1(); virtual void vf2();
+  virtual void vf0(); virtual void RegisterInterface(); virtual void vf2();
   virtual IPathTangentInterface *QueryInterface(const InterfaceID &arID);
 };
 

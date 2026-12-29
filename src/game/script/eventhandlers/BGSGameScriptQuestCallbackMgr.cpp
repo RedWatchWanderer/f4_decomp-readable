@@ -629,10 +629,10 @@ class BSStorage
 {
 public:
 	virtual ~BSStorage();
-	virtual void V01();
-	virtual void V02();
-	virtual void V03();
-	virtual void V04();
+	virtual void GetSize();
+	virtual void GetPosition();
+	virtual void Seek();
+	virtual void Read();
 	virtual BSStorageDefs::ErrorCode Write(size_t aNumBytes, const void* apData);
 
 	template <class T> __forceinline BSStorageDefs::ErrorCode WriteData(T aData)
@@ -836,10 +836,10 @@ class BSStorage
 {
 public:
 	virtual ~BSStorage();
-	virtual void V01();
-	virtual void V02();
-	virtual void V03();
-	virtual void V04();
+	virtual void GetSize();
+	virtual void GetPosition();
+	virtual void Seek();
+	virtual void Read();
 	virtual BSStorageDefs::ErrorCode Write(size_t aNumBytes, const void* apData);
 
 	template <class T> __forceinline BSStorageDefs::ErrorCode WriteData(T aData)
@@ -3942,10 +3942,10 @@ class BSStorage
 {
 public:
     virtual ~BSStorage();
-    virtual void Slot08();
-    virtual void Slot10();
-    virtual void Slot18();
-    virtual void Slot20();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual BSStorageDefs::ErrorCode Write(unsigned __int64 auiNumBytes, const void* apData);
 
     template <class T> BSStorageDefs::ErrorCode Write(T aValue)

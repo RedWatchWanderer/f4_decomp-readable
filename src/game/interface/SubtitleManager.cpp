@@ -663,8 +663,8 @@ namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_RemoveAt {
 struct SubtitleInfo
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t strSubtitleText_pData;
+    uint64_t pTopicInfo;
     uint64_t unk18;
 };
 
@@ -712,8 +712,8 @@ namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_RemoveFast_BSTArrayIter
 struct SubtitleInfo
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t strSubtitleText_pData;
+    uint64_t pTopicInfo;
     uint64_t unk18;
 };
 

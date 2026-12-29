@@ -635,7 +635,7 @@ class IMovementHandlerAgent
 {
 public:
 	virtual ~IMovementHandlerAgent();
-	virtual void Unk08();
+	virtual void GetHandlerAgentType();
 	virtual void UpdateSmallDelta(MovementHandlerAgentUpdateData& arData) = 0;
 };
 
@@ -737,8 +737,8 @@ class MovementHandlerAgent
 {
 public:
     virtual ~MovementHandlerAgent();
-    virtual void Unk_01();
-    virtual void Unk_02();
+    virtual void GetAgentType();
+    virtual void GetAgentSaveType();
     virtual void Visit(MovementHandlerVisitor& visitor);
 };
 

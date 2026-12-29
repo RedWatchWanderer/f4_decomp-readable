@@ -506,8 +506,8 @@ struct FORM
 struct FORM_GROUP
 {
     unsigned char unknown00[0x8];
-    uint32_t unknown08;   // 08
-    uint32_t unknown0C;   // 0C
+    uint32_t GroupData_flags;   // 08
+    uint32_t GroupData_iFormID;   // 0C
 };
 
 // One entry of the game's table of form types; the record code is named in our own words.
@@ -553,7 +553,7 @@ void TESTopic::CreateGroupData(FORM* header, FORM_GROUP* group)
         if (group)
         {
             TESQuest* owner = ownerQuest;
-            if (owner && group->unknown0C == 0 && group->unknown08 == formEnumString_0_iFormString[0x50].recordCode)
+            if (owner && group->GroupData_iFormID == 0 && group->GroupData_flags == formEnumString_0_iFormString[0x50].recordCode)
             {
                 header->form = formEnumString_0_iFormString[2].recordCode;
                 header->formID = 10;

@@ -754,7 +754,7 @@ struct BSFixedString
 
 struct BSScrapArrayAllocator
 {
-    void* unk00;
+    void* pScrapHeap;
     void* data;
 };
 

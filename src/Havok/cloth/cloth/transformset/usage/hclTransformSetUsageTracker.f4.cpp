@@ -26,12 +26,12 @@ class hclOperator
 public:
     virtual void v00();
     virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
-    virtual void v38();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void spuSupported();
+    virtual void spuElfsSupported();
+    virtual void notifyPreExecution();
+    virtual void getBufferUsage();
     virtual void fillUsage(hclTransformSetUsageTracker& tracker) const;
 };
 
@@ -86,9 +86,9 @@ struct hclClothState
 {
     uint64_t unk0;
     uint64_t unk8;
-    uint64_t unk10;
+    uint64_t m_name_m_stringAndFlag;
     hkArray<int, ContainerHeap> m_usedOperators;
-    uint64_t unk28;
+    uint64_t m_usedBuffers_m_data;
     uint64_t unk30;
     hkArray<hclUsedTransformSet, ContainerHeap> m_usedTransformSets;
 };
@@ -98,12 +98,12 @@ class hclClothData
 public:
     uint64_t unk0;
     uint64_t unk8;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_simClothDatas_m_data;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_bufferDefinitions_m_data;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_transformSetDefinitions_m_data;
     uint64_t unk40;
     hkArray<hclOperator*, ContainerHeap> m_operators;
     hkArray<hclClothState*, ContainerHeap> m_clothStateDatas;

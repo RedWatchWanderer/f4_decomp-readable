@@ -227,7 +227,7 @@ struct hkbVariableBindingSet
     Binding* bindings;
     int count;
     uint8_t unknown01c[0x4];
-    int unknown020;
+    int m_indexOfBindingToEnable;
 };
 
 void hkbVariableBindingSet_removeAllBindings(hkbVariableBindingSet* object)
@@ -236,7 +236,7 @@ void hkbVariableBindingSet_removeAllBindings(hkbVariableBindingSet* object)
     int count = object->count;
     for (int index = count - 1; index >= 0; --index)
         bindings[index].unknown000.~hkStringPtr();
-    object->unknown020 = -1;
+    object->m_indexOfBindingToEnable = -1;
     object->count = 0;
 }
 }   // namespace ns_hkbVariableBindingSet_removeAllBindings
@@ -820,9 +820,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

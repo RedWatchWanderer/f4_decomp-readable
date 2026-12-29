@@ -57,10 +57,10 @@ public:
 // src: RTTI
 class NiBooleanExtraData : public NiExtraData {
 public:
-    NiBooleanExtraData() : field018(0) {}
+    NiBooleanExtraData() : m_bValue(0) {}
     static NiObject* CreateObject();
 
-    uint8_t field018;  // src: reasoned (+0x18)
+    uint8_t m_bValue;  // src: reasoned (+0x18)
     uint8_t unk019;  // src: reasoned (not set by the constructor)
     uint8_t unk01a;  // src: reasoned (not set by the constructor)
     uint8_t unk01b;  // src: reasoned (not set by the constructor)

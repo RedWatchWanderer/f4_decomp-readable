@@ -181,7 +181,7 @@ public:
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData();
-    virtual BGSKeywordForm* Unknown08() const;
+    virtual BGSKeywordForm* GetKeywordData() const;
 };
 
 
@@ -201,7 +201,7 @@ public:
 
     const BGSKeywordForm* GetDataKeywordForm(const TBO_InstanceData* apData) const
     {
-        const BGSKeywordForm* pDataForm = apData->Unknown08();
+        const BGSKeywordForm* pDataForm = apData->GetKeywordData();
         return pDataForm ? pDataForm : this;
     }
 

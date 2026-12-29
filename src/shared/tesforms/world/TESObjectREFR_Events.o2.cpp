@@ -10497,10 +10497,10 @@ struct StreamBuffer {
 class BSStorage {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual BSStorageDefs::ErrorCode WriteBytes(unsigned int size, const void* data);
 
     template <typename T>
@@ -10544,10 +10544,10 @@ class BSStorage
 {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual BSStorageDefs::ErrorCode WriteImpl(unsigned long long aulSize, const void* apData);
     unsigned long long unk08;
     BSStorageDefs::StreamBuffer* upStreamBuffer;

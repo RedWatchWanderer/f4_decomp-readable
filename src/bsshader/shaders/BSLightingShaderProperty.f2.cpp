@@ -164,7 +164,7 @@ class NiObject
 {
 public:
     virtual ~NiObject();
-    virtual void VFunc01();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI() const;   // 10
 };
 
@@ -173,9 +173,9 @@ class BSShaderProperty : public NiObject
 public:
     virtual bool CanMerge(const BSShaderProperty* apProp) const;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
     float fAlpha;                  // 28
     int iLastRenderPassState;      // 2c
     uint64_t ulFlags;              // 30

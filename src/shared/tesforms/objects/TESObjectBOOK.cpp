@@ -746,8 +746,8 @@ struct TESFile
 {
     uint64_t unk000[86];
     uint16_t version;            // +0x2b0
-    uint16_t unk2b2;
-    uint32_t unk2b4;
+    uint16_t m_currentform_sVCVersion;
+    uint32_t m_currentchunkID;
     uint32_t chunkSize;          // +0x2b8
 };
 
@@ -834,7 +834,7 @@ public:
 struct TESForm
 {
     uint64_t unk00[2];
-    uint32_t unk10;
+    uint32_t iFormFlags;
     uint32_t formID;             // +0x14
 };
 
@@ -850,14 +850,14 @@ class TESObjectBOOK : public BookFormPart, public BookFullName, public BookModel
 public:
     bool Load(TESFile* file);
 
-    uint64_t        unk130;      // +0x130
-    uint64_t        unk138;      // +0x138
+    uint64_t        pPickupSound;      // +0x130
+    uint64_t        pPutdownSound;      // +0x138
     uint64_t        keywords[4]; // +0x140
     uint64_t        unk160;
-    uint64_t        unk168;      // +0x168
+    uint64_t        pFeaturedItemMessage;      // +0x168
     BookTeaches     teaches;     // +0x170
     uint64_t        unk180;
-    uint64_t        unk188;      // +0x188
+    uint64_t        pInventoryModel;      // +0x188
     BookDescription inventoryText; // +0x190
 };
 
@@ -933,7 +933,7 @@ bool TESObjectBOOK::Load(TESFile* file)
             {
                 uint32_t value = 0;
                 if (TESFile_GetChunkData_uint(file, &value, 4))
-                    unk168 = value;
+                    pFeaturedItemMessage = value;
             }
             break;
         case 'DNBO':
@@ -946,7 +946,7 @@ bool TESObjectBOOK::Load(TESFile* file)
             {
                 uint32_t value = 0;
                 TESFile_GetChunkData_uint(file, &value, 4);
-                unk188 = value;
+                pInventoryModel = value;
             }
             break;
         case 'MAND':
@@ -972,7 +972,7 @@ bool TESObjectBOOK::Load(TESFile* file)
             {
                 uint32_t value = 0;
                 TESFile_GetChunkData_uint(file, &value, 4);
-                unk130 = value;
+                pPickupSound = value;
             }
             break;
         case 'NRTP':
@@ -985,7 +985,7 @@ bool TESObjectBOOK::Load(TESFile* file)
             {
                 uint32_t value = 0;
                 TESFile_GetChunkData_uint(file, &value, 4);
-                unk138 = value;
+                pPutdownSound = value;
             }
             break;
         case 'OCIM':
@@ -1664,13 +1664,13 @@ class TESBoundObject : public TESForm
 {
 public:
     uint64_t unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60;
+    uint64_t SoundTagComponent;
 };
 
 class TESFullName : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t strFullName_StringData_pData;
 };
 
 class BGSModelMaterialSwap : public BaseFormComponent
@@ -1682,7 +1682,7 @@ public:
 class TESIcon : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t TextureName_pData;
 };
 
 class TESValueForm : public BaseFormComponent
@@ -1706,7 +1706,7 @@ public:
 class BGSDestructibleObjectForm : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t pData;
 };
 
 class BGSMessageIcon : public BaseFormComponent
@@ -1730,7 +1730,7 @@ public:
 class BGSFeaturedItemMessage : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t pFeaturedItemMessage;
 };
 
 // The first part of the class: up to the components this function returns.

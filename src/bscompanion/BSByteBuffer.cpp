@@ -28,25 +28,25 @@ extern "C" void* MemoryManager_Instance_cbuffer;
 struct BSByteBuffer {
     void* vftable;
     uint8_t unk08[8];
-    float unk10;
+    float ExpansionFactor;
     uint8_t unk14[4];
-    void* unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    void* pData;
+    uint64_t Capacity;
+    uint64_t Offset;
 };
 
 extern "C" BSByteBuffer* BSByteBuffer_ctor(BSByteBuffer* self, uint64_t size, float f, const void* str)
 {
     self->vftable = &BSByteBuffer_vftable;
     BSFixedString_ctor_2(&self->unk08, str);
-    self->unk10 = f;
+    self->ExpansionFactor = f;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, false, false);
-    self->unk20 = size;
-    self->unk28 = 0;
-    self->unk18 = mem;
+    self->Capacity = size;
+    self->Offset = 0;
+    self->pData = mem;
     return self;
 }
 }   // namespace ns_BSByteBuffer_ctor

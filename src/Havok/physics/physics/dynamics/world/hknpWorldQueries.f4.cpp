@@ -455,12 +455,12 @@ public:
         }
     };
 
-    virtual void vfunc04() const = 0;
-    virtual void vfunc05() const = 0;
-    virtual void vfunc06() const = 0;
-    virtual void vfunc07() const = 0;
-    virtual void vfunc08() const = 0;
-    virtual void vfunc09() const = 0;
+    virtual void update() const = 0;
+    virtual void optimize() const = 0;
+    virtual void buildTaskGraph() const = 0;
+    virtual void getExtents() const = 0;
+    virtual void findAllPairs() const = 0;
+    virtual void findNewPairs() const = 0;
     virtual void queryAabb(const AabbQuery& query, hkArray<hknpBodyId>& hitsOut) const = 0;
 };
 

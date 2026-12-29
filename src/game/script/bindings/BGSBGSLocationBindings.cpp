@@ -687,9 +687,9 @@ public:
     uint64_t unka0, unka8, unkb0, unkb8, unkc0, unkc8, unkd0, unkd8;
     uint64_t unke0, unke8, unkf0, unkf8, unk100;
     volatile int iLoadedCount;   // 0x108, changed by several threads
-    unsigned int unk10c;
+    unsigned int uiFileOffset;
     uint64_t unk110, unk118, unk120, unk128;
-    unsigned int unk130;
+    unsigned int uiLastChecked;
     bool bCleared;   // 0x134
     bool bEverCleared;   // 0x135
 };

@@ -68,11 +68,11 @@ public:
     virtual ~BSGFxDisplayObject();
 
     GFxValue value;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t DataAux;
+    uint64_t pFunctionsA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pParentDisplayObject;
     uint64_t unk48;
 };
 
@@ -99,10 +99,10 @@ public:
     virtual ~HUDComponentBase();
     void HUDComponentBase_DisableWidgetDisplay();
 
-    uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t FadeOutTimer_StartTime;
+    uint64_t FadeOutTimer_EndTime;
     uint64_t unkC0;
-    uint64_t unkC8;
+    uint64_t ValidHUDModes_ValidHUDModesA_pBuffer;
     uint64_t unkD0;
     uint64_t unkD8;
     uint64_t unkE0;
@@ -119,8 +119,8 @@ public:
     BSGFxShaderFXTarget_ctor_Scaleform_Value_ meterBar;
     BSGFxShaderFXTarget_ctor_Scaleform_Value_ bracket;
     BSGFxShaderFXTarget_ctor_Scaleform_Value_* optional;
-    uint64_t unk310;
-    bool unk318;
+    uint64_t CurrentLabelText_AlignedBuffer;
+    bool CurrentLabelText_hasValue;
 };
 
 // src: RTTI (HUDMeter); its constructor is HUDMeter_ctor.

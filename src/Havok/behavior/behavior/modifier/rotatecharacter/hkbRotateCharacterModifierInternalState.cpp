@@ -32,7 +32,7 @@ hkbRotateCharacterModifierInternalState* hkbRotateCharacterModifier_createIntern
 namespace ns_hkbRotateCharacterModifier_getInternalState {
 struct hkbRotateCharacterModifier {
     uint8_t pad_00[0x70];
-    uint32_t field_70;
+    uint32_t m_angle;
 };
 
 struct RotateCharacterState {
@@ -41,7 +41,7 @@ struct RotateCharacterState {
 };
 
 void hkbRotateCharacterModifier_getInternalState(const hkbRotateCharacterModifier* self, RotateCharacterState* out) {
-    out->field_10 = self->field_70;
+    out->field_10 = self->m_angle;
 }
 }   // namespace ns_hkbRotateCharacterModifier_getInternalState
 

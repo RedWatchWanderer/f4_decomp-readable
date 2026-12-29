@@ -101,20 +101,20 @@ public:
 class TBO_InstanceData {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
+    virtual void GetKeywordData();
+    virtual void DeleteKeywordData();
+    virtual void CreateKeywordData();
+    virtual void GetBlockBashData();
+    virtual void DeleteBlockBashData();
+    virtual void CreateBlockBashData();
+    virtual void GetEnchantmentArray();
+    virtual void DeleteEnchantmentArray();
+    virtual void CreateEnchantmentArray();
+    virtual void GetMaterialSwapArray();
+    virtual void DeleteMaterialSwapArray();
+    virtual void CreateMaterialSwapArray();
+    virtual void GetWeight();
+    virtual void GetValue();
     virtual uint32_t GetHealth();
 };
 

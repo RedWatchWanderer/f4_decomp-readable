@@ -394,28 +394,28 @@ namespace ns_NiMultiTargetTransformController_GetInterpolatorCount {
 class NiMultiTargetTransformController {
 public:
     void* vtable;          // 0x00
-    unsigned int unk08;    // 0x08
+    unsigned int m_uiRefCount;    // 0x08
     unsigned int unk0C;    // 0x0C
     void* unk10;           // 0x10
     void* unk18;           // 0x18
     void* unk20;           // 0x20
     void* unk28;           // 0x28
     void* unk30;           // 0x30
-    void* unk38;           // 0x38
-    void* unk40;           // 0x40
-    void* unk48;           // 0x48
-    void* unk50;           // 0x50
-    unsigned short unk58;  // 0x58
+    void* m_pkTarget;           // 0x38
+    void* m_spNext_m_pObject;           // 0x40
+    void* m_pkBlendInterps;           // 0x48
+    void* m_ppkTargets;           // 0x50
+    unsigned short m_usNumInterps;  // 0x58
 
     unsigned short NiMultiTargetTransformController_GetInterpolatorCount();
 };
 
-static_assert(offsetof(NiMultiTargetTransformController, unk58) == 0x58, "");
+static_assert(offsetof(NiMultiTargetTransformController, m_usNumInterps) == 0x58, "");
 
 // Returns the 16-bit field at 0x58 (virtual slot 50).
 unsigned short NiMultiTargetTransformController::NiMultiTargetTransformController_GetInterpolatorCount()
 {
-    return unk58;
+    return m_usNumInterps;
 }
 }   // namespace ns_NiMultiTargetTransformController_GetInterpolatorCount
 
@@ -764,10 +764,10 @@ public:
     void* unk20;
     void* unk28;
     void* unk30;
-    void* unk38;
-    void* unk40;
+    void* m_pkTarget;
+    void* m_spNext_m_pObject;
     MultiTargetInterpolator* interpolators;  // 48
-    void* unk50;
+    void* m_ppkTargets;
     uint16_t interpolatorCount;  // 58
 };
 
@@ -1086,14 +1086,14 @@ public:
     virtual void SaveBinary(NiStream& stream);
     virtual bool IsEqual(NiObject* object);
     // Slots 0x100-0x190 are not used here; named by their offsets.
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
     virtual void unknown140();
     virtual void unknown148();
     virtual void unknown150();

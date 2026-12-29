@@ -13070,7 +13070,7 @@ uint64_t unk070, unk078, unk080, unk088, unk090, unk098, unk0a0;
         unsigned int uiBlendState;
 uint32_t unk0cc;
 uint64_t unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108;
-uint64_t unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148;
+uint64_t unk110, unk118, unk120, unk128, unk130, unk138, spSkinInstance_m_pObject, unk148;
 uint64_t unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188;
 uint64_t unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8;
 uint64_t unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208;
@@ -13251,7 +13251,7 @@ uint64_t unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;
 uint64_t unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8;
 uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8;
 uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
-uint64_t unk140;
+uint64_t spSkinInstance_m_pObject;
     BSGraphics::DynamicTriShape* pDynamicTriShape;
 uint64_t unk150, unk158, unk160, unk168;
     unsigned int uiDynamicDataSize;
@@ -16223,12 +16223,12 @@ struct D3D11_QUERY_DESC { uint32_t Query; uint32_t MiscFlags; };
 
 struct ID3D11Device
 {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
-    virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); virtual void CreateBuffer();
+    virtual void CreateTexture1D(); virtual void CreateTexture2D(); virtual void CreateTexture3D(); virtual void CreateShaderResourceView();
+    virtual void CreateUnorderedAccessView(); virtual void CreateRenderTargetView(); virtual void CreateDepthStencilView(); virtual void CreateInputLayout();
+    virtual void CreateVertexShader(); virtual void CreateGeometryShader(); virtual void CreateGeometryShaderWithStreamOutput(); virtual void CreatePixelShader();
+    virtual void CreateHullShader(); virtual void CreateDomainShader(); virtual void CreateComputeShader(); virtual void CreateClassLinkage();
+    virtual void CreateBlendState(); virtual void CreateDepthStencilState(); virtual void CreateRasterizerState(); virtual void CreateSamplerState();
     virtual long CreateQuery(const D3D11_QUERY_DESC* pQueryDesc, ID3D11Query** ppQuery);    // 0xc0
 };
 
@@ -20174,53 +20174,53 @@ struct D3D11_MAPPED_SUBRESOURCE {
 };
 
 struct ID3D11DeviceContext {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
+    virtual void GetDevice();
+    virtual void GetPrivateData();
+    virtual void SetPrivateData();
+    virtual void SetPrivateDataInterface();
+    virtual void VSSetConstantBuffers();
     virtual void PSSetShaderResources(unsigned StartSlot, unsigned NumViews,
                                       ID3D11ShaderResourceView *const *ppShaderResourceViews);
-    virtual void v9();
+    virtual void PSSetShader();
     virtual void PSSetSamplers(unsigned StartSlot, unsigned NumSamplers, ID3D11SamplerState *const *ppSamplers);
-    virtual void v11();
+    virtual void VSSetShader();
     virtual void DrawIndexed(unsigned IndexCount, unsigned StartIndexLocation, int BaseVertexLocation);
-    virtual void v13();
+    virtual void Draw();
     virtual long Map(ID3D11Resource *pResource, unsigned Subresource, int MapType, unsigned MapFlags,
                      D3D11_MAPPED_SUBRESOURCE *pMappedResource);
     virtual void Unmap(ID3D11Resource *pResource, unsigned Subresource);
-    virtual void v16();
+    virtual void PSSetConstantBuffers();
     virtual void IASetInputLayout(ID3D11InputLayout *pInputLayout);
     virtual void IASetVertexBuffers(unsigned StartSlot, unsigned NumBuffers,
                                     ID3D11Buffer *const *ppVertexBuffers, const unsigned *pStrides,
                                     const unsigned *pOffsets);
     virtual void IASetIndexBuffer(ID3D11Buffer *pIndexBuffer, int Format, unsigned Offset);
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
+    virtual void DrawIndexedInstanced();
+    virtual void DrawInstanced();
+    virtual void GSSetConstantBuffers();
+    virtual void GSSetShader();
+    virtual void IASetPrimitiveTopology();
+    virtual void VSSetShaderResources();
+    virtual void VSSetSamplers();
+    virtual void Begin();
+    virtual void End();
+    virtual void GetData();
+    virtual void SetPredication();
+    virtual void GSSetShaderResources();
+    virtual void GSSetSamplers();
+    virtual void OMSetRenderTargets();
+    virtual void OMSetRenderTargetsAndUnorderedAccessViews();
+    virtual void OMSetBlendState();
+    virtual void OMSetDepthStencilState();
+    virtual void SOSetTargets();
+    virtual void DrawAuto();
+    virtual void DrawIndexedInstancedIndirect();
+    virtual void DrawInstancedIndirect();
+    virtual void Dispatch();
+    virtual void DispatchIndirect();
     virtual void RSSetState(ID3D11RasterizerState *pRasterizerState);
 };
 

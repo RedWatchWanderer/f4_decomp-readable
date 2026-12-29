@@ -243,13 +243,13 @@ public:
     void SaveGame(BGSSaveFormBuffer* buffer) const;   // SaveGame
 
     unsigned char unknown008[0xA8];
-    float unknown0B0;   // 0B0
+    float fSecondaryAVWeight;   // 0B0
 };
 
 void DualValueModifierEffect::SaveGame(BGSSaveFormBuffer* buffer) const
 {
     ActiveEffect::SaveGame(buffer);
-    buffer->Write(unknown0B0);
+    buffer->Write(fSecondaryAVWeight);
 }
 }   // namespace ns_DualValueModifierEffect_SaveGame
 
@@ -307,32 +307,32 @@ class ActiveEffect
 {
 public:
     virtual ~ActiveEffect();
-    virtual void* Slot1();
-    virtual void* Slot2();
-    virtual void* Slot3();
-    virtual void* Slot4();
-    virtual void* Slot5();
-    virtual void* Slot6();
-    virtual void* Slot7();
-    virtual void* Slot8();
-    virtual void* Slot9();
-    virtual void* Slot10();
-    virtual void* Slot11();
-    virtual void* Slot12();
-    virtual void* Slot13();
-    virtual void* Slot14();
-    virtual void* Slot15();
-    virtual void* Slot16();
-    virtual void* Slot17();
-    virtual void* Slot18();
-    virtual void* Slot19();
-    virtual void* Slot20();
-    virtual void* Slot21();
-    virtual void* Slot22();
-    virtual void* Slot23();
-    virtual void* Slot24();
-    virtual void* Slot25();
-    virtual void* Slot26();
+    virtual void* AdjustForPerks();
+    virtual void* OnAdd();
+    virtual void* OnRemove();
+    virtual void* GetVisualsTarget();
+    virtual void* Update();
+    virtual void* EvaluateConditions();
+    virtual void* EvaluateActiveStatus();
+    virtual void* IsCausingHealthDamage();
+    virtual void* IsCausingRadDamage();
+    virtual void* SetLocation();
+    virtual void* SaveGame();
+    virtual void* LoadGame();
+    virtual void* FinishLoadGame();
+    virtual void* Revert();
+    virtual void* Compare();
+    virtual void* HandleEvent();
+    virtual void* SwitchAttachedRoot();
+    virtual void* HandleQueuedStart();
+    virtual void* ShouldDispelOnDeath();
+    virtual void* GetAllowMultipleCastingSourceStacking();
+    virtual void* ClearTargetImpl();
+    virtual void* Start();
+    virtual void* Finish();
+    virtual void* CanFinish();
+    virtual void* CheckCustomSkillUseConditions();
+    virtual void* GetCustomSkillUseMagnitudeMultiplier();
     virtual void* Slot27();
     virtual void* Slot28();
     virtual void* Slot29();
@@ -412,41 +412,41 @@ struct DualValueModifierEffect
     void ModifyActorValue(void*, float, void*);
 
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
+    virtual void AdjustForPerks();
+    virtual void OnAdd();
+    virtual void OnRemove();
+    virtual void GetVisualsTarget();
+    virtual void Update();
+    virtual void EvaluateConditions();
+    virtual void EvaluateActiveStatus();
+    virtual void IsCausingHealthDamage();
+    virtual void IsCausingRadDamage();
+    virtual void SetLocation();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void Compare();
+    virtual void HandleEvent();
+    virtual void SwitchAttachedRoot();
+    virtual void HandleQueuedStart();
+    virtual void ShouldDispelOnDeath();
+    virtual void GetAllowMultipleCastingSourceStacking();
+    virtual void ClearTargetImpl();
+    virtual void Start();
+    virtual void Finish();
+    virtual void CanFinish();
+    virtual void CheckCustomSkillUseConditions();
+    virtual void GetCustomSkillUseMagnitudeMultiplier();
+    virtual void ShouldModifyOnStart();
+    virtual void ModifyOnStart();
+    virtual void ShouldModifyOnUpdate();
+    virtual void ModifyOnUpdate();
+    virtual void ShouldModifyOnFinish();
+    virtual void ModifyOnFinish();
     virtual void unknown108();
-    virtual void* unknown110();
-    virtual float unknown118();
+    virtual void* GetAdditionalActorValue();
+    virtual float GetSecondaryAVWeight();
 
 };
 
@@ -461,10 +461,10 @@ void DualValueModifierEffect::ModifyActorValue(void* actor, float modifier, void
     if (actor != NULL)
     {
         ValueModifierEffect_ModifyActorValue(this, actor, modifier, overrideActorValue);
-        object = this->unknown110();
+        object = this->GetAdditionalActorValue();
         if (object != NULL)
         {
-            amount = this->unknown118();
+            amount = this->GetSecondaryAVWeight();
             ValueModifierEffect_ModifyActorValue(this, actor, amount * modifier, object);
         }
     }

@@ -314,9 +314,9 @@ class BSTSmartPointerIntrusiveRefCount;
 class PathingRequest {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
     virtual void Read(BSPathingStreamRead& arStream);
 
     uint8_t pad08[0x138];

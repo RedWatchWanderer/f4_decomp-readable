@@ -220,8 +220,8 @@ enum REGION_DATA_ID { RDI_NONE };
 class TESRegionData {
 public:
     virtual ~TESRegionData();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void LoadRegionData();
+    virtual void Initialize();
     virtual REGION_DATA_ID GetType() const;
 };
 
@@ -342,9 +342,9 @@ struct Object5;
 
 struct TESRegionDataList
 {
-    Object4* m0; // +0x0
-    void* m8; // +0x8
-    unsigned char m10; // +0x10
+    Object4* m_item; // +0x0
+    void* m_pkNext; // +0x8
+    unsigned char bOwnsDataMemory; // +0x10
 };
 
 struct Object2
@@ -402,7 +402,7 @@ void* TESRegionDataList_Copy(TESRegionDataList* apThis, void* apCopyIntoList)
         Object2* value5;
         if (result2 != 0)
         {
-            value3 = apThis->m10;
+            value3 = apThis->bOwnsDataMemory;
             result2->m0 = 0;
             result2->m8 = 0;
             result2->m10 = value3;
@@ -420,7 +420,7 @@ void* TESRegionDataList_Copy(TESRegionDataList* apThis, void* apCopyIntoList)
         unsigned char value12;
         if (value6->m10 != 0)
         {
-            result3 = (Object5*)cur->m0->vf4();
+            result3 = (Object5*)cur->m_item->vf4();
             result4 = TESRegionDataList_Add(value6, result3);
             if (!(result4 == 0 && result3 != 0))
             {
@@ -431,11 +431,11 @@ void* TESRegionDataList_Copy(TESRegionDataList* apThis, void* apCopyIntoList)
         }
         else
         {
-            result6 = TESRegionDataList_Add(value6, cur->m0);
+            result6 = TESRegionDataList_Add(value6, cur->m_item);
             value12 = result6;
         }
         L_b3: ;
-        cur = (TESRegionDataList*)cur->m8;
+        cur = (TESRegionDataList*)cur->m_pkNext;
     }
     return value6;
 }

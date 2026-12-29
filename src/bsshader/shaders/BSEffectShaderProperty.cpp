@@ -500,16 +500,16 @@ extern "C" void* BSEffectShaderMaterial_pEffectDefault;
 struct BSEffectShaderProperty {
     void* vtable;
     uint8_t unk08[0x68];
-    void* unk70;
-    void* unk78;
+    void* pEnvCubeEmitter;
+    void* pExternalEmitColor;
 };
 
 extern "C" BSEffectShaderProperty* BSEffectShaderProperty_ctor(BSEffectShaderProperty* self)
 {
     BSShaderProperty_ctor(self);
     self->vtable = &BSEffectShaderProperty_vftable;
-    self->unk70 = nullptr;
-    self->unk78 = nullptr;
+    self->pEnvCubeEmitter = nullptr;
+    self->pExternalEmitColor = nullptr;
     BSShaderProperty_SetMaterial(self, BSEffectShaderMaterial_pEffectDefault, 0);
     BSShaderProperty_SetFlag(self, 0x1f, true);
     BSShaderProperty_SetFlag(self, 0x20, true);
@@ -646,7 +646,7 @@ struct BSEffectShaderData
 {
     uint8_t unk00[0x58];
     void* link;
-    uint8_t unk60[0x28];
+    uint8_t IsSegmentedTriShape[0x28];
     BSFixedString textureName;
 };
 struct BSShaderProperty
@@ -654,30 +654,30 @@ struct BSShaderProperty
     uint8_t unk00[0x28];
     float alpha;
     uint64_t flags;
-    uint8_t unk38[0x20];
+    uint8_t IsMultiBoundNode[0x20];
     BSEffectShaderData* data;
 };
 class BSGeometry
 {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void* unk10();
+    virtual void DeleteThis();
+    virtual void* GetRTTI();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void* unk88();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void* IsParticlesGeom();
 };
 struct BSGeometryTypeView
 {
@@ -712,7 +712,7 @@ BSRenderPass* BSEffectShaderProperty::CreateVatsMaskRenderPass(BSGeometry* geome
     bool lowFlag = (property->flags & 2) > 0;
 
     bool differentType;
-    if (geometry != 0 && geometry->unk88() != 0 && geometry->unk10() != &BSStripParticleSystem_ms_RTTI)
+    if (geometry != 0 && geometry->IsParticlesGeom() != 0 && geometry->GetRTTI() != &BSStripParticleSystem_ms_RTTI)
         differentType = true;
     else
         differentType = false;

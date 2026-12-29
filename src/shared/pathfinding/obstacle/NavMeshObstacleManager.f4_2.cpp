@@ -152,7 +152,7 @@ private:
     Unk40 unk200;
     Unk40 unk240;
     void* unk280;
-    void* unk288;
+    void* ProcessedTasks_pBuffer;
     void* unk290;
     void* unk298;
     void* unk2A0;

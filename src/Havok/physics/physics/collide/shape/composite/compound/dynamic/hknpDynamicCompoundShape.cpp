@@ -591,7 +591,7 @@ struct hknpShapeInstance {
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_shape_m_pntr;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
@@ -604,34 +604,34 @@ class hknpDynamicCompoundShape {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
+    virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces();
+    virtual void getSignedDistances();
+    virtual void getSignedDistanceContacts();
+    virtual void createShapeKeyMask();
+    virtual void getShapeKeys();
+    virtual void getLeafShapes();
+    virtual void castRayImpl();
+    virtual void queryPointImpl();
     virtual void Unk24();
     virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
+    virtual void selectLevelOfDetail();
+    virtual void buildMassProperties();
+    virtual void buildSurfaceGeometry();
+    virtual void checkConsistency();
     // src: PC_PDB_2019 0x1415223a0
     virtual bool updateAabb();
 
@@ -645,13 +645,13 @@ protected:
 public:
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_userData;
+    uint64_t m_properties;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_edgeWeldingMap_m_primaryKeyToIndex_m_data;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_edgeWeldingMap_m_valueAndSecondaryKeys_m_data;
     uint64_t unk50;
     uint64_t unk58;
     hknpShapeInstance* m_instances;  // src: reasoned name

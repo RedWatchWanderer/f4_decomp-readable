@@ -71,13 +71,13 @@ public:
     explicit BSScaleformImageLoader(Scaleform::Render::TextureManager* apTextureManager);
 
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pTextureManager_pObject;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t TextureDataMap_pTerminator;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t TextureDataMap_pTable;
 };
 
 // The Scaleform movie loader; the class is not identified yet.

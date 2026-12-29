@@ -1757,7 +1757,7 @@ public:
     };
 
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t hFile;  // 08
 };
 
 // src: PC_PDB_2019
@@ -1770,8 +1770,8 @@ public:
     // src: PC_PDB_2019 0x141b62b10
     bool IsGood() const;
 
-    uint32_t unk08;     // 08
-    uint64_t unk10;     // 10
+    uint32_t uiRefCount;     // 08
+    uint64_t upStreamBuffer__Myptr;     // 10
     uint64_t unk18;     // 18
     BSSystemFile file;  // 20
     uint64_t unk30;     // 30

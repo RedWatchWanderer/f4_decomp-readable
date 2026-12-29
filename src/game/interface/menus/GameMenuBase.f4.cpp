@@ -67,13 +67,13 @@ class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
 public:
     IMenu() throw();   // Q14: nothrow keeps the frame without unwind states
     virtual void Func_IMenu();
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie_pObject;
     BSFixedString MenuName;     // 48
-    uint64_t unk50;
+    uint64_t MenuName_pData;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;

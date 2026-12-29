@@ -1153,6 +1153,7 @@ void CombatGroup::StartSearch()
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_CombatGroup_ComputeSearchArea {
+class CombatGroup;
 // src: PC_PDB_2019 0x14102c540 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 #define BSTARRAY_SPECIAL_MEMBERS

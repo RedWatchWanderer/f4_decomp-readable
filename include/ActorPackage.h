@@ -13,6 +13,10 @@ class ActorPackageData;
 class TESObjectREFR;
 class TESPackage;
 
+class Actor;
+class BGSLoadFormBuffer;
+class BGSSaveFormBuffer;
+class IProcedureTreeExecState;
 class ActorPackage
 {
 public:
@@ -26,4 +30,21 @@ public:
     unsigned short iModifiedInterruptFlag;   // 0x28
     unsigned char ucActorPackageFlags;   // 0x2a
     unsigned char ucPreferredSpeed;   // 0x2b
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Clear(Actor &);
+    void NullOut();
+    void InitFromPackage(TESPackage *, TESObjectREFR *, Actor &);
+    const TESPackage *GetTESPackage() const;
+    TESPackage *GetTESPackage();
+    void ReplaceInstanceData(ActorPackageData *);
+    IProcedureTreeExecState *GetProcedureExecState() const;
+    void SetProcedureExecState(IProcedureTreeExecState &);
+    void SaveGame(BGSSaveFormBuffer *);
+    void FinishLoadGame(BGSLoadFormBuffer *);
+    void Revert(BGSLoadFormBuffer *);
+    void SetUseMaxSpeed(bool);
+    void ResetFlagsFromBasePackage();
+    bool GetFlag(int);
 };

@@ -120,13 +120,13 @@ public:
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 public:
-    virtual TESForm* unknown008();
+    virtual TESForm* GetForm();
     virtual TESObjectREFR* GetReference();
 };
 
 TESObjectREFR* BGSSaveFormBuffer::GetReference()
 {
-    TESForm* form = unknown008();
+    TESForm* form = GetForm();
     return form ? form->IsReference() : NULL;
 }
 }   // namespace ns_BGSSaveFormBuffer_GetReference
@@ -145,7 +145,7 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    unsigned char unknown008[0x12];
+    unsigned char GetForm[0x12];
     uint8_t formType;   // 1A (ENUM_FORM_ID: 0x41 is kACHR)
 };
 
@@ -170,7 +170,7 @@ public:
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 public:
-    virtual TESForm* unknown008();
+    virtual TESForm* GetForm();
     virtual TESObjectREFR* GetReference();   // the saved form as a reference
     virtual Actor* GetActor();
 };

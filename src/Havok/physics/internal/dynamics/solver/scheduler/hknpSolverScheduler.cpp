@@ -244,14 +244,14 @@ struct hknpIdxRange {};
 class hknpSimulationThreadContext {
 public:
     unsigned char m_f00[0x250];
-    hknpDeactivationStepInfo* m_f250;
-    hknpGrid<hknpIdxRange>* m_f258;
+    hknpDeactivationStepInfo* m_deactivationStepInfo_m_storage;
+    hknpGrid<hknpIdxRange>* m_cellIdxToGlobalSolverId_m_storage;
 };
 
 class hknpSolverStepInfo {
 public:
     unsigned char m_f00[0x18];
-    const hknpSolverData* m_f18;
+    const hknpSolverData* m_solverData;
     unsigned char m_f20[8];
     struct {
         unsigned char m_f00[0xbc];
@@ -261,10 +261,10 @@ public:
 
 struct hknpSolverSchedulerTaskData {
     unsigned char m_type;
-    unsigned char m_f01;
-    unsigned char m_f02;
-    unsigned char m_f03;
-    unsigned char m_f04;
+    unsigned char m_grid;
+    unsigned char m_gridEntryIndex;
+    unsigned char m_cellA;
+    unsigned char m_cellB;
     unsigned char m_flags;
 };
 
@@ -281,11 +281,11 @@ public:
 bool hknpSolverScheduler::executeTask(const hknpSimulationThreadContext& threadCtx, hknpSolverStepInfo* __restrict stepInfo, int a, int b, int c, const hknpSolverSchedulerTaskData& taskData) {
     bool isFirst = (a == 0 && b == 0);
     bool isLast = (b == stepInfo->m_f28->m_f0bc - 1);
-    unsigned char f4 = taskData.m_f04;
-    unsigned char f3 = taskData.m_f03;
+    unsigned char f4 = taskData.m_cellB;
+    unsigned char f3 = taskData.m_cellA;
     switch (taskData.m_type) {
     case 0:
-        hknpStepConstraintJacobianProcess(threadCtx, a, b, c, taskData.m_f01, taskData.m_f02, f3, f4, stepInfo);
+        hknpStepConstraintJacobianProcess(threadCtx, a, b, c, taskData.m_grid, taskData.m_gridEntryIndex, f3, f4, stepInfo);
         break;
     case 1:
         if (isLast) {
@@ -299,7 +299,7 @@ bool hknpSolverScheduler::executeTask(const hknpSimulationThreadContext& threadC
         break;
     case 3:
         if (isFirst) {
-            hknpAddActiveBodyPairsProcess(stepInfo->m_f18, threadCtx.m_f250, threadCtx.m_f258);
+            hknpAddActiveBodyPairsProcess(stepInfo->m_solverData, threadCtx.m_deactivationStepInfo_m_storage, threadCtx.m_cellIdxToGlobalSolverId_m_storage);
         }
         break;
     }
@@ -624,8 +624,8 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
+	virtual void blockAlloc();
+	virtual void blockFree();
 	virtual void* bufAlloc(int& reqNumBytesInOut);  // 18
 
 	template <class T> T* _bufAlloc(int& reqNumInOut)

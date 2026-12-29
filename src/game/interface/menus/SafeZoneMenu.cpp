@@ -20,7 +20,7 @@ struct SafeZoneMenu {
     void* vtable10;
     uint8_t unk18[0x28];
     uint8_t unk40[0x24];
-    uint8_t unk64;
+    uint8_t ucDepthPriority;
 };
 
 extern "C" SafeZoneMenu* SafeZoneMenu_ctor(SafeZoneMenu* self)
@@ -29,7 +29,7 @@ extern "C" SafeZoneMenu* SafeZoneMenu_ctor(SafeZoneMenu* self)
     self->vtable = &SafeZoneMenu_vftable_SWFToCodeFunctionHandler;
     self->vtable10 = &SafeZoneMenu_vftable_BSInputEventUser;
     BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, self, &self->unk40, "SafeZone", &str_empty, 1, 0.0f);
-    self->unk64 = 0x12;
+    self->ucDepthPriority = 0x12;
     return self;
 }
 }   // namespace ns_SafeZoneMenu_ctor

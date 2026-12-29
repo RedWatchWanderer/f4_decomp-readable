@@ -70,21 +70,21 @@ extern "C" void* TESLoadScreen_vftable;
 struct TESLoadScreen {
     void* vtable;
     uint8_t unk08[0x12];
-    uint8_t unk1a;
+    uint8_t cFormType;
     uint8_t unk1b[0x5];
-    void* unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    void* Conditions_pHead;
+    uint64_t pLoadNIFData;
+    uint64_t LoadingText_StringData_pData;
 };
 
 extern "C" TESLoadScreen* TESLoadScreen_ctor(TESLoadScreen* self)
 {
     TESForm_ctor(self);
     self->vtable = &TESLoadScreen_vftable;
-    TESCondition_ctor(&self->unk20);
-    self->unk28 = 0;
-    BGSLocalizedString_ctor(&self->unk30);
-    self->unk1a = 0x54;
+    TESCondition_ctor(&self->Conditions_pHead);
+    self->pLoadNIFData = 0;
+    BGSLocalizedString_ctor(&self->LoadingText_StringData_pData);
+    self->cFormType = 0x54;
     TESForm_SetInitialized(self, true);
     return self;
 }

@@ -24,7 +24,7 @@ extern __declspec(thread) volatile int etMemContextS;
 
 struct BGSSceneAction {
     void* vtable;
-    int32_t m8;
+    int32_t iActorID;
     int32_t mC;
     uint8_t pad10[0x4];
     uint8_t m14;
@@ -35,7 +35,7 @@ struct BGSSceneAction {
         m14 &= 0xfc;
         m18 &= 0xc0000000;
         vtable = (void*)&BGSSceneActionStartScene_vftable;
-        m8 = -1;
+        iActorID = -1;
         *(uint64_t*)((uint8_t*)this + 0xc) = 0;
     }
 };
@@ -414,11 +414,11 @@ struct ConditionCheckParams
 
     TESObjectREFR* pActionRef;  // 00
     TESObjectREFR* pTargetRef;  // 08
-    uint64_t unk10;             // 10
-    uint64_t unk18;             // 18
-    uint64_t unk20;             // 20
-    uint64_t unk28;             // 28
-    uint64_t unk30;             // 30
+    uint64_t pScopeQuest;             // 10
+    uint64_t pScopeEvent;             // 18
+    uint64_t pScopeActor;             // 20
+    uint64_t pRunningPackageData;             // 28
+    uint64_t pObjectTemplateItem;             // 30
     uint64_t unk38;             // 38
     uint64_t unk40;             // 40
     uint64_t unk48;             // 48

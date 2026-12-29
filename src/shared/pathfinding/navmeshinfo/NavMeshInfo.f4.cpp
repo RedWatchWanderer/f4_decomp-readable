@@ -76,17 +76,17 @@ class BSPathingDoor : public BSIntrusiveRefCounted
 public:
     virtual ~BSPathingDoor();
     virtual unsigned int GetType() = 0;
-    virtual void Unknown02() = 0;
+    virtual void GetNumericID() = 0;
     virtual void Save(void* apStream) = 0;
-    virtual void Unknown04() = 0;
-    virtual void Unknown05() = 0;
+    virtual void Read() = 0;
+    virtual void FixupNumericID() = 0;
     virtual bool IsOpen() const = 0;
     virtual bool IsClosed() const = 0;
     virtual bool IsOpening() const = 0;
     virtual bool IsClosing() const = 0;
     virtual bool GetThisSideDoorLoc(BSPathingLocation& arLocation) const = 0;
     virtual bool GetOtherSideDoorLoc(BSPathingLocation& arLocation) const = 0;
-    virtual void Unknown12() = 0;
+    virtual void GetThisSideHeading() = 0;
     virtual bool GetOtherSideHeading(float& arfHeading) const = 0;
     virtual float GetApproachDistance() const = 0;
     virtual float GetAdditionalPathingCost() const = 0;

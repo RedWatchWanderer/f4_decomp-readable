@@ -1491,9 +1491,9 @@ namespace BSScript
     struct IObjectHandlePolicy
     {
         virtual void vfunc00() = 0;
-        virtual void vfunc08() = 0;
-        virtual void vfunc10() = 0;
-        virtual void vfunc18() = 0;
+        virtual void GetSize() = 0;
+        virtual void GetPosition() = 0;
+        virtual void Seek() = 0;
         virtual void vfunc20() = 0;
         virtual void vfunc28() = 0;
         virtual void* GetEmptyHandle() = 0;
@@ -1504,9 +1504,9 @@ namespace BSScript
     public:
         virtual void Release(int flags) = 0;
         long refCount;
-        virtual void vfunc08() = 0;
-        virtual void vfunc10() = 0;
-        virtual void vfunc18() = 0;
+        virtual void GetSize() = 0;
+        virtual void GetPosition() = 0;
+        virtual void Seek() = 0;
         virtual void vfunc20() = 0;
         virtual void vfunc28() = 0;
         virtual void vfunc30() = 0;
@@ -1573,13 +1573,13 @@ public:
     uint64_t field48;
     uint64_t field50;
     uint64_t field58;
-    uint64_t field60;
+    uint64_t pSinksA_pBuffer;
     uint64_t field68;
     uint64_t field70;
-    uint64_t field78;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t field80;
     uint64_t field88;
-    uint64_t field90;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t field98;
     uint64_t fieldA0;
     uint64_t fieldA8;
@@ -1592,9 +1592,9 @@ class BSStorage
 {
 public:
     virtual void vfunc00() = 0;
-    virtual void vfunc08() = 0;
-    virtual void vfunc10() = 0;
-    virtual void vfunc18() = 0;
+    virtual void GetSize() = 0;
+    virtual void GetPosition() = 0;
+    virtual void Seek() = 0;
     virtual int Read(int size, uint32_t* out) const = 0;
 };
 
@@ -2160,9 +2160,9 @@ namespace ns_GameScript_MagicEffectApplyFilterSet_Load {
 class BSStorage {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     // Reads auiSize bytes into apBuffer; 0 on success.
     virtual int32_t Read(uint32_t auiSize, void* apBuffer) const;
 };
@@ -2179,8 +2179,8 @@ class IVMSaveLoadInterface;
 // Reads and writes object handles.  src: PC_PDB_2019 0x1412edf00 (parameter type)
 struct IHandleReaderWriter {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void GetSize();
+    virtual void GetPosition();
     virtual bool ReadHandle(const BSStorage& aStorage, uint64_t& aHandle) const;
 };
 
@@ -2188,9 +2188,9 @@ struct IHandleReaderWriter {
 class IObjectHandlePolicy {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual void Unk20();
     virtual void Unk28();
     virtual uint64_t EmptyHandle();
@@ -8365,9 +8365,9 @@ enum ErrorCode {
 class BSStorage {
 public:
     virtual ~BSStorage();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual BSStorageDefs::ErrorCode Read(unsigned __int64 auiSize, void* apBuffer) const;
 
     template <class T>
@@ -8387,8 +8387,8 @@ class Object;
 class IVMSaveLoadInterface;
 struct IHandleReaderWriter {
     virtual ~IHandleReaderWriter();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void GetSize();
+    virtual void GetPosition();
     virtual bool ReadHandle(const BSStorage& arStorage, unsigned __int64& aruiHandle) const;
 };
 }
@@ -8768,9 +8768,9 @@ enum ErrorCode {
 class BSStorage {
 public:
     virtual ~BSStorage();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual BSStorageDefs::ErrorCode Read(unsigned __int64 auiSize, void* apBuffer) const;
 
     template <class T>
@@ -8790,8 +8790,8 @@ class Object;
 class IVMSaveLoadInterface;
 struct IHandleReaderWriter {
     virtual ~IHandleReaderWriter();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void GetSize();
+    virtual void GetPosition();
     virtual bool ReadHandle(const BSStorage& arStorage, unsigned __int64& aruiHandle) const;
 };
 }

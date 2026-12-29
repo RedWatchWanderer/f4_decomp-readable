@@ -2260,9 +2260,9 @@ struct RegSettingCollection {
     void* vftable;
     uint8_t unk08;
     uint8_t unk09[0x107];
-    void* unk110;
-    void* unk118;
-    void* unk120;
+    void* pHandle;
+    void* SettingsA_m_item;
+    void* SettingsA_m_pkNext;
 };
 
 extern "C" void SettingT_RegSettingCollection_InitCollection()
@@ -2276,10 +2276,10 @@ extern "C" void SettingT_RegSettingCollection_InitCollection()
     RegSettingCollection* obj = static_cast<RegSettingCollection*>(
         MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x128, false, false));
     if (obj != nullptr) {
-        obj->unk110 = nullptr;
+        obj->pHandle = nullptr;
         obj->unk08 = 0;
-        obj->unk118 = nullptr;
-        obj->unk120 = nullptr;
+        obj->SettingsA_m_item = nullptr;
+        obj->SettingsA_m_pkNext = nullptr;
         obj->vftable = RegSettingCollection_vftable;
         SettingT_RegSettingCollection_pCollection = obj;
     } else {

@@ -437,7 +437,7 @@ class BSInputEventReceiver
 {
 public:
     virtual ~BSInputEventReceiver();
-    unsigned int unk08;                     // 0x8 (no name in the PDB facts)
+    unsigned int uiCurrInputTimeCount;                     // 0x8 (no name in the PDB facts)
 };
 struct IdleInputEvent;
 struct UserEventEnabledEvent;

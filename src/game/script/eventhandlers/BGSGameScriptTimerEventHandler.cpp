@@ -4740,10 +4740,10 @@ BSStorageDefs::ErrorCode BSStorage_PrepareStreamBuffer(BSStorage* self, unsigned
 class BSStorage {
  public:
   virtual ~BSStorage() {}
-  virtual void Slot1() {}
-  virtual void Slot2() {}
-  virtual void Slot3() {}
-  virtual void Slot4() {}
+  virtual void GetSize() {}
+  virtual void GetPosition() {}
+  virtual void Seek() {}
+  virtual void Read() {}
   virtual BSStorageDefs::ErrorCode WriteBytes(unsigned int size, const void* data);
 
   BSStorageDefs::ErrorCode Write(int akValue);

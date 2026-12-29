@@ -144,8 +144,8 @@ class BSPathingCellManager
 {
 public:
     virtual ~BSPathingCellManager();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void GetPathingCell();
+    virtual void IsCloseTo();
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
@@ -167,34 +167,34 @@ public:
 class IMovementQueryPathFollowing : public IMovementInterface
 {
 public:
-    virtual void unk08();
-    virtual void unk10();
+    virtual void QLastGoalReached();
+    virtual void QLastPathInterrupted();
     virtual float GetPathPosition() const;
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
+    virtual void IsPathing();
+    virtual void IsMoving();
+    virtual void GetCurrentRequest();
     // Ground, flight and virtual path followers all use this output slot; it owns a retained solution.
     virtual void GetPathingSolution(BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& arspSolution) const;
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
+    virtual void GetCurrentGoalAndRadius();
+    virtual void GetDistanceToCurrentGoal();
+    virtual void HasCurrentGoalAngle();
+    virtual void CalculateAnticipatedLocation();
+    virtual void CalculateAnticipatedLocationAndDirection();
+    virtual void CalculateMaximumSpeedToFollowPath();
     virtual void unk70();
     virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unkA0();
-    virtual void unkA8();
-    virtual void unkB0();
-    virtual void unkB8();
-    virtual void unkC0();
-    virtual void unkC8();
-    virtual void unkD0();
-    virtual void unkD8();
+    virtual void FindClosestPointOnPath();
+    virtual void GetDistanceToParameter();
+    virtual void GetDistanceToStoppingPoint();
+    virtual void GetStoppingPoint();
+    virtual void GetNextAction();
+    virtual void GetNumNodesRemaining();
+    virtual void GetNextNode();
+    virtual void GetLastNode();
+    virtual void GetLastNodeIndex();
+    virtual void IterateOverNextNodes();
+    virtual void GetCurrentPathDirection();
+    virtual void IsPathFollowerTurningInPlace();
     virtual void AdvancePathPosition(float afIndex);
 };
 

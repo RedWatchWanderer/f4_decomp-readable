@@ -302,9 +302,9 @@ class BSStorage
 {
 public:
     virtual ~BSStorage();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual BSStorageDefs::ErrorCode Read(unsigned __int64 aBytes, void* apBuffer) const;
     template <class T> __forceinline BSStorageDefs::ErrorCode ReadT(T& arOut) const
     {

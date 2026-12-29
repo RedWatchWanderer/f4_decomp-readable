@@ -35,12 +35,12 @@ extern "C" volatile long NiRefObject_ms_uiObjects;
 struct BSParticleShaderEmitter {
     void* vtable;
     uint8_t unk08[0x20];
-    void* unk28;
+    void* pTextureAnims;
 };
 
 extern "C" void BSParticleShaderEmitter_dtor(BSParticleShaderEmitter* self)
 {
-    void* rdi = self->unk28;
+    void* rdi = self->pTextureAnims;
     self->vtable = &BSParticleShaderEmitter_vftable;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

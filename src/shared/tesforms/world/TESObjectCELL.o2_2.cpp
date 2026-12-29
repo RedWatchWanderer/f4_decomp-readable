@@ -321,12 +321,12 @@ extern const hkVector4f xmm_3f8000003f8000003f8000003f800000;
 struct hknpShapeQueryInfo
 {
     __m128i m_a;
-    unsigned __int64 m_b;
-    int m_c;
-    int m_d;
+    unsigned __int64 m_parentShape_m_storage;
+    int m_shapeKeyPath_m_key;
+    int m_shapeKeyPath_m_size;
     const hkTransformf* m_shapeToWorld;
-    unsigned __int64 m_e;
-    float m_f;
+    unsigned __int64 m_shapeKeyMask_m_storage;
+    float m_shapeConvexRadius_m_storage;
     int m_g;
     int m_h;
     int m_pad;
@@ -335,12 +335,12 @@ struct hknpShapeQueryInfo
     hknpShapeQueryInfo()
     {
         m_a = _mm_setzero_si128();
-        m_d = 0;
-        m_b = 0;
+        m_shapeKeyPath_m_size = 0;
+        m_parentShape_m_storage = 0;
         m_i = xmm_3f8000003f8000003f8000003f800000;
         m_j.setZero();
-        m_f = 0.0f;
-        m_e = 0;
+        m_shapeConvexRadius_m_storage = 0.0f;
+        m_shapeKeyMask_m_storage = 0;
         m_g = 0;
         m_h = 0;
     }
@@ -379,7 +379,7 @@ void hknpShapeQueryInterface::queryPoint(hknpCollisionQueryContext * queryContex
     targetShapeFilterData.m_collisionFilterInfo = 0;
     targetShapeFilterData.m_userData = 0;
     hknpShapeQueryInfo targetShapeInfo;
-    targetShapeInfo.m_c = -1;
+    targetShapeInfo.m_shapeKeyPath_m_key = -1;
     targetShapeInfo.m_shapeToWorld = &targetShapeTransform;
     targetShape.queryPointImpl(queryContext, query, targetShapeFilterData, targetShapeInfo, collector);
     hkTimerRecord(stream, str_Et);

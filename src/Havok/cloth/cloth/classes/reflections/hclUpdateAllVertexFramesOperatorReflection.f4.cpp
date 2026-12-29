@@ -51,8 +51,8 @@ namespace ns_hclUpdateAllVertexFramesOperator_dtor {
 class hkMemoryAllocator {
 public:
     virtual void f00();
-    virtual void f08();
-    virtual void f10();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* bufAlloc(int& reqNumBytesInOut);
     virtual void bufFree(void* p, int numBytes);
 };

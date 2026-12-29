@@ -60,9 +60,9 @@ class NiBinaryStream {
 public:
     virtual ~NiBinaryStream();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual unsigned __int64 DoRead(void* pvBuffer, unsigned int uiBytes);
 
     void BinaryRead(void* pvBuffer, unsigned int uiBytes) { m_uiAbsoluteCurrentPos += DoRead(pvBuffer, uiBytes); }
@@ -850,41 +850,41 @@ public:
     virtual const NiRTTI* GetRTTI() const;
     virtual void v03();
     virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
 };
 
 class NiInterpolator : public NiObject {
@@ -894,27 +894,27 @@ class NiBlendInterpolator : public NiInterpolator {
 
 class NiTimeController : public NiObject {
 public:
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual void v44();
-    virtual void v45();
-    virtual void v46();
-    virtual void v47();
+    virtual void Start();
+    virtual void Stop();
+    virtual void Update();
+    virtual void SetTarget();
+    virtual void IsTransformController();
+    virtual void IsVertexController();
+    virtual void ComputeScaledTime();
+    virtual void OnPreDisplay();
 };
 
 class NiInterpController : public NiTimeController {
 public:
-    virtual void v48();
-    virtual void v49();
+    virtual void IsStreamable();
+    virtual void TargetIsRequiredType();
     virtual unsigned short GetInterpolatorCount() const;
     virtual const char* GetInterpolatorID(unsigned short usIndex);
-    virtual void v52();
-    virtual void v53();
+    virtual void GetInterpolatorIndex();
+    virtual void GetInterpolatorIndexFx();
     virtual NiInterpolator* GetInterpolator(unsigned short usIndex) const;
-    virtual void v55();
-    virtual void v56();
+    virtual void SetInterpolator();
+    virtual void ResetTimeExtrema();
     virtual const char* GetCtlrID();
 };
 

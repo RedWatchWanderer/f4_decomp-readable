@@ -1196,9 +1196,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -1248,9 +1248,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -1300,9 +1300,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -1343,9 +1343,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -1746,9 +1746,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void bufFree(void* p, int numBytes);  // 20
 };
 

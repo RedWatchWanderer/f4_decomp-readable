@@ -1444,43 +1444,43 @@ public:
     void MakeCopyForObstacle(BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>& spDestNavMesh) const;
 
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t SourceFiles_pArray;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
     uint64_t unk028;
     uint64_t unk030;
-    uint64_t unk038;
+    uint64_t Vertices_pBuffer;
     uint64_t unk040;
     uint64_t unk048;
-    uint64_t unk050;
+    uint64_t Triangles_pBuffer;
     uint64_t unk058;
     uint64_t unk060;
-    uint64_t unk068;
+    uint64_t ExtraEdgeInfo_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t DoorPortals_pBuffer;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t ClosedDoors_pBuffer;
     uint64_t unk0A0;
     uint64_t unk0A8;
-    uint64_t unk0B0;
+    uint64_t CoverArray_pBuffer;
     uint64_t unk0B8;
     uint64_t unk0C0;
     uint64_t unk0C8;
     uint64_t unk0D0;
     uint64_t unk0D8;
-    uint64_t unk0E0;
+    uint64_t CoverMap_pTerminator;
     uint64_t unk0E8;
-    uint64_t unk0F0;
+    uint64_t CoverMap_pTable;
     uint64_t unk0F8;
     uint64_t unk100;
     uint64_t unk108;
     uint64_t unk110;
     uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
+    uint64_t MeshGrid_GridData;
+    uint64_t Obstacles_pBuffer;
     uint64_t unk130;
     uint64_t unk138;
     BSNavmeshObstacleInfo* pObstacles;
@@ -2762,8 +2762,8 @@ struct BSNavmeshTriangle
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
-    uint32_t unk0C;
-    uint32_t unk10;
+    uint32_t fHeight;
+    uint32_t TriangleFlags;
     uint32_t unk14;
 };
 
@@ -6076,10 +6076,10 @@ void BSNavmeshCoverEdgeArray::Clear(bool freeMemory)
 namespace ns_BSTArray_ConstructDefaultItems_BSNavmeshClosedDoorInfo {
 struct BSNavmeshClosedDoorInfo
 {
-    uint64_t unk00;
-    unsigned short unk08;     // 0x08: 0xffff when not set
+    uint64_t spDoor_pPtr;
+    unsigned short iTriangleIndex;     // 0x08: 0xffff when not set
 
-    BSNavmeshClosedDoorInfo() : unk00(0), unk08(0xffff) {}
+    BSNavmeshClosedDoorInfo() : spDoor_pPtr(0), iTriangleIndex(0xffff) {}
 };
 
 struct ClosedDoorArrayData

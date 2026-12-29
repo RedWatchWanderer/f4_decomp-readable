@@ -1106,26 +1106,26 @@ class TESForm
 public:
     virtual ~TESForm();
     virtual void unknownVirtual008(void);
-    virtual void unknown010(void);
-    virtual void unknown018(void);
-    virtual void unknown020(void);
+    virtual void InitializeDataComponent(void);
+    virtual void ClearDataComponent(void);
+    virtual void InitComponent(void);
     virtual void unknown028(void);
     virtual void unknown030(void);
-    virtual void unknown038(void);
-    virtual void unknown040(void);
-    virtual void unknown048(void);
-    virtual void unknown050(void);
-    virtual void unknown058(void);
-    virtual void unknown060(void);
-    virtual void unknown068(void);
-    virtual void unknown070(void);
-    virtual void unknown078(void);
-    virtual void unknown080(void);
-    virtual void unknown088(void);
-    virtual void unknown090(void);
-    virtual void unknown098(void);
-    virtual void unknown0a0(void);
-    virtual void unknown0a8(void);
+    virtual void InitializeData(void);
+    virtual void ClearData(void);
+    virtual void Load(void);
+    virtual void LoadPartial(void);
+    virtual void LoadEdit(void);
+    virtual void CreateDuplicateForm(void);
+    virtual void AddChange(void);
+    virtual void RemoveChange(void);
+    virtual void FindInFileFast(void);
+    virtual void CheckSaveGame(void);
+    virtual void SaveGame(void);
+    virtual void LoadGame(void);
+    virtual void InitLoadGame(void);
+    virtual void FinishLoadGame(void);
+    virtual void Revert(void);
     virtual void InitItemImpl();   // slot 22 (+0xb0)
 
     // src: PC_PDB_2019 0x140152c90 (GetFormByNumericID with its parameter)

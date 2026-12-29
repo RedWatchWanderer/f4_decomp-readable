@@ -38,7 +38,7 @@ struct hknpBody
 struct hknpCdBody
 {
     const hknpBody* m_body;
-    void* unk08;
+    void* m_quality;
     const hknpMotion* m_motion;
 };
 

@@ -171,7 +171,7 @@ public:
 class hkDataObjectImpl : public hkDataRefCounted
 {
 public:
-    virtual void v08();
+    virtual void getHandle();
     virtual hkDataClassImpl* getClass() const = 0;
 };
 
@@ -213,9 +213,9 @@ class hkDataWorld
 public:
     virtual ~hkDataWorld();
     virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void newClass();
     virtual hkDataObjectImpl* newObject(const hkDataClass& klass, bool createdDuringPatching) const = 0;
 
     uint64_t unk08;
@@ -583,7 +583,7 @@ typedef unsigned long long hkUint64;
 class hkDataClassImpl {
 public:
     virtual void unk00();
-    virtual void unk08();
+    virtual void getWorld();
     virtual const char* getName() const;
 };
 
@@ -1141,14 +1141,14 @@ class hkDataWorldDict
 public:
     virtual ~hkDataWorldDict();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void newClass();
+    virtual void newObject();
+    virtual void newArray();
+    virtual void getType();
+    virtual void getContents();
+    virtual void findAllClasses();
     virtual hkDataClassImpl* FindClass(const char* name);
 };
 
@@ -1166,29 +1166,29 @@ public:
 class hkDataArrayImpl : public hkDataRefCounted
 {
 public:
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
     virtual void SetSize(int32_t size);
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
+    virtual void getSize();
+    virtual void getClass();
+    virtual void getWorld();
+    virtual void asStridedBasicArray();
+    virtual void getUnderlyingIntegerSize();
+    virtual void swizzleObjectMember();
+    virtual void asVec();
+    virtual void setVec();
+    virtual void asString();
+    virtual void setString();
+    virtual void asReal();
+    virtual void setReal();
+    virtual void asInt();
+    virtual void setInt();
+    virtual void asInt64();
+    virtual void setInt64();
+    virtual void asObject();
+    virtual void setObject();
+    virtual void asArray();
     virtual void SetArray(int32_t index, hkDataArrayImpl* value);
 };
 
@@ -7232,28 +7232,28 @@ public:
     };
 
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
+    virtual void getSize();
+    virtual void getClass();
+    virtual void getWorld();
+    virtual void asStridedBasicArray();
+    virtual void getUnderlyingIntegerSize();
+    virtual void swizzleObjectMember();
+    virtual void asVec();
+    virtual void setVec();
+    virtual void asString();
+    virtual void setString();
+    virtual void asReal();
+    virtual void setReal();
+    virtual void asInt();
+    virtual void setInt();
+    virtual void asInt64();
+    virtual void setInt64();
+    virtual void asObject();
+    virtual void setObject();
     virtual View* asArray(uint32_t n);    // slot 23
 
     char pad08[0x18];
@@ -8743,7 +8743,7 @@ struct VecArrayImplementation
     void* unk08;
     float* data;    // 0x10
     void* unk18;
-    void* unk20;
+    void* m_world;
     void* layout;   // 0x28
 
     float* asVec(int index);
@@ -9442,7 +9442,7 @@ public:
     MemberAccess _writeAccess(const _hkDataObject_MemberHandle* handle, hkTypeManager::SubType type);
 
     uint8_t unknown000[0x18];
-    Entry* unknown018;
+    Entry* m_memberData_m_data;
 
     void assign(const _hkDataObject_MemberHandle* handle, float value);
 };
@@ -9450,7 +9450,7 @@ public:
 void hkDataObjectDict_assign_float(hkDataObjectDict* object, const _hkDataObject_MemberHandle* handle, float value)
 {
     hkDataObjectDict::MemberAccess access = object->_writeAccess(handle, hkTypeManager::TYPE_FLOAT);
-    object->unknown018[access.index].value = value;
+    object->m_memberData_m_data[access.index].value = value;
 }
 }   // namespace ns_hkDataObjectDict_assign_float
 
@@ -12484,11 +12484,11 @@ struct TupleConsumer {
 class ArrayOfTuplesImplementation {
 public:
     virtual void* slot0();
-    virtual TupleHeader* slot1();
-    virtual void* slot2();
-    virtual void* slot3();
-    virtual void* slot4();
-    virtual void* slot5();
+    virtual TupleHeader* getType();
+    virtual void* clear();
+    virtual void* reserve();
+    virtual void* setSize();
+    virtual void* getSize();
     void* getClass();
 
 private:
@@ -12500,7 +12500,7 @@ void* hkTypeManager_Type_getTypeName(void* tuple, TupleConsumer* consumer);
 
 void* ArrayOfTuplesImplementation::getClass()
 {
-    TupleHeader* header = slot1();
+    TupleHeader* header = getType();
     if (header->elementCount == 6) {
         CallbackTable* table = m_consumer->callbacks;
         void* value = hkTypeManager_Type_getTypeName(header, m_consumer);
@@ -13891,9 +13891,9 @@ private:
 class hkDataClassImpl {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
+    virtual void getWorld();
+    virtual void getName();
+    virtual void getVersion();
 
     virtual hkDataClassImpl* getParent() const;   // slot 4
 };

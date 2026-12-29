@@ -34,9 +34,9 @@ public:
     virtual void PostLinkObject(NiStream& stream);
 
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
 };
 
 class NiProperty : public NiObjectNET {
@@ -48,12 +48,12 @@ class NiShadeProperty : public NiProperty {
 class BSShaderProperty : public NiShadeProperty {
 public:
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t ulFlags;
+    uint64_t kRenderPassList_pPassList;
+    uint64_t kDebugRenderPassList_pPassList;
+    uint64_t pFadeNode;
+    uint64_t pEffectData;
+    uint64_t pMaterial;
     uint64_t unk60;
     uint64_t unk68;
 };

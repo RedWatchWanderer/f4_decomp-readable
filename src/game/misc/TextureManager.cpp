@@ -3293,8 +3293,8 @@ public:
     virtual ~ProcessObjectsGrass();
 
     void* unk08;
-    void* unk10;
-    void* unk18;
+    void* pPlayer3d;
+    void* pPlayer3d1stPerson;
     uint32_t mode;  // 20
 };
 

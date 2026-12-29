@@ -33,18 +33,18 @@ public:
 class hknpRagdollKeyFrameHierarchyController : public hknpRagdollController {
 public:
     __forceinline hknpRagdollKeyFrameHierarchyController(hknpWorld* world, hknpRagdoll* ragdoll, ControllerSetup* setup)
-        : hknpRagdollController(world), unk68(0), unk70(0) {
+        : hknpRagdollController(world), m_ragdollControl_m_boneIndexToDataIndexMap(0), m_ragdollControl_m_boneWeights(0) {
         hknpRagdollKeyFrameHierarchyController_init(this, world, ragdoll, true);
         hknpRagdollKeyFrameHierarchyController_updateControlData(this, setup);
     }
     virtual ~hknpRagdollKeyFrameHierarchyController();
 
     hkArrayBase unk40;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t m_ragdollControl_m_ragdoll;
+    uint64_t m_ragdollControl_m_rwWorld;
     uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t m_ragdollControl_m_boneIndexToDataIndexMap;
+    uint64_t m_ragdollControl_m_boneWeights;
     uint8_t unk78[0x48];
     hkArrayBase unkc0;
     hkArrayBase unkd0;

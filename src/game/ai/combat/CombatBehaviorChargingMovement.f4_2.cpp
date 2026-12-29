@@ -1886,7 +1886,7 @@ struct BSTScatterTableDefaultHashPolicy {
 
 template <class E>
 struct BSTScatterTableHeapAllocator {
-    uint64_t unk00;
+    uint64_t pObjectPtr_pPointer;
     E* entries;
 };
 
@@ -1947,7 +1947,7 @@ public:
     template <class F>
     bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
 
-    uint32_t unk00;
+    uint32_t pObjectPtr_pPointer;
     uint32_t size;
     uint32_t freeCount;
     uint32_t lastFree;
@@ -2026,7 +2026,7 @@ public:
     void SetAt(const K& key, const V& value) { table.SetAt(key, value); }
     bool GetAt(const K& key, V& value) const { return table.GetAtImpl(key, value); }
 
-    uint64_t unk00;
+    uint64_t pObjectPtr_pPointer;
     BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
@@ -2058,7 +2058,7 @@ public:
 
 class CombatDelegateBase {
 public:
-    uint64_t unk00;
+    uint64_t pObjectPtr_pPointer;
     uint64_t unk08;
     void* pFunction;
 };

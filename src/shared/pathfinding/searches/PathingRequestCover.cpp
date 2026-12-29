@@ -74,23 +74,23 @@ public:
     uint64_t unkE8;         // E8
     uint64_t unkF0;         // F0
     uint64_t unkF8;         // F8
-    uint64_t unk100;        // 100
+    uint64_t spDefaultParameters_pPtr;        // 100
     uint64_t unk108;        // 108
     uint64_t unk110;        // 110
     uint64_t unk118;        // 118
-    uint64_t unk120;        // 120
+    uint64_t OptionalStartArray_pBuffer;        // 120
     uint64_t unk128;        // 128
     uint64_t unk130;        // 130
     uint64_t unk138;        // 138
     uint64_t unk140;        // 140
-    uint32_t unk148;        // 148
+    uint32_t Threat_z;        // 148
     float maxDistance;      // 14C
     float minDistance;      // 150
     float maxAngle;         // 154
     uint32_t maxCandidates; // 158
     uint32_t unk15C;        // 15C
-    bool unk160;            // 160
-    bool unk161;            // 161
+    bool bSortDistanceFromTarget;            // 160
+    bool bHideCover;            // 161
     Point3 point164; // 164
     Point3 point170; // 170
 };
@@ -106,8 +106,8 @@ PathingRequestCover::PathingRequestCover()
     maxAngle = 180.0f;
     maxCandidates = 50;
     unk15C = 1;
-    unk160 = false;
-    unk161 = false;
+    bSortDistanceFromTarget = false;
+    bHideCover = false;
     point164.x = NiPoint3_ZERO.x;
     point164.y = NiPoint3_ZERO.y;
     point164.z = NiPoint3_ZERO.z;

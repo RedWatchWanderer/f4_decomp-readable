@@ -312,7 +312,7 @@ public:
 class TESBoundObject : public TESForm
 {
 public:
-    uint8_t unknown020[0x48];
+    uint8_t DoGetEulerAngles[0x48];
 };
 
 
@@ -322,19 +322,19 @@ class ActorState
 {
 public:
     virtual ~ActorState();
-        virtual void unknown008();
+        virtual void DoGetNumericID();
     virtual void DoGetPathingLocation();
     virtual void DoGetLocation();
-    virtual void unknown020();
+    virtual void DoGetEulerAngles();
     virtual void DoGetMovementSpeed();
-    virtual void unknown030();
+    virtual void DoGetAnimationSpeed();
     virtual void DoGetCurrentSpeed();
     virtual void DoGetRotationSpeed();
-    virtual void unknown048();
+    virtual void DoGetMovementRotation();
     virtual void DoGetCurrentMaxSpeeds();
     virtual void DoGetMovementRadius();
     virtual void DoGetMovementWidth();
-    virtual void unknown068();
+    virtual void DoGetMovementLength();
     virtual void DoGetMovementHeight();
     virtual void DoGetMovementPitch();
     virtual void DoGetLookingHeight();
@@ -521,7 +521,7 @@ public:
     virtual void unknown620();
     virtual void unknown628();
 
-    uint8_t unknown030[0x88];
+    uint8_t DoGetAnimationSpeed[0x88];
     TESObjectCELL* pParentCell;   // 0xb8
     OBJ_REFR data;                // 0xc0
     LOADED_REF_DATA* pLoadedData; // 0xf0
@@ -613,7 +613,7 @@ public:
 
     unsigned char eTargType;
     uint8_t unknown001[0x7];
-    uint8_t unknown008[0x8];
+    uint8_t DoGetNumericID[0x8];
     int iValue; // 0x10
     uint8_t unknown014[0x4];
 };
@@ -735,7 +735,7 @@ public:
     TESPackageData* pPackData;      // 0x30
     PackageLocation* pPackLoc;      // 0x38
     PackageTarget* pPackTarg;       // 0x40
-    uint8_t unknown048[0x8];
+    uint8_t DoGetMovementRotation[0x8];
     PackageSchedule packSched;      // 0x50
     uint8_t unknown05c[0xc0 - 0x5c];
     PACKAGE_PROCEDURE_TYPE ePROCEDURE_TYPE; // 0xc0
@@ -811,7 +811,7 @@ class TESFurniture : public TESBoundObject
 public:
     bool CanSitOn();
 
-    uint8_t unknown068[0x1a0 - 0x68];
+    uint8_t DoGetMovementLength[0x1a0 - 0x68];
 };
 
 // src: PDB 1.10.155 (class, the destructor in slot 0, the base at its offset; the size, 0x10)

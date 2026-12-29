@@ -3053,7 +3053,7 @@ class IAnimationStanceData
 {
 public:
 	virtual ~IAnimationStanceData();
-	virtual void Unk01();
+	virtual void AddNodeLocationData();
 	virtual void Unk02();
 	virtual void Unk03();
 	virtual void GenerateNodeLocationDataArray(const NiAVObject* apSkeleton, BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3> >, BSTArrayHeapAllocator>& arNodeLocationArray) = 0;

@@ -161,7 +161,7 @@ struct hkRefVariant;
 struct hkRefVariant
 {
     void operator=(void* o);
-    void* m0; // +0x0
+    void* m_pntr; // +0x0
 };
 
 static inline void HkAddReference(void* p)
@@ -201,17 +201,17 @@ static inline void HkRemoveReference(void* p)
 // src: PC_PDB_2019 0x1418df100
 void hkRefVariant::operator=(void* o)
 {
-    if ((void*)this->m0 != (void*)o)
+    if ((void*)this->m_pntr != (void*)o)
     {
         if (o != 0)
         {
             HkAddReference(o);
         }
-        if (this->m0 != 0)
+        if (this->m_pntr != 0)
         {
-            HkRemoveReference(this->m0);
+            HkRemoveReference(this->m_pntr);
         }
-        this->m0 = o;
+        this->m_pntr = o;
     }
 }
 }   // namespace ns_hkRefVariant_operator_assign_hkReferencedObject
@@ -765,7 +765,7 @@ class hkReferencedObject
 public:
 	virtual void Unknown00();
 	virtual void Unknown01();
-	virtual void Unknown02();
+	virtual void getClassType();
 	virtual void DeleteThis() const;
 
 	union

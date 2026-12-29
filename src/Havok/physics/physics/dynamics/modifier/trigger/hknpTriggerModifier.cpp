@@ -59,19 +59,19 @@ enum hknpContactSolverType {
 
 
 struct __declspec(align(16)) hknpInplaceTriangleShape {
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70,
+    uint64_t unk00, unk08, m_motion, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70,
         unk78, unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkC8, unkD0, unkD8, unkE0, unkE8;
 };
 
 template <class T>
 struct __declspec(align(16)) hkBlockStream {
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70,
+    uint64_t unk00, unk08, m_motion, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70,
         unk78, unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkC8, unkD0, unkD8, unkE0, unkE8,
         unkF0, unkF8;
 };
 
 struct __declspec(align(16)) hkBlockStreamBaseLinkedRange {
-    uint64_t unk00, unk08, unk10, unk18;
+    uint64_t unk00, unk08, m_motion, unk18;
 };
 
 class hknpSimulationThreadContext {
@@ -132,15 +132,15 @@ class hkBlockStreamCommandWriter {
 public:
     virtual ~hkBlockStreamCommandWriter();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void exec(const hkCommand& command);
 };
 
 struct hknpBody {
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+    uint64_t unk00, unk08, m_motion, unk18, unk20, unk28, unk30, unk38;
     uint32_t m_flags;
-    uint32_t unk44;
+    uint32_t m_collisionFilterInfo;
     uint64_t unk48, unk50, unk58;
     hknpBodyId m_id;
 };
@@ -152,9 +152,9 @@ struct hknpMaterial {
 
 struct hknpCdBodyBase {
     const hknpBody* m_body;
-    const void* unk08;
-    const void* unk10;
-    const void* unk18;
+    const void* m_quality;
+    const void* m_motion;
+    const void* m_rootShape;
     const hknpMaterial* m_material;
     uint32_t m_shapeKey;
     uint32_t unk2C;
@@ -172,9 +172,9 @@ static_assert(sizeof(hknpCdBody) == 64, "layout");
 struct hknpManifoldCollisionCache {
     uint64_t unk00;
     uint32_t unk08;
-    uint16_t unk0C;
+    uint16_t m_linearTim;
     uint16_t m_bodyAndMaterialFlags;
-    uint64_t unk10, unk18;
+    uint64_t m_motion, unk18;
     uint8_t unk20, unk21, unk22;
     uint8_t m_triggerFlags;
     uint32_t m_disabledModifiers;
@@ -227,7 +227,7 @@ public:
     };
 
     virtual ~hknpModifier();
-    virtual void v1();
+    virtual void getEnabledFunctions();
     virtual void manifoldCreatedCallback(
         const hknpSimulationThreadContext& tl,
         const hknpModifierSharedData& sharedData,
@@ -365,8 +365,8 @@ class hkBlockStreamCommandWriter
 public:
     virtual ~hkBlockStreamCommandWriter();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void exec(const hkCommand& command);
 };
 
@@ -427,7 +427,7 @@ struct hknpManifoldCollisionCache
     unsigned char unknown000[0xc];
     unsigned short m_linearTim;
     unsigned short m_qualityFlagsOrTriggerFlags;
-    unsigned char unknown010[0x13];
+    unsigned char getClassType[0x13];
     unsigned char m_solverFlags;
     unsigned int m_enabledModifiers;
     void* m_triggerData;
@@ -623,8 +623,8 @@ class hkBlockStreamCommandWriter
 public:
     virtual ~hkBlockStreamCommandWriter();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void exec(const hkCommand& command);
 
     unsigned char unknown008b[0x30];
@@ -659,7 +659,7 @@ struct hknpManifoldCollisionCache
 
     unsigned char unknown000[0xe];
     unsigned short m_qualityFlagsOrTriggerFlags;
-    unsigned char unknown010[0x13];
+    unsigned char getClassType[0x13];
     unsigned char m_solverFlags;
     unsigned char unknown024[0x2c];
 };

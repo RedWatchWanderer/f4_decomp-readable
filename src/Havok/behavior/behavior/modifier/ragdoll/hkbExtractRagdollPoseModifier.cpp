@@ -211,8 +211,8 @@ class hkbRagdollInterface
 public:
     virtual ~hkbRagdollInterface();
     virtual void V1();
-    virtual void V2();
-    virtual void V3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual bool isRagdollActive() const; // slot 4 (+0x20)
 };
 

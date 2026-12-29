@@ -2248,21 +2248,21 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-    virtual void V08();
-    virtual void V10();
-    virtual void V18();
-    virtual void V20();
-    virtual void V28();
-    virtual void V30();
-    virtual void V38();
-    virtual void V40();
-    virtual void V48();
-    virtual void V50();
-    virtual void V58();
-    virtual void V60();
-    virtual void V68();
-    virtual void V70();
-    virtual void V78();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual void GetAnimationGraphManagerImpl();
+    virtual void SetAnimationGraphManagerImpl();
+    virtual void PopulateGraphNodesToTarget();
+    virtual void ConstructAnimationGraph();
+    virtual void InitializeAnimationGraphVariables();
+    virtual void SetupAnimEventSinks();
+    virtual void DoFailedToLoadGraph();
+    virtual void CreateAnimationChannels();
+    virtual void PostCreateAnimationGraphManager();
+    virtual void PostChangeAnimationManager();
+    virtual void ShouldUpdateAnimation();
+    virtual void GetGraphVariableCacheSize();
     virtual void V80();
     virtual void V88();
     virtual void V90();

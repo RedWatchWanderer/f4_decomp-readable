@@ -63,11 +63,11 @@ public:
 // src: RTTI
 class NiBinaryExtraData : public NiExtraData {
 public:
-    NiBinaryExtraData() : field020(0) { field018 = 0; }
+    NiBinaryExtraData() : m_uiSize(0) { m_pcBinaryData = 0; }
     static NiObject* CreateObject();
 
-    void* field018;  // src: reasoned (+0x18)
-    uint32_t field020;  // src: reasoned (+0x20)
+    void* m_pcBinaryData;  // src: reasoned (+0x18)
+    uint32_t m_uiSize;  // src: reasoned (+0x20)
     uint32_t unk024;  // src: reasoned (not set by the constructor)
 };
 

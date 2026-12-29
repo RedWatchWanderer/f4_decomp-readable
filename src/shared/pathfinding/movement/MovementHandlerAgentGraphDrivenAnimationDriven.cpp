@@ -70,19 +70,19 @@ public:
 
 class TESForm {
 public:
-    virtual void V0(); virtual void V1(); virtual void V2(); virtual void V3();
-    virtual void V4(); virtual void V5(); virtual void V6(); virtual void V7();
-    virtual void V8(); virtual void V9(); virtual void V10(); virtual void V11();
-    virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
-    virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
-    virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27();
-    virtual void V28(); virtual void V29(); virtual void V30(); virtual void V31();
-    virtual void V32(); virtual void V33(); virtual void V34(); virtual void V35();
-    virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
-    virtual void V40(); virtual void V41(); virtual void V42(); virtual void V43();
-    virtual void V44(); virtual void V45(); virtual void V46(); virtual void V47();
-    virtual void V48(); virtual void V49(); virtual void V50();
+    virtual void V0(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
+    virtual void InitComponent(); virtual void V5(); virtual void V6(); virtual void InitializeData();
+    virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
+    virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
+    virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
+    virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown();
+    virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker();
+    virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound();
+    virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject();
+    virtual void IsMagicItem(); virtual void IsWater(); virtual void V50();
     virtual TESObjectREFR* AsReference();
 
     static TESForm* GetFormByNumericID(uint32_t id);
@@ -328,7 +328,7 @@ public:
 class IMovementControllerRegisterInterface {
 public:
     virtual ~IMovementControllerRegisterInterface();
-    virtual void Unknown08();
+    virtual void RegisterInterface();
     virtual void Unknown10();
     virtual Unknown_Interface* QueryInterface(const Unknown_InterfaceID& arID);
 };
@@ -807,10 +807,10 @@ struct MovementHandlerAgentGraphDrivenAnimationDriven {
     const void* const* vtable;
     char unknown08[0x10];
     const void* const* vtableIMovementHandlerAgent;
-    uint32_t field20;
+    uint32_t State_eTransitionState;
     char unknown24[0x04];
-    uint64_t field28;
-    uint32_t field30;
+    uint64_t pRegisterInterface;
+    uint32_t hRefr_iBits;
     char unknown34[0x04];
 };
 
@@ -827,9 +827,9 @@ MovementHandlerAgentGraphDrivenAnimationDriven* CreateMovementHandlerAgentGraphD
         MovementHandlerAgent_ctor(object);
         object->vtable = MovementHandlerAgentGraphDrivenAnimationDriven_vftable_MovementAgent;
         object->vtableIMovementHandlerAgent = MovementHandlerAgentGraphDrivenAnimationDriven_vftable_IMovementHandlerAgent;
-        object->field20 = 0;
-        object->field28 = 0;
-        object->field30 = 0;
+        object->State_eTransitionState = 0;
+        object->pRegisterInterface = 0;
+        object->hRefr_iBits = 0;
         return object;
     }
     return 0;

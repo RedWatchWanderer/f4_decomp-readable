@@ -14,23 +14,23 @@ public:
     virtual bool isDone();
 
     uint64_t unk08;                                  // 0x08
-    uint64_t unk10;                                  // 0x10
-    uint64_t unk18;                                  // 0x18
+    uint64_t m_variableBindingSet_m_pntr;                                  // 0x10
+    uint64_t m_cachedBindables_m_data;                                  // 0x18
     uint64_t unk20;                                  // 0x20
     uint64_t unk28;                                  // 0x28
-    uint64_t unk30;                                  // 0x30
-    uint64_t unk38;                                  // 0x38
+    uint64_t m_userData;                                  // 0x30
+    uint64_t m_name_m_stringAndFlag;                                  // 0x38
     uint64_t unk40;                                  // 0x40
-    uint64_t unk48;                                  // 0x48
+    uint64_t m_nodeInfo;                                  // 0x48
     uint64_t unk50;                                  // 0x50
     uint64_t unk58;                                  // 0x58
     uint64_t unk60;                                  // 0x60
     uint64_t unk68;                                  // 0x68
     uint64_t unk70;                                  // 0x70
-    uint64_t unk78;                                  // 0x78
+    uint64_t m_syncInfo;                                  // 0x78
     uint64_t unk80;                                  // 0x80
     uint64_t unk88;                                  // 0x88
-    uint64_t unk90;                                  // 0x90
+    uint64_t m_patchedBindingInfo_m_pntr;                                  // 0x90
     uint64_t m_fromGenerator;                        // 0x98
     uint64_t m_toGenerator;                          // 0xa0
     float m_duration;                                // 0xa8

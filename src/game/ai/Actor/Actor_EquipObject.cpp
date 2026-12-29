@@ -218,19 +218,19 @@ public:
 class TESBoundObject : public TESForm
 {
 public:
-    virtual void unknown250();
-    virtual void unknown258();
-    virtual void unknown260();
-    virtual void unknown268();
+    virtual void IsBoundAnimObject();
+    virtual void GetWaterType();
+    virtual void IsAutoCalc();
+    virtual void SetAutoCalc();
     virtual void unknown270();
-    virtual void unknown278();
-    virtual void unknown280();
-    virtual void unknown288();
+    virtual void UnClone3D();
+    virtual void IsMarker();
+    virtual void IsOcclusionMarker();
     virtual void unknown290();
-    virtual void unknown298();
-    virtual void unknown2a0();
-    virtual void unknown2a8();
-    virtual void unknown2b0();
+    virtual void IncRef();
+    virtual void DecRef();
+    virtual void LoadGraphics();
+    virtual void CreateInstanceData();
     virtual TBO_InstanceData* GetBaseInstanceData() const;   // slot 87 (+0x2b8)
 
     uint64_t unknown020;   // 0x20
@@ -241,7 +241,7 @@ public:
     uint64_t unknown048;   // 0x48
     uint64_t unknown050;   // 0x50
     uint64_t PreviewTransform_pTransform;   // 0x58
-    uint64_t unknown060;   // 0x60
+    uint64_t SoundTagComponent;   // 0x60
 };
 
 // src: PC_PDB_2019 (BGSKeywordForm, the keyword test)
@@ -403,7 +403,7 @@ public:
     unsigned int GetInventoryObjectCount(const TESBoundObject* apObject) const;
     void AddInventoryItem(TESBoundObject* apObject, ExtraDataListPointer aspExtra, unsigned int auiCount, TESObjectREFR* apOldContainer, const INSTANCE_FILTER* apFilter, const TESObjectREFR* apNewContainer);
 
-    unsigned char unknown060[0xb0];   // 0x60..0x110
+    unsigned char SoundTagComponent[0xb0];   // 0x60..0x110
 
 private:
     static TESObjectREFR* pPlayerRefr;

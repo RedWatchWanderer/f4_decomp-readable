@@ -1586,10 +1586,10 @@ extern "C" void BSTValueEventSink_BlockPipboyOpeningEvent_ctor(void* sub);
 // Pipboy handler object.  src: RTTI
 struct PipboyHandler {
     char** vtbl;        // +0
-    uint8_t field8;     // +8
+    uint8_t InputEventHandlingEnabled;     // +8
     char pad009[7];
-    uint8_t field10;    // +0x10
-    uint8_t field11;    // +0x11
+    uint8_t bButtonHoldDebounce;    // +0x10
+    uint8_t bPressRegistered;    // +0x11
     char pad012[6];
     char member18[1];   // +0x18
 };
@@ -1597,9 +1597,9 @@ struct PipboyHandler {
 // Constructs a Pipboy handler.  src: reasoned name
 PipboyHandler* PipboyHandler_ctor(PipboyHandler* self)
 {
-    self->field8 = 1;
-    self->field10 = 0;
-    self->field11 = 0;
+    self->InputEventHandlingEnabled = 1;
+    self->bButtonHoldDebounce = 0;
+    self->bPressRegistered = 0;
     self->vtbl = (char**)PipboyHandler_vftable;
     BSTValueEventSink_BlockPipboyOpeningEvent_ctor(self->member18);
     return self;
@@ -2513,7 +2513,7 @@ enum DIRECTION_VAL {
 class ThumbstickEvent {
 public:
     virtual ~ThumbstickEvent();
-    virtual void unk08() = 0;
+    virtual void HasIDCode() = 0;
     virtual BSFixedString* GetName() const = 0;
     unsigned char pad08[0x1c];
     mutable unsigned int handled;

@@ -7,20 +7,20 @@ namespace ns_NiParticleInfo_IsEqual {
 // 16-bit values, laid out as the save/load code for the same array writes them.
 // src: RTTI (the only caller is a NiPSysData virtual, which walks this array)
 struct NiParticleInfo {
-    float unk00;
-    float unk04;
-    float unk08;
-    float unk0c;
-    float unk10;
-    float unk14;
-    uint16_t unk18;
-    uint16_t unk1a;
+    float m_kVelocity_x;
+    float m_kVelocity_y;
+    float m_kVelocity_z;
+    float m_fAge;
+    float m_fLifeSpan;
+    float m_fLastUpdate;
+    uint16_t m_usGeneration;
+    uint16_t m_usCode;
 };
 
 bool NiParticleInfo_IsEqual(const NiParticleInfo& lhs, const NiParticleInfo& rhs)
 {
-    return lhs.unk00 == rhs.unk00 && lhs.unk04 == rhs.unk04 && lhs.unk08 == rhs.unk08 &&
-           lhs.unk0c == rhs.unk0c && lhs.unk10 == rhs.unk10 && lhs.unk14 == rhs.unk14 &&
-           lhs.unk18 == rhs.unk18 && lhs.unk1a == rhs.unk1a;
+    return lhs.m_kVelocity_x == rhs.m_kVelocity_x && lhs.m_kVelocity_y == rhs.m_kVelocity_y && lhs.m_kVelocity_z == rhs.m_kVelocity_z &&
+           lhs.m_fAge == rhs.m_fAge && lhs.m_fLifeSpan == rhs.m_fLifeSpan && lhs.m_fLastUpdate == rhs.m_fLastUpdate &&
+           lhs.m_usGeneration == rhs.m_usGeneration && lhs.m_usCode == rhs.m_usCode;
 }
 }   // namespace ns_NiParticleInfo_IsEqual

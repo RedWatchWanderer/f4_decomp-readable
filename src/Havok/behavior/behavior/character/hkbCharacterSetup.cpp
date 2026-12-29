@@ -76,12 +76,12 @@ class hkbCharacterSetup : public hkReferencedObject
 public:
     void setData(hkbCharacterData* data);
 
-    uint64_t unk010;
+    uint64_t m_retargetingSkeletonMappers_m_data;
     uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
+    uint64_t m_animationSkeleton_m_pntr;
+    uint64_t m_ragdollToAnimationSkeletonMapper_m_pntr;
+    uint64_t m_animationToRagdollSkeletonMapper_m_pntr;
+    uint64_t m_animationBindingSet_m_pntr;
     hkRefPtr<hkbCharacterData> m_data;
 };
 
@@ -224,14 +224,14 @@ class hkbCharacterSetup : public hkReferencedObject
 public:
     void setMirroredSkeleton(hkaMirroredSkeleton* mirroredSkeleton);
 
-    uint64_t unk010;
+    uint64_t m_retargetingSkeletonMappers_m_data;
     uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
+    uint64_t m_animationSkeleton_m_pntr;
+    uint64_t m_ragdollToAnimationSkeletonMapper_m_pntr;
+    uint64_t m_animationToRagdollSkeletonMapper_m_pntr;
+    uint64_t m_animationBindingSet_m_pntr;
+    uint64_t m_data_m_pntr;
+    uint64_t m_unscaledAnimationSkeleton_m_pntr;
     hkRefPtr<hkaMirroredSkeleton> m_mirroredSkeleton;
 };
 
@@ -290,7 +290,7 @@ class __declspec(novtable) hkReferencedObject : public hkBaseObject {
 public:
     virtual ~hkReferencedObject() {}
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject() const;   // 18
     void addReference() const {
         if (m_memSizeAndFlags != 0) {
@@ -323,15 +323,15 @@ public:
     void setCharacterPropertyIdMap(hkbSymbolIdMap* characterPropertyIdMap);
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_retargetingSkeletonMappers_m_data;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_animationSkeleton_m_pntr;
+    uint64_t m_ragdollToAnimationSkeletonMapper_m_pntr;
+    uint64_t m_animationToRagdollSkeletonMapper_m_pntr;
+    uint64_t m_animationBindingSet_m_pntr;
+    uint64_t m_data_m_pntr;
+    uint64_t m_unscaledAnimationSkeleton_m_pntr;
+    uint64_t m_mirroredSkeleton_m_pntr;
     hkRefPtr<hkbSymbolIdMap> m_characterPropertyIdMap;   // 58
 };
 
@@ -765,7 +765,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkaSkeletonMapper_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -824,7 +824,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkaSkeletonMapper_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -900,7 +900,7 @@ class hkReferencedObject
 public:
     virtual ~hkReferencedObject();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject() const;
 
     void removeReference() const

@@ -157,13 +157,13 @@ public:
     virtual ~NiPSysMeshUpdateModifier();
 
     void* unk08;
-    void* unk10;
+    void* m_kName_pData;
     void* unk18;
-    void* unk20;
+    void* m_pkTarget;
     void* unk28;
     void* unk30;
     NiAVObjectMesh** meshes;  // 38 (array storage)
-    uint16_t unk40;
+    uint16_t m_kMeshes_m_usMaxSize;
     uint16_t meshCount;       // 42
 };
 
@@ -422,13 +422,13 @@ public:
     virtual ~NiPSysMeshUpdateModifier();
 
     void* unk08;
-    void* unk10;
+    void* m_kName_pData;
     void* unk18;
-    void* unk20;
+    void* m_pkTarget;
     void* unk28;
     void* unk30;
     NiAVObjectMesh** meshes;  // 38 (array storage)
-    uint16_t unk40;
+    uint16_t m_kMeshes_m_usMaxSize;
     uint16_t meshCount;       // 42
 };
 
@@ -546,10 +546,10 @@ void NiMeshPSysData_FillPool(MeshParticleData* data, uint32_t index, NiAVObjectM
 void PostLinkObject(NiPSysMeshUpdateModifier* modifier, NiStream& stream)
 {
     NiObject_PostLinkObject(modifier, stream);
-    MeshParticleData* data = ((MeshParticleSystem*)modifier->unk20)->data;
+    MeshParticleData* data = ((MeshParticleSystem*)modifier->m_pkTarget)->data;
     if (data->usesMeshes) {
         for (uint32_t i = 0; i < data->particleCount; ++i) {
-            if (i < modifier->unk40 && modifier->meshes[i]) {
+            if (i < modifier->m_kMeshes_m_usMaxSize && modifier->meshes[i]) {
                 NiMeshPSysData_FillPool(data, i, modifier->meshes[i]);
             }
         }

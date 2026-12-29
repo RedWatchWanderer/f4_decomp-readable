@@ -481,7 +481,7 @@ private:
     uint64_t unk00;
     BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> RaceToSubGraphDataIndexMap;
     RaceSubGraphData* pRaceSubGraphData;
-    uint32_t unk40;
+    uint32_t RaceSubGraphDataA_iAllocSize;
     uint32_t unk44;
     uint32_t uiRaceSubGraphDataCount;
     uint32_t unk4C;
@@ -810,7 +810,7 @@ private:
     uint64_t unk00;
     BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> RaceToSubGraphDataIndexMap;
     RaceSubGraphData* pRaceSubGraphData;
-    uint32_t unk40;
+    uint32_t RaceSubGraphDataA_iAllocSize;
     uint32_t unk44;
     uint32_t uiRaceSubGraphDataCount;
     uint32_t unk4C;

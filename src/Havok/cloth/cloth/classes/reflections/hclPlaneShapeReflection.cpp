@@ -67,9 +67,9 @@ class hclPlaneShape {
 public:
     virtual void update() {}
     uint64_t field8;
-    uint32_t field10;
+    uint32_t m_type_m_storage;
 
-    hclPlaneShape() : field10(1) {}
+    hclPlaneShape() : m_type_m_storage(1) {}
 };
 
 void* hclPlaneShape_ctor_hkFinishLoadedObjectFlag(void* p) {

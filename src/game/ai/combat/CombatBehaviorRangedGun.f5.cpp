@@ -360,10 +360,10 @@ public:
   enum DIRECTION { PositiveSide = 2, NegativeSide = 3 };
   static float CalculateSpeed(Actor *, SPEED, DIRECTION);
   virtual unsigned GetClassType() const;
-  virtual void Unknown03();
-  virtual void Unknown04();
+  virtual void SaveGame();
+  virtual void LoadGame();
   virtual void Update();
-  virtual void Unknown06();
+  virtual void Queue();
   virtual void Start();
   unsigned state, status;
   bool Active() const { return status >= 1 && status <= 4; }

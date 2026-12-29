@@ -18,10 +18,10 @@ struct NavMeshSearchHide
     void* vtable;
     uint8_t unk08[0x1b0 - 0x08];
     void* unk1b0;
-    void* unk1b8;
+    void* rCurrentHideRequest;
     uint8_t unk1c0[0x1e0 - 0x1c0];
-    void* unk1e0;
-    void* unk1e8;
+    void* rBadNodes;
+    void* rHighLevelSolution;
 };
 
 extern char NavMeshSearchHide_vftable;
@@ -30,9 +30,9 @@ NavMeshSearchHide* NavMeshSearchHide_ctor(NavMeshSearchHide* self, void* arReque
 {
     BSNavmeshSearch_ctor(self);
     self->vtable = &NavMeshSearchHide_vftable;
-    self->unk1b8 = arRequest;
-    self->unk1e0 = arBadNodeArray;
-    self->unk1e8 = arHighLevelSolution;
+    self->rCurrentHideRequest = arRequest;
+    self->rBadNodes = arBadNodeArray;
+    self->rHighLevelSolution = arHighLevelSolution;
     return self;
 }
 }   // namespace ns_NavMeshSearchHide_ctor

@@ -279,13 +279,13 @@ struct TESEscortPackageData
 {
     void* unk00;
     void* extra;
-    uint32_t unk10;
+    uint32_t iFollowPackRadius;
     uint32_t unk14;
 };
 
 void TESEscortPackageData_LoadGame(TESEscortPackageData* data, BGSLoadGameBuffer* buffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &data->unk10, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &data->iFollowPackRadius, 4, 4);
 
     uint8_t hasExtra = 0;
     BGSLoadGameBuffer_LoadDataEndian(buffer, &hasExtra, 1, 1);

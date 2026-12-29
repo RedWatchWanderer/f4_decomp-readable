@@ -67,17 +67,17 @@ enum LIMB_ENUM : int
 // src: PDB 1.10.155
 struct __declspec(align(16)) DamageImpactData
 {
-    unsigned int unk_0000;
-    unsigned int unk_0004;
-    unsigned int unk_0008;
+    unsigned int kLocation_x;
+    unsigned int kLocation_y;
+    unsigned int kLocation_z;
     unsigned int unk_000c;
-    unsigned int unk_0010;
-    unsigned int unk_0014;
-    unsigned int unk_0018;
+    unsigned int kNormal_x;
+    unsigned int kNormal_y;
+    unsigned int kNormal_z;
     unsigned int unk_001c;
-    unsigned int unk_0020;
-    unsigned int unk_0024;
-    unsigned int unk_0028;
+    unsigned int kVelocity_x;
+    unsigned int kVelocity_y;
+    unsigned int kVelocity_z;
     unsigned int unk_002c;
     unsigned int unk_0030;
     unsigned int unk_0034;
@@ -166,8 +166,8 @@ class VATSCommand : public BSIntrusiveRefCounted
 public:
     virtual ~VATSCommand();
 
-    unsigned int unk_000c, unk_0010, unk_0014, unk_0018;
-    unsigned int unk_001c, unk_0020, unk_0024, unk_0028;
+    unsigned int unk_000c, kNormal_x, kNormal_y, unk_0018;
+    unsigned int unk_001c, kVelocity_x, kVelocity_y, unk_0028;
     unsigned int unk_002c, unk_0030, unk_0034, unk_0038;
     unsigned int unk_003c, unk_0040, unk_0044, unk_0048;
     unsigned int unk_004c, unk_0050, unk_0054, unk_0058;
@@ -209,8 +209,8 @@ class TESObjectWEAP : public TESForm
 public:
     struct InstanceData : TBO_InstanceData
     {
-        unsigned int unk_0010, unk_0014, unk_0018, unk_001c;
-        unsigned int unk_0020, unk_0024, unk_0028, unk_002c;
+        unsigned int kNormal_x, kNormal_y, unk_0018, unk_001c;
+        unsigned int kVelocity_x, kVelocity_y, unk_0028, unk_002c;
         unsigned int unk_0030, unk_0034, unk_0038, unk_003c;
         unsigned int unk_0040, unk_0044, unk_0048, unk_004c;
         unsigned int unk_0050, unk_0054, unk_0058, unk_005c;
@@ -250,7 +250,7 @@ public:
     virtual TBO_InstanceData* CreateInstanceData(const TBO_InstanceData* apInstanceData);   // 0x2b0, src: reasoned
     virtual TBO_InstanceData* GetInstanceData() const;                                     // 0x2b8, src: reasoned
 
-    unsigned __int64 unk_0020, unk_0028, unk_0030, unk_0038;
+    unsigned __int64 kVelocity_x, unk_0028, unk_0030, unk_0038;
     unsigned __int64 unk_0040, unk_0048, unk_0050, unk_0058;
     unsigned __int64 unk_0060, unk_0068, unk_0070, unk_0078;
     unsigned __int64 unk_0080, unk_0088, unk_0090, unk_0098;
@@ -685,21 +685,21 @@ public:
     uint64_t unk50;   // 0x50
     uint64_t unk58;   // 0x58
     uint64_t unk60;   // 0x60
-    uint64_t unk68;   // 0x68
+    uint64_t pSinksA_pBuffer;   // 0x68
     uint64_t unk70;   // 0x70
     uint64_t unk78;   // 0x78
-    uint64_t unk80;   // 0x80
+    uint64_t pPendingRegistersA_pBuffer;   // 0x80
     uint64_t unk88;   // 0x88
     uint64_t unk90;   // 0x90
-    uint64_t unk98;   // 0x98
+    uint64_t pPendingUnregistersA_pBuffer;   // 0x98
     uint64_t unka0;   // 0xa0
     uint64_t unka8;   // 0xa8
     uint64_t unkb0;   // 0xb0
-    uint64_t unkb8;   // 0xb8
+    uint64_t pParentCell;   // 0xb8
     OBJ_REFR data;   // 0xc0
-    uint64_t unkf0;   // 0xf0
-    uint64_t unkf8;   // 0xf8
-    uint64_t unk100;   // 0x100
+    uint64_t pLoadedData;   // 0xf0
+    uint64_t pInventoryList;   // 0xf8
+    uint64_t spExtraList_pPtr;   // 0x100
     uint64_t unk108;   // 0x108
     bool IsPlayer() const { return this == pPlayerRefr; }
 private:
@@ -807,7 +807,7 @@ public:
     BGSBodyPartDefs::LIMB_ENUM GetDamageLocation(NiNode *pNode);
     float DifficultyLevelAdjustHealthModifier(float fValue);
     uint64_t unk110;   // 0x110
-    uint64_t unk118;   // 0x118
+    uint64_t pPostUpdateDispelList;   // 0x118
     uint64_t unk120;   // 0x120
     uint64_t unk128;   // 0x128
     uint64_t unk130;   // 0x130
@@ -819,10 +819,10 @@ public:
     uint64_t unk160;   // 0x160
     uint64_t unk168;   // 0x168
     uint64_t unk170;   // 0x170
-    uint64_t unk178;   // 0x178
+    uint64_t pSinksA_pBuffer;   // 0x178
     uint64_t unk180;   // 0x180
     uint64_t unk188;   // 0x188
-    uint64_t unk190;   // 0x190
+    uint64_t pPendingRegistersA_pBuffer;   // 0x190
     uint64_t unk198;   // 0x198
     uint64_t unk1a0;   // 0x1a0
     uint64_t unk1a8;   // 0x1a8
@@ -836,7 +836,7 @@ public:
     uint64_t unk1e8;   // 0x1e8
     uint64_t unk1f0;   // 0x1f0
     uint64_t unk1f8;   // 0x1f8
-    uint64_t unk200;   // 0x200
+    uint64_t pPendingUnregistersA_pBuffer;   // 0x200
     uint64_t unk208;   // 0x208
     uint64_t unk210;   // 0x210
     uint64_t unk218;   // 0x218
@@ -866,23 +866,23 @@ public:
     uint64_t unk2d8;   // 0x2d8
     uint64_t unk2e0;   // 0x2e0
     uint64_t unk2e8;   // 0x2e8
-    uint64_t unk2f0;   // 0x2f0
-    uint64_t unk2f8;   // 0x2f8
+    uint64_t pEditorLocForm;   // 0x2f0
+    uint64_t pEditorLocation;   // 0x2f8
     AIProcess *pCurrentProcess;   // 0x300
-    uint64_t unk308;   // 0x308
-    uint64_t unk310;   // 0x310
-    uint64_t unk318;   // 0x318
-    uint64_t unk320;   // 0x320
-    uint64_t unk328;   // 0x328
-    uint64_t unk330;   // 0x330
-    uint64_t unk338;   // 0x338
+    uint64_t pActorMover;   // 0x308
+    uint64_t pSpeakingAnimArchType;   // 0x310
+    uint64_t spMovementController_pPtr;   // 0x318
+    uint64_t pInitialPackage;   // 0x320
+    uint64_t pCombatController;   // 0x328
+    uint64_t pVendorFaction;   // 0x330
+    uint64_t AVStorage_BaseValuesA_pBuffer;   // 0x338
     uint64_t unk340;   // 0x340
     uint64_t unk348;   // 0x348
-    uint64_t unk350;   // 0x350
+    uint64_t AVStorage_ModifiersA_pBuffer;   // 0x350
     uint64_t unk358;   // 0x358
     uint64_t unk360;   // 0x360
     uint64_t unk368;   // 0x368
-    uint64_t unk370;   // 0x370
+    uint64_t pExclusiveBranch;   // 0x370
     uint64_t unk378;   // 0x378
     uint64_t unk380;   // 0x380
     uint64_t unk388;   // 0x388
@@ -901,11 +901,11 @@ public:
     uint64_t unk3f0;   // 0x3f0
     uint64_t unk3f8;   // 0x3f8
     uint64_t unk400;   // 0x400
-    uint64_t unk408;   // 0x408
-    uint64_t unk410;   // 0x410
-    uint64_t unk418;   // 0x418
-    uint64_t unk420;   // 0x420
-    uint64_t unk428;   // 0x428
+    uint64_t pCastPowerItems;   // 0x408
+    uint64_t pSelectedPower;   // 0x410
+    uint64_t pRace;   // 0x418
+    uint64_t pPerks;   // 0x420
+    uint64_t spBiped_pPtr;   // 0x428
     uint64_t unk430;   // 0x430
     uint64_t unk438;   // 0x438
     uint64_t unk440;   // 0x440
@@ -925,13 +925,13 @@ class NiAVObject
 public:
     virtual ~NiAVObject();
     virtual void DeleteThis();
-    virtual void unknown010();
+    virtual void GetRTTI();
     virtual NiNode *IsNode();
     virtual const NiNode *IsNode() const;
     uint64_t unk08;   // 0x8
-    uint64_t unk10;   // 0x10
-    uint64_t unk18;   // 0x18
-    uint64_t unk20;   // 0x20
+    uint64_t m_kName_pData;   // 0x10
+    uint64_t m_spControllers_m_pObject;   // 0x18
+    uint64_t pExtra;   // 0x20
     NiNode *m_pkParent;   // 0x28
     NiTransform m_kLocal;   // 0x30
     NiTransform m_kWorld;   // 0x70
@@ -949,9 +949,9 @@ public:
     uint64_t unke8;   // 0xe8
     uint64_t unkf0;   // 0xf0
     uint64_t unkf8;   // 0xf8
-    uint64_t unk100;   // 0x100
-    uint64_t unk108;   // 0x108
-    uint64_t unk110;   // 0x110
+    uint64_t m_spCollisionObject_m_pObject;   // 0x100
+    uint64_t m_uFlags_Flags;   // 0x108
+    uint64_t uiUserData;   // 0x110
     uint64_t unk118;   // 0x118
 };
 
@@ -959,7 +959,7 @@ class NiNode : public NiAVObject
 {
 public:
     uint64_t unk120;   // 0x120
-    uint64_t unk128;   // 0x128
+    uint64_t m_kChildren_m_pBase;   // 0x128
     uint64_t unk130;   // 0x130
     uint64_t unk138;   // 0x138
 };
@@ -967,9 +967,9 @@ public:
 class bhkNPCollisionObject : public NiRefObject
 {
 public:
-    uint64_t unk10;   // 0x10
+    uint64_t m_pkSceneObject;   // 0x10
     uint64_t unk18;   // 0x18
-    uint64_t unk20;   // 0x20
+    uint64_t spSystem_m_pObject;   // 0x20
     uint64_t unk28;   // 0x28
 };
 
@@ -1019,21 +1019,21 @@ class BGSBodyPart
 public:
     struct PART_DATA
     {
-        uint64_t unk00;   // 0x0
-        uint64_t unk08;   // 0x8
-        uint64_t unk10;   // 0x10
-        uint64_t unk18;   // 0x18
-        uint64_t unk20;   // 0x20
-        uint64_t unk28;   // 0x28
-        uint64_t unk30;   // 0x30
-        uint64_t unk38;   // 0x38
-        uint64_t unk40;   // 0x40
-        uint64_t unk48;   // 0x48
+        uint64_t NodeName_pData;   // 0x0
+        uint64_t TargetName_pData;   // 0x8
+        uint64_t HitReactionVariablePrefix_pData;   // 0x10
+        uint64_t RuntimeHitReactionData_ChainStart_pData;   // 0x18
+        uint64_t RuntimeHitReactionData_ChainEnd_pData;   // 0x20
+        uint64_t RuntimeHitReactionData_VariableX_pData;   // 0x28
+        uint64_t RuntimeHitReactionData_VariableY_pData;   // 0x30
+        uint64_t RuntimeHitReactionData_VariableZ_pData;   // 0x38
+        uint64_t PartName_StringData_pData;   // 0x40
+        uint64_t GoreObjectName_pData;   // 0x48
         uint64_t unk50;   // 0x50
-        uint64_t unk58;   // 0x58
-        uint64_t unk60;   // 0x60
-        uint64_t unk68;   // 0x68
-        uint64_t unk70;   // 0x70
+        uint64_t ExplosionSpecialDebris_cModel_pData;   // 0x58
+        uint64_t ExplosionSpecialDebris_pTexturesA;   // 0x60
+        uint64_t ExplosionSpecialDebris_pMaterialsA;   // 0x68
+        uint64_t ExplosionSpecialDebris_pAddonsA;   // 0x70
         uint64_t unk78;   // 0x78
         uint64_t unk80;   // 0x80
         uint64_t unk88;   // 0x88
@@ -1062,11 +1062,11 @@ public:
     uint64_t unk70;   // 0x70
     uint64_t unk78;   // 0x78
     PART_DATA Data;   // 0x80
-    uint64_t unk128;   // 0x128
-    uint64_t unk130;   // 0x130
-    uint64_t unk138;   // 0x138
-    uint64_t unk140;   // 0x140
-    uint64_t unk148;   // 0x148
+    uint64_t pDismemberBlood;   // 0x128
+    uint64_t pBloodImpactMaterial;   // 0x130
+    uint64_t pOnCrippleBloodImpactMaterial;   // 0x138
+    uint64_t pMeatCapTextureSet;   // 0x140
+    uint64_t pMeatCollarTextureSet;   // 0x148
     BGSBodyPartDefs::LIMB_ENUM GetPartType() const { return static_cast<BGSBodyPartDefs::LIMB_ENUM>(Data.cType); }
 };
 
@@ -1098,9 +1098,9 @@ bool ActionPoints_IsMeleeAttackAction(ActionPoints::Action eAction); // ActionPo
 class VATSCommand
 {
 public:
-    uint32_t unk00;   // 0x0
+    uint32_t uiRefCount;   // 0x0
     ActionPoints::Action eAction;   // 0x4
-    uint32_t unk08;   // 0x8
+    uint32_t hTarget_iBits;   // 0x8
     BGSBodyPartDefs::LIMB_ENUM eLimb;   // 0xc
 };
 
@@ -1174,7 +1174,7 @@ public:
     };
     ImpactData *GetImpactData(TESObjectREFR *pTarget);
     static NiAVObject *PickSceneGraph(NiAVObject *pObject, const NiPoint3 &origin, const NiPoint3 &direction, float &fPickLength, bool abThirdPerson);
-    uint64_t unk110;   // 0x110
+    uint64_t ImpactsA_pBuffer;   // 0x110
     uint64_t unk118;   // 0x118
     uint64_t unk120;   // 0x120
     uint64_t unk128;   // 0x128
@@ -1186,38 +1186,38 @@ public:
     uint64_t unk158;   // 0x158
     uint64_t unk160;   // 0x160
     uint64_t unk168;   // 0x168
-    uint64_t unk170;   // 0x170
-    uint64_t unk178;   // 0x178
+    uint64_t spCollisionObject_m_pObject;   // 0x170
+    uint64_t spDroppedRefr_m_pObject;   // 0x178
     NiPoint3 MovementDirection;   // 0x180
-    uint32_t unk18c;   // 0x18c
+    uint32_t Velocity_x;   // 0x18c
     uint64_t unk190;   // 0x190
-    uint64_t unk198;   // 0x198
-    uint64_t unk1a0;   // 0x1a0
+    uint64_t spLight_m_pObject;   // 0x198
+    uint64_t spActorCause_m_pObject;   // 0x1a0
     uint64_t unk1a8;   // 0x1a8
     uint64_t unk1b0;   // 0x1b0
     uint64_t unk1b8;   // 0x1b8
-    uint64_t unk1c0;   // 0x1c0
-    uint64_t unk1c8;   // 0x1c8
+    uint64_t pExplosion;   // 0x1c0
+    uint64_t pSpell;   // 0x1c8
     uint64_t unk1d0;   // 0x1d0
-    uint64_t unk1d8;   // 0x1d8
-    uint64_t unk1e0;   // 0x1e0
-    uint64_t unk1e8;   // 0x1e8
-    uint64_t unk1f0;   // 0x1f0
-    uint64_t unk1f8;   // 0x1f8
+    uint64_t pAVEffect;   // 0x1d8
+    uint64_t spProjectileDBFiles_m_pObject;   // 0x1e0
+    uint64_t hMuzzleFlashDBHandle_pEntry;   // 0x1e8
+    uint64_t spMuzzleFlashArt_m_pObject;   // 0x1f0
+    uint64_t pParticles;   // 0x1f8
     BGSBodyPartDefs::LIMB_ENUM eTargetLimb;   // 0x200
     uint32_t unk204;   // 0x204
-    uint64_t unk208;   // 0x208
-    uint64_t unk210;   // 0x210
+    uint64_t spTargetLimbObj_m_pObject;   // 0x208
+    uint64_t pClonePoolKey;   // 0x210
     uint64_t unk218;   // 0x218
     uint64_t unk220;   // 0x220
     uint64_t unk228;   // 0x228
     uint64_t unk230;   // 0x230
-    uint64_t unk238;   // 0x238
-    uint64_t unk240;   // 0x240
-    uint64_t unk248;   // 0x248
+    uint64_t WeaponSource_pObject;   // 0x238
+    uint64_t WeaponSource_spInstanceData_pPtr;   // 0x240
+    uint64_t pAmmoSource;   // 0x248
     uint64_t unk250;   // 0x250
     uint64_t unk258;   // 0x258
-    uint64_t unk260;   // 0x260
+    uint64_t uiFlags;   // 0x260
     uint64_t unk268;   // 0x268
 };
 

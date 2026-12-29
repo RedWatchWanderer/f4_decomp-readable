@@ -780,137 +780,137 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 class MagicItem {
 public:
     virtual void Unk000();
-    virtual void Unk001();
-    virtual void Unk002();
-    virtual void Unk003();
-    virtual void Unk004();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk005();
     virtual void Unk006();
-    virtual void Unk007();
-    virtual void Unk008();
-    virtual void Unk009();
-    virtual void Unk00A();
-    virtual void Unk00B();
-    virtual void Unk00C();
-    virtual void Unk00D();
-    virtual void Unk00E();
-    virtual void Unk00F();
-    virtual void Unk010();
-    virtual void Unk011();
-    virtual void Unk012();
-    virtual void Unk013();
-    virtual void Unk014();
-    virtual void Unk015();
-    virtual void Unk016();
-    virtual void Unk017();
-    virtual void Unk018();
-    virtual void Unk019();
-    virtual void Unk01A();
-    virtual void Unk01B();
-    virtual void Unk01C();
-    virtual void Unk01D();
-    virtual void Unk01E();
-    virtual void Unk01F();
-    virtual void Unk020();
-    virtual void Unk021();
-    virtual void Unk022();
-    virtual void Unk023();
-    virtual void Unk024();
-    virtual void Unk025();
-    virtual void Unk026();
-    virtual void Unk027();
-    virtual void Unk028();
-    virtual void Unk029();
-    virtual void Unk02A();
-    virtual void Unk02B();
-    virtual void Unk02C();
-    virtual void Unk02D();
-    virtual void Unk02E();
-    virtual void Unk02F();
-    virtual void Unk030();
-    virtual void Unk031();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Unk032();
     virtual void Unk033();
-    virtual void Unk034();
-    virtual void Unk035();
-    virtual void Unk036();
-    virtual void Unk037();
-    virtual void Unk038();
-    virtual void Unk039();
-    virtual void Unk03A();
-    virtual void Unk03B();
-    virtual void Unk03C();
-    virtual void Unk03D();
-    virtual void Unk03E();
-    virtual void Unk03F();
-    virtual void Unk040();
-    virtual void Unk041();
-    virtual void Unk042();
-    virtual void Unk043();
-    virtual void Unk044();
-    virtual void Unk045();
-    virtual void Unk046();
-    virtual void Unk047();
-    virtual void Unk048();
-    virtual void Unk049();
-    virtual void Unk04A();
-    virtual void Unk04B();
-    virtual void Unk04C();
-    virtual void Unk04D();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void IsBoundAnimObject();
+    virtual void GetWaterType();
+    virtual void IsAutoCalc();
+    virtual void SetAutoCalc();
     virtual void Unk04E();
-    virtual void Unk04F();
-    virtual void Unk050();
-    virtual void Unk051();
+    virtual void UnClone3D();
+    virtual void IsMarker();
+    virtual void IsOcclusionMarker();
     virtual void Unk052();
-    virtual void Unk053();
-    virtual void Unk054();
-    virtual void Unk055();
-    virtual void Unk056();
-    virtual void Unk057();
-    virtual void Unk058();
-    virtual void Unk059();
-    virtual void Unk05A();
-    virtual void Unk05B();
-    virtual void Unk05C();
-    virtual void Unk05D();
+    virtual void IncRef();
+    virtual void DecRef();
+    virtual void LoadGraphics();
+    virtual void CreateInstanceData();
+    virtual void GetBaseInstanceData();
+    virtual void GetAttachedMarkersVisible();
+    virtual void SetAttachedMarkersVisible();
+    virtual void QSupportsCountPerInstance();
+    virtual void SetObjectVoiceType();
+    virtual void GetObjectVoiceType();
+    virtual void GetSoundForTag();
     virtual void Unk05E();
     virtual void Unk05F();
-    virtual void Unk060();
-    virtual void Unk061();
-    virtual void Unk062();
-    virtual void Unk063();
-    virtual void Unk064();
-    virtual void Unk065();
-    virtual void Unk066();
-    virtual void Unk067();
-    virtual void Unk068();
+    virtual void GetActivateText();
+    virtual void CalculateDoFavor();
+    virtual void HandleRemoveItemFromContainer();
+    virtual void OnRemove3D();
+    virtual void OnCheckModels();
+    virtual void OnCopyReference();
+    virtual void OnFinishScale();
+    virtual void GetSpellType();
+    virtual void SetCastingType();
     virtual int GetCastingType() const;  // 348
 };
 
 class MagicCaster {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
+    virtual void Update();
+    virtual void CastSpellImmediate();
+    virtual void FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual void StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl();
+    virtual void SpellCast();
+    virtual void CheckCast();
+    virtual void GetCasterStatsObject();
+    virtual void GetCasterAsActor();
+    virtual void GetCasterObjectReference();
+    virtual void GetMagicNode();
+    virtual void ClearMagicNode();
+    virtual void SetCurrentSpellImpl();
+    virtual void SelectSpellImpl();
+    virtual void DeselectSpellImpl();
+    virtual void SetSkipCheckCast();
+    virtual void SetCastingTimerForCharge();
     virtual int GetCastingSource() const;  // B0
 
     bool CastSpell(MagicItem* spell, TESObjectREFR* target, bool loadCast);
@@ -922,15 +922,15 @@ public:
 class CombatMagicCaster {
 public:
     virtual ~CombatMagicCaster();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetCategory();
+    virtual void CheckStartCast();
+    virtual void CheckStopCast();
+    virtual void CalcCastMagicChance();
+    virtual void CalcMagicHoldTime();
     virtual CombatHandlePtrProxy<Actor> GetTarget(const CombatController* controller) const;  // 50
     virtual void NotifyStartCast(const CombatController* controller);                        // 58
 
@@ -1305,7 +1305,7 @@ class Actor : public TESObjectREFR
 {
 public:
     uint64_t unk110;                    // 110
-    uint64_t unk118;                    // 118
+    uint64_t pPostUpdateDispelList;                    // 118
     uint64_t unk120;                    // 120
     uint64_t unk128;                    // 128
     uint64_t unk130;                    // 130
@@ -1317,7 +1317,7 @@ public:
     uint64_t unk160;                    // 160
     uint64_t unk168;                    // 168
     uint64_t unk170;                    // 170
-    uint64_t unk178;                    // 178
+    uint64_t pSinksA_pBuffer;                    // 178
     uint64_t unk180;                    // 180
     uint64_t unk188;                    // 188
     uint64_t unk190;                    // 190
@@ -1334,7 +1334,7 @@ public:
     uint64_t unk1e8;                    // 1e8
     uint64_t unk1f0;                    // 1f0
     uint64_t unk1f8;                    // 1f8
-    uint64_t unk200;                    // 200
+    uint64_t pPendingUnregistersA_pBuffer;                    // 200
     uint64_t unk208;                    // 208
     uint64_t unk210;                    // 210
     uint64_t unk218;                    // 218
@@ -1342,7 +1342,7 @@ public:
     uint64_t unk228;                    // 228
     uint64_t unk230;                    // 230
     uint64_t unk238;                    // 238
-    uint64_t unk240;                    // 240
+    uint64_t pPendingRegistersA_pBuffer;                    // 240
     uint64_t unk248;                    // 248
     uint64_t unk250;                    // 250
     uint64_t unk258;                    // 258
@@ -1364,23 +1364,23 @@ public:
     uint64_t unk2d8;                    // 2d8
     uint64_t unk2e0;                    // 2e0
     uint64_t unk2e8;                    // 2e8
-    uint64_t unk2f0;                    // 2f0
-    uint64_t unk2f8;                    // 2f8
-    uint64_t unk300;                    // 300
-    uint64_t unk308;                    // 308
-    uint64_t unk310;                    // 310
-    uint64_t unk318;                    // 318
-    uint64_t unk320;                    // 320
-    uint64_t unk328;                    // 328
-    uint64_t unk330;                    // 330
-    uint64_t unk338;                    // 338
+    uint64_t pEditorLocForm;                    // 2f0
+    uint64_t pEditorLocation;                    // 2f8
+    uint64_t pCurrentProcess;                    // 300
+    uint64_t pActorMover;                    // 308
+    uint64_t pSpeakingAnimArchType;                    // 310
+    uint64_t spMovementController_pPtr;                    // 318
+    uint64_t pInitialPackage;                    // 320
+    uint64_t pCombatController;                    // 328
+    uint64_t pVendorFaction;                    // 330
+    uint64_t AVStorage_BaseValuesA_pBuffer;                    // 338
     uint64_t unk340;                    // 340
     uint64_t unk348;                    // 348
-    uint64_t unk350;                    // 350
+    uint64_t AVStorage_ModifiersA_pBuffer;                    // 350
     uint64_t unk358;                    // 358
     uint64_t unk360;                    // 360
     uint64_t unk368;                    // 368
-    uint64_t unk370;                    // 370
+    uint64_t pExclusiveBranch;                    // 370
     uint64_t unk378;                    // 378
     uint64_t unk380;                    // 380
     uint64_t unk388;                    // 388
@@ -1464,50 +1464,50 @@ public:
     uint64_t unk0;                      // 0
     uint64_t unk8;                      // 8
     uint64_t unk10;                     // 10
-    uint64_t unk18;                     // 18
+    uint64_t Map_pTerminator;                     // 18
     uint64_t unk20;                     // 20
-    uint64_t unk28;                     // 28
+    uint64_t Map_pTable;                     // 28
     uint64_t unk30;                     // 30
     uint64_t unk38;                     // 38
-    uint64_t unk40;                     // 40
-    uint64_t unk48;                     // 48
-    uint64_t unk50;                     // 50
-    uint64_t unk58;                     // 58
-    uint64_t unk60;                     // 60
+    uint64_t pCombatGroup;                     // 40
+    uint64_t pCombatState;                     // 48
+    uint64_t pCombatInventory;                     // 50
+    uint64_t pCombatBlackboard;                     // 58
+    uint64_t pBehaviorController;                     // 60
     BSPointerHandle<Actor> hAttacker;   // 68
-    uint32_t unk6c;                     // 6c
+    uint32_t hTarget_iBits;                     // 6c
     uint64_t unk70;                     // 70
     uint64_t unk78;                     // 78
-    uint64_t unk80;                     // 80
+    uint64_t pCurrentCombatStyle;                     // 80
     uint64_t unk88;                     // 88
     uint64_t unk90;                     // 90
-    uint64_t unk98;                     // 98
+    uint64_t AimControllerArray_pBuffer;                     // 98
     uint64_t unka0;                     // a0
     uint64_t unka8;                     // a8
-    uint64_t unkb0;                     // b0
-    uint64_t unkb8;                     // b8
-    uint64_t unkc0;                     // c0
+    uint64_t pActiveAimController;                     // b0
+    uint64_t pCurrentAimController;                     // b8
+    uint64_t ViewControllerArray_pBuffer;                     // c0
     uint64_t unkc8;                     // c8
     uint64_t unkd0;                     // d0
-    uint64_t unkd8;                     // d8
-    uint64_t unke0;                     // e0
+    uint64_t pActiveViewController;                     // d8
+    uint64_t CombatAreaArray_pBuffer;                     // e0
     uint64_t unke8;                     // e8
     uint64_t unkf0;                     // f0
-    uint64_t unkf8;                     // f8
-    uint64_t unk100;                    // 100
+    uint64_t pActiveCombatArea;                     // f8
+    uint64_t TargetSelectorArray_pBuffer;                    // 100
     uint64_t unk108;                    // 108
     uint64_t unk110;                    // 110
-    uint64_t unk118;                    // 118
-    uint64_t unk120;                    // 120
-    uint64_t unk128;                    // 128
+    uint64_t spDefaultTargetSelector_m_pObject;                    // 118
+    uint64_t pActiveTargetSelector;                    // 120
+    uint64_t CombatObjectArray_pBuffer;                    // 128
     uint64_t unk130;                    // 130
     uint64_t unk138;                    // 138
     uint64_t unk140;                    // 140
     uint64_t unk148;                    // 148
     uint64_t unk150;                    // 150
-    uint64_t unk158;                    // 158
+    uint64_t BehaviorTreeMap_pTerminator;                    // 158
     uint64_t unk160;                    // 160
-    uint64_t unk168;                    // 168
+    uint64_t BehaviorTreeMap_pTable;                    // 168
     uint64_t unk170;                    // 170
     Actor* pAttacker;                   // 178
 };
@@ -1520,16 +1520,16 @@ public:
     uint64_t unk0;                      // 0
     uint64_t unk8;                      // 8
     uint64_t unk10;                     // 10
-    uint64_t unk18;                     // 18
+    uint64_t ResourceMap_pTerminator;                     // 18
     uint64_t unk20;                     // 20
-    uint64_t unk28;                     // 28
-    uint64_t unk30;                     // 30
+    uint64_t ResourceMap_pTable;                     // 28
+    uint64_t ThreadArray_pBuffer;                     // 30
     uint64_t unk38;                     // 38
     uint64_t unk40;                     // 40
-    uint64_t unk48;                     // 48
+    uint64_t CurrentThreadStack_pBuffer;                     // 48
     uint64_t unk50;                     // 50
     uint64_t unk58;                     // 58
-    uint64_t unk60;                     // 60
+    uint64_t pDefaultThread;                     // 60
     CombatController* pCombatController;    // 68
 };
 
@@ -1538,7 +1538,7 @@ public:
 class CombatBehaviorThread
 {
 public:
-    uint64_t unk0;                      // 0
+    uint64_t Stack_pBuffer;                      // 0
     uint64_t unk8;                      // 8
     uint64_t unk10;                     // 10
     uint64_t unk18;                     // 18
@@ -1575,10 +1575,10 @@ public:
     uint64_t unk110;                    // 110
     uint64_t unk118;                    // 118
     uint64_t unk120;                    // 120
-    uint64_t unk128;                    // 128
+    uint64_t ContextPtr_pThread;                    // 128
     uint64_t unk130;                    // 130
-    uint64_t unk138;                    // 138
-    uint64_t unk140;                    // 140
+    uint64_t pCurrentNode;                    // 138
+    uint64_t pPreviousNode;                    // 140
     uint64_t unk148;                    // 148
     uint64_t unk150;                    // 150
     CombatBehaviorController* pController;  // 158
@@ -3610,8 +3610,8 @@ struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
 	BSFixedString m_name;         // 08
-	void* unk10;                  // 10
-	void* unk18;                  // 18
+	void* pParent;                  // 10
+	void* pChildArray;                  // 18
 	void* unk20;                  // 20
 };
 

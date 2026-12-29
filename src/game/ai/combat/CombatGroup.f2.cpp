@@ -623,23 +623,23 @@ public:
 
     int GetDetectionLevel() const
     {
-        if (detectionLevel > 0 && (unk14 > 0.0f || IsLost()))
+        if (detectionLevel > 0 && (fStealthPoints > 0.0f || IsLost()))
         {
             return 0;
         }
         return detectionLevel;
     }
 
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t hActor_iBits;
+    uint32_t fWeightedDPS;
+    uint32_t fCombatStrength;
     uint32_t flags;             // 0x0c
     int16_t detectionLevel;     // 0x10
     uint16_t pad12;
-    float unk14;                // 0x14
+    float fStealthPoints;                // 0x14
     uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30;
     uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50;
-    uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70;
+    uint64_t LastSeenLocation_pSpace; uint64_t unk60; uint64_t unk68; uint64_t unk70;
     uint64_t unk78; uint64_t unk80; uint64_t unk88; uint64_t unk90;
     uint64_t unk98; uint64_t unkA0; uint32_t unkA8;
     AITimeStamp lastDetectedTimeStamp; // 0xac

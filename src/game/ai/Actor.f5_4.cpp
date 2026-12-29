@@ -60,9 +60,9 @@ public:
     hknpCharacterState::hknpCharacterStateType getState() const;
 
     uint64_t unk000;
-    uint32_t unk008;
+    uint32_t m_memSizeAndRefCount;
     uint64_t unk010;
-    uint64_t unk018;
+    uint64_t m_stateManager;
     uint64_t unk020;
     uint64_t unk028;
     uint64_t unk030;
@@ -100,10 +100,10 @@ public:
     bool GetFlagBit(unsigned int uiBit) const { return ((uiFlags >> uiBit) & 1) != 0; }
 
     uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
@@ -119,7 +119,7 @@ public:
     uint64_t unk090;
     uint64_t unk098;
     NiPoint3 kWorldTranslate;   // 0xa0
-    uint32_t unk0ac;
+    uint32_t m_kWorld_m_fScale;
     uint64_t unk0b0;
     uint64_t unk0b8;
     uint64_t unk0c0;
@@ -130,7 +130,7 @@ public:
     uint64_t unk0e8;
     uint64_t unk0f0;
     uint64_t unk0f8;
-    uint64_t unk100;
+    uint64_t m_spCollisionObject_m_pObject;
     uint64_t uiFlags;   // 0x108
 };
 
@@ -147,9 +147,9 @@ public:
 // Q14: the per-reference loaded data, only the cached water height is used here
 struct LOADED_REF_DATA
 {
-    uint64_t unk000;
-    uint64_t unk008;
-    uint64_t unk010;
+    uint64_t HandleList_pHead;
+    uint64_t m_spData3D_m_pObject;
+    uint64_t pCurrentWaterType;
     float fRelevantWaterHeight;   // 0x18
 };
 
@@ -157,28 +157,28 @@ class TESRace
 {
 public:
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t SourceFiles_pArray;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
     uint64_t unk048;
-    uint64_t unk050;
+    uint64_t pSpellData;
     uint64_t unk058;
-    uint64_t unk060;
+    uint64_t pFormSkin;
     uint64_t unk068;
     uint64_t unk070;
     uint64_t unk078;
     uint64_t unk080;
-    uint64_t unk088;
+    uint64_t pKeywordsA;
     uint64_t unk090;
     uint64_t unk098;
-    uint64_t unk0a0;
+    uint64_t spAttackDataMap_m_pObject;
     uint64_t unk0a8;
-    uint64_t unk0b0;
+    uint64_t pProperties;
     uint64_t unk0b8;
     uint64_t unk0c0;
     uint64_t unk0c8;
@@ -204,7 +204,7 @@ public:
     uint64_t unk168;
     uint64_t unk170;
     uint64_t unk178;
-    uint64_t unk180;
+    uint64_t Data_fHeight;
     uint64_t unk188;
     uint64_t unk190;
     uint64_t unk198;
@@ -435,7 +435,7 @@ public:
     float GetRelevantWaterHeight() const;
 
     // Clang reserves the whole first 16-byte slot for the vfptr.
-    uint64_t unk008;
+    uint64_t SourceFiles_pArray;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
@@ -447,21 +447,21 @@ public:
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
-    uint64_t unk068;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk0a0;
     uint64_t unk0a8;
     uint64_t unk0b0;
     TESObjectCELL* pParentCell;   // 0xb8
     OBJ_REFR data;   // 0xc0
     LOADED_REF_DATA* pLoadedData;   // 0xf0
-    uint64_t unk0f8;
-    uint64_t unk100;
+    uint64_t pInventoryList;
+    uint64_t spExtraList_pPtr;
     uint64_t unk108;
 };
 
@@ -517,7 +517,7 @@ public:
     bool IsOnMovingObject(bool abCheckParent) const;
 
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
@@ -529,7 +529,7 @@ public:
     uint64_t unk160;
     uint64_t unk168;
     uint64_t unk170;
-    uint64_t unk178;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk180;
     uint64_t unk188;
     uint64_t unk190;
@@ -543,7 +543,7 @@ public:
     uint64_t unk1d0;
     uint64_t unk1d8;
     uint64_t unk1e0;
-    uint64_t unk1e8;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk1f0;
     uint64_t unk1f8;
     uint64_t unk200;
@@ -568,7 +568,7 @@ public:
     uint64_t unk298;
     uint64_t unk2a0;
     uint64_t unk2a8;
-    uint64_t unk2b0;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk2b8;
     uint64_t unk2c0;
     uint64_t unk2c8;
@@ -576,23 +576,23 @@ public:
     uint64_t unk2d8;
     uint64_t unk2e0;
     uint64_t unk2e8;
-    uint64_t unk2f0;
-    uint64_t unk2f8;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
     AIProcess* pCurrentProcess;   // 0x300
-    uint64_t unk308;
-    uint64_t unk310;
+    uint64_t pActorMover;
+    uint64_t pSpeakingAnimArchType;
     BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount> spMovementController;   // 0x318
-    uint64_t unk320;
-    uint64_t unk328;
-    uint64_t unk330;
-    uint64_t unk338;
+    uint64_t pInitialPackage;
+    uint64_t pCombatController;
+    uint64_t pVendorFaction;
+    uint64_t AVStorage_BaseValuesA_pBuffer;
     uint64_t unk340;
     uint64_t unk348;
-    uint64_t unk350;
+    uint64_t AVStorage_ModifiersA_pBuffer;
     uint64_t unk358;
     uint64_t unk360;
     uint64_t unk368;
-    uint64_t unk370;
+    uint64_t pExclusiveBranch;
     uint64_t unk378;
     uint64_t unk380;
     uint64_t unk388;
@@ -611,11 +611,11 @@ public:
     uint64_t unk3f0;
     uint64_t unk3f8;
     uint64_t unk400;
-    uint64_t unk408;
-    uint64_t unk410;
+    uint64_t pCastPowerItems;
+    uint64_t pSelectedPower;
     TESRace* pRace;   // 0x418
-    uint64_t unk420;
-    uint64_t unk428;
+    uint64_t pPerks;
+    uint64_t spBiped_pPtr;
     uint64_t unk430;
     uint64_t unk438;
     uint64_t unk440;
@@ -748,18 +748,18 @@ public:
     bool GetFlagBit(unsigned int uiBit) const { return ((uiFlags >> uiBit) & 1) != 0; }
 
     uint64_t unk008;
-    uint64_t unk010;
+    uint64_t m_pkSceneObject;
     uint64_t unk018;
-    uint64_t unk020;
+    uint64_t spSystem_m_pObject;
     uint64_t unk028;
     uint64_t unk030;
-    uint64_t unk038;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk040;
     uint64_t unk048;
-    uint64_t unk050;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk058;
     uint64_t unk060;
-    uint64_t unk068;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
     uint64_t unk080;
@@ -808,20 +808,20 @@ public:
     hkVector4f kSupportNormal;   // 0x1e0
     uint64_t unk1f0;
     uint64_t unk1f8;
-    uint64_t unk200;
+    uint64_t CollisionBound_m_kName_pData;
     uint64_t unk208;
     uint64_t unk210;
     uint64_t unk218;
     uint64_t unk220;
     uint64_t unk228;
-    uint64_t unk230;
+    uint64_t BumperCollisionBound_m_kName_pData;
     uint64_t unk238;
     uint64_t unk240;
     uint64_t unk248;
     NiPoint3 kVelocity;   // 0x250
-    uint32_t unk25c;
+    uint32_t RemainderDeltaWS_x;
     uint64_t unk260;
-    uint64_t unk268;
+    uint64_t pOrientationCtrl;
     uint64_t unk270;
     uint64_t unk278;
     uint64_t unk280;
@@ -832,12 +832,12 @@ public:
     unsigned int uiFlags;   // 0x300
     int iWantState;   // 0x304
     uint64_t unk308;
-    uint32_t unk310;
+    uint32_t fRotModTime;
     float fMaxSlope;   // 0x314
     uint64_t unk318;
     uint64_t unk320;
     uint64_t unk328;
-    uint32_t unk330;
+    uint32_t fGravity;
     float fRoll;   // 0x334
     float fPitch;   // 0x338
 };

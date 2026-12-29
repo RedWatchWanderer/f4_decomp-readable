@@ -282,15 +282,15 @@ struct MenuName
 struct ButtonEvent
 {
     void** vtable;
-    int32_t field08;
-    int32_t field0c;
-    int32_t field10;
-    uint64_t field18;
-    int32_t field20;
-    int32_t field24;
+    int32_t eDevice;
+    int32_t _DeviceID;
+    int32_t eEventType;
+    uint64_t pNext;
+    int32_t uiTimeCode;
+    int32_t eHandled;
     BSFixedString name;
-    int32_t field30;
-    uint8_t field34;
+    int32_t iIDCode;
+    uint8_t bDisabled;
     uint64_t field38;
 };
 
@@ -312,8 +312,8 @@ struct PlayerControls
     uint8_t field00[0x78];
     uint8_t field78;
     uint8_t field79[0x18f];
-    MenuName* field208;
-    EventDispatcher* field210;
+    MenuName* pToggleRunHandler;
+    EventDispatcher* pActivateHandler;
 
     int ProcessEvent(const MenuName& arEvent, void* source);
 };
@@ -354,12 +354,12 @@ int PlayerControls::ProcessEvent(const MenuName& arEvent, void*)
 
         uint32_t state = BSFixedString_QEmptyString_local_static_guard;
 
-        releaseEvent.field08 = -1;
-        releaseEvent.field0c = 0;
-        releaseEvent.field10 = 7;
-        releaseEvent.field18 = 0;
-        releaseEvent.field20 = -1;
-        releaseEvent.field24 = 0;
+        releaseEvent.eDevice = -1;
+        releaseEvent._DeviceID = 0;
+        releaseEvent.eEventType = 7;
+        releaseEvent.pNext = 0;
+        releaseEvent.uiTimeCode = -1;
+        releaseEvent.eHandled = 0;
 
         if (!(state & 1))
         {
@@ -371,20 +371,20 @@ int PlayerControls::ProcessEvent(const MenuName& arEvent, void*)
         BSFixedString_ctor_2(&releaseEvent.name, &BSFixedString_QEmptyString_empty);
 
         releaseEvent.vtable = ButtonEvent_vftable;
-        releaseEvent.field30 = -1;
-        releaseEvent.field34 = 0;
+        releaseEvent.iIDCode = -1;
+        releaseEvent.bDisabled = 0;
         releaseEvent.field38 = 0;
-        releaseEvent.field10 = 0;
+        releaseEvent.eEventType = 0;
 
         void* releaseName = UserEvents_QForceRelease();
         BSFixedString_operator_assign(&releaseEvent.name, releaseName);
-        field210->dispatch(&releaseEvent);
+        pActivateHandler->dispatch(&releaseEvent);
         BSFixedString_dtor(&releaseEvent.name);
     }
 
     BSFixedString* sitWaitMenu = InterfaceStrings_QSitWaitMenu();
     if (arEvent.name == sitWaitMenu->data)
-        field208->opening = (arEvent.opening == 0);
+        pToggleRunHandler->opening = (arEvent.opening == 0);
     return 0;
 }
 }   // namespace ns_PlayerControls_ProcessEvent_MenuOpenCloseEvent
@@ -3042,7 +3042,7 @@ public:
     uint32_t pad54;
     void* ptr58;
     uint32_t i60;
-    float f64;
+    float fRightAttackLastHeldSeconds;
     void* ptr68;
     void* ptr70;
     bool b78;
@@ -3050,7 +3050,7 @@ public:
 
 AttackBlockHandler::AttackBlockHandler(void* o)
     : enabled(true), owner(o), flag18(false), b20(false), b21(false), ptr28(0), name(o),
-      ptr38(0), ptr40(0), ptr48(0), i50(0), ptr58(0), i60(0), f64(-1.0f), ptr68(0), ptr70(0), b78(false)
+      ptr38(0), ptr40(0), ptr48(0), i50(0), ptr58(0), i60(0), fRightAttackLastHeldSeconds(-1.0f), ptr68(0), ptr70(0), b78(false)
 {
 }
 }   // namespace ns_AttackBlockHandler_ctor
@@ -4409,27 +4409,27 @@ struct AttackBlockHandler
 struct MagicCaster
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unkA0();
-    virtual void unkA8();
+    virtual void Update();
+    virtual void CastSpellImmediate();
+    virtual void FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual void StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl();
+    virtual void SpellCast();
+    virtual void CheckCast();
+    virtual void GetCasterStatsObject();
+    virtual void GetCasterAsActor();
+    virtual void GetCasterObjectReference();
+    virtual void GetMagicNode();
+    virtual void ClearMagicNode();
+    virtual void SetCurrentSpellImpl();
+    virtual void SelectSpellImpl();
+    virtual void DeselectSpellImpl();
+    virtual void SetSkipCheckCast();
+    virtual void SetCastingTimerForCharge();
     virtual int GetCastingIndex();
 };
 
@@ -5801,7 +5801,7 @@ public:
     virtual bool ShouldHandleEvent(const InputEvent* a_event);
 
     uint64_t unk08;     // 08
-    uint64_t unk10;     // 10
+    uint64_t rData;     // 10
     bool     altEvent;  // 18 (reasoned)
 };
 
@@ -6752,7 +6752,7 @@ struct BSFixedString
 struct InputEvent
 {
 	virtual void slot00() = 0;
-	virtual void slot01() = 0;
+	virtual void HasIDCode() = 0;
 	virtual BSFixedString* QUserEvent() = 0;  // +0x10
 };
 

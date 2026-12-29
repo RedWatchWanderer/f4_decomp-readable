@@ -41,7 +41,7 @@ struct PlayerAmmoCountEvent
 
 struct PlayerWeaponReloadEvent
 {
-    bool unk000;
+    bool OptionalValue_AlignedBuffer;
 };
 
 struct CurrentRadsDisplayMagnitude

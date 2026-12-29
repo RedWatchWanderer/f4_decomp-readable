@@ -43,23 +43,23 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct TESGlobal {
     void* vtable;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* cFormEditorID_pString;
 };
 
 extern "C" void TESGlobal_dtor(TESGlobal* self)
 {
     self->vtable = &TESGlobal_vftable;
     TESForm_ClearData(self);
-    void* ptr = self->unk20;
+    void* ptr = self->cFormEditorID_pString;
     if (ptr != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
-        self->unk20 = nullptr;
+        self->cFormEditorID_pString = nullptr;
     }
     TESForm_dtor(self);
 }
@@ -124,73 +124,73 @@ class TESForm
 {
 public:
     virtual ~TESForm();
-    virtual void vf001();
-    virtual void vf002();
-    virtual void vf003();
-    virtual void vf004();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf005();
     virtual void vf006();
-    virtual void vf007();
+    virtual void InitializeData();
     virtual void ClearData();                                     // slot 8
     virtual bool Load(TESFile* file);                             // slot 9
-    virtual void vf00a();
-    virtual void vf00b();
-    virtual void vf00c();
-    virtual void vf00d();
-    virtual void vf00e();
-    virtual void vf00f();
-    virtual void vf010();
-    virtual void vf011();
-    virtual void vf012();
-    virtual void vf013();
-    virtual void vf014();
-    virtual void vf015();
-    virtual void vf016();
-    virtual void vf017();
-    virtual void vf018();
-    virtual void vf019();
-    virtual void vf01a();
-    virtual void vf01b();
-    virtual void vf01c();
-    virtual void vf01d();
-    virtual void vf01e();
-    virtual void vf01f();
-    virtual void vf020();
-    virtual void vf021();
-    virtual void vf022();
-    virtual void vf023();
-    virtual void vf024();
-    virtual void vf025();
-    virtual void vf026();
-    virtual void vf027();
-    virtual void vf028();
-    virtual void vf029();
-    virtual void vf02a();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
     virtual void LoadBoundData(TESFile* file);
-    virtual void vf02c();
+    virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform(TESFile* file);
-    virtual void vf02e();
-    virtual void vf02f();
-    virtual void vf030();
-    virtual void vf031();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void vf032();
     virtual void vf033();
-    virtual void vf034();
-    virtual void vf035();
-    virtual void vf036();
-    virtual void vf037();
-    virtual void vf038();
-    virtual void vf039();
-    virtual void vf03a();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
     virtual bool SetFormEditorID(const char* editorID);
-    virtual void vf03c();
-    virtual void vf03d();
-    virtual void vf03e();
-    virtual void vf03f();
-    virtual void vf040();
-    virtual void vf041();
-    virtual void vf042();
-    virtual void vf043();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
     virtual BGSObjectTemplate* GetObjectTemplate();
 
     void TESForm_LoadForm(TESFile* file);                            // loads the record header

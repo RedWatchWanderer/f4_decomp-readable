@@ -131,7 +131,7 @@ class NiAVObject
 public:
     virtual ~NiAVObject();
     virtual void    DeleteThis();
-    virtual void    Unk02();
+    virtual void    GetRTTI();
     virtual void    Unk03();
     virtual NiNode* IsNode();
 

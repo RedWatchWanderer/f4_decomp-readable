@@ -299,16 +299,16 @@ public:
 
     uint64_t unk000;        // 0x000
     uint64_t unk008;        // 0x008
-    uint64_t unk010;        // 0x010
-    uint64_t unk018;        // 0x018
-    uint64_t unk020;        // 0x020
+    uint64_t m_kName_pData;        // 0x010
+    uint64_t m_spControllers_m_pObject;        // 0x018
+    uint64_t pExtra;        // 0x020
     uint64_t unk028;        // 0x028
-    uint64_t unk030;        // 0x030
-    uint64_t unk038;        // 0x038
-    uint64_t unk040;        // 0x040
-    uint64_t unk048;        // 0x048
-    uint64_t unk050;        // 0x050
-    uint64_t unk058;        // 0x058
+    uint64_t ulFlags;        // 0x030
+    uint64_t kRenderPassList_pPassList;        // 0x038
+    uint64_t kDebugRenderPassList_pPassList;        // 0x040
+    uint64_t pFadeNode;        // 0x048
+    uint64_t pEffectData;        // 0x050
+    uint64_t pMaterial;        // 0x058
     uint64_t unk060;        // 0x060
     uint64_t unk068;        // 0x068
     uint64_t unk070;        // 0x070
@@ -318,21 +318,21 @@ public:
     uint64_t unk090;        // 0x090
     uint64_t unk098;        // 0x098
     uint64_t unk0A0;        // 0x0a0
-    uint64_t unk0A8;        // 0x0a8
-    uint64_t unk0B0;        // 0x0b0
-    uint64_t unk0B8;        // 0x0b8
-    uint64_t unk0C0;        // 0x0c0
+    uint64_t pDepthRenderPass;        // 0x0a8
+    uint64_t kForwardPassList_pPassList;        // 0x0b0
+    uint64_t pEmitColor;        // 0x0b8
+    uint64_t rootName_pData;        // 0x0c0
     uint64_t unk0C8;        // 0x0c8
     uint64_t unk0D0;        // 0x0d0
     uint64_t unk0D8;        // 0x0d8
     uint64_t unk0E0;        // 0x0e0
-    uint64_t unk0E8;        // 0x0e8
-    uint32_t unk0F0;        // 0x0f0
+    uint64_t TextureFilename_pData;        // 0x0e8
+    uint32_t TextureClampMode;        // 0x0f0
 };
 
 void BSGrassShaderProperty::SetClampMode(uint32_t value)
 {
-    unk0F0 = value;
+    TextureClampMode = value;
 }
 }   // namespace ns_BSGrassShaderProperty_SetClampMode
 

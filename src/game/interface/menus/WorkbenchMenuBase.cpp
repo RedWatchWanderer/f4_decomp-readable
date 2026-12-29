@@ -96,8 +96,8 @@ struct WorkbenchMenuBase
     uint8_t pad18[0x38];
     unsigned char m50; // +0x50
     uint8_t pad51[0x8f];
-    Object11* me0; // +0xe0
-    Object9* me8; // +0xe8
+    Object11* spSharedContainerRef_m_pObject; // +0xe0
+    Object9* spWorkbenchContainerRef_m_pObject; // +0xe8
     unsigned char mf0; // +0xf0
     uint8_t padf1[0x1f];
     unsigned char m110; // +0x110
@@ -106,16 +106,16 @@ struct WorkbenchMenuBase
     uint8_t pad251[0x7f];
     unsigned char m2d0; // +0x2d0
     uint8_t pad2d1[0x22];
-    unsigned char m2f3; // +0x2f3
+    unsigned char VATSWasEnabled; // +0x2f3
     uint8_t pad2f4[0x4];
-    Object7* m2f8; // +0x2f8
-    Object2* m300; // +0x300
-    Object6* m308; // +0x308
-    void* m310; // +0x310
+    Object7* spWorkbenchRef_m_pObject; // +0x2f8
+    Object2* spRecipeExtraDataList_pPtr; // +0x300
+    Object6* spdbItem3DGeometry_m_pObject; // +0x308
+    void* QueuedCraftingComponentsA_pBuffer; // +0x310
     uint8_t pad318[0x8];
-    int m320; // +0x320
+    int QueuedCraftingComponentsA_iSize; // +0x320
     uint8_t pad324[0x10];
-    unsigned char m334; // +0x334
+    unsigned char AutoRumblePause; // +0x334
 };
 
 struct Object2
@@ -230,11 +230,11 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
     apThis->m0 = WorkbenchMenuBase_vftable_SWFToCodeFunctionHandler;
     apThis->m10 = WorkbenchMenuBase_vftable_BSInputEventUser;
     WorkbenchMenuBase_ShutdownMenu(apThis);
-    void* value6 = apThis->m300;
-    if (apThis->m300 != 0)
+    void* value6 = apThis->spRecipeExtraDataList_pPtr;
+    if (apThis->spRecipeExtraDataList_pPtr != 0)
     {
-        Object2* value2 = apThis->m300;
-        apThis->m300 = 0;
+        Object2* value2 = apThis->spRecipeExtraDataList_pPtr;
+        apThis->spRecipeExtraDataList_pPtr = 0;
         long count0 = _InterlockedDecrement((long*)&value2->m0);
         if (count0 == 0)
         {
@@ -261,40 +261,40 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
     ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(result14);
     ImageSpaceManager_pInstance->m18->m50->m8 = bMotionBlurActive;
     --ImageSpaceManager_pInstance->m1b0;
-    if (apThis->m2f3 != 0)
+    if (apThis->VATSWasEnabled != 0)
     {
         VatsEffectControl_Enable(0, 0);
     }
     TextureManagerDoDetachedDegrades = 1;
     {
         char tmp;
-        if (apThis->me0 != 0)
+        if (apThis->spSharedContainerRef_m_pObject != 0)
         {
-            void* result17 = TESObjectREFR_GetHandle(apThis->me0, &tmp);
+            void* result17 = TESObjectREFR_GetHandle(apThis->spSharedContainerRef_m_pObject, &tmp);
             DeferredDeleter_Add_BSPointerHandle(result17);
         }
     }
-    Rumble_AutoRumblePause_dtor(&apThis->m334);
-    if (apThis->m310 != 0)
+    Rumble_AutoRumblePause_dtor(&apThis->AutoRumblePause);
+    if (apThis->QueuedCraftingComponentsA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apThis->m310);
-        apThis->m320 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apThis->QueuedCraftingComponentsA_pBuffer);
+        apThis->QueuedCraftingComponentsA_iSize = 0;
     }
-    BSTArrayBase_dtor(&apThis->m320);
-    BSTArrayHeapAllocator_dtor(&apThis->m310);
-    if (apThis->m308 != 0)
+    BSTArrayBase_dtor(&apThis->QueuedCraftingComponentsA_iSize);
+    BSTArrayHeapAllocator_dtor(&apThis->QueuedCraftingComponentsA_pBuffer);
+    if (apThis->spdbItem3DGeometry_m_pObject != 0)
     {
-        Object6* value28 = apThis->m308;
-        if (_InterlockedDecrement((long*)&apThis->m308->m8) == 0)
+        Object6* value28 = apThis->spdbItem3DGeometry_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spdbItem3DGeometry_m_pObject->m8) == 0)
         {
             value28->vf1();
         }
     }
-    void* value34 = apThis->m300;
-    if (apThis->m300 != 0)
+    void* value34 = apThis->spRecipeExtraDataList_pPtr;
+    if (apThis->spRecipeExtraDataList_pPtr != 0)
     {
-        void* value30 = apThis->m300;
-        if (_InterlockedDecrement((long*)&apThis->m300->m0) == 0)
+        void* value30 = apThis->spRecipeExtraDataList_pPtr;
+        if (_InterlockedDecrement((long*)&apThis->spRecipeExtraDataList_pPtr->m0) == 0)
         {
             ExtraDataList_dtor(value30);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -305,9 +305,9 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
         }
         value34 = value30;
     }
-    if (apThis->m2f8 != 0)
+    if (apThis->spWorkbenchRef_m_pObject != 0)
     {
-        Object8* sub = (Object8*)&apThis->m2f8->m20;
+        Object8* sub = (Object8*)&apThis->spWorkbenchRef_m_pObject->m20;
         long result27 = _InterlockedDecrement((long*)&sub->m8);
         if (((result27) & 0x3ff) == 0)
         {
@@ -318,9 +318,9 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
     BGSInventoryList_dtor(&apThis->m250);
     Inventory3DManager_dtor(&apThis->m110);
     BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor(&apThis->mf0);
-    if (apThis->me8 != 0)
+    if (apThis->spWorkbenchContainerRef_m_pObject != 0)
     {
-        Object10* sub2 = (Object10*)&apThis->me8->m20;
+        Object10* sub2 = (Object10*)&apThis->spWorkbenchContainerRef_m_pObject->m20;
         long result33 = _InterlockedDecrement((long*)&sub2->m8);
         if (((result33) & 0x3ff) == 0)
         {
@@ -328,9 +328,9 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
         }
     }
     int value48 = -1;
-    if (apThis->me0 != 0)
+    if (apThis->spSharedContainerRef_m_pObject != 0)
     {
-        Object12* sub3 = (Object12*)&apThis->me0->m20;
+        Object12* sub3 = (Object12*)&apThis->spSharedContainerRef_m_pObject->m20;
         long result35 = _InterlockedDecrement((long*)&sub3->m8);
         if (((result35) & 0x3ff) == 0)
         {
@@ -1227,37 +1227,37 @@ struct RemoveItemData {
 
 class TESObjectREFR {
 public:
-    virtual void v00() {} virtual void v01() {} virtual void v02() {} virtual void v03() {}
-    virtual void v04() {} virtual void v05() {} virtual void v06() {} virtual void v07() {}
-    virtual void v08() {} virtual void v09() {} virtual void v10() {} virtual void v11() {}
-    virtual void v12() {} virtual void v13() {} virtual void v14() {} virtual void v15() {}
-    virtual void v16() {} virtual void v17() {} virtual void v18() {} virtual void v19() {}
-    virtual void v20() {} virtual void v21() {} virtual void v22() {} virtual void v23() {}
-    virtual void v24() {} virtual void v25() {} virtual void v26() {} virtual void v27() {}
-    virtual void v28() {} virtual void v29() {} virtual void v30() {} virtual void v31() {}
-    virtual void v32() {} virtual void v33() {} virtual void v34() {} virtual void v35() {}
-    virtual void v36() {} virtual void v37() {} virtual void v38() {} virtual void v39() {}
-    virtual void v40() {} virtual void v41() {} virtual void v42() {} virtual void v43() {}
-    virtual void v44() {} virtual void v45() {} virtual void v46() {} virtual void v47() {}
-    virtual void v48() {} virtual void v49() {} virtual void v50() {} virtual void v51() {}
-    virtual void v52() {} virtual void v53() {} virtual void v54() {} virtual void v55() {}
-    virtual void v56() {} virtual void v57() {} virtual void v58() {} virtual void v59() {}
-    virtual void v60() {} virtual void v61() {} virtual void v62() {} virtual void v63() {}
-    virtual void v64() {} virtual void v65() {} virtual void v66() {} virtual void v67() {}
-    virtual void v68() {} virtual void v69() {} virtual void v70() {} virtual void v71() {}
-    virtual void v72() {} virtual void v73() {} virtual void v74() {} virtual void v75() {}
-    virtual void v76() {} virtual void v77() {} virtual void v78() {} virtual void v79() {}
-    virtual void v80() {} virtual void v81() {} virtual void v82() {} virtual void v83() {}
-    virtual void v84() {} virtual void v85() {} virtual void v86() {} virtual void v87() {}
-    virtual void v88() {} virtual void v89() {} virtual void v90() {} virtual void v91() {}
-    virtual void v92() {} virtual void v93() {} virtual void v94() {} virtual void v95() {}
-    virtual void v96() {} virtual void v97() {} virtual void v98() {} virtual void v99() {}
-    virtual void v100() {} virtual void v101() {} virtual void v102() {} virtual void v103() {}
-    virtual void v104() {} virtual void v105() {} virtual void v106() {} virtual void v107() {}
-    virtual void v108() {}
+    virtual void v00() {} virtual void GetFormComponentType() {} virtual void InitializeDataComponent() {} virtual void ClearDataComponent() {}
+    virtual void InitComponent() {} virtual void v05() {} virtual void v06() {} virtual void InitializeData() {}
+    virtual void ClearData() {} virtual void Load() {} virtual void LoadPartial() {} virtual void LoadEdit() {}
+    virtual void CreateDuplicateForm() {} virtual void AddChange() {} virtual void RemoveChange() {} virtual void FindInFileFast() {}
+    virtual void CheckSaveGame() {} virtual void SaveGame() {} virtual void LoadGame() {} virtual void InitLoadGame() {}
+    virtual void FinishLoadGame() {} virtual void Revert() {} virtual void InitItemImpl() {} virtual void GetRevertFile() {}
+    virtual void GetDescriptionOwnerFile() {} virtual void GetSavedFormType() {} virtual void GetFormDetailedString() {} virtual void GetKnown() {}
+    virtual void GetRandomAnim() {} virtual void GetPlayable() {} virtual void IsHeadingMarker() {} virtual void IsHeadtrackMarker() {}
+    virtual void GetDangerous() {} virtual void QHasCurrents() {} virtual void GetObstacle() {} virtual void QIsLODLandObject() {}
+    virtual void GetOnLocalMap() {} virtual void GetMustUpdate() {} virtual void SetOnLocalMap() {} virtual void GetIgnoredBySandbox() {}
+    virtual void SetDelete() {} virtual void SetAltered() {} virtual void SaveObjectBound() {} virtual void LoadObjectBound() {}
+    virtual void SavePreviewTransform() {} virtual void LoadPreviewTransform() {} virtual void IsBoundObject() {} virtual void IsObject() {}
+    virtual void IsMagicItem() {} virtual void IsWater() {} virtual void v50() {} virtual void v51() {}
+    virtual void GetRefCount() {} virtual void GetTextForParsedSubTag() {} virtual void Copy() {} virtual void BelongsInGroup() {}
+    virtual void CreateGroupData() {} virtual void GetFormEditorIDLength() {} virtual void GetFormEditorID() {} virtual void SetFormEditorID() {}
+    virtual void IsParentForm() {} virtual void IsParentFormTree() {} virtual void IsFormTypeChild() {} virtual void LoopingActivate() {}
+    virtual void Activate() {} virtual void SetFormID() {} virtual void GetObjectTypeName() {} virtual void QAvailableInGame() {}
+    virtual void GetObjectTemplate() {} virtual void GetPreviewTransform() {} virtual void GetSoundTagComponent() {} virtual void GetFilledSlots() {}
+    virtual void GetFilledSlotsImpl() {} virtual void GetDesirability() {} virtual void Predestroy() {} virtual void PreModelLoaderQueueing() {}
+    virtual void v76() {} virtual void v77() {} virtual void IsTalking() {} virtual void ForceEditorLocation() {}
+    virtual void Update3DPosition() {} virtual void UpdateSoundCallBack() {} virtual void SetDialoguewithPlayer() {} virtual void AddDynamicIdleCRC() {}
+    virtual void GetPreviousDynamicIdleCRCS() {} virtual void GetFullLODRef() {} virtual void SetFullLODRef() {} virtual void GetSequencer() {}
+    virtual void QCanUpdateSync() {} virtual void GetAllowPromoteToPersistent() {} virtual void DoesFloat() {} virtual void CheckForCurrentAliasPackage() {}
+    virtual void GetCurrentScene() {} virtual void SetCurrentScene() {} virtual void UpdateInDialogue() {} virtual void GetExclusiveBranch() {}
+    virtual void SetExclusiveBranch() {} virtual void StopCurrentDialogue() {} virtual void FadeCurrentDialogue() {} virtual void PauseCurrentDialogue() {}
+    virtual void ResumeCurrentDialogue() {} virtual void SetActorCause() {} virtual void GetActorCause() {} virtual void GetActorWidthOrRefDiameter() {}
+    virtual void GetActorHeightOrRefBound() {} virtual void GetStartingAngle() {} virtual void GetStartingLocation() {} virtual void SetStartingPosition() {}
+    virtual void UpdateRefLight() {}
     virtual void RemoveItem(BSPointerHandle* apOutHandle, RemoveItemData* apData);
 
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     BSHandleRefObject handleRefObject;
@@ -1279,7 +1279,7 @@ struct SharedContainersArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 class GameMenuBase {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+    uint64_t unk00, SourceFiles_pArray, unk10, unk18, unk20, unk28, unk30, unk38;
     uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
     uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
     uint64_t unkC0, unkC8, unkD0, unkD8;

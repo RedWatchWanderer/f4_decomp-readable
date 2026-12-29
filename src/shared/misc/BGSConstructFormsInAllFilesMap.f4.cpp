@@ -922,63 +922,63 @@ class TESObjectREFR;
 class TESForm {
 public:
     virtual void unk000();
-    virtual void unk008();
-    virtual void unk010();
-    virtual void unk018();
-    virtual void unk020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unk028();
     virtual void unk030();
-    virtual void unk038();
-    virtual void unk040();
-    virtual void unk048();
-    virtual void unk050();
-    virtual void unk058();
-    virtual void unk060();
-    virtual void unk068();
-    virtual void unk070();
-    virtual void unk078();
-    virtual void unk080();
-    virtual void unk088();
-    virtual void unk090();
-    virtual void unk098();
-    virtual void unk0A0();
-    virtual void unk0A8();
-    virtual void unk0B0();
-    virtual void unk0B8();
-    virtual void unk0C0();
-    virtual void unk0C8();
-    virtual void unk0D0();
-    virtual void unk0D8();
-    virtual void unk0E0();
-    virtual void unk0E8();
-    virtual void unk0F0();
-    virtual void unk0F8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void unk190();
     virtual TESObjectREFR* unk198();   // the form as a reference, or none
 
     bool GetTemporary() const { return (sInGameFormFlags & 2) != 0; }
 
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     unsigned short sInGameFormFlags;
 };
 
@@ -994,11 +994,11 @@ public:
 
 class BGSConstructFormsMap : public BSTHashMap<unsigned int, TESForm*> {
 public:
-    BGSConstructFormsMap() : BSTHashMap<unsigned int, TESForm*>(BSTScatterTableKernel_deadbeef_ConstructFormData), unk30(0) {}
+    BGSConstructFormsMap() : BSTHashMap<unsigned int, TESForm*>(BSTScatterTableKernel_deadbeef_ConstructFormData), iFlags(0) {}
 
     void AddForm(TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags);
 
-    unsigned int unk30;
+    unsigned int iFlags;
 };
 
 class BGSConstructCellSubBlocksMap : public BSTHashMap<unsigned int, BGSConstructFormsMap*> {
@@ -1245,63 +1245,63 @@ class TESWorldSpace;
 class TESForm {
 public:
     virtual void unk000();
-    virtual void unk008();
-    virtual void unk010();
-    virtual void unk018();
-    virtual void unk020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unk028();
     virtual void unk030();
-    virtual void unk038();
-    virtual void unk040();
-    virtual void unk048();
-    virtual void unk050();
-    virtual void unk058();
-    virtual void unk060();
-    virtual void unk068();
-    virtual void unk070();
-    virtual void unk078();
-    virtual void unk080();
-    virtual void unk088();
-    virtual void unk090();
-    virtual void unk098();
-    virtual void unk0A0();
-    virtual void unk0A8();
-    virtual void unk0B0();
-    virtual void unk0B8();
-    virtual void unk0C0();
-    virtual void unk0C8();
-    virtual void unk0D0();
-    virtual void unk0D8();
-    virtual void unk0E0();
-    virtual void unk0E8();
-    virtual void unk0F0();
-    virtual void unk0F8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void unk190();
     virtual TESObjectREFR* unk198();   // the form as a reference, or none
 
     bool GetTemporary() const { return (sInGameFormFlags & 2) != 0; }
 
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     unsigned short sInGameFormFlags;
 };
 
@@ -1314,11 +1314,11 @@ unsigned int TESObjectCELL_CalcExtGroupBlockKey(int cellX, int cellY);   // the 
 
 class BGSConstructFormsMap : public BSTHashMap<unsigned int, TESForm*> {
 public:
-    BGSConstructFormsMap() : BSTHashMap<unsigned int, TESForm*>(BSTScatterTableKernel_deadbeef_ConstructFormData), unk30(0) {}
+    BGSConstructFormsMap() : BSTHashMap<unsigned int, TESForm*>(BSTScatterTableKernel_deadbeef_ConstructFormData), iFlags(0) {}
 
     void AddForm(TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags);
 
-    unsigned int unk30;
+    unsigned int iFlags;
 };
 
 class BGSConstructCellSubBlocksMap : public BSTHashMap<unsigned int, BGSConstructFormsMap*> {
@@ -2056,59 +2056,59 @@ bool GetLocationCellOrWorld(TESForm* apForm, TESObjectCELL*& apCell, TESWorldSpa
 class TESForm {
 public:
     virtual void unk000();
-    virtual void unk008();
-    virtual void unk010();
-    virtual void unk018();
-    virtual void unk020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unk028();
     virtual void unk030();
-    virtual void unk038();
-    virtual void unk040();
-    virtual void unk048();
-    virtual void unk050();
-    virtual void unk058();
-    virtual void unk060();
-    virtual void unk068();
-    virtual void unk070();
-    virtual void unk078();
-    virtual void unk080();
-    virtual void unk088();
-    virtual void unk090();
-    virtual void unk098();
-    virtual void unk0A0();
-    virtual void unk0A8();
-    virtual void unk0B0();
-    virtual void unk0B8();
-    virtual void unk0C0();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
     virtual int GetFormType() const;
-    virtual void unk0D0();
-    virtual void unk0D8();
-    virtual void unk0E0();
-    virtual void unk0E8();
-    virtual void unk0F0();
-    virtual void unk0F8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void unk190();
     virtual TESObjectREFR* unk198();   // the form as a reference, or none
 
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;
     uint32_t iFormID;
     unsigned short sInGameFormFlags;
@@ -2117,30 +2117,30 @@ public:
 
 class TESObjectREFR : public TESForm {
 public:
-    virtual void unk1A0();
-    virtual void unk1A8();
-    virtual void unk1B0();
-    virtual void unk1B8();
-    virtual void unk1C0();
-    virtual void unk1C8();
-    virtual void unk1D0();
-    virtual void unk1D8();
-    virtual void unk1E0();
-    virtual void unk1E8();
-    virtual void unk1F0();
-    virtual void unk1F8();
-    virtual void unk200();
-    virtual void unk208();
-    virtual void unk210();
-    virtual void unk218();
-    virtual void unk220();
-    virtual void unk228();
-    virtual void unk230();
-    virtual void unk238();
-    virtual void unk240();
-    virtual void unk248();
-    virtual void unk250();
-    virtual void unk258();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void unk260();
     virtual bool GetEditorLocation(NiPoint3& loc, NiPoint3& angle, TESForm*& locationForm, TESForm* unk) const;
 
@@ -2198,7 +2198,7 @@ public:
 struct FormTypeInfo {
     unsigned int iformString;
     uint32_t unk04;
-    uint64_t unk08[2];
+    uint64_t SourceFiles_pArray[2];
 };
 extern FormTypeInfo formEnumString_0_iFormString[];
 
@@ -3217,15 +3217,15 @@ class BGSConstructFormsMap;
 
 class BGSConstructFormsInFileMap : public BSTHashMap<unsigned int, BGSConstructFormsMap*> {
 public:
-    BGSConstructFormsInFileMap() : unk30(0), unk38(0), iCount(0) {}
+    BGSConstructFormsInFileMap() : pInteriorCells(0), pWorldSpaces(0), iCount(0) {}
 
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddCellForm(TESObjectCELL* apCell, TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags);
 
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pInteriorCells;
+    uint64_t pWorldSpaces;
     unsigned int iCount;
 };
 
@@ -3238,7 +3238,7 @@ protected:
 
 public:
 
-    uint64_t unk30[9];
+    uint64_t pInteriorCells[9];
     unsigned int iCount;
 };
 

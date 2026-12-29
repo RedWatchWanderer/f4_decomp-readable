@@ -281,11 +281,11 @@ public:
     virtual ~BSPSysInheritVelocityModifier();
 
     void* unk08;
-    void* unk10;
+    void* m_kName_pData;
     void* unk18;
-    void* unk20;
+    void* m_pkTarget;
     void* unk28;
-    void* unk30;
+    void* pEmitter;
     NiPoint3 value38;   // 38
     NiPoint3 value44;   // 44
     float value50;      // 50

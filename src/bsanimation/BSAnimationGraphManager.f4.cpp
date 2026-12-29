@@ -659,7 +659,7 @@ class IAnimationStreamRead
 {
 public:
     virtual ~IAnimationStreamRead();
-    virtual void Vf08();
+    virtual void DoGetVersion();
     virtual void Vf10();
     virtual void Vf18();
     virtual void Vf20();
@@ -742,8 +742,8 @@ class BSAnimationGraphChannel
 {
 public:
     virtual ~BSAnimationGraphChannel();
-    virtual void Vf08();
-    virtual void Vf10();
+    virtual void PollChannelUpdateImpl();
+    virtual void ResetImpl();
 };
 
 template <class T>
@@ -828,7 +828,7 @@ bool BSAnimationGraphManager::Load(IAnimationStreamRead& arReadFrom)
         }
     }
     for (PointerArray<BSAnimationGraphChannel>::iterator it = spBoundChannelA.begin(), itEnd = spBoundChannelA.end(); it != itEnd; ++it)
-        (*it)->Vf10();
+        (*it)->ResetImpl();
     return bResult;
 }
 }   // namespace ns_BSAnimationGraphManager_Load

@@ -10,8 +10,8 @@ class hkDataClassImpl
 {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual const char* unk10() const;
+    virtual void getWorld();
+    virtual const char* getName() const;
 };
 
 // src: RTTI
@@ -19,8 +19,8 @@ class hkDataObjectImpl
 {
 public:
     virtual void unk00();
-    virtual hkDataObject_Handle unk08() const;
-    virtual hkDataClassImpl* unk10() const;
+    virtual hkDataObject_Handle getHandle() const;
+    virtual hkDataClassImpl* getClass() const;
 };
 
 // src: PC_PDB_2019 hkDataObject
@@ -66,8 +66,8 @@ void Context_writeObjectMembers(Context* ctx, const hkDataObject& obj, hkOstream
 void Context::writeObject(const hkDataObject& obj, hkOstream& os)
 {
     hkDataObject_Handle nullHandle = { 0, 0 };
-    int id = hkMapBase_hkDataObject_Handle_int_HandleOps_getWithDefault(&unk18, obj.m_impl ? obj.m_impl->unk08() : nullHandle, -1);
-    hkOstream_printf(&os, str_s_object_id_04i_type_s, unk00, id, obj.m_impl->unk10()->unk10());
+    int id = hkMapBase_hkDataObject_Handle_int_HandleOps_getWithDefault(&unk18, obj.m_impl ? obj.m_impl->getHandle() : nullHandle, -1);
+    hkOstream_printf(&os, str_s_object_id_04i_type_s, unk00, id, obj.m_impl->getClass()->getName());
     Context_writeObjectMembers(this, obj, os);
     hkOstream_printf(&os, str_s_object, unk00);
 }

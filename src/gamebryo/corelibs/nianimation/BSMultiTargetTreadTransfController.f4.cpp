@@ -49,16 +49,16 @@ protected:
 // src: RTTI
 class BSMultiTargetTreadTransfController : public NiInterpController {
 public:
-    BSMultiTargetTreadTransfController() : field048(0), field050(0), field058(0), field060(0) {}
+    BSMultiTargetTreadTransfController() : BlendInterpsA(0), usNumInterps(0), pLinksA(0), usNumLinks(0) {}
     static NiObject* CreateObject();
 
-    void* field048;  // src: reasoned (+0x48)
-    uint16_t field050;  // src: reasoned (+0x50)
+    void* BlendInterpsA;  // src: reasoned (+0x48)
+    uint16_t usNumInterps;  // src: reasoned (+0x50)
     uint8_t unk052;  // src: reasoned (not set by the constructor)
     uint8_t unk053;  // src: reasoned (not set by the constructor)
     uint32_t unk054;  // src: reasoned (not set by the constructor)
-    void* field058;  // src: reasoned (+0x58)
-    uint16_t field060;  // src: reasoned (+0x60)
+    void* pLinksA;  // src: reasoned (+0x58)
+    uint16_t usNumLinks;  // src: reasoned (+0x60)
     uint8_t unk062;  // src: reasoned (not set by the constructor)
     uint8_t unk063;  // src: reasoned (not set by the constructor)
     uint32_t unk064;  // src: reasoned (not set by the constructor)

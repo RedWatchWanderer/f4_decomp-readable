@@ -27,15 +27,15 @@ static std::string duplicateName(const std::string& a_fname)
 class FutBinaryFileC {
 public:
     virtual void slot0();
-    virtual void slot1();
+    virtual void openForRead();
     virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
+    virtual void openForUpdate();
+    virtual void openForAppend();
     virtual bool writeHeader(const char* a_data, unsigned int a_length, int a_flag);
-    virtual void slot6();
-    virtual void slot7();
-    virtual void slot8();
-    virtual void slot9();
+    virtual void readHeader();
+    virtual void write();
+    virtual void read();
+    virtual void seek();
     virtual void close();
     virtual bool openForOverwrite(const std::string& a_fname);
 

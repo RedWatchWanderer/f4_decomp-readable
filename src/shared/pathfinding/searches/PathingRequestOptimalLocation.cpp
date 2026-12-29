@@ -97,39 +97,39 @@ struct PathingRequest
 	void* unk08;
 	void* unk10;
 	void* unk18;
-	void* unk20;
-	void* unk28;
-	void* unk30;
+	void* Start_Location_pNavMesh;
+	void* Start_Location_pNavMeshes;
+	void* Start_Location_spCell_pPtr;
 	void* unk38;
 	void* unk40;
 	void* unk48;
 	void* unk50;
 	void* unk58;
 	void* unk60;
-	void* unk68;
-	void* unk70;
-	void* unk78;
+	void* Goal_Location_pNavMesh;
+	void* Goal_Location_pNavMeshes;
+	void* Goal_Location_spCell_pPtr;
 	void* unk80;
 	void* unk88;
 	void* unk90;
-	void* unk98;
+	void* Restrictions_spAvoidNodeArray_m_pObject;
 	void* unkA0;
 	void* unkA8;
 	void* unkB0;
 	void* unkB8;
 	void* unkC0;
 	void* unkC8;
-	void* unkD0;
+	void* ActorAttributes_spLockData_pPtr;
 	void* unkD8;
 	void* unkE0;
 	void* unkE8;
 	void* unkF0;
 	void* unkF8;
-	void* unk100;
+	void* spDefaultParameters_pPtr;
 	void* unk108;
 	void* unk110;
 	void* unk118;
-	void* unk120;
+	void* OptionalStartArray_pBuffer;
 	void* unk128;
 	void* unk130;
 	void* unk138;
@@ -140,10 +140,10 @@ struct PathingRequest
 // A request for the best location near a target.
 struct PathingRequestOptimalLocation : PathingRequest
 {
-	uint32_t unk140;  // 140
-	uint32_t unk144;  // 144
-	uint32_t unk148;  // 148
-	uint32_t unk14C;  // 14C
+	uint32_t fMinDistance;  // 140
+	uint32_t fMaxDistance;  // 144
+	uint32_t fAbsoluteMinDistance;  // 148
+	uint32_t fAbsoluteMaxDistance;  // 14C
 
 	void CopyTo(PathingRequestOptimalLocation* a_target);
 };
@@ -152,10 +152,10 @@ struct PathingRequestOptimalLocation : PathingRequest
 void PathingRequestOptimalLocation::CopyTo(PathingRequestOptimalLocation* a_target)
 {
 	PathingRequest::BSPathingRequest_CopyTo(a_target);
-	a_target->unk140 = unk140;
-	a_target->unk144 = unk144;
-	a_target->unk148 = unk148;
-	a_target->unk14C = unk14C;
+	a_target->fMinDistance = fMinDistance;
+	a_target->fMaxDistance = fMaxDistance;
+	a_target->fAbsoluteMinDistance = fAbsoluteMinDistance;
+	a_target->fAbsoluteMaxDistance = fAbsoluteMaxDistance;
 }
 }   // namespace ns_PathingRequestOptimalLocation_CopyTo
 

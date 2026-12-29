@@ -81,10 +81,10 @@ public:
 class IStorage
 {
 public:
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
+	virtual void CreateStream();
 	virtual int32_t Read(uint32_t a_size, void* a_buffer);  // 20
 };
 
@@ -628,7 +628,7 @@ struct StreamBuffer
 class BSStorage
 {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v0(); virtual void GetSize(); virtual void GetPosition(); virtual void Seek(); virtual void Read();
     virtual BSStorageDefs::ErrorCode Write(uint64_t size, const void* data);   // 0x28
 
     template <class T>
@@ -4490,7 +4490,7 @@ struct StreamBuffer
 class BSStorage
 {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v0(); virtual void GetSize(); virtual void GetPosition(); virtual void Seek(); virtual void Read();
     virtual BSStorageDefs::ErrorCode Write(uint64_t size, const void* data);   // 0x28
 
     template <class T>

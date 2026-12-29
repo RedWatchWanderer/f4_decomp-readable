@@ -68,7 +68,7 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    uint64_t unk008;
+    uint64_t SourceFiles_pArray;
     uint64_t unk010;
     uint64_t unk018;
 };
@@ -83,26 +83,26 @@ public:
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
-    uint64_t unk068;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk0a0;
     uint64_t unk0a8;
     uint64_t unk0b0;
-    uint64_t unk0b8;
+    uint64_t pParentCell;
     uint64_t unk0c0;
     uint64_t unk0c8;
     uint64_t unk0d0;
     uint64_t unk0d8;
-    uint64_t unk0e0;
+    uint64_t data_pObjectReference;
     uint64_t unk0e8;
-    uint64_t unk0f0;
-    uint64_t unk0f8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList_pPtr;
     uint64_t unk108;
 };
 
@@ -133,24 +133,24 @@ public:
     }
 
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
     uint64_t unk048;
-    uint64_t unk050;
+    uint64_t pSpellData;
     uint64_t unk058;
-    uint64_t unk060;
+    uint64_t pFormSkin;
     uint64_t unk068;
     uint64_t unk070;
     uint64_t unk078;
     uint64_t unk080;
-    uint64_t unk088;
+    uint64_t pKeywordsA;
     uint64_t unk090;
     uint64_t unk098;
-    uint64_t unk0a0;
+    uint64_t spAttackDataMap_m_pObject;
     uint64_t unk0a8;
-    uint64_t unk0b0;
+    uint64_t pProperties;
     uint64_t unk0b8;
     uint64_t unk0c0;
     uint64_t unk0c8;
@@ -198,7 +198,7 @@ public:
     bool IsFleeing();                               // 0x140d97220
 
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
@@ -227,7 +227,7 @@ public:
     uint64_t unk1e8;
     uint64_t unk1f0;
     uint64_t unk1f8;
-    uint64_t unk200;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk208;
     uint64_t unk210;
     uint64_t unk218;
@@ -235,7 +235,7 @@ public:
     uint64_t unk228;
     uint64_t unk230;
     uint64_t unk238;
-    uint64_t unk240;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk248;
     uint64_t unk250;
     uint64_t unk258;
@@ -243,7 +243,7 @@ public:
     uint64_t unk268;
     uint64_t unk270;
     uint64_t unk278;
-    uint64_t unk280;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk288;
     uint64_t unk290;
     uint64_t unk298;
@@ -257,23 +257,23 @@ public:
     uint64_t unk2d8;
     uint64_t unk2e0;
     uint64_t unk2e8;
-    uint64_t unk2f0;
-    uint64_t unk2f8;
-    uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
-    uint64_t unk318;
-    uint64_t unk320;
-    uint64_t unk328;
-    uint64_t unk330;
-    uint64_t unk338;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
+    uint64_t pCurrentProcess;
+    uint64_t pActorMover;
+    uint64_t pSpeakingAnimArchType;
+    uint64_t spMovementController_pPtr;
+    uint64_t pInitialPackage;
+    uint64_t pCombatController;
+    uint64_t pVendorFaction;
+    uint64_t AVStorage_BaseValuesA_pBuffer;
     uint64_t unk340;
     uint64_t unk348;
-    uint64_t unk350;
+    uint64_t AVStorage_ModifiersA_pBuffer;
     uint64_t unk358;
     uint64_t unk360;
     uint64_t unk368;
-    uint64_t unk370;
+    uint64_t pExclusiveBranch;
     uint64_t unk378;
     uint64_t unk380;
     uint64_t unk388;
@@ -292,8 +292,8 @@ public:
     uint64_t unk3f0;
     uint64_t unk3f8;
     uint64_t unk400;
-    uint64_t unk408;
-    uint64_t unk410;
+    uint64_t pCastPowerItems;
+    uint64_t pSelectedPower;
     TESRace* pRace;                                 // +0x418
 };
 
@@ -391,16 +391,16 @@ public:
     uint64_t unk000;
     uint64_t unk008;
     uint64_t unk010;
-    uint64_t unk018;
+    uint64_t ResourceMap_pTerminator;
     uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
+    uint64_t ResourceMap_pTable;
+    uint64_t ThreadArray_pBuffer;
     uint64_t unk038;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t CurrentThreadStack_pBuffer;
     uint64_t unk050;
     uint64_t unk058;
-    uint64_t unk060;
+    uint64_t pDefaultThread;
     CombatController* pCombatController;            // +0x068
 };
 
@@ -415,9 +415,9 @@ public:
     uint64_t unk000;
     uint64_t unk008;
     uint64_t unk010;
-    uint64_t unk018;
+    uint64_t Map_pTerminator;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t Map_pTable;
     uint64_t unk030;
     uint64_t unk038;
     CombatGroup* pCombatGroup;                      // +0x040
@@ -431,36 +431,36 @@ public:
     unsigned int eCurrentStance;                    // +0x074
     unsigned int eDesiredStance;                    // +0x078
     unsigned int unk07c;
-    uint64_t unk080;
+    uint64_t pCurrentCombatStyle;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t AimControllerArray_pBuffer;
     uint64_t unk0a0;
     uint64_t unk0a8;
-    uint64_t unk0b0;
-    uint64_t unk0b8;
-    uint64_t unk0c0;
+    uint64_t pActiveAimController;
+    uint64_t pCurrentAimController;
+    uint64_t ViewControllerArray_pBuffer;
     uint64_t unk0c8;
     uint64_t unk0d0;
-    uint64_t unk0d8;
-    uint64_t unk0e0;
+    uint64_t pActiveViewController;
+    uint64_t CombatAreaArray_pBuffer;
     uint64_t unk0e8;
     uint64_t unk0f0;
-    uint64_t unk0f8;
-    uint64_t unk100;
+    uint64_t pActiveCombatArea;
+    uint64_t TargetSelectorArray_pBuffer;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
+    uint64_t spDefaultTargetSelector_m_pObject;
+    uint64_t pActiveTargetSelector;
+    uint64_t CombatObjectArray_pBuffer;
     uint64_t unk130;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
-    uint64_t unk158;
+    uint64_t BehaviorTreeMap_pTerminator;
     uint64_t unk160;
-    uint64_t unk168;
+    uint64_t BehaviorTreeMap_pTable;
     uint64_t unk170;
     NiPointer<Actor> spCachedAttacker;              // +0x178
     NiPointer<Actor> spCachedTarget;                // +0x180
@@ -470,7 +470,7 @@ public:
 class CombatBehaviorThread
 {
 public:
-    uint64_t unk000;
+    uint64_t Stack_pBuffer;
     uint64_t unk008;
     uint64_t unk010;
     uint64_t unk018;
@@ -507,10 +507,10 @@ public:
     uint64_t unk110;
     uint64_t unk118;
     uint64_t unk120;
-    uint64_t unk128;
+    uint64_t ContextPtr_pThread;
     uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
+    uint64_t pCurrentNode;
+    uint64_t pPreviousNode;
     uint64_t unk148;
     uint64_t unk150;
     CombatBehaviorController* pController;          // +0x158
@@ -633,7 +633,7 @@ class CombatAcquireObject
 public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;    // +0x00
     uint64_t Object;                                                        // +0x08
-    uint64_t unk010;
+    uint64_t Object_spInstanceData_pPtr;
     float fRadius;                                                          // +0x18
     float fLocationX;                                                       // +0x1c
     float fLocationY;                                                       // +0x20

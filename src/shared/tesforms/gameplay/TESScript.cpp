@@ -1169,7 +1169,7 @@ void Script_ClearAllReferenceObjects(void* script);
 // Script (RTTI: ??_R0?AVScript@@@8). Only the fields touched here are modelled.
 struct Script {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -1562,27 +1562,27 @@ struct ListNode
 class Script
 {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
-    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14();
-    virtual void V15(); virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23(); virtual void V24();
-    virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29();
-    virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33(); virtual void V34();
-    virtual void V35(); virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
-    virtual void V40(); virtual void V41(); virtual void V42(); virtual void LoadBounds(TESFile* file); virtual void V44();
-    virtual void LoadPattern(TESFile* file); virtual void V46(); virtual void V47(); virtual void V48(); virtual void V49();
-    virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54();
-    virtual void V55(); virtual void V56(); virtual void V57(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
-    virtual void V60(); virtual void V61(); virtual void V62(); virtual void V63(); virtual void V64();
-    virtual void V65(); virtual void V66(); virtual void V67(); virtual void* GetObjectTemplate();
+    virtual void V00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent();
+    virtual void V05(); virtual void V06(); virtual void InitializeData(); virtual void ClearData(); virtual void V09();
+    virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange();
+    virtual void FindInFileFast(); virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
+    virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
+    virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle();
+    virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadBounds(TESFile* file); virtual void SavePreviewTransform();
+    virtual void LoadPattern(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
+    virtual void V50(); virtual void V51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy();
+    virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
+    virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate();
+    virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void* GetObjectTemplate();
 
     bool Load(TESFile* file);
 
     uint64_t unk08[3];
     uint8_t  header[0x14];       // +0x20
     uint32_t unk34;
-    uint64_t unk38;
+    uint64_t m_text;
     char*    data;               // +0x40
     uint64_t unk48[2];
     uint64_t lastID;             // +0x58
@@ -2361,7 +2361,7 @@ public:
 
 struct SCRIPT_REFERENCED_OBJECT
 {
-    uint64_t unk00;             // +0x00  cEditorID
+    uint64_t cEditorID_pString;             // +0x00  cEditorID
     uint64_t unk08;             // +0x08
     TESForm* pForm;             // +0x10
     unsigned int uiVariableID;  // +0x18
@@ -2381,18 +2381,18 @@ public:
 
 private:
     uint64_t unk00;            // +0x00
-    uint64_t unk08;            // +0x08
+    uint64_t SourceFiles_pArray;            // +0x08
     uint64_t unk10;            // +0x10
     uint64_t unk18;            // +0x18
-    unsigned int unk20;        // +0x20
+    unsigned int m_header_variableCount;        // +0x20
     unsigned int m_uiRefCount; // +0x24
     uint64_t unk28;            // +0x28
     uint64_t unk30;            // +0x30
-    uint64_t unk38;            // +0x38
-    uint64_t unk40;            // +0x40
+    uint64_t m_text;            // +0x38
+    uint64_t m_data;            // +0x40
     uint64_t unk48;            // +0x48
     uint64_t unk50;            // +0x50
-    uint64_t unk58;            // +0x58
+    uint64_t pParentQuest;            // +0x58
     BSSimpleList<SCRIPT_REFERENCED_OBJECT*> m_referencedObjects; // +0x60
 };
 

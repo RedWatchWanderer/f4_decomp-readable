@@ -253,9 +253,9 @@ namespace ns_hkNativePackfileUtils_unload {
 class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void bufFree(void* p, int nbytes) throw();
 };
 
@@ -901,7 +901,7 @@ namespace ns_hkArray_hkPackfileSectionHeader_hkContainerHeapAllocator_dtor_hkNat
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -939,7 +939,7 @@ namespace ns_hkArray_dtor_LOCALNAMESPACE {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -977,7 +977,7 @@ namespace ns_hkArray_hkVariant_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1015,7 +1015,7 @@ namespace ns_hkArray_hkPackfileSectionHeader_hkContainerHeapAllocator_dtor_hkNat
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1113,9 +1113,9 @@ namespace ns_LOCALNAMESPACE_hkNativeResource_dtor {
 class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void*, int) throw();
 };
 
@@ -1333,7 +1333,7 @@ namespace ns_hkArrayBase_clearAndDeallocate_LOCALNAMESPACE {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1368,7 +1368,7 @@ namespace ns_hkArrayBase_hkVariant_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1403,7 +1403,7 @@ namespace ns_hkArrayBase_hkPackfileSectionHeader_clearAndDeallocate_hkNativePack
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1661,7 +1661,7 @@ namespace ns_hkArray_clearAndDeallocate_hkPackfileSectionHeader_hkContainerHeapA
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1761,7 +1761,7 @@ namespace ns_hkArray_clearAndDeallocate_hkPackfileSectionHeader_hkContainerHeapA
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

@@ -43,7 +43,7 @@ struct __declspec(novtable) ProxyBase {
 class bhkCharProxyControllerCinfo : public ProxyBase {
 public:
     bhkCharProxyControllerCinfo();  // src: RTTI
-    virtual void vf();
+    virtual void SetPositionImpl();
 
 private:
     char pad0[0x98];
@@ -56,13 +56,13 @@ private:
     uint32_t field100, field104;
     char pad2[0x1c];
     int i1;
-    float f2;
+    float ProxyInfo_m_maxCharacterSpeedForSolver;
 };
 
 bhkCharProxyControllerCinfo::bhkCharProxyControllerCinfo() : ProxyBase(true, 0) {
     hknpCharacterProxyCinfo_ctor_bhkCharProxyController(sub);
     i1 = 4;
-    f2 = 10.0f;
+    ProxyInfo_m_maxCharacterSpeedForSolver = 10.0f;
     v1 = _mm_load_ps(g_vectorfConstants_2_m128_f32_0);
     v2 = _mm_load_ps(g_vectorfConstants_2_m128_f32_0);
     q = 0x3f800000ULL;
@@ -1598,70 +1598,70 @@ class bhkCharacterController
 {
 public:
     virtual void Slot00() = 0;
-    virtual void Slot01() = 0;
-    virtual void Slot02() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void GetRTTI() = 0;
     virtual void Slot03() = 0;
     virtual void Slot04() = 0;
-    virtual void Slot05() = 0;
-    virtual void Slot06() = 0;
-    virtual void Slot07() = 0;
-    virtual void Slot08() = 0;
-    virtual void Slot09() = 0;
-    virtual void Slot10() = 0;
-    virtual void Slot11() = 0;
-    virtual void Slot12() = 0;
-    virtual void Slot13() = 0;
-    virtual void Slot14() = 0;
-    virtual void Slot15() = 0;
-    virtual void Slot16() = 0;
-    virtual void Slot17() = 0;
-    virtual void Slot18() = 0;
-    virtual void Slot19() = 0;
-    virtual void Slot20() = 0;
-    virtual void Slot21() = 0;
-    virtual void Slot22() = 0;
-    virtual void Slot23() = 0;
-    virtual void Slot24() = 0;
-    virtual void Slot25() = 0;
-    virtual void Slot26() = 0;
-    virtual void Slot27() = 0;
-    virtual void Slot28() = 0;
-    virtual void Slot29() = 0;
-    virtual void Slot30() = 0;
-    virtual void Slot31() = 0;
-    virtual void Slot32() = 0;
-    virtual void Slot33() = 0;
-    virtual void Slot34() = 0;
-    virtual void Slot35() = 0;
-    virtual void Slot36() = 0;
-    virtual void Slot37() = 0;
-    virtual void Slot38() = 0;
-    virtual void Slot39() = 0;
-    virtual void Slot40() = 0;
-    virtual void Slot41() = 0;
-    virtual void Slot42() = 0;
-    virtual void Slot43() = 0;
-    virtual void Slot44() = 0;
-    virtual void Slot45() = 0;
-    virtual void Slot46() = 0;
-    virtual void Slot47() = 0;
-    virtual void Slot48() = 0;
-    virtual void Slot49() = 0;
-    virtual void Slot50() = 0;
-    virtual void Slot51() = 0;
-    virtual void Slot52() = 0;
-    virtual void Slot53() = 0;
-    virtual void Slot54() = 0;
-    virtual void Slot55() = 0;
-    virtual void Slot56() = 0;
-    virtual void Slot57() = 0;
-    virtual void Slot58() = 0;
-    virtual void Slot59() = 0;
-    virtual void Slot60() = 0;
-    virtual void Slot61() = 0;
-    virtual void Slot62() = 0;
-    virtual void Slot63() = 0;
-    virtual void Slot64() = 0;
+    virtual void IsSwitchNode() = 0;
+    virtual void IsFadeNode() = 0;
+    virtual void IsMultiBoundNode() = 0;
+    virtual void IsGeometry() = 0;
+    virtual void IsTriStrips() = 0;
+    virtual void IsTriShape() = 0;
+    virtual void IsDynamicTriShape() = 0;
+    virtual void IsSegmentedTriShape() = 0;
+    virtual void IsSubIndexTriShape() = 0;
+    virtual void IsNiGeometry() = 0;
+    virtual void IsNiTriBasedGeom() = 0;
+    virtual void IsNiTriShape() = 0;
+    virtual void IsParticlesGeom() = 0;
+    virtual void IsParticleSystem() = 0;
+    virtual void IsLinesGeom() = 0;
+    virtual void IsLight() = 0;
+    virtual void IsBhkNiCollisionObject() = 0;
+    virtual void IsBhkBlendCollisionObject() = 0;
+    virtual void IsBhkRigidBody() = 0;
+    virtual void IsBhkLimitedHingeConstraint() = 0;
+    virtual void IsbhkNPCollisionObject() = 0;
+    virtual void CreateClone() = 0;
+    virtual void LoadBinary() = 0;
+    virtual void LinkObject() = 0;
+    virtual void RegisterStreamables() = 0;
+    virtual void SaveBinary() = 0;
+    virtual void IsEqual() = 0;
+    virtual void ProcessClone() = 0;
+    virtual void PostLinkObject() = 0;
+    virtual void StreamCanSkip() = 0;
+    virtual void GetStreamableRTTI() = 0;
+    virtual void GetBlockAllocationSize() = 0;
+    virtual void GetGroup() = 0;
+    virtual void SetGroup() = 0;
+    virtual void IsNiControllerManager() = 0;
+    virtual void SetSceneGraphObject() = 0;
+    virtual void UpdateWorldData() = 0;
+    virtual void Initialize() = 0;
+    virtual void Convert() = 0;
+    virtual void LockMotionImpl() = 0;
+    virtual void CreateInstance() = 0;
+    virtual void AddToWorld() = 0;
+    virtual void RemoveFromWorld() = 0;
+    virtual void SetCollisionFilterInfo() = 0;
+    virtual void GetKeepDistanceImpl() = 0;
+    virtual void InitPhysicsSystemImpl() = 0;
+    virtual void GetPositionImpl() = 0;
+    virtual void SetPositionImpl() = 0;
+    virtual void GetPredictedPositionImpl() = 0;
+    virtual void ClearPreviousStepCachedDataImpl() = 0;
+    virtual void GetTransformImpl() = 0;
+    virtual void SetTransformImpl() = 0;
+    virtual void GetLinearVelocityImpl() = 0;
+    virtual void SetLinearVelocityImpl() = 0;
+    virtual void CheckPenetrationImpl() = 0;
+    virtual void IntegrateStepImpl() = 0;
+    virtual void FinishMoveImpl() = 0;
+    virtual void CheckSupportImpl() = 0;
+    virtual void SetWorldImpl() = 0;
+    virtual void GetWorldImpl() = 0;
     virtual hknpBodyId GetBodyIdImpl() const = 0;
 
     hknpBodyId GetBodyId() const { return GetBodyIdImpl(); }
@@ -5274,52 +5274,52 @@ class hknpWorld
 public:
     void* unk000;                       // 0x000
     void* unk008;                       // 0x008
-    void* unk010;                       // 0x010
-    void* unk018;                       // 0x018
+    void* m_bodyManager_m_world;                       // 0x010
+    void* m_bodyManager_m_motionManager;                       // 0x018
     hknpBody* m_bodies;                 // 0x020
     void* unk028;                       // 0x028
     void* unk030;                       // 0x030
-    void* unk038;                       // 0x038
+    void* m_bodyManager_m_previousAabbs_m_data;                       // 0x038
     void* unk040;                       // 0x040
-    void* unk048;                       // 0x048
+    void* m_bodyManager_m_bodyNames_m_data;                       // 0x048
     void* unk050;                       // 0x050
-    void* unk058;                       // 0x058
+    void* m_bodyManager_m_propertyMap_m_elem;                       // 0x058
     void* unk060;                       // 0x060
     void* unk068;                       // 0x068
     void* unk070;                       // 0x070
-    void* unk078;                       // 0x078
+    void* m_bodyManager_m_activeBodyIds_m_data;                       // 0x078
     void* unk080;                       // 0x080
-    void* unk088;                       // 0x088
+    void* m_bodyManager_m_bodyIdToCellIndexMap_m_data;                       // 0x088
     void* unk090;                       // 0x090
-    void* unk098;                       // 0x098
+    void* m_bodyManager_m_scheduledBodyChanges_m_data;                       // 0x098
     void* unk0A0;                       // 0x0A0
-    void* unk0A8;                       // 0x0A8
+    void* m_bodyManager_m_scheduledBodyChangeIndices_m_data;                       // 0x0A8
     void* unk0B0;                       // 0x0B0
-    void* unk0B8;                       // 0x0B8
+    void* m_bodyManager_m_bodiesToAddAsActive_m_data;                       // 0x0B8
     void* unk0C0;                       // 0x0C0
-    void* unk0C8;                       // 0x0C8
+    void* m_bodyManager_m_bodiesToAddAsInactive_m_data;                       // 0x0C8
     void* unk0D0;                       // 0x0D0
-    void* unk0D8;                       // 0x0D8
-    void* unk0E0;                       // 0x0E0
+    void* m_motionManager_m_bodyManager;                       // 0x0D8
+    void* m_motionManager_m_motions_m_data;                       // 0x0E0
     void* unk0E8;                       // 0x0E8
     void* unk0F0;                       // 0x0F0
     void* unk0F8;                       // 0x0F8
     void* unk100;                       // 0x100
-    void* unk108;                       // 0x108
+    void* m_motionManager_m_activeMotionGrid_m_data;                       // 0x108
     void* unk110;                       // 0x110
     void* unk118;                       // 0x118
-    void* unk120;                       // 0x120
-    void* unk128;                       // 0x128
+    void* m_constraintManager_m_world;                       // 0x120
+    void* m_constraintManager_m_constraintBuffer;                       // 0x128
     void* unk130;                       // 0x130
     void* unk138;                       // 0x138
     void* unk140;                       // 0x140
     void* unk148;                       // 0x148
-    void* unk150;                       // 0x150
-    void* unk158;                       // 0x158
-    void* unk160;                       // 0x160
-    void* unk168;                       // 0x168
-    void* unk170;                       // 0x170
-    void* unk178;                       // 0x178
+    void* m_modifierManager;                       // 0x150
+    void* m_persistentStreamAllocator_m_pntr;                       // 0x158
+    void* m_stepLocalStreamAllocator;                       // 0x160
+    void* m_simulation;                       // 0x168
+    void* m_spaceSplitter;                       // 0x170
+    void* m_broadPhase;                       // 0x178
     void* unk180;                       // 0x180
     void* unk188;                       // 0x188
     void* unk190;                       // 0x190
@@ -5334,15 +5334,15 @@ public:
     void* unk1D8;                       // 0x1D8
     void* unk1E0;                       // 0x1E0
     void* unk1E8;                       // 0x1E8
-    void* unk1F0;                       // 0x1F0
-    void* unk1F8;                       // 0x1F8
-    void* unk200;                       // 0x200
+    void* m_collisionCacheManager;                       // 0x1F0
+    void* m_collisionDispatcher;                       // 0x1F8
+    void* m_collisionQueryDispatcher;                       // 0x200
     void* unk208;                       // 0x208
-    void* unk210;                       // 0x210
+    void* m_lastFrameContactData_m_allocator;                       // 0x210
     void* unk218;                       // 0x218
-    void* unk220;                       // 0x220
+    void* m_lastFrameContactData_m_blockStreamPpu;                       // 0x220
     void* unk228;                       // 0x228
-    void* unk230;                       // 0x230
+    void* m_lastFrameContactData_m_blocks_m_data;                       // 0x230
     void* unk238;                       // 0x238
     void* unk240;                       // 0x240
     void* unk248;                       // 0x248
@@ -5371,8 +5371,8 @@ public:
     void* unk300;                       // 0x300
     void* unk308;                       // 0x308
     void* unk310;                       // 0x310
-    void* unk318;                       // 0x318
-    void* unk320;                       // 0x320
+    void* m_contactSolver;                       // 0x318
+    void* m_constraintAtomSolver;                       // 0x320
     void* unk328;                       // 0x328
     void* unk330;                       // 0x330
     void* unk338;                       // 0x338
@@ -5415,72 +5415,72 @@ public:
     void* unk460;                       // 0x460
     void* unk468;                       // 0x468
     void* unk470;                       // 0x470
-    void* unk478;                       // 0x478
+    void* m_solverVelocities_m_data;                       // 0x478
     void* unk480;                       // 0x480
-    void* unk488;                       // 0x488
+    void* m_solverSumVelocities_m_data;                       // 0x488
     void* unk490;                       // 0x490
     void* unk498;                       // 0x498
-    void* unk4A0;                       // 0x4A0
+    void* m_deactivationManager;                       // 0x4A0
     void* unk4A8;                       // 0x4A8
-    void* unk4B0;                       // 0x4B0
-    void* unk4B8;                       // 0x4B8
-    void* unk4C0;                       // 0x4C0
-    void* unk4C8;                       // 0x4C8
-    void* unk4D0;                       // 0x4D0
-    void* unk4D8;                       // 0x4D8
-    void* unk4E0;                       // 0x4E0
-    void* unk4E8;                       // 0x4E8
-    void* unk4F0;                       // 0x4F0
-    void* unk4F8;                       // 0x4F8
-    void* unk500;                       // 0x500
-    void* unk508;                       // 0x508
-    void* unk510;                       // 0x510
-    void* unk518;                       // 0x518
-    void* unk520;                       // 0x520
-    void* unk528;                       // 0x528
-    void* unk530;                       // 0x530
-    void* unk538;                       // 0x538
-    void* unk540;                       // 0x540
-    void* unk548;                       // 0x548
-    void* unk550;                       // 0x550
-    void* unk558;                       // 0x558
-    void* unk560;                       // 0x560
-    void* unk568;                       // 0x568
-    void* unk570;                       // 0x570
-    void* unk578;                       // 0x578
-    void* unk580;                       // 0x580
-    void* unk588;                       // 0x588
-    void* unk590;                       // 0x590
-    void* unk598;                       // 0x598
-    void* unk5A0;                       // 0x5A0
-    void* unk5A8;                       // 0x5A8
+    void* m_signals_m_worldDestroyed_m_slots_m_ptrAndInt;                       // 0x4B0
+    void* m_signals_m_worldShifted_m_slots_m_ptrAndInt;                       // 0x4B8
+    void* m_signals_m_bodyBufferFull_m_slots_m_ptrAndInt;                       // 0x4C0
+    void* m_signals_m_bodyBufferChanged_m_slots_m_ptrAndInt;                       // 0x4C8
+    void* m_signals_m_bodyCreated_m_slots_m_ptrAndInt;                       // 0x4D0
+    void* m_signals_m_bodyAdded_m_slots_m_ptrAndInt;                       // 0x4D8
+    void* m_signals_m_bodyRemoved_m_slots_m_ptrAndInt;                       // 0x4E0
+    void* m_signals_m_bodyDestroyed_m_slots_m_ptrAndInt;                       // 0x4E8
+    void* m_signals_m_motionBufferFull_m_slots_m_ptrAndInt;                       // 0x4F0
+    void* m_signals_m_motionBufferChanged_m_slots_m_ptrAndInt;                       // 0x4F8
+    void* m_signals_m_motionCreated_m_slots_m_ptrAndInt;                       // 0x500
+    void* m_signals_m_motionDestroyed_m_slots_m_ptrAndInt;                       // 0x508
+    void* m_signals_m_staticBodyMoved_m_slots_m_ptrAndInt;                       // 0x510
+    void* m_signals_m_bodySwitchStaticDynamic_m_slots_m_ptrAndInt;                       // 0x518
+    void* m_signals_m_bodyAttached_m_slots_m_ptrAndInt;                       // 0x520
+    void* m_signals_m_bodyDetached_m_slots_m_ptrAndInt;                       // 0x528
+    void* m_signals_m_bodyShapeChanged_m_slots_m_ptrAndInt;                       // 0x530
+    void* m_signals_m_bodyChanged_m_slots_m_ptrAndInt;                       // 0x538
+    void* m_signals_m_constraintBufferFull_m_slots_m_ptrAndInt;                       // 0x540
+    void* m_signals_m_constraintBufferChanged_m_slots_m_ptrAndInt;                       // 0x548
+    void* m_signals_m_constraintCreated_m_slots_m_ptrAndInt;                       // 0x550
+    void* m_signals_m_constraintDestroyed_m_slots_m_ptrAndInt;                       // 0x558
+    void* m_signals_m_constraintEnabled_m_slots_m_ptrAndInt;                       // 0x560
+    void* m_signals_m_constraintDisabled_m_slots_m_ptrAndInt;                       // 0x568
+    void* m_signals_m_immediateConstraintAdded_m_slots_m_ptrAndInt;                       // 0x570
+    void* m_signals_m_preCollide_m_slots_m_ptrAndInt;                       // 0x578
+    void* m_signals_m_postCollide_m_slots_m_ptrAndInt;                       // 0x580
+    void* m_signals_m_preSolve_m_slots_m_ptrAndInt;                       // 0x588
+    void* m_signals_m_postSolve_m_slots_m_ptrAndInt;                       // 0x590
+    void* m_commandDispatcher;                       // 0x598
+    void* m_traceDispatcher_m_pntr;                       // 0x5A0
+    void* m_userData;                       // 0x5A8
     void* unk5B0;                       // 0x5B0
     void* unk5B8;                       // 0x5B8
-    void* unk5C0;                       // 0x5C0
-    void* unk5C8;                       // 0x5C8
-    void* unk5D0;                       // 0x5D0
-    void* unk5D8;                       // 0x5D8
-    void* unk5E0;                       // 0x5E0
+    void* m_defaultModifierSet_m_pntr;                       // 0x5C0
+    void* m_materialLibrary_m_pntr;                       // 0x5C8
+    void* m_motionPropertiesLibrary_m_pntr;                       // 0x5D0
+    void* m_qualityLibrary_m_pntr;                       // 0x5D8
+    void* m_dirtyMaterials_m_storage_m_words_m_data;                       // 0x5E0
     void* unk5E8;                       // 0x5E8
     void* unk5F0;                       // 0x5F0
-    void* unk5F8;                       // 0x5F8
+    void* m_dirtyQualities_m_storage_m_words_m_data;                       // 0x5F8
     void* unk600;                       // 0x600
     void* unk608;                       // 0x608
-    void* unk610;                       // 0x610
+    void* m_shapeManager_m_mutableShapeInfos_m_data;                       // 0x610
     void* unk618;                       // 0x618
-    void* unk620;                       // 0x620
+    void* m_shapeManager_m_freeMutableShapeInfos_m_data;                       // 0x620
     void* unk628;                       // 0x628
     void* unk630;                       // 0x630
-    void* unk638;                       // 0x638
-    void* unk640;                       // 0x640
-    void* unk648;                       // 0x648
-    void* unk650;                       // 0x650
+    void* m_shapeTagCodec_m_pntr;                       // 0x638
+    void* m_nullShapeTagCodec;                       // 0x640
+    void* m_eventDispatcher_m_pntr;                       // 0x648
+    void* m_internalPhysicsCommandDispatcher_m_pntr;                       // 0x650
     void* unk658;                       // 0x658
-    void* unk660;                       // 0x660
-    void* unk668;                       // 0x668
+    void* m_postCollideTask;                       // 0x660
+    void* m_postSolveTask;                       // 0x668
     void* unk670;                       // 0x670
-    void* unk678;                       // 0x678
-    void* unk680;                       // 0x680
+    void* m_simulationContext;                       // 0x678
+    void* m_actionManager;                       // 0x680
     void* unk688;                       // 0x688
     mutable hknpThreadSafetyCheck m_threadSafety;   // 0x690
 
@@ -5499,10 +5499,10 @@ class hknpCharacterProxy
 public:
     void* unk000;                      // 0x000
     void* unk008;                      // 0x008
-    void* unk010;                      // 0x010
+    void* m_manifold_m_data;                      // 0x010
     void* unk018;                      // 0x018
-    void* unk020;                      // 0x020
-    void* unk028;                      // 0x028
+    void* m_shape;                      // 0x020
+    void* m_userData;                      // 0x028
     hknpBodyId m_bodyId;                // 0x30
     unsigned int m_collisionFilterInfo; // 0x34
     hknpWorld* m_pWorld;                // 0x38
@@ -5530,9 +5530,9 @@ public:
     void* unk0E8;                      // 0x0E8
     void* unk0F0;                      // 0x0F0
     void* unk0F8;                      // 0x0F8
-    void* unk100;                      // 0x100
+    void* m_listeners_m_data;                      // 0x100
     void* unk108;                      // 0x108
-    void* unk110;                      // 0x110
+    void* m_overlappingTriggers_m_data;                      // 0x110
     void* unk118;                      // 0x118
     void* unk120;                      // 0x120
     void* unk128;                      // 0x128

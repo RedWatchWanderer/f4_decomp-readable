@@ -197,6 +197,7 @@ void AIProcess::CallforHelpQueued(Actor* actor, Crime* crime)
 
 // @f4 0x140e58310
 namespace ns_AIProcess_ProcessAmbushWait_High {
+class BSPathingLocation;
 class TESObjectREFR;
 class TESWorldSpace;
 class PackageTarget;

@@ -176,7 +176,7 @@ class NiAVObject
 {
 public:
     virtual ~NiAVObject();
-    virtual void Unk01();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI() const;
 };
 
@@ -287,10 +287,10 @@ class BSTreeNode : public BSLeafAnimNode
 {
 public:
     uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
@@ -317,8 +317,8 @@ public:
     uint64_t unk0E8;
     uint64_t unk0F0;
     uint64_t unk0F8;
-    uint64_t unk100;
-    uint64_t unk108;
+    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t m_uFlags_Flags;
     Unknown_Instance* instance;  // src: reasoned name
 };
 
@@ -338,11 +338,11 @@ public:
     void RemoveTree(NiAVObject* tree);
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pICamera;
     BSSpinLock treeLock;    // src: reasoned name
     BSSpinLock leafLock;    // src: reasoned name
     BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator> trees;      // src: reasoned name
-    uint64_t unk38;
+    uint64_t kSortedVisibleTreeA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     BSTArray<NiPointer<BSLeafAnimNode>, BSTArrayHeapAllocator> leaves;  // src: reasoned name
@@ -441,10 +441,10 @@ public:
     virtual ~NiAVObject();
 
     uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     NiTransform m_kLocal;
     NiTransform m_kWorld;
 };
@@ -505,9 +505,9 @@ public:
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
-    uint64_t unk138;
+    uint64_t kRoomSharedMap_pTerminator;
     uint64_t unk140;
-    uint64_t unk148;
+    uint64_t kRoomSharedMap_pTable;
     void* pPortalGraphEntry;
     uint32_t kCullMode;
     uint32_t unk15c;
@@ -555,12 +555,12 @@ public:
     uint64_t unk0e8;
     uint64_t unk0f0;
     uint64_t unk0f8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t m_uFlags_Flags;
+    uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
-    uint64_t unk128;
+    uint64_t m_kChildren_m_pBase;
     uint64_t unk130;
     uint64_t unk138;
     BSMultiBound* spMultiBound;
@@ -581,23 +581,23 @@ public:
     uint64_t unk0e8;
     uint64_t unk0f0;
     uint64_t unk0f8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t m_uFlags_Flags;
+    uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
-    uint64_t unk128;
+    uint64_t m_kChildren_m_pBase;
     uint64_t unk130;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
-    uint64_t unk150;
+    uint64_t kLightData_lLightList_pBuffer;
     uint64_t unk158;
     uint64_t unk160;
-    uint64_t unk168;
+    uint64_t kGeomArray_pBuffer;
     uint64_t unk170;
     uint64_t unk178;
-    uint64_t unk180;
+    uint64_t MergedGeomBounds_pBuffer;
     uint64_t unk188;
     uint64_t unk190;
     uint64_t unk198;
@@ -749,10 +749,10 @@ class NiCamera {
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -777,7 +777,7 @@ public:
     virtual ~NiCullingProcess();
 
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_pkVisibleSet;
     NiCamera* m_pkCamera;
     uint64_t unk20;
     uint64_t unk28;

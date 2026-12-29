@@ -4,4 +4,8 @@
 struct CombatBehaviorStack {
     unsigned char* pBuffer;
     unsigned int uiBufferSize, uiSize;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CheckBuffer(unsigned int);
 };

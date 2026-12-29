@@ -408,10 +408,10 @@ uint64_t TESModel_GetModelLength(uint64_t apObj)
 namespace ns_TESModel_GetModel_TESForm {
 struct TESForm {
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v05();
     virtual void v06();
     virtual const char* GetName();
@@ -515,10 +515,10 @@ class BaseFormComponent
 {
 public:
     virtual ~BaseFormComponent();
-    virtual void Unk08();
+    virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void Unk20();
+    virtual void InitComponent();
     virtual void Unk28();
     virtual void CopyComponent(BaseFormComponent* apCopy);
     virtual const char* GetModelName() const;

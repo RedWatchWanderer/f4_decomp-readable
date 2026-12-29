@@ -179,8 +179,8 @@ struct hkSecondaryCommandDispatcher
 {
     virtual ~hkSecondaryCommandDispatcher();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void exec(const hkCommand& command);
 };
 

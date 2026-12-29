@@ -453,11 +453,11 @@ public:
         bool bPassword;
     };
     virtual ~BSVirtualKeyboardDevice();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
+    virtual void Poll();
+    virtual void Shutdown();
+    virtual void IsConnected();
     virtual void Unknown20();
-    virtual void Unknown28();
+    virtual void ClearInputState();
     virtual void Start(const kbInfo& info);
 };
 

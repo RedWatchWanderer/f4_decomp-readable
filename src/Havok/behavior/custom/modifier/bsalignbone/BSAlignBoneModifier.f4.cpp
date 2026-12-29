@@ -136,22 +136,22 @@ public:
     BSAlignBoneModifier(const BSAlignBoneModifier& other);
     virtual ~BSAlignBoneModifier();
 
-    uint8_t f58;                    // 0x58
-    uint16_t f5a;                   // 0x5a
+    uint8_t m_context_m_storage;                    // 0x58
+    uint16_t m_boneIndex;                   // 0x5a
     char pad5c[4];
     Member_hkStringPtr_ctor_2 member;    // 0x60
-    uint8_t f68;
-    uint8_t f69;
-    uint8_t f6a;
+    uint8_t m_rotation_m_bool;
+    uint8_t m_translation_m_bool;
+    uint8_t m_mirrored_m_bool;
     char pad6b;
-    uint16_t f6c;
-    uint16_t f6e;
-    uint8_t f70;
-    uint8_t f71;
+    uint16_t m_weaponBoneIndex;
+    uint16_t m_weaponMirroredBoneIndex;
+    uint8_t m_debugVisuals_m_bool;
+    uint8_t m_debugMode_m_bool;
     char pad72[0x80 - 0x72];
     __m128 v80;
     __m128 v90;
-    uint8_t fa0;
+    uint8_t m_hasTarget_m_bool;
     char pada1[0xb0 - 0xa1];
     __m128 vb0;
     __m128 vc0;
@@ -159,9 +159,9 @@ public:
 };
 
 BSAlignBoneModifier::BSAlignBoneModifier(const BSAlignBoneModifier& other)
-    : hkbModifier(other), f58(other.f58), f5a(other.f5a), member(other.member), f68(other.f68), f69(other.f69),
-      f6a(other.f6a), f6c(other.f6c), f6e(other.f6e), f70(other.f70), f71(other.f71), v80(other.v80), v90(other.v90),
-      fa0(other.fa0), vb0(other.vb0), vc0(other.vc0), vd0(other.vd0)
+    : hkbModifier(other), m_context_m_storage(other.m_context_m_storage), m_boneIndex(other.m_boneIndex), member(other.member), m_rotation_m_bool(other.m_rotation_m_bool), m_translation_m_bool(other.m_translation_m_bool),
+      m_mirrored_m_bool(other.m_mirrored_m_bool), m_weaponBoneIndex(other.m_weaponBoneIndex), m_weaponMirroredBoneIndex(other.m_weaponMirroredBoneIndex), m_debugVisuals_m_bool(other.m_debugVisuals_m_bool), m_debugMode_m_bool(other.m_debugMode_m_bool), v80(other.v80), v90(other.v90),
+      m_hasTarget_m_bool(other.m_hasTarget_m_bool), vb0(other.vb0), vc0(other.vc0), vd0(other.vd0)
 {
 }
 }   // namespace ns_BSAlignBoneModifier_ctor_2

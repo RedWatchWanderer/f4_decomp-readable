@@ -97,23 +97,23 @@ public:
     PipboyDataGroup(PipboyThrottleManager& arThrottleManager, PipboyValue& arRootValue);
     virtual ~PipboyDataGroup();
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PipboyDataMutex_CriticalSection_DebugInfo;
     uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
+    uint64_t PipboyDataMutex_CriticalSection_OwningThread;
+    uint64_t PipboyDataMutex_CriticalSection_LockSemaphore;
+    uint64_t PipboyDataMutex_CriticalSection_SpinCount;
+    uint64_t rThrottleManager;
+    uint64_t rRootValue;
 };
 
 class PipboyMapData : public PipboyDataGroup,
@@ -250,13 +250,13 @@ public:
     void* unk050;
     void* unk058;
     void* unk060;
-    void* unk068;
+    void* pSinksA_pBuffer;
     void* unk070;
     void* unk078;
-    void* unk080;
+    void* pPendingRegistersA_pBuffer;
     void* unk088;
     void* unk090;
-    void* unk098;
+    void* pPendingUnregistersA_pBuffer;
     void* unk0A0;
     void* unk0A8;
     void* unk0B0;
@@ -530,19 +530,19 @@ public:
     virtual ~PipboyDataGroup();
 
     void* unk008;
-    void* unk010;
+    void* pSinksA_pBuffer;
     void* unk018;
     void* unk020;
-    void* unk028;
+    void* pPendingRegistersA_pBuffer;
     void* unk030;
     void* unk038;
-    void* unk040;
+    void* pPendingUnregistersA_pBuffer;
     void* unk048;
     void* unk050;
     void* unk058;
     CRITICAL_SECTION lock;   // 0x60
-    void* unk088;
-    void* unk090;
+    void* rThrottleManager;
+    void* rRootValue;
 };
 
 template <class T>
@@ -640,129 +640,129 @@ public:
     void* unk000;
     void* unk008;   // 0x008
     void* unk010;   // 0x010
-    void* unk018;   // 0x018
+    void* RootObject_pParentValue;   // 0x018
     void* unk020;   // 0x020
     void* unk028;   // 0x028
     void* unk030;   // 0x030
-    void* unk038;   // 0x038
+    void* RootObject_MemberMap_pTerminator;   // 0x038
     void* unk040;   // 0x040
-    void* unk048;   // 0x048
+    void* RootObject_MemberMap_pTable;   // 0x048
     void* unk050;   // 0x050
     void* unk058;   // 0x058
     void* unk060;   // 0x060
-    void* unk068;   // 0x068
+    void* RootObject_AddedMemberIds_pTerminator;   // 0x068
     void* unk070;   // 0x070
-    void* unk078;   // 0x078
-    void* unk080;   // 0x080
+    void* RootObject_AddedMemberIds_pTable;   // 0x078
+    void* RootObject_RemovedMemberIds_pBuffer;   // 0x080
     void* unk088;   // 0x088
     void* unk090;   // 0x090
     void* unk098;   // 0x098
     void* unk0A0;   // 0x0A0
     void* unk0A8;   // 0x0A8
-    void* unk0B0;   // 0x0B0
+    void* StatsData_pSinksA_pBuffer;   // 0x0B0
     void* unk0B8;   // 0x0B8
     void* unk0C0;   // 0x0C0
-    void* unk0C8;   // 0x0C8
+    void* StatsData_pPendingRegistersA_pBuffer;   // 0x0C8
     void* unk0D0;   // 0x0D0
     void* unk0D8;   // 0x0D8
-    void* unk0E0;   // 0x0E0
+    void* StatsData_pPendingUnregistersA_pBuffer;   // 0x0E0
     void* unk0E8;   // 0x0E8
     void* unk0F0;   // 0x0F0
     void* unk0F8;   // 0x0F8
-    void* unk100;   // 0x100
+    void* StatsData_PipboyDataMutex_CriticalSection_DebugInfo;   // 0x100
     void* unk108;   // 0x108
-    void* unk110;   // 0x110
-    void* unk118;   // 0x118
-    void* unk120;   // 0x120
-    void* unk128;   // 0x128
-    void* unk130;   // 0x130
+    void* StatsData_PipboyDataMutex_CriticalSection_OwningThread;   // 0x110
+    void* StatsData_PipboyDataMutex_CriticalSection_LockSemaphore;   // 0x118
+    void* StatsData_PipboyDataMutex_CriticalSection_SpinCount;   // 0x120
+    void* StatsData_rThrottleManager;   // 0x128
+    void* StatsData_rRootValue;   // 0x130
     void* unk138;   // 0x138
     void* unk140;   // 0x140
     void* unk148;   // 0x148
     void* unk150;   // 0x150
     void* unk158;   // 0x158
     void* unk160;   // 0x160
-    void* unk168;   // 0x168
-    void* unk170;   // 0x170
+    void* StatsData_rPlayerStatsObject;   // 0x168
+    void* StatsData_pActiveEffectsArray;   // 0x170
     void* unk178;   // 0x178
     void* unk180;   // 0x180
     void* unk188;   // 0x188
-    void* unk190;   // 0x190
+    void* StatsData_ActiveEffectsMap_pTerminator;   // 0x190
     void* unk198;   // 0x198
-    void* unk1A0;   // 0x1A0
+    void* StatsData_ActiveEffectsMap_pTable;   // 0x1A0
     void* unk1A8;   // 0x1A8
     void* unk1B0;   // 0x1B0
     void* unk1B8;   // 0x1B8
-    void* unk1C0;   // 0x1C0
+    void* StatsData_ActiveEffectEntriesMap_pTerminator;   // 0x1C0
     void* unk1C8;   // 0x1C8
-    void* unk1D0;   // 0x1D0
+    void* StatsData_ActiveEffectEntriesMap_pTable;   // 0x1D0
     void* unk1D8;   // 0x1D8
     void* unk1E0;   // 0x1E0
-    void* unk1E8;   // 0x1E8
+    void* SpecialData_pSinksA_pBuffer;   // 0x1E8
     void* unk1F0;   // 0x1F0
     void* unk1F8;   // 0x1F8
-    void* unk200;   // 0x200
+    void* SpecialData_pPendingRegistersA_pBuffer;   // 0x200
     void* unk208;   // 0x208
     void* unk210;   // 0x210
-    void* unk218;   // 0x218
+    void* SpecialData_pPendingUnregistersA_pBuffer;   // 0x218
     void* unk220;   // 0x220
     void* unk228;   // 0x228
     void* unk230;   // 0x230
-    void* unk238;   // 0x238
+    void* SpecialData_PipboyDataMutex_CriticalSection_DebugInfo;   // 0x238
     void* unk240;   // 0x240
-    void* unk248;   // 0x248
-    void* unk250;   // 0x250
-    void* unk258;   // 0x258
-    void* unk260;   // 0x260
-    void* unk268;   // 0x268
+    void* SpecialData_PipboyDataMutex_CriticalSection_OwningThread;   // 0x248
+    void* SpecialData_PipboyDataMutex_CriticalSection_LockSemaphore;   // 0x250
+    void* SpecialData_PipboyDataMutex_CriticalSection_SpinCount;   // 0x258
+    void* SpecialData_rThrottleManager;   // 0x260
+    void* SpecialData_rRootValue;   // 0x268
     void* unk270;   // 0x270
-    void* unk278;   // 0x278
+    void* SpecialData_rSpecialsArray;   // 0x278
     void* unk280;   // 0x280
     void* unk288;   // 0x288
-    void* unk290;   // 0x290
+    void* PerksData_pSinksA_pBuffer;   // 0x290
     void* unk298;   // 0x298
     void* unk2A0;   // 0x2A0
-    void* unk2A8;   // 0x2A8
+    void* PerksData_pPendingRegistersA_pBuffer;   // 0x2A8
     void* unk2B0;   // 0x2B0
     void* unk2B8;   // 0x2B8
-    void* unk2C0;   // 0x2C0
+    void* PerksData_pPendingUnregistersA_pBuffer;   // 0x2C0
     void* unk2C8;   // 0x2C8
     void* unk2D0;   // 0x2D0
     void* unk2D8;   // 0x2D8
-    void* unk2E0;   // 0x2E0
+    void* PerksData_PipboyDataMutex_CriticalSection_DebugInfo;   // 0x2E0
     void* unk2E8;   // 0x2E8
-    void* unk2F0;   // 0x2F0
-    void* unk2F8;   // 0x2F8
-    void* unk300;   // 0x300
-    void* unk308;   // 0x308
-    void* unk310;   // 0x310
+    void* PerksData_PipboyDataMutex_CriticalSection_OwningThread;   // 0x2F0
+    void* PerksData_PipboyDataMutex_CriticalSection_LockSemaphore;   // 0x2F8
+    void* PerksData_PipboyDataMutex_CriticalSection_SpinCount;   // 0x300
+    void* PerksData_rThrottleManager;   // 0x308
+    void* PerksData_rRootValue;   // 0x310
     void* unk318;   // 0x318
-    void* unk320;   // 0x320
-    void* unk328;   // 0x328
+    void* PerksData_rPerkChains;   // 0x320
+    void* PerksData_PerkChainRoots_pBuffer;   // 0x328
     void* unk330;   // 0x330
     void* unk338;   // 0x338
-    void* unk340;   // 0x340
+    void* PerksData_PerksArray_pBuffer;   // 0x340
     void* unk348;   // 0x348
     void* unk350;   // 0x350
     void* unk358;   // 0x358
     void* unk360;   // 0x360
-    void* unk368;   // 0x368
+    void* InventoryData_pSinksA_pBuffer;   // 0x368
     void* unk370;   // 0x370
     void* unk378;   // 0x378
-    void* unk380;   // 0x380
+    void* InventoryData_pPendingRegistersA_pBuffer;   // 0x380
     void* unk388;   // 0x388
     void* unk390;   // 0x390
-    void* unk398;   // 0x398
+    void* InventoryData_pPendingUnregistersA_pBuffer;   // 0x398
     void* unk3A0;   // 0x3A0
     void* unk3A8;   // 0x3A8
     void* unk3B0;   // 0x3B0
-    void* unk3B8;   // 0x3B8
+    void* InventoryData_PipboyDataMutex_CriticalSection_DebugInfo;   // 0x3B8
     void* unk3C0;   // 0x3C0
-    void* unk3C8;   // 0x3C8
-    void* unk3D0;   // 0x3D0
-    void* unk3D8;   // 0x3D8
-    void* unk3E0;   // 0x3E0
-    void* unk3E8;   // 0x3E8
+    void* InventoryData_PipboyDataMutex_CriticalSection_OwningThread;   // 0x3C8
+    void* InventoryData_PipboyDataMutex_CriticalSection_LockSemaphore;   // 0x3D0
+    void* InventoryData_PipboyDataMutex_CriticalSection_SpinCount;   // 0x3D8
+    void* InventoryData_rThrottleManager;   // 0x3E0
+    void* InventoryData_rRootValue;   // 0x3E8
     void* unk3F0;   // 0x3F0
     void* unk3F8;   // 0x3F8
     void* unk400;   // 0x400
@@ -773,124 +773,124 @@ public:
     void* unk428;   // 0x428
     void* unk430;   // 0x430
     void* unk438;   // 0x438
-    void* unk440;   // 0x440
+    void* InventoryData_rInventoryObject;   // 0x440
     void* unk448;   // 0x448
     void* unk450;   // 0x450
     void* unk458;   // 0x458
-    void* unk460;   // 0x460
+    void* InventoryData_ItemEntries_pTerminator;   // 0x460
     void* unk468;   // 0x468
-    void* unk470;   // 0x470
+    void* InventoryData_ItemEntries_pTable;   // 0x470
     void* unk478;   // 0x478
     void* unk480;   // 0x480
     void* unk488;   // 0x488
-    void* unk490;   // 0x490
+    void* InventoryData_InvComponents_pTerminator;   // 0x490
     void* unk498;   // 0x498
-    void* unk4A0;   // 0x4A0
-    void* unk4A8;   // 0x4A8
+    void* InventoryData_InvComponents_pTable;   // 0x4A0
+    void* InventoryData_SortedItems_pBuffer;   // 0x4A8
     void* unk4B0;   // 0x4B0
     void* unk4B8;   // 0x4B8
     void* unk4C0;   // 0x4C0
     void* unk4C8;   // 0x4C8
     void* unk4D0;   // 0x4D0
-    void* unk4D8;   // 0x4D8
+    void* InventoryData_QueuedRepopulateCategories_pTerminator;   // 0x4D8
     void* unk4E0;   // 0x4E0
-    void* unk4E8;   // 0x4E8
+    void* InventoryData_QueuedRepopulateCategories_pTable;   // 0x4E8
     void* unk4F0;   // 0x4F0
     void* unk4F8;   // 0x4F8
-    void* unk500;   // 0x500
+    void* QuestData_pSinksA_pBuffer;   // 0x500
     void* unk508;   // 0x508
     void* unk510;   // 0x510
-    void* unk518;   // 0x518
+    void* QuestData_pPendingRegistersA_pBuffer;   // 0x518
     void* unk520;   // 0x520
     void* unk528;   // 0x528
-    void* unk530;   // 0x530
+    void* QuestData_pPendingUnregistersA_pBuffer;   // 0x530
     void* unk538;   // 0x538
     void* unk540;   // 0x540
     void* unk548;   // 0x548
-    void* unk550;   // 0x550
+    void* QuestData_PipboyDataMutex_CriticalSection_DebugInfo;   // 0x550
     void* unk558;   // 0x558
-    void* unk560;   // 0x560
-    void* unk568;   // 0x568
-    void* unk570;   // 0x570
-    void* unk578;   // 0x578
-    void* unk580;   // 0x580
+    void* QuestData_PipboyDataMutex_CriticalSection_OwningThread;   // 0x560
+    void* QuestData_PipboyDataMutex_CriticalSection_LockSemaphore;   // 0x568
+    void* QuestData_PipboyDataMutex_CriticalSection_SpinCount;   // 0x570
+    void* QuestData_rThrottleManager;   // 0x578
+    void* QuestData_rRootValue;   // 0x580
     void* unk588;   // 0x588
     void* unk590;   // 0x590
     void* unk598;   // 0x598
-    void* unk5A0;   // 0x5A0
+    void* QuestData_rQuestArray;   // 0x5A0
     void* unk5A8;   // 0x5A8
     void* unk5B0;   // 0x5B0
     void* unk5B8;   // 0x5B8
-    void* unk5C0;   // 0x5C0
+    void* QuestData_ObjectivesByQuest_pTerminator;   // 0x5C0
     void* unk5C8;   // 0x5C8
-    void* unk5D0;   // 0x5D0
+    void* QuestData_ObjectivesByQuest_pTable;   // 0x5D0
     void* unk5D8;   // 0x5D8
     void* unk5E0;   // 0x5E0
-    void* unk5E8;   // 0x5E8
+    void* WorkshopData_pSinksA_pBuffer;   // 0x5E8
     void* unk5F0;   // 0x5F0
     void* unk5F8;   // 0x5F8
-    void* unk600;   // 0x600
+    void* WorkshopData_pPendingRegistersA_pBuffer;   // 0x600
     void* unk608;   // 0x608
     void* unk610;   // 0x610
-    void* unk618;   // 0x618
+    void* WorkshopData_pPendingUnregistersA_pBuffer;   // 0x618
     void* unk620;   // 0x620
     void* unk628;   // 0x628
     void* unk630;   // 0x630
-    void* unk638;   // 0x638
+    void* WorkshopData_PipboyDataMutex_CriticalSection_DebugInfo;   // 0x638
     void* unk640;   // 0x640
-    void* unk648;   // 0x648
-    void* unk650;   // 0x650
-    void* unk658;   // 0x658
-    void* unk660;   // 0x660
-    void* unk668;   // 0x668
+    void* WorkshopData_PipboyDataMutex_CriticalSection_OwningThread;   // 0x648
+    void* WorkshopData_PipboyDataMutex_CriticalSection_LockSemaphore;   // 0x650
+    void* WorkshopData_PipboyDataMutex_CriticalSection_SpinCount;   // 0x658
+    void* WorkshopData_rThrottleManager;   // 0x660
+    void* WorkshopData_rRootValue;   // 0x668
     void* unk670;   // 0x670
     void* unk678;   // 0x678
-    void* unk680;   // 0x680
+    void* WorkshopData_rWorkshopArray;   // 0x680
     void* unk688;   // 0x688
     void* unk690;   // 0x690
     void* unk698;   // 0x698
-    void* unk6A0;   // 0x6A0
+    void* WorkshopData_WorkshopMap_pTerminator;   // 0x6A0
     void* unk6A8;   // 0x6A8
-    void* unk6B0;   // 0x6B0
+    void* WorkshopData_WorkshopMap_pTable;   // 0x6B0
     void* unk6B8;   // 0x6B8
     void* unk6C0;   // 0x6C0
     void* unk6C8;   // 0x6C8
-    void* unk6D0;   // 0x6D0
+    void* WorkshopData_RatingUpdateFunctions_pTerminator;   // 0x6D0
     void* unk6D8;   // 0x6D8
-    void* unk6E0;   // 0x6E0
+    void* WorkshopData_RatingUpdateFunctions_pTable;   // 0x6E0
     void* unk6E8;   // 0x6E8
     void* unk6F0;   // 0x6F0
     void* unk6F8;   // 0x6F8
-    void* unk700;   // 0x700
+    void* WorkshopData_GetValueFunctions_pTerminator;   // 0x700
     void* unk708;   // 0x708
-    void* unk710;   // 0x710
+    void* WorkshopData_GetValueFunctions_pTable;   // 0x710
     void* unk718;   // 0x718
     void* unk720;   // 0x720
-    void* unk728;   // 0x728
+    void* LogData_pSinksA_pBuffer;   // 0x728
     void* unk730;   // 0x730
     void* unk738;   // 0x738
-    void* unk740;   // 0x740
+    void* LogData_pPendingRegistersA_pBuffer;   // 0x740
     void* unk748;   // 0x748
     void* unk750;   // 0x750
-    void* unk758;   // 0x758
+    void* LogData_pPendingUnregistersA_pBuffer;   // 0x758
     void* unk760;   // 0x760
     void* unk768;   // 0x768
     void* unk770;   // 0x770
-    void* unk778;   // 0x778
+    void* LogData_PipboyDataMutex_CriticalSection_DebugInfo;   // 0x778
     void* unk780;   // 0x780
-    void* unk788;   // 0x788
-    void* unk790;   // 0x790
-    void* unk798;   // 0x798
-    void* unk7A0;   // 0x7A0
-    void* unk7A8;   // 0x7A8
+    void* LogData_PipboyDataMutex_CriticalSection_OwningThread;   // 0x788
+    void* LogData_PipboyDataMutex_CriticalSection_LockSemaphore;   // 0x790
+    void* LogData_PipboyDataMutex_CriticalSection_SpinCount;   // 0x798
+    void* LogData_rThrottleManager;   // 0x7A0
+    void* LogData_rRootValue;   // 0x7A8
     void* unk7B0;   // 0x7B0
-    void* unk7B8;   // 0x7B8
+    void* LogData_rStatTypeArray;   // 0x7B8
     void* unk7C0;   // 0x7C0
     void* unk7C8;   // 0x7C8
     void* unk7D0;   // 0x7D0
-    void* unk7D8;   // 0x7D8
+    void* LogData_StatMap_pTerminator;   // 0x7D8
     void* unk7E0;   // 0x7E0
-    void* unk7E8;   // 0x7E8
+    void* LogData_StatMap_pTable;   // 0x7E8
     PipboyMapData unk7F0;   // 0x7F0
 };
 
@@ -1434,17 +1434,17 @@ public:
     uint64_t unk50;             // 50
     uint64_t unk58;             // 58
     uint64_t unk60;             // 60
-    uint64_t unk68;             // 68
+    uint64_t pSinksA_pBuffer;             // 68
     uint64_t unk70;             // 70
     uint64_t unk78;             // 78
-    uint64_t unk80;             // 80
+    uint64_t pPendingRegistersA_pBuffer;             // 80
     uint64_t unk88;             // 88
     uint64_t unk90;             // 90
-    uint64_t unk98;             // 98
+    uint64_t pPendingUnregistersA_pBuffer;             // 98
     uint64_t unka0;             // a0
     uint64_t unka8;             // a8
     uint64_t unkb0;             // b0
-    uint64_t unkb8;             // b8
+    uint64_t pParentCell;             // b8
     uint64_t unkc0;             // c0
     uint64_t unkc8;             // c8
     NiPoint3 data_location;     // d0
@@ -1459,18 +1459,18 @@ public:
     void AdjustMapMarkerCoord(NiPoint3& arPoint, bool abReverse);
 
     uint64_t unk20;             // 20
-    uint64_t unk28;             // 28
+    uint64_t strFullName_StringData_pData;             // 28
     uint64_t unk30;             // 30
-    uint64_t unk38;             // 38
+    uint64_t TextureName_pData;             // 38
     uint64_t unk40;             // 40
     uint64_t unk48;             // 48
     uint64_t unk50;             // 50
-    uint64_t unk58;             // 58
+    uint64_t CellMap_pTerminator;             // 58
     uint64_t unk60;             // 60
-    uint64_t unk68;             // 68
-    uint64_t unk70;             // 70
-    uint64_t unk78;             // 78
-    uint64_t unk80;             // 80
+    uint64_t CellMap_pTable;             // 68
+    uint64_t pPersistentCell;             // 70
+    uint64_t pTerrainManager;             // 78
+    uint64_t pClimate;             // 80
     uint8_t cFlags;             // 88
 };
 
@@ -1553,13 +1553,13 @@ class PipboyDataGroup
 public:
     uint64_t unk00;             // 00
     uint64_t unk08;             // 08
-    uint64_t unk10;             // 10
+    uint64_t pSinksA_pBuffer;             // 10
     uint64_t unk18;             // 18
     uint64_t unk20;             // 20
-    uint64_t unk28;             // 28
+    uint64_t pPendingRegistersA_pBuffer;             // 28
     uint64_t unk30;             // 30
     uint64_t unk38;             // 38
-    uint64_t unk40;             // 40
+    uint64_t pPendingUnregistersA_pBuffer;             // 40
     uint64_t unk48;             // 48
     uint64_t unk50;             // 50
     uint64_t unk58;             // 58
@@ -1577,8 +1577,8 @@ private:
 
 public:
 
-    uint64_t unk88;                     // 88
-    uint64_t unk90;                     // 90
+    uint64_t rThrottleManager;                     // 88
+    uint64_t rRootValue;                     // 90
     uint64_t unk98;                     // 98
     uint64_t unka0;                     // a0
     uint64_t unka8;                     // a8
@@ -1589,37 +1589,37 @@ public:
     uint64_t unkd0;                     // d0
     uint64_t unkd8;                     // d8
     uint64_t unke0;                     // e0
-    uint64_t unke8;                     // e8
+    uint64_t rMapObject;                     // e8
     uint64_t unkf0;                     // f0
     uint64_t unkf8;                     // f8
     uint64_t unk100;                    // 100
-    uint64_t unk108;                    // 108
+    uint64_t TravelLocationsMarkers_pTerminator;                    // 108
     uint64_t unk110;                    // 110
-    uint64_t unk118;                    // 118
+    uint64_t TravelLocationsMarkers_pTable;                    // 118
     uint64_t unk120;                    // 120
     uint64_t unk128;                    // 128
     uint64_t unk130;                    // 130
-    uint64_t unk138;                    // 138
+    uint64_t TravelLocationRefrHandles_pTerminator;                    // 138
     uint64_t unk140;                    // 140
-    uint64_t unk148;                    // 148
-    uint64_t unk150;                    // 150
+    uint64_t TravelLocationRefrHandles_pTable;                    // 148
+    uint64_t DoorMarkers_pBuffer;                    // 150
     uint64_t unk158;                    // 158
     uint64_t unk160;                    // 160
-    uint64_t unk168;                    // 168
+    uint64_t DoorRefrHandles_pBuffer;                    // 168
     uint64_t unk170;                    // 170
     uint64_t unk178;                    // 178
     uint64_t unk180;                    // 180
     uint64_t unk188;                    // 188
     uint64_t unk190;                    // 190
-    uint64_t unk198;                    // 198
+    uint64_t LocalQuestMarkers_pTerminator;                    // 198
     uint64_t unk1a0;                    // 1a0
-    uint64_t unk1a8;                    // 1a8
+    uint64_t LocalQuestMarkers_pTable;                    // 1a8
     uint64_t unk1b0;                    // 1b0
     uint64_t unk1b8;                    // 1b8
     uint64_t unk1c0;                    // 1c0
-    uint64_t unk1c8;                    // 1c8
+    uint64_t WorldQuestMarkers_pTerminator;                    // 1c8
     uint64_t unk1d0;                    // 1d0
-    uint64_t unk1d8;                    // 1d8
+    uint64_t WorldQuestMarkers_pTable;                    // 1d8
     NiPoint3 PlayerLastLocalPosition;   // 1e0
     NiPoint3 PlayerLastWorldPosition;   // 1ec
     PipboyObject* pLocalPlayerMarker;   // 1f8
@@ -2420,7 +2420,7 @@ public:
     template <class Functor>
     void VisitTargets(Functor& arFunctor);
 
-    void* unk00;
+    void* strDisplayText_StringData_pData;
     TESQuest* pOwningQuest;   // 0x8
 };
 
@@ -2443,7 +2443,7 @@ public:
 
     void* unk00;
     void* unk08;
-    void* unk10;
+    void* pParentValue;
 };
 
 // An object shown by the Pipboy, with its own value
@@ -2465,8 +2465,8 @@ class BGSInstancedQuestObjective
 {
 public:
     BGSQuestObjective* pObjective;   // 0x00
-    unsigned int unk08;              // 0x08
-    unsigned int unk0C;              // 0x0C
+    unsigned int uiInstanceID;              // 0x08
+    unsigned int eInstanceState;              // 0x0C
 };
 
 class TESQuest
@@ -2475,13 +2475,13 @@ public:
     bool GetActive() const;
 
     void* unk00;
-    void* unk08;
+    void* SourceFiles_pArray;
     void* unk10;
     void* unk18;
     void* unk20;
     void* unk28;
-    void* unk30;
-    void* unk38;
+    void* strFullName_StringData_pData;
+    void* InstanceDataA_pBuffer;
     void* unk40;
     void* unk48;
     unsigned int uiCurrentInstanceID;   // 0x50
@@ -2495,7 +2495,7 @@ public:
     bool GetQuestTargetArray(TESQuest* const& arOwner, QuestTargetArray*& arTargets);
 
     void* unk000;
-    void* unk008;
+    void* SourceFiles_pArray;
     void* unk010;
     void* unk018;
     void* unk020;
@@ -2513,23 +2513,23 @@ public:
     void* unk080;
     void* unk088;
     void* unk090;
-    void* unk098;
+    void* pPendingUnregistersA_pBuffer;
     void* unk0A0;
     void* unk0A8;
     void* unk0B0;
-    void* unk0B8;
+    void* pParentCell;
     void* unk0C0;
     void* unk0C8;
     void* unk0D0;
     void* unk0D8;
-    void* unk0E0;
+    void* data_pObjectReference;
     void* unk0E8;
-    void* unk0F0;
-    void* unk0F8;
-    void* unk100;
+    void* pLoadedData;
+    void* pInventoryList;
+    void* spExtraList_pPtr;
     void* unk108;
     void* unk110;
-    void* unk118;
+    void* pPostUpdateDispelList;
     void* unk120;
     void* unk128;
     void* unk130;
@@ -2541,10 +2541,10 @@ public:
     void* unk160;
     void* unk168;
     void* unk170;
-    void* unk178;
+    void* pSinksA_pBuffer;
     void* unk180;
     void* unk188;
-    void* unk190;
+    void* pPendingRegistersA_pBuffer;
     void* unk198;
     void* unk1A0;
     void* unk1A8;
@@ -2588,23 +2588,23 @@ public:
     void* unk2D8;
     void* unk2E0;
     void* unk2E8;
-    void* unk2F0;
-    void* unk2F8;
-    void* unk300;
-    void* unk308;
-    void* unk310;
-    void* unk318;
-    void* unk320;
-    void* unk328;
-    void* unk330;
-    void* unk338;
+    void* pEditorLocForm;
+    void* pEditorLocation;
+    void* pCurrentProcess;
+    void* pActorMover;
+    void* pSpeakingAnimArchType;
+    void* spMovementController_pPtr;
+    void* pInitialPackage;
+    void* pCombatController;
+    void* pVendorFaction;
+    void* AVStorage_BaseValuesA_pBuffer;
     void* unk340;
     void* unk348;
-    void* unk350;
+    void* AVStorage_ModifiersA_pBuffer;
     void* unk358;
     void* unk360;
     void* unk368;
-    void* unk370;
+    void* pExclusiveBranch;
     void* unk378;
     void* unk380;
     void* unk388;
@@ -2623,11 +2623,11 @@ public:
     void* unk3F0;
     void* unk3F8;
     void* unk400;
-    void* unk408;
-    void* unk410;
-    void* unk418;
-    void* unk420;
-    void* unk428;
+    void* pCastPowerItems;
+    void* pSelectedPower;
+    void* pRace;
+    void* pPerks;
+    void* spBiped_pPtr;
     void* unk430;
     void* unk438;
     void* unk440;
@@ -2696,15 +2696,15 @@ public:
     void* unk638;
     void* unk640;
     void* unk648;
-    void* unk650;
+    void* CrimeGoldMap_pTerminator;
     void* unk658;
-    void* unk660;
+    void* CrimeGoldMap_pTable;
     void* unk668;
     void* unk670;
     void* unk678;
-    void* unk680;
+    void* StolenItemValueMap_pTerminator;
     void* unk688;
-    void* unk690;
+    void* StolenItemValueMap_pTable;
     void* unk698;
     void* unk6A0;
     void* unk6A8;
@@ -2714,9 +2714,9 @@ public:
     void* unk6C8;
     void* unk6D0;
     void* unk6D8;
-    void* unk6E0;
+    void* FactionOwnerFriendsMap_pTerminator;
     void* unk6E8;
-    void* unk6F0;
+    void* FactionOwnerFriendsMap_pTable;
     void* unk6F8;
     void* unk700;
     void* unk708;
@@ -2725,26 +2725,26 @@ public:
     void* unk720;
     void* unk728;
     void* unk730;
-    void* unk738;
+    void* CurrentMapMarkers_pBuffer;
     void* unk740;
     void* unk748;
-    void* unk750;
+    void* VelocityArray_pBuffer;
     void* unk758;
     void* unk760;
-    void* unk768;
+    void* RunesCast_pBuffer;
     void* unk770;
     void* unk778;
-    void* unk780;
+    void* pAnimationImageSpaceModifierA_pBuffer;
     void* unk788;
     void* unk790;
-    void* unk798;
+    void* pAnimationImageSpaceInstanceA_pBuffer;
     void* unk7A0;
     void* unk7A8;
-    void* unk7B0;
+    void* PlayerLights_pBuffer;
     void* unk7B8;
     void* unk7C0;
-    void* unk7C8;
-    void* unk7D0;
+    void* listQuestLog_m_item;
+    void* listQuestLog_m_pkNext;
     BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> runningObjectives;   // 0x7d8
 };
 
@@ -2782,7 +2782,7 @@ private:
         MapMarker::MARKER_SCOPE eScope;                                                  // 0x20
         float fHeightReference;                                                          // 0x24
         PipboyThrottleManager& rThrottleManager;                                         // 0x28
-        float unk30;                                                                     // 0x30
+        float pPendingRegistersA_iAllocSize;                                                                     // 0x30
         StdFunction unk38;                                                               // 0x38
         float unk58;                                                                     // 0x58
         StdFunction unk60;                                                               // 0x60
@@ -2797,13 +2797,13 @@ private:
 
     void* unk00;
     void* unk08;
-    void* unk10;
+    void* pSinksA_pBuffer;
     void* unk18;
     void* unk20;
-    void* unk28;
+    void* pPendingRegistersA_pBuffer;
     void* unk30;
     void* unk38;
-    void* unk40;
+    void* pPendingUnregistersA_pBuffer;
     void* unk48;
     void* unk50;
     void* unk58;
@@ -2822,7 +2822,7 @@ void PipboyMapData::UpdateQuestMarkers(PipboyArray& arQuestMarkers, BSTHashMap<R
         const BGSInstancedQuestObjective* pObjectives = (const BGSInstancedQuestObjective*)pPlayer->runningObjectives.data;
         const BGSInstancedQuestObjective objective = pObjectives[i];
         TESQuest* pobjectiveOwner = objective.pObjective->pOwningQuest;
-        if (pobjectiveOwner && pobjectiveOwner->GetActive() && objective.unk0C == 1 && objective.unk08 == pobjectiveOwner->uiCurrentInstanceID)
+        if (pobjectiveOwner && pobjectiveOwner->GetActive() && objective.eInstanceState == 1 && objective.uiInstanceID == pobjectiveOwner->uiCurrentInstanceID)
         {
             QuestTargetArray* pactiveTargets = 0;
             // Q14: read through the player pointer again here
@@ -2958,10 +2958,10 @@ class PipboyValue
 {
 public:
     virtual ~PipboyValue();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     virtual void SetDirty();
 
     unsigned int uiID;          // 0x08
@@ -4275,37 +4275,37 @@ public:
     void* fullName;             // 28
     void* keywordFormBase;      // 30
     uint64_t unk38;             // 38
-    uint64_t unk40;             // 40
+    uint64_t pKeywordsA;             // 40
     uint64_t unk48;             // 48
-    uint64_t unk50;             // 50
-    uint64_t unk58;             // 58
-    uint64_t unk60;             // 60
-    uint64_t unk68;             // 68
+    uint64_t pParentLoc;             // 50
+    uint64_t pUnreportedCrimeFaction;             // 58
+    uint64_t pMusicType;             // 60
+    uint64_t pZone;             // 68
     uint64_t unk70;             // 70
     uint64_t unk78;             // 78
-    uint64_t unk80;             // 80
+    uint64_t SpecialRefsA_pBuffer;             // 80
     uint64_t unk88;             // 88
     uint64_t unk90;             // 90
-    uint64_t unk98;             // 98
+    uint64_t UniqueNPCsA_pBuffer;             // 98
     uint64_t unka0;             // a0
     uint64_t unka8;             // a8
-    uint64_t unkb0;             // b0
-    uint64_t unkb8;             // b8
+    uint64_t pOverrideData;             // b0
+    uint64_t NewUnloadedRefsA_pBuffer;             // b8
     uint64_t unkc0;             // c0
     uint64_t unkc8;             // c8
-    uint64_t unkd0;             // d0
+    uint64_t NewSpecialRefsA_pBuffer;             // d0
     uint64_t unkd8;             // d8
     uint64_t unke0;             // e0
-    uint64_t unke8;             // e8
-    uint64_t unkf0;             // f0
+    uint64_t spPromoteRefsTask_m_pObject;             // e8
+    uint64_t PromotedRefsArray_pBuffer;             // f0
     uint64_t unkf8;             // f8
     uint64_t unk100;            // 100
     uint64_t unk108;            // 108
-    uint64_t unk110;            // 110
+    uint64_t KeywordDataA_pBuffer;            // 110
     uint64_t unk118;            // 118
     uint64_t unk120;            // 120
     uint64_t unk128;            // 128
-    uint32_t unk130;            // 130
+    uint32_t uiLastChecked;            // 130
     bool cleared;               // 134
 };
 
@@ -4478,23 +4478,23 @@ class PipboyMapData
 public:
     uint64_t unk00;             // 00
     uint64_t unk08;             // 08
-    uint64_t unk10;             // 10
+    uint64_t pSinksA_pBuffer;             // 10
     uint64_t unk18;             // 18
     uint64_t unk20;             // 20
-    uint64_t unk28;             // 28
+    uint64_t pPendingRegistersA_pBuffer;             // 28
     uint64_t unk30;             // 30
     uint64_t unk38;             // 38
-    uint64_t unk40;             // 40
+    uint64_t pPendingUnregistersA_pBuffer;             // 40
     uint64_t unk48;             // 48
     uint64_t unk50;             // 50
     uint64_t unk58;             // 58
-    uint64_t unk60;             // 60
+    uint64_t PipboyDataMutex_CriticalSection_DebugInfo;             // 60
     uint64_t unk68;             // 68
-    uint64_t unk70;             // 70
-    uint64_t unk78;             // 78
-    uint64_t unk80;             // 80
-    uint64_t unk88;             // 88
-    uint64_t unk90;             // 90
+    uint64_t PipboyDataMutex_CriticalSection_OwningThread;             // 70
+    uint64_t PipboyDataMutex_CriticalSection_LockSemaphore;             // 78
+    uint64_t PipboyDataMutex_CriticalSection_SpinCount;             // 80
+    uint64_t rThrottleManager;             // 88
+    uint64_t rRootValue;             // 90
     uint64_t unk98;             // 98
     uint64_t unka0;             // a0
     uint64_t unka8;             // a8
@@ -4505,13 +4505,13 @@ public:
     uint64_t unkd0;             // d0
     uint64_t unkd8;             // d8
     uint64_t unke0;             // e0
-    uint64_t unke8;             // e8
+    uint64_t rMapObject;             // e8
     uint64_t unkf0;             // f0
     uint64_t unkf8;             // f8
     uint64_t unk100;            // 100
-    uint64_t unk108;            // 108
+    uint64_t TravelLocationsMarkers_pTerminator;            // 108
     uint64_t unk110;            // 110
-    uint64_t unk118;            // 118
+    uint64_t TravelLocationsMarkers_pTable;            // 118
     BSTHashMap<unsigned int, BSPointerHandle<TESObjectREFR> > travelMarkerHandles;    // 120
 };
 

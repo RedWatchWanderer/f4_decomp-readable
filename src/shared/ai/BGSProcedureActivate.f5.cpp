@@ -75,7 +75,7 @@ public:
     virtual void InterruptSitSleep();
     virtual void R250(); virtual void R251(); virtual void R252(); virtual void R253();
     virtual bool IsFlyingOrLanding();
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;   // 0x10
     uint32_t iFormID;   // 0x14
     uint16_t usChangeFlags;   // 0x18
@@ -88,7 +88,7 @@ class TESPackage
 {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint32_t iPackFlags;   // 0x20
@@ -109,13 +109,13 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
@@ -154,11 +154,11 @@ public:
     void InitiateLandingPackage(TESObjectREFR* apPerch, bool abA, bool abB, bool abC, bool abD);
     ActorHandle GetActorHandle();
 
-    uint64_t unkf8;
-    uint64_t unk100;
+    uint64_t pInventoryList;
+    uint64_t spExtraList_pPtr;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     ActorState actorState;   // 0x128
     uint64_t unk138;
@@ -169,10 +169,10 @@ public:
     uint64_t unk160;
     uint64_t unk168;
     uint64_t unk170;
-    uint64_t unk178;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t unk190;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk198;
     uint64_t unk1a0;
     uint64_t unk1a8;
@@ -186,7 +186,7 @@ public:
     uint64_t unk1e8;
     uint64_t unk1f0;
     uint64_t unk1f8;
-    uint64_t unk200;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk208;
     uint64_t unk210;
     uint64_t unk218;
@@ -216,23 +216,23 @@ public:
     uint64_t unk2d8;
     uint64_t unk2e0;
     uint64_t unk2e8;
-    uint64_t unk2f0;
-    uint64_t unk2f8;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
     AIProcess* pCurrentProcess;   // 0x300
-    uint64_t unk308;
-    uint64_t unk310;
-    uint64_t unk318;
-    uint64_t unk320;
-    uint64_t unk328;
-    uint64_t unk330;
-    uint64_t unk338;
+    uint64_t pActorMover;
+    uint64_t pSpeakingAnimArchType;
+    uint64_t spMovementController_pPtr;
+    uint64_t pInitialPackage;
+    uint64_t pCombatController;
+    uint64_t pVendorFaction;
+    uint64_t AVStorage_BaseValuesA_pBuffer;
     uint64_t unk340;
     uint64_t unk348;
-    uint64_t unk350;
+    uint64_t AVStorage_ModifiersA_pBuffer;
     uint64_t unk358;
     uint64_t unk360;
     uint64_t unk368;
-    uint64_t unk370;
+    uint64_t pExclusiveBranch;
     uint64_t unk378;
     uint64_t unk380;
     uint64_t unk388;
@@ -251,49 +251,49 @@ public:
     uint64_t unk3f0;
     uint64_t unk3f8;
     uint64_t unk400;
-    uint64_t unk408;
-    uint64_t unk410;
-    uint64_t unk418;
-    uint64_t unk420;
-    uint64_t unk428;
+    uint64_t pCastPowerItems;
+    uint64_t pSelectedPower;
+    uint64_t pRace;
+    uint64_t pPerks;
+    uint64_t spBiped_pPtr;
     uint64_t unk430;
-    uint32_t unk438;
+    uint32_t PerkArrayLock_uiLock;
     uint32_t uiBoolBits;   // 0x43c
 };
 
 class AIProcess
 {
 public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMiddleLow;
+    uint64_t pMiddleHigh;
+    uint64_t pHigh;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t CurrentPackage_pPackage;
+    uint64_t CurrentPackage_pData;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t pCachedValues;
     uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
+    uint64_t ObjectList_m_item;
+    uint64_t ObjectList_m_pkNext;
+    uint64_t GenericLocationsList_m_item;
+    uint64_t GenericLocationsList_m_pkNext;
+    uint64_t pAcquireObject;
+    uint64_t pSavedAcquireObject;
     uint64_t unk98;
     uint64_t unka0;
-    uint64_t unka8;
+    uint64_t pItemBeingUsed;
     uint64_t unkb0;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
+    uint64_t pTargetFormList;
     uint64_t unkd0;
-    uint32_t unkd8;
-    uint16_t unkdc;
-    uint8_t unkde;
+    uint32_t hIdleTarget_iBits;
+    uint16_t sFormListNumb;
+    uint8_t ucLowProcessFlags;
     unsigned char ucProcessLevel;   // 0xdf
 
     RefrHandle GetCurrentFurniture() const;
@@ -305,9 +305,9 @@ class BGSProcessParams
 public:
     Actor* pActor;
     TESPackage* pPackage;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t PackageData;
+    uint64_t rActorPackage;
+    uint64_t rVisitor;
     float fDeltaTime;   // 0x28
     uint32_t uiUpdateType;   // 0x2c
 };
@@ -372,12 +372,12 @@ extern __m128 DirectX_g_XMInfinity;
 struct BSPathingGoal
 {
     float fAngle;   // 0x0
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t TargetPoint_y;
+    uint32_t TargetPoint_z;
     float fAngleTolerance;   // 0xc
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
+    uint32_t Location_Location_x;
+    uint32_t Location_Location_y;
+    uint32_t Location_Location_z;
     uint32_t unk1c;
     uint32_t unk20;
     uint32_t unk24;
@@ -385,8 +385,8 @@ struct BSPathingGoal
     uint32_t unk2c;
     uint32_t unk30;
     uint32_t unk34;
-    uint16_t unk38;
-    uint8_t unk3a;
+    uint16_t Location_usTriangle;
+    uint8_t Location_uiFlags;
     union
     {
         struct
@@ -459,27 +459,27 @@ public:
     uint64_t unk88;
     float fMaxSpeed;   // 0x90
     uint32_t unk94;
-    uint64_t unk98;
+    uint64_t Restrictions_spAvoidNodeArray_m_pObject;
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
-    uint16_t unkb8;
+    uint16_t SearchParameters_uiRetryCount;
     uint16_t usFlags;   // 0xba
     uint32_t unkbc;
     uint64_t unkc0;
     uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t ActorAttributes_spLockData_pPtr;
     uint32_t uiFlags;   // 0xd8
     uint32_t unkdc;
     uint64_t unke0;
     uint64_t unke8;
     uint64_t unkf0;
     uint64_t unkf8;
-    uint64_t unk100;
+    uint64_t spDefaultParameters_pPtr;
     uint64_t unk108;
     uint64_t unk110;
     uint64_t unk118;
-    uint64_t unk120;
+    uint64_t OptionalStartArray_pBuffer;
     uint64_t unk128;
     uint64_t unk130;
     uint16_t unk138;
@@ -616,8 +616,8 @@ struct ActivationCompletionInfo
 
 struct BGSDeferredPathHelper
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t spMessageQueue_pPtr;
+    uint64_t spRequest_pPtr;
     uint64_t unk10;
 };
 

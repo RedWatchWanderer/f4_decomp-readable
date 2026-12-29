@@ -20,7 +20,7 @@ class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject();
 
     void addReference()
@@ -97,7 +97,7 @@ class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject();
 
     void addReference()

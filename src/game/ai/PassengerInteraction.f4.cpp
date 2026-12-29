@@ -612,21 +612,21 @@ public:
     uint32_t uiPad18;
     uint32_t uiPad1C;
 
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
+    virtual void QueuedSync();
+    virtual void GetTargetActorHandle();
+    virtual void QInteractMethod();
+    virtual void CanInteractionTeleport();
+    virtual void InitHavok();
+    virtual void GetFurnMarkerIndex();
+    virtual void AssignInteractionImpl();
+    virtual void CanBeginInteractionImpl();
+    virtual void SyncImpl();
+    virtual void DesyncImpl();
+    virtual void SaveGameImpl();
+    virtual void LoadGameImpl();
+    virtual void FinishLoadGameImpl();
+    virtual void BeginInteractionFinalizeImpl();
+    virtual void EndInteractionFinalizeImpl();
 };
 
 class PassengerInteraction : public RefrInteraction {
@@ -655,7 +655,7 @@ bool PassengerInteraction::EndInteractionImpl(TESActionData& arActionData, bool 
                     BSTSingletonSDMBase_pinstanceS_PlayerCamera->StopFurnitureMode(false);
                 if (spactor->pCurrentProcess)
                     spactor->pCurrentProcess->SetSitSleepState(spactor, SIT_SLEEP_STATE_NORMAL);
-                Slot15();
+                EndInteractionFinalizeImpl();
             }
         }
     }

@@ -125,8 +125,8 @@ namespace ns_hkMemoryAllocator_bufAlloc_hkbClipGenerator_Echo {
 class hkMemoryAllocator {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* bufAlloc(int& reqNumBytesInOut);   // src: reasoned (slot 3)
 
     template <class T> T* _bufAlloc(int& numElemsInOut);

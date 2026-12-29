@@ -127,19 +127,19 @@ struct hknpShapeSignalsHolder
 struct hknpExternMeshShapeData
 {
     uint8_t unknown000[0x58];
-    hknpShapeSignalsHolder* unknown058;
+    hknpShapeSignalsHolder* m_buildContext;
 };
 
 struct hknpExternMeshShape
 {
     uint8_t unknown000[0x68];
-    hknpExternMeshShapeData* unknown068;
+    hknpExternMeshShapeData* m_boundingVolumeData;
 };
 
 hknpShapeSignals* hknpExternMeshShape_getMutationSignals(hknpExternMeshShape* object)
 {
-    hknpExternMeshShapeData* data = object->unknown068;
-    hknpShapeSignalsHolder* holder = data->unknown058;
+    hknpExternMeshShapeData* data = object->m_boundingVolumeData;
+    hknpShapeSignalsHolder* holder = data->m_buildContext;
     if (holder != NULL)
         return &holder->unknown048;
     return NULL;
@@ -298,7 +298,7 @@ struct hknpExternMeshShape
 struct hknpCollisionQueryContext
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* m_shapeTagCodec; // +0x8
 };
 
 struct Object3
@@ -351,7 +351,7 @@ void hknpExternMeshShape_castRayImpl(hknpExternMeshShape* apThis, hknpCollisionQ
     tmp.m0 = apThis;
     Object3* value = apThis->m_boundingVolumeData;
     tmp.m20 = targetShapeInfo;
-    void* value2 = queryContext->m8;
+    void* value2 = queryContext->m_shapeTagCodec;
     tmp.m28 = targetShapeFilterData;
     tmp.m10 = query;
     tmp.m8 = queryContext;
@@ -1174,9 +1174,9 @@ struct QueryTarget {
 struct hknpShapeTagCodec {
     virtual void vf00();
     virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void overrideInitialFilterData();
     virtual void decode(uint16_t shapeTag, int context, const void* body, const hknpShape* rootShape,
         const hknpShape* parentShape, uint32_t shapeKey, const hknpShape* shape, hknpQueryFilterData* filterData);
 };
@@ -4972,7 +4972,7 @@ public:
     virtual void __first_virtual_table_function__();
     virtual void deleteThisReferencedObject();
     virtual void unk1();
-    virtual void unk2();
+    virtual void filterBodyPairs();
     virtual bool isCollisionEnabled(
         int queryType,
         bool isQuery,
@@ -16204,7 +16204,7 @@ class hknpShape : public hkReferencedObject
 public:
     enum FlagsEnum {};
     virtual ~hknpShape();
-    virtual void slot4();
+    virtual void getType();
     hkFlags<FlagsEnum, unsigned short> m_flags;
     unsigned char m_numShapeKeyBits;
     hkEnum<hknpCollisionDispatchType::Enum, unsigned char> m_dispatchType;
@@ -16404,7 +16404,7 @@ public:
         const hknpShape* m_shape;
     };
     virtual ~hknpCollisionFilter();
-    virtual void slot4() = 0;
+    virtual void filterBodyPairs() = 0;
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, bool queryAndTargetSwapped, const FilterInput& inputA, const FilterInput& inputB) const = 0;
     hkEnum<Type, unsigned char> m_type;
 };
@@ -16431,7 +16431,7 @@ class hknpShapeTagCodec : public hkReferencedObject
 public:
     enum Type {};
     virtual ~hknpShapeTagCodec();
-    virtual void slot4() = 0;
+    virtual void overrideInitialFilterData() = 0;
     virtual void decode(unsigned short shapeTag, hknpCollisionQueryType::Enum queryType, const hknpBody* body, const hknpShape* rootShape, const hknpShape* parentShape, unsigned int shapeKey, const hknpShape* shape, hknpQueryFilterData* filterDataOut) const = 0;
     hkEnum<Type, unsigned char> m_type;
 };
@@ -16962,8 +16962,8 @@ namespace ns_hkArray_hkAabb_hkContainerTempAllocator_ctor_hknpExternMeshShape {
 class hkMemoryAllocator {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* bufAlloc(int& reqNumBytesInOut);
 };
 
@@ -17068,7 +17068,7 @@ namespace ns_hkcdDynamicTree_DefaultDynamicStorage_hkcdDynamicTree_CodecRawUint_
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -17169,7 +17169,7 @@ namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -17207,7 +17207,7 @@ namespace ns_hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_dtor 
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -17246,9 +17246,9 @@ extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 struct hkMemoryAllocator {
     virtual void V0() = 0;
-    virtual void V1() = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual void bufAlloc() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
 
@@ -17401,7 +17401,7 @@ namespace ns_hkArray_hkAabb_hkContainerTempAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -17519,7 +17519,7 @@ namespace ns_hkcdDynamicTree_DynamicStorage32_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -17557,7 +17557,7 @@ namespace ns_hkcdDynamicTree_Tree_SAHBin_dtor_DynamicStorage32 {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -17595,7 +17595,7 @@ namespace ns_hkcdDynamicTree_Tree_SAHTask_dtor_DynamicStorage32 {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -18338,9 +18338,9 @@ namespace ns_hkArrayBase_hkcdDynamicTree_CodecRawUint_clearAndDeallocate {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
-    virtual void v3();
+    virtual void bufAlloc();
     virtual void blockFree(void* p, int32_t numBytes);
 };
 
@@ -18368,9 +18368,9 @@ extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 struct hkMemoryAllocator {
     virtual void V0() = 0;
-    virtual void V1() = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual void bufAlloc() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
 
@@ -19211,7 +19211,7 @@ namespace ns_hkArray_clearAndDeallocate_CodecRawUint {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -19250,9 +19250,9 @@ extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 struct hkMemoryAllocator {
     virtual void V0() = 0;
-    virtual void V1() = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual void bufAlloc() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
 
@@ -19405,7 +19405,7 @@ namespace ns_hkArray_hkAabb_hkContainerTempAllocator_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -23905,8 +23905,8 @@ static_assert(sizeof(hknpQueryFilterData)==16 && sizeof(hknpCollisionResult)==96
 
 class hknpExternMeshShapeGeometry : public hkReferencedObject {
 public:
-    virtual void unknown20()=0;
-    virtual void unknown28()=0;
+    virtual void getNumTriangles()=0;
+    virtual void getTriangleVertices()=0;
     virtual hkUint16 getShapeTag(unsigned) const=0;
 };
 class hknpCompositeShape : public hknpShape {
@@ -23923,7 +23923,7 @@ public:
 class hknpShapeTagCodec : public hkReferencedObject {
     unsigned m_type;
 public:
-    virtual void unknown20()=0;
+    virtual void overrideInitialFilterData()=0;
     virtual void decode(hkUint16,hknpCollisionQueryType::Enum,const hknpBody*,const hknpShape*,
                         const hknpShape*,unsigned,const hknpShape*,hknpQueryFilterData&) const=0;
 };
@@ -23938,7 +23938,7 @@ public:
         unsigned m_shapeKey;
         const hknpShape* m_shape;
     };
-    virtual void unknown20()=0;
+    virtual void filterBodyPairs()=0;
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum,bool,const FilterInput&,const FilterInput&) const=0;
 };
 struct hknpCollisionQuery {

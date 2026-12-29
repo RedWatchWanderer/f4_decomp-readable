@@ -1095,7 +1095,7 @@ public:
     SourcePointer<DisplacementSource> source;  // 10
     void* owner;                               // 18
     float magnitude;                           // 20
-    uint32_t unk24;                            // 24
+    uint32_t uiStencilBit;                            // 24
     bool active;                               // 28
     NiPointer<NiRefObject> object;             // 30
 };

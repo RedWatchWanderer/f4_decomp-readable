@@ -102,7 +102,7 @@ public:
     uint8_t unknown010[0x18];
     NiNode* m_pkParent;
     uint8_t unknown030[0x8c];
-    float unknown0bc;
+    float m_kWorldBound_m_iRadiusAsInt;
     uint8_t unknown0c0[0x48];
     uint64_t m_uFlags;
     uint8_t unknown110[0x10];
@@ -307,10 +307,10 @@ BGSTerrainManager::BGSTerrainManager(TESWorldSpace* apWorld)
     if (BGSTerrainManager_spLODRoot) {
         NiNode* pLODRoot = BGSTerrainManager_spLODRoot; // Q14: holds the LOD root pointer for its two stores (the PDB lists no such local); 1912 B with it, 1921 B without
         pLODRoot->m_uFlags |= 0x800;
-        pLODRoot->unknown0bc = 1.0f;
+        pLODRoot->m_kWorldBound_m_iRadiusAsInt = 1.0f;
         NiNode* pParent = BGSTerrainManager_spLODRoot->m_pkParent; // Q14: holds the parent pointer for its two stores (the PDB lists no such local); 1912 B with it, 1928 B without
         pParent->m_uFlags |= 0x800;
-        pParent->unknown0bc = 1.0f;
+        pParent->m_kWorldBound_m_iRadiusAsInt = 1.0f;
     }
 
     bNeedsImmediateUpdate = false;

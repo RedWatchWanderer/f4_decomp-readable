@@ -64,11 +64,11 @@ protected:
 // src: RTTI
 class BSPSysMultiTargetEmitterCtlr : public NiPSysEmitterCtlr {
 public:
-    BSPSysMultiTargetEmitterCtlr() : field080(0), field088(0) {}
+    BSPSysMultiTargetEmitterCtlr() : pMasterParticleSystem(0), usMaxFullEmitters(0) {}
     static NiObject* CreateObject();
 
-    void* field080;  // src: reasoned (+0x80)
-    uint16_t field088;  // src: reasoned (+0x88)
+    void* pMasterParticleSystem;  // src: reasoned (+0x80)
+    uint16_t usMaxFullEmitters;  // src: reasoned (+0x88)
     uint8_t unk08a;  // src: reasoned (not set by the constructor)
     uint8_t unk08b;  // src: reasoned (not set by the constructor)
     uint32_t unk08c;  // src: reasoned (not set by the constructor)

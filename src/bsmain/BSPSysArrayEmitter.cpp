@@ -132,17 +132,17 @@ public:
 class NiPSysVolumeEmitter : public NiObject
 {
 public:
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
+    virtual void Update();
+    virtual void Initialize();
+    virtual void HandleReset();
+    virtual void SetActive();
+    virtual void SetSystemPointer();
+    virtual void EmitParticles();
+    virtual void ComputeInitialPositionAndVelocity();
+    virtual void QEmitRateMultiplier();
+    virtual void QRadiusMultiplier();
+    virtual void SetEmitterObj();
+    virtual void ComputeVolumeInitialPositionAndVelocity();
     virtual void v14();
     virtual void v15();
     virtual void v16();
@@ -309,7 +309,7 @@ struct BSPSysArrayEmitter {
     unsigned eType;
     unsigned reserved2;
     const void* const* arrayVtable;
-    void* field88;
+    void* aObjects_m_pBase;
     unsigned field90;
     unsigned field94;
 
@@ -331,7 +331,7 @@ NiObject* BSPSysArrayEmitter::CreateObject()
         std::atomic_signal_fence(std::memory_order_seq_cst);
         result->field94 = 0x10000;
         result->field90 = 0;
-        result->field88 = 0;
+        result->aObjects_m_pBase = 0;
         result->arrayVtable = NiTPrimitiveArray_NiPointer_NiAVObject_vftable;
         return static_cast<NiObject*>(static_cast<void*>(result));
     }

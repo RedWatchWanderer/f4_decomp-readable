@@ -164,18 +164,18 @@ class TESObjectREFR
 {
 public:
 	virtual void v00();
-	virtual void v01();
-	virtual void v02();
-	virtual void v03();
-	virtual void v04();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void v05();
 	virtual void v06();
-	virtual void v07();
-	virtual void v08();
-	virtual void v09();
-	virtual void v0a();
-	virtual void v0b();
-	virtual void v0c();
+	virtual void InitializeData();
+	virtual void ClearData();
+	virtual void Load();
+	virtual void LoadPartial();
+	virtual void LoadEdit();
+	virtual void CreateDuplicateForm();
 	virtual void AddChange(unsigned int auiFlags);
 	void PostKeywordsModified();
 	void FindAndWriteStackDataForInventoryItem(BGSInventoryItem::StackDataCompareFunctor& arCompare, BGSInventoryItem::StackDataWriteFunctor& arWrite, bool abValue);

@@ -219,9 +219,9 @@ public:
     void* unk20;
     void* unk28;
     void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
+    void* m_pkTarget;
+    void* m_spNext_m_pObject;
+    void* m_spInterpolator_m_pObject;
     const char* extraDataName;  // 50 (BSFixedString)
     NiExtraData* extraData;     // 58
 };
@@ -637,7 +637,7 @@ public:
 class NiObjectNET {
 public:
     virtual ~NiObjectNET();
-    virtual void Unk01();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI() const;
 
     unsigned int GetExtraDataSize() const

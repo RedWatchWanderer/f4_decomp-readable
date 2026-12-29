@@ -185,8 +185,8 @@ public:
 struct TESForm
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
     uint32_t formID;
 };
 

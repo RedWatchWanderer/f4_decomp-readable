@@ -308,17 +308,17 @@ class BSEventOnFalseToTrueModifier
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
+    virtual void activate();
+    virtual void update();
+    virtual void handleEvent();
+    virtual void deactivate();
+    virtual void getMaxNumChildren();
+    virtual void getChildren();
     virtual bool isValid(void* unused, Report* report);
 
     char pad08[0x60 - 0x8];

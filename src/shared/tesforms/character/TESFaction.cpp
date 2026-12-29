@@ -266,34 +266,34 @@ struct FACTION_DATA {
 };
 
 struct FACTION_CRIME_DATA {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pFactionJailMarker;
+    uint64_t pFactionWaitMarker;
+    uint64_t pFactionStolenContainer;
+    uint64_t pFactionPlayerInventoryContainer;
+    uint64_t pCrimeGroup;
+    uint64_t pJailOutfit;
     bool bArrest;
     bool bAttackOnSight;
-    uint16_t unk32;
+    uint16_t Crimevalues_iMurderCrimeGold;
     uint32_t unk34;
     uint64_t unk38;
     uint64_t unk40;
 };
 
 struct FACTION_VENDOR_DATA {
-    uint16_t unk00;
-    uint16_t unk02;
-    uint32_t unk04;
-    uint8_t unk08;
-    uint8_t unk09;
-    uint8_t unk0a;
+    uint16_t VendorValues_iStartHour;
+    uint16_t VendorValues_iEndHour;
+    uint32_t VendorValues_iLocationRadius;
+    uint8_t VendorValues_bBuysStolen;
+    uint8_t VendorValues_bNotBuySell;
+    uint8_t VendorValues_bBuysNonStolen;
     uint8_t unk0b;
     uint32_t unk0c;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
+    uint64_t pVendorLocation;
+    uint64_t pVendorConditions;
+    uint64_t pVendorSellBuyList;
+    uint64_t pMerchantContainer;
+    uint32_t uiLastDayReset;
     uint32_t unk34;
 };
 
@@ -343,12 +343,12 @@ void TESFaction::InitializeData()
     CrimeData.bArrest = true;
     CrimeData.bAttackOnSight = true;
     memset(&VendorData, 0, sizeof(VendorData));
-    VendorData.unk08 = 1;
-    VendorData.unk02 = 0x18;
-    VendorData.unk0a = 1;
+    VendorData.VendorValues_bBuysStolen = 1;
+    VendorData.VendorValues_iEndHour = 0x18;
+    VendorData.VendorValues_bBuysNonStolen = 1;
     pCrimeGoldMap = 0;
     fPCEnemyFlagTimeStamp = 3.402823466e+38F;
-    VendorData.unk30 = 0xffffffff;
+    VendorData.uiLastDayReset = 0xffffffff;
     fResistArrestTimeStamp.Set(initTime);
 }
 }   // namespace ns_TESFaction_InitializeData
@@ -433,8 +433,8 @@ struct TESFile
 {
     uint64_t unk000[86];
     uint16_t version;            // +0x2b0
-    uint16_t unk2b2;
-    uint32_t unk2b4;
+    uint16_t m_currentform_sVCVersion;
+    uint32_t m_currentchunkID;
     uint32_t chunkSize;          // +0x2b8
 };
 
@@ -851,7 +851,7 @@ struct RANK_DATA
     BGSLocalizedString MaleRankTitle;
     BGSLocalizedString FemaleRankTitle;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t TextureInsignia_TextureName_pData;
 };
 
 class TESFaction
@@ -1525,15 +1525,15 @@ class BGSLoadFormBuffer
 {
 public:
     uint64_t unk00; // +0x00
-    uint64_t unk08; // +0x08
-    uint64_t unk10; // +0x10
+    uint64_t Buffer_pBuffer; // +0x08
+    uint64_t Buffer_pScrapHeap; // +0x10
     uint64_t unk18; // +0x18
     uint64_t unk20; // +0x20
     uint64_t unk28; // +0x28
     uint64_t unk30; // +0x30
-    uint64_t unk38; // +0x38
-    uint32_t unk40; // +0x40
-    uint32_t unk44; // +0x44, bit 30 and bit 31 are read
+    uint64_t pForm; // +0x38
+    uint32_t iChangeFlags_iFlags; // +0x40
+    uint32_t iOldChangeFlags_iFlags; // +0x44, bit 30 and bit 31 are read
 };
 
 class TESFullName
@@ -1555,12 +1555,12 @@ public:
 class FACTION_CRIME_DATA
 {
 public:
-    uint64_t unk00; // +0x00
-    uint64_t unk08; // +0x08
-    uint64_t unk10; // +0x10
-    uint64_t unk18; // +0x18
-    uint64_t unk20; // +0x20
-    uint64_t unk28; // +0x28
+    uint64_t pFactionJailMarker; // +0x00
+    uint64_t pFactionWaitMarker; // +0x08
+    uint64_t pFactionStolenContainer; // +0x10
+    uint64_t pFactionPlayerInventoryContainer; // +0x18
+    uint64_t pCrimeGroup; // +0x20
+    uint64_t pJailOutfit; // +0x28
     uint64_t unk30; // +0x30
     uint64_t unk38; // +0x38
     uint64_t unk40; // +0x40
@@ -1571,11 +1571,11 @@ class FACTION_VENDOR_DATA
 public:
     uint64_t unk00; // +0x00
     uint64_t unk08; // +0x08
-    uint64_t unk10; // +0x10
-    uint64_t unk18; // +0x18
-    uint64_t unk20; // +0x20
-    uint64_t unk28; // +0x28
-    int32_t unk30;  // +0x30
+    uint64_t pVendorLocation; // +0x10
+    uint64_t pVendorConditions; // +0x18
+    uint64_t pVendorSellBuyList; // +0x20
+    uint64_t pMerchantContainer; // +0x28
+    int32_t uiLastDayReset;  // +0x30
     int32_t unk34;  // +0x34
 };
 
@@ -1610,7 +1610,7 @@ void TESFaction::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESForm_Revert(this, apLoadGameBuffer);
 
-    if (apLoadGameBuffer->unk44 & 0x80000000u)
+    if (apLoadGameBuffer->iOldChangeFlags_iFlags & 0x80000000u)
     {
         AITimeStamp fResist(real_ff7fffff);
         fPCEnemyFlagTimeStamp = FLT_MAX;
@@ -1619,10 +1619,10 @@ void TESFaction::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
         fResistArrestTimeStamp = fResist;
     }
 
-    bool bResetVendorData = (apLoadGameBuffer->unk44 >> 30) & 1;
+    bool bResetVendorData = (apLoadGameBuffer->iOldChangeFlags_iFlags >> 30) & 1;
     if (bResetVendorData)
     {
-        VendorData.unk30 = -1;
+        VendorData.uiLastDayReset = -1;
     }
 }
 }   // namespace ns_TESFaction_Revert

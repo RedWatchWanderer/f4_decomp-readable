@@ -49,10 +49,10 @@ protected:
 // src: RTTI
 class BSEffectShaderPropertyFloatController : public NiFloatInterpController {
 public:
-    BSEffectShaderPropertyFloatController() : field050(0) {}
+    BSEffectShaderPropertyFloatController() : uiType(0) {}
     static NiObject* CreateObject();
 
-    uint32_t field050;  // src: reasoned (+0x50)
+    uint32_t uiType;  // src: reasoned (+0x50)
     uint32_t unk054;  // src: reasoned (not set by the constructor)
 };
 

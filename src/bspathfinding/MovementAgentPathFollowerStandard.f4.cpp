@@ -88,11 +88,11 @@ public:
     uint32_t uiRefCount;
     uint32_t unk0c;
     uint64_t unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8;
+    uint64_t unk60, unk68, unk70, unk78, unk80, iFirstLoadedVirtualNodeIndex, unk90, unk98, unka0, fGoalRadius, unkb0, unkb8;
     float fSpeed;
-    uint32_t unkc4;
+    uint32_t ActorAttributes_fHeight;
     uint64_t unkc8, unkd0, unkd8, unke0, unke8, unkf0, unkf8, unk100, unk108, unk110, unk118, unk120, unk128, unk130;
-    bool unk138;
+    bool bShouldMotionCorrectStartIdle;
     bool bPathInterrupted;
 };
 
@@ -102,12 +102,12 @@ public:
     uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
     uint32_t uiSegmentCount;
     uint32_t unk84;
-    uint32_t unk88;
+    uint32_t iFirstLoadedVirtualNodeIndex;
     uint32_t uiCurrentSegment;
     uint64_t unk90, unk98;
     uint32_t uiNodeCount;
     uint32_t unka4;
-    uint32_t unka8;
+    uint32_t fGoalRadius;
     bool bInterrupted;
     void FindClosestPointOnPathXY(const NiPoint3A& arLocation, float afStart, float& arParameter, NiPoint3A& arPoint) const;
     void FindClosestPointOnPath(const NiPoint3A& arLocation, float afStart, float& arParameter, NiPoint3A& arPoint) const;
@@ -118,8 +118,8 @@ typedef BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> BSP
 
 struct IMovementState {
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
     virtual void GetLocation(NiPoint3A& arLocation) const;
     bool IsCharacterStateGroundBased() const;
     bool CanStrafe() const;
@@ -208,7 +208,7 @@ public:
 class IMovementPlannerAgent {
 public:
     virtual ~IMovementPlannerAgent();
-    virtual void Unk01();
+    virtual void GetPlannerAgentType();
     virtual void UpdateSmallDelta(const MovementPlannerUpdateDataSmallDelta& arUpdateData,
         MovementPlannerAgentReturnDataSmallDelta& arRetData) = 0;
 };
@@ -216,21 +216,21 @@ public:
 class IMovementPathManagerAgent {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
+    virtual void GetPathManagerAgentType();
+    virtual void SetNewPath();
+    virtual void PathManagerUpdate();
+    virtual void AddRestrictionsForRepath();
+    virtual void OnPathComplete();
     virtual void ClearPath();
 };
 
 class IMovementQueryPathFollowing {
 public:
-    virtual void Unk00(); virtual void Unk01(); virtual void Unk02(); virtual void Unk03();
-    virtual void Unk04(); virtual void Unk05(); virtual void Unk06(); virtual void Unk07();
-    virtual void Unk08(); virtual void Unk09(); virtual void Unk10(); virtual void Unk11();
-    virtual void Unk12(); virtual void Unk13(); virtual void Unk14(); virtual void Unk15();
-    virtual void Unk16(); virtual void Unk17();
+    virtual void Unk00(); virtual void QLastGoalReached(); virtual void QLastPathInterrupted(); virtual void QCurrentPathParameter();
+    virtual void IsPathing(); virtual void IsMoving(); virtual void GetCurrentRequest(); virtual void GetCurrentPath();
+    virtual void GetCurrentGoalAndRadius(); virtual void GetDistanceToCurrentGoal(); virtual void HasCurrentGoalAngle(); virtual void CalculateAnticipatedLocation();
+    virtual void CalculateAnticipatedLocationAndDirection(); virtual void CalculateMaximumSpeedToFollowPath(); virtual void Unk14(); virtual void Unk15();
+    virtual void FindClosestPointOnPath(); virtual void GetDistanceToParameter();
     virtual bool GetDistanceToStoppingPoint(float& arDistance) const;
 };
 
@@ -566,7 +566,7 @@ public:
     virtual ~MovementAgent();
 
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -593,7 +593,7 @@ private:
 
 public:
     uint64_t unk050;
-    uint64_t unk058;
+    uint64_t PlayIdleState_spIdleData_pPtr;
     uint64_t unk060;
     uint64_t unk068;
     uint64_t unk070;
@@ -604,8 +604,8 @@ public:
     uint64_t unk098;
     uint64_t unk0A0;
     uint64_t unk0A8;
-    uint64_t unk0B0;
-    uint64_t unk0B8;
+    uint64_t FollowPathToParameterState_pEndReachedFunctor;
+    uint64_t FollowPathToParameterState_spAnimationAtEndParameter_pPtr;
     uint64_t unk0C0;
     uint64_t unk0C8;
     uint64_t unk0D0;
@@ -613,17 +613,17 @@ public:
     uint64_t unk0E0;
     uint64_t unk0E8;
     uint64_t unk0F0;
-    uint64_t unk0F8;
+    uint64_t KeepLastDirectionState_pCheckEndReachedFunctor;
     uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t ShortcutState_hCastResult_ullData;
+    uint64_t ShortcutState_spCastShape_m_pntr;
     uint64_t unk118;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;
     uint64_t unk140;
-    uint64_t unk148;
+    uint64_t StoppedMovingFunctor;
     uint64_t unk150;
     uint64_t unk158;
     uint64_t unk160;
@@ -632,9 +632,9 @@ public:
     uint64_t unk178;
     uint64_t unk180;
     uint64_t unk188;
-    uint32_t unk190;
-    uint32_t unk194;
-    uint64_t unk198;
+    uint32_t fLastParameter;
+    uint32_t MyID;
+    uint64_t pRegisterInterface;
     BSReadWriteLock pathLock;
     int32_t state;
     uint32_t unk1AC;
@@ -648,7 +648,7 @@ void MovementAgentPathFollowerStandard::ClearPath()
     BSAutoWriteLock guard(&pathLock);
     unk1B0.reset();
     unk1B8.reset();
-    unk190 = 0;
+    fLastParameter = 0;
     switch (state) {
     case 0:
     case 5:
@@ -1243,7 +1243,7 @@ public:
     virtual ~MovementAgent();
 
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
 };
 
 struct IMovementPlannerAgent : public IMovementInterface
@@ -1323,7 +1323,7 @@ public:
     }
 
     uint64_t unk050;
-    uint64_t unk058;
+    uint64_t PlayIdleState_spIdleData_pPtr;
     uint64_t unk060;
     uint64_t unk068;
     uint64_t unk070;
@@ -1334,8 +1334,8 @@ public:
     uint64_t unk098;
     uint64_t unk0A0;
     uint64_t unk0A8;
-    uint64_t unk0B0;
-    uint64_t unk0B8;
+    uint64_t FollowPathToParameterState_pEndReachedFunctor;
+    uint64_t FollowPathToParameterState_spAnimationAtEndParameter_pPtr;
     uint64_t unk0C0;
     uint64_t unk0C8;
     uint64_t unk0D0;
@@ -1343,17 +1343,17 @@ public:
     uint64_t unk0E0;
     uint64_t unk0E8;
     uint64_t unk0F0;
-    uint64_t unk0F8;
+    uint64_t KeepLastDirectionState_pCheckEndReachedFunctor;
     uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t ShortcutState_hCastResult_ullData;
+    uint64_t ShortcutState_spCastShape_m_pntr;
     uint64_t unk118;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;
     uint64_t unk140;
-    uint64_t unk148;
+    uint64_t StoppedMovingFunctor;
     uint64_t unk150;
     uint64_t unk158;
     uint64_t unk160;
@@ -2051,16 +2051,16 @@ class BSPathingCell
 {
 public:
     virtual void F0();
-    virtual void F1();
-    virtual void F2();
-    virtual void F3();
-    virtual void F4();
-    virtual void F5();
-    virtual void F6();
-    virtual void F7();
-    virtual void F8();
-    virtual void F9();
-    virtual void F10();
+    virtual void GetType();
+    virtual void Write();
+    virtual void Read();
+    virtual void FixupNumericID();
+    virtual void IsEqual();
+    virtual void GetSpace();
+    virtual void GetBhkWorld();
+    virtual void QValid();
+    virtual void QAttached();
+    virtual void QLoaded();
     virtual bool CanReach(const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& cell);
 };
 

@@ -1415,19 +1415,19 @@ extern "C" void* HUDData_vftable;
 
 struct HUDData {
     void* vtable;
-    uint64_t unk08;
+    uint64_t Menu_pData;
     uint64_t unk10;
     uint32_t unk18;
     uint32_t unk1c;
-    uint32_t unk20;
+    uint32_t eClassType;
     uint8_t unk24[0x4];
-    uint64_t unk28;
-    uint64_t unk30;
-    uint32_t unk38;
-    uint8_t unk3c;
+    uint64_t String_pData;
+    uint64_t FixedStringData_pData;
+    uint32_t hPickRefFar_iBits;
+    uint8_t bFlag;
     uint8_t unk3d[0x3];
     uint64_t unk40;
-    uint32_t unk48;
+    uint32_t fValue;
 };
 
 extern "C" HUDData* HUDData_ctor(HUDData* self)
@@ -1436,13 +1436,13 @@ extern "C" HUDData* HUDData_ctor(HUDData* self)
     self->vtable = &HUDDataBase_vftable;
     BSFixedString_ctor_char(&self->unk18, 0);
     self->vtable = &HUDData_vftable;
-    self->unk20 = 1;
-    BSFixedStringCS_ctor(&self->unk28);
-    BSFixedString_ctor(&self->unk30);
-    self->unk38 = 0;
+    self->eClassType = 1;
+    BSFixedStringCS_ctor(&self->String_pData);
+    BSFixedString_ctor(&self->FixedStringData_pData);
+    self->hPickRefFar_iBits = 0;
     self->unk40 = 0;
-    self->unk3c = 0;
-    self->unk48 = 0;
+    self->bFlag = 0;
+    self->fValue = 0;
     return self;
 }
 }   // namespace ns_HUDData_ctor

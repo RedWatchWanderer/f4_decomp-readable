@@ -132,7 +132,7 @@ void bubbleSort(T* pArr, int count, Cmp cmp);
 class hkbNode {
 public:
     uint8_t m_unk00[0x43];
-    uint8_t m_b43;
+    uint8_t m_type_m_storage;
     uint8_t m_unk44[0x56];
     int16_t m_flags;
     uint8_t m_unk9C[4];
@@ -168,13 +168,13 @@ public:
     uint8_t m_unk98[0x60];
     hkArray<int16_t> m_indices;
     uint8_t m_unk108[8];
-    uint8_t m_b110;
+    uint8_t m_currentMode_m_storage;
 };
 
 void BSCyclicBlendTransitionGenerator::activate(const hkbContext& context) {
-    m_b110 = 0;
+    m_currentMode_m_storage = 0;
     hkbBehaviorGraph* rootBeh = context.m_behavior ? context.m_behavior : context.m_character->m_rootBehavior;
-    if (m_gen && rootBeh && m_gen->m_b43 == 3) {
+    if (m_gen && rootBeh && m_gen->m_type_m_storage == 3) {
         hkbNode* clone = rootBeh->getOrCreateNodeClone(context, m_gen, false);
         clone->m_flags &= ~0x10;
     }

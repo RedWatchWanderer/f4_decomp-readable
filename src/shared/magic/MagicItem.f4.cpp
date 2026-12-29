@@ -31,12 +31,12 @@ public:
     uint16_t unk0C;
     uint8_t unk0E;
     uint8_t cPriority;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     long refCount;
-    uint32_t unk34;
+    uint32_t eState;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -110,12 +110,12 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -131,7 +131,7 @@ public:
     // src: PC_PDB_2019 0x140140f30
     virtual ~BGSKeywordForm();
 
-    uint64_t unk10;
+    uint64_t pKeywordsA;
     uint64_t unk18;
 };
 

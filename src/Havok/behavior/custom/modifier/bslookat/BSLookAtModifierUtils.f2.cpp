@@ -143,14 +143,14 @@ class hkbModifier
 public:
 	void* m_vtable;                    // 0x00
 	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
+	uint64_t m_variableBindingSet_m_pntr;
+	uint64_t m_cachedBindables_m_data;
 	uint64_t unk20;
 	uint64_t unk28;
-	uint64_t unk30;
-	uint64_t unk38;
+	uint64_t m_userData;
+	uint64_t m_name_m_stringAndFlag;
 	uint64_t unk40;
-	uint64_t unk48;
+	uint64_t m_nodeInfo;
 	uint64_t unk50;
 };
 

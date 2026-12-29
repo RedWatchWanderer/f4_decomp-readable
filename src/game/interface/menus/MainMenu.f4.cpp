@@ -60,7 +60,7 @@ public:
     static void SendUIStringMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aType, const BSFixedString& arString);
 
     void* unk10;
-    void* unk18;
+    void* pString;
     BSFixedString fsData;
     bool bData;
 };
@@ -2341,7 +2341,7 @@ public:
     uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40;
     uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60;
     uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80;
-    uint64_t unk88; uint64_t unk90; uint64_t unk98; uint64_t unkA0;
+    uint64_t pTitleNetworkId; uint64_t unk90; uint64_t unk98; uint64_t unkA0;
     void (*pAuthCallback)(int);
 };
 

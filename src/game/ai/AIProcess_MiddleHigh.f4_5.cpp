@@ -721,7 +721,7 @@ class hknpModifierManager
 {
 public:
     uint8_t unknown000[0x5e8];
-    hknpCollisionFilter* unknown5E8;
+    hknpCollisionFilter* m_collisionFilter_m_pntr;
 };
 
 // src: PDB 1.10.155 (class hknpWorld: castShape and its parameters, member m_modifierManager at its offset,
@@ -736,7 +736,7 @@ public:
     __forceinline hknpCollisionFilter* getCollisionFilter() const
     {
         hknpThreadSafetyCheck::Accessor<0> accessor(m_threadSafetyCheck);
-        return m_modifierManager->unknown5E8;
+        return m_modifierManager->m_collisionFilter_m_pntr;
     }
 
     uint8_t unknown000[0x150];

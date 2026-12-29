@@ -201,9 +201,9 @@ class hkStreamReader {
 public:
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isOk();
     virtual int read(void* buf, int nbytes);
 };
 

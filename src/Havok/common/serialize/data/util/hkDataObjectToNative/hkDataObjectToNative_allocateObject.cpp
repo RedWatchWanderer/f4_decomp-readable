@@ -25,7 +25,7 @@ public:
     virtual void v1();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual void v4();
+    virtual void getName();
     virtual const hkClass* getClassByName(const char* name) const = 0;   // slot 5 (+0x28)
 };
 

@@ -1279,16 +1279,16 @@ namespace ns_hkbStateMachine_cloneNode {
 struct hkMemoryRouter
 {
 	uint64_t unk00;
-	uint64_t unk08;
+	uint64_t m_stack_m_impl;
 	uint64_t unk10;
-	uint64_t unk18;
-	uint64_t unk20;
-	uint64_t unk28;
-	uint64_t unk30;
-	uint64_t unk38;
-	uint64_t unk40;
-	uint64_t unk48;
-	uint64_t unk50;
+	uint64_t m_stack_m_cur;
+	uint64_t m_stack_m_end;
+	uint64_t m_stack_m_firstNonLifoEnd;
+	uint64_t m_stack_m_cachedEmptySlab;
+	uint64_t m_stack_m_slabAllocator;
+	uint64_t m_stack_m_largeAllocator;
+	uint64_t m_stack_m_internalAllocator;
+	uint64_t m_temp;
 	hkMemoryAllocator* heap;  // 58
 };
 
@@ -1310,7 +1310,7 @@ public:
 
 	virtual hkbNode* cloneNode(hkbBehaviorGraph& rootBehavior) const;
 
-	uint8_t unk08[0x140];
+	uint8_t m_stack_m_impl[0x140];
 
 protected:
 	hkbStateMachine(const hkbStateMachine& sm, hkbBehaviorGraph& rootBehavior);
@@ -2848,15 +2848,15 @@ public:
 // A node of a behavior graph that produces a pose.
 class hkbGenerator : public hkReferencedObject {
 public:
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
+    virtual void activate();
+    virtual void update();
+    virtual void handleEvent();
+    virtual void deactivate();
+    virtual void getMaxNumChildren();
+    virtual void getChildren();
     virtual bool isValid(const hkbCharacter* character, hkStringPtr& errorString) const;
 
     char unk010[0x78];

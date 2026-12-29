@@ -37,8 +37,8 @@ public:
     unsigned short m_memSizeAndFlags;
     short m_referenceCount;
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void calcTransmission(float deltaTime, const hknpVehicleInstance* vehicle, TransmissionOutput& transmissionOut) = 0;
     virtual float calcMainTransmittedTorque(const hknpVehicleInstance* vehicle, TransmissionOutput& transmissionOut);   // 5
     virtual float calcTransmissionRPM(const hknpVehicleInstance* vehicle, TransmissionOutput& transmissionOut);         // 6

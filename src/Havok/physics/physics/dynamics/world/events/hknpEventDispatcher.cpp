@@ -2423,9 +2423,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -2742,10 +2742,10 @@ struct hknpEvent {
 struct hkCommand : public hknpEvent {};
 
 struct hknpEventHandlerInput {
-    void* m_a;
-    void* m_b;
-    void* m_c;
-    void* m_d;
+    void* m_world;
+    void* m_solverData;
+    void* m_commandWriter;
+    void* m_simulationThreadContext;
     int m_bodyIndex;
 };
 
@@ -2770,10 +2770,10 @@ struct hknpEventDispatcher {
     virtual void exec(const hkCommand& command);
 
     void* m_pad8;
-    void* m_a;
-    void* m_b;
-    void* m_c;
-    void* m_d;
+    void* m_world;
+    void* m_solverData;
+    void* m_commandWriter;
+    void* m_simulationThreadContext;
     void* m_pad30;
     Entry* m_entries;
     unsigned int m_entriesSize;
@@ -2784,10 +2784,10 @@ struct hknpEventDispatcher {
 
 void hknpEventDispatcher::exec(const hkCommand& command) {
     hknpEventHandlerInput input;
-    input.m_a = m_a;
-    input.m_b = m_b;
-    input.m_c = m_c;
-    input.m_d = m_d;
+    input.m_world = m_world;
+    input.m_solverData = m_solverData;
+    input.m_commandWriter = m_commandWriter;
+    input.m_simulationThreadContext = m_simulationThreadContext;
     input.m_bodyIndex = 0;
 
     unsigned short idx = m_bodyHeads[0];

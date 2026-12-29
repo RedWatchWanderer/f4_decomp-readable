@@ -402,10 +402,10 @@ public:
 class ScriptEffect : public ActiveEffectBase_ActiveEffect_ctor {
 public:
     ScriptEffect(void* caster, void* target, void* effect)
-        : ActiveEffectBase_ActiveEffect_ctor(caster, target, effect), lightBase(GetLightBaseForm(effect)), unkA0(0) {}
+        : ActiveEffectBase_ActiveEffect_ctor(caster, target, effect), lightBase(GetLightBaseForm(effect)), pEffectLocals(0) {}
     virtual ~ScriptEffect() {}
     void* lightBase; // 98
-    void* unkA0;
+    void* pEffectLocals;
 };
 
 class ScriptedRefEffect : public ScriptEffect {

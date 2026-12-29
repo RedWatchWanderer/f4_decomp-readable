@@ -54,13 +54,13 @@ public:
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
@@ -150,7 +150,7 @@ struct CharacterData
     uint64_t unk20;                                 // 20
     uint64_t unk28;                                 // 28
     NiPoint3 MarkPosition;                          // 30
-    float unk3c;                                    // 3c
+    float InitialMarkMS_m_fScale;                                    // 3c
     uint64_t unk40;                                 // 40
     uint64_t unk48;                                 // 48
     uint64_t unk50;                                 // 50
@@ -175,17 +175,17 @@ struct CharacterData
     uint64_t unke8;                                 // e8
     uint64_t unkf0;                                 // f0
     uint64_t unkf8;                                 // f8
-    uint64_t unk100;                                // 100
+    uint64_t sEventName_pData;                                // 100
     BSPointerHandle<TESObjectREFR> hCharacter;      // 108
     uint32_t unk10c;                                // 10c
-    uint64_t unk110;                                // 110
+    uint64_t DeltaTransformSourceA_pBuffer;                                // 110
     uint64_t unk118;                                // 118
     uint64_t unk120;                                // 120
-    uint64_t unk128;                                // 128
+    uint64_t AnimationName_pData;                                // 128
     uint64_t unk130;                                // 130
     uint64_t unk138;                                // 138
     bool bAtMark;                                   // 140
-    uint8_t unk141;                                 // 141
+    uint8_t bLead;                                 // 141
     uint16_t unk142;                                // 142
     uint32_t unk144;                                // 144
     uint64_t unk148;                                // 148

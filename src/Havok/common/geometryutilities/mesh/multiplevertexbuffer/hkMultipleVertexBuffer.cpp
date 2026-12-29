@@ -28,25 +28,25 @@ struct hkMultipleVertexBuffer
 {
     hkMultipleVertexBuffer(Object3* format, int numVertices);
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0x107];
     unsigned char m118; // +0x118
     uint8_t pad119[0xf];
-    void* m128; // +0x128
-    void* m130; // +0x130
-    int m138; // +0x138
-    unsigned int m13c; // +0x13c
-    void* m140; // +0x140
-    int m148; // +0x148
-    unsigned int m14c; // +0x14c
-    int m150; // +0x150
-    unsigned char m154; // +0x154
+    void* m_lockedBuffer_m_pntr; // +0x128
+    void* m_elementInfos_m_data; // +0x130
+    int m_elementInfos_m_size; // +0x138
+    unsigned int m_elementInfos_m_capacityAndFlags; // +0x13c
+    void* m_vertexBufferInfos_m_data; // +0x140
+    int m_vertexBufferInfos_m_size; // +0x148
+    unsigned int m_vertexBufferInfos_m_capacityAndFlags; // +0x14c
+    int m_numVertices; // +0x150
+    unsigned char m_isLocked_m_bool; // +0x154
     uint8_t pad155[0x3];
-    int m158; // +0x158
+    int m_updateCount; // +0x158
     uint8_t pad15c[0x2];
-    unsigned char m15e; // +0x15e
+    unsigned char m_constructionComplete_m_bool; // +0x15e
 };
 
 struct Object2
@@ -72,25 +72,25 @@ void* hkVertexFormat_operator_assign(void*, void*);
 hkMultipleVertexBuffer::hkMultipleVertexBuffer(Object3* format, int numVertices)
 {
     int tmp;
-    this->m8 = 0xffff0001;
+    this->m_memSizeAndRefCount = 0xffff0001;
     this->m0 = hkMultipleVertexBuffer_vftable;
     hkVertexFormat_ctor_hkMeshVertexBuffer(&this->m10, format, numVertices);
     Object2* sub = (Object2*)&this->m118;
     sub->m0 = 0;
     sub->m8 = 0;
     sub->mc = 0x80000000;
-    this->m128 = 0;
-    this->m130 = 0;
-    this->m138 = 0;
-    this->m13c = 0x80000000;
-    this->m140 = 0;
-    this->m148 = 0;
-    this->m14c = 0x80000000;
+    this->m_lockedBuffer_m_pntr = 0;
+    this->m_elementInfos_m_data = 0;
+    this->m_elementInfos_m_size = 0;
+    this->m_elementInfos_m_capacityAndFlags = 0x80000000;
+    this->m_vertexBufferInfos_m_data = 0;
+    this->m_vertexBufferInfos_m_size = 0;
+    this->m_vertexBufferInfos_m_capacityAndFlags = 0x80000000;
     hkVertexFormat_operator_assign(&this->m10, format);
-    this->m150 = numVertices;
-    this->m154 = 0;
-    this->m158 = 1;
-    this->m15e = 0;
+    this->m_numVertices = numVertices;
+    this->m_isLocked_m_bool = 0;
+    this->m_updateCount = 1;
+    this->m_constructionComplete_m_bool = 0;
     int value6 = format->m100;
     if (((int)(sub->mc & 0x3fffffff)) < format->m100)
     {
@@ -139,13 +139,13 @@ public:
         bool m_isInterleaved;
     };
 
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void clone();
+    virtual void isSharable();
+    virtual void getVertexFormat();
+    virtual void getNumVertices();
     virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void partialLock();
+    virtual void getElementVectorArray();
     virtual LockResult lock(const LockInput& inputIn, LockedVertices& lockedVerticesOut);
 };
 
@@ -681,9 +681,9 @@ class hkMeshVertexBuffer
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void clone();
     virtual bool isSharable();
 };
 

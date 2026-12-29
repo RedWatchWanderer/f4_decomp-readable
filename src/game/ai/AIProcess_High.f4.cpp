@@ -1041,28 +1041,28 @@ struct HighProcessData;
 struct MiddleHighProcessData {
     // Fields before 0xb8 are not used here.
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t InventoryEventSource_pSinksA_pBuffer;
     uint64_t unk010;
     uint64_t unk018;
-    uint64_t unk020;
+    uint64_t InventoryEventSource_pPendingRegistersA_pBuffer;
     uint64_t unk028;
     uint64_t unk030;
-    uint64_t unk038;
+    uint64_t InventoryEventSource_pPendingUnregistersA_pBuffer;
     uint64_t unk040;
     uint64_t unk048;
     uint64_t unk050;
-    uint64_t unk058;
+    uint64_t spPoseBound_m_pObject;
     uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
+    uint64_t RunOncePackage_pPackage;
+    uint64_t RunOncePackage_pData;
     uint64_t unk078;
     uint64_t unk080;
     uint64_t unk088;
-    uint64_t unk090;
+    uint64_t DeadDetectList_pBuffer;
     uint64_t unk098;
     uint64_t unk0A0;
-    uint64_t unk0A8;
-    uint64_t unk0B0;
+    uint64_t RefListChairBed_m_item;
+    uint64_t RefListChairBed_m_pkNext;
     NiPoint3 Rotation;
     NiPoint3 RotationSpeed;
     NiPoint3 ActorMountPosition;
@@ -1080,24 +1080,24 @@ public:
     HighProcessData* pHigh;
     // Fields from 0x18 to 0xbc are not used here.
     uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
+    uint64_t CurrentPackage_pPackage;
+    uint64_t CurrentPackage_pData;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
     uint64_t unk048;
     uint64_t unk050;
-    uint64_t unk058;
+    uint64_t pCachedValues;
     uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
+    uint64_t ObjectList_m_item;
+    uint64_t ObjectList_m_pkNext;
+    uint64_t GenericLocationsList_m_item;
+    uint64_t GenericLocationsList_m_pkNext;
+    uint64_t pAcquireObject;
+    uint64_t pSavedAcquireObject;
     uint64_t unk098;
     uint64_t unk0A0;
-    uint64_t unk0A8;
+    uint64_t pItemBeingUsed;
     uint64_t unk0B0;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hFollowTarget;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
@@ -1884,28 +1884,28 @@ struct ProcessAnimationData
 struct MiddleHighProcessData
 {
     uint64_t unk00;                            // 00
-    uint64_t unk08;                            // 08
+    uint64_t InventoryEventSource_pSinksA_pBuffer;                            // 08
     uint64_t unk10;                            // 10
     uint64_t unk18;                            // 18
-    uint64_t unk20;                            // 20
+    uint64_t InventoryEventSource_pPendingRegistersA_pBuffer;                            // 20
     uint64_t unk28;                            // 28
     uint64_t unk30;                            // 30
-    uint64_t unk38;                            // 38
+    uint64_t InventoryEventSource_pPendingUnregistersA_pBuffer;                            // 38
     uint64_t unk40;                            // 40
     uint64_t unk48;                            // 48
     uint64_t unk50;                            // 50
-    uint64_t unk58;                            // 58
+    uint64_t spPoseBound_m_pObject;                            // 58
     uint64_t unk60;                            // 60
-    uint64_t unk68;                            // 68
-    uint64_t unk70;                            // 70
+    uint64_t RunOncePackage_pPackage;                            // 68
+    uint64_t RunOncePackage_pData;                            // 70
     uint64_t unk78;                            // 78
     uint64_t unk80;                            // 80
     uint64_t unk88;                            // 88
-    uint64_t unk90;                            // 90
+    uint64_t DeadDetectList_pBuffer;                            // 90
     uint64_t unk98;                            // 98
     uint64_t unka0;                            // a0
-    uint64_t unka8;                            // a8
-    uint64_t unkb0;                            // b0
+    uint64_t RefListChairBed_m_item;                            // a8
+    uint64_t RefListChairBed_m_pkNext;                            // b0
     uint64_t unkb8;                            // b8
     uint64_t unkc0;                            // c0
     uint64_t unkc8;                            // c8
@@ -1915,8 +1915,8 @@ struct MiddleHighProcessData
     uint64_t unke8;                            // e8
     uint64_t unkf0;                            // f0
     uint64_t unkf8;                            // f8
-    uint64_t unk100;                           // 100
-    uint64_t unk108;                           // 108
+    uint64_t spAnimResponse_pPtr;                           // 100
+    uint64_t CommandedActorsA_pBuffer;                           // 108
     uint64_t unk110;                           // 110
     uint64_t unk118;                           // 118
     uint64_t unk120;                           // 120
@@ -1945,29 +1945,29 @@ struct MiddleHighProcessData
     uint64_t unk1d8;                           // 1d8
     uint64_t unk1e0;                           // 1e0
     uint64_t unk1e8;                           // 1e8
-    uint64_t unk1f0;                           // 1f0
-    uint64_t unk1f8;                           // 1f8
-    uint64_t unk200;                           // 200
-    uint64_t unk208;                           // 208
-    uint64_t unk210;                           // 210
-    uint64_t unk218;                           // 218
-    uint64_t unk220;                           // 220
-    uint64_t unk228;                           // 228
-    uint64_t unk230;                           // 230
-    uint64_t unk238;                           // 238
+    uint64_t pWeaponBone;                           // 1f0
+    uint64_t pHeadNode;                           // 1f8
+    uint64_t pTorsoNode;                           // 200
+    uint64_t pFaceTargetSourceNode;                           // 208
+    uint64_t pFaceNodeSkinned;                           // 210
+    uint64_t pLightingProperty_m_pObject;                           // 218
+    uint64_t pListItemstoEquipUnequip;                           // 220
+    uint64_t pLastHitData;                           // 228
+    uint64_t pHeadDeferredHideLimb;                           // 230
+    uint64_t ActiveEffects_DataA_pBuffer;                           // 238
     uint64_t unk240;                           // 240
     uint64_t unk248;                           // 248
     uint64_t unk250;                           // 250
-    uint64_t unk258;                           // 258
-    uint64_t unk260;                           // 260
-    uint64_t unk268;                           // 268
+    uint64_t spAnimationGraphManager_pPtr;                           // 258
+    uint64_t pAnimationVariableCache;                           // 260
+    uint64_t SubGraphIdleManagerRootA_pBuffer;                           // 268
     uint64_t unk270;                           // 270
     uint64_t unk278;                           // 278
     uint64_t unk280;                           // 280
-    uint64_t unk288;                           // 288
+    uint64_t EquippedItems_pBuffer;                           // 288
     uint64_t unk290;                           // 290
     uint64_t unk298;                           // 298
-    uint64_t unk2a0;                           // 2a0
+    uint64_t ClothExtraDataCacheA_pBuffer;                           // 2a0
     uint64_t unk2a8;                           // 2a8
     uint64_t unk2b0;                           // 2b0
     ProcessAnimationData* pAnimationData;                  // 2b8
@@ -1989,8 +1989,8 @@ struct MiddleHighProcessData
     uint64_t unk338;                           // 338
     uint64_t unk340;                           // 340
     uint64_t unk348;                           // 348
-    uint64_t unk350;                           // 350
-    uint64_t unk358;                           // 358
+    uint64_t spStanceData_pPtr;                           // 350
+    uint64_t NodeLocationArray_pBuffer;                           // 358
     uint64_t unk360;                           // 360
     uint64_t unk368;                           // 368
     uint64_t unk370;                           // 370
@@ -1999,7 +1999,7 @@ struct MiddleHighProcessData
     uint64_t unk388;                           // 388
     uint64_t unk390;                           // 390
     uint64_t unk398;                           // 398
-    uint32_t unk3a0;                                       // 3a0
+    uint32_t fHeadHeightOffset;                                       // 3a0
     BSPointerHandle<TESObjectREFR> hCurrentFurniture;      // 3a4
 };
 
@@ -3897,78 +3897,78 @@ class TESForm
 public:
     virtual ~TESForm();
     virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unknown028();
     virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0A0();
-    virtual void unknown0A8();
-    virtual void unknown0B0();
-    virtual void unknown0B8();
-    virtual void unknown0C0();
-    virtual void unknown0C8();
-    virtual void unknown0D0();
-    virtual void unknown0D8();
-    virtual void unknown0E0();
-    virtual void unknown0E8();
-    virtual void unknown0F0();
-    virtual void unknown0F8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void unknown190();
     virtual void unknown198();
-    virtual void unknown1A0();
-    virtual void unknown1A8();
-    virtual void unknown1B0();
-    virtual void unknown1B8();
-    virtual void unknown1C0();
-    virtual void unknown1C8();
-    virtual void unknown1D0();
-    virtual void unknown1D8();
-    virtual void unknown1E0();
-    virtual void unknown1E8();
-    virtual void unknown1F0();
-    virtual void unknown1F8();
-    virtual void unknown200();
-    virtual void unknown208();
-    virtual void unknown210();
-    virtual void unknown218();
-    virtual void unknown220();
-    virtual void unknown228();
-    virtual void unknown230();
-    virtual void unknown238();
-    virtual void unknown240();
-    virtual void unknown248();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
 
     Actor* IsActor();
 
@@ -4125,7 +4125,7 @@ public:
     bool IsMount() const { return ((uiFlags >> 1) & 1) ? true : false; }
 
 private:
-    uint8_t unknown110[0x300 - 0x110];
+    uint8_t GetObstacle[0x300 - 0x110];
     class AIProcess* pCurrentProcess;
     uint8_t unknown308[0x43c - 0x308];
     unsigned int uiFlags;
@@ -4165,7 +4165,7 @@ public:
     MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
     HighProcessData* pHigh;
-    uint8_t unknown018[0xe8 - 0x18];
+    uint8_t ClearDataComponent[0xe8 - 0x18];
 };
 
 // src: PDB 1.10.155 (ExistInSameSpace and its parameters)
@@ -5200,8 +5200,8 @@ struct MiddleHighProcessData;
 // Process data of actors in the high process level.  src: PC_PDB_2019 HighProcessData
 struct HighProcessData {
     // Fields before 0x59b are not used here.
-    uint64_t unk000;
-    uint64_t unk008;
+    uint64_t NonMorphChannelsInstance_pInstanceData;
+    uint64_t GunState_CollisionRequest_ullData;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
@@ -5209,22 +5209,22 @@ struct HighProcessData {
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t pCurrentShout;
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
+    uint64_t pSandBoxLocation;
+    uint64_t LastSpokenToArray_pBuffer;
     uint64_t unk080;
     uint64_t unk088;
     uint64_t unk090;
     uint64_t unk098;
     uint64_t unk0A0;
     uint64_t unk0A8;
-    uint64_t unk0B0;
+    uint64_t AnimSequencer_ActionsM_pTerminator;
     uint64_t unk0B8;
-    uint64_t unk0C0;
+    uint64_t AnimSequencer_ActionsM_pTable;
     uint64_t unk0C8;
     uint64_t unk0D0;
     uint64_t unk0D8;
@@ -5249,10 +5249,10 @@ struct HighProcessData {
     uint64_t unk170;
     uint64_t unk178;
     uint64_t unk180;
-    uint64_t unk188;
+    uint64_t MyReanimateData_pReanimateSpell;
     uint64_t unk190;
     uint64_t unk198;
-    uint64_t unk1A0;
+    uint64_t CurrentMovementType_TypeName_pData;
     uint64_t unk1A8;
     uint64_t unk1B0;
     uint64_t unk1B8;
@@ -5269,7 +5269,7 @@ struct HighProcessData {
     uint64_t unk210;
     uint64_t unk218;
     uint64_t unk220;
-    uint64_t unk228;
+    uint64_t pTeleportFadeRef;
     uint64_t unk230;
     uint64_t unk238;
     uint64_t unk240;
@@ -5281,29 +5281,29 @@ struct HighProcessData {
     uint64_t unk270;
     uint64_t unk278;
     uint64_t unk280;
-    uint64_t unk288;
-    uint64_t unk290;
-    uint64_t unk298;
+    uint64_t CachedPathingLocation_pNavMesh;
+    uint64_t CachedPathingLocation_pNavMeshes;
+    uint64_t CachedPathingLocation_spCell_pPtr;
     uint64_t unk2A0;
-    uint64_t unk2A8;
+    uint64_t pCachedPathingLocationNavmesh;
     uint64_t unk2B0;
     uint64_t unk2B8;
     uint64_t unk2C0;
     uint64_t unk2C8;
-    uint64_t unk2D0;
+    uint64_t pAvoidAreas;
     uint64_t unk2D8;
-    uint64_t unk2E0;
-    uint64_t unk2E8;
+    uint64_t strVoiceSubtitle_pData;
+    uint64_t KnowledgeArray_pBuffer;
     uint64_t unk2F0;
     uint64_t unk2F8;
     uint64_t unk300;
-    uint64_t unk308;
+    uint64_t QueueofGreetingsArray_pBuffer;
     uint64_t unk310;
     uint64_t unk318;
-    uint64_t unk320;
+    uint64_t spAttackData_m_pObject;
     uint64_t unk328;
     uint64_t unk330;
-    uint64_t unk338;
+    uint64_t pOutputModel;
     uint64_t unk340;
     uint64_t unk348;
     uint64_t unk350;
@@ -5314,7 +5314,7 @@ struct HighProcessData {
     uint64_t unk378;
     uint64_t unk380;
     uint64_t unk388;
-    uint64_t unk390;
+    uint64_t pNode;
     uint64_t unk398;
     uint64_t unk3A0;
     uint64_t unk3A8;
@@ -5328,40 +5328,40 @@ struct HighProcessData {
     uint64_t unk3E8;
     uint64_t unk3F0;
     uint64_t unk3F8;
-    uint64_t unk400;
-    uint64_t unk408;
-    uint64_t unk410;
-    uint64_t unk418;
-    uint64_t unk420;
+    uint64_t pLastGreeting;
+    uint64_t pNextGreeting;
+    uint64_t pIdleToPlay;
+    uint64_t pTalkIdle;
+    uint64_t LoadingDynamicIdleFilename_pData;
     uint64_t unk428;
-    uint64_t unk430;
-    uint64_t unk438;
+    uint64_t pCommandPackage;
+    uint64_t pGreetTopic;
     uint64_t unk440;
-    uint64_t unk448;
+    uint64_t hFaceGenGeomHandle_pEntry;
     uint64_t unk450;
-    uint64_t unk458;
+    uint64_t pLastCrippleValue;
     uint64_t unk460;
-    uint64_t unk468;
+    uint64_t spHealthBarNode_m_pObject;
     uint64_t unk470;
     uint64_t unk478;
-    uint64_t unk480;
+    uint64_t pLeveledSpellList;
     uint64_t unk488;
     uint64_t unk490;
     uint64_t unk498;
-    uint64_t unk4A0;
+    uint64_t hLipSynchAnim_pEntry;
     uint64_t unk4A8;
     uint64_t unk4B0;
-    uint64_t unk4B8;
-    uint64_t unk4C0;
+    uint64_t pActorsGeneratedDetectionEvent;
+    uint64_t spDetectionListener_m_pObject;
     uint64_t unk4C8;
-    uint64_t unk4D0;
+    uint64_t spRequest_pPtr;
     uint64_t unk4D8;
     uint64_t unk4E0;
     uint64_t unk4E8;
-    uint64_t unk4F0;
+    uint64_t QueuedAdjustmentA_pBuffer;
     uint64_t unk4F8;
     uint64_t unk500;
-    uint64_t unk508;
+    uint64_t LastQueuedAdjustmentA_pBuffer;
     uint64_t unk510;
     uint64_t unk518;
     uint64_t unk520;
@@ -5370,9 +5370,9 @@ struct HighProcessData {
     uint64_t unk538;
     uint64_t unk540;
     uint64_t unk548;
-    uint64_t unk550;
+    uint64_t pCrimeToReactTo;
     uint64_t unk558;
-    uint64_t unk560;
+    uint64_t pRetrieveTarget;
     uint64_t unk568;
     uint64_t unk570;
     uint64_t unk578;
@@ -5400,7 +5400,7 @@ class Actor : public TESObjectREFR {
 public:
     // The bases and fields from 0x110 to 0x300 are not used here.
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
@@ -5418,7 +5418,7 @@ public:
     uint64_t unk190;
     uint64_t unk198;
     uint64_t unk1A0;
-    uint64_t unk1A8;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk1B0;
     uint64_t unk1B8;
     uint64_t unk1C0;
@@ -5445,10 +5445,10 @@ public:
     uint64_t unk268;
     uint64_t unk270;
     uint64_t unk278;
-    uint64_t unk280;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk288;
     uint64_t unk290;
-    uint64_t unk298;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk2A0;
     uint64_t unk2A8;
     uint64_t unk2B0;
@@ -5459,8 +5459,8 @@ public:
     uint64_t unk2D8;
     uint64_t unk2E0;
     uint64_t unk2E8;
-    uint64_t unk2F0;
-    uint64_t unk2F8;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
     AIProcess* pCurrentProcess;
 };
 
@@ -7278,23 +7278,23 @@ public:
 class IAIWorldLocation {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
     virtual float GetRadius() const;
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
+    virtual void GetLocationCoord();
+    virtual void GetParentCell();
+    virtual void GetWorldSpace();
+    virtual void GetOuterBoundRadius();
     virtual void v11();
-    virtual void v12();
+    virtual void IsMobile();
     virtual bool HasRadius() const;
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
+    virtual void GetPreferSoftPathing();
+    virtual void GetPathingOrientAtEndTolerance();
+    virtual void GetWorldLocation();
+    virtual void IsSpherical();
     virtual ObjectRefHandle GetRef() const;
 };
 
@@ -7339,7 +7339,7 @@ struct IMovementFlyLand {
 
 struct MovementControllerNPC {
     virtual void v0();
-    virtual void v1();
+    virtual void RegisterInterface();
     virtual void v2();
     virtual IMovementFlyLand* QueryInterface(const void* apType);
     long refCount;
@@ -7841,7 +7841,7 @@ public:
 class MovementControllerNPC {
 public:
   virtual void v0();
-  virtual void v1();
+  virtual void RegisterInterface();
   virtual void v2();
   virtual MovementWarper *QueryInterface(const void *apType);
 };

@@ -53,7 +53,7 @@ public:
     uint64_t m100, m108, m110, m118, m120, m128, m130, m138;
     uint64_t m140, m148, m150, m158, m160, m168, m170, m178;
     uint64_t m180, m188, m190, m198, m1A0;
-    uint32_t m1A8;
+    uint32_t eLoweringReason;
     PipboyRadioController radioController;
 };
 

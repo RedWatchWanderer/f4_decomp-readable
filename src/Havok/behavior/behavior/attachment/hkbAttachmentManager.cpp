@@ -748,49 +748,49 @@ class hkbPhysicsInterface {
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void createRagdollInterface();
+    virtual void createCharacterController();
+    virtual void createRagdollController();
+    virtual void isRigidBodyInWorld();
+    virtual void isCollisionEnabled();
+    virtual void getGravity();
+    virtual void step();
+    virtual void endFrame();
+    virtual void getRigidBodyCenterOfMassImpl();
+    virtual void setRigidBodyTransformImpl();
+    virtual void getRigidBodyTransformImpl();
+    virtual void getRigidBodyFutureTransformImpl();
+    virtual void getRigidBodyLocalFrameImpl();
+    virtual void setRigidBodyLinearVelocityImpl();
+    virtual void getRigidBodyLinearVelocityImpl();
+    virtual void setRigidBodyAngularVelocityImpl();
+    virtual void getRigidBodyAngularVelocityImpl();
+    virtual void getRigidBodyTypeImpl();
+    virtual void setRigidBodyTypeImpl();
+    virtual void getRigidBodyCollisionFilterInfoImpl();
+    virtual void setRigidBodyCollisionFilterInfoImpl();
+    virtual void disableRigidBodyCollisionImpl();
+    virtual void getRigidBodyPropertyImpl();
+    virtual void setRigidBodyPropertyImpl();
+    virtual void createConstraintImpl();
     virtual void removeConstraint(hkReferencedObject* constraint);   // e8
 };
 class hkbAttachmentInstance {
 public:
-    uint64_t unk00;
+    uint64_t m_setup;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_targets_m_attacherHandle_m_frame;
+    uint64_t m_targets_m_attacherHandle_m_rigidBody_m_pntr;
+    uint64_t m_targets_m_attacherHandle_m_character;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t m_targets_m_attacheeHandle_m_frame;
+    uint64_t m_targets_m_attacheeHandle_m_rigidBody_m_pntr;
+    uint64_t m_targets_m_attacheeHandle_m_character;
     uint64_t unk60;
     uint64_t unk68;
     hkRefPtr<hkReferencedObject> m_constraint;   // 70
@@ -1036,15 +1036,15 @@ struct hkbAttachmentTargets;
 struct hkbAttachmentTargets
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
-    unsigned short m28; // +0x28
+    void* m_attacherHandle_m_frame; // +0x10
+    void* m_attacherHandle_m_rigidBody_m_pntr; // +0x18
+    void* m_attacherHandle_m_character; // +0x20
+    unsigned short m_attacherHandle_m_animationBoneIndex; // +0x28
     uint8_t pad2a[0x16];
-    void* m40; // +0x40
-    void* m48; // +0x48
-    void* m50; // +0x50
-    unsigned short m58; // +0x58
+    void* m_attacheeHandle_m_frame; // +0x40
+    void* m_attacheeHandle_m_rigidBody_m_pntr; // +0x48
+    void* m_attacheeHandle_m_character; // +0x50
+    unsigned short m_attacheeHandle_m_animationBoneIndex; // +0x58
     hkbAttachmentTargets& operator=(const hkbAttachmentTargets& __that);
 };
 
@@ -1085,30 +1085,30 @@ static inline void HkRemoveReference(void* p)
 // src: PC_PDB_2019 0x1418c8a00
 hkbAttachmentTargets& hkbAttachmentTargets::operator=(const hkbAttachmentTargets& __that)
 {
-    this->m10 = __that.m10;
-    if (__that.m18 != 0)
+    this->m_attacherHandle_m_frame = __that.m_attacherHandle_m_frame;
+    if (__that.m_attacherHandle_m_rigidBody_m_pntr != 0)
     {
-        HkAddReference(__that.m18);
+        HkAddReference(__that.m_attacherHandle_m_rigidBody_m_pntr);
     }
-    if (this->m18 != 0)
+    if (this->m_attacherHandle_m_rigidBody_m_pntr != 0)
     {
-        HkRemoveReference(this->m18);
+        HkRemoveReference(this->m_attacherHandle_m_rigidBody_m_pntr);
     }
-    this->m18 = __that.m18;
-    this->m20 = __that.m20;
-    this->m28 = __that.m28;
-    this->m40 = __that.m40;
-    if (__that.m48 != 0)
+    this->m_attacherHandle_m_rigidBody_m_pntr = __that.m_attacherHandle_m_rigidBody_m_pntr;
+    this->m_attacherHandle_m_character = __that.m_attacherHandle_m_character;
+    this->m_attacherHandle_m_animationBoneIndex = __that.m_attacherHandle_m_animationBoneIndex;
+    this->m_attacheeHandle_m_frame = __that.m_attacheeHandle_m_frame;
+    if (__that.m_attacheeHandle_m_rigidBody_m_pntr != 0)
     {
-        HkAddReference(__that.m48);
+        HkAddReference(__that.m_attacheeHandle_m_rigidBody_m_pntr);
     }
-    if (this->m48 != 0)
+    if (this->m_attacheeHandle_m_rigidBody_m_pntr != 0)
     {
-        HkRemoveReference(this->m48);
+        HkRemoveReference(this->m_attacheeHandle_m_rigidBody_m_pntr);
     }
-    this->m48 = __that.m48;
-    this->m50 = __that.m50;
-    this->m58 = __that.m58;
+    this->m_attacheeHandle_m_rigidBody_m_pntr = __that.m_attacheeHandle_m_rigidBody_m_pntr;
+    this->m_attacheeHandle_m_character = __that.m_attacheeHandle_m_character;
+    this->m_attacheeHandle_m_animationBoneIndex = __that.m_attacheeHandle_m_animationBoneIndex;
     return *this;
 }
 }   // namespace ns_hkbAttachmentTargets_operator_assign

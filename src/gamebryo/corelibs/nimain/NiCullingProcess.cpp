@@ -207,9 +207,9 @@ NiCullingProcess::NiCullingProcess(NiVisibleArray* pkVisibleSet, bool bUseVirtua
 namespace ns_NiCullingProcess_Process {
 struct NiCullingProcess {
     uint8_t unknownPrefix[0x9c];
-    int32_t field_9c;
+    int32_t m_kPlanes_m_uiActivePlanes;
     uint8_t unknownMiddle[0x7e];
-    uint8_t field_11e;
+    uint8_t bIgnorePreprocess;
 };
 
 struct NiAVObject {
@@ -281,14 +281,14 @@ void NiCullingProcess_Process(NiCullingProcess* cullingProcess, NiAVObject* obje
 {
     uint64_t flags = object->flags;
     const bool hasBit26 = ((flags >> 26) & 1) != 0;
-    if (hasBit26 && cullingProcess->field_11e == 0) {
+    if (hasBit26 && cullingProcess->bIgnorePreprocess == 0) {
         const bool hasBit39 = ((flags >> 39) & 1) != 0;
         if (hasBit39) {
             return;
         }
     } else {
         const bool hasBit11 = ((flags >> 11) & 1) != 0;
-        if (!hasBit11 && cullingProcess->field_9c != 0) {
+        if (!hasBit11 && cullingProcess->m_kPlanes_m_uiActivePlanes != 0) {
             return NiCullingProcess_DoCulling(cullingProcess, object);
         }
     }

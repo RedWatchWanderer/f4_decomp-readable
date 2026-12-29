@@ -153,9 +153,9 @@ class CombatAimController
 public:
     virtual ~CombatAimController();
     virtual void DeleteThis();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
@@ -417,9 +417,9 @@ class CombatAimController
 public:
     virtual ~CombatAimController();
     virtual void DeleteThis();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();

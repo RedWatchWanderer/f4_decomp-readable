@@ -96,10 +96,10 @@ extern const float real_3727c5ac;
 class BSGameSound
 {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
-    virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
+    virtual void OutputModelChangedImpl(); virtual void v1(); virtual void IsSeeking(); virtual void GetCurrentPlaybackPosition(); virtual void PriorityTest(); virtual void SyncOpen();
+    virtual void StartAsyncOpen(); virtual void TestAsyncOpenReady(); virtual void FinishAsyncOpen(); virtual void HandleExternalOpen(); virtual void Prepare(); virtual void Copy();
+    virtual void UpdateEmitterPosition(); virtual void Update(); virtual void DoApplyFrequency(); virtual void Seek(); virtual void WaitForSyncedSeek(); virtual void SeekForClone();
+    virtual void PlayImpl(); virtual void PauseImpl(); virtual void StopImpl(); virtual void StartSyncedPlaybackImpl(); virtual void StopSyncedPlaybackImpl();
     virtual void NotifyChanged();
 
     uint8_t pad08[0x9c];

@@ -2037,7 +2037,7 @@ public:
 
     uint8_t unk0000[0x8720];
     BSSpinLock lock;              // +0x8720
-    uint64_t unk8728;
+    uint64_t pRenderSafeQueueToReadFrom;
     FunctorQueue* policy;     // +0x8730
 };
 
@@ -2079,7 +2079,7 @@ public:
 
     uint8_t unk0000[0x8738];
     BSSpinLock lock;              // +0x8738
-    uint64_t unk8740;
+    uint64_t pPostRenderQueueToReadFrom;
     FunctorQueue* queue;     // +0x8748
 };
 

@@ -21,8 +21,8 @@ class hkpConstraintData
 public:
     virtual ~hkpConstraintData();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual int getType() const;
 };
 

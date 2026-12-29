@@ -162,8 +162,8 @@ class hkMemoryAllocator
 {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* Alloc(int* pBytes); // slot 3
 };
 

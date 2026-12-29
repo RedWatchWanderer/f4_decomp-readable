@@ -91,8 +91,8 @@ public:
     virtual ~EscortActorPackageData();
 
     ObjectRefHandle target;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pPackage;
+    uint64_t pPackageData;
     ZeroDword unk20;
     ZeroQword unk28;
 };
@@ -100,8 +100,8 @@ public:
 EscortActorPackageData::EscortActorPackageData()
 {
     target = BSUntypedPointerHandle_21_5_hNull;
-    unk10 = 0;
-    unk18 = 0;
+    pPackage = 0;
+    pPackageData = 0;
 }
 }   // namespace ns_EscortActorPackageData_ctor
 

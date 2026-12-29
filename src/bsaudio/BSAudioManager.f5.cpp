@@ -149,18 +149,18 @@ public:
 
 protected:
     virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
-    virtual void Unknown38();
-    virtual void Unknown40();
-    virtual void Unknown48();
-    virtual void Unknown50();
-    virtual void Unknown58();
-    virtual void Unknown60();
-    virtual void Unknown68();
+    virtual void IsSeeking();
+    virtual void GetCurrentPlaybackPosition();
+    virtual void PriorityTest();
+    virtual void SyncOpen();
+    virtual void StartAsyncOpen();
+    virtual void TestAsyncOpenReady();
+    virtual void FinishAsyncOpen();
+    virtual void HandleExternalOpen();
+    virtual void Prepare();
+    virtual void Copy();
+    virtual void UpdateEmitterPosition();
+    virtual void Update();
     virtual void DoUpdateAfterResolve();   // slot 14
 
 public:

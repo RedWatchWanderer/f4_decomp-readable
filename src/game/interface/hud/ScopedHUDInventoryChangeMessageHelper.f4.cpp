@@ -104,10 +104,10 @@ public:
 };
 
 struct HUDInventoryChangeMessageEvent {
-    uint64_t f00;
+    uint64_t pBoundObject;
     BSFixedStringCS name;
-    uint32_t f10;
-    uint32_t f14;
+    uint32_t Count;
+    uint32_t eChangeType;
 };
 
 template <uint32_t SIZE>

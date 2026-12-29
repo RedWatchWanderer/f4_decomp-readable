@@ -87,9 +87,9 @@ class hkaAnimation
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void sampleTracks();
     char pad[0x30];
 protected:
     hkaAnimation(const hkaAnimation& other);
@@ -324,16 +324,16 @@ namespace ns_hkMemoryAllocator_bufAlloc_hkaPredictiveCompressedAnimationUtil_Ran
 struct hkMemoryAllocator
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int& size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int& size);
 };
 
 hkMatrix3f* hkMemoryAllocator_bufAlloc_hkaPredictiveCompressedAnimationUtil_Range(hkMemoryAllocator* object, int& size)
 {
     int bytes = size * 3;
     bytes <<= 4;
-    void* memory = object->unknown018(bytes);
+    void* memory = object->bufAlloc(bytes);
     int divisor = 0x2aaaaaab;
     int count = bytes / divisor;
     count = (count >> 3) + ((count >> 3) >> 31);
@@ -417,7 +417,7 @@ namespace ns_hkArray_dtor_hkaPredictiveCompressedAnimation_TrackCompressionParam
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -551,7 +551,7 @@ namespace ns_hkArray_dtor_hkaPredictiveCompressedAnimationUtil {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -646,9 +646,9 @@ namespace ns_hkaPredictiveCompressedAnimationUtil_Remapper_dtor {
 class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void*, int) throw();
 };
 
@@ -854,7 +854,7 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkaPredictiveCompressedAnimation_Tra
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -889,9 +889,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -948,7 +948,7 @@ namespace ns_hkArrayBase_clearAndDeallocate_StorageClass {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -982,9 +982,9 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkaPredictiveCompressedAnimationUtil
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
-    virtual void v3();
+    virtual void bufAlloc();
     virtual void blockFree(void* p, int32_t numBytes);
 };
 
@@ -1325,7 +1325,7 @@ namespace ns_hkArray_clearAndDeallocate_hkaPredictiveCompressedAnimation_TrackCo
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1429,7 +1429,7 @@ namespace ns_hkArray_clearAndDeallocate_StorageClass {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1467,7 +1467,7 @@ namespace ns_hkArray_clearAndDeallocate_hkaPredictiveCompressedAnimationUtil {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

@@ -321,8 +321,8 @@ bool TESCondition_IsTrue_TESObjectREFR(void* self, void* a, void* b);
 class BGSStandardSoundDef {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void DoResolve();
+    virtual void DoMultiResolve();
     virtual bool DoAudibilityTest();
     char pad[0x40 - 8];
     void* ref40;

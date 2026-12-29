@@ -439,44 +439,44 @@ class NiAVObject;
 class NiCollisionObject : public NiRefObject
 {
 public:
-    virtual void Slot02();
+    virtual void GetRTTI();
     virtual void Slot03();
     virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
     virtual void SetSceneObject(NiAVObject* apSceneObject);   // slot 40 (+0x140)
 
     NiAVObject* GetSceneObject() const { return m_pkSceneObject; }
@@ -673,14 +673,14 @@ class NiAVObject;
 
 class NiCollisionObject : public NiRefObject {
 public:
-    virtual void vf02(); virtual void vf03(); virtual void vf04(); virtual void vf05(); virtual void vf06();
-    virtual void vf07(); virtual void vf08(); virtual void vf09(); virtual void vf10(); virtual void vf11();
-    virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15(); virtual void vf16();
-    virtual void vf17(); virtual void vf18(); virtual void vf19(); virtual void vf20(); virtual void vf21();
-    virtual void vf22(); virtual void vf23(); virtual void vf24(); virtual void vf25(); virtual void vf26();
-    virtual void vf27(); virtual void vf28(); virtual void vf29(); virtual void vf30(); virtual void vf31();
-    virtual void vf32(); virtual void vf33(); virtual void vf34(); virtual void vf35(); virtual void vf36();
-    virtual void vf37(); virtual void vf38(); virtual void vf39();
+    virtual void GetRTTI(); virtual void vf03(); virtual void vf04(); virtual void IsSwitchNode(); virtual void IsFadeNode();
+    virtual void IsMultiBoundNode(); virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape();
+    virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight(); virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone();
+    virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
+    virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize();
+    virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
     virtual void SetSceneObject(NiAVObject* apSceneObject);   // +0x140
 
     NiAVObject* m_pSceneObject;   // 10
@@ -733,17 +733,17 @@ public:
     }
 
     NiAVObject* m_pParent;              // 10
-    void* unk18;
-    void* unk20;
-    void* unk28;
+    void* m_spControllers_m_pObject;
+    void* pExtra;
+    void* m_pkParent;
     NiTransform m_kLocal;               // 30
     NiTransform m_kWorld;               // 70
     NiTransform m_kPreviousWorld;       // b0
     void* unkf0;
     void* unkf8;
     NiPointer<NiCollisionObject> m_spCollisionObject;   // 100
-    void* unk108;
-    void* unk110;
+    void* m_uFlags_Flags;
+    void* uiUserData;
     void* unk118;
 };
 
@@ -754,7 +754,7 @@ public:
     void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, true); }
 
     void* unk120;
-    void* unk128;
+    void* m_kChildren_m_pBase;
     void* unk130;
     void* unk138;
 };

@@ -488,12 +488,12 @@ public:
     virtual bool ReadBool(bool&);
     virtual void Slot11();
     virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
+    virtual void DoReadPathingRequest();
+    virtual void DoReadPathingSolution();
+    virtual void DoReadPlayIdleResult();
     virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
+    virtual void GetType();
+    virtual void GetStaticDataVersionNumber();
     virtual unsigned int GetVersion() const;
 };
 

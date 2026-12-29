@@ -1347,7 +1347,7 @@ namespace ns_hkArray_hkcdBspImpl_Job_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1385,7 +1385,7 @@ namespace ns_hkArray_hkcdBspImpl_MatPoly_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1546,7 +1546,7 @@ namespace ns_hkcdBspImpl_Stack_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1837,7 +1837,7 @@ namespace ns_hkArrayBase_clearAndDeallocate_NodeIdDiscriminant {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1871,9 +1871,9 @@ namespace ns_hkArrayBase_hkcdBspImpl_Job_clearAndDeallocate {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
-    virtual void v3();
+    virtual void bufAlloc();
     virtual void blockFree(void* p, int32_t numBytes);
 };
 
@@ -3202,7 +3202,7 @@ namespace ns_hkArray_clearAndDeallocate_NodeIdDiscriminant {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -3240,7 +3240,7 @@ namespace ns_hkArray_hkcdBspImpl_Job_hkContainerHeapAllocator_clearAndDeallocate
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -3278,7 +3278,7 @@ namespace ns_hkArray_hkcdBspImpl_MatPoly_hkContainerHeapAllocator_clearAndDeallo
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

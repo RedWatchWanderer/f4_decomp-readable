@@ -128,7 +128,7 @@ public:
 struct BSPathingSolutionNode
 {
     BSPathingLocation location;
-    uint8_t unknown030[0x18];
+    uint8_t Queue[0x18];
 };
 
 class BSPathingSolution
@@ -152,7 +152,7 @@ class BSNavmeshInfo
 public:
     uint8_t unknown000[0x10];
     const NiPoint3* pVertices;
-    uint8_t unknown018[0x10];
+    uint8_t SaveGame[0x10];
     const BSNavmeshTriangle* pTriangles;
 };
 
@@ -191,10 +191,10 @@ public:
     virtual ~CombatPath();
     virtual void DeleteThis();
     virtual void GetObjectType();
-    virtual void unknown018();
+    virtual void SaveGame();
     virtual void LoadGame();
     virtual void Update();
-    virtual void unknown030();
+    virtual void Queue();
     virtual void Start();
     virtual void unknown040();
     virtual void unknown048();

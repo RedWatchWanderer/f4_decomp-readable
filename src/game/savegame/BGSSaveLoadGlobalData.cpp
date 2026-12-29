@@ -1549,15 +1549,15 @@ class ImageSpaceModifierInstanceForm;
 class ImageSpaceModifierInstance {
 public:
   virtual ~ImageSpaceModifierInstance();
-  virtual void v08(); virtual void v10(); virtual void v18(); virtual void v20(); virtual void v28();
-  virtual void v30(); virtual void v38(); virtual void v40(); virtual void v48(); virtual void v50();
-  virtual void v58(); virtual void v60(); virtual void v68(); virtual void v70(); virtual void v78();
-  virtual void v80(); virtual void v88(); virtual void v90(); virtual void v98(); virtual void va0();
-  virtual void va8(); virtual void vb0(); virtual void vb8(); virtual void vc0(); virtual void vc8();
-  virtual void vd0(); virtual void vd8(); virtual void ve0(); virtual void ve8(); virtual void vf0();
-  virtual void vf8(); virtual void v100(); virtual void v108(); virtual void v110(); virtual void v118();
-  virtual void v120(); virtual void v128(); virtual void v130(); virtual void v138(); virtual void v140();
-  virtual void v148(); virtual void v150();
+  virtual void DeleteThis(); virtual void GetRTTI(); virtual void v18(); virtual void v20(); virtual void IsSwitchNode();
+  virtual void IsFadeNode(); virtual void IsMultiBoundNode(); virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape();
+  virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
+  virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight();
+  virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject();
+  virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary();
+  virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
+  virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void IsExpired();
+  virtual void Apply(); virtual void PrintInfo();
   virtual ImageSpaceModifierInstanceForm *IsForm();
   char pad08[0x10 - 0x08];
   float fStrength;   // +0x10

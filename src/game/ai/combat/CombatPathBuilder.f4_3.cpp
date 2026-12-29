@@ -172,12 +172,12 @@ public:
     };
 
     virtual ~CombatNavmeshSearch();
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
+    virtual void GetNodeConnections() = 0;
+    virtual void IsGoalNode() = 0;
+    virtual void AddStartNode() = 0;
+    virtual void AddStartNodes() = 0;
+    virtual void AddNode() = 0;
+    virtual void AddGoalNode() = 0;
     virtual STATE Search() = 0;
 
     uint8_t unk08Data[0x170];

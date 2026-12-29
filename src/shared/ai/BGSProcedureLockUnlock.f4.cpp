@@ -33,9 +33,9 @@ class IAIWorldLocationHandle
 {
 public:
     virtual ~IAIWorldLocationHandle() {}
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
+    virtual void AllocateLocation();
+    virtual void GetAsPackageLocation();
+    virtual void IsRefAtLocation();
     virtual void v04();
     virtual void v05();
     virtual void v06();
@@ -428,12 +428,12 @@ public:
     }
     void operator delete(void* memory);
 
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     UnkList unk08;
-    uint32_t unk28;
-    uint64_t unk30;
+    uint32_t uiFlags;
+    uint64_t pFlagOverrides;
 };
 
 class BGSProcedureLock : public BGSProcedureBase
@@ -488,12 +488,12 @@ public:
     }
     void operator delete(void* memory);
 
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     UnkList unk08;
-    uint32_t unk28;
-    uint64_t unk30;
+    uint32_t uiFlags;
+    uint64_t pFlagOverrides;
 };
 
 class BGSProcedureUnlock : public BGSProcedureBase

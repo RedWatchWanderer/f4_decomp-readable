@@ -1102,9 +1102,9 @@ struct UIMenuEntry
 {
     Scaleform::Ptr<IMenu> menu;
     void* create;
-    void* unk10;
+    void* pfStaticUpdate;
 
-    UIMenuEntry() : create(0), unk10(0) {}
+    UIMenuEntry() : create(0), pfStaticUpdate(0) {}
 };
 
 // src: PC_PDB_2019 (BSTScatterTableEntry<BSFixedString, UIMenuEntry>)
@@ -1149,7 +1149,7 @@ struct MenuMap
 
     char unk00[0xc];
     unsigned int capacity;       // 0c
-    char unk10[0x8];
+    char pfStaticUpdate[0x8];
     MenuMapEntry* sentinel;      // 18
     char unk20[0x8];
     MenuMapEntry* entries;       // 28
@@ -1615,17 +1615,17 @@ public:
 class IMenu {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
+    virtual void PassesRenderConditionText();
+    virtual void SetIsTopButtonBar();
+    virtual void OnMenuStackChanged();
+    virtual void OnMenuDisplayStateChanged();
+    virtual void OnAddedToMenuStack();
 };
 
 struct UIMenuEntry {
@@ -1695,7 +1695,7 @@ void UI::AddToMenuStack(UIMenuEntry& menuEntry)
 
     MenuStackRWLock.UnlockWrite();
 
-    menuEntry.spMenu->Unk0B();
+    menuEntry.spMenu->OnAddedToMenuStack();
     OnMenuStackChanged();
 }
 }   // namespace ns_UI_AddToMenuStack
@@ -2774,12 +2774,12 @@ struct RefCountVImpl {
 }
 
 struct IMenu : Scaleform::RefCountVImpl {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
     virtual bool Dispatch(unsigned int, void*);
     void DisplayMenu(bool);
     bool IsMenuDisplayEnabled() const;
@@ -4262,7 +4262,7 @@ extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 extern "C" void Scaleform_RefCountImpl_AddRef(void* self);
 
 struct BSFixedString {
-    void* unk00;
+    void* pData;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -4271,11 +4271,11 @@ struct BSFixedString {
 extern "C" BSFixedString* BSTScatterTableDefaultKVStorage_BSFixedString_UIMenuEntry_ctor(BSFixedString* self, const void* other, BSFixedString* src)
 {
     BSFixedString_ctor_2(self, other);
-    void* p = src->unk00;
+    void* p = src->pData;
     if (p != nullptr) {
         Scaleform_RefCountImpl_AddRef(p);
     }
-    self->unk08 = reinterpret_cast<uint64_t>(src->unk00);
+    self->unk08 = reinterpret_cast<uint64_t>(src->pData);
     self->unk10 = src->unk08;
     self->unk18 = src->unk10;
     return self;

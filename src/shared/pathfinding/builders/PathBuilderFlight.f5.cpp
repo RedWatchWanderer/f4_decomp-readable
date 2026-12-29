@@ -877,7 +877,7 @@ class BSPathingNode
   public:
     BSPathingLocation Location;
     NiPoint3 Tangent;
-    float unk3c;
+    float Tangent_y;
     uint64_t unk40;
 };
 
@@ -933,13 +933,13 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
@@ -1090,11 +1090,11 @@ class PathingRequestFly : public BSPathingRequest
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t spDefaultParameters_pPtr;
     uint64_t unk108;
     uint64_t unk110;
     uint64_t unk118;
-    uint64_t unk120;
+    uint64_t OptionalStartArray_pBuffer;
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;

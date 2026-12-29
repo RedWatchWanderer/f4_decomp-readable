@@ -351,9 +351,9 @@ class hkpDeformableAngConstraintAtom
 public:
     hkpDeformableAngConstraintAtom();
 
-    uint16_t unk00;   // 00
+    uint16_t m_type_m_storage;   // 00
     uint8_t pad02[0xe];
-    struct { __m128 unk00; } m_offset;   // 10 hkQuaternionf
+    struct { __m128 m_type_m_storage; } m_offset;   // 10 hkQuaternionf
     uint8_t m_yieldStrengthDiag[0x10];   // 20 hkVector4f
     uint8_t m_yieldStrengthOffDiag[0x10];   // 30 hkVector4f
     uint8_t m_ultimateStrengthDiag[0x10];   // 40 hkVector4f
@@ -362,8 +362,8 @@ public:
 
 hkpDeformableAngConstraintAtom::hkpDeformableAngConstraintAtom()
 {
-    unk00 = (uint16_t)0x1a;
-    m_offset.unk00 = g_vectorfConstants_32_m128_f32_0;
+    m_type_m_storage = (uint16_t)0x1a;
+    m_offset.m_type_m_storage = g_vectorfConstants_32_m128_f32_0;
 }
 }   // namespace ns_hkpDeformableAngConstraintAtom_ctor
 

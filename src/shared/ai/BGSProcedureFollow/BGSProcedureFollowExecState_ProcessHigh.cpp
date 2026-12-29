@@ -533,8 +533,8 @@ class IMovementSetGoal
 {
 public:
     virtual ~IMovementSetGoal();
-    virtual void V008();
-    virtual void V010();
+    virtual void SetGoal();
+    virtual void SetRequestRestrictions();
     virtual void SetPathingSolution(const BSPathingSolutionPtr& arspSolution, const BSPathingRequestPtr& arspRequest);
 
     static const BSFixedString TypeString;
@@ -543,7 +543,7 @@ public:
 class MovementControllerNPC : public RefCountedPathObject
 {
 public:
-    virtual void V008();
+    virtual void RegisterInterface();
     virtual void V010();
     virtual void* QueryInterface(const BSFixedString& arType);
     IMovementQueryPathFollower* QPathFollower() { return static_cast<IMovementQueryPathFollower*>(QueryInterface(IMovementQueryPathFollowing_TypeString)); }   // 0x1406dfca0
@@ -575,15 +575,15 @@ namespace Movement
 struct IMovementState
 {
     virtual ~IMovementState();
-    virtual void V008(); virtual void V010(); virtual void V018();
+    virtual void DoGetNumericID(); virtual void DoGetPathingLocation(); virtual void DoGetLocation();
     virtual void GetEulerAngles(NiPoint3& arAngles) const;
     virtual float GetCurrentSpeed() const;
-    virtual void V030(); virtual void V038();
+    virtual void DoGetAnimationSpeed(); virtual void DoGetCurrentSpeed();
     virtual void GetCurrentRotationSpeed(NiPoint3& arRotationSpeed) const;
-    virtual void V048();
+    virtual void DoGetMovementRotation();
     virtual bool GetMaxSpeeds(Movement::MaxSpeeds& arMaxSpeeds) const;
-    virtual void V058(); virtual void V060(); virtual void V068(); virtual void V070(); virtual void V078(); virtual void V080(); virtual void V088(); virtual void V090(); virtual void V098(); virtual void V0A0();
-    virtual void V0A8(); virtual void V0B0(); virtual void V0B8(); virtual void V0C0(); virtual void V0C8(); virtual void V0D0(); virtual void V0D8(); virtual void V0E0(); virtual void V0E8(); virtual void V0F0();
+    virtual void DoGetMovementRadius(); virtual void DoGetMovementWidth(); virtual void DoGetMovementLength(); virtual void DoGetMovementHeight(); virtual void DoGetMovementPitch(); virtual void DoGetLookingHeight(); virtual void DoGetPathingRadius(); virtual void DoMakeDefaultMovementParameters(); virtual void DoGetDefaultMovementParameters(); virtual void DoGetFlightAngleGain();
+    virtual void DoGetCharacterState(); virtual void DoGetUseVelocityObstacles(); virtual void DoGetCollisionFilter(); virtual void DoCanRotate(); virtual void DoUpdatePathingRequest(); virtual void DoGetFaceTargetSource(); virtual void DoGetFaceTargetAllowRoll(); virtual void DoShouldDecelerateToStop(); virtual void DoGetMaxAngles(); virtual void DoGetLookingLocation();
     virtual bool DoGetSprinting() const;
 
     void GetDirectionAngles(NiPoint3& arAngles, bool abForward) const;
@@ -629,9 +629,9 @@ class TESForm
 public:
     enum { FORM_ACTOR = 0x41 };
     virtual ~TESForm();
-    virtual void V008(); virtual void V010(); virtual void V018(); virtual void V020(); virtual void V028(); virtual void V030(); virtual void V038(); virtual void ClearData(); virtual void V048(); virtual void V050();
-    virtual void V058(); virtual void V060(); virtual void V068(); virtual void V070(); virtual void V078(); virtual void V080(); virtual void V088(); virtual void V090(); virtual void V098(); virtual void V0A0();
-    virtual void V0A8(); virtual void V0B0(); virtual void V0B8(); virtual void V0C0(); virtual void V0C8(); virtual void V0D0(); virtual void V0D8(); virtual void V0E0(); virtual void V0E8(); virtual void V0F0();
+    virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void V028(); virtual void V030(); virtual void InitializeData(); virtual void ClearData(); virtual void Load(); virtual void LoadPartial();
+    virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast(); virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame();
+    virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker();
     virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox(); virtual void SetDelete();
     virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(); virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater(); virtual void V190();
     virtual void V198(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual void GetFormEditorID(); virtual void SetFormEditorID(); virtual void IsParentForm();
@@ -896,10 +896,10 @@ class IAIWorldLocation
 {
 public:
     virtual ~IAIWorldLocation();
-    virtual void V008() const;
-    virtual void V010() const;
-    virtual void V018() const;
-    virtual void V020() const;
+    virtual void Clone() const;
+    virtual void RecycleChildren() const;
+    virtual void IsInSameSpaceAs() const;
+    virtual void GetRefDistanceSqFrom() const;
     virtual bool IsWithinLocation(const TESObjectREFR* apReference) const;
 };
 

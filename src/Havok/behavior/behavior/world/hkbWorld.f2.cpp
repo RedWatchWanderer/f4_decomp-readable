@@ -45,11 +45,11 @@ class hkbBehaviorGraph {
 public:
   virtual void v0();
   virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
+  virtual void getClassType();
+  virtual void deleteThisReferencedObject();
+  virtual void collectBindables();
+  virtual void copyVariablesToMembers();
+  virtual void copyVariableToEnable();
   virtual void activate(const hkbContext &context);
   virtual void update(const hkbContext &context, hkReal timestep);
   __forceinline void activateNoThrow(const hkbContext &context) throw() { activate(context); }
@@ -61,13 +61,13 @@ public:
 class hkbWorldListener {
 public:
   virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
+  virtual void characterAddedCallback();
+  virtual void characterRemovedCallback();
+  virtual void characterBehaviorChangedCallback();
+  virtual void activeNodesChangedCallback();
+  virtual void characterActivatedCallback();
+  virtual void characterDeactivatedCallback();
+  virtual void eventRaisedCallback();
   virtual void postGenerateCallback(hkbCharacter *character, hkReal timestep);
   __forceinline void postGenerateNoThrow(hkbCharacter *character, hkReal timestep) throw() {
     postGenerateCallback(character, timestep);

@@ -258,18 +258,18 @@ public:
 
     virtual void Unknown0();
 
-    void* unk28;
-    void* unk30;
-    void* unk38;
+    void* pForcedLoc;
+    void* pForcedFromAliasFilter;
+    void* pExternalQuest;
     AliasConditions* conditions;
     int64_t unk48;
     int64_t unk50;
-    int32_t unk58;
+    int32_t uiClosestToAlias;
 };
 
 // src: RTTI (the two vtables this constructor installs)
 BGSLocAlias::BGSLocAlias(TESQuest* quest, uint32_t id, const BSFixedString& name)
-    : BGSBaseAlias(quest, id, name), unk28(0), unk30(0), unk38(0), unk48(-1), unk50(-1), unk58(-1)
+    : BGSBaseAlias(quest, id, name), pForcedLoc(0), pForcedFromAliasFilter(0), pExternalQuest(0), unk48(-1), unk50(-1), uiClosestToAlias(-1)
 {
     void* memory = MemoryManager_Allocate(GetMemoryManager(), 8, 0, false);
     conditions = memory ? TESCondition_ctor(static_cast<AliasConditions*>(memory)) : 0;
@@ -476,7 +476,7 @@ struct BGSLocAlias
     uint8_t pad34[0x4];
     int m38; // +0x38
     uint8_t pad3c[0x4];
-    void* m40; // +0x40
+    void* pConditions; // +0x40
 };
 
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
@@ -493,7 +493,7 @@ void* RTDynamicCast(void*, int, void*, void*, int);
 void BGSLocAlias::InitItem(void* apOwner)
 {
     int tmp;
-    TESCondition_InitItem(this->m40, apOwner);
+    TESCondition_InitItem(this->pConditions, apOwner);
     tmp = this->m28;
     if (this->m28 != 0 && apOwner != 0)
     {
@@ -1006,12 +1006,12 @@ public:
     BSFixedString name;   // +0x08
     void* owner;          // +0x10
     int id;               // +0x18
-    int unk1C;            // +0x1C
-    uint16_t unk20;       // +0x20
+    int uiFlags;            // +0x1C
+    uint16_t eFillType;       // +0x20
 };
 
 BGSBaseAlias::BGSBaseAlias(void* owner_, int id_, const BSFixedString& name_)
-    : vtable(&BGSBaseAlias_vftable), name(name_), owner(owner_), id(id_), unk1C(0), unk20(0)
+    : vtable(&BGSBaseAlias_vftable), name(name_), owner(owner_), id(id_), uiFlags(0), eFillType(0)
 {
 }
 }   // namespace ns_BGSBaseAlias_ctor_BSFixedString
@@ -2016,12 +2016,12 @@ extern LinkedAliasMap BGSBaseAlias_AllLinkedExternalMap_at_8;
 class BGSBaseAlias {
 public:
   virtual ~BGSBaseAlias();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
+  virtual void Load();
+  virtual void InitItem();
+  virtual void QType();
+  virtual void QExternalQuest();
+  virtual void ClearExternalQuest();
+  virtual void UpdateFromExternalAlias();
   virtual BGSBaseAlias *GetLinkedAlias() throw();
   void DetachFromAlias(BGSBaseAlias *apAlias) throw();
   void RemoveFromLinkedExternalMap();

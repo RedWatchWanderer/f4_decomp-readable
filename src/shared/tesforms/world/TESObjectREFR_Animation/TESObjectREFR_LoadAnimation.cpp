@@ -113,7 +113,7 @@ public:
     AnimationStreamLoadGame(BGSLoadFormBuffer* apBuffer) : pBuffer(apBuffer) {}
 
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void DoGetVersion();
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();

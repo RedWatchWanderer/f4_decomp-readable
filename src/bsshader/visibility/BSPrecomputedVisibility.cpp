@@ -455,7 +455,7 @@ class IOTask {
 public:
     IOTask(IO_TASK_PRIORITY aePriority, bool abPausable) throw();
     virtual ~IOTask();
-    virtual void Unk08();
+    virtual void GetDescription();
     virtual void DoTask();
     union {
         unsigned __int64 iKey;

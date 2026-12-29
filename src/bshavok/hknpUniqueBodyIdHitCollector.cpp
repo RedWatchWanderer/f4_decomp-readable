@@ -644,7 +644,7 @@ class hknpWorld;  // src: RTTI
 // src: RTTI (type name); a private stand-in, its contents are not used here
 struct hknpBodyId
 {
-    uint32_t unknown000;
+    uint32_t m_value;
 };
 
 class __single_inheritance hknpUniqueBodyIdHitCollector;  // src: RTTI

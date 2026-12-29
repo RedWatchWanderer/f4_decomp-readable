@@ -180,8 +180,8 @@ class TESFile
 public:
     uint64_t unk000[86];
     uint16_t version;            // +0x2b0
-    uint16_t unk2b2;
-    uint32_t unk2b4;
+    uint16_t m_currentform_sVCVersion;
+    uint32_t m_currentchunkID;
     uint32_t chunkSize;          // +0x2b8
 };
 

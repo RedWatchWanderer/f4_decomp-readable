@@ -25,25 +25,25 @@ void BSShaderProperty_SetMaterial(BSShaderProperty* property, void* flags, void*
 
 class BSShaderProperty : public NiObjectNET {
 public:
-    __forceinline BSShaderProperty() : unk30(0), unk38(0), unk40(0), unk50(0), unk58(0), unk60(0) {
+    __forceinline BSShaderProperty() : ulFlags(0), kRenderPassList_pPassList(0), kDebugRenderPassList_pPassList(0), pEffectData(0), pMaterial(0), uiLastAccumTime(0) {
         BSShaderProperty_SetMaterial(this, BSShaderMaterial_pDefault, 0);
         scale = 1.0f;
-        unk2c = 0x7fffffff;
-        unk48 = BSFadeNode_spNullFadeNode;
+        iLastRenderPassState = 0x7fffffff;
+        pFadeNode = BSFadeNode_spNullFadeNode;
     }
     virtual ~BSShaderProperty();
 
     BSShaderProperty* BSShaderProperty_ctor();
 
     float scale;
-    uint32_t unk2c;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint32_t unk60;
+    uint32_t iLastRenderPassState;
+    uint64_t ulFlags;
+    uint64_t kRenderPassList_pPassList;
+    uint64_t kDebugRenderPassList_pPassList;
+    uint64_t pFadeNode;
+    uint64_t pEffectData;
+    uint64_t pMaterial;
+    uint32_t uiLastAccumTime;
     struct Alpha {
         __forceinline Alpha() : value(1.0f), unk04(0) {}
 

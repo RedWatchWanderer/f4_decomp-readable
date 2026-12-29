@@ -1221,17 +1221,17 @@ public:
 class BGSConstructibleObject {
 public:
 	void* unk00;
-	void* unk08;
+	void* SourceFiles_pArray;
 	void* unk10;
 	void* unk18;
 	void* unk20;
-	void* unk28;
-	void* unk30;
+	void* pPickupSound;
+	void* pPutdownSound;
 	void* unk38;
 	void* unk40;
 	void* unk48;
-	void* unk50;
-	void* unk58;
+	void* pRequiredItemA;
+	void* Conditions_pHead;
 	TESForm* pCreatedItem;
 };
 

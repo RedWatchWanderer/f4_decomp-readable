@@ -323,26 +323,26 @@ class hkbSequence
 public:
     uint64_t unk00; // src: reasoned name
     uint64_t unk08; // src: reasoned name
-    uint64_t unk10; // src: reasoned name
-    uint64_t unk18; // src: reasoned name
+    uint64_t m_variableBindingSet_m_pntr; // src: reasoned name
+    uint64_t m_cachedBindables_m_data; // src: reasoned name
     uint64_t unk20; // src: reasoned name
     uint64_t unk28; // src: reasoned name
-    uint64_t unk30; // src: reasoned name
-    uint64_t unk38; // src: reasoned name
+    uint64_t m_userData; // src: reasoned name
+    uint64_t m_name_m_stringAndFlag; // src: reasoned name
     uint64_t unk40; // src: reasoned name
-    uint64_t unk48; // src: reasoned name
+    uint64_t m_nodeInfo; // src: reasoned name
     uint64_t unk50; // src: reasoned name
-    uint64_t unk58; // src: reasoned name
+    uint64_t m_eventSequencedData_m_data; // src: reasoned name
     uint64_t unk60; // src: reasoned name
-    uint64_t unk68; // src: reasoned name
+    uint64_t m_realVariableSequencedData_m_data; // src: reasoned name
     uint64_t unk70; // src: reasoned name
-    uint64_t unk78; // src: reasoned name
+    uint64_t m_boolVariableSequencedData_m_data; // src: reasoned name
     uint64_t unk80; // src: reasoned name
-    uint64_t unk88; // src: reasoned name
+    uint64_t m_intVariableSequencedData_m_data; // src: reasoned name
     uint64_t unk90; // src: reasoned name
     uint64_t unk98; // src: reasoned name
     hkRefPtr<hkbSequenceStringData> m_stringData; // src: reasoned name
-    uint64_t unkA8; // src: reasoned name
+    uint64_t m_variableIdMap_m_pntr; // src: reasoned name
     hkRefPtr<hkbSymbolIdMap> m_eventIdMap; // src: reasoned name
 };
 
@@ -487,14 +487,14 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint16_t unk40;
-    uint8_t unk42;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
+    uint16_t m_id;
+    uint8_t m_cloneState_m_storage;
     uint8_t m_type;  // src: reasoned name
     uint32_t unk44;
 };
@@ -506,27 +506,27 @@ class hkbGenerator : public hkbNode {
 // src: Havok (class name)
 class hkbBehaviorGraph : public hkbGenerator {
 public:
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_syncInfo;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t m_uniqueIdPool_m_data;
     uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
+    uint64_t m_idToStateMachineTemplateMap;
+    uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t m_pseudoRandomGenerator;
     hkbNode* m_rootGenerator;  // src: reasoned name
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
+    uint64_t m_data_m_pntr;
+    uint64_t m_template_m_pntr;
+    uint64_t m_rootGeneratorClone;
+    uint64_t m_activeNodes;
+    uint64_t m_globalTransitionData_m_pntr;
     const hkbSymbolIdMap* m_eventIdMap;  // src: reasoned name
 };
 
@@ -549,25 +549,25 @@ public:
         FLAG_IGNORE_ANNOTATIONS = 0x10  // src: reasoned name
     };
 
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_syncInfo;
     uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t m_animationBundleName_m_stringAndFlag;
+    uint64_t m_animationName_m_stringAndFlag;
+    uint64_t m_triggers_m_pntr;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint32_t unkB8;
+    uint32_t m_userControlledTimeFraction;
     int16_t m_animationInternalId;  // src: reasoned name
-    uint8_t unkBE;
+    uint8_t m_mode_m_storage;
     uint8_t m_flags;  // src: reasoned name
-    uint64_t unkC0;
+    uint64_t m_animDatas_m_data;
     uint64_t unkC8;
     hkbAnimationBinding* m_binding;  // src: reasoned name
 };
@@ -1042,17 +1042,17 @@ enum hkbNodeType { NODE_TYPE_CLIP_GENERATOR = 4, NODE_TYPE_PARAMETRIC_MOTION_GEN
 
 class hkbNode {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06();
+    virtual void v00(); virtual void v01(); virtual void getClassType(); virtual void deleteThisReferencedObject();
+    virtual void collectBindables(); virtual void copyVariablesToMembers(); virtual void copyVariableToEnable();
     virtual void activate(const hkbContext &context);
     virtual void update(const hkbContext &context, hkReal timestep);
     virtual void handleEvent(const hkbContext &context, int e);
     virtual void deactivate(const hkbContext &context);
-    virtual void v11(); virtual void v12();
+    virtual void getMaxNumChildren(); virtual void getChildren();
     virtual bool isValid(const hkbCharacter *character, ErrorString &errorString) const;
     virtual void precompute(const hkbContext &context);
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
-    virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
+    virtual void cloneNode(); virtual void createInternalState(); virtual void getInternalState(); virtual void getInternalStateUser();
+    virtual void setInternalState(); virtual void setInternalStateUser(); virtual void getActiveEvents(); virtual void getActiveVariablesSpecial();
     virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26();
     virtual void v27(); virtual void v28();
     virtual void computePartitionInfo(const hkArray<hkbNodeChildInfo> &activeChildren, const hkbContext &context);

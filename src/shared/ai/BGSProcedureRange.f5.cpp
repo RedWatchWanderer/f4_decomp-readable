@@ -646,7 +646,7 @@ public:
 class IMovementState {
 public:
     virtual ~IMovementState();
-    virtual void Unk08() const;
+    virtual void DoGetNumericID() const;
     virtual void GetPathingCurrentLocation(BSPathingLocation& arLocation) const = 0;
 };
 

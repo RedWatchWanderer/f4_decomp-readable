@@ -79,8 +79,8 @@ struct hkResult {
 
 // src: PC_PDB_2019 0x141a995c0
 struct hkxAttributeGroup {
-  void* unk00;
-  void* unk08;
+  void* m_name_m_stringAndFlag;
+  void* m_attributes_m_data;
   void* unk10;
   hkResult getIntValue(char const* name, bool warnIfNotFound, unsigned int& intOut) const;
 };

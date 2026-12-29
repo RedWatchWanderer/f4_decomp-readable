@@ -17,18 +17,18 @@ namespace ns_hkbPlaneDockingTarget_ctor {
 class hkbDockingTarget
 {
 public:
-    hkbDockingTarget() : unk08((uint32_t)0xffff0001) {}
+    hkbDockingTarget() : m_memSizeAndRefCount((uint32_t)0xffff0001) {}
     virtual ~hkbDockingTarget();
 
-    uint32_t unk08;   // 08
+    uint32_t m_memSizeAndRefCount;   // 08
     uint8_t pad0C[0x4];
 };
 
 struct hkBool
 {
-    hkBool() : unk00((uint8_t)0x1) {}
+    hkBool() : m_bool((uint8_t)0x1) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_bool;   // 00
     uint8_t pad01[0xf];
 };
 

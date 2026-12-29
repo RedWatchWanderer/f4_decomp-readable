@@ -57,7 +57,7 @@ public:
 class GridArray {
 public:
     virtual ~GridArray();
-    virtual void Unk_01();
+    virtual void DetachAll();
     virtual void KillAll();
     virtual bool SetCenter(int aiX, int aiY);
 };

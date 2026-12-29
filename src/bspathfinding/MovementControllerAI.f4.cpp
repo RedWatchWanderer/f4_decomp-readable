@@ -1166,20 +1166,20 @@ class MovementArbiter
 {
 public:
     virtual ~MovementArbiter();
-    virtual void unknown008();
+    virtual void GetPipelineStage();
     virtual const BSFixedString& GetArbiterType() const;
-    virtual void unknown018();
+    virtual void GetArbiterSaveType();
     virtual void RegisterWithController(IMovementControllerRegisterInterface& movementController);
-    virtual void unknown028();
-    virtual void unknown030();
+    virtual void GetDebugRenderingInterface();
+    virtual void Activate();
     virtual void Init(BSPathingStreamRead& initStream);
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
+    virtual void UpdateSmallDelta();
+    virtual void UpdateLargeDelta();
+    virtual void Kill();
+    virtual void Deactivate();
+    virtual void UnregisterWithController();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void AddAgent(MovementControllerAI::ActiveAgentSmartPtr& agent);
 
     long refCount;
@@ -1192,11 +1192,11 @@ class MovementAgent
 public:
     virtual ~MovementAgent();
     virtual const BSFixedString& GetAgentType() const;
-    virtual void unknown010();
-    virtual void unknown018();
+    virtual void GetAgentSaveType();
+    virtual void GetPipelineStageInterface();
     virtual void RegisterWithController(IMovementControllerRegisterInterface& movementController);
-    virtual void unknown028();
-    virtual void unknown030();
+    virtual void GetDebugRenderingInterface();
+    virtual void Activate();
     virtual void Init(BSPathingStreamRead& initStream);
 
     long refCount;

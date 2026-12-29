@@ -177,7 +177,7 @@ public:
     virtual void* AddChange(void*);
     virtual void* RemoveChange(void*);
     virtual void* FindInFileFast(void*);
-    virtual void* unknown080(void*);
+    virtual void* CheckSaveGame(void*);
     virtual void* SaveGame(void*);
     virtual void* LoadGame(void*);
     virtual void* InitLoadGame(void*);
@@ -347,13 +347,13 @@ class hkbBehaviorGraph
 {
 public:
     unsigned char unknown000[0x30];
-    BehaviorGraphData* unknown030;   // 0x30
+    BehaviorGraphData* m_userData;   // 0x30
 };
 class hkbCharacter
 {
 public:
     unsigned char unknown000[0x80];
-    hkbBehaviorGraph* unknown080;   // 0x80
+    hkbBehaviorGraph* m_behaviorGraph_m_pntr;   // 0x80
 };
 namespace {
 // Q14: same-unit helper (`anonymous namespace'::GetWeaponGripConnectParent) defined ahead of the caller, as in the original file
@@ -405,8 +405,8 @@ static_assert(sizeof(NiTransform) == 64, "NiTransform size");
 static_assert(offsetof(Actor, cFormType) == 26, "Actor cFormType");
 static_assert(offsetof(Actor, pCurrentProcess) == 768, "Actor pCurrentProcess");
 static_assert(offsetof(BehaviorGraphData, unknown380) == 896, "BehaviorGraphData unknown380");
-static_assert(offsetof(hkbBehaviorGraph, unknown030) == 48, "hkbBehaviorGraph unknown030");
-static_assert(offsetof(hkbCharacter, unknown080) == 128, "hkbCharacter unknown080");
+static_assert(offsetof(hkbBehaviorGraph, m_userData) == 48, "hkbBehaviorGraph unknown030");
+static_assert(offsetof(hkbCharacter, m_behaviorGraph_m_pntr) == 128, "hkbCharacter unknown080");
 static_assert(sizeof(hkQsTransformf) == 48, "hkQsTransformf size");
 
 // The three rotation rows are followed by a packed XYZ translation and scale.
@@ -477,10 +477,10 @@ void BSAlignBoneModifierInterface::GetTargetInfoImpl(const hkbContext& arContext
     arHasTarget = false;
     hkbBehaviorGraph* pBehavior = arContext.m_rootBehavior;
     if (!pBehavior)
-        pBehavior = arContext.m_character->unknown080;
+        pBehavior = arContext.m_character->m_behaviorGraph_m_pntr;
     if (!pBehavior)
         return;
-    BehaviorGraphData* pData = pBehavior->unknown030;
+    BehaviorGraphData* pData = pBehavior->m_userData;
     if (!pData)
         return;
     Actor* pActor = pData->unknown380;

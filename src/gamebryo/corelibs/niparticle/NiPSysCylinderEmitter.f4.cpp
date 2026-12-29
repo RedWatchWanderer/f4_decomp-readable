@@ -108,11 +108,11 @@ protected:
 // src: RTTI
 class NiPSysCylinderEmitter : public NiPSysVolumeEmitter {
 public:
-    NiPSysCylinderEmitter() : field078(0), field07c(0.0f) {}
+    NiPSysCylinderEmitter() : m_fEmitterRadius(0), m_fEmitterHeight(0.0f) {}
     static NiObject* CreateObject();
 
-    uint32_t field078;  // src: reasoned (+0x78)
-    float field07c;  // src: reasoned (+0x7c)
+    uint32_t m_fEmitterRadius;  // src: reasoned (+0x78)
+    float m_fEmitterHeight;  // src: reasoned (+0x7c)
 };
 
 // Makes an empty object for the stream loader.  src: PC_PDB_2019 0x141c62400

@@ -506,22 +506,22 @@ class hknpShape
 public:
     virtual void Unk_00();
     virtual void Unk_08();
-    virtual void Unk_10();
-    virtual void Unk_18();
-    virtual void Unk_20();
-    virtual void Unk_28();
-    virtual void Unk_30();
-    virtual void Unk_38();
-    virtual void Unk_40();
-    virtual void Unk_48();
-    virtual void Unk_50();
-    virtual void Unk_58();
-    virtual void Unk_60();
-    virtual void Unk_68();
-    virtual void Unk_70();
-    virtual void Unk_78();
-    virtual void Unk_80();
-    virtual void Unk_88();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
+    virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces();
+    virtual void getSignedDistances();
     virtual void hknpDecoratorShape_getSignedDistanceContacts(int a_key, float a_x, float a_y, int a_flags);   // 0x90
 
     unsigned __int64 m_state[5];     // 0x08..0x30
@@ -785,26 +785,26 @@ class hknpShape
 public:
     virtual void Unk_00();
     virtual void Unk_08();
-    virtual void Unk_10();
-    virtual void Unk_18();
-    virtual void Unk_20();
-    virtual void Unk_28();
-    virtual void Unk_30();
-    virtual void Unk_38();
-    virtual void Unk_40();
-    virtual void Unk_48();
-    virtual void Unk_50();
-    virtual void Unk_58();
-    virtual void Unk_60();
-    virtual void Unk_68();
-    virtual void Unk_70();
-    virtual void Unk_78();
-    virtual void Unk_80();
-    virtual void Unk_88();
-    virtual void Unk_90();
-    virtual void Unk_98();
-    virtual void Unk_a0();
-    virtual void Unk_a8();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
+    virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces();
+    virtual void getSignedDistances();
+    virtual void getSignedDistanceContacts();
+    virtual void createShapeKeyMask();
+    virtual void getShapeKeys();
+    virtual void getLeafShapes();
 
     virtual void castRayImpl(hknpCollisionQueryContext* queryContext, const hknpRayCastQuery& query,
                              const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo,
@@ -852,27 +852,27 @@ class hknpShape
 public:
     virtual void Unk_00();
     virtual void Unk_08();
-    virtual void Unk_10();
-    virtual void Unk_18();
-    virtual void Unk_20();
-    virtual void Unk_28();
-    virtual void Unk_30();
-    virtual void Unk_38();
-    virtual void Unk_40();
-    virtual void Unk_48();
-    virtual void Unk_50();
-    virtual void Unk_58();
-    virtual void Unk_60();
-    virtual void Unk_68();
-    virtual void Unk_70();
-    virtual void Unk_78();
-    virtual void Unk_80();
-    virtual void Unk_88();
-    virtual void Unk_90();
-    virtual void Unk_98();
-    virtual void Unk_a0();
-    virtual void Unk_a8();
-    virtual void Unk_b0();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
+    virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces();
+    virtual void getSignedDistances();
+    virtual void getSignedDistanceContacts();
+    virtual void createShapeKeyMask();
+    virtual void getShapeKeys();
+    virtual void getLeafShapes();
+    virtual void castRayImpl();
 
     virtual void queryAabbImpl(hknpCollisionQueryContext* queryContext, const hknpAabbQuery& query,
                                const hknpShapeQueryInfo& queryShapeInfo, const hknpQueryFilterData& targetShapeFilterData,
@@ -931,28 +931,28 @@ class hknpShape
 public:
     virtual void Unk_00();
     virtual void Unk_08();
-    virtual void Unk_10();
-    virtual void Unk_18();
-    virtual void Unk_20();
-    virtual void Unk_28();
-    virtual void Unk_30();
-    virtual void Unk_38();
-    virtual void Unk_40();
-    virtual void Unk_48();
-    virtual void Unk_50();
-    virtual void Unk_58();
-    virtual void Unk_60();
-    virtual void Unk_68();
-    virtual void Unk_70();
-    virtual void Unk_78();
-    virtual void Unk_80();
-    virtual void Unk_88();
-    virtual void Unk_90();
-    virtual void Unk_98();
-    virtual void Unk_a0();
-    virtual void Unk_a8();
-    virtual void Unk_b0();
-    virtual void Unk_b8();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
+    virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces();
+    virtual void getSignedDistances();
+    virtual void getSignedDistanceContacts();
+    virtual void createShapeKeyMask();
+    virtual void getShapeKeys();
+    virtual void getLeafShapes();
+    virtual void castRayImpl();
+    virtual void queryPointImpl();
     virtual void Unk_c0();
 
     virtual void queryAabbImpl(hknpCollisionQueryContext* queryContext, const hknpAabbQuery& query,

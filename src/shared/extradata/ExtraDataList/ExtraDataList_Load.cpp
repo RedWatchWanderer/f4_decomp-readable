@@ -787,10 +787,10 @@ class ExtraInteriorLODWorldspace : public BSExtraData
 {
 public:
     void* pInterior;
-    float f20;
-    float f24;
-    float f28;
-    ExtraInteriorLODWorldspace() throw() : BSExtraData(0xca), pInterior(0) { f20 = NiPoint3_ZERO; f24 = NiPoint3_ZERO_y; f28 = NiPoint3_ZERO_z; }
+    float kOffset_x;
+    float kOffset_y;
+    float kOffset_z;
+    ExtraInteriorLODWorldspace() throw() : BSExtraData(0xca), pInterior(0) { kOffset_x = NiPoint3_ZERO; kOffset_y = NiPoint3_ZERO_y; kOffset_z = NiPoint3_ZERO_z; }
 };
 class TESRegion
 {

@@ -322,14 +322,14 @@ class TESFurniture { public: static bool CanUseForCombat(const TESObjectREFR &);
 class IAIWorldLocation {
 public:
   virtual ~IAIWorldLocation();
-  virtual void Slot1();
-  virtual void Slot2();
+  virtual void Clone();
+  virtual void RecycleChildren();
   virtual bool IsInSameSpaceAs(TESObjectREFR *) const;
-  virtual void Slot4();
-  virtual void Slot5();
-  virtual void Slot6();
-  virtual void Slot7();
-  virtual void Slot8();
+  virtual void GetRefDistanceSqFrom();
+  virtual void IsRefAt();
+  virtual void GetOrientation();
+  virtual void GetLocationCoord();
+  virtual void GetParentCell();
   virtual void GetWorldSpace();
   virtual void GetOuterBoundRadius();
   virtual void GetRadius();
@@ -413,14 +413,14 @@ public:
 class BGSProcedureSandbox {
 public:
   virtual void Slot0();
-  virtual void Slot1();
-  virtual void Slot2();
+  virtual void Copy();
+  virtual void Compare();
   virtual void Save();
-  virtual void Slot4();
-  virtual void Slot5();
-  virtual void Slot6();
-  virtual void Slot7();
-  virtual void Slot8();
+  virtual void Load();
+  virtual void InitItem();
+  virtual void Validate();
+  virtual void ValidateExecState();
+  virtual void CreateExecState();
   virtual void InitExecState(BGSProcessContext &) const;
   virtual void InitActorAnimPose(BGSProcessContext &) const;
 };

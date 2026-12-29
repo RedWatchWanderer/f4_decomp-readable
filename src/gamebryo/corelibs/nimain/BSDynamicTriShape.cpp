@@ -61,7 +61,7 @@ class NiCloningProcess;
 class NiObject {
 public:
     virtual void vf00();
-    virtual void vf08();
+    virtual void DeleteThis();
     long refCount_08;
     NiObject* Clone();
 };
@@ -94,14 +94,14 @@ extern "C" {
 class BSDynamicTriShape : public BSGeometry {
 public:
     uint64_t unk00[0x29];  // +0x00..0x147
-    void* unk148;          // +0x148
+    void* pRendererData;          // +0x148
     uint64_t unk150[2];    // +0x150..0x15f
-    uint32_t unk160;       // +0x160
-    uint16_t unk164;       // +0x164
+    uint32_t TriangleCount;       // +0x160
+    uint16_t VertexCount;       // +0x164
     uint16_t unk166;
     uint64_t unk168;
     uint32_t size_170;     // +0x170
-    uint32_t unk174;
+    uint32_t uiFrameCount;
     BSSpinLock lock_178;   // +0x178
     void* data_180;        // +0x180
     NiObject* obj_188;     // +0x188
@@ -111,17 +111,17 @@ public:
 
 void BSDynamicTriShape::CopyMembers(BSDynamicTriShape* dst, NiCloningProcess& proc) {
     BSGeometry::CopyMembers(dst, proc);
-    if (dst->unk148 != unk148) {
-        if (unk148) {
-            IRendererResourceManager_pInstance->vf50(unk148);
+    if (dst->pRendererData != pRendererData) {
+        if (pRendererData) {
+            IRendererResourceManager_pInstance->vf50(pRendererData);
         }
-        if (dst->unk148) {
-            IRendererResourceManager_pInstance->vf58(dst->unk148);
+        if (dst->pRendererData) {
+            IRendererResourceManager_pInstance->vf58(dst->pRendererData);
         }
-        BSGeometry_SetRendererData(dst, unk148);
+        BSGeometry_SetRendererData(dst, pRendererData);
     }
-    dst->unk160 = unk160;
-    dst->unk164 = unk164;
+    dst->TriangleCount = TriangleCount;
+    dst->VertexCount = VertexCount;
     dst->SetDynamicDataSize(size_170);
     lock_178.Lock(nullptr);
     memcpy_s(dst->data_180, size_170, data_180, size_170);
@@ -136,7 +136,7 @@ void BSDynamicTriShape::CopyMembers(BSDynamicTriShape* dst, NiCloningProcess& pr
         if (cur) {
             long c = _InterlockedDecrement(&cur->refCount_08);
             if (c == 0) {
-                cur->vf08();
+                cur->DeleteThis();
             }
         }
     }

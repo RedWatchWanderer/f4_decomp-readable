@@ -141,8 +141,8 @@ namespace ns_FindTriangleForLocationWaterFilter_IsValidTri {
 struct BSNavmeshTriangle {
     uint16_t vertices[3];
     uint16_t edges[3];
-    uint32_t unk0C;
-    uint32_t unk10;
+    uint32_t fHeight;
+    uint32_t TriangleFlags;
     uint32_t flags;
 };
 

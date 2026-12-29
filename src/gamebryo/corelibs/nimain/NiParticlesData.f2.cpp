@@ -16,9 +16,9 @@ struct NiBinaryStream
 {
     virtual void v00();
     virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual size_t DoRead(void* buffer, size_t bytes);
     size_t absolutePos;
 };
@@ -59,13 +59,13 @@ struct NiGeometryData
     uint8_t keepFlags;
     uint8_t pad11;
     uint16_t vertexCount;
-    uint16_t unk14;
+    uint16_t m_usDirtyFlags;
     uint8_t pad16[0xa];
     NiBound bound;
     NiColorA* colors;
     NiPoint3* vertices;
     NiColorA* normals;
-    float* unk48;
+    float* TextureA_Ptr;
     float* unk50;
     float* unk58;
     TexCoordSet* texSets;
@@ -128,15 +128,15 @@ void NiParticlesData_LoadBinary(NiGeometryData* self, NiStream* stream)
     self->normals = (NiColorA*)NiMalloc_uint64(self->vertexCount * sizeof(NiColorA));
     StreamRead(stream, &texSetCount, 2);
     NiStream_ReadLinkID(stream);
-    self->unk48 = (float*)NiMalloc_uint64(self->vertexCount * sizeof(float));
+    self->TextureA_Ptr = (float*)NiMalloc_uint64(self->vertexCount * sizeof(float));
     uint8_t hasWeights;
     StreamRead(stream, &hasWeights, 1);
     if (hasWeights && stream->version < 0x13) {
-        StreamReadArray(stream, self->unk48, self->vertexCount);
+        StreamReadArray(stream, self->TextureA_Ptr, self->vertexCount);
     } else {
-        for (uint16_t i = 0; i < self->vertexCount; ++i) self->unk48[i] = 1.0f;
+        for (uint16_t i = 0; i < self->vertexCount; ++i) self->TextureA_Ptr[i] = 1.0f;
     }
-    StreamRead(stream, &self->unk14, 2);
+    StreamRead(stream, &self->m_usDirtyFlags, 2);
     uint8_t hasUnk50;
     StreamRead(stream, &hasUnk50, 1);
     self->unk50 = (float*)NiMalloc_uint64(self->vertexCount * sizeof(float));

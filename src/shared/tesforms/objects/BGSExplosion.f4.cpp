@@ -25,12 +25,12 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
 };
 
 
@@ -43,10 +43,10 @@ public:
 class TESModel : public BaseFormComponent {
 public:
     TESModel();
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t cModel_pData;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unk28;
 };
 
@@ -287,10 +287,10 @@ class TESModel
 {
 public:
     virtual ~TESModel();
-    virtual void m1();
-    virtual void m2();
-    virtual void m3();
-    virtual void m4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void m5();
     virtual void m6();
     virtual const char* GetModel();

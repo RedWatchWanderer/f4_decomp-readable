@@ -16,10 +16,10 @@
 namespace ns_GameScript_TrackedStatsEventHandler_LoadGame {
 struct BSStorage {
     virtual void vf00();
-    virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual int vf20(size_t size, void* out);
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual int Read(size_t size, void* out);
 };
 
 struct Obj {
@@ -46,12 +46,12 @@ bool __fastcall GameScript_TrackedStatsEventHandler_LoadGame(Obj* self, void* aS
     LockGuard guard(&self->lock_18);
     if (ver <= 0xb) {
         uint32_t tmpCount;
-        int err = storage->vf20(4, &tmpCount);
+        int err = storage->Read(4, &tmpCount);
         uint32_t count = (err == 0) ? tmpCount : 0;
         bool ok = (err == 0);
         for (uint32_t i = 0; i < count && ok; ++i) {
             uint64_t dummy;
-            ok = storage->vf20(8, &dummy) == 0;
+            ok = storage->Read(8, &dummy) == 0;
         }
         return ok;
     }
@@ -403,9 +403,9 @@ class BSStorage
 {
 public:
     virtual ~BSStorage();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual int Read(uint64_t auiNumBytes, uint8_t* apBuffer) const;
 
     template <class T>

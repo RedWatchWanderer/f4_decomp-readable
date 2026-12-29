@@ -317,17 +317,17 @@ struct NiBSplinePoint3Interpolator
     NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator_ctor_NiBSplineData(void* data, uint32_t handle, void* basis); // constructor
 
     void**   vtable; // 0x00
-    uint8_t  unk08[0x28];
+    uint8_t  m_uiRefCount[0x28];
 #pragma pack(push, 4)
     struct Cache
     {
         void Clear()
         {
             unk00 = NULL;
-            unk08 = 0;
+            m_uiRefCount = 0;
         }
         void*    unk00; // 0x30
-        uint32_t unk08; // 0x38
+        uint32_t m_uiRefCount; // 0x38
     } cache;
 #pragma pack(pop)
     uint32_t handle; // 0x3c

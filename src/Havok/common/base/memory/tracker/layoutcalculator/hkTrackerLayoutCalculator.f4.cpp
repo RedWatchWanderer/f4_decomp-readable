@@ -13,9 +13,9 @@ class hkMemoryAllocator
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void bufFree(void* p, int numBytes);    // 0x20
 };
 
@@ -162,9 +162,9 @@ public:
 
 // src: Havok (class name)
 struct hkTrackerLayoutBlock {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_type;
+    uint64_t m_start;
+    uint64_t m_size;
     uint64_t unk18;
     hkArray<const void*> m_references;  // 20
 };

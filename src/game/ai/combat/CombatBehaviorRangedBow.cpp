@@ -2153,8 +2153,8 @@ class CombatBehaviorTreeCreateContextNodeBase
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void GetName();
+    virtual void Enter();
     char pad08[0x28 - 0x8];
 };
 

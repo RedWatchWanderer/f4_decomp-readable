@@ -1227,7 +1227,7 @@ public:
 
     virtual ~hknpSolverData();
     virtual void vf08();
-    virtual void vf10();
+    virtual void clear();
     virtual void addContact(hknpBodyId bodyIdA, hknpBodyId bodyIdB, const hknpPaddedManifold<0>* manifold,
         const hknpMaterial* materialA, const hknpMaterial* materialB, const ContactMaterial* contactMaterial,
         void* userData0, void* userData1);
@@ -1271,8 +1271,8 @@ class hknpCharacterRigidBodyListener
 public:
     virtual ~hknpCharacterRigidBodyListener();
     virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual hkBool32 contactPointAddedCallback(const hknpCharacterRigidBody* characterRB,
         const hknpCharacterRigidBody::ContactPointInfo& point);
     virtual void onPostCollide(hknpCharacterRigidBody* characterRB, hknpSolverData* collideOut,

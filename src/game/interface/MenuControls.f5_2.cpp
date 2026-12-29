@@ -104,7 +104,7 @@ public:
 class ButtonEvent {
 public:
     virtual ~ButtonEvent();
-    virtual void Slot1();
+    virtual void HasIDCode();
     virtual const BSFixedString& QUserEvent() const;
     bool IsDown() const { return fValue != 0.0f && fHeldDownSecs == 0.0f; }
     bool IsHeld() const { return fValue != 0.0f && fHeldDownSecs != 0.0f; }
@@ -666,16 +666,16 @@ class IDEvent
 {
 public:
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void HasIDCode();
     virtual const BSFixedString* GetUserEvent() const;
 
     unsigned int device;            // 0x08
-    unsigned int unk0C;             // 0x0C
+    unsigned int _DeviceID;             // 0x0C
     void* unk10;                    // 0x10
-    void* unk18;                    // 0x18
-    unsigned int unk20;             // 0x20
-    unsigned int unk24;             // 0x24
-    void* unk28;                    // 0x28
+    void* pNext;                    // 0x18
+    unsigned int uiTimeCode;             // 0x20
+    unsigned int eHandled;             // 0x24
+    void* strUserEvent_pData;                    // 0x28
     unsigned int id;                // 0x30
     unsigned int unk34;             // 0x34
 };
@@ -743,6 +743,6 @@ void ScreenshotHandler::HandleEvent(const ButtonEvent* apEvent)
 
         bScreenshotQueued = apEvent->GetUserEvent()->pData == UserEvents_QScreenshot_ScreenshotStr.pData;
     }
-    const_cast<ButtonEvent*>(apEvent)->unk24 = 2;
+    const_cast<ButtonEvent*>(apEvent)->eHandled = 2;
 }
 }   // namespace ns_ScreenshotHandler_HandleEvent

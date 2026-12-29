@@ -121,11 +121,11 @@ class hkProcessHandler
 {
 public:
     virtual ~hkProcessHandler();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void slot5();
+    virtual void registerProcess();
+    virtual void getProcessId();
+    virtual void getProcessName();
+    virtual void getProcessByName();
+    virtual void getProcessesByType();
     virtual void slot6();
     virtual hkResult selectProcess(int id);       // 0x38
     virtual hkResult deselectProcess(int id);     // 0x40
@@ -135,9 +135,9 @@ class hkProcess
 {
 public:
     virtual ~hkProcess();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void getProcessTag();
+    virtual void getType();
+    virtual void getConsumableCommands();
     virtual void consumeCommand(unsigned char command);     // slot 4
 
     char pad08[8];
@@ -1085,7 +1085,7 @@ namespace ns_hkArrayBase_hkProcessContext_copyFromArray {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
     virtual void* bufAlloc(int32_t& reqNumBytesInOut);
     virtual void blockFree(void* p, int32_t numBytes);

@@ -441,7 +441,7 @@ class hkReferencedObject
 public:
     virtual ~hkReferencedObject();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject() const throw();  // slot 3
 
     void removeReference() const

@@ -120,15 +120,15 @@ extern "C" void CombatBehaviorTreeManager_RegisterBehaviorTree(void* self, void*
 
 struct CombatBehaviorTree {
     void* vtable;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t Name_pData;
+    void* pRoot;
 };
 
 extern "C" CombatBehaviorTree* CombatBehaviorTree_ctor(CombatBehaviorTree* self)
 {
     self->vtable = &CombatBehaviorTree_vftable;
-    BSFixedString_ctor_char(&self->unk08);
-    self->unk10 = nullptr;
+    BSFixedString_ctor_char(&self->Name_pData);
+    self->pRoot = nullptr;
     void* obj = BSTSingletonImplicit_CombatBehaviorTreeManager_QInstance();
     CombatBehaviorTreeManager_RegisterBehaviorTree(obj, self);
     return self;
@@ -142,14 +142,14 @@ extern "C" void BSFixedString_dtor(void* self);
 
 struct CombatBehaviorTree {
     void* vtable;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t Name_pData;
+    void* pRoot;
 };
 
 extern "C" void CombatBehaviorTree_dtor(CombatBehaviorTree* self)
 {
     self->vtable = &CombatBehaviorTree_vftable;
-    void* p = self->unk10;
+    void* p = self->pRoot;
     if (p != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(p);
         reinterpret_cast<void(*)(void*, int)>(vtbl[0])(p, 1);

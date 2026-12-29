@@ -40,7 +40,7 @@ class IMovementParameters
 {
 public:
     virtual ~IMovementParameters();
-    virtual float unknown008() const;
+    virtual float GetMaxSpeed() const;
     void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
     void DecRefCount()
     {
@@ -202,7 +202,7 @@ class IMovementControllerRegisterInterface
 {
 public:
     virtual ~IMovementControllerRegisterInterface();
-    virtual void unknown008();
+    virtual void RegisterInterface();
     virtual void unknown010();
     virtual IMovementParameters* unknown018(const void* apID);
 };
@@ -281,7 +281,7 @@ void MovementAgentActorAvoider::UpdateAvoidActors(float afTimeDelta)
     pMovementState->DoGetEulerAngles(eulerAngles);
 
     IMovementParameters* pParameters = pRegisterInterface->unknown018(IMovementQueryDeltas_TypeString);
-    float fSpeed = pParameters ? pParameters->unknown008() : 0.0f;
+    float fSpeed = pParameters ? pParameters->GetMaxSpeed() : 0.0f;
 
     float fRadius = fSpeed * fAvoidanceTimeDeltaSC_uValue_str;
     fRadius = fRadius > fMaxAvoidanceRadiusSC_uValue_str ? fMaxAvoidanceRadiusSC_uValue_str : (fRadius < fMinAvoidanceRadiusSC_uValue_str ? fMinAvoidanceRadiusSC_uValue_str : fRadius);
@@ -372,7 +372,7 @@ void MovementAgentActorAvoider::UpdateAvoidActors(float afTimeDelta)
     if (spRequest && spRequest->spDefaultParameters)
     {
         const IMovementState* pState = pMovementState;  // Q14: the state pointer read before the speed call, as the original orders it
-        fDenormalizedSpeed = pState->DenormalizeSpeed(spRequest->spDefaultParameters->unknown008());
+        fDenormalizedSpeed = pState->DenormalizeSpeed(spRequest->spDefaultParameters->GetMaxSpeed());
     }
     BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS->GetAvoidancePriority(MyID, pMovementState->GetMovementHeight(), fDenormalizedSpeed, Priority);
 }

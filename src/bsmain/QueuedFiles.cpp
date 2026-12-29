@@ -123,15 +123,15 @@ enum MEM_CONTEXT {
 class IOTask {
 public:
     virtual ~IOTask() throw();
-    virtual void V1() throw();
-    virtual void V2() throw();
-    virtual void V3() throw();
-    virtual void V4() throw();
-    virtual void V5() throw();
-    virtual void V6() throw();
-    virtual void V7() throw();
-    virtual void V8() throw();
-    virtual void V9() throw();
+    virtual void GetDescription() throw();
+    virtual void Run() throw();
+    virtual void Finish() throw();
+    virtual void Cancel() throw();
+    virtual void Process() throw();
+    virtual void PostProcess() throw();
+    virtual void Requeue() throw();
+    virtual void GenerateKey() throw();
+    virtual void TryCompleteTask() throw();
     virtual void V10() throw();
     virtual void V11() throw();
     virtual void V12() throw();
@@ -286,9 +286,9 @@ class IOTask
 {
 public:
     virtual ~IOTask();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void GetDescription();
+    virtual void Run();
+    virtual void Finish();
     virtual void Cancel(BS_TASK_STATE aePreviousState, void* apTaskOwner);
 
     void IncRef() { _InterlockedIncrement(&refCount); }

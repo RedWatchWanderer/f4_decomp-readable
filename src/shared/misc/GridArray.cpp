@@ -65,10 +65,10 @@ class GridArray
 public:
     virtual ~GridArray();
     virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028(uint32_t x, uint32_t y);   // detaches one cell
+    virtual void KillAll();
+    virtual void SetCenter();
+    virtual void Shift();
+    virtual void Detach(uint32_t x, uint32_t y);   // detaches one cell
 
     void GridArray_DetachAll();
 
@@ -81,7 +81,7 @@ void GridArray::GridArray_DetachAll()
     for (uint32_t x = 0; x < sideLength; ++x)
     {
         for (uint32_t y = 0; y < sideLength; ++y)
-            unknown028(x, y);
+            Detach(x, y);
     }
 }
 }   // namespace ns_GridArray_DetachAll
@@ -116,21 +116,21 @@ class GridArray
 public:
     virtual ~GridArray();
     virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020(int32_t dx, int32_t dy);
+    virtual void KillAll();
+    virtual void SetCenter();
+    virtual void Shift(int32_t dx, int32_t dy);
 
     bool GridArray_SetCenter(int32_t x, int32_t y);
 
-    int32_t unknown008;   // 008
-    int32_t unknown00C;   // 00C
+    int32_t iCenterX;   // 008
+    int32_t iCenterY;   // 00C
 };
 
 bool GridArray::GridArray_SetCenter(int32_t x, int32_t y)
 {
-    int32_t dx = x - unknown008;
-    int32_t dy = y - unknown00C;
-    unknown020(dx, dy);
+    int32_t dx = x - iCenterX;
+    int32_t dy = y - iCenterY;
+    Shift(dx, dy);
     return dx || dy;
 }
 }   // namespace ns_GridArray_SetCenter

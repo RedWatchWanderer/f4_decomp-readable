@@ -383,9 +383,9 @@ public:
     };
 
     virtual ~BSStorage();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual ErrorCode Read(unsigned __int64 auiSize, void* apBuffer) const;  // slot 4
 };
 
@@ -406,9 +406,9 @@ class IVMSaveLoadInterface
 {
 public:
     virtual ~IVMSaveLoadInterface();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual void unk04();
     virtual void unk05();
     virtual void unk06();

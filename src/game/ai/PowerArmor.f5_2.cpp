@@ -260,12 +260,12 @@ public:
     uint64_t unk20;                         // 20
     uint64_t unk28;                         // 28
     uint64_t unk30;                         // 30
-    uint64_t unk38;                         // 38
+    uint64_t ObjectTemplate_ItemA_pBuffer;                         // 38
     uint64_t unk40;                         // 40
     uint64_t unk48;                         // 48
     uint64_t unk50;                         // 50
-    uint64_t unk58;                         // 58
-    uint64_t unk60;                         // 60
+    uint64_t PreviewTransform_pTransform;                         // 58
+    uint64_t SoundTagComponent;                         // 60
     uint64_t unk68;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -309,13 +309,13 @@ public:
     void* actorValueOwner;                  // 58
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0

@@ -3538,150 +3538,150 @@ class TESObjectREFR
 {
 public:
     virtual void Slot000();
-    virtual void Slot001();
-    virtual void Slot002();
-    virtual void Slot003();
-    virtual void Slot004();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot005();
     virtual void Slot006();
-    virtual void Slot007();
-    virtual void Slot008();
-    virtual void Slot009();
-    virtual void Slot010();
-    virtual void Slot011();
-    virtual void Slot012();
-    virtual void Slot013();
-    virtual void Slot014();
-    virtual void Slot015();
-    virtual void Slot016();
-    virtual void Slot017();
-    virtual void Slot018();
-    virtual void Slot019();
-    virtual void Slot020();
-    virtual void Slot021();
-    virtual void Slot022();
-    virtual void Slot023();
-    virtual void Slot024();
-    virtual void Slot025();
-    virtual void Slot026();
-    virtual void Slot027();
-    virtual void Slot028();
-    virtual void Slot029();
-    virtual void Slot030();
-    virtual void Slot031();
-    virtual void Slot032();
-    virtual void Slot033();
-    virtual void Slot034();
-    virtual void Slot035();
-    virtual void Slot036();
-    virtual void Slot037();
-    virtual void Slot038();
-    virtual void Slot039();
-    virtual void Slot040();
-    virtual void Slot041();
-    virtual void Slot042();
-    virtual void Slot043();
-    virtual void Slot044();
-    virtual void Slot045();
-    virtual void Slot046();
-    virtual void Slot047();
-    virtual void Slot048();
-    virtual void Slot049();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Slot050();
     virtual void Slot051();
-    virtual void Slot052();
-    virtual void Slot053();
-    virtual void Slot054();
-    virtual void Slot055();
-    virtual void Slot056();
-    virtual void Slot057();
-    virtual void Slot058();
-    virtual void Slot059();
-    virtual void Slot060();
-    virtual void Slot061();
-    virtual void Slot062();
-    virtual void Slot063();
-    virtual void Slot064();
-    virtual void Slot065();
-    virtual void Slot066();
-    virtual void Slot067();
-    virtual void Slot068();
-    virtual void Slot069();
-    virtual void Slot070();
-    virtual void Slot071();
-    virtual void Slot072();
-    virtual void Slot073();
-    virtual void Slot074();
-    virtual void Slot075();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void Slot076();
     virtual void Slot077();
-    virtual void Slot078();
-    virtual void Slot079();
-    virtual void Slot080();
-    virtual void Slot081();
-    virtual void Slot082();
-    virtual void Slot083();
-    virtual void Slot084();
-    virtual void Slot085();
-    virtual void Slot086();
-    virtual void Slot087();
-    virtual void Slot088();
-    virtual void Slot089();
-    virtual void Slot090();
-    virtual void Slot091();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
     virtual BGSScene* GetCurrentScene() const;
-    virtual void Slot093();
-    virtual void Slot094();
-    virtual void Slot095();
-    virtual void Slot096();
-    virtual void Slot097();
-    virtual void Slot098();
-    virtual void Slot099();
-    virtual void Slot100();
-    virtual void Slot101();
-    virtual void Slot102();
-    virtual void Slot103();
-    virtual void Slot104();
-    virtual void Slot105();
-    virtual void Slot106();
-    virtual void Slot107();
-    virtual void Slot108();
-    virtual void Slot109();
-    virtual void Slot110();
-    virtual void Slot111();
+    virtual void SetCurrentScene();
+    virtual void UpdateInDialogue();
+    virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch();
+    virtual void StopCurrentDialogue();
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause();
+    virtual void GetActorCause();
+    virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle();
+    virtual void GetStartingLocation();
+    virtual void SetStartingPosition();
+    virtual void UpdateRefLight();
+    virtual void RemoveItem();
+    virtual void AddWornOutfitImpl();
+    virtual void AddWornItem();
     virtual void Slot112();
     virtual void Slot113();
-    virtual void Slot114();
-    virtual void Slot115();
-    virtual void Slot116();
-    virtual void Slot117();
-    virtual void Slot118();
-    virtual void Slot119();
-    virtual void Slot120();
-    virtual void Slot121();
-    virtual void Slot122();
-    virtual void Slot123();
-    virtual void Slot124();
-    virtual void Slot125();
-    virtual void Slot126();
-    virtual void Slot127();
-    virtual void Slot128();
-    virtual void Slot129();
-    virtual void Slot130();
-    virtual void Slot131();
-    virtual void Slot132();
-    virtual void Slot133();
-    virtual void Slot134();
-    virtual void Slot135();
-    virtual void Slot136();
-    virtual void Slot137();
-    virtual void Slot138();
+    virtual void SetEquipStateLocked();
+    virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot();
+    virtual void RemoveAllObjectsWorn();
+    virtual void PostRemoveWornObject();
+    virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight();
+    virtual void AddObjecttoContainer();
+    virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster();
+    virtual void GetMagicTarget();
+    virtual void IsChild();
+    virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase();
+    virtual void GetFaceNodeSkinned();
+    virtual void GetFaceNode();
+    virtual void ClampToGround();
+    virtual void DetachHavok();
+    virtual void InitHavok();
+    virtual void Load3D();
+    virtual void Release3DRelatedData();
+    virtual void Set3D();
+    virtual void ShouldBackgroundClone();
+    virtual void IsReadyForAttach();
     virtual void Slot139();
     virtual void Slot140();
-    virtual void Slot141();
-    virtual void Slot142();
-    virtual void Slot143();
-    virtual void Slot144();
+    virtual void GetFullyLoaded3D();
+    virtual void Is3rdPersonVisible();
+    virtual void PopulateGraphProjectsToLoad();
+    virtual void GetTESModel();
     virtual TESRace* GetVisualsRace() const;
 
     bool IsActivationBlocked() const;
@@ -6748,78 +6748,78 @@ class TESForm
 public:
     virtual ~TESForm();
     virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unknown028();
     virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void unknown190();
     virtual void unknown198();
-    virtual void unknown1a0();
-    virtual void unknown1a8();
-    virtual void unknown1b0();
-    virtual void unknown1b8();
-    virtual void unknown1c0();
-    virtual void unknown1c8();
-    virtual void unknown1d0();
-    virtual void unknown1d8();
-    virtual void unknown1e0();
-    virtual void unknown1e8();
-    virtual void unknown1f0();
-    virtual void unknown1f8();
-    virtual void unknown200();
-    virtual void unknown208();
-    virtual void unknown210();
-    virtual void unknown218();
-    virtual void unknown220();
-    virtual void unknown228();
-    virtual void unknown230();
-    virtual void unknown238();
-    virtual void unknown240();
-    virtual void unknown248();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
 
     bool CheckInGameFormFlags(unsigned short ausFlags) const { return (sInGameFormFlags & ausFlags) != 0; }
 
@@ -6913,7 +6913,7 @@ public:
     void SetAction(OBJECT_ACTION type);
     void SetActionRef(TESObjectREFR* apRefIn);
 
-    unsigned char unknown0b8[0x110 - 0xb8];
+    unsigned char GetRevertFile[0x110 - 0xb8];
 };
 
 // src: PDB 1.10.155 (class AIProcess: ProcessGreet and its parameters, the size, 0xe8; a private stand-in because the shared
@@ -6936,7 +6936,7 @@ class Actor : public TESObjectREFR
 public:
     void InitiateFavorPackage(TESObjectREFR* apRef, COMMAND_TYPE aeType);
 
-    unsigned char unknown110[0x300 - 0x110];
+    unsigned char GetObstacle[0x300 - 0x110];
     AIProcess* pCurrentProcess;
     unsigned char unknown308[0x490 - 0x308];
 };
@@ -7964,19 +7964,19 @@ public:
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
-    uint64_t unkb8;
+    uint64_t pParentCell;
     uint64_t unkc0;
     uint64_t unkc8;
     uint64_t unkd0;
     uint64_t unkd8;
-    uint64_t unke0;
+    uint64_t data_pObjectReference;
     uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList_pPtr;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
@@ -8027,7 +8027,7 @@ public:
     uint64_t unk298;
     uint64_t unk2a0;
     uint64_t unk2a8;
-    uint64_t unk2b0;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk2b8;
     uint64_t unk2c0;
     uint64_t unk2c8;
@@ -8035,23 +8035,23 @@ public:
     uint64_t unk2d8;
     uint64_t unk2e0;
     uint64_t unk2e8;
-    uint64_t unk2f0;
-    uint64_t unk2f8;
-    uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
-    uint64_t unk318;
-    uint64_t unk320;
-    uint64_t unk328;
-    uint64_t unk330;
-    uint64_t unk338;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
+    uint64_t pCurrentProcess;
+    uint64_t pActorMover;
+    uint64_t pSpeakingAnimArchType;
+    uint64_t spMovementController_pPtr;
+    uint64_t pInitialPackage;
+    uint64_t pCombatController;
+    uint64_t pVendorFaction;
+    uint64_t AVStorage_BaseValuesA_pBuffer;
     uint64_t unk340;
     uint64_t unk348;
-    uint64_t unk350;
+    uint64_t AVStorage_ModifiersA_pBuffer;
     uint64_t unk358;
     uint64_t unk360;
     uint64_t unk368;
-    uint64_t unk370;
+    uint64_t pExclusiveBranch;
     uint64_t unk378;
     uint64_t unk380;
     uint64_t unk388;
@@ -8070,11 +8070,11 @@ public:
     uint64_t unk3f0;
     uint64_t unk3f8;
     uint64_t unk400;
-    uint64_t unk408;
-    uint64_t unk410;
-    uint64_t unk418;
-    uint64_t unk420;
-    uint64_t unk428;
+    uint64_t pCastPowerItems;
+    uint64_t pSelectedPower;
+    uint64_t pRace;
+    uint64_t pPerks;
+    uint64_t spBiped_pPtr;
     uint64_t unk430;
     uint64_t unk438;
     uint64_t unk440;
@@ -8098,7 +8098,7 @@ public:
     uint64_t unk4d0;
     uint64_t unk4d8;
     uint64_t unk4e0;
-    uint64_t unk4e8;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk4f0;
     uint64_t unk4f8;
     uint64_t unk500;
@@ -8106,7 +8106,7 @@ public:
     uint64_t unk510;
     uint64_t unk518;
     uint64_t unk520;
-    uint64_t unk528;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk530;
     uint64_t unk538;
     uint64_t unk540;
@@ -8143,15 +8143,15 @@ public:
     uint64_t unk638;
     uint64_t unk640;
     uint64_t unk648;
-    uint64_t unk650;
+    uint64_t CrimeGoldMap_pTerminator;
     uint64_t unk658;
-    uint64_t unk660;
+    uint64_t CrimeGoldMap_pTable;
     uint64_t unk668;
     uint64_t unk670;
     uint64_t unk678;
-    uint64_t unk680;
+    uint64_t StolenItemValueMap_pTerminator;
     uint64_t unk688;
-    uint64_t unk690;
+    uint64_t StolenItemValueMap_pTable;
     uint64_t unk698;
     uint64_t unk6a0;
     uint64_t unk6a8;
@@ -8161,9 +8161,9 @@ public:
     uint64_t unk6c8;
     uint64_t unk6d0;
     uint64_t unk6d8;
-    uint64_t unk6e0;
+    uint64_t FactionOwnerFriendsMap_pTerminator;
     uint64_t unk6e8;
-    uint64_t unk6f0;
+    uint64_t FactionOwnerFriendsMap_pTable;
     uint64_t unk6f8;
     uint64_t unk700;
     uint64_t unk708;
@@ -8172,104 +8172,104 @@ public:
     uint64_t unk720;
     uint64_t unk728;
     uint64_t unk730;
-    uint64_t unk738;
+    uint64_t CurrentMapMarkers_pBuffer;
     uint64_t unk740;
     uint64_t unk748;
-    uint64_t unk750;
+    uint64_t VelocityArray_pBuffer;
     uint64_t unk758;
     uint64_t unk760;
-    uint64_t unk768;
+    uint64_t RunesCast_pBuffer;
     uint64_t unk770;
     uint64_t unk778;
-    uint64_t unk780;
+    uint64_t pAnimationImageSpaceModifierA_pBuffer;
     uint64_t unk788;
     uint64_t unk790;
-    uint64_t unk798;
+    uint64_t pAnimationImageSpaceInstanceA_pBuffer;
     uint64_t unk7a0;
     uint64_t unk7a8;
-    uint64_t unk7b0;
+    uint64_t PlayerLights_pBuffer;
     uint64_t unk7b8;
     uint64_t unk7c0;
-    uint64_t unk7c8;
-    uint64_t unk7d0;
-    uint64_t unk7d8;
+    uint64_t listQuestLog_m_item;
+    uint64_t listQuestLog_m_pkNext;
+    uint64_t listObjectives_pBuffer;
     uint64_t unk7e0;
     uint64_t unk7e8;
     uint64_t unk7f0;
     uint64_t unk7f8;
     uint64_t unk800;
-    uint64_t unk808;
+    uint64_t QuestTargets_pTerminator;
     uint64_t unk810;
-    uint64_t unk818;
+    uint64_t QuestTargets_pTable;
     uint64_t unk820;
     uint64_t unk828;
     uint64_t unk830;
-    uint64_t unk838;
+    uint64_t CurrentSayOnceInfosMap_pTerminator;
     uint64_t unk840;
-    uint64_t unk848;
+    uint64_t CurrentSayOnceInfosMap_pTable;
     uint64_t unk850;
     uint64_t unk858;
     uint64_t unk860;
-    uint64_t unk868;
+    uint64_t CurrentSpeechRepeatMap_pTerminator;
     uint64_t unk870;
-    uint64_t unk878;
+    uint64_t CurrentSpeechRepeatMap_pTable;
     uint64_t unk880;
-    uint64_t unk888;
+    uint64_t DroppedRefList_m_pkNext;
     uint64_t unk890;
     uint64_t unk898;
-    uint64_t unk8a0;
+    uint64_t RandomDoorSpaceMap_m_ppkHashTable;
     uint64_t unk8a8;
-    uint64_t unk8b0;
+    uint64_t pCachedWorldspace;
     uint64_t unk8b8;
     uint64_t unk8c0;
     uint64_t unk8c8;
     uint64_t unk8d0;
     uint64_t unk8d8;
     uint64_t unk8e0;
-    uint64_t unk8e8;
-    uint64_t unk8f0;
-    uint64_t unk8f8;
+    uint64_t kQueuedTargetLoc_pWorld;
+    uint64_t kQueuedTargetLoc_pInterior;
+    uint64_t kQueuedTargetLoc_pTransitionTel;
     uint64_t unk900;
     uint64_t unk908;
     uint64_t unk910;
-    uint64_t unk918;
-    uint64_t unk920;
-    uint64_t unk928;
+    uint64_t kQueuedTargetLoc_pWalkThroughDoor;
+    uint64_t kQueuedTargetLoc_pfnArrivalFunc;
+    uint64_t kQueuedTargetLoc_iArrivalFuncData;
     uint64_t unk930;
     uint64_t unk938;
     uint64_t unk940;
-    uint64_t unk948;
-    uint64_t unk950;
-    uint64_t unk958;
+    uint64_t QueuedFlightLoc_pWorld;
+    uint64_t QueuedFlightLoc_pInterior;
+    uint64_t QueuedFlightLoc_pTransitionTel;
     uint64_t unk960;
     uint64_t unk968;
     uint64_t unk970;
-    uint64_t unk978;
-    uint64_t unk980;
-    uint64_t unk988;
+    uint64_t QueuedFlightLoc_pWalkThroughDoor;
+    uint64_t QueuedFlightLoc_pfnArrivalFunc;
+    uint64_t QueuedFlightLoc_iArrivalFuncData;
     uint64_t unk990;
     uint64_t unk998;
     uint64_t unk9a0;
     uint64_t unk9a8;
     uint64_t unk9b0;
     uint64_t unk9b8;
-    uint64_t unk9c0;
-    uint64_t unk9c8;
+    uint64_t pFlightMountPathingSolution;
+    uint64_t pFlightMountPreloadCell;
     uint64_t unk9d0;
-    uint64_t unk9d8;
+    uint64_t RumorTopicInfoList_pBuffer;
     uint64_t unk9e0;
     uint64_t unk9e8;
     uint64_t unk9f0;
-    uint64_t unk9f8;
-    uint64_t unka00;
+    uint64_t pClosestConversation;
+    uint64_t pAIConversationRunning;
     uint64_t unka08;
     uint64_t unka10;
     uint64_t unka18;
-    uint64_t unka20;
-    uint64_t unka28;
+    uint64_t spIronsightsDOFInstance_m_pObject;
+    uint64_t pCurrentPrisonFaction;
     uint64_t unka30;
-    uint64_t unka38;
-    uint64_t unka40;
+    uint64_t spAutoAimDebugSphere_m_pObject;
+    uint64_t pCurrHolotape;
     uint64_t unka48;
     uint64_t unka50;
     uint64_t unka58;
@@ -8300,17 +8300,17 @@ public:
     uint64_t unkb20;
     uint64_t unkb28;
     uint64_t unkb30;
-    uint64_t unkb38;
+    uint64_t GrabSpringA_pBuffer;
     uint64_t unkb40;
     uint64_t unkb48;
     uint64_t unkb50;
     uint64_t unkb58;
     uint64_t unkb60;
     uint64_t unkb68;
-    uint64_t unkb70;
-    uint64_t unkb78;
-    uint64_t unkb80;
-    uint64_t unkb88;
+    uint64_t sp1stPersonBipedAnim_pPtr;
+    uint64_t sp1stPerson3D_m_pObject;
+    uint64_t p1stPersonTorso;
+    uint64_t p1stPersonEye;
     uint64_t unkb90;
     uint64_t unkb98;
     uint64_t unkba0;
@@ -8318,43 +8318,43 @@ public:
     uint64_t unkbb0;
     uint64_t unkbb8;
     uint64_t unkbc0;
-    uint64_t unkbc8;
+    uint64_t pPlayerMarkerPath;
     uint64_t unkbd0;
-    uint64_t unkbd8;
+    uint64_t pDefaultClass;
     uint64_t unkbe0;
     uint64_t unkbe8;
     uint64_t unkbf0;
     uint64_t unkbf8;
-    uint64_t unkc00;
-    uint64_t unkc08;
-    uint64_t unkc10;
+    uint64_t pPendingPoison;
+    uint64_t iLastPlayingTimeUpdate;
+    uint64_t iTotalPlayingTime;
     uint64_t unkc18;
-    uint64_t unkc20;
-    uint64_t unkc28;
-    uint64_t unkc30;
-    uint64_t unkc38;
-    uint64_t unkc40;
+    uint64_t pLastKnownGoodLocation;
+    uint64_t sp1stPersonLight_m_pObject;
+    uint64_t sp3rdPersonLight_m_pObject;
+    uint64_t spPipboyLight_m_pObject;
+    uint64_t spNiPipboyLight_m_pObject;
     uint64_t unkc48;
     uint64_t unkc50;
     uint64_t unkc58;
     uint64_t unkc60;
     uint64_t unkc68;
-    uint64_t unkc70;
-    uint64_t unkc78;
-    uint64_t unkc80;
+    uint64_t spTargeted3D_m_pObject;
+    uint64_t pCombatGroup;
+    uint64_t ActorsToDisplayOnTheHUDArray_pBuffer;
     uint64_t unkc88;
     uint64_t unkc90;
-    uint64_t unkc98;
+    uint64_t LastOneHandItemArray_pBuffer;
     uint64_t unkca0;
     uint64_t unkca8;
     uint64_t unkcb0;
     uint64_t unkcb8;
     uint64_t unkcc0;
-    uint64_t unkcc8;
+    uint64_t pCurrentLocation;
     uint64_t unkcd0;
     uint64_t unkcd8;
     uint64_t unkce0;
-    uint32_t unkce8;
+    uint32_t eGrabType;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hAssumedIdentity;
 };
 
@@ -8967,7 +8967,7 @@ public:
     void AddPlayerLight(const NiPointer<NiLight>& aspLight, bool abFirstPerson);
 
     void* vtable;
-    void* unk08;
+    void* SourceFiles_pArray;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -8985,23 +8985,23 @@ public:
     void* unk80;
     void* unk88;
     void* unk90;
-    void* unk98;
+    void* pPendingUnregistersA_pBuffer;
     void* unka0;
     void* unka8;
     void* unkb0;
-    void* unkb8;
+    void* pParentCell;
     void* unkc0;
     void* unkc8;
     void* unkd0;
     void* unkd8;
-    void* unke0;
+    void* data_pObjectReference;
     void* unke8;
-    void* unkf0;
-    void* unkf8;
-    void* unk100;
+    void* pLoadedData;
+    void* pInventoryList;
+    void* spExtraList_pPtr;
     void* unk108;
     void* unk110;
-    void* unk118;
+    void* pPostUpdateDispelList;
     void* unk120;
     void* unk128;
     void* unk130;
@@ -9060,23 +9060,23 @@ public:
     void* unk2d8;
     void* unk2e0;
     void* unk2e8;
-    void* unk2f0;
-    void* unk2f8;
-    void* unk300;
-    void* unk308;
-    void* unk310;
-    void* unk318;
-    void* unk320;
-    void* unk328;
-    void* unk330;
-    void* unk338;
+    void* pEditorLocForm;
+    void* pEditorLocation;
+    void* pCurrentProcess;
+    void* pActorMover;
+    void* pSpeakingAnimArchType;
+    void* spMovementController_pPtr;
+    void* pInitialPackage;
+    void* pCombatController;
+    void* pVendorFaction;
+    void* AVStorage_BaseValuesA_pBuffer;
     void* unk340;
     void* unk348;
-    void* unk350;
+    void* AVStorage_ModifiersA_pBuffer;
     void* unk358;
     void* unk360;
     void* unk368;
-    void* unk370;
+    void* pExclusiveBranch;
     void* unk378;
     void* unk380;
     void* unk388;
@@ -9095,11 +9095,11 @@ public:
     void* unk3f0;
     void* unk3f8;
     void* unk400;
-    void* unk408;
-    void* unk410;
-    void* unk418;
-    void* unk420;
-    void* unk428;
+    void* pCastPowerItems;
+    void* pSelectedPower;
+    void* pRace;
+    void* pPerks;
+    void* spBiped_pPtr;
     void* unk430;
     void* unk438;
     void* unk440;
@@ -9123,7 +9123,7 @@ public:
     void* unk4d0;
     void* unk4d8;
     void* unk4e0;
-    void* unk4e8;
+    void* pPendingRegistersA_pBuffer;
     void* unk4f0;
     void* unk4f8;
     void* unk500;
@@ -9131,7 +9131,7 @@ public:
     void* unk510;
     void* unk518;
     void* unk520;
-    void* unk528;
+    void* pSinksA_pBuffer;
     void* unk530;
     void* unk538;
     void* unk540;
@@ -9168,15 +9168,15 @@ public:
     void* unk638;
     void* unk640;
     void* unk648;
-    void* unk650;
+    void* CrimeGoldMap_pTerminator;
     void* unk658;
-    void* unk660;
+    void* CrimeGoldMap_pTable;
     void* unk668;
     void* unk670;
     void* unk678;
-    void* unk680;
+    void* StolenItemValueMap_pTerminator;
     void* unk688;
-    void* unk690;
+    void* StolenItemValueMap_pTable;
     void* unk698;
     void* unk6a0;
     void* unk6a8;
@@ -9186,9 +9186,9 @@ public:
     void* unk6c8;
     void* unk6d0;
     void* unk6d8;
-    void* unk6e0;
+    void* FactionOwnerFriendsMap_pTerminator;
     void* unk6e8;
-    void* unk6f0;
+    void* FactionOwnerFriendsMap_pTable;
     void* unk6f8;
     void* unk700;
     void* unk708;
@@ -9197,19 +9197,19 @@ public:
     void* unk720;
     void* unk728;
     void* unk730;
-    void* unk738;
+    void* CurrentMapMarkers_pBuffer;
     void* unk740;
     void* unk748;
-    void* unk750;
+    void* VelocityArray_pBuffer;
     void* unk758;
     void* unk760;
-    void* unk768;
+    void* RunesCast_pBuffer;
     void* unk770;
     void* unk778;
-    void* unk780;
+    void* pAnimationImageSpaceModifierA_pBuffer;
     void* unk788;
     void* unk790;
-    void* unk798;
+    void* pAnimationImageSpaceInstanceA_pBuffer;
     void* unk7a0;
     void* unk7a8;
     BSTArray<BSTTuple<NiPointer<NiLight>, bool> > PlayerLights;
@@ -10162,7 +10162,7 @@ struct BSTSmartPointerIntrusiveRefCount {
 
 class BSAnimationGraphChannel : public BSTSmartPointerIntrusiveRefCount {
 public:
-    BSAnimationGraphChannel(const BSFixedString &n) : name(n), field18(0) {}
+    BSAnimationGraphChannel(const BSFixedString &n) : name(n), iValue(0) {}
     virtual ~BSAnimationGraphChannel();
     static void *operator new(size_t size) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -10170,7 +10170,7 @@ public:
         return MemoryManager_Allocate((MemoryManager *)MemoryManager_Instance_cbuffer, size, 0, false);
     }
     BSFixedString name;
-    uint32_t field18;
+    uint32_t iValue;
 };
 
 template <class A, class T> class PlayerPitchDeltaSmoothedChannel {
@@ -10218,7 +10218,7 @@ template <class A, class T> class PlayerControllerYRawChannel {};
 template <class A, class T, template <class, class> class Impl>
 class BSTAnimationGraphDataChannel : public BSAnimationGraphChannel, public Impl<A, T> {
 public:
-    __forceinline BSTAnimationGraphDataChannel(const BSFixedString &n, A *o) : BSAnimationGraphChannel(n), owner(o) { field18 = 0; }
+    __forceinline BSTAnimationGraphDataChannel(const BSFixedString &n, A *o) : BSAnimationGraphChannel(n), owner(o) { iValue = 0; }
     A *owner;
 };
 
@@ -12415,49 +12415,49 @@ public:
 
     static void operator delete(void*);
 
-    virtual void VFunc000(); virtual void VFunc001(); virtual void VFunc002(); virtual void VFunc003();
-    virtual void VFunc004(); virtual void VFunc005(); virtual void VFunc006(); virtual void VFunc007();
-    virtual void VFunc008(); virtual void VFunc009(); virtual void VFunc010(); virtual void VFunc011();
-    virtual void VFunc012(); virtual void VFunc013(); virtual void VFunc014(); virtual void VFunc015();
-    virtual void VFunc016(); virtual void VFunc017(); virtual void VFunc018(); virtual void VFunc019();
-    virtual void VFunc020(); virtual void VFunc021(); virtual void VFunc022(); virtual void VFunc023();
-    virtual void VFunc024(); virtual void VFunc025(); virtual void VFunc026(); virtual void VFunc027();
-    virtual void VFunc028(); virtual void VFunc029(); virtual void VFunc030(); virtual void VFunc031();
-    virtual void VFunc032(); virtual void VFunc033(); virtual void VFunc034(); virtual void VFunc035();
-    virtual void VFunc036(); virtual void VFunc037(); virtual void VFunc038(); virtual void VFunc039();
-    virtual void VFunc040(); virtual void VFunc041(); virtual void VFunc042(); virtual void VFunc043();
-    virtual void VFunc044(); virtual void VFunc045(); virtual void VFunc046(); virtual void VFunc047();
-    virtual void VFunc048(); virtual void VFunc049(); virtual void VFunc050(); virtual void VFunc051();
-    virtual void VFunc052(); virtual void VFunc053(); virtual void VFunc054(); virtual void VFunc055();
-    virtual void VFunc056(); virtual void VFunc057(); virtual void VFunc058(); virtual void VFunc059();
-    virtual void VFunc060(); virtual void VFunc061(); virtual void VFunc062(); virtual void VFunc063();
-    virtual void VFunc064(); virtual void VFunc065(); virtual void VFunc066(); virtual void VFunc067();
-    virtual void VFunc068(); virtual void VFunc069(); virtual void VFunc070(); virtual void VFunc071();
-    virtual void VFunc072(); virtual void VFunc073(); virtual void VFunc074(); virtual void VFunc075();
-    virtual void VFunc076(); virtual void VFunc077(); virtual void VFunc078(); virtual void VFunc079();
-    virtual void VFunc080(); virtual void VFunc081(); virtual void VFunc082(); virtual void VFunc083();
-    virtual void VFunc084(); virtual void VFunc085(); virtual void VFunc086(); virtual void VFunc087();
-    virtual void VFunc088(); virtual void VFunc089(); virtual void VFunc090(); virtual void VFunc091();
-    virtual void VFunc092(); virtual void VFunc093(); virtual void VFunc094(); virtual void VFunc095();
-    virtual void VFunc096(); virtual void VFunc097(); virtual void VFunc098(); virtual void VFunc099();
-    virtual void VFunc100(); virtual void VFunc101(); virtual void VFunc102(); virtual void VFunc103();
-    virtual void VFunc104(); virtual void VFunc105(); virtual void VFunc106(); virtual void VFunc107();
-    virtual void VFunc108(); virtual void VFunc109(); virtual void VFunc110(); virtual void VFunc111();
-    virtual void VFunc112(); virtual void VFunc113(); virtual void VFunc114(); virtual void VFunc115();
-    virtual void VFunc116(); virtual void VFunc117(); virtual void VFunc118(); virtual void VFunc119();
-    virtual void VFunc120(); virtual void VFunc121(); virtual void VFunc122(); virtual void VFunc123();
-    virtual void VFunc124(); virtual void VFunc125(); virtual void VFunc126(); virtual void VFunc127();
-    virtual void VFunc128(); virtual void VFunc129(); virtual void VFunc130(); virtual void VFunc131();
-    virtual void VFunc132(); virtual void VFunc133(); virtual void VFunc134(); virtual void VFunc135();
-    virtual void VFunc136(); virtual void VFunc137(); virtual void VFunc138(); virtual void VFunc139();
-    virtual void VFunc140(); virtual void VFunc141(); virtual void VFunc142(); virtual void VFunc143();
-    virtual void VFunc144(); virtual void VFunc145(); virtual void VFunc146(); virtual void VFunc147();
-    virtual void VFunc148(); virtual void VFunc149(); virtual void VFunc150(); virtual void VFunc151();
-    virtual void VFunc152(); virtual void VFunc153(); virtual void VFunc154(); virtual void VFunc155();
-    virtual void VFunc156(); virtual void VFunc157(); virtual void VFunc158(); virtual void VFunc159();
-    virtual void VFunc160(); virtual void VFunc161(); virtual void VFunc162(); virtual void VFunc163();
-    virtual void VFunc164(); virtual void VFunc165(); virtual void VFunc166(); virtual void VFunc167();
-    virtual void VFunc168(); virtual void VFunc169();
+    virtual void VFunc000(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
+    virtual void InitComponent(); virtual void VFunc005(); virtual void VFunc006(); virtual void InitializeData();
+    virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
+    virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
+    virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
+    virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown();
+    virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker();
+    virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound();
+    virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject();
+    virtual void IsMagicItem(); virtual void IsWater(); virtual void VFunc050(); virtual void VFunc051();
+    virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup();
+    virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual void GetFormEditorID(); virtual void SetFormEditorID();
+    virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate();
+    virtual void Activate(); virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame();
+    virtual void GetObjectTemplate(); virtual void GetPreviewTransform(); virtual void GetSoundTagComponent(); virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl(); virtual void GetDesirability(); virtual void Predestroy(); virtual void PreModelLoaderQueueing();
+    virtual void VFunc076(); virtual void VFunc077(); virtual void IsTalking(); virtual void ForceEditorLocation();
+    virtual void Update3DPosition(); virtual void UpdateSoundCallBack(); virtual void SetDialoguewithPlayer(); virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS(); virtual void GetFullLODRef(); virtual void SetFullLODRef(); virtual void GetSequencer();
+    virtual void QCanUpdateSync(); virtual void GetAllowPromoteToPersistent(); virtual void DoesFloat(); virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene(); virtual void SetCurrentScene(); virtual void UpdateInDialogue(); virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch(); virtual void StopCurrentDialogue(); virtual void FadeCurrentDialogue(); virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue(); virtual void SetActorCause(); virtual void GetActorCause(); virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound(); virtual void GetStartingAngle(); virtual void GetStartingLocation(); virtual void SetStartingPosition();
+    virtual void UpdateRefLight(); virtual void RemoveItem(); virtual void AddWornOutfitImpl(); virtual void AddWornItem();
+    virtual void VFunc112(); virtual void VFunc113(); virtual void SetEquipStateLocked(); virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot(); virtual void RemoveAllObjectsWorn(); virtual void PostRemoveWornObject(); virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags(); virtual void AdjustItemWeight(); virtual void AddObjecttoContainer(); virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster(); virtual void GetMagicTarget(); virtual void IsChild(); virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase(); virtual void GetFaceNodeSkinned(); virtual void GetFaceNode(); virtual void ClampToGround();
+    virtual void DetachHavok(); virtual void InitHavok(); virtual void Load3D(); virtual void Release3DRelatedData();
+    virtual void Set3D(); virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach(); virtual void VFunc139();
+    virtual void VFunc140(); virtual void GetFullyLoaded3D(); virtual void Is3rdPersonVisible(); virtual void PopulateGraphProjectsToLoad();
+    virtual void GetTESModel(); virtual void GetVisualsRace(); virtual void GetPhysicsTransform(); virtual void GetBoundMin();
+    virtual void GetBoundMax(); virtual void GetBehaviorRootNameOverrides(); virtual void GetBehaviorRootNameReplacement(); virtual void GetBehaviorRootData();
+    virtual void OnHeadInitialized(); virtual void InitNonNPCAnimation(); virtual void CheckAndFixSkinAndBoneOrder(); virtual void ModifyAnimationUpdateData();
+    virtual void ShouldSaveAnimationOnUnloading(); virtual void ShouldSaveAnimationOnSaving(); virtual void ShouldPerformRevert(); virtual void UpdateAnimation();
+    virtual void CollectPickNodes(); virtual void VFunc161(); virtual void VFunc162(); virtual void GetCurrentBiped();
+    virtual void SetBiped(); virtual void AttachWeapon(); virtual void RemoveWeapon(); virtual void CreateInventoryList();
+    virtual void DestroyInventoryList(); virtual void SetRunsInLow();
     virtual void SetObjectReference(TESForm* baseForm); // +0x550
 
     void SetLocationOnReference(const NiPoint3& location);
@@ -13251,8 +13251,8 @@ public:
     void* unk40;                // 40
     void* unk48;                // 48
     void* unk50;                // 50
-    void* unk58;                // 58
-    void* unk60;                // 60
+    void* PreviewTransform_pTransform;                // 58
+    void* SoundTagComponent;                // 60
 };
 
 // src: RTTI (TESActorBaseData, the actor base data component of TESNPC)
@@ -14498,13 +14498,13 @@ public:
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
@@ -14534,7 +14534,7 @@ public:
     // src: PC_PDB_2019 (base sub-objects: MagicTarget at 110, ActorState at 128, six event sinks from 138,
     // IPostAnimationChannelUpdateFunctor at 168 and four event sources of 0x58 bytes each from 170)
     void* magicTarget;                      // 110  MagicTarget (its virtual table pointer)
-    uint64_t unk118;                        // 118
+    uint64_t pPostUpdateDispelList;                        // 118
     uint64_t unk120;                        // 120
     void* actorState;                       // 128  ActorState (its virtual table pointer)
     uint64_t unk130;                        // 130
@@ -14553,7 +14553,7 @@ public:
     uint64_t unk190;                        // 190
     uint64_t unk198;                        // 198
     uint64_t unk1a0;                        // 1a0
-    uint64_t unk1a8;                        // 1a8
+    uint64_t pPendingUnregistersA_pBuffer;                        // 1a8
     uint64_t unk1b0;                        // 1b0
     uint64_t unk1b8;                        // 1b8
     uint64_t unk1c0;                        // 1c0
@@ -14583,10 +14583,10 @@ public:
     uint64_t unk270;                        // 270
     // BSTEventSource<ActorCPMEvent>, 278 to 2d0
     uint64_t unk278;                        // 278
-    uint64_t unk280;                        // 280
+    uint64_t pSinksA_pBuffer;                        // 280
     uint64_t unk288;                        // 288
     uint64_t unk290;                        // 290
-    uint64_t unk298;                        // 298
+    uint64_t pPendingRegistersA_pBuffer;                        // 298
     uint64_t unk2a0;                        // 2a0
     uint64_t unk2a8;                        // 2a8
     uint64_t unk2b0;                        // 2b0
@@ -14677,9 +14677,9 @@ class CombatMember
 {
 public:
     BSPointerHandle<Actor> hMember;         // 00
-    uint32_t unk04;                         // 04
+    uint32_t fWeightedDPS;                         // 04
     uint64_t unk08;                         // 08
-    uint64_t unk10;                         // 10
+    uint64_t spCluster_m_pObject;                         // 10
 };
 
 // src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator>: the heap block at 00, then the count at 10)

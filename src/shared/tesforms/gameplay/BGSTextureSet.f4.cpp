@@ -332,10 +332,10 @@ public:
     // src: PC_PDB_2019 0x1427d04c0
     BSFadeNode();
 
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
@@ -362,23 +362,23 @@ public:
     uint64_t unk0E8;
     uint64_t unk0F0;
     uint64_t unk0F8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t m_uFlags_Flags;
+    uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
-    uint64_t unk128;
+    uint64_t m_kChildren_m_pBase;
     uint64_t unk130;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
-    uint64_t unk150;
+    uint64_t kLightData_lLightList_pBuffer;
     uint64_t unk158;
     uint64_t unk160;
-    uint64_t unk168;
+    uint64_t kGeomArray_pBuffer;
     uint64_t unk170;
     uint64_t unk178;
-    uint64_t unk180;
+    uint64_t MergedGeomBounds_pBuffer;
     uint64_t unk188;
     uint64_t unk190;
     uint64_t unk198;
@@ -532,45 +532,45 @@ public:
 // src: PC_PDB_2019 (class name)
 class NiObject : public NiRefObject {
 public:
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
 
 protected:
     // src: PC_PDB_2019 0x141b94ee0
@@ -580,7 +580,7 @@ protected:
 // src: PC_PDB_2019 (class name)
 class BSTextureSet : public NiObject {
 public:
-    virtual void Unk28();
+    virtual void GetTextureFilenameFS();
     // src: modding community
     virtual const char* GetTextureFilename(BSShaderProperty::TextureTypeEnum type);
     virtual void Unk2A();
@@ -603,18 +603,18 @@ class TESBoundObject {
 public:
     virtual ~TESBoundObject();
 
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
 };
 
 // src: PC_PDB_2019 (class name)

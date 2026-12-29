@@ -290,14 +290,14 @@ class CombatPathingSearchPolicyCharge : public CombatPathingSearchPolicyStandard
 public:
     bool GetNodeConnections(const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* apNode, BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> >& arConnectionArray);
 
-    uint64_t unk18;   // meaning unknown
-    uint64_t unk20;   // meaning unknown
+    uint64_t spTargetLocationSearch_m_pObject;   // meaning unknown
+    uint64_t spSearchData_m_pObject;   // meaning unknown
     uint64_t unk28;   // meaning unknown
     uint64_t unk30;   // meaning unknown
     uint64_t unk38;   // meaning unknown
-    uint64_t unk40;   // meaning unknown
+    uint64_t NodeMap_pTerminator;   // meaning unknown
     uint64_t unk48;   // meaning unknown
-    uint64_t unk50;   // meaning unknown
+    uint64_t NodeMap_pTable;   // meaning unknown
 };
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
@@ -376,7 +376,7 @@ class BSPathing
 {
 public:
     virtual ~BSPathing();
-    virtual void Unknown08() = 0;
+    virtual void GetPotentialNavMeshInfoForLocation() = 0;
     virtual void Unknown10() = 0;
     virtual void Unknown18() = 0;
     virtual void Unknown20() = 0;
@@ -840,7 +840,7 @@ class BSPathing
 {
 public:
     virtual ~BSPathing();
-    virtual void Unknown08() = 0;
+    virtual void GetPotentialNavMeshInfoForLocation() = 0;
     virtual void Unknown10() = 0;
     virtual void Unknown18() = 0;
     virtual void Unknown20() = 0;

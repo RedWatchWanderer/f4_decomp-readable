@@ -1800,9 +1800,9 @@ struct ViewCasterData {
     ObjectRefHandle unk04;
     ObjectRefHandle unk08;
     ObjectRefHandle unk0C;
-    void* unk10;
-    void* unk18;
-    uint32_t unk20;
+    void* pAVObject;
+    void* pShapeCastAVObject;
+    uint32_t uiCollisionGroup;
 };
 
 class ViewCasterUpdateEvent;

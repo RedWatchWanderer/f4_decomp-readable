@@ -71,8 +71,8 @@ public:
 
     virtual ~hknpVehicleLinearCastWheelCollide();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void init(const hknpVehicleInstance* vehicle);
 
     hknpConvexShape* createWheelShape(float width, float radius);
@@ -313,7 +313,7 @@ public:
         uint8_t data[64];
     };
 
-    virtual void vfunc04() {}
+    virtual void init() {}
     virtual void collideWheels(float deltaTime, const hknpVehicleInstance* vehicle,
                                CollisionDetectionWheelOutput* cdInfoOut, hknpWorld* world) = 0;
 };
@@ -322,10 +322,10 @@ class hknpVehicleLinearCastWheelCollide : public hknpVehicleWheelCollide {
 public:
     virtual void collideWheels(float deltaTime, const hknpVehicleInstance* vehicle,
                                CollisionDetectionWheelOutput* cdInfoOut, hknpWorld* world);
-    virtual void vfunc06() {}
-    virtual void vfunc07() {}
-    virtual void vfunc08() {}
-    virtual void vfunc09() {}
+    virtual void updateBeforeCollisionDetection() {}
+    virtual void addToWorld() {}
+    virtual void removeFromWorld() {}
+    virtual void setCollisionFilterInfo() {}
     virtual void updateWheelState(const hknpVehicleInstance* vehicle, hkUint8 wheelNum,
                                   CollisionDetectionWheelOutput& cdInfoOut) {}
     virtual hkBool castSingleWheel(const hknpVehicleInstance* vehicle, hkUint8 wheelNum,

@@ -922,14 +922,14 @@ struct BSTempEffect
 {
     const void* const* vtable; // 0x00
     uint64_t unk08;
-    int unk10;                 // 0x10
+    int fLifetime;                 // 0x10
     uint32_t unk14;
-    void* unk18;               // 0x18
-    int unk20;                 // 0x20
-    bool unk24;                // 0x24
+    void* pCell;               // 0x18
+    int fAge;                 // 0x20
+    bool bInitialized;                // 0x24
     uint8_t unk25;             // 0x25
     uint16_t unk26;            // 0x26
-    int unk28;                 // 0x28
+    int uiEffectID;                 // 0x28
 };
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
@@ -946,11 +946,11 @@ BSTempEffect* ConcreteTempEffectFactory_BSTempEffect_1_Create()
     {
         NiObject_ctor(effect);
         effect->vtable = BSTempEffect_vftable;
-        effect->unk10 = 0;
-        effect->unk18 = 0;
-        effect->unk20 = 0;
-        effect->unk24 = false;
-        effect->unk28 = 0;
+        effect->fLifetime = 0;
+        effect->pCell = 0;
+        effect->fAge = 0;
+        effect->bInitialized = false;
+        effect->uiEffectID = 0;
 
         return effect;
     }
@@ -1067,11 +1067,11 @@ struct BSTempEffect
     const void* const* vtable;
     uint32_t refCount;
     uint32_t unk0C;
-    uint32_t unk10;
-    void* unk18;
-    uint32_t unk20;
-    bool unk24;
-    uint32_t unk28;
+    uint32_t fLifetime;
+    void* pCell;
+    uint32_t fAge;
+    bool bInitialized;
+    uint32_t uiEffectID;
 };
 
 BSTempEffect* ConcreteTempEffectFactory_BSTempEffect_7_Create()
@@ -1083,11 +1083,11 @@ BSTempEffect* ConcreteTempEffectFactory_BSTempEffect_7_Create()
     {
         NiObject_ctor(effect);
         effect->vtable = BSTempEffect_vftable;
-        effect->unk10 = 0;
-        effect->unk18 = 0;
-        effect->unk20 = 0;
-        effect->unk24 = false;
-        effect->unk28 = 0;
+        effect->fLifetime = 0;
+        effect->pCell = 0;
+        effect->fAge = 0;
+        effect->bInitialized = false;
+        effect->uiEffectID = 0;
         return effect;
     }
     return 0;

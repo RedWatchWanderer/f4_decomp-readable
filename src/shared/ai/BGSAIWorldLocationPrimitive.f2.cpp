@@ -21,7 +21,7 @@ class TESObjectREFR
 {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     BSHandleRefObject handleRefObject;
@@ -51,7 +51,7 @@ class BGSPrimitive
 {
 public:
     uint64_t unk00;
-    uint32_t unk08;
+    uint32_t eType;
     NiPoint3 kRadii;
 };
 

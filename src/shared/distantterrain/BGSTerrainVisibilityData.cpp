@@ -134,7 +134,7 @@ public:
     unsigned int visibilityIndex;
     short cellX;
     short cellY;
-    float fade;
+    float fFade;
 
     BGSTerrainNode* GetChild(unsigned int index) const {
         return children ? &children[index] : 0;

@@ -54,9 +54,9 @@ public:
     void Cull(NiCullingProcess& akCuller);
 
     unsigned __int64 unk08;                             // 0x08
-    unsigned __int64 unk10;                             // 0x10
-    unsigned __int64 unk18;                             // 0x18
-    unsigned __int64 unk20;                             // 0x20
+    unsigned __int64 m_kName_pData;                             // 0x10
+    unsigned __int64 m_spControllers_m_pObject;                             // 0x18
+    unsigned __int64 pExtra;                             // 0x20
     NiNode* m_pkParent;                                 // 0x28
     NiTransform m_kLocal;                               // 0x30
     NiTransform m_kWorld;                               // 0x70
@@ -83,44 +83,44 @@ public:
 class NiAccumulator : public NiRefObject
 {
 public:
-    virtual void unk02();
+    virtual void GetRTTI();
     virtual void unk03();
     virtual void unk04();
-    virtual void unk05();
-    virtual void unk06();
-    virtual void unk07();
-    virtual void unk08();
-    virtual void unk09();
-    virtual void unk0A();
-    virtual void unk0B();
-    virtual void unk0C();
-    virtual void unk0D();
-    virtual void unk0E();
-    virtual void unk0F();
-    virtual void unk10();
-    virtual void unk11();
-    virtual void unk12();
-    virtual void unk13();
-    virtual void unk14();
-    virtual void unk15();
-    virtual void unk16();
-    virtual void unk17();
-    virtual void unk18();
-    virtual void unk19();
-    virtual void unk1A();
-    virtual void unk1B();
-    virtual void unk1C();
-    virtual void unk1D();
-    virtual void unk1E();
-    virtual void unk1F();
-    virtual void unk20();
-    virtual void unk21();
-    virtual void unk22();
-    virtual void unk23();
-    virtual void unk24();
-    virtual void unk25();
-    virtual void unk26();
-    virtual void unk27();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
 
     virtual void StartAccumulating(const NiCamera* apCamera);  // slot 0x28
 };

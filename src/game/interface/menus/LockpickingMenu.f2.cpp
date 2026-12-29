@@ -132,22 +132,22 @@ class NiNode;
 class NiControllerSequence {
 public:
     virtual ~NiControllerSequence();
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10();
-    virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20();
-    virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
-    virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30();
-    virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void DeleteThis(); virtual void GetRTTI(); virtual void v03(); virtual void v04(); virtual void IsSwitchNode();
+    virtual void IsFadeNode(); virtual void IsMultiBoundNode(); virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape();
+    virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight();
+    virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary();
+    virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
     virtual bool Deactivate(float afEaseOutTime, bool abTransition);  // +0x140
     uint64_t unk8;
-    uint64_t unk10;
+    uint64_t m_kName_pData;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_pkInterpArray;
+    uint64_t m_pkIDTagArray;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_spTextKeys_m_pObject;
     uint64_t unk40;
     float fBeginKeyTime;  // +0x48
     float fEndKeyTime;    // +0x4c
@@ -193,29 +193,29 @@ public:
     uint64_t unk8;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie_pObject;
+    uint64_t CustomRendererName_pData;
+    uint64_t MenuName_pData;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t ShaderFXObjectsA_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pFilterHolder__Myptr;
+    uint64_t pButtonHintBar_mc__Myptr;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
     uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
 };
 

@@ -131,9 +131,9 @@ extern "C" void BSShapeConstructor_dtor(void* self);
 
 struct BSCylinderConstructor {
     void* vtable;
-    float f08;
-    float f0c;
-    float f10;
+    float fTopRadius;
+    float fBottomRadius;
+    float fHeight;
     uint32_t u14;
     uint8_t b18;
 };
@@ -142,9 +142,9 @@ extern "C" void BSGeometryConstructor_AddCylinder(void* self, float radius, floa
 {
     BSCylinderConstructor desc;
     desc.vtable = &BSCylinderConstructor_vftable;
-    desc.f08 = radius;
-    desc.f0c = radius;
-    desc.f10 = height;
+    desc.fTopRadius = radius;
+    desc.fBottomRadius = radius;
+    desc.fHeight = height;
     desc.u14 = 0x24;
     desc.b18 = 0;
     BSGeometryConstructor_AddShape(self, &desc, a, b, c);
@@ -288,23 +288,23 @@ extern "C" void BSShapeConstructor_dtor(void* self);
 
 struct BSCapsuleConstructor {
     void* vtable;
-    float f08;
-    float f0c;
-    uint32_t unk10;
+    float fRadius;
+    float fHeight;
+    uint32_t uiSlices;
 };
 
 extern "C" void BSGeometryConstructor_AddWireCapsule(BSCapsuleConstructor* self, float a, float b, void* arCenter, void* arColor, void* arOrientation, void* p4)
 {
     struct {
         void* vtable;
-        float f08;
-        float f0c;
-        uint32_t unk10;
+        float fRadius;
+        float fHeight;
+        uint32_t uiSlices;
     } desc;
     desc.vtable = &BSCapsuleConstructor_vftable;
-    desc.f08 = a;
-    desc.f0c = b;
-    desc.unk10 = 0x14;
+    desc.fRadius = a;
+    desc.fHeight = b;
+    desc.uiSlices = 0x14;
     BSGeometryConstructor_AddWireShape(self, &desc, arCenter, arColor, arOrientation);
     BSShapeConstructor_dtor(&desc);
 }
@@ -445,7 +445,7 @@ struct Point3 {
 class BSArrowConstructor : public BSShapeConstructor {
 public:
     BSArrowConstructor(float w, const Point3& d) : delta(d) { width = w; }
-    virtual void Unk01() {}
+    virtual void CreateTriangleData() {}
     float width;
     Point3 delta;
 };
@@ -468,7 +468,7 @@ namespace ns_BSGeometryConstructor_AddArrow_2 {
 struct BSArrowConstructor
 {
     virtual void unknown000();
-    float unknown008;
+    float fSize;
     Vector3 unknown00c;
 };
 
@@ -478,7 +478,7 @@ void BSShapeConstructor_dtor(BSArrowConstructor* arrow);
 void BSGeometryConstructor_AddArrow_2(uint64_t object, float value, const Vector3* source, uint64_t target, uint64_t firstInfo, uint64_t secondInfo)
 {
     BSArrowConstructor arrow;
-    arrow.unknown008 = value;
+    arrow.fSize = value;
     arrow.unknown00c = *source;
     BSGeometryConstructor_AddShape(object, &arrow, target, firstInfo, secondInfo);
     BSShapeConstructor_dtor(&arrow);
@@ -490,7 +490,7 @@ namespace ns_BSGeometryConstructor_AddWireArrow_2 {
 struct BSArrowConstructor
 {
     virtual void unknown000();
-    float unknown008;
+    float fSize;
     Vector3 unknown00c;
 };
 
@@ -500,7 +500,7 @@ void BSShapeConstructor_dtor(BSArrowConstructor* arrow);
 void BSGeometryConstructor_AddWireArrow(uint64_t object, float value, const Vector3* source, uint64_t target, uint64_t firstInfo, uint64_t secondInfo)
 {
     BSArrowConstructor arrow;
-    arrow.unknown008 = value;
+    arrow.fSize = value;
     arrow.unknown00c = *source;
     BSGeometryConstructor_AddWireShape(object, &arrow, target, firstInfo, secondInfo);
     BSShapeConstructor_dtor(&arrow);

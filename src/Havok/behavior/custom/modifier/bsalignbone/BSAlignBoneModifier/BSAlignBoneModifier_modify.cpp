@@ -85,7 +85,7 @@ public:
     hkStringPtr m_name;                                       // 0x10
     hkArray<short, hkContainerHeapAllocator> m_parentIndices; // 0x18
     hkArray<hkaBone, hkContainerHeapAllocator> m_bones;       // 0x28
-    uint8_t unknown038[0x20];
+    uint8_t activate[0x20];
     hkArray<float, hkContainerHeapAllocator> m_floatSlots;    // 0x58
 };
 
@@ -100,7 +100,7 @@ class hkbCharacter
 {
 public:
     uint8_t unknown000[0x78];
-    HkbCharacterRig* unknown078; // 0x78
+    HkbCharacterRig* m_setup_m_pntr; // 0x78
 };
 
 // src: PDB 1.10.155 (hkaPose layout and method signatures); constructor and model-space
@@ -253,10 +253,10 @@ public:
     virtual void unknown008();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual void unknown020();
+    virtual void collectBindables();
     virtual void copyVariablesToMembers();
     virtual void copyVariableToEnable();
-    virtual void unknown038();
+    virtual void activate();
     virtual void update();
     virtual void handleEvent();
     virtual void deactivate();
@@ -264,7 +264,7 @@ public:
     virtual void getChildren();
     virtual void isValid();
     virtual void precompute();
-    virtual void unknown078();
+    virtual void cloneNode();
     virtual void createInternalState();
     virtual void getInternalState();
     virtual void getInternalStateUser();
@@ -324,7 +324,7 @@ class BSIAlignBoneModifierSingleton
 {
 public:
     virtual ~BSIAlignBoneModifierSingleton();
-    virtual void unknown008(const hkbContext& context, BSAlignBoneModifier::CONTEXT contextEnum, const char* targetName, hkBool mirrored, const hkQsTransformf& parentMS, hkQsTransformf& boneMS, const hkQsTransformf& mirrorMS, hkBool& hasTarget, hkQsTransformf& targetMS);
+    virtual void GetTargetInfoImpl(const hkbContext& context, BSAlignBoneModifier::CONTEXT contextEnum, const char* targetName, hkBool mirrored, const hkQsTransformf& parentMS, hkQsTransformf& boneMS, const hkQsTransformf& mirrorMS, hkBool& hasTarget, hkQsTransformf& targetMS);
 };
 
 extern "C" BSIAlignBoneModifierSingleton* BSIAlignBoneModifierSingleton_pInstanceS; // align-bone singleton instance
@@ -343,7 +343,7 @@ void BSAlignBoneModifier::modify(const hkbContext& context, hkbGeneratorOutput& 
     }
     hkTimeFunctionHelper timerHelper;
 
-    const hkaSkeleton* skeleton = context.m_character->unknown078->unknown020;
+    const hkaSkeleton* skeleton = context.m_character->m_setup_m_pntr->unknown020;
     if (!skeleton)
     {
         return;
@@ -399,7 +399,7 @@ void BSAlignBoneModifier::modify(const hkbContext& context, hkbGeneratorOutput& 
                     const hkBool mirrored = m_mirrored;
                     if (BSIAlignBoneModifierSingleton_pInstanceS)
                     {
-                        BSIAlignBoneModifierSingleton_pInstanceS->unknown008(context, contextEnum, targetName, mirrored, weapParentMS, boneMS, weapMirrorMS, m_hasTarget, m_targetMS);
+                        BSIAlignBoneModifierSingleton_pInstanceS->GetTargetInfoImpl(context, contextEnum, targetName, mirrored, weapParentMS, boneMS, weapMirrorMS, m_hasTarget, m_targetMS);
                     }
 
                     if (m_hasTarget && m_mirrored)

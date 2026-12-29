@@ -122,7 +122,7 @@ extern char IMovementQueryPathFollowing_TypeString;
 class MovementControllerNPC {
 public:
     virtual ~MovementControllerNPC();
-    virtual void Unk01();
+    virtual void RegisterInterface();
     virtual void Unk02();
     virtual void* QueryInterface(const void* apID);   // 03
 };
@@ -141,26 +141,26 @@ public:
     unsigned __int64 unk50;
     unsigned __int64 unk58;
     unsigned __int64 unk60;
-    unsigned __int64 unk68;
+    unsigned __int64 pSinksA_pBuffer;
     unsigned __int64 unk70;
     unsigned __int64 unk78;
-    unsigned __int64 unk80;
+    unsigned __int64 pPendingRegistersA_pBuffer;
     unsigned __int64 unk88;
     unsigned __int64 unk90;
-    unsigned __int64 unk98;
+    unsigned __int64 pPendingUnregistersA_pBuffer;
     unsigned __int64 unkA0;
     unsigned __int64 unkA8;
     unsigned __int64 unkB0;
-    unsigned __int64 unkB8;
+    unsigned __int64 pParentCell;
     unsigned __int64 unkC0;
     unsigned __int64 unkC8;
     NiPoint3 location;           // d0
     int unkDC;
-    unsigned __int64 unkE0;
+    unsigned __int64 data_pObjectReference;
     unsigned __int64 unkE8;
-    unsigned __int64 unkF0;
-    unsigned __int64 unkF8;
-    unsigned __int64 unk100;
+    unsigned __int64 pLoadedData;
+    unsigned __int64 pInventoryList;
+    unsigned __int64 spExtraList_pPtr;
     unsigned __int64 unk108;
 };
 

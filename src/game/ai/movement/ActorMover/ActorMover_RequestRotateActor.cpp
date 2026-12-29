@@ -98,17 +98,17 @@ class TESForm
 {
 public:
     virtual ~TESForm();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unknown028();
     virtual void unknown030();
     virtual void InitializeData();
     virtual void ClearData();
     virtual void Load();
     virtual void LoadPartial();
-    virtual void unknown058();
+    virtual void LoadEdit();
     virtual void CreateDuplicateForm();
     virtual void AddChange();
     virtual void RemoveChange();
@@ -116,7 +116,7 @@ public:
     virtual void CheckSaveGame();
     virtual void SaveGame();
     virtual void LoadGame();
-    virtual void unknown098();
+    virtual void InitLoadGame();
     virtual void FinishLoadGame();
     virtual void Revert();
     virtual void InitItemImpl();
@@ -125,7 +125,7 @@ public:
     virtual void GetSavedFormType();
     virtual void GetFormDetailedString();
     virtual void GetKnown();
-    virtual void unknown0e0();
+    virtual void GetRandomAnim();
     virtual void GetPlayable();
     virtual void IsHeadingMarker();
     virtual void IsHeadtrackMarker();
@@ -310,7 +310,7 @@ struct RACE_DATA
 {
     uint8_t unknown000[0x54];
     float fAngleTolerance;
-    uint8_t unknown058[0xa8];
+    uint8_t LoadEdit[0xa8];
 };
 
 // src: PDB 1.10.155 (class TESRace: the base, Data at 0x180; the size, 0x6d8)
@@ -349,7 +349,7 @@ class MovementControllerNPC : public BSIntrusiveRefCounted
 {
 public:
     virtual ~MovementControllerNPC();
-    virtual void unknown008();
+    virtual void RegisterInterface();
     virtual IMovementInterface* GetInterface(const BSFixedString& arName);
     virtual const IMovementInterface* GetInterface(const BSFixedString& arName) const;
 };
@@ -361,11 +361,11 @@ class IMovementSetGoal : public IMovementInterface
 {
 public:
     virtual bool SetGoal(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& arRequest) = 0;
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
+    virtual void SetRequestRestrictions();
+    virtual void SetPath();
+    virtual void ClearGoal();
+    virtual void ForceRepath();
+    virtual void ForcePathFailure();
 };
 
 class BSNavmeshInfo;
@@ -475,9 +475,9 @@ public:
     uint8_t pad00c[4];
     BSPathingStart Start;
     BSPathingGoal Goal;
-    uint8_t unknown098[0x28];
+    uint8_t InitLoadGame[0x28];
     BSPathingActorAttributes ActorAttributes;
-    uint8_t unknown0e0[0x60];
+    uint8_t GetRandomAnim[0x60];
 };
 
 // src: PDB 1.10.155 (class PathingRequestRotate: the base; the size, 0x140)

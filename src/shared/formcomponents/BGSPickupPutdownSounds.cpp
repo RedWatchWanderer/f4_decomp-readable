@@ -66,8 +66,8 @@ namespace ns_BGSPickupPutdownSounds_CopyComponent {
 class BGSPickupPutdownSounds : public BaseFormComponent
 {
 public:
-    uint64_t unknown008;
-    uint64_t unknown010;
+    uint64_t pPickupSound;
+    uint64_t pPutdownSound;
 };
 
 struct SoundFields
@@ -82,8 +82,8 @@ void BGSPickupPutdownSounds_CopyComponent(SoundFields* object, BaseFormComponent
     BGSPickupPutdownSounds* sounds = dynamic_cast<BGSPickupPutdownSounds*>(source);
     if (sounds)
     {
-        object->unknown008 = sounds->unknown008;
-        object->unknown010 = sounds->unknown010;
+        object->unknown008 = sounds->pPickupSound;
+        object->unknown010 = sounds->pPutdownSound;
     }
 }
 }   // namespace ns_BGSPickupPutdownSounds_CopyComponent

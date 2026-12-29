@@ -118,13 +118,13 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
@@ -256,7 +256,7 @@ class BSPathingSpace
 {
 public:
     virtual void GetType();
-    virtual void Unk08();
+    virtual void IsEqual();
     virtual bool GetMinHeight(const NiPoint3& arPosition, float afRadius, float& arfMinHeight) const;   // +0x10
     virtual ~BSPathingSpace();   // +0x18
 
@@ -285,7 +285,7 @@ class BSPathingCell : public BSIntrusiveRefCounted
 {
 public:
     virtual ~BSPathingCell();
-    virtual void Unk08();
+    virtual void GetType();
     virtual void Write();
     virtual void Read();
     virtual void FixupNumericID();
@@ -485,7 +485,7 @@ public:
 
     BSPathingStart Start;
     BSPathingGoal Goal;
-    uint64_t unk98;
+    uint64_t Restrictions_spAvoidNodeArray_m_pObject;
     NiPoint3 OrbitCenter;   // 0xa0
     float fOrbitRadius;   // 0xac
     float fMaxDistance;

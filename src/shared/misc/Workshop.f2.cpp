@@ -2559,7 +2559,7 @@ struct ActorValueOwner
 {
     virtual void V00() throw();
     virtual float GetActorValue(const ActorValueInfo& info) const throw();
-    virtual void V02() throw();
+    virtual void GetPermanentActorValue() throw();
     virtual float GetBaseActorValue(const ActorValueInfo& info) const throw();
 };
 
@@ -2649,7 +2649,7 @@ class ActorValue : public Base
 {
 public:
     char pad[0x400];
-    void* unk400;
+    void* pWORKSHOP_POWER_CONNECTION;
 };
 
 
@@ -2687,7 +2687,7 @@ int Workshop_lambda_d1f6400f_operator_call(Owner* owner, TESObjectREFR* target)
     if (!target)
         return 1;
     ActorValue& av = BSTSingletonImplicit<ActorValue>::QInstance();
-    if (((FloatFn)target->b58.vtable[1])(&target->b58, av.unk400) == 0.0f)
+    if (((FloatFn)target->b58.vtable[1])(&target->b58, av.pWORKSHOP_POWER_CONNECTION) == 0.0f)
     {
         if (!((CheckFn)target->a50.vtable[1])(&target->a50, PowerUtils_PowerConnectionKeyword_pForm, 0))
             return 1;
@@ -2709,7 +2709,7 @@ namespace ns_Workshop_GetPlacementRestrictions {
 class TESForm {
 public:
     virtual ~TESForm();
-    uint64_t unk8;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint8_t unk18;
     uint8_t unk19;
@@ -2730,7 +2730,7 @@ public:
 class TESObjectREFR {
 public:
     uint64_t unk0;
-    uint64_t unk8;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;

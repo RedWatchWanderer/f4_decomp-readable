@@ -2311,9 +2311,9 @@ void Scaleform_Render_D3D1x_FragShader_Shutdown();
 
 struct ID3D11PixelShader
 {
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct FragShaderDesc;
@@ -2329,7 +2329,7 @@ void Scaleform_Render_D3D1x_FragShader_dtor(FragShader* const object)
     Scaleform_Render_D3D1x_FragShader_Shutdown();
     ID3D11PixelShader* shader = object->pProg;
     if (shader != NULL)
-        shader->unknown010();
+        shader->Release();
 }
 }   // namespace ns_Scaleform_Render_D3D1x_FragShader_dtor
 
@@ -2680,9 +2680,9 @@ void Scaleform_Render_D3D1x_VertexShader_Shutdown();
 
 struct ID3D11PixelShader
 {
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct FragShaderDesc;
@@ -2698,7 +2698,7 @@ void Scaleform_Render_D3D1x_VertexShader_dtor(FragShader* const object)
     Scaleform_Render_D3D1x_VertexShader_Shutdown();
     ID3D11PixelShader* shader = object->pProg;
     if (shader != NULL)
-        shader->unknown010();
+        shader->Release();
 }
 }   // namespace ns_Scaleform_Render_D3D1x_VertexShader_dtor
 
@@ -13760,24 +13760,24 @@ struct ID3D11Buffer;
 class ID3D11DeviceContext
 {
 public:
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08();
-	virtual void Unk09();
-	virtual void Unk0A();
-	virtual void Unk0B();
-	virtual void Unk0C();
-	virtual void Unk0D();
-	virtual void Unk0E();
-	virtual void Unk0F();
-	virtual void Unk10();
-	virtual void Unk11();
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
+	virtual void GetDevice();
+	virtual void GetPrivateData();
+	virtual void SetPrivateData();
+	virtual void SetPrivateDataInterface();
+	virtual void VSSetConstantBuffers();
+	virtual void PSSetShaderResources();
+	virtual void PSSetShader();
+	virtual void PSSetSamplers();
+	virtual void VSSetShader();
+	virtual void DrawIndexed();
+	virtual void Draw();
+	virtual void Map();
+	virtual void Unmap();
+	virtual void PSSetConstantBuffers();
+	virtual void IASetInputLayout();
 	virtual void IASetVertexBuffers(unsigned StartSlot, unsigned NumBuffers, ID3D11Buffer* const* ppVertexBuffers, const unsigned* pStrides, const unsigned* pOffsets);  // 90
 };
 
@@ -13833,9 +13833,9 @@ namespace ns_Scaleform_Render_D3D1x_HAL_setVertexArray_ComplexMesh {
 struct ID3D11Buffer;
 struct ID3D11DeviceContext
 {
-    virtual void V0(); virtual void V1(); virtual void V2(); virtual void V3(); virtual void V4(); virtual void V5();
-    virtual void V6(); virtual void V7(); virtual void V8(); virtual void V9(); virtual void V10(); virtual void V11();
-    virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15(); virtual void V16(); virtual void V17();
+    virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); virtual void GetDevice(); virtual void GetPrivateData(); virtual void SetPrivateData();
+    virtual void SetPrivateDataInterface(); virtual void VSSetConstantBuffers(); virtual void PSSetShaderResources(); virtual void PSSetShader(); virtual void PSSetSamplers(); virtual void VSSetShader();
+    virtual void DrawIndexed(); virtual void Draw(); virtual void Map(); virtual void Unmap(); virtual void PSSetConstantBuffers(); virtual void IASetInputLayout();
     virtual void __stdcall IASetVertexBuffers(unsigned int StartSlot, unsigned int NumBuffers, ID3D11Buffer* const* ppVertexBuffers, const unsigned int* pStrides, const unsigned int* pOffsets); // slot 18 (+0x90)
     virtual void __stdcall IASetIndexBuffer(ID3D11Buffer* pIndexBuffer, int Format, unsigned int Offset); // slot 19 (+0x98)
 };

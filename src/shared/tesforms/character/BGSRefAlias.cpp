@@ -1139,11 +1139,11 @@ class BGSRefAlias {
     unsigned int externalAliasID;
 public:
     virtual void v0() const throw();
-    virtual void v1() const throw();
-    virtual void v2() const throw();
-    virtual void v3() const throw();
+    virtual void Load() const throw();
+    virtual void InitItem() const throw();
+    virtual void QType() const throw();
     virtual TESQuest* GetOwningQuest() const throw();
-    virtual void v5() const throw();
+    virtual void ClearExternalQuest() const throw();
     virtual void UpdateFromExternalAlias() const throw();
 };
 

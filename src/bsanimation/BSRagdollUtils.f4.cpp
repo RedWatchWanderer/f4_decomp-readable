@@ -30,14 +30,14 @@ class hkbRagdollInterface
 public:
     virtual ~hkbRagdollInterface() {}
     virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
-    virtual void slot4() = 0;
-    virtual void slot5() = 0;
-    virtual void slot6() = 0;
-    virtual void slot7() = 0;
-    virtual void slot8() = 0;
-    virtual void slot9() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
+    virtual void isInWorld() = 0;
+    virtual void clone() = 0;
+    virtual void scaleBy() = 0;
+    virtual void getRigidBodyOfBone() = 0;
+    virtual void getConstraintOfBone() = 0;
+    virtual void updateConstraints() = 0;
 
 private:
     void* m_unused; // 0x08

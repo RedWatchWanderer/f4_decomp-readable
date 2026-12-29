@@ -146,13 +146,13 @@ struct RefCounted {
 struct CellLoaderTask {
     void* vtable;
     uint64_t unk08[12];
-    RefCounted* unk68;
+    RefCounted* spAuxLoadTask_m_pObject;
 };
 
 extern "C" void CellLoaderTask_dtor(CellLoaderTask* self)
 {
     self->vtable = &CellLoaderTask_vftable;
-    RefCounted* ref = self->unk68;
+    RefCounted* ref = self->spAuxLoadTask_m_pObject;
     if (ref != nullptr) {
         if (_InterlockedDecrement(reinterpret_cast<long*>(&ref->refCount)) == 0) {
             ref->Release(1);
@@ -168,11 +168,11 @@ class TESObjectCELL
 {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk30;
     uint64_t unk38;
     uint8_t flags;
@@ -197,26 +197,26 @@ class Sky
 {
 public:
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t spRoot_m_pObject;
+    uint64_t spMoonsRoot_m_pObject;
+    uint64_t spAuroraRoot_m_pObject;
+    uint64_t hAurora3d_pEntry;
+    uint64_t pExtLightingOverride;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
+    uint64_t pCurrentClimate;
+    uint64_t pCurrentWeather;
+    uint64_t pLastWeather;
+    uint64_t pDefaultWeather;
+    uint64_t pOverrideWeather;
+    uint64_t pCurrentRegion;
+    uint64_t pAtmosphere;
+    uint64_t pStars;
+    uint64_t pSun;
+    uint64_t pClouds;
+    uint64_t pMasser;
+    uint64_t pSecunda;
+    uint64_t pPrecip;
     uint64_t unka8;
     uint64_t unkb0;
     uint64_t unkb8;
@@ -285,7 +285,7 @@ public:
     uint64_t unk2b0;
     uint64_t unk2b8;
     uint64_t unk2c0;
-    uint64_t unk2c8;
+    uint64_t pPrevImageSpace;
     uint64_t unk2d0;
     uint64_t unk2d8;
     uint64_t unk2e0;
@@ -304,9 +304,9 @@ public:
     uint64_t unk348;
     uint64_t unk350;
     uint64_t unk358;
-    uint32_t unk360;
-    uint32_t unk364;
-    uint32_t unk368;
+    uint32_t fCurrentWeatherPct;
+    uint32_t fLastWindDirection;
+    uint32_t fLastWindDirectionRange;
     uint32_t eMode;
 
     void Preload(TESObjectCELL* apCell, const NiPoint3& arLoc);
@@ -317,23 +317,23 @@ class TES
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pGridDistantA;
+    uint64_t pGridCellA;
+    uint64_t pObjRoot;
+    uint64_t pLODLandRoot;
+    uint64_t pObjLODWaterRoot;
+    uint64_t pObjLight;
+    uint64_t pObjFog;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pInteriorCell;
+    uint64_t pInteriorBuffer;
+    uint64_t pExteriorBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
+    uint64_t pfnTACCallbackFunc;
+    uint64_t pTACCallbackData;
+    uint64_t pTACRegionFilter;
     Sky* pSky;
 
     void LoadCell(TESObjectCELL* apCell);
@@ -341,7 +341,7 @@ public:
 
 struct CELL_LOAD_DATA
 {
-    uint64_t unk00;
+    uint64_t pWorld;
     TESObjectCELL* pCell;
     int32_t iX;
     int32_t iY;
@@ -1178,22 +1178,22 @@ public:
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
+    unsigned int iFormFlags;
+    unsigned int iFormID;
     unsigned int unk18;
     unsigned int unk1c;
     unsigned int unk20;
     unsigned int unk24;
     unsigned int unk28;
     unsigned int unk2c;
-    unsigned int unk30;
-    unsigned int unk34;
-    unsigned int unk38;
-    unsigned int unk3c;
+    unsigned int GrassCreateLock_OwningThread;
+    unsigned int GrassCreateLock_uiLockCount;
+    unsigned int GrassTaskLock_OwningThread;
+    unsigned int GrassTaskLock_uiLockCount;
     CellFlags40 flags;          // 0x40
     unsigned char unk42;
     unsigned char unk43;
-    unsigned char unk44;
+    unsigned char cCellState;
     unsigned char uc45;         // 0x45
 
     bool LoadAllTempData();
@@ -1305,7 +1305,7 @@ public:
     NiNode* Get3D() const;
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t flags;
 };
 
@@ -3275,7 +3275,7 @@ extern "C" void* MemoryManager_Instance_cbuffer;
 struct CellLoaderTask {
     void* vtable;
     uint64_t unk08[12];
-    void* unk68;
+    void* spAuxLoadTask_m_pObject;
 };
 
 struct RefCounted {
@@ -3287,7 +3287,7 @@ struct RefCounted {
 extern "C" CellLoaderTask* CellLoaderTask_scalar_deleting_dtor(CellLoaderTask* self, int flags)
 {
     self->vtable = &CellLoaderTask_vftable;
-    RefCounted* ref = static_cast<RefCounted*>(self->unk68);
+    RefCounted* ref = static_cast<RefCounted*>(self->spAuxLoadTask_m_pObject);
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
             typedef void (*ReleaseFn)(void*, int);

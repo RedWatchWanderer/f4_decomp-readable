@@ -3239,7 +3239,7 @@ SubgraphIdentifier SubgraphIdentifier_ctor_BSSubGraphDataTypes();
 struct SubGraphIdleRootData
 {
     SubgraphIdentifier Identifier;   // 0x00
-    void*              unk08;
+    void*              IdleRootName_pData;
     unsigned char      ucRefCount;      // 0x10 (name reasoned)
     unsigned char      ucActiveCount;   // 0x11 (name reasoned)
 };
@@ -3353,7 +3353,7 @@ namespace ns_AIProcess_RemoveSubGraphIdleManagerRoot {
 struct SubGraphIdleRootData
 {
     SubgraphIdentifier Identifier;   // 0x00
-    void*              unk08;
+    void*              IdleRootName_pData;
     unsigned char      ucRefCount;   // 0x10 (name reasoned)
     bool               bKeep;        // 0x11 (name reasoned)
 };
@@ -4651,7 +4651,7 @@ struct AIProcess
     void ClearRunOncePackage(void*);
 
     uint8_t unknown000[0x8];
-    Entry* unknown008;
+    Entry* pMiddleHigh;
 };
 
 struct Entry
@@ -4672,7 +4672,7 @@ void AIProcess::ClearRunOncePackage(void* actor)
     Entry* entry;
     int64_t value;
 
-    entry = this->unknown008;
+    entry = this->pMiddleHigh;
     if (entry != 0)
     {
         value = entry->unknown068;
@@ -8610,16 +8610,16 @@ struct StateFlags {
 
 class ActorState {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V0a(); virtual void V0b();
-    virtual void V0c(); virtual void V0d(); virtual void V0e(); virtual void V0f();
-    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13();
-    virtual void V14(); virtual void V15(); virtual void V16(); virtual void V17();
-    virtual void V18(); virtual void V19(); virtual void V1a(); virtual void V1b();
-    virtual void V1c(); virtual void V1d(); virtual void V1e(); virtual void V1f();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
-    virtual int V24();
+    virtual void V00(); virtual void DoGetNumericID(); virtual void DoGetPathingLocation(); virtual void DoGetLocation();
+    virtual void DoGetEulerAngles(); virtual void DoGetMovementSpeed(); virtual void DoGetAnimationSpeed(); virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed(); virtual void DoGetMovementRotation(); virtual void DoGetCurrentMaxSpeeds(); virtual void DoGetMovementRadius();
+    virtual void DoGetMovementWidth(); virtual void DoGetMovementLength(); virtual void DoGetMovementHeight(); virtual void DoGetMovementPitch();
+    virtual void DoGetLookingHeight(); virtual void DoGetPathingRadius(); virtual void DoMakeDefaultMovementParameters(); virtual void DoGetDefaultMovementParameters();
+    virtual void DoGetFlightAngleGain(); virtual void DoGetCharacterState(); virtual void DoGetUseVelocityObstacles(); virtual void DoGetCollisionFilter();
+    virtual void DoCanRotate(); virtual void DoUpdatePathingRequest(); virtual void DoGetFaceTargetSource(); virtual void DoGetFaceTargetAllowRoll();
+    virtual void DoShouldDecelerateToStop(); virtual void DoGetMaxAngles(); virtual void DoGetLookingLocation(); virtual void DoGetSprinting();
+    virtual void DoIsHovering(); virtual void SetWeaponMagicDrawn(); virtual void SetWeaponState(); virtual void DoSetSitSleepState();
+    virtual int DoGetSitSleepState();
     StateFlags flags;                       // +0x08
 };
 
@@ -8744,7 +8744,7 @@ void MoveController::AIProcess_ClearCurrentDataforProcess(Actor* actor)
             actor->ClearLookAtTarget();
             ActorState* state = &actor->state;
             state->flags.Clear(0x40000000);
-            if (state->V24() == 0) {
+            if (state->DoGetSitSleepState() == 0) {
                 const int& value = data ? data->unk3A4 : BSUntypedPointerHandle_21_5_hNull;
                 if (value != 0)
                     AIProcess_ClearFurniture(actor, 9);
@@ -10447,134 +10447,134 @@ class Actor
 {
 public:
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk_05();
     virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
-    virtual void Unk_16();
-    virtual void Unk_17();
-    virtual void Unk_18();
-    virtual void Unk_19();
-    virtual void Unk_1A();
-    virtual void Unk_1B();
-    virtual void Unk_1C();
-    virtual void Unk_1D();
-    virtual void Unk_1E();
-    virtual void Unk_1F();
-    virtual void Unk_20();
-    virtual void Unk_21();
-    virtual void Unk_22();
-    virtual void Unk_23();
-    virtual void Unk_24();
-    virtual void Unk_25();
-    virtual void Unk_26();
-    virtual void Unk_27();
-    virtual void Unk_28();
-    virtual void Unk_29();
-    virtual void Unk_2A();
-    virtual void Unk_2B();
-    virtual void Unk_2C();
-    virtual void Unk_2D();
-    virtual void Unk_2E();
-    virtual void Unk_2F();
-    virtual void Unk_30();
-    virtual void Unk_31();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Unk_32();
     virtual void Unk_33();
-    virtual void Unk_34();
-    virtual void Unk_35();
-    virtual void Unk_36();
-    virtual void Unk_37();
-    virtual void Unk_38();
-    virtual void Unk_39();
-    virtual void Unk_3A();
-    virtual void Unk_3B();
-    virtual void Unk_3C();
-    virtual void Unk_3D();
-    virtual void Unk_3E();
-    virtual void Unk_3F();
-    virtual void Unk_40();
-    virtual void Unk_41();
-    virtual void Unk_42();
-    virtual void Unk_43();
-    virtual void Unk_44();
-    virtual void Unk_45();
-    virtual void Unk_46();
-    virtual void Unk_47();
-    virtual void Unk_48();
-    virtual void Unk_49();
-    virtual void Unk_4A();
-    virtual void Unk_4B();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void Unk_4C();
     virtual void Unk_4D();
-    virtual void Unk_4E();
-    virtual void Unk_4F();
-    virtual void Unk_50();
-    virtual void Unk_51();
-    virtual void Unk_52();
-    virtual void Unk_53();
-    virtual void Unk_54();
-    virtual void Unk_55();
-    virtual void Unk_56();
-    virtual void Unk_57();
-    virtual void Unk_58();
-    virtual void Unk_59();
-    virtual void Unk_5A();
-    virtual void Unk_5B();
-    virtual void Unk_5C();
-    virtual void Unk_5D();
-    virtual void Unk_5E();
-    virtual void Unk_5F();
-    virtual void Unk_60();
-    virtual void Unk_61();
-    virtual void Unk_62();
-    virtual void Unk_63();
-    virtual void Unk_64();
-    virtual void Unk_65();
-    virtual void Unk_66();
-    virtual void Unk_67();
-    virtual void Unk_68();
-    virtual void Unk_69();
-    virtual void Unk_6A();
-    virtual void Unk_6B();
-    virtual void Unk_6C();
-    virtual void Unk_6D();
-    virtual void Unk_6E();
-    virtual void Unk_6F();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene();
+    virtual void SetCurrentScene();
+    virtual void UpdateInDialogue();
+    virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch();
+    virtual void StopCurrentDialogue();
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause();
+    virtual void GetActorCause();
+    virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle();
+    virtual void GetStartingLocation();
+    virtual void SetStartingPosition();
+    virtual void UpdateRefLight();
+    virtual void RemoveItem();
+    virtual void AddWornOutfitImpl();
+    virtual void AddWornItem();
     virtual void Unk_70();
     virtual void Unk_71();
-    virtual void Unk_72();
-    virtual void Unk_73();
-    virtual void Unk_74();
-    virtual void Unk_75();
-    virtual void Unk_76();
-    virtual void Unk_77();
-    virtual void Unk_78();
-    virtual void Unk_79();
-    virtual void Unk_7A();
-    virtual void Unk_7B();
-    virtual void Unk_7C();
-    virtual void Unk_7D();
-    virtual void Unk_7E();
-    virtual void Unk_7F();
-    virtual void Unk_80();
+    virtual void SetEquipStateLocked();
+    virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot();
+    virtual void RemoveAllObjectsWorn();
+    virtual void PostRemoveWornObject();
+    virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight();
+    virtual void AddObjecttoContainer();
+    virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster();
+    virtual void GetMagicTarget();
+    virtual void IsChild();
+    virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase();
     virtual BSFaceGenNiNode* GetFaceNodeSkinned();
 };
 
@@ -10786,7 +10786,7 @@ class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject();
 
     void addReference()
@@ -12936,13 +12936,13 @@ public:
     uint32_t flags;         // +0x300
     uint32_t wantState;     // +0x304
     char pad308[0x324 - 0x308];
-    float f324;
-    float f328;
-    float f32c;
-    float f330;
-    float f334;
-    float f338;
-    float f33c;
+    float fJumpHeight;
+    float fFallStartHeight;
+    float fFallTime;
+    float fGravity;
+    float fPitchAngle;
+    float fRollAngle;
+    float fPitchMult;
 };
 
 class MiddleHighProcessData {
@@ -13065,20 +13065,20 @@ void AIProcess::LoadCharController(BGSLoadFormBuffer* apLoadGameBuffer)
             float ftemp;
             apLoadGameBuffer->LoadDataEndian(&ftemp, 4, 4);
             if (pActor) {
-                pController->f324 = ftemp;
+                pController->fJumpHeight = ftemp;
                 apLoadGameBuffer->LoadDataEndian(&ftemp, 4, 4);
-                pController->f328 = ftemp;
+                pController->fFallStartHeight = ftemp;
             } else {
-                pController->f330 = ftemp;
+                pController->fGravity = ftemp;
             }
             apLoadGameBuffer->LoadDataEndian(&ftemp, 4, 4);
-            pController->f32c = ftemp;
+            pController->fFallTime = ftemp;
             apLoadGameBuffer->LoadDataEndian(&ftemp, 4, 4);
-            pController->f334 = ftemp;
+            pController->fPitchAngle = ftemp;
             apLoadGameBuffer->LoadDataEndian(&ftemp, 4, 4);
-            pController->f33c = ftemp;
+            pController->fPitchMult = ftemp;
             apLoadGameBuffer->LoadDataEndian(&ftemp, 4, 4);
-            pController->f338 = ftemp;
+            pController->fRollAngle = ftemp;
 
             bool btemp;
             apLoadGameBuffer->LoadDataEndian(&btemp, 1, 1);
@@ -13455,9 +13455,9 @@ struct ManagerPtr {
 class IAnimationGraphManagerHolder {
 public:
     virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
     virtual bool GetAnimationGraphManagerImpl(ManagerPtr &arManager) const;
     bool GetAnimationGraphManager(ManagerPtr &arManager) const throw() {
         bool bResult = GetAnimationGraphManagerImpl(arManager);
@@ -16618,8 +16618,8 @@ public:
     void LoadGame(BGSLoadFormBuffer* buffer);
     unsigned int formID;    // +0x00 in params (item +0x10)
     unsigned int count;     // +0x04
-    unsigned __int64 unk08; // +0x08
-    unsigned __int64 unk10; // +0x10
+    unsigned __int64 pEquipSlot; // +0x08
+    unsigned __int64 pSlotBeingReplaced; // +0x10
     unsigned int unk18;     // +0x18
     unsigned short unk1c;   // +0x1c
     char pad1e[2];
@@ -16669,8 +16669,8 @@ void MiddleHighUtil::LoadQueuedItems(QueuedItem*& arpItem, unsigned int auiCount
                 p->pObject = 0;
                 p->EquipParams.formID = 0xffffffff;
                 p->EquipParams.count = 1;
-                p->EquipParams.unk08 = 0;
-                p->EquipParams.unk10 = 0;
+                p->EquipParams.pEquipSlot = 0;
+                p->EquipParams.pSlotBeingReplaced = 0;
                 p->EquipParams.unk18 = 0x10000;
                 p->EquipParams.unk1c = 0;
                 p->spQueuedFiles = 0;
@@ -19570,7 +19570,7 @@ public:
     bool GetFlag(uint32_t auiBit) const { return ((uiFlags >> auiBit) & 1) != 0; }
 
     void* vtable;
-    void* unk08;
+    void* SourceFiles_pArray;
     void* unk10;
     void* unk18;
     Unknown_SlotArray ParentSlotA;
@@ -21166,8 +21166,8 @@ struct NiNode;
 
 struct NiAVObject {
     virtual void Unk_00() = 0;
-    virtual void Unk_08() = 0;
-    virtual const void* Unk_10() = 0;
+    virtual void DeleteThis() = 0;
+    virtual const void* GetRTTI() = 0;
     virtual const NiNode* IsNode_Const() const = 0;
     virtual NiNode* IsNode() = 0;
 };

@@ -276,23 +276,23 @@ public:
     virtual void unknown158();
     virtual void unknown160();
     virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1A0();
-    virtual void unknown1A8();
+    virtual void IsBoolValueSupported();
+    virtual void IsFloatValueSupported();
+    virtual void IsQuaternionValueSupported();
+    virtual void IsPoint3ValueSupported();
+    virtual void IsColorAValueSupported();
+    virtual void IsTransformValueSupported();
+    virtual void Collapse();
+    virtual void GuaranteeTimeRange();
     virtual NiInterpolator* GetSequenceInterpolator(float start, float end);
-    virtual void unknown1B8();
-    virtual void unknown1C0();
+    virtual void ResolveDependencies();
+    virtual void SetUpDependencies();
 };
 
 NiInterpolator* NiInterpolator::GetSequenceInterpolator(float start, float end)
 {
     NiInterpolator* clone = static_cast<NiInterpolator*>(Clone());
-    clone->unknown1C0();
+    clone->SetUpDependencies();
     return clone;
 }
 }   // namespace ns_NiInterpolator_GetSequenceInterpolator

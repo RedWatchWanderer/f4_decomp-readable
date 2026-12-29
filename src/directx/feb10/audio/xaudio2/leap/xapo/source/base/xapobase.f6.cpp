@@ -43,20 +43,20 @@ namespace ns_CXAPOParametersBase_SetParameters {
 class CXAPOBase
 {
 public:
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08();
-	virtual void Unk09();
-	virtual void Unk0A();
-	virtual void Unk0B();
-	virtual void Unk0C();
-	virtual void Unk0D();
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
+	virtual void GetRegistrationProperties();
+	virtual void IsInputFormatSupported();
+	virtual void IsOutputFormatSupported();
+	virtual void Initialize();
+	virtual void Reset();
+	virtual void LockForProcess();
+	virtual void UnlockForProcess();
+	virtual void Process();
+	virtual void CalcInputFrames();
+	virtual void CalcOutputFrames();
+	virtual void ValidateFormatDefault();
 	virtual void Unk0E();
 	virtual void OnSetParameters(const void* pParameters, unsigned int ParameterByteSize);  // 78
 	uint8_t unk08[0x28];

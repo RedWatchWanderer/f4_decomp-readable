@@ -76,7 +76,7 @@ public:
 
     void**                      vtable; // 0x00
     CustomActorPackageData_Data data;   // 0x08
-    void*                       unk20;  // 0x20
+    void*                       pProcedureExecState;  // 0x20
 };
 
 // Constructor: copies the package's data when there is some.
@@ -84,7 +84,7 @@ CustomActorPackageData* CustomActorPackageData::CustomActorPackageData_ctor(Cust
 {
     vtable = CustomActorPackageData_vftable;
     data.BGSPackageDataList_ctor();
-    unk20 = NULL;
+    pProcedureExecState = NULL;
     if (package)
     {
         CustomActorPackageData_Source* source = TESPackage_GetCustomPackageData(package);

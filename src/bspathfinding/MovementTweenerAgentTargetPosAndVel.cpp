@@ -706,7 +706,7 @@ static inline NiPoint3A operator-(NiPoint3A a, const NiPoint3A& b)
 class IMovementControllerRegisterInterface {
 public:
     virtual ~IMovementControllerRegisterInterface() {}
-    virtual void* vf1() = 0;
+    virtual void* RegisterInterface() = 0;
     virtual void* vf2() = 0;
     virtual void* GetController(const char* a) = 0;   // +0x18
 };

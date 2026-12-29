@@ -3436,7 +3436,7 @@ public:
     virtual ~BSExtraData();
 
     BSExtraData* pNext;  // +0x08
-    uint16_t unk10;
+    uint16_t usFlags;
     uint8_t type;        // +0x12
 };
 
@@ -3650,7 +3650,7 @@ public:
     virtual ~BSExtraData();
 
     BSExtraData* next;
-    uint16_t unk10;
+    uint16_t usFlags;
     uint8_t type;
 };
 
@@ -3823,7 +3823,7 @@ public:
     virtual ~BSExtraData();
 
     BSExtraData* next;  // 08
-    uint16_t unk10;
+    uint16_t usFlags;
     uint8_t type;       // 12
 };
 
@@ -5701,11 +5701,11 @@ class PortalLinkedRefData;
 
 struct BSExtraData
 {
-    BSExtraData(unsigned char aType) : unk08(0), unk10(0), type(aType) {}
+    BSExtraData(unsigned char aType) : pNext(0), usFlags(0), type(aType) {}
     virtual ~BSExtraData();
 
-    void* unk08;
-    uint16_t unk10;
+    void* pNext;
+    uint16_t usFlags;
     unsigned char type;
     uint8_t unk13;
     uint32_t unk14;
@@ -6804,7 +6804,7 @@ public:
     virtual ~BSExtraData();
 
     BSExtraData* pNext;
-    uint16_t unk10;
+    uint16_t usFlags;
     uint8_t type;
 };
 
@@ -7102,7 +7102,7 @@ public:
     ExtraFactionChanges();
 
     bool        bRemoveCrimeFaction;   // 0x18: the reference has no crime faction, whatever its base form says
-    void*       unk20;                 // 0x20
+    void*       FactionChangesA_pBuffer;                 // 0x20
     void*       unk28;                 // 0x28
     void*       unk30;                 // 0x30
     TESFaction* pCrimeFaction;         // 0x38
@@ -9397,15 +9397,15 @@ class RoomRefData {
 public:
     RoomRefList portalList;
     RoomRefList roomList;
-    uint8_t unk20;
+    uint8_t cMaster;
     uint8_t pad21[7];
-    void* unk28;
-    void* unk30;
+    void* pLightingTemplate;
+    void* pImageSpace;
 
     RoomRefData()
-        : unk20(0)
-        , unk28(nullptr)
-        , unk30(nullptr) {}
+        : cMaster(0)
+        , pLightingTemplate(nullptr)
+        , pImageSpace(nullptr) {}
 
     static void* operator new(size_t sz) {
         return MemoryManager::GetSingleton()->Allocate(sz, 0, false);
@@ -9520,7 +9520,7 @@ namespace ns_BSTArray_AppendTo_SubGraphData {
 struct SubGraphData {
     SubGraphData(const SubGraphData& arSource);
 
-    uint64_t unk00;
+    uint64_t Identifier_ulIdentifier;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -9531,7 +9531,7 @@ struct SubGraphData {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t GraphName_pData;
     uint64_t unk60;
     uint64_t unk68;
 };
@@ -10605,11 +10605,11 @@ namespace ns_ExtraObjectSavedUnrecoverableSubgraphs_ctor {
 
 class BSExtraData {
 public:
-    BSExtraData(uint8_t type) : next(0), unk10(0), type(type) {}
+    BSExtraData(uint8_t type) : next(0), usFlags(0), type(type) {}
     virtual ~BSExtraData();
 
     BSExtraData* next;
-    uint16_t unk10;
+    uint16_t usFlags;
     uint8_t type;
 };
 

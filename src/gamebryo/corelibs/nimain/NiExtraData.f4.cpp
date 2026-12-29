@@ -325,9 +325,9 @@ class NiBinaryStream
 public:
     virtual ~NiBinaryStream();
     virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual unsigned __int64 Read(void* apBuffer, unsigned __int64 auiBytes);
     virtual unsigned __int64 Write(const void* apBuffer, unsigned __int64 auiBytes) throw();   // slot 6
 
@@ -353,10 +353,10 @@ public:
     virtual void Unknown20();
     virtual void Unknown28();
     virtual void Unknown30();
-    virtual void Unknown38();
-    virtual void Unknown40();
-    virtual void Unknown48();
-    virtual void Unknown50();
+    virtual void RegisterFixedString();
+    virtual void RegisterSaveObject();
+    virtual void ChangeObject();
+    virtual void GetLinkIDFromObject();
     virtual void SaveLinkID(const NiObject* apObject) throw();   // slot 11 (+0x58)
 
     char cStreamData[0x3a0 - 0x8];

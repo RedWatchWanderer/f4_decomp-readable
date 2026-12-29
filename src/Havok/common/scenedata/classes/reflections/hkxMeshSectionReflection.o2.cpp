@@ -41,9 +41,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -102,7 +102,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkxIndexBuffer_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -134,9 +134,9 @@ struct hkRefPtr {
 
 struct hkMemoryAllocator {
     virtual void f00() = 0;
-    virtual void f08() = 0;
-    virtual void f10() = 0;
-    virtual void f18() = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual void bufAlloc() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
 
@@ -168,7 +168,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkxVertexAnimation_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -200,9 +200,9 @@ struct hkRefPtr {
 
 struct hkMemoryAllocator {
     virtual void f00() = 0;
-    virtual void f08() = 0;
-    virtual void f10() = 0;
-    virtual void f18() = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual void bufAlloc() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
 
@@ -287,7 +287,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkxIndexBuffer_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -340,7 +340,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkxVertexAnimation_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;

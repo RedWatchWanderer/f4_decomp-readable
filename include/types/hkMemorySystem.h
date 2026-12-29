@@ -1,0 +1,38 @@
+// hkMemorySystem: class
+// src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
+#pragma once
+#include "f4_common.h"
+
+class hkDebugMemorySystem;
+class hkMemoryAllocator;
+class hkMemoryRouter;
+class hkMemorySnapshot;
+class hkOstream;
+struct hkResult;
+
+class hkMemorySystem
+{
+public:
+    virtual ~hkMemorySystem();
+    virtual void mainInit();
+    virtual void mainQuit();
+    virtual void threadInit();
+    virtual void threadQuit();
+    virtual hkResult setHeapSoftLimit(int);
+    virtual int getHeapSoftLimit() const;
+    virtual bool solverCanAllocSingleBlock(int);
+    virtual bool heapCanAllocTotal(int);
+    virtual void printStatistics(hkOstream &) const;
+    virtual void getMemoryStatistics();
+    virtual hkMemoryAllocator *getUncachedLockedHeapAllocator();
+    virtual void garbageCollectThread(hkMemoryRouter &);
+    virtual void garbageCollectShared();
+    virtual void garbageCollect();
+    virtual void advanceFrame();
+    virtual hkDebugMemorySystem *getDebugInterface();
+    virtual hkResult getMemorySnapshot(hkMemorySnapshot &) const;
+    virtual hkResult getAllocationCallStack(const void *, unsigned __int64 *, int &, unsigned __int64 &);
+    virtual void setHeapScrubValues(unsigned int, unsigned int);
+    virtual unsigned int isOk() const;
+    static hkMemorySystem &getInstance();
+};   // 0x8

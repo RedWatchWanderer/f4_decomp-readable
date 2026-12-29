@@ -420,8 +420,8 @@ extern const float real_3727c5ac;
 class hkpConstraintData
 {
 public:
-    virtual void Slot00(); virtual void Slot01(); virtual void Slot02();
-    virtual void Slot03(); virtual void Slot04(); virtual void Slot05();
+    virtual void Slot00(); virtual void Slot01(); virtual void getClassType();
+    virtual void deleteThisReferencedObject(); virtual void getType(); virtual void getConstraintInfo();
     virtual hkBool isValid() const;
     char pad08[0x20 - 8];
 };

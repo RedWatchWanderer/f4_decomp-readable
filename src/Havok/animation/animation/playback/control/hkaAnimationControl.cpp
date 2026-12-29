@@ -70,15 +70,15 @@ struct AnimationTarget {
 
 struct hkaDefaultAnimationControl {
     uint8_t unknown000[0x10];
-    float unknown010;
+    float m_localTime;
     uint8_t unknown014[0x24];
-    AnimationTarget* unknown038;
+    AnimationTarget* m_binding_m_pntr;
 };
 
 void hkaAnimationControl_samplePartialTracks(const hkaDefaultAnimationControl* object, unsigned int trackCount, hkQsTransformf* transforms, unsigned int count, float* weights)
 {
-    TrackDispatcher* dispatcher = object->unknown038->unknown018;
-    dispatcher->unknown028(object->unknown010, trackCount, transforms, count, weights);
+    TrackDispatcher* dispatcher = object->m_binding_m_pntr->unknown018;
+    dispatcher->unknown028(object->m_localTime, trackCount, transforms, count, weights);
 }
 }   // namespace ns_hkaAnimationControl_samplePartialTracks
 

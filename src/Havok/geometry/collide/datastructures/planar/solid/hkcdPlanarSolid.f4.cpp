@@ -398,7 +398,7 @@ public:
     uint64_t unk08;
     uint64_t unk10;
     NodeStorage* m_nodes;  // src: Havok
-    uint64_t unk20;
+    uint64_t m_planes_m_pntr;
     NodeId m_rootNodeId;   // src: Havok
 };
 

@@ -28,9 +28,9 @@ public:
 
     uint64_t unk010;
     uint64_t unk018;
-    uint64_t unk020;
+    uint64_t m_characterControllerSetup_m_rigidBodySetup_m_shapeSetup_m_fileName_m_stringAndFlag;
     uint64_t unk028;
-    uint64_t unk030;
+    uint64_t m_characterControllerSetup_m_controllerCinfo_m_pntr;
     uint64_t unk038;
     uint64_t unk040;
     uint64_t unk048;
@@ -38,14 +38,14 @@ public:
     uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
-    uint64_t unk070;
+    uint64_t m_characterPropertyInfos_m_data;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t m_numBonesPerLod_m_data;
     uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0A0;
-    uint64_t unk0A8;
+    uint64_t m_characterPropertyValues_m_pntr;
+    uint64_t m_footIkDriverInfo_m_pntr;
+    uint64_t m_handIkDriverInfo_m_pntr;
+    uint64_t m_aiControlDriverInfo_m_pntr;
     hkRefPtr<hkbCharacterStringData> m_stringData;
 };
 
@@ -74,9 +74,9 @@ public:
 
     uint64_t unk010;
     uint64_t unk018;
-    uint64_t unk020;
+    uint64_t m_characterControllerSetup_m_rigidBodySetup_m_shapeSetup_m_fileName_m_stringAndFlag;
     uint64_t unk028;
-    uint64_t unk030;
+    uint64_t m_characterControllerSetup_m_controllerCinfo_m_pntr;
     uint64_t unk038;
     uint64_t unk040;
     uint64_t unk048;
@@ -84,15 +84,15 @@ public:
     uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
-    uint64_t unk070;
+    uint64_t m_characterPropertyInfos_m_data;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t m_numBonesPerLod_m_data;
     uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0A0;
-    uint64_t unk0A8;
-    uint64_t unk0B0;
+    uint64_t m_characterPropertyValues_m_pntr;
+    uint64_t m_footIkDriverInfo_m_pntr;
+    uint64_t m_handIkDriverInfo_m_pntr;
+    uint64_t m_aiControlDriverInfo_m_pntr;
+    uint64_t m_stringData_m_pntr;
     hkRefPtr<hkbMirroredSkeletonInfo> m_mirroredSkeletonInfo;
 };
 
@@ -273,7 +273,7 @@ namespace ns_hkArray_hkMatrix4f_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -630,7 +630,7 @@ namespace ns_hkArrayBase_hkMatrix4f_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -838,8 +838,8 @@ __forceinline T* hkArray<T, Allocator>::expandBy(int n)
 class hkbVariableInfo
 {
 public:
-    short unk00;
-    short unk02;
+    short m_role_m_role_m_storage;
+    short m_role_m_flags_m_storage;
     short unk04;
 };
 
@@ -862,7 +862,7 @@ namespace ns_hkArray_hkMatrix4f_hkContainerHeapAllocator_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

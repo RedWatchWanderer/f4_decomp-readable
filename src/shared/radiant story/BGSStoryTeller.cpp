@@ -128,7 +128,7 @@ struct S8980Singleton {
 // src: RTTI .?AVBGSStoryTeller@@
 class BGSStoryTeller : public BSTEventSink<TESQuestStageItemDoneEvent>, public S8980Singleton<BGSStoryTeller> {
 public:
-    __forceinline BGSStoryTeller() : unkD0(false)
+    __forceinline BGSStoryTeller() : bStartUpQuestsInitted(false)
     {
         TESObjectREFR_Events_RegisterForQuestStageItemDone(this);
     }
@@ -152,7 +152,7 @@ public:
     S8980Array array88;        // 88
     S8980Array arrayA0;        // A0
     S8980Array arrayB8;        // B8
-    bool unkD0;                // D0
+    bool bStartUpQuestsInitted;                // D0
     S8980Map map;              // D8
 };
 
@@ -1085,7 +1085,7 @@ public:
     void ClearAliases();
 
     uint64_t unk00[0x1e];
-    uint32_t unkF0;
+    uint32_t data_fQuestDelayTime;
     uint16_t usFlags;
 
     bool IsRunning() const { return (usFlags & 1) != 0; }

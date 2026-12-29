@@ -48,7 +48,7 @@ struct NiFrustumPlanesExtra {
 struct NiFrustumPlanes {
     NiPlane cullingPlanes[6];
     uint32_t activePlanes;
-    uint32_t field_64;
+    uint32_t m_uiBasePlaneStates;
     NiFrustumPlanesExtra field_68;
 };
 

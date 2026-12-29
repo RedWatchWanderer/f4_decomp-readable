@@ -261,24 +261,24 @@ public:
 class NiAVObject : public NiObjectNET
 {
 public:
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1A0();
-    virtual void unknown1A8();
-    virtual void unknown1B0();
-    virtual void unknown1B8();
-    virtual void unknown1C0();
-    virtual void unknown1C8();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
 
     void NiAVObject_LinkObject(NiStream& stream);   // NiAVObject::LinkObject (src: CommonLibF4 NiObject.h, slot 1C)
 
@@ -289,8 +289,8 @@ public:
 class NiNode : public NiAVObject
 {
 public:
-    virtual void unknown1D0();
-    virtual void unknown1D8();
+    virtual void AttachChild();
+    virtual void InsertChildAt();
     virtual void unknown1E0();
     virtual void unknown1E8();
     virtual void unknown1F0();
@@ -1026,7 +1026,7 @@ struct NiNode;
 
 struct NiAVObject {
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
     long m_uiRefCount;
     uint8_t pad[0x114];
 
@@ -1036,7 +1036,7 @@ struct NiAVObject {
     inline void DecRefCount() {
         long n = _InterlockedDecrement(&m_uiRefCount);
         if (n == 0) {
-            Unk_01();
+            DeleteThis();
         }
     }
 };
@@ -1082,7 +1082,7 @@ static inline void DecRef(NiAVObject* p)
     if (p != 0) {
         long n = _InterlockedDecrement(&p->m_uiRefCount);
         if (n == 0) {
-            p->Unk_01();
+            p->DeleteThis();
         }
     }
 }
@@ -1582,47 +1582,47 @@ struct NiUpdateData {
 
 struct NiTimeController {
     virtual void unk00() = 0;
-    virtual void unk01() = 0;
-    virtual void unk02() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void GetRTTI() = 0;
     virtual void unk03() = 0;
     virtual void unk04() = 0;
-    virtual void unk05() = 0;
-    virtual void unk06() = 0;
-    virtual void unk07() = 0;
-    virtual void unk08() = 0;
-    virtual void unk09() = 0;
-    virtual void unk0A() = 0;
-    virtual void unk0B() = 0;
-    virtual void unk0C() = 0;
-    virtual void unk0D() = 0;
-    virtual void unk0E() = 0;
-    virtual void unk0F() = 0;
-    virtual void unk10() = 0;
-    virtual void unk11() = 0;
-    virtual void unk12() = 0;
-    virtual void unk13() = 0;
-    virtual void unk14() = 0;
-    virtual void unk15() = 0;
-    virtual void unk16() = 0;
-    virtual void unk17() = 0;
-    virtual void unk18() = 0;
-    virtual void unk19() = 0;
-    virtual void unk1A() = 0;
-    virtual void unk1B() = 0;
-    virtual void unk1C() = 0;
-    virtual void unk1D() = 0;
-    virtual void unk1E() = 0;
-    virtual void unk1F() = 0;
-    virtual void unk20() = 0;
-    virtual void unk21() = 0;
-    virtual void unk22() = 0;
-    virtual void unk23() = 0;
-    virtual void unk24() = 0;
-    virtual void unk25() = 0;
-    virtual void unk26() = 0;
-    virtual void unk27() = 0;
-    virtual void unk28() = 0;
-    virtual void unk29() = 0;
+    virtual void IsSwitchNode() = 0;
+    virtual void IsFadeNode() = 0;
+    virtual void IsMultiBoundNode() = 0;
+    virtual void IsGeometry() = 0;
+    virtual void IsTriStrips() = 0;
+    virtual void IsTriShape() = 0;
+    virtual void IsDynamicTriShape() = 0;
+    virtual void IsSegmentedTriShape() = 0;
+    virtual void IsSubIndexTriShape() = 0;
+    virtual void IsNiGeometry() = 0;
+    virtual void IsNiTriBasedGeom() = 0;
+    virtual void IsNiTriShape() = 0;
+    virtual void IsParticlesGeom() = 0;
+    virtual void IsParticleSystem() = 0;
+    virtual void IsLinesGeom() = 0;
+    virtual void IsLight() = 0;
+    virtual void IsBhkNiCollisionObject() = 0;
+    virtual void IsBhkBlendCollisionObject() = 0;
+    virtual void IsBhkRigidBody() = 0;
+    virtual void IsBhkLimitedHingeConstraint() = 0;
+    virtual void IsbhkNPCollisionObject() = 0;
+    virtual void CreateClone() = 0;
+    virtual void LoadBinary() = 0;
+    virtual void LinkObject() = 0;
+    virtual void RegisterStreamables() = 0;
+    virtual void SaveBinary() = 0;
+    virtual void IsEqual() = 0;
+    virtual void ProcessClone() = 0;
+    virtual void PostLinkObject() = 0;
+    virtual void StreamCanSkip() = 0;
+    virtual void GetStreamableRTTI() = 0;
+    virtual void GetBlockAllocationSize() = 0;
+    virtual void GetGroup() = 0;
+    virtual void SetGroup() = 0;
+    virtual void IsNiControllerManager() = 0;
+    virtual void Start() = 0;
+    virtual void Stop() = 0;
     virtual void Update(NiUpdateData* arData) = 0;
 
     char pad_08[0x38];
@@ -1646,53 +1646,53 @@ struct NiTObjectArrayAVObject {
 
 struct NiAVObject {
     virtual void unk00() = 0;
-    virtual void unk01() = 0;
-    virtual void unk02() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void GetRTTI() = 0;
     virtual void unk03() = 0;
     virtual void unk04() = 0;
-    virtual void unk05() = 0;
-    virtual void unk06() = 0;
-    virtual void unk07() = 0;
-    virtual void unk08() = 0;
-    virtual void unk09() = 0;
-    virtual void unk0A() = 0;
-    virtual void unk0B() = 0;
-    virtual void unk0C() = 0;
-    virtual void unk0D() = 0;
-    virtual void unk0E() = 0;
-    virtual void unk0F() = 0;
-    virtual void unk10() = 0;
-    virtual void unk11() = 0;
-    virtual void unk12() = 0;
-    virtual void unk13() = 0;
-    virtual void unk14() = 0;
-    virtual void unk15() = 0;
-    virtual void unk16() = 0;
-    virtual void unk17() = 0;
-    virtual void unk18() = 0;
-    virtual void unk19() = 0;
-    virtual void unk1A() = 0;
-    virtual void unk1B() = 0;
-    virtual void unk1C() = 0;
-    virtual void unk1D() = 0;
-    virtual void unk1E() = 0;
-    virtual void unk1F() = 0;
-    virtual void unk20() = 0;
-    virtual void unk21() = 0;
-    virtual void unk22() = 0;
-    virtual void unk23() = 0;
-    virtual void unk24() = 0;
-    virtual void unk25() = 0;
-    virtual void unk26() = 0;
-    virtual void unk27() = 0;
-    virtual void unk28() = 0;
-    virtual void unk29() = 0;
-    virtual void unk2A() = 0;
-    virtual void unk2B() = 0;
-    virtual void unk2C() = 0;
-    virtual void unk2D() = 0;
-    virtual void unk2E() = 0;
-    virtual void unk2F() = 0;
+    virtual void IsSwitchNode() = 0;
+    virtual void IsFadeNode() = 0;
+    virtual void IsMultiBoundNode() = 0;
+    virtual void IsGeometry() = 0;
+    virtual void IsTriStrips() = 0;
+    virtual void IsTriShape() = 0;
+    virtual void IsDynamicTriShape() = 0;
+    virtual void IsSegmentedTriShape() = 0;
+    virtual void IsSubIndexTriShape() = 0;
+    virtual void IsNiGeometry() = 0;
+    virtual void IsNiTriBasedGeom() = 0;
+    virtual void IsNiTriShape() = 0;
+    virtual void IsParticlesGeom() = 0;
+    virtual void IsParticleSystem() = 0;
+    virtual void IsLinesGeom() = 0;
+    virtual void IsLight() = 0;
+    virtual void IsBhkNiCollisionObject() = 0;
+    virtual void IsBhkBlendCollisionObject() = 0;
+    virtual void IsBhkRigidBody() = 0;
+    virtual void IsBhkLimitedHingeConstraint() = 0;
+    virtual void IsbhkNPCollisionObject() = 0;
+    virtual void CreateClone() = 0;
+    virtual void LoadBinary() = 0;
+    virtual void LinkObject() = 0;
+    virtual void RegisterStreamables() = 0;
+    virtual void SaveBinary() = 0;
+    virtual void IsEqual() = 0;
+    virtual void ProcessClone() = 0;
+    virtual void PostLinkObject() = 0;
+    virtual void StreamCanSkip() = 0;
+    virtual void GetStreamableRTTI() = 0;
+    virtual void GetBlockAllocationSize() = 0;
+    virtual void GetGroup() = 0;
+    virtual void SetGroup() = 0;
+    virtual void IsNiControllerManager() = 0;
+    virtual void UpdateControllers() = 0;
+    virtual void PerformOp() = 0;
+    virtual void AttachProperty() = 0;
+    virtual void SetMaterialNeedsUpdate() = 0;
+    virtual void SetDefaultMaterialNeedsUpdateFlag() = 0;
+    virtual void SetAppCulled() = 0;
+    virtual void GetObjectByName() = 0;
+    virtual void SetSelectiveUpdateFlags() = 0;
     virtual void UpdateDownwardPass(NiUpdateData* arData, unsigned int uFlags) = 0;
     virtual void UpdateSelectedDownwardPass(NiUpdateData* arData, unsigned int uFlags) = 0;
     virtual void UpdateRigidDownwardPass(NiUpdateData* arData, unsigned int uFlags) = 0;

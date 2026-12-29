@@ -166,19 +166,19 @@ typedef BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>
 struct IMovementQueryPathFollowing
 {
     virtual ~IMovementQueryPathFollowing();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
-    virtual void Unknown38();
-    virtual void Unknown40();
-    virtual void Unknown48();
-    virtual void Unknown50();
-    virtual void Unknown58();
-    virtual void Unknown60();
-    virtual void Unknown68();
+    virtual void QLastGoalReached();
+    virtual void QLastPathInterrupted();
+    virtual void QCurrentPathParameter();
+    virtual void IsPathing();
+    virtual void IsMoving();
+    virtual void GetCurrentRequest();
+    virtual void GetCurrentPath();
+    virtual void GetCurrentGoalAndRadius();
+    virtual void GetDistanceToCurrentGoal();
+    virtual void HasCurrentGoalAngle();
+    virtual void CalculateAnticipatedLocation();
+    virtual void CalculateAnticipatedLocationAndDirection();
+    virtual void CalculateMaximumSpeedToFollowPath();
     virtual bool QPointAndTangentAtDistance(float afDistance, NiPoint3A& arPoint, NiPoint3A& arTangent,
                                             const float& afParameter) const;   // 70
     // Q14: the three-argument form passes a parameter of -1 by address to the virtual query
@@ -188,16 +188,16 @@ struct IMovementQueryPathFollowing
         return QPointAndTangentAtDistance(afDistance, arPoint, arTangent, fParameter);
     }
     virtual void Unknown78();
-    virtual void Unknown80();
-    virtual void Unknown88();
-    virtual void Unknown90();
-    virtual void Unknown98();
-    virtual void UnknownA0();
-    virtual void UnknownA8();
-    virtual void UnknownB0();
-    virtual void UnknownB8();
-    virtual void UnknownC0();
-    virtual void UnknownC8();
+    virtual void FindClosestPointOnPath();
+    virtual void GetDistanceToParameter();
+    virtual void GetDistanceToStoppingPoint();
+    virtual void GetStoppingPoint();
+    virtual void GetNextAction();
+    virtual void GetNumNodesRemaining();
+    virtual void GetNextNode();
+    virtual void GetLastNode();
+    virtual void GetLastNodeIndex();
+    virtual void IterateOverNextNodes();
     virtual bool QCurrentPathDirection(NiPoint3A& arDirection) const;                  // D0
 };
 
@@ -205,15 +205,15 @@ struct IMovementQueryPathFollowing
 struct IMovementState
 {
     virtual ~IMovementState();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
     virtual void DoGetEulerAngles(NiPoint3A& arAngles) const;                          // 20
-    virtual void Unknown28();
-    virtual void Unknown30();
-    virtual void Unknown38();
-    virtual void Unknown40();
-    virtual void Unknown48();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
     virtual bool DoGetCurrentMaxSpeeds(Movement::MaxSpeeds& arMaxSpeeds) const;        // 50
 
     float DenormalizeAcceleration(float afAcceleration) const;
@@ -650,19 +650,19 @@ static inline __m128 Length3(__m128 v) {
 class IMovementQueryPathFollowing {
 public:
   virtual void vf00();
-  virtual void vf08();
-  virtual void vf10();
-  virtual void vf18();
-  virtual void vf20();
-  virtual void vf28();
-  virtual void vf30();
-  virtual void vf38();
-  virtual void vf40();
-  virtual void vf48();
-  virtual void vf50();
-  virtual void vf58();
-  virtual void vf60();
-  virtual void vf68();
+  virtual void QLastGoalReached();
+  virtual void QLastPathInterrupted();
+  virtual void QCurrentPathParameter();
+  virtual void IsPathing();
+  virtual void IsMoving();
+  virtual void GetCurrentRequest();
+  virtual void GetCurrentPath();
+  virtual void GetCurrentGoalAndRadius();
+  virtual void GetDistanceToCurrentGoal();
+  virtual void HasCurrentGoalAngle();
+  virtual void CalculateAnticipatedLocation();
+  virtual void CalculateAnticipatedLocationAndDirection();
+  virtual void CalculateMaximumSpeedToFollowPath();
   virtual bool GetPathPointAtDistance(float afDistance, NiPoint3 &arPoint,
                                       NiPoint3 &arTangent,
                                       const float &afStartHeading) const;
@@ -693,8 +693,8 @@ public:
 class IMovementState {
 public:
   virtual ~IMovementState();
-  virtual void vf08();
-  virtual void vf10();
+  virtual void DoGetNumericID();
+  virtual void DoGetPathingLocation();
   virtual void DoGetLocation(NiPoint3 &) const;
   virtual void DoGetRotation(NiPoint3 &) const;
   void GetTransform(NiTransform &) const;

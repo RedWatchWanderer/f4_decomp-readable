@@ -299,7 +299,7 @@ public:
 
 class DoorTeleportData {
 public:
-    uint64_t unk00;
+    uint64_t pTransitionCell;
     unsigned destination;
 };
 

@@ -340,17 +340,17 @@ public:
     uint32_t m_uiRefCount;            // +0x8
     NiAVObject* m_pkSceneObject;      // +0x10
     uint64_t unk18;
-    uint32_t unk20;
+    uint32_t m_kLocalVelocity_z;
     NiPoint3 m_kWorldVelocity;        // +0x24
     PropagationMode m_ePropagationMode; // +0x30
-    uint32_t unk34;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint32_t m_eCollisionMode;
+    uint64_t m_pkModelABV;
+    uint64_t m_pkWorldABV;
+    uint64_t m_pkOBBRoot;
+    uint64_t m_pfnCollideCallback;
+    uint64_t m_pvCollideCallbackData;
+    uint64_t m_pkWorldVertex;
+    uint64_t m_pkWorldNormal;
     uint32_t unk70;
     unsigned short m_usTriangles;     // +0x74
 };
@@ -366,10 +366,10 @@ class NiAVObject
 public:
     uint64_t unk0;
     uint64_t unk8;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;

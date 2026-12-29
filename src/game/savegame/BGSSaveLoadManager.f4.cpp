@@ -55,7 +55,7 @@ public:
     void DeleteSaveFile(const char* name, int unk, bool unk2);
 
     uint8_t unk00[0xd8];
-    uint64_t unkD8;
+    uint64_t DisplayPlayerID;
     uint8_t unkE0[0x50];
     BGSSaveLoadFile* currentFile;
 };
@@ -67,23 +67,23 @@ public:
     static BSSaveDataSystemUtility& QInstance();
 
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
+    virtual void Initialize();
+    virtual void Destroy();
+    virtual void FillPlayerIDNameMap();
+    virtual void CreateUtilFile();
+    virtual void GetSaveDataEntries();
+    virtual void GetMostRecentSaveDataEntry();
+    virtual void FormatSaveDataName();
+    virtual void SaveData();
+    virtual void LoadData();
+    virtual void DeleteData();
+    virtual void AutoSaveData();
+    virtual void AutoLoadData();
+    virtual void QuickSaveData();
+    virtual void QuickLoadData();
+    virtual void SaveUserData();
+    virtual void LoadUserData();
+    virtual void CallPlatformSpecificUI();
     virtual void Execute();
 };
 
@@ -135,7 +135,7 @@ void BGSSaveLoadThread_ExecuteTask(BGSSaveLoadThread* self)
             closed = true;
             deleteFile = closed;
         } else if (op & 4) {
-            pSaveLoadManager->BuildSaveGameList(pSaveLoadManager->unkD8);
+            pSaveLoadManager->BuildSaveGameList(pSaveLoadManager->DisplayPlayerID);
             closed = true;
         } else if (op & 8) {
             BSSaveDataSystemUtility::QInstance().Execute();
@@ -748,17 +748,17 @@ public:
     bool GetMostRecentlyAccessedSaveDataEntry(SaveDataEntry& arEntry);
 
     virtual ~BSSaveDataSystemUtility();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
+    virtual void Initialize();
+    virtual void Destroy();
+    virtual void FillPlayerIDNameMap();
+    virtual void CreateUtilFile();
+    virtual void GetSaveDataEntries();
     virtual void FindSaveData(const char* apPattern, SaveDataEntry& arEntry, uint32_t auiFlags);
-    virtual void Slot7();
-    virtual void Slot8();
+    virtual void FormatSaveDataName();
+    virtual void SaveData();
     virtual void LoadSaveFile(BSSaveDataSystemUtilityFile* apFile);
-    virtual void Slot10();
-    virtual void Slot11();
+    virtual void DeleteData();
+    virtual void AutoSaveData();
     virtual void LoadAutoSaveFile(BSSaveDataSystemUtilityFile* apFile);
 
     uint8_t aBaseData[0x250];        // +0x008
@@ -1014,19 +1014,19 @@ public:
 
     static BSSaveDataSystemUtility& QInstance();
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void Initialize();
+    virtual void Destroy();
+    virtual void FillPlayerIDNameMap();
+    virtual void CreateUtilFile();
+    virtual void GetSaveDataEntries();
+    virtual void GetMostRecentSaveDataEntry();
+    virtual void FormatSaveDataName();
     virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
+    virtual void LoadData();
+    virtual void DeleteData();
     virtual void SaveData(class BSSaveDataSystemUtilityFile* apFile);
 
-    uint64_t unk08;
+    uint64_t pSaveDataEventCallback;
     char eState;
 };
 
@@ -1036,22 +1036,22 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
+    virtual void DoWrite();
     virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
+    virtual void GetFileSize();
+    virtual void Open();
+    virtual void OpenByFilePointer();
+    virtual void GetSize();
     virtual void Unk0C();
     virtual void Unk0D();
-    virtual void Unk0E();
+    virtual void GetLine();
     virtual void Unk0F();
     virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
+    virtual void Exist();
+    virtual void SetSize();
     virtual void* GetBuffer();
 
     uint8_t unk008[0x1a8];
@@ -1071,7 +1071,7 @@ class BSMsgDialogSystemUtility
 public:
     static BSMsgDialogSystemUtility& QInstance();
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void RunDialog();
     virtual void ShowMessage(const char* apMessage, unsigned int auiMilliseconds);
 };
 

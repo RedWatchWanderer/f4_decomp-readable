@@ -119,10 +119,10 @@ public:
 // src: reasoned, combat state time used for the quest actor grace period
 struct CombatState
 {
-    uint64_t unknown000;
+    uint64_t UnreachableTargetArray_pBuffer;
     uint64_t unknown008;
     uint64_t unknown010;
-    uint64_t unknown018;
+    uint64_t pCombatController;
     uint64_t unknown020;
     uint64_t unknown028;
     uint64_t unknown030;
@@ -146,14 +146,14 @@ public:
     uint64_t unknown000;
     uint64_t unknown008;
     uint64_t unknown010;
-    uint64_t unknown018;
+    uint64_t Map_pTerminator;
     uint64_t unknown020;
-    uint64_t unknown028;
+    uint64_t Map_pTable;
     uint64_t unknown030;
     uint64_t unknown038;
-    uint64_t unknown040;
+    uint64_t pCombatGroup;
     CombatState* state;
-    uint64_t unknown050;
+    uint64_t pCombatInventory;
     CombatBlackboard* blackboard;
 };
 
@@ -196,7 +196,7 @@ struct CombatBehaviorStackEntry
 class CombatBehaviorThread
 {
 public:
-    uint64_t unknown000;
+    uint64_t Stack_pBuffer;
     uint64_t unknown008;
     uint64_t unknown010;
     uint64_t unknown018;

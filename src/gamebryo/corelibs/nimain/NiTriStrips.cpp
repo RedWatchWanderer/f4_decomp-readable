@@ -43,31 +43,31 @@ class NiTriStrips : public NiTriShape_Base_NiTriBasedGeom_ctor
 {
 public:
     NiTriStrips() throw() {}
-    virtual void Slot1() throw();
-    virtual void Slot2() throw();
+    virtual void DeleteThis() throw();
+    virtual void GetRTTI() throw();
     virtual void Slot3() throw();
     virtual void Slot4() throw();
-    virtual void Slot5() throw();
-    virtual void Slot6() throw();
-    virtual void Slot7() throw();
-    virtual void Slot8() throw();
-    virtual void Slot9() throw();
-    virtual void Slot10() throw();
-    virtual void Slot11() throw();
-    virtual void Slot12() throw();
-    virtual void Slot13() throw();
-    virtual void Slot14() throw();
-    virtual void Slot15() throw();
-    virtual void Slot16() throw();
-    virtual void Slot17() throw();
-    virtual void Slot18() throw();
-    virtual void Slot19() throw();
-    virtual void Slot20() throw();
-    virtual void Slot21() throw();
-    virtual void Slot22() throw();
-    virtual void Slot23() throw();
-    virtual void Slot24() throw();
-    virtual void Slot25() throw();
+    virtual void IsSwitchNode() throw();
+    virtual void IsFadeNode() throw();
+    virtual void IsMultiBoundNode() throw();
+    virtual void IsGeometry() throw();
+    virtual void IsTriStrips() throw();
+    virtual void IsTriShape() throw();
+    virtual void IsDynamicTriShape() throw();
+    virtual void IsSegmentedTriShape() throw();
+    virtual void IsSubIndexTriShape() throw();
+    virtual void IsNiGeometry() throw();
+    virtual void IsNiTriBasedGeom() throw();
+    virtual void IsNiTriShape() throw();
+    virtual void IsParticlesGeom() throw();
+    virtual void IsParticleSystem() throw();
+    virtual void IsLinesGeom() throw();
+    virtual void IsLight() throw();
+    virtual void IsBhkNiCollisionObject() throw();
+    virtual void IsBhkBlendCollisionObject() throw();
+    virtual void IsBhkRigidBody() throw();
+    virtual void IsBhkLimitedHingeConstraint() throw();
+    virtual void IsbhkNPCollisionObject() throw();
 
     NiTriStrips* CreateClone(void* process);
 

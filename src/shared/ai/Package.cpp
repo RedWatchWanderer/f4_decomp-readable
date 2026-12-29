@@ -2876,6 +2876,7 @@ TESPackageData* TESPackage::GetCustomPackageData() const
 
 // @f4 0x14071a0a0
 namespace ns_TESPackage_ComputeInitialTarget {
+class TESPackage;
 // src: symbol map (BSUntypedPointerHandle<21, 5>)
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -5299,6 +5300,7 @@ bool TESPackage_GetShouldReserveTarget(const Object* object)
 
 // @f4 0x14071d690
 namespace ns_TESPackage_IsTargetAnActor {
+class TESPackage;
 // src: symbol map (BSUntypedPointerHandle<21, 5>)
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -6215,6 +6217,7 @@ const char* TESPackage::GetObjectTypeName() const
 
 // @f4 0x14071e690
 namespace ns_TESPackage_GetPackageRadiusActorToLocation {
+class TESPackage;
 class TESForm
 {
 public:

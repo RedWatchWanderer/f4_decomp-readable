@@ -373,8 +373,8 @@ public:
 class hknpExternMeshShapeGeometry : public hkReferencedObject
 {
 public:
-	virtual void vf04();
-	virtual void vf05();
+	virtual void getNumTriangles();
+	virtual void getTriangleVertices();
 	virtual hkUint16 getShapeTag(hkUint32 leafKey) const;
 };
 

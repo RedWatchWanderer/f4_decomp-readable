@@ -188,12 +188,12 @@ public:
     uint64_t unk50;                             // 50
     uint64_t unk58;                             // 58
     hknpBodyId m_id;                            // 60
-    uint32_t unk64;                             // 64
+    uint32_t m_nextAttachedBodyId_m_value;                             // 64
     uint64_t unk68;                             // 68
     uint64_t unk70;                             // 70
     uint64_t unk78;                             // 78
-    uint64_t unk80;                             // 80
-    uint64_t unk88;                             // 88
+    uint64_t m_motionToBodyRotation_m_vec;                             // 80
+    uint64_t m_userData;                             // 88
 };
 
 
@@ -215,7 +215,7 @@ struct hknpBodyManager
     int getCapacity() const { return m_bodiesCapacityAndFlags & 0x3fffffff; }
 
     class hknpWorld* m_world;                   // 00
-    uint64_t unk08;                             // 08
+    uint64_t m_motionManager;                             // 08
     hknpBody* m_bodies;                         // 10
     int m_bodiesSize;                           // 18
     int m_bodiesCapacityAndFlags;               // 1c
@@ -320,7 +320,7 @@ struct hknpTriggerEvent : public hknpBinaryBodyEvent
 {
     enum Type { ENTERED = 0, EXITED = 1 };
 
-    uint8_t unk10;                              // 10
+    uint8_t m_source_m_storage;                              // 10
     uint8_t m_type;                             // 11
 };
 

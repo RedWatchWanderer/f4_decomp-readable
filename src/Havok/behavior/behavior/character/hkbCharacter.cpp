@@ -298,11 +298,11 @@ class hkbBehaviorGraph
 public:
     virtual void v00();
     virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
     virtual void activateVirtual(const hkbContext& context);
     __forceinline void activate(const hkbContext& context) throw() { activateVirtual(context); }
 
@@ -715,22 +715,22 @@ class hkbCharacter : public hkReferencedObject
 public:
     void setAnimationBindingSet(hkbAnimationBindingSet* animationBindingSet);
 
-    uint64_t unk010;
+    uint64_t m_nearbyCharacters_m_data;
     uint64_t unk018;
-    uint64_t unk020;
+    uint64_t m_userData;
     uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
+    uint64_t m_generatorOutput;
+    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_ragdollDriver_m_pntr;
+    uint64_t m_ragdollInterface_m_pntr;
+    uint64_t m_characterControllerDriver_m_pntr;
+    uint64_t m_footIkDriver_m_pntr;
+    uint64_t m_handIkDriver_m_pntr;
+    uint64_t m_dockingDriver_m_pntr;
+    uint64_t m_aiControlDriver_m_pntr;
+    uint64_t m_setup_m_pntr;
+    uint64_t m_behaviorGraph_m_pntr;
+    uint64_t m_projectData_m_pntr;
     hkRefPtr<hkbAnimationBindingSet> m_animationBindingSet;
 };
 
@@ -1211,12 +1211,12 @@ public:
 
 class hkbPhysicsInterface {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
-    virtual void v25();
+    virtual void v0(); virtual void v1(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void createRagdollInterface();
+    virtual void createCharacterController(); virtual void createRagdollController(); virtual void isRigidBodyInWorld(); virtual void isCollisionEnabled(); virtual void getGravity();
+    virtual void step(); virtual void endFrame(); virtual void getRigidBodyCenterOfMassImpl(); virtual void setRigidBodyTransformImpl(); virtual void getRigidBodyTransformImpl();
+    virtual void getRigidBodyFutureTransformImpl(); virtual void getRigidBodyLocalFrameImpl(); virtual void setRigidBodyLinearVelocityImpl(); virtual void getRigidBodyLinearVelocityImpl(); virtual void setRigidBodyAngularVelocityImpl();
+    virtual void getRigidBodyAngularVelocityImpl(); virtual void getRigidBodyTypeImpl(); virtual void setRigidBodyTypeImpl(); virtual void getRigidBodyCollisionFilterInfoImpl(); virtual void setRigidBodyCollisionFilterInfoImpl();
+    virtual void disableRigidBodyCollisionImpl();
     virtual void getCharacterFromRigidBody(hkbCharacter** out, void* rb, int flags) const;
     char m_pad[8];
     hkbPhysLockBase m_lock;

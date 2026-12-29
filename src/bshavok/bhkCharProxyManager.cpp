@@ -612,14 +612,14 @@ void bhkCharProxyController_AfterWholePhysicsUpdate(CharProxy* proxy);
 class bhkCharProxyManager {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
+    virtual void BeforeWholePhysicsUpdate_GenerateGraphImpl();
+    virtual void BeforeWholePhysicsUpdate_FinishImpl();
+    virtual void BeforeAnyPhysicsStep_GenerateGraphImpl();
+    virtual void BeforeAnyPhysicsStep_FinishImpl();
+    virtual void BetweenPhysicsCollideAndSolve_GenerateGraphImpl();
+    virtual void BetweenPhysicsCollideAndSolve_FinishImpl();
+    virtual void AfterAnyPhysicsStep_GenerateGraphImpl();
+    virtual void AfterAnyPhysicsStep_FinishImpl();
     virtual void AfterWholePhysicsUpdate();
 
     char field_08[8];

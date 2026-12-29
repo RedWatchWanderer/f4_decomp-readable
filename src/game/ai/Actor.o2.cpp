@@ -13128,6 +13128,7 @@ void Actor::ResetHavokPhysics()
 
 // @f4 0x140db9ce0
 namespace ns_Actor_OnCrippleLimb {
+class BGSMaterialType;
 class BGSBodyPart;
 class BGSExplosion;
 class TESObjectCELL;

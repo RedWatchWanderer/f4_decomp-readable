@@ -92,7 +92,7 @@ namespace ns_BSScaleformRenderer_Initialize {
 // COM interface (the platform's): the two reference-counting slots after QueryInterface.
 struct ID3D11View
 {
-    virtual long unknown000(const void* riid, void** ppv) = 0;
+    virtual long QueryInterface(const void* riid, void** ppv) = 0;
     virtual unsigned long AddRef() = 0;
     virtual unsigned long Release() = 0;
 };
@@ -112,7 +112,7 @@ namespace Scaleform
     class MemoryHeap
     {
     public:
-        virtual void unknown000() = 0;
+        virtual void QueryInterface() = 0;
         virtual void unknown008() = 0;
         virtual void unknown010() = 0;
         virtual void unknown018() = 0;

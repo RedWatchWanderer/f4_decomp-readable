@@ -155,8 +155,8 @@ class BGSRefCollectionAlias;
 class BGSBaseAlias {
 public:
     virtual ~BGSBaseAlias();
-    virtual void V1();
-    virtual void V2();
+    virtual void Load();
+    virtual void InitItem();
     virtual const BSFixedString& QType() const;
     virtual TESQuest* GetExternalQuest() const;
 

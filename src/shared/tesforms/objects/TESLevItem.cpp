@@ -111,7 +111,7 @@ extern "C" void* TESLevItem_vftable_TESLeveledList;
 struct TESLevItem {
     void* vtable;
     uint8_t unk08[0x12];
-    uint8_t unk1a;
+    uint8_t cFormType;
     uint8_t unk1b[0x4d];
     void* vtable68;
 };
@@ -121,7 +121,7 @@ extern "C" TESLevItem* TESLevItem_ctor(TESLevItem* self)
     TESBoundObject_ctor(self);
     TESLeveledList_ctor(&self->vtable68);
     self->vtable = &TESLevItem_vftable_TESBoundObject;
-    self->unk1a = 0x38;
+    self->cFormType = 0x38;
     self->vtable68 = &TESLevItem_vftable_TESLeveledList;
     TESForm_InitializeData(self);
     return self;

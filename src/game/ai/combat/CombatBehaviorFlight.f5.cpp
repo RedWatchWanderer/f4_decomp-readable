@@ -145,13 +145,13 @@ public:
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
-    uint64_t unk068;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk0a0;
     uint64_t unk0a8;
     uint64_t unk0b0;

@@ -225,10 +225,10 @@ class hknpConstraintSolver {
   public:
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
+    virtual void allocateTemps() = 0;
+    virtual void solveJacobians() = 0;
     virtual void unk30() = 0;
     virtual void unk38() = 0;
     virtual void unk40() = 0;
@@ -254,7 +254,7 @@ class hknpCollisionDetector {
                                         const hknpInternalCollideSharedData &, hknpCollisionCache *,
                                         hknpCollisionCacheStream *, hknpCollisionCacheStream *, hknpCdBody *,
                                         hknpCdBody *, hknpCollisionCacheDestructReason::Enum) = 0;
-    virtual void unk18() = 0;
+    virtual void destructAndKillJacobian() = 0;
     virtual void collideWithChildren(const hknpSimulationThreadContext &,
                                      const hknpInternalCollideSharedData &, hknpCdBody *, const hknpShape *,
                                      hknpCdBody *, const hknpShape *, hknpCollisionCache *,

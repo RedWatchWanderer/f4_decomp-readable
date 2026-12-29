@@ -45,12 +45,12 @@ public:
     }
     void operator delete(void* memory);
 
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     UnkList unk08;
-    uint32_t unk28;
-    uint64_t unk30;
+    uint32_t uiFlags;
+    uint64_t pFlagOverrides;
 };
 
 class BGSProcedureKeepAnEyeOn : public BGSProcedureBase

@@ -52,6 +52,10 @@ public:
 
     SETTING_VALUE uValue;   // +0x08
     const char* pKey;       // +0x10  "name" or "name:Section"
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const char *String() const;
 };
 
 template <class T>

@@ -1,0 +1,14 @@
+// PathingRequestFlyOrbit: class
+// src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
+#pragma once
+#include "f4_common.h"
+#include "types/PathingRequestFly.h"
+
+class PathingRequestFlyOrbit : public PathingRequestFly
+{
+public:
+    virtual ~PathingRequestFlyOrbit();
+
+    float fRadius;   // 0x160
+    int eDirection;   // 0x164
+};   // 0x168

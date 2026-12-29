@@ -574,9 +574,9 @@ public:
 // src: PDB 1.10.155 (the loaded data of a reference: its flags at 0x20)
 struct LOADED_REF_DATA
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t HandleList_pHead;
+    uint64_t m_spData3D_m_pObject;
+    uint64_t pCurrentWaterType;
     uint64_t unk18;
     unsigned short usFlags;
     bool GetFlag(int aiFlag) const { return (usFlags & aiFlag) != 0; }   // proven body, kept copy 0x140058c00
@@ -602,9 +602,9 @@ public:
 class NiAVObject : public NiRefObject
 {
 public:
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
     NiNode* pParent;
     NiTransform local;
     NiTransform world;
@@ -618,7 +618,7 @@ public:
     uint64_t unke8;
     uint64_t unkf0;
     uint64_t unkf8;
-    uint64_t unk100;
+    uint64_t m_spCollisionObject_m_pObject;
     uint64_t uiFlags;
 };
 
@@ -632,7 +632,7 @@ class TESObjectWEAP
 public:
     uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058;
     uint64_t unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8;
-    uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118;
+    uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, m_spCollisionObject_m_pObject, unk108, unk110, unk118;
     uint64_t unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
     uint64_t unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8;
     uint64_t unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238;
@@ -648,9 +648,9 @@ public:
 class bhkCollisionFilter
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
+    uint64_t unk00, m_spData3D_m_pObject, unk10, unk18, pExtra, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
     uint64_t unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8;
-    uint64_t unkc0, unkc8, unkd0, unkd8, unke0, unke8, unkf0, unkf8, unk100, unk108, unk110, unk118;
+    uint64_t unkc0, unkc8, unkd0, unkd8, unke0, unke8, unkf0, unkf8, m_spCollisionObject_m_pObject, unk108, unk110, unk118;
     uint64_t unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
     uint64_t unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8;
     uint64_t unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238;
@@ -1015,7 +1015,7 @@ public:
 // src: PDB 1.10.155 (the high process data: the gun-down query and its timers)
 struct HighProcessData
 {
-    uint64_t unk00;
+    uint64_t NonMorphChannelsInstance_pInstanceData;
     bhkCollisionQueryResultHandle hGunDownQuery;
     AITimer GunDownTimer;
     AITimeStamp GunRelaxedTimeStamp;

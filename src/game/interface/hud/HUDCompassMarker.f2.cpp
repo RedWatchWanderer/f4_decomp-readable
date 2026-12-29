@@ -34,7 +34,7 @@ extern void BSGFxDisplayObjectScopedUpdate_SetX(BSGFxDisplayObjectScopedUpdate *
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject {
 public:
-  virtual void Unk08() throw();
+  virtual void AppendShaderFXInfos() throw();
   char shaderState[96];
 };
 

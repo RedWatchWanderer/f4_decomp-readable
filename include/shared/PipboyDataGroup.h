@@ -9,4 +9,9 @@ public:
     PipboyDataGroup(PipboyDataGroupArg_PipboyDataGroup_ctor* manager, PipboyObject* parent);
     virtual ~PipboyDataGroup();
     char groupData[0x90];
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void LockDataGroup();
+    void UnlockDataGroup();
 };

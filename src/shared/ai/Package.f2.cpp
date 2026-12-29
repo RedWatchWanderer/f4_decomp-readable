@@ -97,13 +97,13 @@ class TESForm
 {
 public:
     virtual ~TESForm();
-    virtual void vf01(); virtual void vf02(); virtual void vf03(); virtual void vf04(); virtual void vf05();
-    virtual void vf06(); virtual void vf07(); virtual void vf08(); virtual void vf09(); virtual void vf0a();
-    virtual void vf0b(); virtual void vf0c(); virtual void vf0d(); virtual void vf0e(); virtual void vf0f();
-    virtual void vf10(); virtual void vf11(); virtual void vf12(); virtual void vf13(); virtual void vf14();
-    virtual void vf15(); virtual void vf16(); virtual void vf17(); virtual void vf18(); virtual void vf19();
-    virtual void vf1a(); virtual void vf1b(); virtual void vf1c(); virtual void vf1d();
-    virtual bool vf1e() const;
+    virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void vf05();
+    virtual void vf06(); virtual void InitializeData(); virtual void ClearData(); virtual void Load(); virtual void LoadPartial();
+    virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
+    virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame();
+    virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType();
+    virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
+    virtual bool IsHeadingMarker() const;
 
     uint8_t pad08[0x1a - 0x08];
     uint8_t cFormType;          // 1a
@@ -527,7 +527,7 @@ bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float a
                                     loccoord = *apActor->currentProcess->GetFurnitureEntryPosition();
                                 iRadius = 20;
                                 bExactRadius = true;
-                            } else if (pRef->pObjectReference->vf1e() || pRef->pObjectReference == pXMarker) {
+                            } else if (pRef->pObjectReference->IsHeadingMarker() || pRef->pObjectReference == pXMarker) {
                                 iRadius = 20;
                                 bExactRadius = true;
                             } else {
@@ -557,7 +557,7 @@ bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float a
                             bExactRadius = true;
                         }
                     }
-                    if (GetLocationRadius(apActor) <= 20 && pRef && (pRef->pObjectReference->vf1e() || pRef->pObjectReference == pXMarker))
+                    if (GetLocationRadius(apActor) <= 20 && pRef && (pRef->pObjectReference->IsHeadingMarker() || pRef->pObjectReference == pXMarker))
                         bExactRadius = true;
                     float fRadius;
                     if (iRadius)

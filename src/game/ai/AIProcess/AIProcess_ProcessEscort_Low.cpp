@@ -248,16 +248,16 @@ public:
     virtual void unknownVirtual008();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void unknown020();
+    virtual void InitComponent();
     virtual void unknown028();
     virtual void unknown030();
     virtual void InitializeData();
     virtual void ClearData();
-    virtual void unknown048();
+    virtual void Load();
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void unknown068();
+    virtual void AddChange();
     virtual void RemoveChange();
     virtual void FindInFileFast();
     virtual void CheckSaveGame();
@@ -283,7 +283,7 @@ public:
     virtual void GetOnLocalMap();
     virtual void GetMustUpdate();
     virtual void SetOnLocalMap();
-    virtual void unknown138();
+    virtual void GetIgnoredBySandbox();
     virtual void SetDelete();
     virtual void SetAltered();
     virtual void SaveObjectBound();
@@ -552,21 +552,21 @@ public:
     virtual void unknown7c0();
     virtual void unknown7c8();
 
-    uint8_t unknown138[0x490 - 0x138];
+    uint8_t GetIgnoredBySandbox[0x490 - 0x138];
 };
 
 // src: PDB 1.10.155 (base; the size, 0x68)
 class TESBoundObject : public TESForm
 {
 public:
-    uint8_t unknown020[0x48];
+    uint8_t InitComponent[0x48];
 };
 
 // src: PDB 1.10.155 (base; the size, 0xe8)
 class TESObjectSTAT : public TESBoundObject
 {
 public:
-    uint8_t unknown068[0x80];
+    uint8_t AddChange[0x80];
 };
 
 // src: PDB 1.10.155 (base, the virtual destructor; the size, 0x10)
@@ -710,7 +710,7 @@ public:
     TESPackageData* pPackData;   // 0x30
     PackageLocation* pPackLoc;   // 0x38
     PackageTarget* pPackTarg;    // 0x40
-    uint8_t unknown048[0xc0 - 0x48];
+    uint8_t Load[0xc0 - 0x48];
     PACKAGE_PROCEDURE_TYPE ePROCEDURE_TYPE; // 0xc0
     unsigned int uiRefCount;     // 0xc4
 };

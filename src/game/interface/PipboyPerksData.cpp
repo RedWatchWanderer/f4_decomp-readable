@@ -383,7 +383,7 @@ public:
     virtual void NotifyChanged();
 
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pParentValue;
     uint32_t uiValue;
     uint32_t unk1c;
 };

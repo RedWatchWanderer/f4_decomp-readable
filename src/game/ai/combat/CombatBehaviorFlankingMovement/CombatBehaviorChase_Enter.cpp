@@ -194,8 +194,8 @@ public:
   virtual void GetObjectType();
   virtual void SaveGame();
   virtual void LoadGame();
-  virtual void vf5();
-  virtual void vf6();
+  virtual void Update();
+  virtual void Queue();
   virtual void Start();
   void AddPathController(CombatPathController *);
 };

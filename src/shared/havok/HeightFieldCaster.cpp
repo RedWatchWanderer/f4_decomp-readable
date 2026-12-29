@@ -719,9 +719,9 @@ struct QueryTarget {
 struct hknpShapeTagCodec {
     virtual void vf00();
     virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void overrideInitialFilterData();
     virtual void decode(uint16_t shapeTag, int context, const void* body, const hknpShape* rootShape,
         const hknpShape* parentShape, uint32_t shapeKey, const hknpShape* shape, hknpQueryFilterData* filterData);
 };
@@ -3486,7 +3486,7 @@ namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -3524,7 +3524,7 @@ namespace ns_hkInplaceArray_hknpCollisionResult_10_hkContainerHeapAllocator_dtor
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -3879,9 +3879,9 @@ extern __m128 g_vectorfConstants_34_m128_f32_0;       // early out fraction rese
 struct hkMemoryAllocator
 {
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void blockAlloc();
     virtual void blockFree(void* p, int numBytes);
-    virtual void Unk03();
+    virtual void bufAlloc();
     virtual void bufFree(void* p, int numBytes);
 };
 
@@ -4721,7 +4721,7 @@ void BSTBTreePolicy_MoveToNode_TESObjectREFR_BSTScrapSet(int64_t apDestNode,uint
 namespace ns_BSTBTreePolicy_NewNode_TESObjectREFR_BSTScrapSet {
 struct BSTObjectArenaScrapAlloc {
     void* Allocate(uint32_t auiSize) const;
-    uint64_t unk00;
+    uint64_t pScrapHeap;
 };
 class TESObjectREFR;
 template <class T> class BSTScrapSet { public: struct Entry { T key; }; };
@@ -5585,7 +5585,7 @@ namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_clearAndDeallo
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -6504,28 +6504,28 @@ namespace ns_hknpShapeInstance_getShapeTag {
 class NiMultiTargetTransformController {
 public:
     void* vtable;          // 0x00
-    unsigned int unk08;    // 0x08
+    unsigned int m_uiRefCount;    // 0x08
     unsigned int unk0C;    // 0x0C
     void* unk10;           // 0x10
     void* unk18;           // 0x18
     void* unk20;           // 0x20
     void* unk28;           // 0x28
     void* unk30;           // 0x30
-    void* unk38;           // 0x38
-    void* unk40;           // 0x40
-    void* unk48;           // 0x48
-    void* unk50;           // 0x50
-    unsigned short unk58;  // 0x58
+    void* m_pkTarget;           // 0x38
+    void* m_spNext_m_pObject;           // 0x40
+    void* m_pkBlendInterps;           // 0x48
+    void* m_ppkTargets;           // 0x50
+    unsigned short m_usNumInterps;  // 0x58
 
     unsigned short hknpShapeInstance_getShapeTag();
 };
 
-static_assert(offsetof(NiMultiTargetTransformController, unk58) == 0x58, "");
+static_assert(offsetof(NiMultiTargetTransformController, m_usNumInterps) == 0x58, "");
 
 // Returns the 16-bit field at 0x58 (virtual slot 50).
 unsigned short NiMultiTargetTransformController::hknpShapeInstance_getShapeTag()
 {
-    return unk58;
+    return m_usNumInterps;
 }
 }   // namespace ns_hknpShapeInstance_getShapeTag
 

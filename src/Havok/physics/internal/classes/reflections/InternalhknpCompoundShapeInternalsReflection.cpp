@@ -722,9 +722,9 @@ struct QueryTarget {
 struct hknpShapeTagCodec {
     virtual void vf00();
     virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void overrideInitialFilterData();
     virtual void decode(uint16_t shapeTag, int context, const void* body, const hknpShape* rootShape,
         const hknpShape* parentShape, uint32_t shapeKey, const hknpShape* shape, hknpQueryFilterData* filterData);
 };
@@ -1441,7 +1441,7 @@ namespace ns_cleanupLoadedObjecthknpDynamicCompoundShapeTree {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

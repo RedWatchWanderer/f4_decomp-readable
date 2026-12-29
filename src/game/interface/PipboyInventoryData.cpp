@@ -493,13 +493,13 @@ struct InventoryItemArray : BSTArrayHeapAllocator, BSTArrayBase {
 // An inventory: its items and the lock that guards them.  src: modding community (BGSInventoryList layout)
 struct BGSInventoryList {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
@@ -511,7 +511,7 @@ struct BGSInventoryList {
 // The player, as far as this function needs it.
 struct PlayerCharacter {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -523,24 +523,24 @@ struct PlayerCharacter {
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t pParentCell;
     uint64_t unkC0;
     uint64_t unkC8;
     uint64_t unkD0;
     uint64_t unkD8;
-    uint64_t unkE0;
+    uint64_t data_pObjectReference;
     uint64_t unkE8;
-    uint64_t unkF0;
+    uint64_t pLoadedData;
     BGSInventoryList* inventoryList;
 };
 
@@ -993,10 +993,10 @@ extern "C" BSFixedString PipboyInventoryData_VersionKeySC;  // the "version" mem
 class PipboyValue {
 public:
     virtual void v00();
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     virtual void SetDirty();
 };
 
@@ -1469,14 +1469,14 @@ class PipboyValue
 {
 public:
     virtual ~PipboyValue();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     virtual void SetDirty();
 
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pParentValue;
     bool value;     // 18
 };
 
@@ -1532,7 +1532,7 @@ struct PipboyObject
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pParentValue;
     uint64_t unk18;
     PipboyMemberTable members;  // 20
 };
@@ -1662,7 +1662,7 @@ class PipboyInventoryData
 public:
     uint64_t unkD8;
     uint64_t unkE0;
-    uint64_t unkE8;
+    uint64_t rInventoryObject;
     ItemEntryMap ItemEntries;
 
 private:
@@ -3028,10 +3028,10 @@ extern "C" BSFixedString PipboyInventoryData_VersionKeySC;  // the "version" mem
 class PipboyValue {
 public:
     virtual void v00();
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     virtual void SetDirty();
 };
 
@@ -3408,23 +3408,23 @@ public:
     virtual ~PipboyInventoryData();
 
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PipboyDataMutex_CriticalSection_DebugInfo;
     uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
+    uint64_t PipboyDataMutex_CriticalSection_OwningThread;
+    uint64_t PipboyDataMutex_CriticalSection_LockSemaphore;
+    uint64_t PipboyDataMutex_CriticalSection_SpinCount;
+    uint64_t rThrottleManager;
+    uint64_t rRootValue;
     uint64_t unk98;
     uint64_t unkA0;
     uint64_t unkA8;
@@ -3439,15 +3439,15 @@ public:
     uint64_t unkF0;
     uint64_t unkF8;
     uint64_t unk100;
-    uint64_t unk108;
+    uint64_t ItemEntries_pTerminator;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t ItemEntries_pTable;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
-    uint64_t unk138;
+    uint64_t InvComponents_pTerminator;
     uint64_t unk140;
-    uint64_t unk148;
+    uint64_t InvComponents_pTable;
     BSTArray<PipboyObject*> SortedItems;
 
 private:
@@ -5954,9 +5954,9 @@ class PipboyValue
 public:
     PipboyValue(uint64_t id) throw();
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
 };
 
 template <class T>
@@ -5967,7 +5967,7 @@ public:
     {
         BSFixedStringCS_ctor_2(&value, &source);
     }
-    virtual void v3();
+    virtual void SerializeChanges();
 
     char pad[0x10];
     T value;        // 0x18

@@ -646,18 +646,18 @@ struct QUEST_DATA {
 class TESQuest {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v05();
     virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
     virtual void AddChange(unsigned int auiChangeFlags);
 
     bool GetKeepInstance() const { return (data.sFlags >> 13) & 1; }
@@ -1644,7 +1644,7 @@ public:
 
 	uint64_t unk020;
 	uint64_t unk028;
-	uint64_t unk030;
+	uint64_t strFullName_StringData_pData;
 	BSTArray<void*, BSTArrayHeapAllocator> InstanceDataA;
 	unsigned int uiCurrentInstanceID;
 	BSTArray<void*, BSTArrayHeapAllocator> FileOffsetA;
@@ -1662,15 +1662,15 @@ public:
 	BSTArray<void*, BSTArrayHeapAllocator> m_listStages;
 	BSTArray<void*, BSTArrayHeapAllocator> m_listObjectives;
 	uint64_t unk130;
-	uint64_t unk138;
+	uint64_t StageTable_pTableA;
 	uint64_t unk140;
 	uint64_t unk148;
 	uint64_t unk150;
-	uint64_t unk158;
+	uint64_t ObjectiveTable_pTableA;
 	uint64_t unk160;
 	uint64_t unk168;
 	uint64_t unk170;
-	uint64_t unk178;
+	uint64_t AliasesTable_pTableA;
 	uint64_t unk180;
 	uint64_t unk188;
 	void* objConditions;
@@ -3147,8 +3147,8 @@ public:
     };
 
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void Load();
+    virtual void InitItem();
     virtual ClassInfo* GetType() const;
 
     bool TestBoolFlag(unsigned int auiBit) const { return ((uiFlags >> auiBit) & 1) != 0; }
@@ -3612,8 +3612,8 @@ public:
     };
 
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void Load();
+    virtual void InitItem();
     virtual ClassInfo* GetType() const;
 
     bool TestBoolFlag(unsigned int auiBit) const { return ((uiFlags >> auiBit) & 1) != 0; }
@@ -4756,7 +4756,7 @@ BSPointerHandle<TESObjectREFR> TESQuest::GetAliasedRef(uint32_t aiAliasID) const
 namespace ns_TESQuest_GetGoodLocationsTestCharacter {
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 // src: PC_PDB_2019 0x1405dd290
-class TESForm{public:virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void slot4();virtual void slot5();virtual void slot6();virtual void slot7();virtual void slot8();virtual void slot9();virtual void slot10();virtual void slot11();virtual void slot12();virtual void slot13();virtual void slot14();virtual void slot15();virtual void slot16();virtual void slot17();virtual void slot18();virtual void slot19();virtual void slot20();virtual void slot21();virtual void slot22();virtual void slot23();virtual void slot24();virtual void slot25();virtual void slot26();virtual void slot27();virtual void slot28();virtual void slot29();virtual void slot30();virtual void slot31();virtual void slot32();virtual void slot33();virtual void slot34();virtual void slot35();virtual void slot36();virtual void slot37();virtual void slot38();virtual void slot39();virtual void slot40();virtual void slot41();virtual void slot42();virtual void slot43();virtual void slot44();virtual void slot45();virtual void slot46();virtual void slot47();virtual void slot48();virtual void slot49();virtual void slot50();virtual void slot51();virtual void slot52();virtual void slot53();virtual void slot54();virtual void slot55();virtual void slot56();virtual void slot57();virtual void slot58();virtual void slot59();virtual void slot60();virtual void slot61();virtual void slot62();virtual void slot63();virtual void slot64();virtual void slot65();virtual void slot66();virtual void slot67();virtual void slot68();virtual void slot69();virtual void slot70();virtual void slot71();virtual void slot72();virtual void slot73();virtual void slot74();virtual void slot75();virtual void slot76();virtual void slot77();virtual void slot78();virtual void slot79();virtual void slot80();virtual void slot81();virtual void slot82();virtual void slot83();virtual void slot84();virtual void slot85();virtual void slot86();virtual void slot87();virtual void slot88();virtual void slot89();virtual void slot90();virtual void slot91();virtual void slot92();virtual void slot93();virtual void slot94();virtual void slot95();virtual void slot96();virtual void slot97();virtual void slot98();virtual void slot99();virtual void slot100();virtual void slot101();virtual void slot102();virtual void slot103();virtual void slot104();virtual void slot105();virtual void slot106();virtual void slot107();virtual void slot108();virtual void slot109();virtual void slot110();virtual void slot111();virtual void slot112();virtual void slot113();virtual void slot114();virtual void slot115();virtual void slot116();virtual void slot117();virtual void slot118();virtual void slot119();virtual void slot120();virtual void slot121();virtual void slot122();virtual void slot123();virtual void slot124();virtual void slot125();virtual void slot126();virtual void slot127();virtual void slot128();virtual void slot129();virtual void slot130();virtual void slot131();virtual void slot132();virtual void slot133();virtual void slot134();virtual void slot135();virtual void slot136();virtual void slot137();virtual void slot138();virtual void slot139();virtual void slot140();virtual void slot141();virtual void slot142();virtual void slot143();virtual void slot144();virtual void slot145();virtual void slot146();virtual void slot147();virtual void slot148();virtual void slot149();virtual void slot150();virtual void slot151();virtual void slot152();virtual void slot153();virtual void slot154();virtual void slot155();virtual void slot156();virtual void slot157();virtual void slot158();virtual void slot159();virtual void slot160();virtual void slot161();virtual void slot162();virtual void slot163();virtual void slot164();virtual void slot165();virtual void slot166();virtual void slot167();virtual void slot168();virtual void slot169();virtual void SetBase(void*);void*f8;void*f10;void*f18;void SetTemporary();};class RefBase{public:virtual void slot0();virtual void DeleteThis();long refs;void Inc(){_InterlockedIncrement(&refs);}void Dec(){long next=_InterlockedExchangeAdd(&refs,-1)-1;if((next&0x3ff)==0)DeleteThis();}};class TESObjectREFR:public TESForm,public RefBase{public:void*f30;void*f38;void*f40;void*f48;void*f50;void*f58;void*f60;void*f68;void*f70;void*f78;void*f80;void*f88;void*f90;void*f98;void*fa0;void*fa8;void*fb0;void*fb8;void*fc0;void*fc8;void*fd0;void*fd8;void*fe0;void*fe8;void*ff0;void*ff8;void*f100;void*f108;TESObjectREFR();};template<class T>class NiPointer{public:T*m_pObject;NiPointer(T*p):m_pObject(p){if(p)p->Inc();m_pObject=p;}NiPointer(const NiPointer&o):m_pObject(o.m_pObject){if(m_pObject)m_pObject->Inc();}~NiPointer(){if(m_pObject)m_pObject->Dec();}};extern TESObjectREFR*TESQuest_pLocationsTestCharacter;extern void*pXMarker;
+class TESForm{public:virtual void slot0();virtual void GetFormComponentType();virtual void InitializeDataComponent();virtual void ClearDataComponent();virtual void InitComponent();virtual void slot5();virtual void slot6();virtual void InitializeData();virtual void ClearData();virtual void Load();virtual void LoadPartial();virtual void LoadEdit();virtual void CreateDuplicateForm();virtual void AddChange();virtual void RemoveChange();virtual void FindInFileFast();virtual void CheckSaveGame();virtual void SaveGame();virtual void LoadGame();virtual void InitLoadGame();virtual void FinishLoadGame();virtual void Revert();virtual void InitItemImpl();virtual void GetRevertFile();virtual void GetDescriptionOwnerFile();virtual void GetSavedFormType();virtual void GetFormDetailedString();virtual void GetKnown();virtual void GetRandomAnim();virtual void GetPlayable();virtual void IsHeadingMarker();virtual void IsHeadtrackMarker();virtual void GetDangerous();virtual void QHasCurrents();virtual void GetObstacle();virtual void QIsLODLandObject();virtual void GetOnLocalMap();virtual void GetMustUpdate();virtual void SetOnLocalMap();virtual void GetIgnoredBySandbox();virtual void SetDelete();virtual void SetAltered();virtual void SaveObjectBound();virtual void LoadObjectBound();virtual void SavePreviewTransform();virtual void LoadPreviewTransform();virtual void IsBoundObject();virtual void IsObject();virtual void IsMagicItem();virtual void IsWater();virtual void slot50();virtual void slot51();virtual void GetRefCount();virtual void GetTextForParsedSubTag();virtual void Copy();virtual void BelongsInGroup();virtual void CreateGroupData();virtual void GetFormEditorIDLength();virtual void GetFormEditorID();virtual void SetFormEditorID();virtual void IsParentForm();virtual void IsParentFormTree();virtual void IsFormTypeChild();virtual void LoopingActivate();virtual void Activate();virtual void SetFormID();virtual void GetObjectTypeName();virtual void QAvailableInGame();virtual void GetObjectTemplate();virtual void GetPreviewTransform();virtual void GetSoundTagComponent();virtual void GetFilledSlots();virtual void GetFilledSlotsImpl();virtual void GetDesirability();virtual void slot74();virtual void slot75();virtual void slot76();virtual void slot77();virtual void slot78();virtual void slot79();virtual void slot80();virtual void slot81();virtual void slot82();virtual void slot83();virtual void slot84();virtual void slot85();virtual void slot86();virtual void slot87();virtual void slot88();virtual void slot89();virtual void slot90();virtual void slot91();virtual void slot92();virtual void slot93();virtual void slot94();virtual void slot95();virtual void slot96();virtual void slot97();virtual void slot98();virtual void slot99();virtual void slot100();virtual void slot101();virtual void slot102();virtual void slot103();virtual void slot104();virtual void slot105();virtual void slot106();virtual void slot107();virtual void slot108();virtual void slot109();virtual void slot110();virtual void slot111();virtual void slot112();virtual void slot113();virtual void slot114();virtual void slot115();virtual void slot116();virtual void slot117();virtual void slot118();virtual void slot119();virtual void slot120();virtual void slot121();virtual void slot122();virtual void slot123();virtual void slot124();virtual void slot125();virtual void slot126();virtual void slot127();virtual void slot128();virtual void slot129();virtual void slot130();virtual void slot131();virtual void slot132();virtual void slot133();virtual void slot134();virtual void slot135();virtual void slot136();virtual void slot137();virtual void slot138();virtual void slot139();virtual void slot140();virtual void slot141();virtual void slot142();virtual void slot143();virtual void slot144();virtual void slot145();virtual void slot146();virtual void slot147();virtual void slot148();virtual void slot149();virtual void slot150();virtual void slot151();virtual void slot152();virtual void slot153();virtual void slot154();virtual void slot155();virtual void slot156();virtual void slot157();virtual void slot158();virtual void slot159();virtual void slot160();virtual void slot161();virtual void slot162();virtual void slot163();virtual void slot164();virtual void slot165();virtual void slot166();virtual void slot167();virtual void slot168();virtual void slot169();virtual void SetBase(void*);void*f8;void*f10;void*f18;void SetTemporary();};class RefBase{public:virtual void slot0();virtual void DeleteThis();long refs;void Inc(){_InterlockedIncrement(&refs);}void Dec(){long next=_InterlockedExchangeAdd(&refs,-1)-1;if((next&0x3ff)==0)DeleteThis();}};class TESObjectREFR:public TESForm,public RefBase{public:void*f30;void*f38;void*f40;void*f48;void*f50;void*f58;void*f60;void*f68;void*f70;void*f78;void*f80;void*f88;void*f90;void*f98;void*fa0;void*fa8;void*fb0;void*fb8;void*fc0;void*fc8;void*fd0;void*fd8;void*fe0;void*fe8;void*ff0;void*ff8;void*f100;void*f108;TESObjectREFR();};template<class T>class NiPointer{public:T*m_pObject;NiPointer(T*p):m_pObject(p){if(p)p->Inc();m_pObject=p;}NiPointer(const NiPointer&o):m_pObject(o.m_pObject){if(m_pObject)m_pObject->Inc();}~NiPointer(){if(m_pObject)m_pObject->Dec();}};extern TESObjectREFR*TESQuest_pLocationsTestCharacter;extern void*pXMarker;
 class TESQuest{public:static NiPointer<TESObjectREFR>GetGoodLocationsTestCharacter();};
 NiPointer<TESObjectREFR> TESQuest::GetGoodLocationsTestCharacter(){Tag tag(0x57);if(!TESQuest_pLocationsTestCharacter){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void*memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(TESObjectREFR),0x10,true);TESObjectREFR*next=memory?new(memory)TESObjectREFR:0;TESObjectREFR*current=TESQuest_pLocationsTestCharacter;if(current!=next){TESObjectREFR*old=current;if(next)next->Inc();current=next;TESQuest_pLocationsTestCharacter=next;if(old){old->Dec();current=TESQuest_pLocationsTestCharacter;}}current->SetTemporary();TESQuest_pLocationsTestCharacter->SetBase(pXMarker);}return NiPointer<TESObjectREFR>(TESQuest_pLocationsTestCharacter);}
 }   // namespace ns_TESQuest_GetGoodLocationsTestCharacter
@@ -4933,7 +4933,7 @@ public:
 	uint8_t unknown008[0x8];
 	unsigned int iFormFlags;    // 0x10
 	unsigned int iFormID;       // 0x14
-	unsigned short unknown018;  // 0x18
+	unsigned short sInGameFormFlags;  // 0x18
 	unsigned char cFormType;    // 0x1a
 	uint8_t unknown01B[0x5];
 };
@@ -4959,7 +4959,7 @@ public:
 class TESQuest : public TESForm
 {
 public:
-	bool QUnknown0F4Bit15() const { return (unknown0F4 >> 15) & 1; }
+	bool QUnknown0F4Bit15() const { return (data_usFlags >> 15) & 1; }
 
 	template <class TopicFunctor>
 	BSContainer::ForEachResult ForEachTopicInfo(const TopicFunctor& arkFunctor) const;
@@ -4967,7 +4967,7 @@ public:
 	static void LoadAllChildDataForAllQuests();
 
 	uint8_t unknown020[0xD4];
-	unsigned short unknown0F4;  // 0xF4, in the quest data words
+	unsigned short data_usFlags;  // 0xF4, in the quest data words
 	uint8_t unknown0F6[0x19A];
 	BSTArray<BGSScene*, BSTArrayHeapAllocator> ScenesA;  // 0x290
 	uint8_t unknown2A8[0x48];
@@ -5735,26 +5735,26 @@ public:
     uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t unk048;
     uint64_t unk050; uint64_t unk058; uint64_t unk060; uint64_t unk068;
     uint64_t unk070; uint64_t unk078; uint64_t unk080; uint64_t unk088;
-    uint64_t unk090; uint64_t unk098; uint64_t unk0a0; uint64_t unk0a8;
+    uint64_t unk090; uint64_t unk098; uint64_t pAliasedLocMap_pTerminator; uint64_t unk0a8;
     uint64_t unk0b0; uint64_t unk0b8; uint64_t unk0c0; uint64_t unk0c8;
-    uint64_t unk0d0; uint64_t unk0d8; uint64_t unk0e0; uint64_t unk0e8;
-    uint64_t unk0f0; uint64_t unk0f8; uint64_t unk100; uint64_t unk108;
+    uint64_t unk0d0; uint64_t unk0d8; uint64_t pQuestCompleteXPGlobal; uint64_t unk0e8;
+    uint64_t pLoadedData; uint64_t unk0f8; uint64_t m_listStages_pBuffer; uint64_t unk108;
     uint64_t unk110; uint64_t unk118; uint64_t unk120; uint64_t unk128;
     uint64_t unk130; uint64_t unk138; uint64_t unk140; uint64_t unk148;
     uint64_t unk150; uint64_t unk158; uint64_t unk160; uint64_t unk168;
     uint64_t unk170; uint64_t unk178; uint64_t unk180; uint64_t unk188;
-    uint64_t unk190; uint64_t unk198; uint64_t unk1a0; uint64_t unk1a8;
+    uint64_t pPendingRegistersA_pBuffer; uint64_t unk198; uint64_t unk1a0; uint64_t unk1a8;
     uint64_t unk1b0; uint64_t unk1b8; uint64_t unk1c0; uint64_t unk1c8;
-    uint64_t unk1d0; uint64_t unk1d8; uint64_t unk1e0; uint64_t unk1e8;
+    uint64_t pSinksA_pBuffer; uint64_t unk1d8; uint64_t unk1e0; uint64_t unk1e8;
     uint64_t unk1f0; uint64_t unk1f8; uint64_t unk200; uint64_t unk208;
     uint64_t unk210; uint64_t unk218; uint64_t unk220; uint64_t unk228;
     uint64_t unk230; uint64_t unk238; uint64_t unk240; uint64_t unk248;
     uint64_t unk250; uint64_t unk258; uint64_t unk260; uint64_t unk268;
     uint64_t unk270; uint64_t unk278; uint64_t unk280; uint64_t unk288;
     uint64_t unk290; uint64_t unk298; uint64_t unk2a0; uint64_t unk2a8;
-    uint64_t unk2b0; uint64_t unk2b8; uint64_t unk2c0; uint64_t unk2c8;
+    uint64_t pPendingUnregistersA_pBuffer; uint64_t unk2b8; uint64_t unk2c0; uint64_t unk2c8;
     uint64_t unk2d0; uint64_t unk2d8; uint64_t unk2e0; uint64_t unk2e8;
-    uint64_t unk2f0; uint64_t unk2f8;
+    uint64_t pEditorLocForm; uint64_t unk2f8;
     AIProcess* pCurrentProcess; // 0x300
 };
 
@@ -5769,7 +5769,7 @@ class ProcessLists
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t MovementSyncSema_hSemaphore;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -5791,11 +5791,11 @@ public:
 class DialogueItem
 {
 public:
-    uint64_t unk00;
+    uint64_t lResponses_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
     TESTopicInfo* pInfo; // 0x18
-    uint64_t unk20;
+    uint64_t pTopic;
     TESQuest* pQuest; // 0x28
 };
 
@@ -5816,16 +5816,16 @@ public:
     uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058;
     uint64_t unk060; uint64_t unk068; uint64_t unk070; uint64_t unk078;
     uint64_t unk080; uint64_t unk088; uint64_t unk090; uint64_t unk098;
-    uint64_t unk0a0; uint64_t unk0a8; uint64_t unk0b0; uint64_t unk0b8;
+    uint64_t pAliasedLocMap_pTerminator; uint64_t unk0a8; uint64_t unk0b0; uint64_t unk0b8;
     uint64_t unk0c0; uint64_t unk0c8; uint64_t unk0d0; uint64_t unk0d8;
-    uint64_t unk0e0; uint64_t unk0e8; uint64_t unk0f0; uint64_t unk0f8;
-    uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118;
+    uint64_t pQuestCompleteXPGlobal; uint64_t unk0e8; uint64_t pLoadedData; uint64_t unk0f8;
+    uint64_t m_listStages_pBuffer; uint64_t unk108; uint64_t unk110; uint64_t unk118;
     uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t unk138;
     uint64_t unk140; uint64_t unk148; uint64_t unk150; uint64_t unk158;
     uint64_t unk160; uint64_t unk168; uint64_t unk170; uint64_t unk178;
-    uint64_t unk180; uint64_t unk188; uint64_t unk190; uint64_t unk198;
+    uint64_t unk180; uint64_t unk188; uint64_t pPendingRegistersA_pBuffer; uint64_t unk198;
     uint64_t unk1a0; uint64_t unk1a8; uint64_t unk1b0; uint64_t unk1b8;
-    uint64_t unk1c0; uint64_t unk1c8; uint64_t unk1d0; uint64_t unk1d8;
+    uint64_t unk1c0; uint64_t unk1c8; uint64_t pSinksA_pBuffer; uint64_t unk1d8;
     uint64_t unk1e0; uint64_t unk1e8; uint64_t unk1f0; uint64_t unk1f8;
     uint64_t unk200; uint64_t unk208; uint64_t unk210; uint64_t unk218;
     uint64_t unk220; uint64_t unk228; uint64_t unk230; uint64_t unk238;
@@ -6038,66 +6038,66 @@ namespace ns_TESQuest_lambda_7f5663dd_operator_call {
 class TESForm {
 public:
     virtual void Slot00() throw();
-    virtual void Slot01() throw();
-    virtual void Slot02() throw();
-    virtual void Slot03() throw();
-    virtual void Slot04() throw();
+    virtual void GetFormComponentType() throw();
+    virtual void InitializeDataComponent() throw();
+    virtual void ClearDataComponent() throw();
+    virtual void InitComponent() throw();
     virtual void Slot05() throw();
     virtual void Slot06() throw();
-    virtual void Slot07() throw();
-    virtual void Slot08() throw();
-    virtual void Slot09() throw();
-    virtual void Slot10() throw();
-    virtual void Slot11() throw();
-    virtual void Slot12() throw();
-    virtual void Slot13() throw();
-    virtual void Slot14() throw();
-    virtual void Slot15() throw();
-    virtual void Slot16() throw();
-    virtual void Slot17() throw();
-    virtual void Slot18() throw();
-    virtual void Slot19() throw();
-    virtual void Slot20() throw();
-    virtual void Slot21() throw();
-    virtual void Slot22() throw();
-    virtual void Slot23() throw();
-    virtual void Slot24() throw();
-    virtual void Slot25() throw();
-    virtual void Slot26() throw();
-    virtual void Slot27() throw();
-    virtual void Slot28() throw();
-    virtual void Slot29() throw();
-    virtual void Slot30() throw();
-    virtual void Slot31() throw();
-    virtual void Slot32() throw();
-    virtual void Slot33() throw();
-    virtual void Slot34() throw();
-    virtual void Slot35() throw();
-    virtual void Slot36() throw();
-    virtual void Slot37() throw();
-    virtual void Slot38() throw();
-    virtual void Slot39() throw();
-    virtual void Slot40() throw();
-    virtual void Slot41() throw();
-    virtual void Slot42() throw();
-    virtual void Slot43() throw();
-    virtual void Slot44() throw();
-    virtual void Slot45() throw();
-    virtual void Slot46() throw();
-    virtual void Slot47() throw();
-    virtual void Slot48() throw();
-    virtual void Slot49() throw();
+    virtual void InitializeData() throw();
+    virtual void ClearData() throw();
+    virtual void Load() throw();
+    virtual void LoadPartial() throw();
+    virtual void LoadEdit() throw();
+    virtual void CreateDuplicateForm() throw();
+    virtual void AddChange() throw();
+    virtual void RemoveChange() throw();
+    virtual void FindInFileFast() throw();
+    virtual void CheckSaveGame() throw();
+    virtual void SaveGame() throw();
+    virtual void LoadGame() throw();
+    virtual void InitLoadGame() throw();
+    virtual void FinishLoadGame() throw();
+    virtual void Revert() throw();
+    virtual void InitItemImpl() throw();
+    virtual void GetRevertFile() throw();
+    virtual void GetDescriptionOwnerFile() throw();
+    virtual void GetSavedFormType() throw();
+    virtual void GetFormDetailedString() throw();
+    virtual void GetKnown() throw();
+    virtual void GetRandomAnim() throw();
+    virtual void GetPlayable() throw();
+    virtual void IsHeadingMarker() throw();
+    virtual void IsHeadtrackMarker() throw();
+    virtual void GetDangerous() throw();
+    virtual void QHasCurrents() throw();
+    virtual void GetObstacle() throw();
+    virtual void QIsLODLandObject() throw();
+    virtual void GetOnLocalMap() throw();
+    virtual void GetMustUpdate() throw();
+    virtual void SetOnLocalMap() throw();
+    virtual void GetIgnoredBySandbox() throw();
+    virtual void SetDelete() throw();
+    virtual void SetAltered() throw();
+    virtual void SaveObjectBound() throw();
+    virtual void LoadObjectBound() throw();
+    virtual void SavePreviewTransform() throw();
+    virtual void LoadPreviewTransform() throw();
+    virtual void IsBoundObject() throw();
+    virtual void IsObject() throw();
+    virtual void IsMagicItem() throw();
+    virtual void IsWater() throw();
     virtual void Slot50() throw();
     virtual void Slot51() throw();
-    virtual void Slot52() throw();
-    virtual void Slot53() throw();
-    virtual void Slot54() throw();
-    virtual void Slot55() throw();
-    virtual void Slot56() throw();
-    virtual void Slot57() throw();
+    virtual void GetRefCount() throw();
+    virtual void GetTextForParsedSubTag() throw();
+    virtual void Copy() throw();
+    virtual void BelongsInGroup() throw();
+    virtual void CreateGroupData() throw();
+    virtual void GetFormEditorIDLength() throw();
     virtual const char* GetName() throw();
 
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t flags;
     uint32_t formID;
     uint64_t unk18;
@@ -6250,13 +6250,13 @@ public:
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
@@ -7101,13 +7101,13 @@ public:
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
@@ -8586,12 +8586,12 @@ class BGSBaseAlias
 {
 public:
     virtual ~BGSBaseAlias();
-    virtual void V08();
-    virtual void V10();
-    virtual void V18();
-    virtual void V20();
-    virtual void V28();
-    virtual void V30();     // 30: refresh after the links change
+    virtual void Load();
+    virtual void InitItem();
+    virtual void QType();
+    virtual void QExternalQuest();
+    virtual void ClearExternalQuest();
+    virtual void UpdateFromExternalAlias();     // 30: refresh after the links change
 
     void LinkToAlias(BGSBaseAlias* apAlias);
 
@@ -8614,7 +8614,7 @@ void BGSBaseAlias::LinkToAlias(BGSBaseAlias* apAlias)
         BGSBaseAlias_AllLinkedExternalMap.SetAt(apAlias, plinks);
     }
     AddUnique(*plinks, this);
-    V30();
+    UpdateFromExternalAlias();
 }
 }   // namespace ns_BGSBaseAlias_LinkToAlias
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

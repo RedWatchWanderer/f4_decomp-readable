@@ -595,22 +595,22 @@ public:
 
     void* unk08;
     void* unk10;
-    void* unk18;
+    void* pEffectList_m_pBase;
     void* unk20;
     void* unk28;
-    void* unk30;
+    void* pEffectParamList_m_pBase;
     void* unk38;
     void* unk40;
-    void* unk48;
+    void* pTextures_m_pBase;
     void* unk50;
     void* unk58;
-    void* unk60;
+    void* pVSTextures_m_pBase;
     void* unk68;
     void* unk70;
-    void* unk78;
+    void* pEffectInputs_m_pBase;
     void* unk80;
     void* unk88;
-    void* unk90;
+    void* pEffectOutput_m_pBase;
     void* unk98;
     void* unkA0;
     void* unkA8;

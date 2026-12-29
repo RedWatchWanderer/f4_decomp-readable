@@ -402,16 +402,16 @@ class CombatInventoryItem : public NiRefObject {
 public:
     enum CATEGORY { kOffensive };
 
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
     virtual float GetMaxRange() const;
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
     virtual bool CheckCondition(CombatController* controller);
     virtual bool GetResourceCost(CombatController* controller, ResourceCost* cost);
 

@@ -7,7 +7,7 @@ public:
     BSFixedString(const char* text);
     ~BSFixedString();
 
-    void* unk00;
+    void* pData;
 };
 
 

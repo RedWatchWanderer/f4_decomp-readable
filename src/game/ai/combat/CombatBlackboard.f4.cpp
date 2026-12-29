@@ -52,7 +52,7 @@ class CombatBlackboardMemberBase
 {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void GetObjectSize();
     virtual void v02();
     virtual void v03();
     virtual void DestroyValue(void* apValue) const; // +0x20

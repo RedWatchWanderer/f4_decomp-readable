@@ -3789,13 +3789,13 @@ public:
     // src: PC_PDB_2019 0x140864180
     CombatPathingGoalPolicyCharge& operator=(const CombatPathingGoalPolicyCharge&);
 
-    uint64_t unknown000;
-    uint64_t unknown008;
-    uint16_t unknown010;
+    uint64_t pSearch;
+    uint64_t Goal_pNavMesh;
+    uint16_t Goal_usTriangle;
     uint8_t unknown012[0x6];
-    uint32_t unknown018;
-    uint32_t unknown01c;
-    uint32_t unknown020;
+    uint32_t Goal_Location_x;
+    uint32_t Goal_Location_y;
+    uint32_t Goal_Location_z;
     uint8_t unknown024[0x4];
     NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;
     NiPointer<CombatChargingSearchData> spSearchData;
@@ -3813,12 +3813,12 @@ struct CombatChargingSearchData : NiRefObject
 // src: PDB 1.10.155 (class names, member names, member types)
 CombatPathingGoalPolicyCharge& CombatPathingGoalPolicyCharge::operator=(const CombatPathingGoalPolicyCharge& rhs)
 {
-    this->unknown000 = rhs.unknown000;
-    this->unknown008 = rhs.unknown008;
-    this->unknown010 = rhs.unknown010;
-    this->unknown018 = rhs.unknown018;
-    this->unknown01c = rhs.unknown01c;
-    this->unknown020 = rhs.unknown020;
+    this->pSearch = rhs.pSearch;
+    this->Goal_pNavMesh = rhs.Goal_pNavMesh;
+    this->Goal_usTriangle = rhs.Goal_usTriangle;
+    this->Goal_Location_x = rhs.Goal_Location_x;
+    this->Goal_Location_y = rhs.Goal_Location_y;
+    this->Goal_Location_z = rhs.Goal_Location_z;
     this->spTargetLocationSearch = rhs.spTargetLocationSearch;
     this->spSearchData = rhs.spSearchData;
     return *this;

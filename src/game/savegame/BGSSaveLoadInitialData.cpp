@@ -505,8 +505,8 @@ enum INITIAL_DATA_TYPE {
 
 struct InitialDataTypeData {
 	unsigned char ucDataSize;
-	unsigned char unk01;
-	unsigned char unk02;
+	unsigned char bRefType;
+	unsigned char bCellType;
 };
 
 class BGSSaveLoadFile {

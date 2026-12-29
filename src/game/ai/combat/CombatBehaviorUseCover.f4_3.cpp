@@ -689,50 +689,50 @@ public:
     uint64_t unk0;                      // 0
     uint64_t unk8;                      // 8
     uint64_t unk10;                     // 10
-    uint64_t unk18;                     // 18
+    uint64_t Map_pTerminator;                     // 18
     uint64_t unk20;                     // 20
-    uint64_t unk28;                     // 28
+    uint64_t Map_pTable;                     // 28
     uint64_t unk30;                     // 30
     uint64_t unk38;                     // 38
-    uint64_t unk40;                     // 40
-    uint64_t unk48;                     // 48
-    uint64_t unk50;                     // 50
-    uint64_t unk58;                     // 58
-    uint64_t unk60;                     // 60
+    uint64_t pCombatGroup;                     // 40
+    uint64_t pCombatState;                     // 48
+    uint64_t pCombatInventory;                     // 50
+    uint64_t pCombatBlackboard;                     // 58
+    uint64_t pBehaviorController;                     // 60
     BSPointerHandle<Actor> hAttacker;   // 68
-    uint32_t unk6c;                     // 6c
+    uint32_t hTarget_iBits;                     // 6c
     uint64_t unk70;                     // 70
     uint64_t unk78;                     // 78
-    uint64_t unk80;                     // 80
+    uint64_t pCurrentCombatStyle;                     // 80
     uint64_t unk88;                     // 88
     uint64_t unk90;                     // 90
-    uint64_t unk98;                     // 98
+    uint64_t AimControllerArray_pBuffer;                     // 98
     uint64_t unka0;                     // a0
     uint64_t unka8;                     // a8
-    uint64_t unkb0;                     // b0
-    uint64_t unkb8;                     // b8
-    uint64_t unkc0;                     // c0
+    uint64_t pActiveAimController;                     // b0
+    uint64_t pCurrentAimController;                     // b8
+    uint64_t ViewControllerArray_pBuffer;                     // c0
     uint64_t unkc8;                     // c8
     uint64_t unkd0;                     // d0
-    uint64_t unkd8;                     // d8
-    uint64_t unke0;                     // e0
+    uint64_t pActiveViewController;                     // d8
+    uint64_t CombatAreaArray_pBuffer;                     // e0
     uint64_t unke8;                     // e8
     uint64_t unkf0;                     // f0
-    uint64_t unkf8;                     // f8
-    uint64_t unk100;                    // 100
+    uint64_t pActiveCombatArea;                     // f8
+    uint64_t TargetSelectorArray_pBuffer;                    // 100
     uint64_t unk108;                    // 108
     uint64_t unk110;                    // 110
-    uint64_t unk118;                    // 118
-    uint64_t unk120;                    // 120
-    uint64_t unk128;                    // 128
+    uint64_t spDefaultTargetSelector_m_pObject;                    // 118
+    uint64_t pActiveTargetSelector;                    // 120
+    uint64_t CombatObjectArray_pBuffer;                    // 128
     uint64_t unk130;                    // 130
     uint64_t unk138;                    // 138
     uint64_t unk140;                    // 140
     uint64_t unk148;                    // 148
     uint64_t unk150;                    // 150
-    uint64_t unk158;                    // 158
+    uint64_t BehaviorTreeMap_pTerminator;                    // 158
     uint64_t unk160;                    // 160
-    uint64_t unk168;                    // 168
+    uint64_t BehaviorTreeMap_pTable;                    // 168
     uint64_t unk170;                    // 170
     Actor* pAttacker;                   // 178
 };
@@ -745,16 +745,16 @@ public:
     uint64_t unk0;                      // 0
     uint64_t unk8;                      // 8
     uint64_t unk10;                     // 10
-    uint64_t unk18;                     // 18
+    uint64_t ResourceMap_pTerminator;                     // 18
     uint64_t unk20;                     // 20
-    uint64_t unk28;                     // 28
-    uint64_t unk30;                     // 30
+    uint64_t ResourceMap_pTable;                     // 28
+    uint64_t ThreadArray_pBuffer;                     // 30
     uint64_t unk38;                     // 38
     uint64_t unk40;                     // 40
-    uint64_t unk48;                     // 48
+    uint64_t CurrentThreadStack_pBuffer;                     // 48
     uint64_t unk50;                     // 50
     uint64_t unk58;                     // 58
-    uint64_t unk60;                     // 60
+    uint64_t pDefaultThread;                     // 60
     CombatController* pCombatController;    // 68
 };
 
@@ -763,7 +763,7 @@ public:
 class CombatBehaviorThread
 {
 public:
-    uint64_t unk0;                      // 0
+    uint64_t Stack_pBuffer;                      // 0
     uint64_t unk8;                      // 8
     uint64_t unk10;                     // 10
     uint64_t unk18;                     // 18
@@ -800,13 +800,13 @@ public:
     uint64_t unk110;                    // 110
     uint64_t unk118;                    // 118
     uint64_t unk120;                    // 120
-    uint64_t unk128;                    // 128
+    uint64_t ContextPtr_pThread;                    // 128
     uint64_t unk130;                    // 130
-    uint64_t unk138;                    // 138
-    uint64_t unk140;                    // 140
+    uint64_t pCurrentNode;                    // 138
+    uint64_t pPreviousNode;                    // 140
     uint64_t unk148;                    // 148
     uint32_t uiFlags;                   // 150  state flags
-    uint32_t unk154;                    // 154
+    uint32_t uiThreadID;                    // 154
     CombatBehaviorController* pController;  // 158
 };
 
@@ -1455,17 +1455,17 @@ public:
 
 class CombatPath : public CombatObjectBase {
 public:
-    virtual void VFunc02();
-    virtual void VFunc03();
-    virtual void VFunc04();
-    virtual void VFunc05();
-    virtual void VFunc06();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Update();
+    virtual void Queue();
     virtual void Start();
     virtual void VFunc08();
     virtual void VFunc09();
-    virtual void VFunc0A();
-    virtual void VFunc0B();
-    virtual void VFunc0C();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void VFunc0D();
     virtual void SetSpeed(int speed);
 
@@ -1495,7 +1495,7 @@ struct AITimeStamp {
 
 struct CombatBehaviorContextCover {
     NiPointer<CombatCoverLocation> spCoverLocation;
-    void* unk08;
+    void* spSuppressiveFireBehavior_m_pObject;
     void* unk10;
     AITimeStamp invalidTimeStamp;
 };
@@ -1527,13 +1527,13 @@ struct CombatBehaviorStack {
 };
 
 struct CombatBehaviorController {
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+    uint64_t unk00, spSuppressiveFireBehavior_m_pObject, unk10, unk18, unk20, unk28, unk30, unk38;
     uint64_t unk40, unk48, unk50, unk58, unk60;
     CombatController* pCombatController;
 };
 
 struct CombatBehaviorThread {
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+    uint64_t unk00, spSuppressiveFireBehavior_m_pObject, unk10, unk18, unk20, unk28, unk30, unk38;
     uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
     uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
     uint64_t unkC0, unkC8, unkD0, unkD8, unkE0, unkE8, unkF0, unkF8;
@@ -1750,21 +1750,21 @@ public:
     if (!count)
       DeleteThis();
   }
-  virtual void v2() throw();
-  virtual void v3() throw();
-  virtual void v4() throw();
-  virtual void v5() throw();
+  virtual void GetObjectType() throw();
+  virtual void SaveGame() throw();
+  virtual void LoadGame() throw();
+  virtual void Update() throw();
   virtual void Start() throw();
   virtual void v7() throw();
   virtual void v8() throw();
   virtual void v9() throw();
-  virtual void v10() throw();
-  virtual void v11() throw();
-  virtual void v12() throw();
+  virtual void GetPathDistance() throw();
+  virtual void CheckFinalPathSegment() throw();
+  virtual void CalculatePathLocation() throw();
   virtual void v13() throw();
   virtual void v14() throw();
-  virtual void v15() throw();
-  virtual void v16() throw();
+  virtual void SetAccelerationDecelerationMult() throw();
+  virtual void GetPathRequest() throw();
   virtual CombatPathRequest *GetRequest() throw();
 };
 template <class T> class CombatFlagsT {
@@ -2161,18 +2161,18 @@ public:
 		PRIORITY_5 = 5
 	};
 
-	virtual void vf02();
-	virtual void vf03();
-	virtual void vf04();
+	virtual void GetObjectType();
+	virtual void SaveGame();
+	virtual void LoadGame();
 	virtual void vf05();
 	virtual void vf06();
 	virtual void vf07();
 	virtual void vf08();
 	virtual void vf09();
 	virtual void vf10();
-	virtual void vf11();
-	virtual void vf12();
-	virtual void vf13();
+	virtual void CheckExactAim();
+	virtual void GetTargetLocation();
+	virtual void Update();
 
 	bool QFlag(uint32_t n) const { return (uiFlags >> n) & 1; }
 	bool IsNotFlag1() const { return !((uiFlags >> 1) & 1); }
@@ -2192,19 +2192,19 @@ public:
 class CombatPath : public CombatObject
 {
 public:
-	virtual void vf02();
-	virtual void vf03();
-	virtual void vf04();
+	virtual void GetObjectType();
+	virtual void SaveGame();
+	virtual void LoadGame();
 	virtual void Update();
-	virtual void vf06();
-	virtual void vf07();
+	virtual void Queue();
+	virtual void Start();
 
 	void AddPathController(CombatPathController* apController);
 	bool IsDoneState() const { return eState == 5 || eState == 6; }
 	bool IsDone() const { return eState == 5 || eState == 6; }
 	bool IsFailed() const { return eState == 6; }
 
-	uint32_t unk10;
+	uint32_t hActor_iBits;
 	uint32_t eState;
 	uint32_t eLastState;
 };
@@ -2301,7 +2301,7 @@ void CombatBehaviorChangeCoverPosition::Update()
 			pContext->spCoverLocation = 0;
 		}
 		pContext->kStamp18 = AITimeStamp();
-		spPath->vf07();
+		spPath->Start();
 		CheckCoverLocationTimer.Start(fCombatCoverCheckCoverLocationInitialTime_uValue_str);
 	}
 	else if (spPath->IsDoneState())
@@ -2597,7 +2597,7 @@ struct CombatBlindFireData
 class CombatBehaviorContextCover
 {
 public:
-	uint64_t unk00;
+	uint64_t spCoverLocation_m_pObject;
 	CombatBlindFireData* pData;
 };
 

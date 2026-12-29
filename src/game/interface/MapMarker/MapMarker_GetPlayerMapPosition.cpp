@@ -101,7 +101,7 @@ public:
     uint64_t unk160;
     uint64_t unk168;
     uint64_t unk170;
-    uint64_t unk178;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk180;
     uint64_t unk188;
     uint64_t unk190;
@@ -115,7 +115,7 @@ public:
     uint64_t unk1d0;
     uint64_t unk1d8;
     uint64_t unk1e0;
-    uint64_t unk1e8;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk1f0;
     uint64_t unk1f8;
     uint64_t unk200;
@@ -140,7 +140,7 @@ public:
     uint64_t unk298;
     uint64_t unk2a0;
     uint64_t unk2a8;
-    uint64_t unk2b0;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk2b8;
     uint64_t unk2c0;
     uint64_t unk2c8;
@@ -469,15 +469,15 @@ public:
 class ParentSpaceNode
 {
 public:
-    bool unk00;
-    TESWorldSpace* unk08;
-    uint64_t unk10;
+    bool bWorldSpace;
+    TESWorldSpace* pWorldSpace;
+    uint64_t pInteriorCell;
 };
 
 class TeleportLink
 {
 public:
-    uint64_t unk00;
+    uint64_t pDoor;
     NiPoint3 unk08;
     uint32_t unk14;
 };
@@ -584,7 +584,7 @@ bool MapMarker::GetPlayerMapPosition(NiPoint3& arPlayerPos, TESWorldSpace* apWor
                 uint32_t doorCount = pathToWorldSpace.Doors.size;
                 for (uint32_t index = 1; index < spaceCount; ++index)
                 {
-                    if (static_cast<ParentSpaceNode*>(pathToWorldSpace.Spaces.QBuffer())[index].unk00 && static_cast<ParentSpaceNode*>(pathToWorldSpace.Spaces.QBuffer())[index].unk08 == apWorldSpace && index - 1 < doorCount)
+                    if (static_cast<ParentSpaceNode*>(pathToWorldSpace.Spaces.QBuffer())[index].bWorldSpace && static_cast<ParentSpaceNode*>(pathToWorldSpace.Spaces.QBuffer())[index].pWorldSpace == apWorldSpace && index - 1 < doorCount)
                         returnPos = static_cast<TeleportLink*>(pathToWorldSpace.Doors.QBuffer())[index - 1].unk08;
                 }
             }

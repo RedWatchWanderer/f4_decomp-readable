@@ -44,14 +44,14 @@ public:
     void ClearDataComponent();
     void CopyComponent(BaseFormComponent* copy);   // src: CommonLibF4 FormComponents.h (BaseFormComponent slot 06; vtable from the f4decomp symbol map)
 
-    uint16_t unknown008;   // 08
+    uint16_t usAttackDamage;   // 08
 };
 
 void TESAttackDamageForm::CopyComponent(BaseFormComponent* copy)
 {
     TESAttackDamageForm* other = dynamic_cast<TESAttackDamageForm*>(copy);
     if (other)
-        unknown008 = other->unknown008;
+        usAttackDamage = other->usAttackDamage;
 }
 }   // namespace ns_TESAttackDamageForm_CopyComponent
 

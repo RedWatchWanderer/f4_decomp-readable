@@ -853,17 +853,17 @@ class MemoryHeap
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
+	virtual void Size();
+	virtual void GetMemoryStats();
+	virtual void ContainsBlockImpl();
+	virtual void AllocateAlignImpl();
+	virtual void DeallocateAlignImpl();
+	virtual void TryAllocateImpl();
+	virtual void GetName();
+	virtual void Allocate();
 	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
+	virtual void PointerInHeap();
+	virtual void TotalSize();
 	virtual void Deallocate(void* apMemory);
 };
 
@@ -965,17 +965,17 @@ class MemoryHeap
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
+	virtual void Size();
+	virtual void GetMemoryStats();
+	virtual void ContainsBlockImpl();
+	virtual void AllocateAlignImpl();
+	virtual void DeallocateAlignImpl();
+	virtual void TryAllocateImpl();
+	virtual void GetName();
+	virtual void Allocate();
 	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
+	virtual void PointerInHeap();
+	virtual void TotalSize();
 	virtual void Deallocate(void* apMemory);
 };
 
@@ -1891,21 +1891,21 @@ class ID3D11PixelShader;
 class ID3D11Device
 {
 public:
-        virtual void unknown000() = 0;
-        virtual void unknown008() = 0;
-        virtual void unknown010() = 0;
-        virtual void unknown018() = 0;
-        virtual void unknown020() = 0;
-        virtual void unknown028() = 0;
-        virtual void unknown030() = 0;
-        virtual void unknown038() = 0;
-        virtual void unknown040() = 0;
-        virtual void unknown048() = 0;
-        virtual void unknown050() = 0;
-        virtual void unknown058() = 0;
-        virtual void unknown060() = 0;
-        virtual void unknown068() = 0;
-        virtual void unknown070() = 0;
+        virtual void QueryInterface() = 0;
+        virtual void AddRef() = 0;
+        virtual void Release() = 0;
+        virtual void CreateBuffer() = 0;
+        virtual void CreateTexture1D() = 0;
+        virtual void CreateTexture2D() = 0;
+        virtual void CreateTexture3D() = 0;
+        virtual void CreateShaderResourceView() = 0;
+        virtual void CreateUnorderedAccessView() = 0;
+        virtual void CreateRenderTargetView() = 0;
+        virtual void CreateDepthStencilView() = 0;
+        virtual void CreateInputLayout() = 0;
+        virtual void CreateVertexShader() = 0;
+        virtual void CreateGeometryShader() = 0;
+        virtual void CreateGeometryShaderWithStreamOutput() = 0;
         virtual long CreatePixelShader(const void* byteCode, size_t length, void* classLinkage, ID3D11PixelShader** shader) = 0;
 };
 
@@ -1929,11 +1929,11 @@ namespace Scaleform
             // src: PDB 1.10.155 (struct, the binary, its size and the uniform table; the other members are not used here)
             struct FragShaderDesc
             {
-                unsigned char unknown000[0x10];
+                unsigned char QueryInterface[0x10];
                 const unsigned char* pBinary;
                 int BinarySize;
                 const UniformVar* Uniforms;
-                unsigned char unknown028[8];
+                unsigned char CreateTexture2D[8];
             };
 
             enum { SU_Count = 25 };
@@ -2851,19 +2851,19 @@ void BlockList::Scaleform_Render_PagedItemBuffer_ensureCountAvailable_VertexElem
 namespace ns_Scaleform_HashSetBase_setRawCapacity_SourceFormatHash {
 struct MemoryHeap {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
+    virtual void Size();
+    virtual void GetMemoryStats();
+    virtual void ContainsBlockImpl();
+    virtual void AllocateAlignImpl();
+    virtual void DeallocateAlignImpl();
+    virtual void TryAllocateImpl();
+    virtual void GetName();
+    virtual void Allocate();
+    virtual void Deallocate();
     virtual void* Alloc(uintptr_t size, const AllocInfo* info);
-    virtual void v11();
+    virtual void TotalSize();
     virtual void Free(void* ptr);
-    virtual void v13();
+    virtual void ShouldTrySmallBlockPools();
     virtual void* AllocAutoHeap(const void* thisPtr, uintptr_t size, const AllocInfo* info);
 };
 

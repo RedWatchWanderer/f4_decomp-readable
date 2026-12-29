@@ -13,10 +13,10 @@ namespace ns_hknpVehicleDefaultVelocityDamper_ctor {
 class hknpVehicleVelocityDamper
 {
 public:
-    hknpVehicleVelocityDamper() : unk08((uint32_t)0xffff0001) {}
+    hknpVehicleVelocityDamper() : m_memSizeAndRefCount((uint32_t)0xffff0001) {}
     virtual ~hknpVehicleVelocityDamper();
 
-    uint32_t unk08;   // 08
+    uint32_t m_memSizeAndRefCount;   // 08
     uint8_t pad0C[0x4];
 };
 

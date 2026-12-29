@@ -42,22 +42,22 @@ public:
 		HK_REFERENCE_POSE_ANIMATION = 6
 	};
 
-	virtual void unknown020();
-	virtual void unknown028();
+	virtual void sampleTracks();
+	virtual void samplePartialTracks();
 	virtual void sampleIndividualTransformTracks();
 	virtual void sampleIndividualFloatTracks();
 	virtual void getSizeInBytes();
 	virtual void getNumOriginalFrames();
-	virtual void unknown050();
-	virtual void unknown058();
-	virtual void unknown060();
-	virtual void unknown068();
-	virtual void unknown070();
-	virtual void unknown078();
-	virtual void unknown080();
+	virtual void getNumDataChunks();
+	virtual void getDataChunks();
+	virtual void getMaxSizeOfCombinedDataChunks();
+	virtual void getMaxDecompressionTempBytes();
+	virtual void getExtractedMotionReferenceFrame();
+	virtual void getExtractedMotionDeltaReferenceFrame();
+	virtual void getNumAnnotations();
 	virtual void getAnnotations();
 	virtual void requiresSkeleton();
-	virtual void unknown098();
+	virtual void getSkeleton();
 	virtual void setSkeleton(const hkaSkeleton* apSkeleton);
 
 	AnimationType type;
@@ -95,7 +95,7 @@ public:
 	void* unknown000;
 	unsigned __int64 unknown008;
 	void* m_variableBindingSet_m_pntr;
-	void* unknown018;
+	void* m_cachedBindables_m_data;
 	void* unknown020;
 	void* unknown028;
 	unsigned __int64 m_userData;
@@ -123,11 +123,11 @@ public:
 	void* unknown060;
 	void* unknown068;
 	void* unknown070;
-	void* unknown078;
+	void* m_syncInfo;
 	void* unknown080;
 	hkStringPtr animationBundleName;
 	hkStringPtr animationName;
-	void* unknown098;
+	void* m_triggers_m_pntr;
 	void* unknown0a0;
 	void* unknown0a8;
 	void* unknown0b0;

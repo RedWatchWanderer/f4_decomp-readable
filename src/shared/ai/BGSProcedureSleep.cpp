@@ -1445,7 +1445,7 @@ public:
     virtual void vf08();
     virtual void vf09();
     virtual void vf0a();
-    virtual void vf0b();
+    virtual void DoWriteNumericID();
     // src: reasoned name (slot 12, writes a pathing request smart pointer)
     virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
 };
@@ -1502,11 +1502,11 @@ class IProcedureTreeExecState
 {
 public:
     virtual ~IProcedureTreeExecState();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual void QType();
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, CustomActorPackageData* apCustomData);   // slot 6
 };
 
@@ -1770,12 +1770,12 @@ class IProcedureTreeExecState
 {
 public:
     virtual ~IProcedureTreeExecState();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual void QType();
+    virtual void SaveGame();
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData);   // slot 7
 };
 
@@ -1834,14 +1834,14 @@ __int64 BGSProcedureSitSleepExecState_SetExternalTarget(void*, void*);
 class BGSProcedureSitSleepExecState
 {
 public:
-    void* unk08;
+    void* pFurniture;
 
     virtual __int64 InitLoadGame();
 };
 
 __int64 BGSProcedureSitSleepExecState::InitLoadGame()
 {
-    return BGSProcedureSitSleepExecState_SetExternalTarget(this, unk08);
+    return BGSProcedureSitSleepExecState_SetExternalTarget(this, pFurniture);
 }
 }   // namespace ns_BGSProcedureSitSleepExecState_InitLoadGame
 
@@ -2357,12 +2357,12 @@ struct ParamList {
 // The base of every AI procedure.  src: RTTI
 class BGSProcedureBase {
 public:
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     ParamList  params;  // 08
-    uint32_t             unk28;   // 28
-    uint64_t             unk30;   // 30
+    uint32_t             uiFlags;   // 28
+    uint64_t             pFlagOverrides;   // 30
 };
 
 // A procedure with a fixed table of parameter types.  src: RTTI
@@ -2417,12 +2417,12 @@ struct ParamList {
 // The base of every AI procedure.  src: RTTI
 class BGSProcedureBase {
 public:
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     ParamList  params;  // 08
-    uint32_t             unk28;   // 28
-    uint64_t             unk30;   // 30
+    uint32_t             uiFlags;   // 28
+    uint64_t             pFlagOverrides;   // 30
 };
 
 // A procedure with a fixed table of parameter types.  src: RTTI
@@ -2473,13 +2473,13 @@ struct BGSProcedureBaseUnknown28
 class BGSProcedureBase
 {
 public:
-    BGSProcedureBase() : unknown20(false)
+    BGSProcedureBase() : Parameters_bPointerMode(false)
     {
     }
     virtual ~BGSProcedureBase();
 
     BGSProcedureBaseArray unknown08;
-    bool unknown20;
+    bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
 
@@ -2527,13 +2527,13 @@ struct BGSProcedureBaseUnknown28
 class BGSProcedureBase
 {
 public:
-    BGSProcedureBase() : unknown20(false)
+    BGSProcedureBase() : Parameters_bPointerMode(false)
     {
     }
     virtual ~BGSProcedureBase();
 
     BGSProcedureBaseArray unknown08;
-    bool unknown20;
+    bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
 
@@ -2860,8 +2860,8 @@ struct RefCounted {
 
 struct BGSProcedureSitSleepExecState {
     void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pFurniture;
+    uint64_t pActivateExecState;
     RefCounted* ref18;
 };
 

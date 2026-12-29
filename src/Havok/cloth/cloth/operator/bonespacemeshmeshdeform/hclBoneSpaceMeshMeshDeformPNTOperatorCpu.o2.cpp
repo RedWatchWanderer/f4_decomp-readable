@@ -29,15 +29,15 @@ extern unsigned char hclBoneSpaceMeshMeshDeformPNTOperator_vftable;
 struct hclBoneSpaceMeshMeshDeformPNTOperator
 {
     void*         vftable;      // 0x00
-    uint32_t      field_08;     // 0x08 set by the base
+    uint32_t      m_memSizeAndRefCount;     // 0x08 set by the base
     uint32_t      field_0C;     // 0x0C set by the base
     unsigned char named[0x88];  // 0x10 named object held by the operator base
-    uint64_t      field_98;     // 0x98
-    uint32_t      field_A0;     // 0xA0
-    uint32_t      field_A4;     // 0xA4
-    uint64_t      field_A8;     // 0xA8
-    uint32_t      field_B0;     // 0xB0
-    uint32_t      field_B4;     // 0xB4
+    uint64_t      m_localPNTs_m_data;     // 0x98
+    uint32_t      m_localPNTs_m_size;     // 0xA0
+    uint32_t      m_localPNTs_m_capacityAndFlags;     // 0xA4
+    uint64_t      m_localUnpackedPNTs_m_data;     // 0xA8
+    uint32_t      m_localUnpackedPNTs_m_size;     // 0xB0
+    uint32_t      m_localUnpackedPNTs_m_capacityAndFlags;     // 0xB4
 };
 
 hclBoneSpaceMeshMeshDeformPNTOperator* hclBoneSpaceMeshMeshDeformPNTOperator_ctor(hclBoneSpaceMeshMeshDeformPNTOperator* self)
@@ -49,17 +49,17 @@ hclBoneSpaceMeshMeshDeformPNTOperator* hclBoneSpaceMeshMeshDeformPNTOperator_cto
     void*& table = self->vftable;
     table = &hclBoneSpaceMeshMeshDeformPNTOperator_vftable;
 
-    self->field_A4 = 0x80000000;
-    self->field_98 = 0;
+    self->m_localPNTs_m_capacityAndFlags = 0x80000000;
+    self->m_localPNTs_m_data = 0;
 
     // This one is cleared here: the label's text is taken straight after it, and the two caches
     // that follow it are cleared after that.
-    uint32_t& clearedA0 = self->field_A0;
+    uint32_t& clearedA0 = self->m_localPNTs_m_size;
     clearedA0 = 0;
 
-    self->field_A8 = 0;
-    self->field_B0 = 0;
-    self->field_B4 = 0x80000000;
+    self->m_localUnpackedPNTs_m_data = 0;
+    self->m_localUnpackedPNTs_m_size = 0;
+    self->m_localUnpackedPNTs_m_capacityAndFlags = 0x80000000;
 
     hkStringPtr_operator_assign_char(self->named, "Bone-Space Mesh Mesh Deform Operator (PNT)");
     return self;

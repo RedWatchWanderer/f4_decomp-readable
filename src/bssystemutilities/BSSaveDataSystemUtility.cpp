@@ -295,10 +295,10 @@ class BSSaveDataSystemUtility {
 public:
     virtual ~BSSaveDataSystemUtility() {}
 
-    void* unk008;
+    void* pSaveDataEventCallback;
     void* unk010;
-    void* unk018;
-    void* unk020;
+    void* FilterID;
+    void* pSaveDataFile;
     void* unk028;
     void* unk030;
     void* unk038;

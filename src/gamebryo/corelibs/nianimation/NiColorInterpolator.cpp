@@ -36,10 +36,10 @@ class NiColorInterpolator : public NiKeyBasedInterpolator
 public:
     void CopyMembers(NiColorInterpolator*, NiCloningProcess&);
 
-    uint32_t unknown018;
-    uint32_t unknown01c;
-    uint32_t unknown020;
-    uint32_t unknown024;
+    uint32_t m_kColorValue_r;
+    uint32_t m_kColorValue_g;
+    uint32_t m_kColorValue_b;
+    uint32_t m_kColorValue_a;
     NiPointer<NiColorData> m_spColorData;
     uint32_t m_uiLastIdx;
 };
@@ -54,10 +54,10 @@ void NiColorInterpolator::CopyMembers(NiColorInterpolator* dest, NiCloningProces
 {
     // 0x141c2c970 is NiKeyBasedInterpolator::CopyMembers (PDB 1.10.155); the shared map names this address NiKeyBasedInterpolator::LinkObject
     NiKeyBasedInterpolator::NiKeyBasedInterpolator_CopyMembers(dest, cloning);
-    dest->unknown018 = this->unknown018;
-    dest->unknown01c = this->unknown01c;
-    dest->unknown020 = this->unknown020;
-    dest->unknown024 = this->unknown024;
+    dest->m_kColorValue_r = this->m_kColorValue_r;
+    dest->m_kColorValue_g = this->m_kColorValue_g;
+    dest->m_kColorValue_b = this->m_kColorValue_b;
+    dest->m_kColorValue_a = this->m_kColorValue_a;
     dest->m_spColorData = this->m_spColorData;
     dest->m_uiLastIdx = this->m_uiLastIdx;
 }

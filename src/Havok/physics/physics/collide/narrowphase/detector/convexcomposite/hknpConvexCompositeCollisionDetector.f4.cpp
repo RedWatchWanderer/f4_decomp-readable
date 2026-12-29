@@ -684,26 +684,26 @@ public:
 class hknpShape : public hkReferencedObject
 {
 public:
-    virtual void unknown20() = 0;
-    virtual void unknown28() = 0;
-    virtual void unknown30() = 0;
-    virtual void unknown38() = 0;
-    virtual void unknown40() = 0;
-    virtual void unknown48() = 0;
-    virtual void unknown50() = 0;
-    virtual void unknown58() = 0;
-    virtual void unknown60() = 0;
-    virtual void unknown68() = 0;
-    virtual void unknown70() = 0;
-    virtual void unknown78() = 0;
-    virtual void unknown80() = 0;
-    virtual void unknown88() = 0;
-    virtual void unknown90() = 0;
-    virtual void unknown98() = 0;
-    virtual void unknownA0() = 0;
-    virtual void unknownA8() = 0;
-    virtual void unknownB0() = 0;
-    virtual void unknownB8() = 0;
+    virtual void getType() = 0;
+    virtual void calcSize() = 0;
+    virtual void calcAabb() = 0;
+    virtual void getMutationSignals() = 0;
+    virtual void getNumberOfSupportVertices() = 0;
+    virtual void getSupportVertices() = 0;
+    virtual void getSupportingVertex() = 0;
+    virtual void convertVertexIdsToVertices() = 0;
+    virtual void getNumberOfFaces() = 0;
+    virtual void getFaceInfo() = 0;
+    virtual void getFaceVertices() = 0;
+    virtual void getSupportingFace() = 0;
+    virtual void calcMinAngleBetweenFaces() = 0;
+    virtual void getSignedDistances() = 0;
+    virtual void getSignedDistanceContacts() = 0;
+    virtual void createShapeKeyMask() = 0;
+    virtual void getShapeKeys() = 0;
+    virtual void getLeafShapes() = 0;
+    virtual void castRayImpl() = 0;
+    virtual void queryPointImpl() = 0;
     virtual void unknownC0() = 0;
     virtual void unknownC8() = 0;
     virtual hkUint8 calcLevelOfDetail(const hknpSolverInfo* solverInfo, const hknpCdBody* queryBody, hkUint8 currentLevelOfDetail) const = 0;   // d0
@@ -946,15 +946,15 @@ public:
     };
 
     virtual void unknown00() = 0;
-    virtual void unknown08() = 0;
-    virtual void unknown10() = 0;
-    virtual void unknown18() = 0;
-    virtual void unknown20() = 0;
-    virtual void unknown28() = 0;
-    virtual void unknown30() = 0;
-    virtual void unknown38() = 0;
-    virtual void unknown40() = 0;
-    virtual void unknown48() = 0;
+    virtual void getEnabledFunctions() = 0;
+    virtual void manifoldCreatedCallback() = 0;
+    virtual void manifoldProcessCallback() = 0;
+    virtual void manifoldDestroyedCallback() = 0;
+    virtual void postContactJacobianSetup() = 0;
+    virtual void postContactJacobianReused() = 0;
+    virtual void postContactSolve() = 0;
+    virtual void postContactImpulseClipped() = 0;
+    virtual void postConstraintExport() = 0;
     virtual int postCompositeQueryAabb(const hknpSimulationThreadContext& tl, const hknpModifierSharedData& sharedData,
                                        const hknpAabbQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
                                        const hknpShapeQueryInfo& targetShapeInfo, hknpShapeKey* keys, int numKeys,
@@ -965,8 +965,8 @@ public:
 class hknpConstraintSolver : public hkReferencedObject
 {
 public:
-    virtual void unknown20() = 0;
-    virtual void unknown28() = 0;
+    virtual void allocateTemps() = 0;
+    virtual void solveJacobians() = 0;
     virtual void unknown30() = 0;
     virtual void unknown38() = 0;
     virtual void unknown40() = 0;

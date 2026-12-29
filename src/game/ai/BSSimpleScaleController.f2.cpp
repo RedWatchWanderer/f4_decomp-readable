@@ -48,13 +48,13 @@ public:
     void* unk08;
     void* unk10;
     void* unk18;
-    float unk20;
+    float m_fHiKeyTime;
     float startTime;       // 24
     float lastUpdate;      // 28
-    float unk2C;
+    float m_fWeightedLastTime;
     void* unk30;
     ScaledObject* target;  // 38
-    void* unk40;
+    void* m_spNext_m_pObject;
     float startScale;      // 48
     float endScale;        // 4C
     float endTime;         // 50

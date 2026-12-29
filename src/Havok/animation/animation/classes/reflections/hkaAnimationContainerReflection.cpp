@@ -860,7 +860,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkaAnimation_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -892,9 +892,9 @@ struct hkRefPtr {
 
 struct hkMemoryAllocator {
     virtual void f00() = 0;
-    virtual void f08() = 0;
-    virtual void f10() = 0;
-    virtual void f18() = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual void bufAlloc() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
 
@@ -926,7 +926,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkaAnimationBinding_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -958,9 +958,9 @@ struct hkRefPtr {
 
 struct hkMemoryAllocator {
     virtual void f00() = 0;
-    virtual void f08() = 0;
-    virtual void f10() = 0;
-    virtual void f18() = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual void bufAlloc() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
 
@@ -992,7 +992,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkaBoneAttachment_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -1024,9 +1024,9 @@ struct hkRefPtr {
 
 struct hkMemoryAllocator {
     virtual void f00() = 0;
-    virtual void f08() = 0;
-    virtual void f10() = 0;
-    virtual void f18() = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual void bufAlloc() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
 
@@ -1058,7 +1058,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkaMeshBinding_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -1090,9 +1090,9 @@ struct hkRefPtr {
 
 struct hkMemoryAllocator {
     virtual void f00() = 0;
-    virtual void f08() = 0;
-    virtual void f10() = 0;
-    virtual void f18() = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual void bufAlloc() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
 
@@ -1124,7 +1124,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkaSkeleton_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -1156,9 +1156,9 @@ struct hkRefPtr {
 
 struct hkMemoryAllocator {
     virtual void f00() = 0;
-    virtual void f08() = 0;
-    virtual void f10() = 0;
-    virtual void f18() = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual void bufAlloc() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
 
@@ -1197,7 +1197,7 @@ class hkReferencedObject
 public:
     virtual void V0();
     virtual void V1();
-    virtual void V2();
+    virtual void getClassType();
     virtual void OnZeroReferences();
 
     // Drops one reference; the last one lets the object destroy itself.
@@ -1273,7 +1273,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkaAnimationBinding_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -1326,7 +1326,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkaBoneAttachment_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -1379,7 +1379,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkaMeshBinding_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -1432,7 +1432,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkaSkeleton_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -1508,7 +1508,7 @@ class hkReferencedObject
 public:
     virtual ~hkReferencedObject();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject() const;
 
     void removeReference() const
@@ -1942,7 +1942,7 @@ class hkReferencedObject
 public:
     virtual ~hkReferencedObject();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject() const;
 
     void removeReference() const

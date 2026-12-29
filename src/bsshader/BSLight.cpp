@@ -293,12 +293,12 @@ class BSLensFlareRenderData;
 
 class BSCullingProcess {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11();
-    virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
-    virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
+    virtual void GetRTTI(); virtual void V01(); virtual void V02(); virtual void IsSwitchNode();
+    virtual void IsFadeNode(); virtual void IsMultiBoundNode(); virtual void IsGeometry(); virtual void IsTriStrips();
+    virtual void IsTriShape(); virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape(); virtual void IsParticlesGeom();
+    virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight(); virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject();
     virtual ~BSCullingProcess() throw();
 };
 
@@ -1720,12 +1720,12 @@ class BSCullingProcess;
 class NiGeometry_x { public: char pad[0xbc]; int vertexCount; };
 class NiAVObject {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v0(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v3();
     virtual NiGeometry_x* AsGeometry();
     char pad[0x108 - 8];
     unsigned __int64 flags;
 };
-class NiRefObject { public: virtual ~NiRefObject(); virtual void v1(); virtual void v2(); };
+class NiRefObject { public: virtual ~NiRefObject(); virtual void DeleteThis(); virtual void v2(); };
 class BSLight : public NiRefObject {
 public:
     virtual bool IsDisabled();
@@ -1769,11 +1769,11 @@ class BSFadeNode;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual NiNode* IsNode();          // 20
-    virtual void Unk05();
+    virtual void IsSwitchNode();
     virtual BSFadeNode* IsFadeNode();  // 30
 
     bool GetFlag(unsigned int uiBit) const { return ((m_uFlags >> uiBit) & 1) != 0; }
@@ -1803,35 +1803,35 @@ class BSFadeNode : public NiNode {
 
 class BSCullingProcess {
 public:
-    virtual void Unk00();
+    virtual void GetRTTI();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
     virtual void Unk24();
     virtual void Unk25();
     virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
+    virtual void AppendVirtual();
+    virtual void AppendNonAccum();
     virtual void Unk29();
     virtual void Unk30();
     virtual bool TestBaseVisibility(const NiBound& kBound);  // F8
@@ -2605,7 +2605,7 @@ class BSPortalGraph
 {
 public:
     Block64 b0;
-    uint64_t f40;
+    uint64_t lMultiBoundRoomList_pBuffer;
     uint64_t f48;
     uint32_t uiCount;
 };

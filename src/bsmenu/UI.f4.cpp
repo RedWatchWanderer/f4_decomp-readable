@@ -502,23 +502,23 @@ class IMenu : public Scaleform::RefCountVImpl
 {
 public:
     virtual ~IMenu();
-    virtual void Unknown1();
-    virtual void Unknown2();
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
     virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& arMessage);
-    virtual void Unknown4();
-    virtual void Unknown5();
-    virtual void Unknown6();
-    virtual void Unknown7();
-    virtual void Unknown8();
-    virtual void Unknown9();
-    virtual void UnknownA();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
+    virtual void PassesRenderConditionText();
+    virtual void SetIsTopButtonBar();
+    virtual void OnMenuStackChanged();
+    virtual void OnMenuDisplayStateChanged();
     virtual void OnAddedToMenuStack();
     virtual void OnRemovedFromMenuStack();
     void SetCaptureThreadID();
     unsigned char unknown010[0x40];
     BSFixedString MenuName;
     MenuFlags Flags;
-    unsigned unknown05C;
+    unsigned AdvanceWithoutRenderCount_Value;
     unsigned unknown060;
     unsigned char cDepth;
     unsigned char unknown065[3];
@@ -2133,12 +2133,12 @@ public:
 
 class IMenu : public Scaleform::RefCountVImpl {
 public:
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
     virtual bool PassesRenderConditionText(int aeContext, const BSFixedString& arCondition) const;
 
     void SetCaptureThreadID();
@@ -2317,10 +2317,10 @@ public:
     Unk40 unk080;
     Unk40 unk0C0;
     Unk40 unk100;
-    void* unk140;
+    void* pPendingRegistersA_pBuffer;
     void* unk148;
     void* unk150;
-    void* unk158;
+    void* pPendingUnregistersA_pBuffer;
     void* unk160;
     void* unk168;
     void* unk170;
@@ -2835,12 +2835,12 @@ namespace Scaleform
 class IMenu : public Scaleform::RefCountVImpl
 {
 public:
-    virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
     virtual void vf20();
     virtual void AdvanceMovie();                                                   // 28
-    virtual void vf30();
+    virtual void PostDisplay();
     virtual bool CanProcess(int aeType, const BSFixedString& arName);              // 38
     bool IsMenuDisplayEnabled() const;
 };
@@ -2942,24 +2942,24 @@ public:
 class IMenu : public Scaleform::RefCountVImpl
 {
 public:
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
+    virtual void PassesRenderConditionText();
+    virtual void SetIsTopButtonBar();
     // src: reasoned name (slot 9; GameMenuBase::OnMenuStackChanged 0x14210f550 takes the same arguments)
     virtual void OnMenuStackChanged(const BSFixedString& arTopMenuName, bool abPassesTopMenuTest);
 
     void* unk10;                         // 0x10
     void* unk18;                         // 0x18
-    void* unk20;                         // 0x20
+    void* MenuObj_pObjectInterface;                         // 0x20
     void* unk28;                         // 0x28
-    void* unk30;                         // 0x30
-    void* unk38;                         // 0x38
-    void* unk40;                         // 0x40
+    void* MenuObj_mValue;                         // 0x30
+    void* MenuObj_DataAux;                         // 0x38
+    void* pUIMovie_pObject;                         // 0x40
     BSFixedString CustomRendererName;    // 0x48
     BSFixedString MenuName;              // 0x50
 };

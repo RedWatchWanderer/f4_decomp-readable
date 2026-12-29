@@ -75,24 +75,24 @@ typedef const void* hkDataMemberHandle;
 // src: Havok SDK (hkDataObject.h)
 class hkDataArrayImpl : public hkDataRefCounted {
 public:
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
     virtual int getSize() const = 0;
 };
 
 class hkDataObjectImpl : public hkDataRefCounted {
 public:
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
+    virtual void getHandle();
+    virtual void getClass();
+    virtual void accessByName();
+    virtual void hasMember();
+    virtual void getMemberIterator();
+    virtual void isValid();
+    virtual void getNextMember();
+    virtual void getMemberName();
+    virtual void getMemberValue();
     virtual hkDataArrayImpl* asArray(hkDataMemberHandle handle) = 0;
     virtual const char* asString(hkDataMemberHandle handle) = 0;
     virtual hkInt64 asInt(hkDataMemberHandle handle) = 0;
@@ -289,41 +289,41 @@ typedef const void* hkDataMemberHandle;
 class hkDataArrayImpl : public hkDataRefCounted {
 public:
     virtual hkTypeManager::Type* getType() const = 0;
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
     virtual int getSize() const = 0;
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown0A();
-    virtual void Unknown0B();
-    virtual void Unknown0C();
+    virtual void getClass();
+    virtual void getWorld();
+    virtual void asStridedBasicArray();
+    virtual void getUnderlyingIntegerSize();
+    virtual void swizzleObjectMember();
+    virtual void asVec();
+    virtual void setVec();
     virtual const char* asString(int index) = 0;
-    virtual void Unknown0E();
+    virtual void setString();
     virtual hkReal asReal(int index) = 0;
-    virtual void Unknown10();
+    virtual void setReal();
     virtual void Unknown11();
-    virtual void Unknown12();
+    virtual void setInt();
     virtual hkInt64 asInt(int index) = 0;
-    virtual void Unknown14();
+    virtual void setInt64();
     virtual hkDataObjectImpl* asObject(int index) = 0;
-    virtual void Unknown16();
+    virtual void setObject();
     virtual hkDataArrayImpl* asArray(int index) = 0;
 };
 
 class hkDataObjectImpl : public hkDataRefCounted {
 public:
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
+    virtual void getHandle();
+    virtual void getClass();
+    virtual void accessByName();
+    virtual void hasMember();
+    virtual void getMemberIterator();
+    virtual void isValid();
+    virtual void getNextMember();
+    virtual void getMemberName();
+    virtual void getMemberValue();
     virtual hkDataArrayImpl* asArray(hkDataMemberHandle handle) = 0;
     virtual const char* asString(hkDataMemberHandle handle) = 0;
     virtual hkInt64 asInt(hkDataMemberHandle handle) = 0;

@@ -105,24 +105,24 @@ public:
 
 	uint64_t unk20;  // 20
 	uint64_t unk28;  // 28
-	uint64_t unk30;  // 30
+	uint64_t m_inputTrianglesSubset_m_data;  // 30
 	uint64_t unk38;  // 38
-	uint64_t unk40;  // 40
+	uint64_t m_triangleFromMeshTransforms_m_data;  // 40
 	uint64_t unk48;  // 48
-	uint64_t unk50;  // 50
+	uint64_t m_objectSpaceDeformer_m_fourBlendEntries_m_data;  // 50
 	uint64_t unk58;  // 58
-	uint64_t unk60;  // 60
+	uint64_t m_objectSpaceDeformer_m_threeBlendEntries_m_data;  // 60
 	uint64_t unk68;  // 68
-	uint64_t unk70;  // 70
+	uint64_t m_objectSpaceDeformer_m_twoBlendEntries_m_data;  // 70
 	uint64_t unk78;  // 78
-	uint64_t unk80;  // 80
+	uint64_t m_objectSpaceDeformer_m_oneBlendEntries_m_data;  // 80
 	uint64_t unk88;  // 88
-	uint64_t unk90;  // 90
+	uint64_t m_objectSpaceDeformer_m_controlBytes_m_data;  // 90
 	uint64_t unk98;  // 98
 	uint64_t unkA0;  // A0
-	uint64_t unkA8;  // A8
+	uint64_t m_localPNs_m_data;  // A8
 	uint64_t unkB0;  // B0
-	uint64_t unkB8;  // B8
+	uint64_t m_localUnpackedPNs_m_data;  // B8
 	uint64_t unkC0;  // C0
 	uint64_t unkC8;  // C8
 };
@@ -251,9 +251,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void bufFree(void* a_data, int32_t a_numBytes);
 };
 

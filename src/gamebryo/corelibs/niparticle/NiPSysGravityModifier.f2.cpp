@@ -27,33 +27,33 @@ namespace ns_NiPSysGravityModifier_IsEqual {
 struct NiPSysGravityModifier
 {
 	char pad00[0x30];
-	NiObject* field30;  // +0x30
-	float field38;  // +0x38
-	float field3C;  // +0x3C
-	float field40;  // +0x40
-	float field44;  // +0x44
-	float field48;  // +0x48
-	uint32_t field4C;  // +0x4C
-	float field50;  // +0x50
-	float field54;  // +0x54
-	bool field58;  // +0x58
+	NiObject* m_pkGravityObj;  // +0x30
+	float m_kGravityAxis_x;  // +0x38
+	float m_kGravityAxis_y;  // +0x3C
+	float m_kGravityAxis_z;  // +0x40
+	float m_fDecay;  // +0x44
+	float m_fStrength;  // +0x48
+	uint32_t m_eType;  // +0x4C
+	float m_fTurbulence;  // +0x50
+	float m_fScale;  // +0x54
+	bool m_bWorldAligned;  // +0x58
 };
 
 bool NiPSysModifier_IsEqual(NiPSysGravityModifier* self, NiPSysGravityModifier* other);
 
 bool NiPSysGravityModifier_IsEqual(NiPSysGravityModifier* self, NiPSysGravityModifier* other)
 {
-	if (!(NiPSysModifier_IsEqual(self, other) && !(self->field30 && !other->field30 || !self->field30 && other->field30) && (!self->field30 || !other->field30 || self->field30->IsEqual(other->field30))
-		&& other->field38 == self->field38
-		&& other->field3C == self->field3C
-		&& other->field40 == self->field40
-		&& other->field44 == self->field44
-		&& other->field48 == self->field48
-		&& other->field4C == self->field4C
-		&& other->field50 == self->field50
-		&& other->field54 == self->field54))
+	if (!(NiPSysModifier_IsEqual(self, other) && !(self->m_pkGravityObj && !other->m_pkGravityObj || !self->m_pkGravityObj && other->m_pkGravityObj) && (!self->m_pkGravityObj || !other->m_pkGravityObj || self->m_pkGravityObj->IsEqual(other->m_pkGravityObj))
+		&& other->m_kGravityAxis_x == self->m_kGravityAxis_x
+		&& other->m_kGravityAxis_y == self->m_kGravityAxis_y
+		&& other->m_kGravityAxis_z == self->m_kGravityAxis_z
+		&& other->m_fDecay == self->m_fDecay
+		&& other->m_fStrength == self->m_fStrength
+		&& other->m_eType == self->m_eType
+		&& other->m_fTurbulence == self->m_fTurbulence
+		&& other->m_fScale == self->m_fScale))
 		return false;
-	if (other->field58 != self->field58)
+	if (other->m_bWorldAligned != self->m_bWorldAligned)
 		return false;
 	return true;
 }

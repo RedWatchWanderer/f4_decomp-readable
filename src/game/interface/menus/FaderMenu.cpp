@@ -190,7 +190,7 @@ namespace InterfaceStrings {
 class PlayerControls {
 public:
     uint8_t pad00[0x251];
-    bool unknown251;              // +251
+    bool bBlockPlayerInput;              // +251
 };
 // The player controls singleton.  src: PC_PDB_2019 (PlayerControls* pinstanceS)
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
@@ -299,7 +299,7 @@ UI_MESSAGE_RESULTS FaderMenu::ProcessMessage(UIMessage& arMessage)
             }
             bBlockPlayerInput = data->blockPlayerInput;
             if (bBlockPlayerInput) {
-                BSTSingletonSDMBase_pinstanceS_PlayerControls->unknown251 = true;
+                BSTSingletonSDMBase_pinstanceS_PlayerControls->bBlockPlayerInput = true;
             }
         }
         break;
@@ -321,7 +321,7 @@ UI_MESSAGE_RESULTS FaderMenu::ProcessMessage(UIMessage& arMessage)
         m_FadeCallback.reset();
         result = kMessageResult_Handled;
         if (bBlockPlayerInput) {
-            BSTSingletonSDMBase_pinstanceS_PlayerControls->unknown251 = false;
+            BSTSingletonSDMBase_pinstanceS_PlayerControls->bBlockPlayerInput = false;
         }
         break;
     }

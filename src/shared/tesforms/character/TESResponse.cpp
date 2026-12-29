@@ -227,7 +227,7 @@ namespace BSStreamer
         void Skip(uint32_t size) const { current += size; }
 
         void* unk00;
-        void* unk08;
+        void* pVoiceSound;
         mutable const uint8_t* current; // src: reasoned name
         uint16_t version;               // src: reasoned name
     };
@@ -241,12 +241,12 @@ public:
     void LoadFrom(const BSStreamer::ScrapStreamer& stream);
 
     BGSKeyword* keyword; // src: reasoned name
-    uint64_t unk08;
-    int32_t unk10;
-    int32_t unk14;
-    uint16_t unk18;
-    uint8_t unk1A;
-    uint8_t unk1B;
+    uint64_t pVoiceSound;
+    int32_t CameraTargetAliasID;
+    int32_t CameraLocationAliasID;
+    uint16_t uiPercent;
+    uint8_t ucResponseID;
+    uint8_t bUseEmotion;
 };
 
 // src: PC_PDB_2019 0x140611bc0
@@ -271,21 +271,21 @@ void RESPONSE_DATA_FILE::LoadFrom(const BSStreamer::ScrapStreamer& stream)
         stream.Skip(4);
     }
     uint32_t value = 0;
-    stream.Read(unk1A);
+    stream.Read(ucResponseID);
     stream.Read(value);
-    stream.Read(unk1B);
-    stream.Read(unk18);
+    stream.Read(bUseEmotion);
+    stream.Read(uiPercent);
     if (stream.version >= 0x74)
     {
-        stream.Read(unk10);
-        stream.Read(unk14);
+        stream.Read(CameraTargetAliasID);
+        stream.Read(CameraLocationAliasID);
     }
     else
     {
-        unk10 = -1;
-        unk14 = -1;
+        CameraTargetAliasID = -1;
+        CameraLocationAliasID = -1;
     }
-    unk08 = value;
+    pVoiceSound = value;
 }
 }   // namespace ns_RESPONSE_DATA_FILE_LoadFrom
 

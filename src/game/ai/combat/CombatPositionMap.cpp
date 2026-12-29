@@ -994,9 +994,9 @@ class CombatObject
 {
 public:
     virtual ~CombatObject();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
     virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 
     void* pUnknown08;

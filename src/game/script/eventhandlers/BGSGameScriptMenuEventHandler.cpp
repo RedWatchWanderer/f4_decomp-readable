@@ -631,7 +631,7 @@ struct AutoLock {
 };
 
 struct TutorialEvent {
-    uint64_t unk0;
+    uint64_t EventName_pData;
     void* msg;
 };
 
@@ -1835,9 +1835,9 @@ class BSStorage
 {
 public:
     virtual ~BSStorage();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual BSStorageDefs::ErrorCode Read(uint64_t auiSize, void* apBuffer) const;    // 0x04
 
     // reads one value; the value is left alone when the read fails
@@ -1929,9 +1929,9 @@ namespace BSScript
     {
     public:
         virtual ~IVirtualMachine();
-        virtual void Unk01();
-        virtual void Unk02();
-        virtual void Unk03();
+        virtual void GetSize();
+        virtual void GetPosition();
+        virtual void Seek();
         virtual void Unk04();
         virtual void Unk05();
         virtual void Unk06();
@@ -1996,9 +1996,9 @@ namespace BSScript
     {
     public:
         virtual ~IVMSaveLoadInterface();
-        virtual void Unk01();
-        virtual void Unk02();
-        virtual void Unk03();
+        virtual void GetSize();
+        virtual void GetPosition();
+        virtual void Seek();
         virtual void Unk04();
         virtual void Unk05();
         virtual void Unk06();
@@ -3782,10 +3782,10 @@ class Object;
 class IVMSaveLoadInterface {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual void Slot5();
     virtual void Slot6();
     virtual void Slot7();
@@ -3809,10 +3809,10 @@ struct WriteBuffer {
 class BSStorage {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual BSStorageDefs::ErrorCode Write(size_t size, const unsigned char* data);
     uintptr_t unknown08;
     WriteBuffer* buffer;
@@ -4553,10 +4553,10 @@ class BSStorage
 {
 public:
     virtual ~BSStorage();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual BSStorageDefs::ErrorCode Write(unsigned __int64 auiBytes, const char* apData) throw();
 
     BSStorageDefs::ErrorCode BSStorage_PrepareStreamBuffer(unsigned __int64 auiBytes) throw();

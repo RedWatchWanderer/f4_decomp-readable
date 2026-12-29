@@ -88,14 +88,14 @@ class PipboyValue
 {
 public:
     virtual ~PipboyValue();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     virtual void NotifyChanged();
 
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pParentValue;
 };
 
 class PipboyBoolValue : public PipboyValue
@@ -165,7 +165,7 @@ class PipboyObject
 public:
     uint64_t  unk00;
     uint64_t  unk08;
-    uint64_t  unk10;
+    uint64_t  pParentValue;
     MemberMap members;           // +0x18
 };
 
@@ -175,200 +175,200 @@ class PlayerCharacter
 {
 public:
     virtual void Slot000();
-    virtual void Slot001();
-    virtual void Slot002();
-    virtual void Slot003();
-    virtual void Slot004();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot005();
     virtual void Slot006();
-    virtual void Slot007();
-    virtual void Slot008();
-    virtual void Slot009();
-    virtual void Slot010();
-    virtual void Slot011();
-    virtual void Slot012();
-    virtual void Slot013();
-    virtual void Slot014();
-    virtual void Slot015();
-    virtual void Slot016();
-    virtual void Slot017();
-    virtual void Slot018();
-    virtual void Slot019();
-    virtual void Slot020();
-    virtual void Slot021();
-    virtual void Slot022();
-    virtual void Slot023();
-    virtual void Slot024();
-    virtual void Slot025();
-    virtual void Slot026();
-    virtual void Slot027();
-    virtual void Slot028();
-    virtual void Slot029();
-    virtual void Slot030();
-    virtual void Slot031();
-    virtual void Slot032();
-    virtual void Slot033();
-    virtual void Slot034();
-    virtual void Slot035();
-    virtual void Slot036();
-    virtual void Slot037();
-    virtual void Slot038();
-    virtual void Slot039();
-    virtual void Slot040();
-    virtual void Slot041();
-    virtual void Slot042();
-    virtual void Slot043();
-    virtual void Slot044();
-    virtual void Slot045();
-    virtual void Slot046();
-    virtual void Slot047();
-    virtual void Slot048();
-    virtual void Slot049();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Slot050();
     virtual void Slot051();
-    virtual void Slot052();
-    virtual void Slot053();
-    virtual void Slot054();
-    virtual void Slot055();
-    virtual void Slot056();
-    virtual void Slot057();
-    virtual void Slot058();
-    virtual void Slot059();
-    virtual void Slot060();
-    virtual void Slot061();
-    virtual void Slot062();
-    virtual void Slot063();
-    virtual void Slot064();
-    virtual void Slot065();
-    virtual void Slot066();
-    virtual void Slot067();
-    virtual void Slot068();
-    virtual void Slot069();
-    virtual void Slot070();
-    virtual void Slot071();
-    virtual void Slot072();
-    virtual void Slot073();
-    virtual void Slot074();
-    virtual void Slot075();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void Slot076();
     virtual void Slot077();
-    virtual void Slot078();
-    virtual void Slot079();
-    virtual void Slot080();
-    virtual void Slot081();
-    virtual void Slot082();
-    virtual void Slot083();
-    virtual void Slot084();
-    virtual void Slot085();
-    virtual void Slot086();
-    virtual void Slot087();
-    virtual void Slot088();
-    virtual void Slot089();
-    virtual void Slot090();
-    virtual void Slot091();
-    virtual void Slot092();
-    virtual void Slot093();
-    virtual void Slot094();
-    virtual void Slot095();
-    virtual void Slot096();
-    virtual void Slot097();
-    virtual void Slot098();
-    virtual void Slot099();
-    virtual void Slot100();
-    virtual void Slot101();
-    virtual void Slot102();
-    virtual void Slot103();
-    virtual void Slot104();
-    virtual void Slot105();
-    virtual void Slot106();
-    virtual void Slot107();
-    virtual void Slot108();
-    virtual void Slot109();
-    virtual void Slot110();
-    virtual void Slot111();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene();
+    virtual void SetCurrentScene();
+    virtual void UpdateInDialogue();
+    virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch();
+    virtual void StopCurrentDialogue();
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause();
+    virtual void GetActorCause();
+    virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle();
+    virtual void GetStartingLocation();
+    virtual void SetStartingPosition();
+    virtual void UpdateRefLight();
+    virtual void RemoveItem();
+    virtual void AddWornOutfitImpl();
+    virtual void AddWornItem();
     virtual void Slot112();
     virtual void Slot113();
-    virtual void Slot114();
-    virtual void Slot115();
-    virtual void Slot116();
-    virtual void Slot117();
-    virtual void Slot118();
-    virtual void Slot119();
-    virtual void Slot120();
-    virtual void Slot121();
-    virtual void Slot122();
-    virtual void Slot123();
-    virtual void Slot124();
-    virtual void Slot125();
-    virtual void Slot126();
-    virtual void Slot127();
-    virtual void Slot128();
-    virtual void Slot129();
-    virtual void Slot130();
-    virtual void Slot131();
-    virtual void Slot132();
-    virtual void Slot133();
-    virtual void Slot134();
-    virtual void Slot135();
-    virtual void Slot136();
-    virtual void Slot137();
-    virtual void Slot138();
+    virtual void SetEquipStateLocked();
+    virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot();
+    virtual void RemoveAllObjectsWorn();
+    virtual void PostRemoveWornObject();
+    virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight();
+    virtual void AddObjecttoContainer();
+    virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster();
+    virtual void GetMagicTarget();
+    virtual void IsChild();
+    virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase();
+    virtual void GetFaceNodeSkinned();
+    virtual void GetFaceNode();
+    virtual void ClampToGround();
+    virtual void DetachHavok();
+    virtual void InitHavok();
+    virtual void Load3D();
+    virtual void Release3DRelatedData();
+    virtual void Set3D();
+    virtual void ShouldBackgroundClone();
+    virtual void IsReadyForAttach();
     virtual void Slot139();
     virtual void Slot140();
-    virtual void Slot141();
-    virtual void Slot142();
-    virtual void Slot143();
-    virtual void Slot144();
-    virtual void Slot145();
-    virtual void Slot146();
-    virtual void Slot147();
-    virtual void Slot148();
-    virtual void Slot149();
-    virtual void Slot150();
-    virtual void Slot151();
-    virtual void Slot152();
-    virtual void Slot153();
-    virtual void Slot154();
-    virtual void Slot155();
-    virtual void Slot156();
-    virtual void Slot157();
-    virtual void Slot158();
-    virtual void Slot159();
-    virtual void Slot160();
+    virtual void GetFullyLoaded3D();
+    virtual void Is3rdPersonVisible();
+    virtual void PopulateGraphProjectsToLoad();
+    virtual void GetTESModel();
+    virtual void GetVisualsRace();
+    virtual void GetPhysicsTransform();
+    virtual void GetBoundMin();
+    virtual void GetBoundMax();
+    virtual void GetBehaviorRootNameOverrides();
+    virtual void GetBehaviorRootNameReplacement();
+    virtual void GetBehaviorRootData();
+    virtual void OnHeadInitialized();
+    virtual void InitNonNPCAnimation();
+    virtual void CheckAndFixSkinAndBoneOrder();
+    virtual void ModifyAnimationUpdateData();
+    virtual void ShouldSaveAnimationOnUnloading();
+    virtual void ShouldSaveAnimationOnSaving();
+    virtual void ShouldPerformRevert();
+    virtual void UpdateAnimation();
+    virtual void CollectPickNodes();
     virtual void Slot161();
     virtual void Slot162();
-    virtual void Slot163();
-    virtual void Slot164();
-    virtual void Slot165();
-    virtual void Slot166();
-    virtual void Slot167();
-    virtual void Slot168();
-    virtual void Slot169();
-    virtual void Slot170();
-    virtual void Slot171();
-    virtual void Slot172();
-    virtual void Slot173();
-    virtual void Slot174();
-    virtual void Slot175();
-    virtual void Slot176();
-    virtual void Slot177();
-    virtual void Slot178();
+    virtual void GetCurrentBiped();
+    virtual void SetBiped();
+    virtual void AttachWeapon();
+    virtual void RemoveWeapon();
+    virtual void CreateInventoryList();
+    virtual void DestroyInventoryList();
+    virtual void SetRunsInLow();
+    virtual void SetObjectReference();
+    virtual void MoveHavok();
+    virtual void GetLinearVelocity();
+    virtual void ApplyMovementDelta();
+    virtual void SetActionComplete();
+    virtual void SetMovementComplete();
+    virtual void Disable();
+    virtual void ResetInventory();
+    virtual void GetCurrent3D();
     virtual void Slot179();
     virtual void Slot180();
     virtual void Slot181();
     virtual void Slot182();
-    virtual void Slot183();
-    virtual void Slot184();
-    virtual void Slot185();
-    virtual void Slot186();
-    virtual void Slot187();
-    virtual void Slot188();
-    virtual void Slot189();
-    virtual void Slot190();
-    virtual void Slot191();
-    virtual bool Slot192(int arg);
+    virtual void OnAddCellPerformQueueReference();
+    virtual void DoMoveToHigh();
+    virtual void TryMoveToMiddleLow();
+    virtual void TryChangeSkyCellActorsProcessLevel();
+    virtual void SetDisplayGeometry();
+    virtual void TryUpdateActorLastSeenTime();
+    virtual void SaveGameTest();
+    virtual void GetSaveParentCell();
+    virtual void SetParentCell();
+    virtual bool IsDead(int arg);
 
-    uint64_t unk008;
+    uint64_t SourceFiles_pArray;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
@@ -386,23 +386,23 @@ public:
     uint64_t unk080;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk0a0;
     uint64_t unk0a8;
     uint64_t unk0b0;
-    uint64_t unk0b8;
+    uint64_t pParentCell;
     uint64_t unk0c0;
     uint64_t unk0c8;
     uint64_t unk0d0;
     uint64_t unk0d8;
-    uint64_t unk0e0;
+    uint64_t data_pObjectReference;
     uint64_t unk0e8;
-    uint64_t unk0f0;
-    uint64_t unk0f8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList_pPtr;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
@@ -436,7 +436,7 @@ public:
     uint64_t unk210;
     uint64_t unk218;
     uint64_t unk220;
-    uint64_t unk228;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk230;
     uint64_t unk238;
     uint64_t unk240;
@@ -450,7 +450,7 @@ public:
     uint64_t unk280;
     uint64_t unk288;
     uint64_t unk290;
-    uint64_t unk298;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk2a0;
     uint64_t unk2a8;
     uint64_t unk2b0;
@@ -461,23 +461,23 @@ public:
     uint64_t unk2d8;
     uint64_t unk2e0;
     uint64_t unk2e8;
-    uint64_t unk2f0;
-    uint64_t unk2f8;
-    uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
-    uint64_t unk318;
-    uint64_t unk320;
-    uint64_t unk328;
-    uint64_t unk330;
-    uint64_t unk338;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
+    uint64_t pCurrentProcess;
+    uint64_t pActorMover;
+    uint64_t pSpeakingAnimArchType;
+    uint64_t spMovementController_pPtr;
+    uint64_t pInitialPackage;
+    uint64_t pCombatController;
+    uint64_t pVendorFaction;
+    uint64_t AVStorage_BaseValuesA_pBuffer;
     uint64_t unk340;
     uint64_t unk348;
-    uint64_t unk350;
+    uint64_t AVStorage_ModifiersA_pBuffer;
     uint64_t unk358;
     uint64_t unk360;
     uint64_t unk368;
-    uint64_t unk370;
+    uint64_t pExclusiveBranch;
     uint64_t unk378;
     uint64_t unk380;
     uint64_t unk388;
@@ -496,11 +496,11 @@ public:
     uint64_t unk3f0;
     uint64_t unk3f8;
     uint64_t unk400;
-    uint64_t unk408;
-    uint64_t unk410;
-    uint64_t unk418;
-    uint64_t unk420;
-    uint64_t unk428;
+    uint64_t pCastPowerItems;
+    uint64_t pSelectedPower;
+    uint64_t pRace;
+    uint64_t pPerks;
+    uint64_t spBiped_pPtr;
     uint64_t unk430;
     uint64_t unk438;
     uint32_t flags440;           // +0x440
@@ -610,7 +610,7 @@ void PipboyStatusData::Populate(bool full)
 
     object->members.Find(PipboyStatusData_IsDataUnavailableKeySC)->Set(false);
     PlayerCharacter* player = pPlayer_2;
-    object->members.Find(PipboyStatusData_IsPlayerDeadKeySC)->Set(player->Slot192(0));
+    object->members.Find(PipboyStatusData_IsPlayerDeadKeySC)->Set(player->IsDead(0));
     bool flag = (pPlayer_2->flags440 >> 3) & 1;
     object->members.Find(PipboyStatusData_IsPlayerInDialogueKeySC)->Set(flag);
     PipboyBoolValue* v = object->members.Find(PipboyStatusData_IsInAnimationKeySC);
@@ -724,10 +724,10 @@ class PipboyValue
 {
 public:
 	virtual ~PipboyValue();
-	virtual void v1();
-	virtual void v2();
-	virtual void v3();
-	virtual void v4();
+	virtual void ClearDirtyToGame();
+	virtual void Serialize();
+	virtual void SerializeChanges();
+	virtual void GetType();
 	virtual void SetDirty();    // 28
 	unsigned __int64 pad08;
 	unsigned __int64 pad10;
@@ -771,7 +771,7 @@ class PipboyDataGroup
 {
 public:
 	virtual ~PipboyDataGroup();
-	virtual void v1();
+	virtual void Populate();
 	virtual void DoClearData();
 	char pad08[0xd0 - 8];
 };
@@ -1114,10 +1114,10 @@ public:
 class PipboyValue {
 public:
     virtual ~PipboyValue();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     virtual void Unk28();
 
     uint32_t uiId;
@@ -1307,10 +1307,10 @@ public:
 class PipboyValue {
 public:
     virtual ~PipboyValue();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     virtual void Unk28();
 
     uint32_t uiId;
@@ -1520,13 +1520,13 @@ enum BIPED_OBJECT {
 class BGSBipedObjectForm {
 public:
     virtual ~BGSBipedObjectForm();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk28();
     virtual void Unk30();
-    virtual bool Unk38(BIPED_OBJECT aeSlot);
+    virtual bool FillsBipedSlot(BIPED_OBJECT aeSlot);
 };
 
 
@@ -1537,12 +1537,12 @@ public:
     uint64_t unk020;
     uint64_t unk028;
     uint64_t unk030;
-    uint64_t unk038;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk040;
     uint64_t unk048;
     uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     uint64_t unk068;
     uint64_t unk070;
     uint64_t unk078;
@@ -1663,7 +1663,7 @@ BSEventNotifyControl PipboyStatusData::ProcessEvent(const BGSInventoryListEvent:
     } else if (arEvent.ChangeType == BGSInventoryListEvent::Type_2 || arEvent.ChangeType == BGSInventoryListEvent::Type_3) {
         TESBoundObject* pObject = arEvent.pObjAffected;
         BIPED_OBJECT eSlot = pPlayer_2->TESObjectREFR_GetPipboyObject();
-        if (pObject->cFormType == 0x1d && pObject->bipedObjectForm.Unk38(eSlot) && pObject->iFormID != PipboyDusty_pForm->iFormID) {
+        if (pObject->cFormType == 0x1d && pObject->bipedObjectForm.FillsBipedSlot(eSlot) && pObject->iFormID != PipboyDusty_pForm->iFormID) {
             UpdatePipboyNotEquipped();
         }
     }
@@ -1703,10 +1703,10 @@ public:
 class PipboyValue {
 public:
     virtual ~PipboyValue();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     virtual void Unk28();
 
     uint32_t uiId;
@@ -1888,10 +1888,10 @@ class PipboyValue
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     virtual void SetDirty();        // 0x28
 
     char pad08[0x18 - 0x8];
@@ -2005,10 +2005,10 @@ class PipboyValue
 {
 public:
     virtual ~PipboyValue();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     virtual void SetDirty();
 };
 
@@ -2310,10 +2310,10 @@ class PipboyValue
 {
 public:
     virtual ~PipboyValue();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     virtual void NotifyChanged();
 };
 
@@ -2393,7 +2393,7 @@ class PipboyObject
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pParentValue;
     PipboyMemberTable memberMap;
 
     template <class T>
@@ -2420,9 +2420,9 @@ class PipboyDataGroup
 public:
     uint64_t unk00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
     uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38;
-    uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58;
-    uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78;
-    uint64_t unk80; uint64_t unk88; uint64_t unk90; uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer; uint64_t unk48; uint64_t unk50; uint64_t unk58;
+    uint64_t PipboyDataMutex_CriticalSection_DebugInfo; uint64_t unk68; uint64_t unk70; uint64_t unk78;
+    uint64_t PipboyDataMutex_CriticalSection_SpinCount; uint64_t unk88; uint64_t unk90; uint64_t unk98;
     uint64_t unkA0; uint64_t unkA8; uint64_t unkB0; uint64_t unkB8;
     uint64_t unkC0; uint64_t unkC8;
 };
@@ -3018,8 +3018,8 @@ namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bf5e
 
 struct ActorValueOwner
 {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06();
+    virtual void v00(); virtual void GetActorValue(); virtual void GetPermanentActorValue(); virtual void GetBaseActorValue();
+    virtual void SetBaseActorValue(); virtual void ModBaseActorValue(); virtual void ModActorValue();
     virtual bool Check(unsigned int id);
 };
 

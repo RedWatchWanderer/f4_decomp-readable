@@ -293,17 +293,17 @@ struct NiCollisionData
     NiPoint3 worldVelocity;
     uint32_t propagationMode;
     uint32_t collisionMode;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
+    void* m_pkModelABV;
+    void* m_pkWorldABV;
+    void* m_pkOBBRoot;
+    void* m_pfnCollideCallback;
+    void* m_pvCollideCallbackData;
+    void* m_pkWorldVertex;
+    void* m_pkWorldNormal;
     uint16_t unk70;
-    uint16_t unk72;
-    uint16_t unk74;
-    uint8_t unk76;
+    uint16_t m_usNumVertices;
+    uint16_t m_usNumTriangles;
+    uint8_t m_bAuxCallbacks;
 
     NiCollisionData* NiCollisionData_ctor_NiAVObject(NiAVObject* object);
 };
@@ -312,19 +312,19 @@ NiCollisionData* NiCollisionData::NiCollisionData_ctor_NiAVObject(NiAVObject* ob
 {
     NiCollisionObject_ctor_NiAVObject(this, object);
     vtable = NiCollisionData_vftable;
-    unk60 = 0;
-    unk68 = 0;
+    m_pkWorldVertex = 0;
+    m_pkWorldNormal = 0;
     unk70 = 0;
     localVelocity = NiPoint3_ZERO;
     worldVelocity = NiPoint3_ZERO;
-    unk38 = 0;
-    unk40 = 0;
-    unk48 = 0;
-    unk72 = 0;
-    unk74 = 0;
-    unk50 = 0;
-    unk58 = 0;
-    unk76 = 0;
+    m_pkModelABV = 0;
+    m_pkWorldABV = 0;
+    m_pkOBBRoot = 0;
+    m_usNumVertices = 0;
+    m_usNumTriangles = 0;
+    m_pfnCollideCallback = 0;
+    m_pvCollideCallbackData = 0;
+    m_bAuxCallbacks = 0;
     propagationMode = 2;
     collisionMode = 3;
     return this;
@@ -528,13 +528,13 @@ void NiCollisionData::Convert(uint32_t version)
 namespace ns_NiCollisionData_SetModelSpaceABV {
 struct NiBoundingVolume
 {
-    virtual void v0();
-    virtual void v1();
+    virtual void LoadBinary();
+    virtual void SaveBinary();
     virtual void v2(int);
-    virtual void v3();
-    virtual void v4();
-    virtual void v5(NiBoundingVolume*, void*);
-    virtual NiBoundingVolume* v6();
+    virtual void Type();
+    virtual void WhichObjectIntersect();
+    virtual void UpdateWorldData(NiBoundingVolume*, void*);
+    virtual NiBoundingVolume* Create();
 };
 
 struct CollisionTarget
@@ -565,9 +565,9 @@ void NiCollisionData::SetBoundingVolume(NiBoundingVolume* volume)
     modelVolume = volume;
     if (volume)
     {
-        worldVolume = volume->v6();
+        worldVolume = volume->Create();
         if (target)
-            worldVolume->v5(modelVolume, &target->unk70);
+            worldVolume->UpdateWorldData(modelVolume, &target->unk70);
     }
     else
     {

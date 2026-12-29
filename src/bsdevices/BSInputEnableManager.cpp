@@ -315,7 +315,7 @@ struct LockGuard {
 };
 
 struct BSInputEnableLayer {
-    uint32_t unk00;
+    uint32_t uiLayerID;
     uint32_t refCount;
 };
 
@@ -352,7 +352,7 @@ struct LayerArray {
 };
 
 struct BSInputEnableManager {
-    uint64_t unk00[0x128 / 8];
+    uint64_t uiLayerID[0x128 / 8];
     BSSpinLock m_lock;
     uint64_t unk130[(0x148 - 0x130) / 8];
     LayerArray layers;

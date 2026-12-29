@@ -57,8 +57,8 @@ struct SingletonBase {
 class UI3DSceneManager : public SingletonBase {
 public:
     UI3DSceneManager();
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t sp3dInterfaceAccum_m_pObject;
+    uint64_t spUICamera_m_pObject;
     SpinLockInit lock20;
     uint64_t pad28;
     uint64_t arr30[8];
@@ -75,8 +75,8 @@ protected:
 
 UI3DSceneManager::UI3DSceneManager()
     : SingletonBase()
-    , unk10(0)
-    , unk18(0)
+    , sp3dInterfaceAccum_m_pObject(0)
+    , spUICamera_m_pObject(0)
     , lock20()
     , arr70()
     , arr90()

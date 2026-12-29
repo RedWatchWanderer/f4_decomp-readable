@@ -269,7 +269,7 @@ private:
     BSTEventSourceView kEventSource;
     DeletableView* pCacheNPC;
     char rest[0x540 - 0x70];
-    FaceGenView* face;
+    FaceGenView* spCustomizationData_pPtr;
     char tail[0x1352 - 0x548];
 };
 
@@ -280,7 +280,7 @@ BGSChargenUtils::~BGSChargenUtils() throw()
         delete pCacheNPC;
     BGSChargenUtils_ClearMetadata(this);
 
-    void** pSlot = (void**)&face;
+    void** pSlot = (void**)&spCustomizationData_pPtr;
     FaceGenView* pFace = *(FaceGenView**)pSlot;
     if (pFace) {
         if (_InterlockedDecrement(&pFace->refCount) == 0) {
@@ -1350,18 +1350,18 @@ struct Race;
 class TESNPC {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot5();
     virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
     virtual void AddChange(uint32_t changeFlags);
 
     SEX GetSex();
@@ -3463,7 +3463,7 @@ public:
     {
         float unknown000[3];
         float unknown00c[3];
-        float unknown018[3];
+        float ClearDataComponent[3];
     };
 };
 
@@ -3471,19 +3471,19 @@ class TESNPC
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unknown028();
     virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068(int);
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange(int);
 
     void SetFacialBoneRegionTransform(unsigned int region, const BGSCharacterMorph::Transform& transform);
 };
@@ -3493,8 +3493,8 @@ class BGSChargenUtils
 public:
     unsigned char unknown000[0x60];
     TESNPC* npc;
-    unsigned char unknown068[0x4ad];
-    uint8_t unknown515;
+    unsigned char AddChange[0x4ad];
+    uint8_t bNeedsFaceUpdate;
 };
 
 extern float NiPoint3_ZERO;
@@ -3510,13 +3510,13 @@ void BGSChargenUtils_ResetFacialBoneRegion(BGSChargenUtils* object, unsigned int
     transform.unknown00c[0] = NiPoint3_ZERO;
     transform.unknown00c[1] = NiPoint3_ZERO_y;
     transform.unknown00c[2] = NiPoint3_ZERO_z;
-    transform.unknown018[0] = NiPoint3_ZERO;
-    transform.unknown018[1] = NiPoint3_ZERO_y;
-    transform.unknown018[2] = NiPoint3_ZERO_z;
+    transform.ClearDataComponent[0] = NiPoint3_ZERO;
+    transform.ClearDataComponent[1] = NiPoint3_ZERO_y;
+    transform.ClearDataComponent[2] = NiPoint3_ZERO_z;
 
     object->npc->SetFacialBoneRegionTransform(region, transform);
-    object->unknown515 = 1;
-    object->npc->unknown068(0x800);
+    object->bNeedsFaceUpdate = 1;
+    object->npc->AddChange(0x800);
 }
 }   // namespace ns_BGSChargenUtils_ResetFacialBoneRegion
 
@@ -4289,18 +4289,18 @@ struct Palette {
 
 struct TESNPC {
     virtual void slot00() = 0;
-    virtual void slot01() = 0;
-    virtual void slot02() = 0;
-    virtual void slot03() = 0;
-    virtual void slot04() = 0;
+    virtual void GetFormComponentType() = 0;
+    virtual void InitializeDataComponent() = 0;
+    virtual void ClearDataComponent() = 0;
+    virtual void InitComponent() = 0;
     virtual void slot05() = 0;
     virtual void slot06() = 0;
-    virtual void slot07() = 0;
-    virtual void slot08() = 0;
-    virtual void slot09() = 0;
-    virtual void slot10() = 0;
-    virtual void slot11() = 0;
-    virtual void slot12() = 0;
+    virtual void InitializeData() = 0;
+    virtual void ClearData() = 0;
+    virtual void Load() = 0;
+    virtual void LoadPartial() = 0;
+    virtual void LoadEdit() = 0;
+    virtual void CreateDuplicateForm() = 0;
     virtual void AddChange(unsigned int uiFlags) = 0;
 
     char pad0[0x2F8];
@@ -5872,8 +5872,8 @@ public:
 class Entry { public: char pad[0x1c]; unsigned short id; };
 class TESNPC {
 public:
-  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
-  virtual void v10(); virtual void v11(); virtual void v12();
+  virtual void v0(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void v5(); virtual void v6(); virtual void InitializeData(); virtual void ClearData(); virtual void Load();
+  virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm();
   virtual void AddChange(unsigned int a);
   void TESNPC_SetTintingData(unsigned short a, float b, unsigned int c);
 };
@@ -6480,18 +6480,18 @@ namespace ns_BGSChargenUtils_RestorePoint {
 
 struct TESNPC {
     virtual void slot_00() = 0;
-    virtual void slot_01() = 0;
-    virtual void slot_02() = 0;
-    virtual void slot_03() = 0;
-    virtual void slot_04() = 0;
+    virtual void GetFormComponentType() = 0;
+    virtual void InitializeDataComponent() = 0;
+    virtual void ClearDataComponent() = 0;
+    virtual void InitComponent() = 0;
     virtual void slot_05() = 0;
     virtual void slot_06() = 0;
-    virtual void slot_07() = 0;
-    virtual void slot_08() = 0;
-    virtual void slot_09() = 0;
-    virtual void slot_0a() = 0;
-    virtual void slot_0b() = 0;
-    virtual void slot_0c() = 0;
+    virtual void InitializeData() = 0;
+    virtual void ClearData() = 0;
+    virtual void Load() = 0;
+    virtual void LoadPartial() = 0;
+    virtual void LoadEdit() = 0;
+    virtual void CreateDuplicateForm() = 0;
     virtual void Notify(uint32_t flags) = 0;
 };
 

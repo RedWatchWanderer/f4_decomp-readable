@@ -25,7 +25,7 @@ public:
 class hkTypeInfoRegistry : public hkReferencedObject
 {
 public:
-    hkTypeInfoRegistry() : m_map(hkStringMapOperations()), m_a(1), m_b(1) {}
+    hkTypeInfoRegistry() : m_map(hkStringMapOperations()), m_finishFlag(1), m_informMemoryTracker(1) {}
     virtual ~hkTypeInfoRegistry();
 
     static void* operator new(size_t nbytes)
@@ -34,8 +34,8 @@ public:
     }
 
     hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_map;   // 0x10
-    int m_a;                                                                  // 0x28
-    int m_b;                                                                  // 0x2c
+    int m_finishFlag;                                                                  // 0x28
+    int m_informMemoryTracker;                                                                  // 0x2c
 };
 
 // src: PC_PDB_2019 0x1417fb820

@@ -590,8 +590,8 @@ public:
     // src: PC_PDB_2019 0x140152220
     virtual void ClearData();
 
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
     uint32_t formID;
     uint64_t unk18;
 };
@@ -682,9 +682,9 @@ protected:
 public:
     uint64_t unk040;
     BSTHashMap<int, TESObjectCELL*> cellMap;                                                // 048
-    Unknown_Object* unk070;                                                         // 070
+    Unknown_Object* pPersistentCell;                                                         // 070
     BGSTerrainManager* terrainManager;                                                      // 078
-    uint64_t unk080;
+    uint64_t pClimate;
     uint64_t unk088;
     uint64_t unk090;
     uint64_t unk098;
@@ -692,25 +692,25 @@ public:
     BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> unk0c8;                       // 0c8
     uint64_t unk0e0;
     BSTHashMap<uint32_t, BSSimpleList<TESObjectREFR*>*> unk0e8;                             // 0e8
-    Unknown_Object* unk110;                                                         // 110
+    Unknown_Object* pSkyCell;                                                         // 110
     uint64_t unk118;
     BSTHashMap<uint32_t, BGSLocation*> unk120;                                              // 120
     BSTArray<uint32_t, BSTArrayHeapAllocator> unk148;                                       // 148
     NiPointer<NiRefObject> unk160;                                                          // 160
-    uint64_t unk168;
-    uint64_t unk170;
+    uint64_t pMultiboundRefMap;
+    uint64_t pRefMultiboundMap;
     NiPointer<NiRefObject> unk178;                                                          // 178
     NiPointer<NiRefObject> unk180;                                                          // 180
-    uint64_t unk188;
-    uint64_t unk190;
-    uint64_t unk198;
-    uint64_t unk1a0;
+    uint64_t pParentWorld;
+    uint64_t pLightingTemplate;
+    uint64_t pWorldWater;
+    uint64_t pLODWater;
     uint64_t unk1a8;
     uint64_t unk1b0;
     uint64_t unk1b8;
     uint64_t unk1c0;
     uint64_t unk1c8;
-    uint64_t unk1d0;
+    uint64_t pMusicType;
     uint64_t unk1d8;
     uint64_t unk1e0;
     NiTMap<TESFile*, OFFSET_DATA*> offsetMap;                                              // 1e8
@@ -718,8 +718,8 @@ public:
     uint64_t unk210;
     uint64_t unk218;
     uint64_t unk220;
-    uint64_t unk228;
-    uint64_t unk230;
+    uint64_t pEncounterZone;
+    uint64_t pLocation;
     TESTexture unk238;                                                                      // 238
     TESTexture unk248;                                                                      // 248
     BGSLargeRefData largeRefData;                                                           // 258
@@ -734,16 +734,16 @@ TESWorldSpace::~TESWorldSpace()
     AutoMemContext context(MC_UNK_68, false, 0, 0);
     ClearPersistentRefData();
     ClearMultiBoundRefs();
-    delete unk110;
-    unk110 = 0;
+    delete pSkyCell;
+    pSkyCell = 0;
     if (terrainManager) {
         delete terrainManager;
         terrainManager = 0;
     }
     TESWorldSpace::ClearData();
     ClearCellMap();
-    delete unk070;
-    unk070 = 0;
+    delete pPersistentCell;
+    pPersistentCell = 0;
     if (pLastFoundWorld == this) {
         pLastFoundWorld = 0;
     }

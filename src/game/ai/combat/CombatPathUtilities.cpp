@@ -1766,16 +1766,16 @@ extern float fAvoidNodeRadiusAddSC_uValue_str;
 class ActorState {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
+    virtual void DoGetCurrentMaxSpeeds();
     virtual float GetBoundRadius() const;
     uint8_t pad[16];
 };
@@ -2263,9 +2263,9 @@ void AITimer_LoadGame(void* p, void* stream) throw();
 struct CombatApproachTargetPathController
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
     virtual void LoadGame(void* stream);
 
     char pad8[0x10];
@@ -21484,30 +21484,30 @@ inline GoalArray::GoalArray() {
 
 class CombatPathingGoalPolicyFollow {
 public:
-    CombatPathingGoalPolicyFollow() : f0(0), f28(0), f30(0), f50(-1), f58(0), f60(0) {}
+    CombatPathingGoalPolicyFollow() : pSearch(0), f28(0), f30(0), f50(-1), TargetPath_spPath_pPtr(0), TargetPath_fPosition(0) {}
     void Setup(CombatNavmeshSearch* search);
 
-    void* f0;
+    void* pSearch;
     uint8_t pad08[0x20];
     void* f28;
     void* f30;
     GoalArray arr;
     int64_t f50;
-    void* f58;
-    uint32_t f60;
+    void* TargetPath_spPath_pPtr;
+    uint32_t TargetPath_fPosition;
     uint32_t pad64;
 };
 
 class CombatPathingSearchPolicyStandard {
 public:
-    CombatPathingSearchPolicyStandard() : f0(0), f8(0), f10(0), f12(1), f14(0) {}
+    CombatPathingSearchPolicyStandard() : pSearch(0), pRequest(0), f10(0), f12(1), bCanFloat(0) {}
     void Setup(CombatNavmeshSearch* search);
 
-    void* f0;
-    void* f8;
+    void* pSearch;
+    void* pRequest;
     uint16_t f10;
     uint16_t f12;
-    uint8_t f14;
+    uint8_t bCanFloat;
     uint8_t pad15[3];
 };
 

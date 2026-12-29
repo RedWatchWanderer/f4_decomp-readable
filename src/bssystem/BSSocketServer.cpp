@@ -107,7 +107,7 @@ public:
     virtual void CloseSocket();
 
 protected:
-    void*            unknown08;        // not reached here; places the handle below
+    void*            Socket;        // not reached here; places the handle below
     unsigned __int64 socket;           // closed and then marked unused
 };
 

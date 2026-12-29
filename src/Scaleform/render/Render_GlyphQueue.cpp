@@ -5640,19 +5640,19 @@ namespace ns_Scaleform_HashSetBase_setRawCapacity_GlyphParamHash {
 class MemoryHeap {
 public:
     virtual void Slot00() = 0;
-    virtual void Slot01() = 0;
-    virtual void Slot02() = 0;
-    virtual void Slot03() = 0;
-    virtual void Slot04() = 0;
-    virtual void Slot05() = 0;
-    virtual void Slot06() = 0;
-    virtual void Slot07() = 0;
-    virtual void Slot08() = 0;
-    virtual void Slot09() = 0;
-    virtual void Slot10() = 0;
-    virtual void Slot11() = 0;
+    virtual void Size() = 0;
+    virtual void GetMemoryStats() = 0;
+    virtual void ContainsBlockImpl() = 0;
+    virtual void AllocateAlignImpl() = 0;
+    virtual void DeallocateAlignImpl() = 0;
+    virtual void TryAllocateImpl() = 0;
+    virtual void GetName() = 0;
+    virtual void Allocate() = 0;
+    virtual void Deallocate() = 0;
+    virtual void PointerInHeap() = 0;
+    virtual void TotalSize() = 0;
     virtual void Free(void* allocation) = 0;
-    virtual void Slot13() = 0;
+    virtual void ShouldTrySmallBlockPools() = 0;
     virtual void* AllocAutoHeap(const void* owner, size_t size, const AllocInfo* info) = 0;
 };
 

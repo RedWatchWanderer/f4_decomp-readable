@@ -120,12 +120,12 @@ class hclTransformSet;
 class hclSimClothInstance : public hkReferencedObject
 {
 public:
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_simClothData;
+    uint64_t m_particlePositions_m_data;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_particlePositionsPrevious_m_data;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_particleNormals_m_data;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
@@ -140,9 +140,9 @@ public:
     uint64_t unk98;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t m_constraintInstanceDatas_m_data;
     uint64_t unkb8;
-    uint64_t unkc0;
+    uint64_t m_antiPinchConstraintInstanceDatas_m_data;
     uint64_t unkc8;
     hkArray<const hclCollidable*, hkContainerHeapAllocator> m_collidables;  // +0xd0
 };

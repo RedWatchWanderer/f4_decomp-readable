@@ -2414,7 +2414,7 @@ class NiAllocator  // src: RTTI
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
+	virtual void Allocate();
 	virtual void Deallocate(void* a_memory, NiMemEventType a_event, size_t a_size);  // 10
 	virtual void* Reallocate(void* a_memory, size_t& a_size, size_t& a_alignment, NiMemEventType a_event, bool a_provideAccurateSizeOnDeallocate, size_t a_currentSize, const char* a_file, int32_t a_line, const char* a_function);  // 18
 };

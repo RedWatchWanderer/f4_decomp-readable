@@ -840,6 +840,7 @@ void ConeProjectile::Handle3DLoaded()
 // @f4 0x140fa8f40
 #pragma push_macro("g_vectorfConstants")
 namespace ns_ConeProjectile_DoPick {
+class NiAVObject;
 #define g_vectorfConstants g_vectorfConstants_2
 typedef hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> hknpBodyId;
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdBaseDiscriminant> hknpMaterialId;

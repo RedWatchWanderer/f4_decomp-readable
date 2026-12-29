@@ -236,10 +236,10 @@ extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 class BSNavmeshInfoMap {
 public:
     virtual void V0();
-    virtual void V1();
-    virtual void V2();
-    virtual void V3();
-    virtual void V4();
+    virtual void GetNavMeshInfoFixID();
+    virtual void GetNavmeshInfo();
+    virtual void GetAllNavMeshInfo();
+    virtual void BuildListOfConnectedInfos();
     virtual void GetNavmeshInfosInRange(const BSPathingLocation&, float, BSScrapArray<const BSNavmeshInfo*>&) throw();
     void FindInfos(const BSPathingLocation& location, float range, BSScrapArray<const BSNavmeshInfo*>& infos) throw() { GetNavmeshInfosInRange(location, range, infos); }
 };

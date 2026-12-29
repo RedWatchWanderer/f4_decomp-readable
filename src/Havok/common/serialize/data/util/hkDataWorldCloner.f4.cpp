@@ -960,9 +960,9 @@ class hkMemoryAllocator
 {
 public:
     virtual ~hkMemoryAllocator();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void bufFree(void* p, int numBytes);    // 0x20
 };
 
@@ -1007,7 +1007,7 @@ class hkDataObjectImpl
 {
 public:
     virtual ~hkDataObjectImpl();
-    virtual void slot1();
+    virtual void getHandle();
     virtual hkDataClassImpl* getClass() const;   // 0x10
 };
 
@@ -1556,11 +1556,11 @@ public:
     virtual void reserve(int n) = 0;                                // 0x18
     virtual void setSize(int size) = 0;                             // 0x20
     virtual int getSize() const = 0;                                // 0x28
-    virtual void slot30();
-    virtual void slot38();
-    virtual void slot40();
-    virtual void slot48();
-    virtual void slot50();
+    virtual void getClass();
+    virtual void getWorld();
+    virtual void asStridedBasicArray();
+    virtual void getUnderlyingIntegerSize();
+    virtual void swizzleObjectMember();
     virtual const hkReal* asVec(int index) const;                   // 0x58
     virtual void setVec(int index, const hkReal* val);              // 0x60
     virtual const char* asString(int index) const;                  // 0x68
@@ -1569,8 +1569,8 @@ public:
     virtual void setReal(int index, hkReal val);                    // 0x80
     virtual int asInt(int index) const;                             // 0x88
     virtual void setInt(int index, int val);                        // 0x90
-    virtual void slot98();
-    virtual void slotA0();
+    virtual void asInt64();
+    virtual void setInt64();
     virtual hkDataObjectImpl* asObject(int index) const;           // 0xa8
     virtual void setObject(int index, hkDataObjectImpl* val);      // 0xb0
 };

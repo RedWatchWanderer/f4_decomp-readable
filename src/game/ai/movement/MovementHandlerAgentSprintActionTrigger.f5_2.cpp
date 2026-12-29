@@ -167,9 +167,9 @@ public:
 class IMovementQueryPathFollowing {
 public:
     virtual ~IMovementQueryPathFollowing();
-    virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
-    virtual void V10(); virtual void V11(); virtual void V12();
+    virtual void QLastGoalReached(); virtual void QLastPathInterrupted(); virtual void QCurrentPathParameter(); virtual void IsPathing();
+    virtual void IsMoving(); virtual void GetCurrentRequest(); virtual void GetCurrentPath(); virtual void GetCurrentGoalAndRadius(); virtual void GetDistanceToCurrentGoal();
+    virtual void HasCurrentGoalAngle(); virtual void CalculateAnticipatedLocation(); virtual void CalculateAnticipatedLocationAndDirection();
     virtual bool GetSprintSpeed(float afMaxSpeed, float afRotationSpeed, float afA, float afB, float afC, float afD,
                                 float& arSpeed) const;                     // 0x68
     virtual void V14(); virtual void V15();
@@ -180,26 +180,26 @@ public:
 class IMovementControllerRegisterInterface {
 public:
     virtual ~IMovementControllerRegisterInterface();
-    virtual void V01(); virtual void V02();
+    virtual void RegisterInterface(); virtual void V02();
     virtual void* QueryInterface(const void* apID);                        // 0x18
 };
 
 struct MovementHandlerUpdateDataSmallDelta {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t MovingSphereObstacles_pScrapHeap;
+    uint64_t MovingSphereObstacles_pHead;
+    uint64_t MovingSphereObstacles_ppTail;
+    uint64_t MovingSphereObstacles_pCurr;
+    uint64_t MovingSphereObstacles_pAvail;
+    uint64_t MovingSphereObstacles_pCurrAddPos;
+    uint64_t MovingSphereObstacles_pCurrHeadPos;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t PolygonObstacles_pScrapHeap;
+    uint64_t PolygonObstacles_pHead;
+    uint64_t PolygonObstacles_ppTail;
+    uint64_t PolygonObstacles_pCurr;
+    uint64_t PolygonObstacles_pAvail;
+    uint64_t PolygonObstacles_pCurrAddPos;
+    uint64_t PolygonObstacles_pCurrHeadPos;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
@@ -208,12 +208,12 @@ struct MovementHandlerUpdateDataSmallDelta {
     uint64_t unk98;
     uint64_t unka0;
     uint64_t unka8;
-    float fB0;                          // 0xb0
-    uint32_t unkb4;
+    float fPredictedGoalPathingDistance;                          // 0xb0
+    uint32_t fPredictedGoalSpeedAtGoal;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint32_t unkc8;
-    float fCC;                          // 0xcc
+    uint32_t fMaxAcceleration;
+    float fMaxDeceleration;                          // 0xcc
     float fSpeedD0;                     // 0xd0
     float fSpeedD4;                     // 0xd4
     float fSpeedD8;                     // 0xd8
@@ -237,7 +237,7 @@ public:
 class IMovementHandlerAgent {
 public:
     virtual ~IMovementHandlerAgent();
-    virtual void V01();
+    virtual void GetHandlerAgentType();
     virtual void UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta& arUpdateData) = 0;
 };
 
@@ -315,8 +315,8 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(MovementHandlerAg
                                 float fsprintSpeed = 0.0f;
                                 pMovementController->GetRotationSpeed(currentRotationSpeed);
                                 if (pQuery->GetSprintSpeed(maxSpeeds.fSpeeds[2][3], currentRotationSpeed.z,
-                                                           arUpdateData.rUpdateData.fSpeedDC, arUpdateData.rUpdateData.fCC,
-                                                           maxSpeeds.fSpeeds[6][3], arUpdateData.rUpdateData.fB0, fsprintSpeed) &&
+                                                           arUpdateData.rUpdateData.fSpeedDC, arUpdateData.rUpdateData.fMaxDeceleration,
+                                                           maxSpeeds.fSpeeds[6][3], arUpdateData.rUpdateData.fPredictedGoalPathingDistance, fsprintSpeed) &&
                                     fsprintSpeed >= maxSpeeds.fSpeeds[2][3]) {
                                     NiPoint3A pointOnPath;
                                     NiPoint3A location;

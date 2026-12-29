@@ -19,28 +19,28 @@ namespace ns_NiPSysBombModifier_IsEqual {
 struct NiPSysBombModifier
 {
 	char pad00[0x30];
-	NiObject* field30;  // +0x30
-	float field38;  // +0x38
-	float field3C;  // +0x3C
-	float field40;  // +0x40
-	float field44;  // +0x44
-	float field48;  // +0x48
-	uint32_t field4C;  // +0x4C
-	uint32_t field50;  // +0x50
+	NiObject* m_pkBombObj;  // +0x30
+	float m_kBombAxis_x;  // +0x38
+	float m_kBombAxis_y;  // +0x3C
+	float m_kBombAxis_z;  // +0x40
+	float m_fDecay;  // +0x44
+	float m_fDeltaV;  // +0x48
+	uint32_t m_eDecayType;  // +0x4C
+	uint32_t m_eSymmType;  // +0x50
 };
 
 bool NiPSysModifier_IsEqual(NiPSysBombModifier* self, NiPSysBombModifier* other);
 
 bool NiPSysBombModifier_IsEqual(NiPSysBombModifier* self, NiPSysBombModifier* other)
 {
-	return NiPSysModifier_IsEqual(self, other) && !(self->field30 && !other->field30 || !self->field30 && other->field30) && (!self->field30 || !other->field30 || self->field30->IsEqual(other->field30))
-		&& self->field38 == other->field38
-		&& self->field3C == other->field3C
-		&& self->field40 == other->field40
-		&& self->field44 == other->field44
-		&& self->field48 == other->field48
-		&& self->field4C == other->field4C
-		&& self->field50 == other->field50;
+	return NiPSysModifier_IsEqual(self, other) && !(self->m_pkBombObj && !other->m_pkBombObj || !self->m_pkBombObj && other->m_pkBombObj) && (!self->m_pkBombObj || !other->m_pkBombObj || self->m_pkBombObj->IsEqual(other->m_pkBombObj))
+		&& self->m_kBombAxis_x == other->m_kBombAxis_x
+		&& self->m_kBombAxis_y == other->m_kBombAxis_y
+		&& self->m_kBombAxis_z == other->m_kBombAxis_z
+		&& self->m_fDecay == other->m_fDecay
+		&& self->m_fDeltaV == other->m_fDeltaV
+		&& self->m_eDecayType == other->m_eDecayType
+		&& self->m_eSymmType == other->m_eSymmType;
 }
 }   // namespace ns_NiPSysBombModifier_IsEqual
 

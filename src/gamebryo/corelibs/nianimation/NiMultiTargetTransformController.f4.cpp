@@ -51,12 +51,12 @@ protected:
 // src: RTTI
 class NiMultiTargetTransformController : public NiInterpController {
 public:
-    NiMultiTargetTransformController() : field048(0), field050(0), field058(0) {}
+    NiMultiTargetTransformController() : m_pkBlendInterps(0), m_ppkTargets(0), m_usNumInterps(0) {}
     static NiObject* CreateObject();
 
-    void* field048;  // src: reasoned (+0x48)
-    void* field050;  // src: reasoned (+0x50)
-    uint16_t field058;  // src: reasoned (+0x58)
+    void* m_pkBlendInterps;  // src: reasoned (+0x48)
+    void* m_ppkTargets;  // src: reasoned (+0x50)
+    uint16_t m_usNumInterps;  // src: reasoned (+0x58)
     uint8_t unk05a;  // src: reasoned (not set by the constructor)
     uint8_t unk05b;  // src: reasoned (not set by the constructor)
     uint32_t unk05c;  // src: reasoned (not set by the constructor)

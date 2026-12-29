@@ -104,7 +104,7 @@ class BSMultiBound : public NiRefObject
 public:
     void LinkObject(NiStream& stream);
 
-    uint32_t                     unk10;
+    uint32_t                     uiBoundFrameCount;
     NiPointer<BSMultiBoundShape> shape; // 0x18
 };
 
@@ -260,7 +260,7 @@ struct BSMultiBound
 
     void**            vtable; // 0x00
     uint8_t           unk08[8];
-    uint32_t          unk10;  // 0x10
+    uint32_t          uiBoundFrameCount;  // 0x10
     uint8_t           unk14[4];
     Pointer data;   // 0x18
 };
@@ -270,7 +270,7 @@ BSMultiBound* BSMultiBound::BSMultiBound_ctor()
     NiObject_ctor(this);
     vtable = BSMultiBound_vftable;
     data.ptr = NULL;
-    unk10 = 0;
+    uiBoundFrameCount = 0;
     data.Reset();
     return this;
 }

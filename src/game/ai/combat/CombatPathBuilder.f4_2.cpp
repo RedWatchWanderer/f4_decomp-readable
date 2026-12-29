@@ -86,27 +86,27 @@ class BSPathingCell
 {
 public:
     virtual ~BSPathingCell();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual void Unk40();
+    virtual void GetType();
+    virtual void Write();
+    virtual void Read();
+    virtual void FixupNumericID();
+    virtual void IsEqual();
+    virtual void GetSpace();
+    virtual void GetBhkWorld();
+    virtual void QValid();
     virtual bool IsLoaded() const;
 };
 
 struct FindTriangleForLocationFilter
 {
     virtual ~FindTriangleForLocationFilter() {}
-    virtual bool Unk08();
+    virtual bool IsValidTri();
 };
 
 struct FindTriangleForLocationWaterFilter : public FindTriangleForLocationFilter
 {
     FindTriangleForLocationWaterFilter(float afWaterHeight, uint8_t aucTraversalType, float afMinZ, float afMaxZ);
-    virtual bool Unk08();
+    virtual bool IsValidTri();
 
     uint64_t unk08[2];
 };
@@ -132,7 +132,7 @@ class BSVirtualPathingNode : public BSPathingLocation
 public:
     bool IsVirtualTeleportDoorNode() const;
 
-    uint64_t unk30;
+    uint64_t spActionAtNode_pPtr;
 };
 
 class BSScrapArrayAllocator
@@ -213,7 +213,7 @@ public:
     uint8_t unk00[0xd0];
     BSPathingLockData* pLockData;     // +0xd0
     BSPathingLockData* GetLockData() const { return pLockData; }
-    uint32_t unkd8;
+    uint32_t ActorAttributes_uiData;
     uint8_t ucTraversalType;          // +0xdc
     uint8_t unkdd[0x67];
     int iFlags;                       // +0x144
@@ -294,8 +294,8 @@ class CombatPathBuilder
 {
 public:
     virtual ~CombatPathBuilder();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void BuildPath();
+    virtual void CheckSearchFinished();
     virtual float GetCloseEdgeRadius();
 
     bool FindCloseEdges(BSPathingLocation& arLocation, float afRadius, BSScrapArray<BSNavmeshEdgeLocation>& arEdges) const;

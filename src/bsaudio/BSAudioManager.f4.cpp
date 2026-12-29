@@ -293,17 +293,17 @@ class BSFixedString;
 class BSAudio {
 public:
     virtual void vf00();
-    virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
-    virtual const BSFixedString& vf28();
+    virtual void Init();
+    virtual void Shutdown();
+    virtual void GetGameSound();
+    virtual void ReleaseGameSound();
+    virtual const BSFixedString& GetSystemName();
 };
 
 template <class T>
 struct IBSTCreator {
     virtual void vf00();
-    virtual void vf08();
+    virtual void Init();
     virtual void Destroy(T* apObject) const = 0;
 };
 
@@ -347,7 +347,7 @@ void BSAudioManager::KillSDM()
 
     BSAudio* pPlatform = tPlatformInstanceS;
     if (pPlatform && pPlatform != &NullAudioPlatform) {
-        const BSFixedString& rName = pPlatform->vf28();
+        const BSFixedString& rName = pPlatform->GetSystemName();
         typedef BSTFactoryManager<BSFixedString, IBSTCreator<BSAudio>, 4, BSTSingletonImplicit> FactoryMgr;
         const IBSTCreator<BSAudio>* pFactory = BSTSingletonImplicit<FactoryMgr>::QInstance().GetFactory(rName);
         if (pFactory) {
@@ -1466,9 +1466,9 @@ protected:
 
 public:
     int32_t current;                    // +0x00
-    uint32_t unk04;
+    uint32_t iMessageProcessingListIndex;
     RenderCommandList* lists[0x40];     // +0x08
-    uint32_t unk208;
+    uint32_t uiMaxSizeForCachedSound;
     uint32_t flags;                     // +0x20c
 };
 
@@ -1674,8 +1674,8 @@ class BSAudio
 {
 public:
     virtual ~BSAudio();
-    virtual void Unknown08();
-    virtual void Unknown10();
+    virtual void Init();
+    virtual void Shutdown();
     virtual BSGameSound* CreateSound(const BSISoundDescriptor::Resolution& arResolution);   // slot 3
     virtual void DestroySound(BSGameSound* apSound);                                       // slot 4
 };
@@ -4011,8 +4011,8 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pFreeMessages;
+    uint64_t pGarbageMessages;
     BSTHashMap<unsigned int, BSGameSound*> soundMap;
 };
 
@@ -4422,13 +4422,13 @@ public:
 
 class BSSoundInfo {
 public:
-    uint64_t unk00;
-    uint64_t unk08;
-    float unk10;
-    float unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
+    uint64_t pNext;
+    uint64_t uiDuration;
+    float fFrequency;
+    float fVolume;
+    unsigned int iID;
+    unsigned int uiSoundType;
+    unsigned int uiPlaybackPositionMS;
     uint16_t unk24;
 };
 
@@ -4482,7 +4482,7 @@ struct BSTScatterTableDefaultHashPolicy {
 
 template <class E>
 struct BSTScatterTableHeapAllocator {
-    uint64_t unk00;
+    uint64_t pNext;
     E* entries;
 };
 
@@ -4544,7 +4544,7 @@ public:
     template <class F>
     bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
 
-    uint32_t unk00;
+    uint32_t pNext;
     uint32_t size;
     uint32_t freeCount;
     uint32_t lastFree;
@@ -4623,7 +4623,7 @@ public:
     void SetAt(const K& key, const V& value) { table.SetAt(key, value); }
     bool GetAt(const K& key, V& value) const { return table.GetAtImpl(key, value); }
 
-    uint64_t unk00;
+    uint64_t pNext;
     BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
@@ -4638,14 +4638,14 @@ void SetInitialMapEntry(unsigned int auiID, unsigned int auiFlags, BSReadWriteLo
 {
     BSAutoWriteLock lock(arRWLock);
     BSSoundInfo* psoundInfo = FreeSoundInfoStack_Pop(pFreeSoundInfos);
-    psoundInfo->unk08 = 0;
-    psoundInfo->unk20 = 0;
+    psoundInfo->uiDuration = 0;
+    psoundInfo->uiPlaybackPositionMS = 0;
     psoundInfo->unk24 = 0;
     BSSoundInfo* entry = psoundInfo;
-    entry->unk18 = auiID;
-    entry->unk10 = 1.0f;
-    entry->unk14 = 1.0f;
-    entry->unk1c = auiFlags;
+    entry->iID = auiID;
+    entry->fFrequency = 1.0f;
+    entry->fVolume = 1.0f;
+    entry->uiSoundType = auiFlags;
     arMap.SetAt(auiID, psoundInfo);
 }
 

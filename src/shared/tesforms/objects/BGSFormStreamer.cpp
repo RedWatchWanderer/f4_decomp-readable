@@ -121,28 +121,28 @@ struct TESFileCollection
 struct TESDataHandler
 {
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk010;
     uint64_t unk018;
-    uint64_t unk020;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk028;
     uint64_t unk030;
-    uint64_t unk038;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk040;
     uint64_t unk048;
     uint64_t unk050;
     uint64_t unk058;
-    uint64_t unk060;
+    uint64_t pObjectList;
     PointerArray formArrays[0x9F];
     void* regionList;
     uint64_t unkF58;
-    uint64_t unkF60;
+    uint64_t arrayInteriorCells_m_pBase;
     uint64_t unkF68;
     uint64_t unkF70;
-    uint64_t unkF78;
+    uint64_t arrayAddonNodes_m_pBase;
     uint64_t unkF80;
-    uint64_t unkF88;
-    uint64_t unkF90;
+    uint64_t listBadForms_m_pkHead;
+    uint64_t listBadForms_m_pkTail;
     uint64_t unkF98;
     uint32_t nextID;
     TESFile* activeFile;

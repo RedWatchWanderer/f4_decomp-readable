@@ -51,7 +51,7 @@ public:
     BSLimbCycleModifier();
     virtual ~BSLimbCycleModifier();
 
-    void* unk58;                             // 58
+    void* m_limbBoneIndexA_m_pntr;                             // 58
     LocalHkbEventProperty startEvent;    // 60
     LocalHkbEventProperty middleEvent;   // 70
     LocalHkbEventProperty endEvent;      // 80
@@ -59,7 +59,7 @@ public:
     uint16_t flags;                // a0
 };
 
-BSLimbCycleModifier::BSLimbCycleModifier() : hkbModifier(0x7f), unk58(0), flags(0)
+BSLimbCycleModifier::BSLimbCycleModifier() : hkbModifier(0x7f), m_limbBoneIndexA_m_pntr(0), flags(0)
 {
 }
 }   // namespace ns_BSLimbCycleModifier_ctor
@@ -122,7 +122,7 @@ public:
     BSLimbCycleModifier(hkFinishLoadedObjectFlag flag);
     virtual ~BSLimbCycleModifier();
 
-    void* unk58;                             // 58
+    void* m_limbBoneIndexA_m_pntr;                             // 58
     LocalHkbEventProperty startEvent;    // 60
     LocalHkbEventProperty middleEvent;   // 70
     LocalHkbEventProperty endEvent;      // 80
@@ -154,14 +154,14 @@ struct hkbEventProperty {
 
 // src: reasoned layout. The behavior context field the handlers flag.
 struct hkbContext {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
+    void* m_character;
+    void* m_rootBehavior;
+    void* m_behavior;
+    void* m_nodeToIndexMap;
+    void* m_eventQueue;
+    void* m_sharedEventQueue;
+    void* m_generatorOutputListener;
+    void* m_syncVariableSetup;
     uint8_t flags;  // 40
 };
 
@@ -185,20 +185,20 @@ public:
     virtual ~BSLimbCycleModifier();
 
     void* unk08;
-    void* unk10;
-    void* unk18;
+    void* m_variableBindingSet_m_pntr;
+    void* m_cachedBindables_m_data;
     void* unk20;
     void* unk28;
-    void* unk30;
-    void* unk38;
+    void* m_userData;
+    void* m_name_m_stringAndFlag;
     void* unk40;
-    void* unk48;
+    void* m_nodeInfo;
     void* unk50;
     LimbList* limbs;                    // 58
     hkbEventProperty previousEvent;     // 60
     hkbEventProperty nextEvent;         // 70
     hkbEventProperty resetEvent;        // 80
-    void* unk90;
+    void* m_boneChainIndexA_m_data;
     void* unk98;
     int16_t currentLimb;                // A0
 };
@@ -379,9 +379,9 @@ namespace ns_hkArray_dtor_short_hkContainerHeapAllocator {
 class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void*, int) throw();
 };
 
@@ -884,9 +884,9 @@ namespace ns_hkArrayBase_hkArray_short_hkContainerHeapAllocator_clear {
 class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void*, int) throw();
 };
 

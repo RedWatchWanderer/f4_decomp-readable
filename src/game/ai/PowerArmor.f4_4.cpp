@@ -62,7 +62,7 @@ public:
     bool IsFinishedLoading();
 
     char pad18[0x13e];
-    bool unk156;
+    bool bUse;
 };
 
 class BaseExtraList {
@@ -206,7 +206,7 @@ void PowerArmor::SwitchFromPowerArmorFurnitureLoaded(Actor& actor, PROCESS_TYPE 
                 actor.extraList->SetPowerArmorState(4);
             } else {
                 if (preload) {
-                    preload->unk156 = true;
+                    preload->bUse = true;
                 }
                 DoActorToFurnitureSwap(actor, *furniture, type);
             }

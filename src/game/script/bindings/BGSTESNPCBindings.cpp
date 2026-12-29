@@ -234,7 +234,7 @@ class TESBoundAnimObject : public TESForm
 {
 public:
     uint64_t unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60;
+    uint64_t SoundTagComponent;
 };
 
 enum { ACTOR_BASE_ESSENTIAL = 0x2 };
@@ -275,7 +275,7 @@ class TESBoundAnimObject : public TESForm
 {
 public:
     uint64_t unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60;
+    uint64_t SoundTagComponent;
 };
 
 class TESActorBaseData : public BaseFormComponent
@@ -361,7 +361,7 @@ class TESBoundAnimObject : public TESForm
 {
 public:
     uint64_t unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60;
+    uint64_t SoundTagComponent;
 };
 
 class TESActorBaseData : public BaseFormComponent

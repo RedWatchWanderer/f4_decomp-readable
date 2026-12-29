@@ -385,13 +385,13 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
+    uint64_t Goal_Location_pNavMesh;
+    uint64_t Goal_Location_pNavMeshes;
+    uint64_t Goal_Location_spCell_pPtr;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t Restrictions_spAvoidNodeArray_m_pObject;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
@@ -399,17 +399,17 @@ public:
     float fCoverOffset;                   // 0xc0
     float fCrouchHeight;                  // 0xc4
     uint64_t unkC8;
-    uint64_t unkD0;
+    uint64_t ActorAttributes_spLockData_pPtr;
     uint64_t unkD8;
     uint64_t unkE0;
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t spDefaultParameters_pPtr;
     uint64_t unk108;
     uint64_t unk110;
     uint64_t unk118;
-    uint64_t unk120;
+    uint64_t OptionalStartArray_pBuffer;
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;
@@ -502,7 +502,7 @@ public:
 
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t ExpiredNavmeshArray_pBuffer;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
@@ -512,8 +512,8 @@ class BSPathingCellManager
 {
 public:
     virtual ~BSPathingCellManager();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void GetPathingCell();
+    virtual void IsCloseTo();
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();

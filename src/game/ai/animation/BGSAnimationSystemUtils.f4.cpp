@@ -3829,6 +3829,7 @@ template ResponseDictionary::BSTObjectDictionary();
 
 // @f4 0x140f97cc0
 namespace ns_SubBehaviorLoadingFunctor_operator_call {
+struct SubgraphIdentifier;
 class ScrapHeap;
 class BShkbAnimationGraph;
 

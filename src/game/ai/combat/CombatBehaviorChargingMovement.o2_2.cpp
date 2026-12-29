@@ -12400,9 +12400,9 @@ namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_RemoveAt 
 // An element of the array; its fields are not identified yet.  src: PC_PDB_2019 (class name)
 class CombatDelegateBase
 {
-    uint64_t unk00;
+    uint64_t pObjectPtr_pPointer;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pFunction;
 };
 
 // The block of a BSTArray that keeps up to N bytes of elements inside the object.  src: RTTI (class key)

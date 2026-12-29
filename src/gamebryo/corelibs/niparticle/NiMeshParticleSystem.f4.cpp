@@ -51,11 +51,11 @@ protected:
 // src: RTTI
 class NiMeshParticleSystem : public NiParticleSystem {
 public:
-    NiMeshParticleSystem() : field1a0(0.0f), field1a4(1) {}
+    NiMeshParticleSystem() : m_fTime(0.0f), m_bUpdateControllers(1) {}
     static NiObject* CreateObject();
 
-    float field1a0;  // src: reasoned (+0x1a0)
-    uint8_t field1a4;  // src: reasoned (+0x1a4)
+    float m_fTime;  // src: reasoned (+0x1a0)
+    uint8_t m_bUpdateControllers;  // src: reasoned (+0x1a4)
     uint8_t unk1a5;  // src: reasoned (not set by the constructor)
     uint8_t unk1a6;  // src: reasoned (not set by the constructor)
     uint8_t unk1a7;  // src: reasoned (not set by the constructor)

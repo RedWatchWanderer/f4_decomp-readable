@@ -140,14 +140,14 @@ class BSShaderProperty : public NiProperty {
 public:
     virtual void GetRTTI(); virtual void Slot03(); virtual void Slot04(); virtual void IsSwitchNode();
     virtual void IsFadeNode(); virtual void IsMultiBoundNode(); virtual void IsGeometry(); virtual void IsTriStrips();
-    virtual void IsTriShape(); virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void Slot13();
+    virtual void IsTriShape(); virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape();
     virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape(); virtual void IsParticlesGeom();
     virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight(); virtual void IsBhkNiCollisionObject();
     virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject();
     virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables();
     virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject();
     virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup();
-    virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void Slot40(); virtual void Slot41();
+    virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void Type(); virtual void Update();
     virtual void SetupGeometry(BSGeometry *apGeometry);
 
     void SetFlag(unsigned int aiFlag, bool abSetFlag);
@@ -240,14 +240,14 @@ public:
     virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables();
     virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject();
     virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup();
-    virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void Slot40(); virtual void Slot41();
+    virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void UpdateControllers(); virtual void PerformOp();
     virtual void AttachProperty(NiAlphaProperty *apProp); // +0x150 (slot 42)
     virtual void SetMaterialNeedsUpdate(); virtual void SetDefaultMaterialNeedsUpdateFlag(); virtual void SetAppCulled(); virtual void GetObjectByName();
     virtual void SetSelectiveUpdateFlags(); virtual void UpdateDownwardPass(); virtual void UpdateSelectedDownwardPass(); virtual void UpdateRigidDownwardPass();
     virtual void UpdateWorldBound(); virtual void UpdateWorldData(); virtual void UpdateTransformAndBounds(); virtual void UpdateTransforms();
     virtual void PreAttachUpdate(); virtual void PostAttachUpdate(); virtual void OnVisible(); virtual void UpdatePropertyControllers();
     virtual BSGeometrySegmentData *GetSegmentData() const; // +0x1d8 (slot 59)
-    virtual void Slot60();
+    virtual void SetSegmentData();
     virtual BSGraphics::IndexBuffer *GetCustomIndexBuffer() const; // +0x1e8 (slot 61)
 
     unsigned __int64 GetVertexDesc() const;

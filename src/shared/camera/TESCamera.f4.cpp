@@ -54,7 +54,7 @@ class TESCameraState
 {
 public:
     virtual ~TESCameraState();                                               // slot 0
-    virtual void Unk01();
+    virtual void ShouldHandleEvent();
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();

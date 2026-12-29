@@ -227,9 +227,9 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;   // memory router TLS slot
 class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void*, int) throw();
 };
 

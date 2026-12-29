@@ -53,7 +53,7 @@ struct CharacterCollisionHandler
     const void* const* vtable;
     uint8_t unk08;
     uint8_t unk09;
-    uint8_t unk0a;
+    uint8_t bSendMessages;
 };
 
 extern CharacterCollisionHandler* BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler;
@@ -67,7 +67,7 @@ CharacterCollisionHandler* CharacterCollisionHandler_ctor(CharacterCollisionHand
 
     uint8_t* second = &object->unk09;
     BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler = second ? (CharacterCollisionHandler*)(second - 9) : 0;
-    object->unk0a = 1;
+    object->bSendMessages = 1;
     object->vtable = CharacterCollisionHandler_vftable;
     return object;
 }

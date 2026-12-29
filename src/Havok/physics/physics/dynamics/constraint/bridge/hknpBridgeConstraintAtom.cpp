@@ -292,22 +292,22 @@ public:
 
     virtual void V00();
     virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
-    virtual void V05();
-    virtual void V06();
-    virtual void V07();
-    virtual void V08();
-    virtual void V09();
-    virtual void V10();
-    virtual void V11();
-    virtual void V12();
-    virtual void V13();
-    virtual void V14();
-    virtual void V15();
-    virtual void V16();
-    virtual void V17();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void getConstraintInfo();
+    virtual void isValid();
+    virtual void setMaximumLinearImpulse();
+    virtual void setMaximumAngularImpulse();
+    virtual void setBreachImpulse();
+    virtual void getMaximumLinearImpulse();
+    virtual void getMaximumAngularImpulse();
+    virtual void getBreachImpulse();
+    virtual void setBodyToNotify();
+    virtual void getNotifiedBodyIndex();
+    virtual void setSolvingMethod();
+    virtual void setInertiaStabilizationFactor();
+    virtual void getInertiaStabilizationFactor();
     virtual void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo& infoOut) const;  // 0x90
 };
 
@@ -465,26 +465,26 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS in
 class __declspec(novtable) hkpConstraintData : public hkReferencedObject
 {
 public:
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
+    virtual void getType();
+    virtual void getConstraintInfo();
+    virtual void isValid();
+    virtual void setMaximumLinearImpulse();
+    virtual void setMaximumAngularImpulse();
+    virtual void setBreachImpulse();
+    virtual void getMaximumLinearImpulse();
+    virtual void getMaximumAngularImpulse();
+    virtual void getBreachImpulse();
+    virtual void setBodyToNotify();
+    virtual void getNotifiedBodyIndex();
+    virtual void setSolvingMethod();
+    virtual void setInertiaStabilizationFactor();
+    virtual void getInertiaStabilizationFactor();
+    virtual void getRuntimeInfo();
+    virtual void getSolverResults();
+    virtual void addInstance();
+    virtual void buildJacobian();
+    virtual void isBuildJacobianCallbackRequired();
+    virtual void buildJacobianCallback();
     char pad10[8];                      // 0x10
 };
 
@@ -498,7 +498,7 @@ class hkpWrappedConstraintData : public hkpConstraintData
 {
 public:
     virtual hkpConstraintData* getWrappedConstraintData() const;    // 0xc0
-    virtual void Slot25();
+    virtual void accessWrappedConstraintData();
     virtual hkpWrappedConstraintData* deepClone() const;            // 0xd0
 
     hkRefPtr<hkpConstraintData> m_constraintData;   // 0x18

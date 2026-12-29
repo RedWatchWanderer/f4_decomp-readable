@@ -259,10 +259,10 @@ public:
   virtual void unknownVirtual050();
   virtual BSDynamicTriShape *IsDynamicTriShape();
   unsigned __int64 unk08;
-  unsigned __int64 unk10;
-  unsigned __int64 unk18;
-  unsigned __int64 unk20;
-  unsigned __int64 unk28;
+  unsigned __int64 m_kName_pData;
+  unsigned __int64 m_spControllers_m_pObject;
+  unsigned __int64 pExtra;
+  unsigned __int64 m_pkParent;
   unsigned __int64 unk30;
   unsigned __int64 unk38;
   unsigned __int64 unk40;

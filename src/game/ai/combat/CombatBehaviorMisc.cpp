@@ -8945,11 +8945,11 @@ namespace ns_CombatPathT_ctor_CombatBehaviorMisc_11 {
 class CombatPathDestinationLocation
 {
 public:
-    int32_t field_00;
-    int32_t field_04;
-    int32_t field_08;
-    uint64_t field_10;
-    int32_t field_18;
+    int32_t Destination_Point_x;
+    int32_t Destination_Point_y;
+    int32_t Destination_Point_z;
+    uint64_t Destination_pSpace;
+    int32_t fRadius;
 };
 
 // The request object the path owns.
@@ -8979,11 +8979,11 @@ CombatPath* CombatPathT_ctor_CombatBehaviorMisc_11(CombatPath* path, void* sourc
 {
     CombatCoveredPath_ctor_Actor(path, source, context, destination);
     CombatPathRequestGeneric_ctor_CombatBehaviorMisc(&path->request, owner);
-    path->destination.field_00 = destination.field_00;
-    path->destination.field_04 = destination.field_04;
-    path->destination.field_08 = destination.field_08;
-    path->destination.field_10 = destination.field_10;
-    path->destination.field_18 = destination.field_18;
+    path->destination.Destination_Point_x = destination.Destination_Point_x;
+    path->destination.Destination_Point_y = destination.Destination_Point_y;
+    path->destination.Destination_Point_z = destination.Destination_Point_z;
+    path->destination.Destination_pSpace = destination.Destination_pSpace;
+    path->destination.fRadius = destination.fRadius;
     path->vtable = &CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea;
     return path;
 }
@@ -9357,10 +9357,10 @@ extern "C" void CombatPathingRequest_ctor(void* self, const void* params);
 // Goal-policy parameters, copied into the request.  src: RTTI (policy layout)
 struct CombatPathingGoalPolicyFindValidLocation {
     void* location;   // +0x00
-    uint32_t unk08;   // +0x08
-    uint32_t unk0c;   // +0x0c
-    uint32_t unk10;   // +0x10
-    uint8_t unk14;    // +0x14
+    uint32_t GoalLocation_x;   // +0x08
+    uint32_t GoalLocation_y;   // +0x0c
+    uint32_t GoalLocation_z;   // +0x10
+    uint8_t ucTraversalFlags;    // +0x14
 };
 
 // Object under construction.  src: RTTI (class layout)
@@ -9384,10 +9384,10 @@ void* CombatPathingRequestGeneric_ctor_CombatBehaviorMisc(CombatPathingRequestGe
     CombatPathingRequest_ctor(self, goal);
     *(void**)self = (void*)CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFindValidLocation;
     self->location = goal->location;
-    self->unk170 = goal->unk08;
-    self->unk174 = goal->unk0c;
-    self->unk178 = goal->unk10;
-    self->unk17c = goal->unk14;
+    self->unk170 = goal->GoalLocation_x;
+    self->unk174 = goal->GoalLocation_y;
+    self->unk178 = goal->GoalLocation_z;
+    self->unk17c = goal->ucTraversalFlags;
     self->search0 = search[0];
     self->search8 = search[1];
     self->search10 = search[2];
@@ -16723,8 +16723,8 @@ public:
         bounds[1] = -3.402823466e+38f;
         bounds[2] = -3.402823466e+38f;
         bounds[3] = -3.402823466e+38f;
-        field30 = 0;
-        field38 = 0;
+        spPathController_m_pObject = 0;
+        Flags_Flags = 0;
         field40 = 0;
         field48 = 0;
         field50 = NiPoint3_ZERO;
@@ -16737,8 +16737,8 @@ public:
     struct Field10 { uint32_t value; Field10() : value(0) {} } field10;
     uint32_t pad14[3];
     float bounds[4];
-    void* field30;
-    uint32_t field38;
+    void* spPathController_m_pObject;
+    uint32_t Flags_Flags;
     uint32_t pad3c;
     void* field40;
     void* field48;

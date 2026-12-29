@@ -200,9 +200,9 @@ class MovementMessagePlayIdle
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void GetMessageType();
+    virtual void GetType();
+    virtual void Write();
     virtual void Load(Stream* stream); // slot 4
 
     uint64_t unk08;
@@ -210,14 +210,14 @@ public:
     void*    idle;        // 0xA0
     float    unkA8;       // 0xA8
     uint32_t unkAC;
-    uint32_t unkB0;       // 0xB0
+    uint32_t IdleFormID;       // 0xB0
 };
 
 // Virtual slot 4: reads the message from the stream.
 void MovementMessagePlayIdle::Load(Stream* stream)
 {
-    unkB0 = 0;
-    stream->ReadUInt32(&unkB0);
+    IdleFormID = 0;
+    stream->ReadUInt32(&IdleFormID);
     MovementCorrection_Read(base, stream);
     stream->ReadFloat(&unkA8);
     stream->ReadPointer(&idle);

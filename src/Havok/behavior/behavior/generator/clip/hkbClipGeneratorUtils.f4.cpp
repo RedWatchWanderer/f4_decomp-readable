@@ -93,16 +93,16 @@ public:
 
     uint64_t unk08;
     float m_localTime;
-    uint32_t unk14;
-    uint64_t unk18;
+    uint32_t m_weight;
+    uint64_t m_transformTrackWeights_m_data;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_floatTrackWeights_m_data;
     uint64_t unk30;
     hkaAnimationBinding* m_binding;
-    uint64_t unk40;
+    uint64_t m_listeners_m_data;
     uint64_t unk48;
     uint64_t unk50;
-    uint32_t unk58;
+    uint32_t m_masterWeight;
     float m_playbackSpeed;
     uint64_t unk60;
     uint64_t unk68;
@@ -111,7 +111,7 @@ public:
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
-    uint32_t unk98;
+    uint32_t m_easeStatus;
     float m_cropStartAmountLocalTime;
 };
 
@@ -120,18 +120,18 @@ class hkaSkeleton
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_parentIndices_m_data;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_bones_m_data;
     uint64_t unk30;
     hkArray<hkQsTransformf, hkContainerHeapAllocator> m_referencePose;
     hkArray<float, hkContainerHeapAllocator> m_referenceFloats;
-    uint64_t unk58;
+    uint64_t m_floatSlots_m_data;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t m_localFrames_m_data;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_partitions_m_data;
     uint64_t unk80;
 };
 
@@ -143,15 +143,15 @@ public:
     const hkaSkeleton* m_skeletonA;
     const hkaSkeleton* m_skeletonB;
     hkArray<short, hkContainerHeapAllocator> m_partitionMap;
-    uint64_t unk30;
+    uint64_t m_mapping_m_simpleMappingPartitionRanges_m_data;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_mapping_m_chainMappingPartitionRanges_m_data;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_mapping_m_simpleMappings_m_data;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t m_mapping_m_chainMappings_m_data;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t m_mapping_m_unmappedBones_m_data;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
@@ -210,45 +210,45 @@ public:
 
     uint64_t unk08;
 
-    uint64_t unk10;
+    uint64_t m_variableBindingSet_m_pntr;
 
-    uint64_t unk18;
+    uint64_t m_cachedBindables_m_data;
 
     uint64_t unk20;
 
     uint64_t unk28;
 
-    uint64_t unk30;
+    uint64_t m_userData;
 
-    uint64_t unk38;
+    uint64_t m_name_m_stringAndFlag;
 
     uint64_t unk40;
 
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     hkbGeneratorPartitionInfo m_partitionInfo;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t m_animationBundleName_m_stringAndFlag;
+    uint64_t m_animationName_m_stringAndFlag;
+    uint64_t m_triggers_m_pntr;
     unsigned int m_userPartitionMask;
-    uint32_t unka4;
+    uint32_t m_cropStartAmountLocalTime;
     uint64_t unka8;
     uint64_t unkb0;
-    uint32_t unkb8;
-    uint16_t unkbc;
+    uint32_t m_userControlledTimeFraction;
+    uint16_t m_animationBindingIndex;
     signed char m_mode;
     signed char m_flags;
-    uint64_t unkc0;
+    uint64_t m_animDatas_m_data;
     uint64_t unkc8;
     hkRefPtr<hkaDefaultAnimationControl> m_animationControl;
-    uint64_t unkd8;
+    uint64_t m_originalTriggers_m_pntr;
     hkaDefaultAnimationControlMapperData* m_mapperData;
-    uint64_t unke8;
+    uint64_t m_binding;
     uint64_t unkf0;
     uint64_t unkf8;
     hkQsTransformf m_extractedMotion;
     hkArray<Echo, hkContainerHeapAllocator> m_echos;
     float m_localTime;
-    uint32_t unk144;
+    uint32_t m_time;
     uint64_t unk148;
     uint64_t unk150;
     uint64_t unk158;

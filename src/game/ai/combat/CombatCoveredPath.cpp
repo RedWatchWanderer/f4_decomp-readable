@@ -518,36 +518,36 @@ struct Object2;
 struct CombatCoveredPath
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Update();
+    virtual void Queue();
+    virtual void Start();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void vf13();
     virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual Object2* vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void* vf26();
+    virtual void SetAccelerationDecelerationMult();
+    virtual void GetPathRequest();
+    virtual Object2* GetRequest();
+    virtual void GetPathingRequest();
+    virtual void GetPathType();
+    virtual void GetRequestType();
+    virtual void BuildRequest();
+    virtual void UpdateDestination();
+    virtual void SetupDestination();
+    virtual void SetupRequest();
+    virtual void StartRequest();
+    virtual void* QueueRequest();
     uint8_t pad8[0xc];
-    int m14; // +0x14
+    int eState; // +0x14
     uint8_t pad18[0x28];
-    int m40; // +0x40
+    int eInternalState; // +0x40
 };
 
 struct Object2
@@ -565,15 +565,15 @@ void CombatCoveredPath_Start(CombatCoveredPath* apThis)
     void* result;
     Object2* result2;
     void* result3;
-    if (apThis->m40 != 8)
+    if (apThis->eInternalState != 8)
     {
-        if (((unsigned int)(apThis->m14 - 5)) > 1)
+        if (((unsigned int)(apThis->eState - 5)) > 1)
         {
-            result = apThis->vf26();
+            result = apThis->QueueRequest();
         }
-        if (apThis->m14 == 2)
+        if (apThis->eState == 2)
         {
-            result2 = (Object2*)apThis->vf17();
+            result2 = (Object2*)apThis->GetRequest();
             if (!((((uint8_t)(result2->m144 >> 1) & 1)) == 0 || ((*(unsigned char*)&result2->m144) & 1) == 0))
             {
                 value3 = 2;
@@ -583,7 +583,7 @@ void CombatCoveredPath_Start(CombatCoveredPath* apThis)
         value3 = 1;
         L_55: ;
         result3 = CombatPath_SetState(apThis, value3);
-        apThis->m40 = 7;
+        apThis->eInternalState = 7;
         return;
     }
     CombatCoveredPath_BeginPath(apThis);
@@ -1207,7 +1207,7 @@ public:
     Actor& operator*() const { return *m_pObject; }
 
     Actor* m_pObject;
-    Actor* unk08;
+    Actor* m_uiRefCount;
 };
 
 struct HandleEntry
@@ -1268,13 +1268,13 @@ class CombatAimController : public NiRefObject
 public:
     int unk10;
     int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
+    int AimLocation_x;
+    int AimLocation_y;
+    int AimLocation_z;
+    int hTarget_iBits;
+    int ePriority;
+    int eCurrentPriority;
+    int uiOwnerID;
     unsigned int uiFlags;
 
     bool IsBitSet(unsigned int uiBit) const { return (uiFlags & (1u << uiBit)) != 0; }
@@ -1283,9 +1283,9 @@ public:
 class CombatSuppressiveFireBehavior : public NiRefObject
 {
 public:
-    int unk10;
-    int unk14;
-    int unk18;
+    int ThreatLocation_x;
+    int ThreatLocation_y;
+    int ThreatLocation_z;
     unsigned int uiShotsLeft;
     unsigned int uiShotsTotal;
 };
@@ -1297,19 +1297,19 @@ public:
 
     int unk00;
     int unk04;
-    int unk08;
+    int m_uiRefCount;
     int unk0c;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
+    int eState;
+    int eLastState;
+    int eSpeed;
+    int RetryTimer_fStartTime;
+    int RetryTimer_fTargetTime;
+    int WaitTimer_fStartTime;
+    int WaitTimer_fTargetTime;
     int unk30;
     int unk34;
-    int unk38;
+    int Flags_Flags;
     int unk3c;
 };
 
@@ -1319,7 +1319,7 @@ protected:
     void Repath();
     void UpdateCover();
 
-    int unk40;
+    int eInternalState;
     int unk44;
     int unk48;
     int unk4c;
@@ -1953,7 +1953,7 @@ namespace ns_CombatCoveredPath_ShouldPeek {
 struct CombatState {
     uint8_t unk00[0x21];
     bool active;
-    uint8_t unk22;
+    uint8_t bTargetKnown;
     bool fleeing;
 };
 struct ActorProcess {
@@ -6081,17 +6081,17 @@ public:
     CombatNavmeshSearch(CombatPathBuilder* apBuilder, BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> const& arspRequest);
     virtual void vf00();
     uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
+    uint64_t NodeHeap_Arena_pHead;
+    uint64_t NodeHeap_Arena_ppTail;
+    uint64_t NodeHeap_Arena_pCurr;
+    uint64_t NodeHeap_Arena_pAvail;
+    uint64_t NodeHeap_Arena_pCurrAddPos;
+    uint64_t NodeHeap_Arena_pCurrHeadPos;
     uint64_t unk040;
     uint64_t unk048;
     uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
+    uint64_t AStarNodeMap_pRoot;
+    uint64_t AStarNodeMap_pAvailNodes;
     uint64_t unk068;
     uint64_t unk070;
     uint64_t unk078;
@@ -6113,29 +6113,29 @@ public:
     uint64_t unk0f8;
     uint64_t unk100;
     uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
+    uint64_t pBestNodeSoFar;
+    uint64_t pLastSearchedNode;
+    uint64_t pStartAStarNode;
+    uint64_t SearchTimer_iStartTime;
+    uint64_t SearchTimer_iTargetTime;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
     uint64_t unk158;
     uint64_t unk160;
-    uint64_t unk168;
+    uint64_t pBuilder;
     BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;
-    uint64_t unk178;
+    uint64_t NodeArray_pBuffer;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t unk190;
+    uint64_t LinkArray_pBuffer;
     uint64_t unk198;
     uint64_t unk1a0;
-    uint64_t unk1a8;
+    uint64_t WaypointArray_pBuffer;
     uint64_t unk1b0;
     uint64_t unk1b8;
-    uint64_t unk1c0;
+    uint64_t pAlternateGoalNode;
     uint32_t eState;
     uint32_t unk1cc;
 };
@@ -6145,15 +6145,15 @@ public:
     CombatPathingGoalPolicyStandard() : pSearch(0) {}
     void Setup(CombatNavmeshSearch* apSearch);
     CombatNavmeshSearch* pSearch;
-    uint64_t unk08, unk10, unk18, unk20;
+    uint64_t pRequest, unk10, unk18, unk20;
 };
 
 class CombatPathingSearchPolicyStandard {
 public:
-    CombatPathingSearchPolicyStandard() : pSearch(0), unk08(0), uiFlags(0x10000), bBackward(false) {}
+    CombatPathingSearchPolicyStandard() : pSearch(0), pRequest(0), uiFlags(0x10000), bBackward(false) {}
     void Setup(CombatNavmeshSearch* apSearch);
     CombatNavmeshSearch* pSearch;
-    uint64_t unk08;
+    uint64_t pRequest;
     uint32_t uiFlags;
     bool bBackward;
 };
@@ -12766,7 +12766,7 @@ public:
     virtual void Unk0A();
     virtual void Unk0B();
     virtual void Unk0C();
-    virtual void Unk0D();
+    virtual void DoReadPathingRequest();
     virtual void ReadRequest(BSPathingRequest*& request);
 };
 
@@ -13884,7 +13884,7 @@ struct BSFastNavmeshTriLocation {
 };
 
 struct BSFastNavmeshEdgeHandle {
-    uint64_t unk00;
+    uint64_t pNavMesh;
 };
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
@@ -14150,7 +14150,7 @@ struct BSFastNavmeshTriLocation {
 };
 
 struct BSFastNavmeshEdgeHandle {
-    uint64_t unk00;
+    uint64_t pNavMesh;
 };
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
@@ -14406,7 +14406,7 @@ struct BSFastNavmeshTriLocation {
 };
 
 struct BSFastNavmeshEdgeHandle {
-    uint64_t unk00;
+    uint64_t pNavMesh;
 };
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
@@ -14656,7 +14656,7 @@ struct BSFastNavmeshTriLocation {
 };
 
 struct BSFastNavmeshEdgeHandle {
-    uint64_t unk00;
+    uint64_t pNavMesh;
 };
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
@@ -14902,7 +14902,7 @@ struct BSFastNavmeshTriLocation {
 };
 
 struct BSFastNavmeshEdgeHandle {
-    uint64_t unk00;
+    uint64_t pNavMesh;
 };
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {

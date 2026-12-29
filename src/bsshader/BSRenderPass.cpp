@@ -56,23 +56,23 @@ public:
 
     void SetLights(uint8_t numLights, BSLight** lights);
 
-    void* unk00;
+    void* pCommandBuffer;
     BSShader* shader;
     BSShaderProperty* shaderProperty;
     BSGeometry* geometry;
-    void* unk20;
+    void* pInstanceGroupPass;
     struct PassLinks
     {
-        void* unk00;
+        void* pCommandBuffer;
         void* unk08;
         void* unk10;
         void* unk18;
-        void Clear() { unk00 = 0; unk08 = 0; unk10 = 0; unk18 = 0; }
+        void Clear() { pCommandBuffer = 0; unk08 = 0; unk10 = 0; unk18 = 0; }
     } links;
     uint32_t technique;
     uint16_t unk4C;
-    uint8_t unk4E;
-    uint8_t unk4F;
+    uint8_t ucLODMode;
+    uint8_t bFirstPerson;
     uint8_t numLights;
 };
 
@@ -80,14 +80,14 @@ public:
 BSRenderPass::BSRenderPass(BSShader* newShader, BSShaderProperty* property, BSGeometry* newGeometry, uint32_t newTechnique, uint8_t count, BSLight** lights)
 {
     shader = newShader;
-    unk00 = 0;
-    unk20 = 0;
+    pCommandBuffer = 0;
+    pInstanceGroupPass = 0;
     shaderProperty = property;
     geometry = newGeometry;
     links.Clear();
     unk4C = 0;
-    unk4E = 3;
-    unk4F = 0;
+    ucLODMode = 3;
+    bFirstPerson = 0;
     numLights = count;
     technique = newTechnique;
     if (count)
@@ -164,30 +164,30 @@ class BSLight;
 struct BSRenderPass
 {
     uint8_t unknown000[0x08];
-    uint64_t unknown008;
-    uint64_t unknown010;
-    uint64_t unknown018;
+    uint64_t pShader;
+    uint64_t pShaderProperty;
+    uint64_t pGeometry;
     uint8_t unknown020[0x28];
-    uint32_t unknown048;
-    uint8_t unknown04c;
-    uint8_t unknown04d;
-    uint8_t unknown04e;
-    uint8_t unknown04f;
+    uint32_t uiPassEnum;
+    uint8_t eAccumulationHint;
+    uint8_t ucExtraParam;
+    uint8_t ucLODMode;
+    uint8_t bFirstPerson;
 };
 
 void BSRenderPass_SetLights(BSRenderPass* object, uint8_t count, BSLight** lights);
 
 void BSRenderPass_Set(BSRenderPass* object, uint64_t source, uint64_t value, uint64_t data, uint32_t flags, uint8_t count, BSLight** lights)
 {
-    object->unknown008 = source;
-    object->unknown010 = value;
-    object->unknown048 = flags;
-    object->unknown018 = data;
-    object->unknown04c = 0;
+    object->pShader = source;
+    object->pShaderProperty = value;
+    object->uiPassEnum = flags;
+    object->pGeometry = data;
+    object->eAccumulationHint = 0;
     BSRenderPass_SetLights(object, count, lights);
-    object->unknown04d = 0;
-    object->unknown04e = 3;
-    object->unknown04f = 0;
+    object->ucExtraParam = 0;
+    object->ucLODMode = 3;
+    object->bFirstPerson = 0;
 }
 }   // namespace ns_BSRenderPass_Set
 

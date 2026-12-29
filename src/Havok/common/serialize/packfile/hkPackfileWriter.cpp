@@ -34,10 +34,10 @@ class hkVtableClassRegistry
 public:
     virtual ~hkVtableClassRegistry();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void registerVtable();
+    virtual void getClassFromVtable();
     virtual const hkClass* getClassFromVirtualInstance(const void* obj) const;   // 06
 };
 
@@ -47,10 +47,10 @@ class hkBuiltinTypeRegistry
 public:
     virtual ~hkBuiltinTypeRegistry();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getTypeInfoRegistry();
+    virtual void getClassNameRegistry();
     virtual hkVtableClassRegistry* getVtableClassRegistry();   // 06
 };
 
@@ -68,8 +68,8 @@ public:
 
     virtual ~hkPackfileWriter();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void setContentsWithRegistry(const void* pointer, const hkClass& klass, const hkVtableClassRegistry* classRegistry, AddObjectListener* addListener);
 
 protected:
@@ -159,7 +159,7 @@ class hkReferencedObject
 public:
     virtual ~hkReferencedObject();
     virtual void Slot1();
-    virtual void Slot2();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject();   // 0x18
 
     uint16_t m_referenceCount;      // 0x08
@@ -211,8 +211,8 @@ struct hkArray
 class hkPackfileWriter : public hkReferencedObject
 {
 public:
-    virtual void vf4();
-    virtual void vf5();
+    virtual void setContentsWithRegistry();
+    virtual void setContents();
     virtual void addImport(const void* object, const char* id);
 
     hkArray<PendingWrite> m_pendingWrites;                                           // 0x10
@@ -490,23 +490,23 @@ protected:
                          const char* sectionHint);
 
     hkArray<PendingWrite> m_pendingWrites;  // src: reasoned name
-    uint64_t unk20;
+    uint64_t m_knownObjects_m_map_m_elem;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_imports_m_map_m_elem;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_exports_m_map_m_elem;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_knownClasses_m_map_m_elem;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t m_replacements_m_map_m_elem;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_knownSections_m_data;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t m_sectionTagToIndex_m_map_m_elem;
     uint64_t unk90;
     uint64_t unk98;
-    uint64_t unkA0;
+    uint64_t m_objectsWithUnregisteredClass_m_data;
     uint64_t unkA8;
     uint64_t unkB0;
     int m_numDataObjects;   // src: reasoned name
@@ -664,10 +664,10 @@ class hkVtableClassRegistry
 public:
     virtual ~hkVtableClassRegistry();
     virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void registerVtable();
+    virtual void getClassFromVtable();
     virtual const hkClass* getClassFromVirtualInstance(const void* instance) const;
 };
 
@@ -726,9 +726,9 @@ namespace ns_hkArray_char_hkContainerHeapAllocator_dtor_hkPackfileWriter {
 class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void blockAlloc();
     virtual void Slot2();
-    virtual void Slot3();
+    virtual void bufAlloc();
     virtual void blockFree(void* p, int numBytes);
 };
 
@@ -1231,9 +1231,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -1320,9 +1320,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

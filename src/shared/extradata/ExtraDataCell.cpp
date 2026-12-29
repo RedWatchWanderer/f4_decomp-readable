@@ -83,10 +83,10 @@ public:
     virtual ~ExtraHavok();
 
     NiPointer<bhkWorld> world;   // 18
-    void* unk20;                    // 20
+    void* spCellHfCollision_m_pObject;                    // 20
 };
 
-ExtraHavok::ExtraHavok(bhkWorld* world) : BSExtraData(0x1), world(world), unk20(0)
+ExtraHavok::ExtraHavok(bhkWorld* world) : BSExtraData(0x1), world(world), spCellHfCollision_m_pObject(0)
 {
 }
 }   // namespace ns_ExtraHavok_ctor_bhkWorld
@@ -119,19 +119,19 @@ namespace ns_ExtraRegionList_ctor {
 // src: RTTI vtable ??_7ExtraRegionList@@6B@
 struct ExtraRegionList {
     virtual ~ExtraRegionList();
-    void* unk08;
-    unsigned short unk10;
+    void* pNext;
+    unsigned short usFlags;
     unsigned char type;
-    void* unk18;
+    void* pList;
     ExtraRegionList() {}
 };
 
 ExtraRegionList* ExtraRegionList_ctor(ExtraRegionList* self, void* p)
 {
     self->type = 4;
-    self->unk18 = p;
-    self->unk08 = nullptr;
-    self->unk10 = 0;
+    self->pList = p;
+    self->pNext = nullptr;
+    self->usFlags = 0;
     self->ExtraRegionList::ExtraRegionList();
     return self;
 }
@@ -151,19 +151,19 @@ namespace ns_ExtraCellMusicType_ctor {
 // src: RTTI vtable ??_7ExtraCellMusicType@@6B@
 struct ExtraCellMusicType {
     virtual ~ExtraCellMusicType();
-    void* unk08;
-    unsigned short unk10;
+    void* pNext;
+    unsigned short usFlags;
     unsigned char type;
-    void* unk18;
+    void* pType;
     ExtraCellMusicType() {}
 };
 
 ExtraCellMusicType* ExtraCellMusicType_ctor(ExtraCellMusicType* self, void* p)
 {
     self->type = 7;
-    self->unk18 = p;
-    self->unk08 = nullptr;
-    self->unk10 = 0;
+    self->pType = p;
+    self->pNext = nullptr;
+    self->usFlags = 0;
     self->ExtraCellMusicType::ExtraCellMusicType();
     return self;
 }
@@ -193,19 +193,19 @@ namespace ns_ExtraCellAcousticSpace_ctor {
 // src: RTTI vtable ??_7ExtraCellAcousticSpace@@6B@
 struct ExtraCellAcousticSpace {
     virtual ~ExtraCellAcousticSpace();
-    void* unk08;
-    unsigned short unk10;
+    void* pNext;
+    unsigned short usFlags;
     unsigned char type;
-    void* unk18;
+    void* pSpace;
     ExtraCellAcousticSpace() {}
 };
 
 ExtraCellAcousticSpace* ExtraCellAcousticSpace_ctor(ExtraCellAcousticSpace* self, void* p)
 {
     self->type = 0x7d;
-    self->unk18 = p;
-    self->unk08 = nullptr;
-    self->unk10 = 0;
+    self->pSpace = p;
+    self->pNext = nullptr;
+    self->usFlags = 0;
     self->ExtraCellAcousticSpace::ExtraCellAcousticSpace();
     return self;
 }
@@ -235,19 +235,19 @@ namespace ns_ExtraCellSkyRegion_ctor {
 // src: RTTI vtable ??_7ExtraCellSkyRegion@@6B@
 struct ExtraCellSkyRegion {
     virtual ~ExtraCellSkyRegion();
-    void* unk08;
-    unsigned short unk10;
+    void* pNext;
+    unsigned short usFlags;
     unsigned char type;
-    void* unk18;
+    void* pSkyRegion;
     ExtraCellSkyRegion() {}
 };
 
 ExtraCellSkyRegion* ExtraCellSkyRegion_ctor(ExtraCellSkyRegion* self, void* p)
 {
     self->type = 8;
-    self->unk18 = p;
-    self->unk08 = nullptr;
-    self->unk10 = 0;
+    self->pSkyRegion = p;
+    self->pNext = nullptr;
+    self->usFlags = 0;
     self->ExtraCellSkyRegion::ExtraCellSkyRegion();
     return self;
 }
@@ -277,19 +277,19 @@ namespace ns_ExtraCellImageSpace_ctor {
 // src: RTTI vtable ??_7ExtraCellImageSpace@@6B@
 struct ExtraCellImageSpace {
     virtual ~ExtraCellImageSpace();
-    void* unk08;
-    unsigned short unk10;
+    void* pNext;
+    unsigned short usFlags;
     unsigned char type;
-    void* unk18;
+    void* pImageSpace;
     ExtraCellImageSpace() {}
 };
 
 ExtraCellImageSpace* ExtraCellImageSpace_ctor(ExtraCellImageSpace* self, void* p)
 {
     self->type = 0x56;
-    self->unk18 = p;
-    self->unk08 = nullptr;
-    self->unk10 = 0;
+    self->pImageSpace = p;
+    self->pNext = nullptr;
+    self->usFlags = 0;
     self->ExtraCellImageSpace::ExtraCellImageSpace();
     return self;
 }
@@ -321,18 +321,18 @@ extern void* const ExtraCellWaterType_vftable[];
 // src: RTTI
 struct ExtraCellWaterType {
     void* vfptr;
-    uint64_t unk08;
-    uint16_t unk10;
-    uint8_t unk12;
-    uint64_t unk18;
+    uint64_t pNext;
+    uint16_t usFlags;
+    uint8_t cEtype;
+    uint64_t pWater;
 };
 
 ExtraCellWaterType* ExtraCellWaterType_ctor(ExtraCellWaterType* self) {
-    self->unk08 = 0;
+    self->pNext = 0;
     self->vfptr = (void*)ExtraCellWaterType_vftable;
-    self->unk12 = 3;
-    self->unk10 = 0;
-    self->unk18 = 0;
+    self->cEtype = 3;
+    self->usFlags = 0;
+    self->pWater = 0;
     return self;
 }
 }   // namespace ns_ExtraCellWaterType_ctor
@@ -361,19 +361,19 @@ namespace ns_ExtraSeenData_ctor {
 // src: RTTI ??_7ExtraSeenData@@6B@
 struct BSExtraData {
     virtual ~BSExtraData() {}
-    void* f08;
-    uint16_t f10;
-    uint8_t f12;
-    BSExtraData() : f08(nullptr), f10(0), f12(5) {}
+    void* pNext;
+    uint16_t usFlags;
+    uint8_t cEtype;
+    BSExtraData() : pNext(nullptr), usFlags(0), cEtype(5) {}
 };
 
 // src: RTTI ??_7ExtraSeenData@@6B@
 struct ExtraSeenData : BSExtraData {
-    uint64_t f18;
+    uint64_t pSeenData;
     ExtraSeenData();
 };
 
-ExtraSeenData::ExtraSeenData() : f18(0) {}
+ExtraSeenData::ExtraSeenData() : pSeenData(0) {}
 
 ExtraSeenData* ExtraSeenData_ctor(ExtraSeenData* self)
 {
@@ -404,19 +404,19 @@ namespace ns_ExtraNorthRotation_ctor {
 // src: RTTI ??_7ExtraNorthRotation@@6B@
 struct BSExtraData {
     virtual ~BSExtraData() {}
-    void* f08;
-    uint16_t f10;
-    uint8_t f12;
-    BSExtraData() : f08(nullptr), f10(0), f12(0x42) {}
+    void* pNext;
+    uint16_t usFlags;
+    uint8_t cEtype;
+    BSExtraData() : pNext(nullptr), usFlags(0), cEtype(0x42) {}
 };
 
 // src: RTTI ??_7ExtraNorthRotation@@6B@
 struct ExtraNorthRotation : BSExtraData {
-    uint32_t f18;
+    uint32_t fNorthRot;
     ExtraNorthRotation();
 };
 
-ExtraNorthRotation::ExtraNorthRotation() : f18(0) {}
+ExtraNorthRotation::ExtraNorthRotation() : fNorthRot(0) {}
 
 ExtraNorthRotation* ExtraNorthRotation_ctor(ExtraNorthRotation* self)
 {
@@ -430,19 +430,19 @@ namespace ns_ExtraDetachTime_ctor {
 // src: RTTI ??_7ExtraDetachTime@@6B@
 struct BSExtraData {
     virtual ~BSExtraData() {}
-    void* f08;
-    uint16_t f10;
-    uint8_t f12;
-    BSExtraData() : f08(nullptr), f10(0), f12(0xa) {}
+    void* pNext;
+    uint16_t usFlags;
+    uint8_t cEtype;
+    BSExtraData() : pNext(nullptr), usFlags(0), cEtype(0xa) {}
 };
 
 // src: RTTI ??_7ExtraDetachTime@@6B@
 struct ExtraDetachTime : BSExtraData {
-    uint32_t f18;
+    uint32_t iTime;
     ExtraDetachTime();
 };
 
-ExtraDetachTime::ExtraDetachTime() : f18(0) {}
+ExtraDetachTime::ExtraDetachTime() : iTime(0) {}
 
 ExtraDetachTime* ExtraDetachTime_ctor(ExtraDetachTime* self)
 {
@@ -456,22 +456,22 @@ namespace ns_ExtraCellGodRays_ctor {
 // src: RTTI ??_7ExtraCellGodRays@@6B@
 struct BSExtraData {
     virtual ~BSExtraData() {}
-    void* f08;
-    uint16_t f10;
-    uint8_t f12;
+    void* pNext;
+    uint16_t usFlags;
+    uint8_t cEtype;
 };
 
 // src: RTTI ??_7ExtraCellGodRays@@6B@
 struct ExtraCellGodRays : BSExtraData {
-    uint64_t f18;
+    uint64_t pGodRays;
 };
 
 ExtraCellGodRays* ExtraCellGodRays_ctor(ExtraCellGodRays* self, uint64_t p)
 {
-    self->f12 = 0x76;
-    self->f18 = p;
-    self->f08 = nullptr;
-    self->f10 = 0;
+    self->cEtype = 0x76;
+    self->pGodRays = p;
+    self->pNext = nullptr;
+    self->usFlags = 0;
     self->ExtraCellGodRays::ExtraCellGodRays();
     return self;
 }

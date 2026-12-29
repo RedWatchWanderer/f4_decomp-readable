@@ -157,46 +157,46 @@ class TESForm
 {
 public:
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk_05();
     virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0a();
-    virtual void Unk_0b();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
     virtual TESForm* CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm*, TESForm*, BSTDefaultScatterTable>* apCopyMap);
-    virtual void Unk_0d();
-    virtual void Unk_0e();
-    virtual void Unk_0f();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
-    virtual void Unk_16();
-    virtual void Unk_17();
-    virtual void Unk_18();
-    virtual void Unk_19();
-    virtual void Unk_1a();
-    virtual void Unk_1b();
-    virtual void Unk_1c();
-    virtual void Unk_1d();
-    virtual void Unk_1e();
-    virtual void Unk_1f();
-    virtual void Unk_20();
-    virtual void Unk_21();
-    virtual void Unk_22();
-    virtual void Unk_23();
-    virtual void Unk_24();
-    virtual void Unk_25();
-    virtual void Unk_26();
-    virtual void Unk_27();
-    virtual void Unk_28();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
     virtual void SetAltered(bool abAltered);
 
     void* pSourceFiles;
@@ -739,8 +739,8 @@ public:
 
 struct WORLD_MAP_DATA
 {
-    uint32_t unk00;  // 0x00
-    uint32_t unk04;  // 0x04
+    uint32_t iUsableWidth;  // 0x00
+    uint32_t iUsableHeight;  // 0x04
     uint32_t unk08;  // 0x08
     uint32_t unk0c;  // 0x0c
 };
@@ -756,61 +756,61 @@ public:
     uint64_t unk40;  // 0x40
     uint64_t unk48;  // 0x48
     uint64_t unk50;  // 0x50
-    uint64_t unk58;  // 0x58
+    uint64_t CellMap_pTerminator;  // 0x58
     uint64_t unk60;  // 0x60
-    uint64_t unk68;  // 0x68
-    uint64_t unk70;  // 0x70
-    uint64_t unk78;  // 0x78
+    uint64_t CellMap_pTable;  // 0x68
+    uint64_t pPersistentCell;  // 0x70
+    uint64_t pTerrainManager;  // 0x78
     TESClimate* pClimate;  // 0x80
     uint64_t unk88;  // 0x88
     uint64_t unk90;  // 0x90
     uint64_t unk98;  // 0x98
     uint64_t unkA0;  // 0xA0
     uint64_t unkA8;  // 0xA8
-    uint64_t unkB0;  // 0xB0
+    uint64_t FixedPersistentRefMap_pTerminator;  // 0xB0
     uint64_t unkB8;  // 0xB8
-    uint64_t unkC0;  // 0xC0
-    uint64_t unkC8;  // 0xC8
+    uint64_t FixedPersistentRefMap_pTable;  // 0xC0
+    uint64_t MobilePersistentRefs_pBuffer;  // 0xC8
     uint64_t unkD0;  // 0xD0
     uint64_t unkD8;  // 0xD8
     uint64_t unkE0;  // 0xE0
     uint64_t unkE8;  // 0xE8
     uint64_t unkF0;  // 0xF0
-    uint64_t unkF8;  // 0xF8
+    uint64_t OverlappedMultiboundMap_pTerminator;  // 0xF8
     uint64_t unk100; // 0x100
-    uint64_t unk108; // 0x108
-    uint64_t unk110; // 0x110
+    uint64_t OverlappedMultiboundMap_pTable; // 0x108
+    uint64_t pSkyCell; // 0x110
     uint64_t unk118; // 0x118
     uint64_t unk120; // 0x120
     uint64_t unk128; // 0x128
-    uint64_t unk130; // 0x130
+    uint64_t LocationMap_pTerminator; // 0x130
     uint64_t unk138; // 0x138
-    uint64_t unk140; // 0x140
-    uint64_t unk148; // 0x148
+    uint64_t LocationMap_pTable; // 0x140
+    uint64_t TeleportDoorCache_pBuffer; // 0x148
     uint64_t unk150; // 0x150
     uint64_t unk158; // 0x158
-    uint64_t unk160; // 0x160
-    uint64_t unk168; // 0x168
-    uint64_t unk170; // 0x170
-    uint64_t unk178; // 0x178
-    uint64_t unk180; // 0x180
-    uint64_t unk188; // 0x188
-    uint64_t unk190; // 0x190
+    uint64_t spPortalGraph_m_pObject; // 0x160
+    uint64_t pMultiboundRefMap; // 0x168
+    uint64_t pRefMultiboundMap; // 0x170
+    uint64_t spMultiboundNode_m_pObject; // 0x178
+    uint64_t spPortalSharedNode_m_pObject; // 0x180
+    uint64_t pParentWorld; // 0x188
+    uint64_t pLightingTemplate; // 0x190
     TESWaterForm* pWorldWater;  // 0x198
     TESWaterForm* pLODWater;    // 0x1A0
     float fLODWaterHeight;      // 0x1A8
     WORLD_MAP_DATA WorldMapData;  // 0x1AC
-    uint32_t unk1BC;  // 0x1BC
-    uint32_t unk1C0;  // 0x1C0
-    uint32_t unk1C4;  // 0x1C4
-    uint32_t unk1C8;  // 0x1C8
+    uint32_t WorldMapOffsetData_fMapScale;  // 0x1BC
+    uint32_t WorldMapOffsetData_fMapOffsetX;  // 0x1C0
+    uint32_t WorldMapOffsetData_fMapOffsetY;  // 0x1C4
+    uint32_t WorldMapOffsetData_fMapOffsetZ;  // 0x1C8
     uint32_t unk1CC;  // 0x1CC
     void* pMusicType;  // 0x1D0
     uint64_t MinimumCoords;  // 0x1D8
     uint64_t MaximumCoords;  // 0x1E0
     uint64_t unk1E8;  // 0x1E8
     uint64_t unk1F0;  // 0x1F0
-    uint64_t unk1F8;  // 0x1F8
+    uint64_t OffsetDataMap_m_ppkHashTable;  // 0x1F8
     uint64_t unk200;  // 0x200
     BSFixedString cEditorID;  // 0x208
     uint64_t unk210;  // 0x210
@@ -1013,7 +1013,7 @@ public:
     void SetWorldSpace(TESWorldSpace* apWorldSpace);
 
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName_StringData_pData;
     BSSpinLock GrassCreateLock;
     BSSpinLock GrassTaskLock;
     uint16_t sCellFlags;
@@ -1025,13 +1025,13 @@ public:
     bool AddCell(TESObjectCELL* apCell);
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t TextureName_pData;
     BSTHashMap<int, TESObjectCELL*, BSTDefaultScatterTable> CellMap;
     TESObjectCELL* pPersistentCell;
 };
@@ -1527,62 +1527,62 @@ public:
 class NiNode : public NiAVObject
 {
 public:
-    virtual void Unk02();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
-    virtual void Unk2B();
-    virtual void Unk2C();
-    virtual void Unk2D();
-    virtual void Unk2E();
-    virtual void Unk2F();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
     virtual void AttachChild(NiAVObject* apChild, bool abFirstAvail);   // +0x1d0
 };
 
@@ -1867,13 +1867,13 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
@@ -1890,19 +1890,19 @@ public:
     void AddToPersistentRefData(TESObjectREFR* apRef);
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t TextureName_pData;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t CellMap_pTerminator;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t CellMap_pTable;
     class TESObjectCELL* pPersistentCell;
     class BGSTerrainManager* pTerrainManager;
     class TESClimate* pClimate;
@@ -2493,13 +2493,13 @@ public:
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
-    uint64_t unk068;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk0A0;
     uint64_t unk0A8;
     uint64_t unk0B0;
@@ -2524,18 +2524,18 @@ public:
     void AssignPersistentRefsToCell(TESObjectCELL* apCell);
 
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk030;
-    uint64_t unk038;
+    uint64_t TextureName_pData;
     uint64_t unk040;
     uint64_t unk048;
     uint64_t unk050;
-    uint64_t unk058;
+    uint64_t CellMap_pTerminator;
     uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
+    uint64_t CellMap_pTable;
+    uint64_t pPersistentCell;
+    uint64_t pTerrainManager;
+    uint64_t pClimate;
     uint64_t unk088;
     uint64_t unk090;
     BSTHashMap<unsigned int, RefArray*, BSTDefaultScatterTable> FixedPersistentRefMap;
@@ -2862,12 +2862,12 @@ struct NiPoint2 {
 
 struct OffsetData {
     void* unk00;
-    void* unk08;
+    void* pFormsMap;
     NiPoint2 minCoords;
     NiPoint2 maxCoords;
     uint32_t unk20;
 
-    OffsetData() : unk00(0), unk08(0), minCoords(FLT_MAX, FLT_MAX), maxCoords(-FLT_MAX, -FLT_MAX), unk20(0) {}
+    OffsetData() : unk00(0), pFormsMap(0), minCoords(FLT_MAX, FLT_MAX), maxCoords(-FLT_MAX, -FLT_MAX), unk20(0) {}
 };
 
 struct OffsetDataMapItem {
@@ -3051,17 +3051,17 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t pParentCell;
     uint64_t unkC0;
     uint64_t unkC8;
     uint64_t unkD0;

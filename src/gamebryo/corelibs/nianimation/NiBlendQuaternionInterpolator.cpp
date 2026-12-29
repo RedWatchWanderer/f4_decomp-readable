@@ -150,20 +150,20 @@ extern "C" uint32_t NiInterpolator_INVALID_QUATERNION_m_fZ;
 struct NiBlendQuaternionInterpolator {
     void* vtable;
     uint64_t unk08[8];
-    uint32_t unk48;
-    uint32_t unk4c;
-    uint32_t unk50;
-    uint32_t unk54;
+    uint32_t m_kQuaternionValue_m_fW;
+    uint32_t m_kQuaternionValue_m_fX;
+    uint32_t m_kQuaternionValue_m_fY;
+    uint32_t m_kQuaternionValue_m_fZ;
 };
 
 extern "C" NiBlendQuaternionInterpolator* NiBlendQuaternionInterpolator_ctor_bool(NiBlendQuaternionInterpolator* self)
 {
     NiBlendInterpolator_ctor_bool(self);
     self->vtable = &NiBlendQuaternionInterpolator_vftable;
-    self->unk48 = NiInterpolator_INVALID_QUATERNION;
-    self->unk4c = NiInterpolator_INVALID_QUATERNION_m_fX;
-    self->unk50 = NiInterpolator_INVALID_QUATERNION_m_fY;
-    self->unk54 = NiInterpolator_INVALID_QUATERNION_m_fZ;
+    self->m_kQuaternionValue_m_fW = NiInterpolator_INVALID_QUATERNION;
+    self->m_kQuaternionValue_m_fX = NiInterpolator_INVALID_QUATERNION_m_fX;
+    self->m_kQuaternionValue_m_fY = NiInterpolator_INVALID_QUATERNION_m_fY;
+    self->m_kQuaternionValue_m_fZ = NiInterpolator_INVALID_QUATERNION_m_fZ;
     return self;
 }
 }   // namespace ns_NiBlendQuaternionInterpolator_ctor_bool
@@ -224,20 +224,20 @@ extern "C" uint32_t NiInterpolator_INVALID_QUATERNION_m_fZ;
 struct NiBlendQuaternionInterpolator {
     void* vtable;
     uint64_t unk08[8];
-    uint32_t unk48;
-    uint32_t unk4c;
-    uint32_t unk50;
-    uint32_t unk54;
+    uint32_t m_kQuaternionValue_m_fW;
+    uint32_t m_kQuaternionValue_m_fX;
+    uint32_t m_kQuaternionValue_m_fY;
+    uint32_t m_kQuaternionValue_m_fZ;
 };
 
 extern "C" NiBlendQuaternionInterpolator* NiBlendQuaternionInterpolator_ctor(NiBlendQuaternionInterpolator* self)
 {
     NiBlendInterpolator_ctor(self);
     self->vtable = &NiBlendQuaternionInterpolator_vftable;
-    self->unk48 = NiInterpolator_INVALID_QUATERNION;
-    self->unk4c = NiInterpolator_INVALID_QUATERNION_m_fX;
-    self->unk50 = NiInterpolator_INVALID_QUATERNION_m_fY;
-    self->unk54 = NiInterpolator_INVALID_QUATERNION_m_fZ;
+    self->m_kQuaternionValue_m_fW = NiInterpolator_INVALID_QUATERNION;
+    self->m_kQuaternionValue_m_fX = NiInterpolator_INVALID_QUATERNION_m_fX;
+    self->m_kQuaternionValue_m_fY = NiInterpolator_INVALID_QUATERNION_m_fY;
+    self->m_kQuaternionValue_m_fZ = NiInterpolator_INVALID_QUATERNION_m_fZ;
     return self;
 }
 }   // namespace ns_NiBlendQuaternionInterpolator_ctor

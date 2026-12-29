@@ -400,9 +400,9 @@ struct DialoguePackage
     uint8_t pad0[0xd0];
     unsigned char md0; // +0xd0
     uint8_t padd1[0x3];
-    int md4; // +0xd4
+    int hTargetActor_iBits; // +0xd4
     uint8_t padd8[0xc];
-    unsigned char me4; // +0xe4
+    unsigned char bSceneGenerated; // +0xe4
 };
 
 struct Object2
@@ -722,11 +722,11 @@ void DialoguePackage_SetSceneGenerated(DialoguePackage* apThis, unsigned char ab
     Object7* sub2;
     long result7;
     void* result8;
-    apThis->me4 = abFlag;
+    apThis->bSceneGenerated = abFlag;
     tmp = 0;
     result = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&apThis->md0, &tmp);
-    tmp3 = apThis->md4;
-    value2 = apThis->md4;
+    tmp3 = apThis->hTargetActor_iBits;
+    value2 = apThis->hTargetActor_iBits;
     tmp2 = 0;
     result2 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp3, &tmp2);
     value10 = tmp;

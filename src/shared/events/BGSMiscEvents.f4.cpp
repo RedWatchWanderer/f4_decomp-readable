@@ -14,7 +14,7 @@ public:
     BGSStoryEventMember(DATA_TYPE type, const char* name, const char* shortName);
 
     const char* unk00;
-    const char* unk08;
+    const char* Name_pString;
     uint32_t unk10;
 };
 
@@ -83,7 +83,7 @@ public:
     BGSStoryEventMember(DATA_TYPE type, const char* name, const char* shortName);
 
     const char* unk00;
-    const char* unk08;
+    const char* Name_pString;
     uint32_t unk10;
 };
 
@@ -151,7 +151,7 @@ public:
     BGSStoryEventMember(DATA_TYPE type, const char* name, const char* shortName);
 
     const char* unk00;
-    const char* unk08;
+    const char* Name_pString;
     uint32_t unk10;
 };
 
@@ -274,7 +274,7 @@ public:
     BGSStoryEventMember(DATA_TYPE type, const char* name, const char* shortName);
 
     const char* unk00;
-    const char* unk08;
+    const char* Name_pString;
     uint32_t unk10;
 };
 
@@ -401,7 +401,7 @@ public:
     BGSStoryEventMember(DATA_TYPE type, const char* name, const char* shortName);
 
     const char* unk00;
-    const char* unk08;
+    const char* Name_pString;
     uint32_t unk10;
 };
 
@@ -470,7 +470,7 @@ public:
     BGSStoryEventMember(DATA_TYPE type, const char* name, const char* shortName);
 
     const char* unk00;
-    const char* unk08;
+    const char* Name_pString;
     uint32_t unk10;
 };
 
@@ -539,7 +539,7 @@ public:
     BGSStoryEventMember(DATA_TYPE type, const char* name, const char* shortName);
 
     const char* unk00;
-    const char* unk08;
+    const char* Name_pString;
     uint32_t unk10;
 };
 

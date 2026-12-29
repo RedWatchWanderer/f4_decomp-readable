@@ -11,7 +11,7 @@ class NiBSPNode {
 public:
     virtual ~NiBSPNode();
 
-    uint32_t unk8;
+    uint32_t m_uiRefCount;
     uint32_t unkC;
     uint32_t unk10;
     uint32_t unk14;
@@ -33,10 +33,10 @@ public:
     uint32_t unk54;
     uint32_t unk58;
     uint32_t unk5C;
-    uint32_t unk60;
-    uint32_t unk64;
-    uint32_t unk68;
-    uint32_t unk6C;
+    uint32_t m_kLocal_m_Translate_x;
+    uint32_t m_kLocal_m_Translate_y;
+    uint32_t m_kLocal_m_Translate_z;
+    uint32_t m_kLocal_m_fScale;
     uint32_t unk70;
     uint32_t unk74;
     uint32_t unk78;
@@ -49,14 +49,14 @@ public:
     uint32_t unk94;
     uint32_t unk98;
     uint32_t unk9C;
-    uint32_t unkA0;
-    uint32_t unkA4;
-    uint32_t unkA8;
-    uint32_t unkAC;
-    uint32_t unkB0;
-    uint32_t unkB4;
-    uint32_t unkB8;
-    uint32_t unkBC;
+    uint32_t m_kWorld_m_Translate_x;
+    uint32_t m_kWorld_m_Translate_y;
+    uint32_t m_kWorld_m_Translate_z;
+    uint32_t m_kWorld_m_fScale;
+    uint32_t m_kWorldBound_m_kCenter_x;
+    uint32_t m_kWorldBound_m_kCenter_y;
+    uint32_t m_kWorldBound_m_kCenter_z;
+    uint32_t m_kWorldBound_m_iRadiusAsInt;
     uint32_t unkC0;
     uint32_t unkC4;
     uint32_t unkC8;
@@ -69,17 +69,17 @@ public:
     uint32_t unkE4;
     uint32_t unkE8;
     uint32_t unkEC;
-    uint32_t unkF0;
-    uint32_t unkF4;
-    uint32_t unkF8;
-    uint32_t unkFC;
+    uint32_t m_kPreviousWorld_m_Translate_x;
+    uint32_t m_kPreviousWorld_m_Translate_y;
+    uint32_t m_kPreviousWorld_m_Translate_z;
+    uint32_t m_kPreviousWorld_m_fScale;
     uint32_t unk100;
     uint32_t unk104;
     uint32_t unk108;
     uint32_t unk10C;
     uint32_t unk110;
     uint32_t unk114;
-    uint32_t unk118;
+    uint32_t fFadeAmount;
     uint32_t unk11C;
     uint32_t unk120;
     uint32_t unk124;
@@ -87,8 +87,8 @@ public:
     uint32_t unk12C;
     uint32_t unk130;
     uint32_t unk134;
-    uint32_t unk138;
-    uint32_t unk13C;
+    uint32_t DirtyState_Value;
+    uint32_t fMeshLODFadeAmount;
     float value140;  // 140
     float value144;  // 144
     float value148;  // 148

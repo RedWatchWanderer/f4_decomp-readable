@@ -28,7 +28,7 @@ struct MovementStateFollowPath {
     const void* const* vtable;
     uint8_t unk08[0x10];
     const void* const* interfaceVtable;
-    void* unk20;
+    void* pRegisterInterface;
 };
 
 // vtables of MovementStateFollowPath and of its MovementStateTransformOverride subobject (src: RTTI)
@@ -43,7 +43,7 @@ MovementStateFollowPath* ConstructMovementStateFollowPath(MovementStateFollowPat
     MovementAgent_ctor(object);
     object->vtable = MovementStateFollowPath_vftable_MovementAgent;
     object->interfaceVtable = MovementStateFollowPath_vftable_MovementStateTransformOverride;
-    object->unk20 = nullptr;
+    object->pRegisterInterface = nullptr;
     return object;
 }
 }   // namespace ns_MovementStateFollowPath_ctor
@@ -568,7 +568,7 @@ class IMovementControllerRegisterInterface
 {
 public:
     virtual ~IMovementControllerRegisterInterface();
-    virtual void Unk_01();
+    virtual void RegisterInterface();
     virtual void Unk_02();
     virtual void* QueryInterface(const void* apID);
 };
@@ -577,13 +577,13 @@ public:
 struct MovementStateTransformOverride
 {
     virtual ~MovementStateTransformOverride();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
     virtual void DoGetRotationSpeed(NiPoint3& arOutRotationSpeed) const = 0;
 };
 
@@ -1037,7 +1037,7 @@ struct MovementStateFollowPath {
     const void* const* vtable;
     char unknown08[0x10];
     const void* const* vtableMovementStateTransformOverride;
-    uint64_t field20;
+    uint64_t pRegisterInterface;
 };
 
 // base class constructor
@@ -1051,7 +1051,7 @@ MovementStateFollowPath* CreateMovementStateFollowPath()
     MovementStateFollowPath* object = static_cast<MovementStateFollowPath*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MovementStateFollowPath), 0, false));
     if (object) {
         MovementAgent_ctor(object);
-        object->field20 = 0;
+        object->pRegisterInterface = 0;
         object->vtable = MovementStateFollowPath_vftable_MovementAgent;
         object->vtableMovementStateTransformOverride = MovementStateFollowPath_vftable_MovementStateTransformOverride;
         return object;

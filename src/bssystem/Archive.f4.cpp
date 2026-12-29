@@ -194,7 +194,7 @@ public:
     virtual ~BSFile();
     uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38;
     uint64_t unk40, unk48, unk50, unk58, unk60;
-    uint32_t unk68;
+    uint32_t iAuxBufferMaxIndex;
     char cFileName[260];
     uint64_t unk170, unk178, unk180, unk188, unk190, unk198, unk1A0, unk1A8;
 };

@@ -25,14 +25,14 @@ struct BSWaterShader {
     void* vtable;
     uint64_t unk08;
     void* vtable10;
-    uint32_t unk18;
+    uint32_t iShaderType;
 };
 
 extern "C" BSWaterShader* BSWaterShader_ctor(BSWaterShader* self)
 {
     BSShader_ctor(self, "Water");
     self->vtable = &BSWaterShader_vftable_NiRefObject;
-    self->unk18 = 0xA;
+    self->iShaderType = 0xA;
     self->vtable10 = &BSWaterShader_vftable_BSReloadShaderI;
     BSWaterShader_pInstance = self;
     return self;

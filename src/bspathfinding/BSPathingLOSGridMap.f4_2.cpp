@@ -147,7 +147,7 @@ class BSPathingLOSGrid {
 public:
     BSPathingLOSGrid()
     {
-        unknown20 = 0;
+        pNavMeshInfo = 0;
     }
 
     static void* operator new(size_t size)
@@ -162,7 +162,7 @@ public:
     virtual void Initialize(void* owner);
 
     BSPathingLOSGridArray array;
-    void* unknown20;
+    void* pNavMeshInfo;
 };
 
 // Creates a line-of-sight grid from the pool, stores it in the output slot and initialises it with the owner.

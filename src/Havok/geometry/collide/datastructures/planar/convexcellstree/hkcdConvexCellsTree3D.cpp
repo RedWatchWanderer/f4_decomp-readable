@@ -415,7 +415,7 @@ public:
     // src: PC_PDB_2019 0x141fd6d30
     void collectSolidCells(hkArray<CellId, hkContainerHeapAllocator>& cellIdsOut) const;
 
-    uint64_t unk10;
+    uint64_t m_debugger_m_pntr;
     hkcdConvexCellsCollection* m_cells;  // src: reasoned name
 };
 

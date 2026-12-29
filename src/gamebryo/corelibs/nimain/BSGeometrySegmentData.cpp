@@ -403,11 +403,11 @@ __declspec(thread) extern int etMemContextS;
 struct BSGeometrySegmentData {
     void* vptr;
     char pad08[8];
-    void* field10;
-    void* field18;
-    void* field20;
+    void* spSharedData_pPtr;
+    void* pSegments;
+    void* pSegmentDrawData;
     char pad28[0x10];
-    uint32_t field38;
+    uint32_t uiSegToZeroMap;
 };
 
 // Saves the thread-local state slot on entry and restores it on exit.
@@ -429,10 +429,10 @@ void* BSGeometrySegmentData_CreateClone(void* self, void* arg)
     if (other) {
         NiObject_ctor(other);
         other->vptr = &BSGeometrySegmentData_vftable;
-        memset(&other->field10, 0, sizeof(other->field10));
-        other->field18 = nullptr;
-        other->field20 = nullptr;
-        other->field38 = 0;
+        memset(&other->spSharedData_pPtr, 0, sizeof(other->spSharedData_pPtr));
+        other->pSegments = nullptr;
+        other->pSegmentDrawData = nullptr;
+        other->uiSegToZeroMap = 0;
         BSGeometrySegmentData_Init(other, 0, 0);
     } else {
         other = nullptr;
@@ -699,11 +699,11 @@ extern char BSGeometrySegmentData_vftable;
 struct BSGeometrySegmentData {
     void* vptr;
     char pad08[8];
-    void* field10;
-    void* field18;
-    void* field20;
+    void* spSharedData_pPtr;
+    void* pSegments;
+    void* pSegmentDrawData;
     char pad28[0x10];
-    uint32_t field38;
+    uint32_t uiSegToZeroMap;
 };
 
 // Constructs a geometry segment record and registers it with the segment table.
@@ -711,10 +711,10 @@ BSGeometrySegmentData* BSGeometrySegmentData_ctor_uint(BSGeometrySegmentData* se
 {
     NiObject_ctor(self);
     self->vptr = &BSGeometrySegmentData_vftable;
-    memset(&self->field10, 0, sizeof(self->field10));
-    self->field18 = nullptr;
-    self->field20 = nullptr;
-    self->field38 = 0;
+    memset(&self->spSharedData_pPtr, 0, sizeof(self->spSharedData_pPtr));
+    self->pSegments = nullptr;
+    self->pSegmentDrawData = nullptr;
+    self->uiSegToZeroMap = 0;
     BSGeometrySegmentData_Init(self, a, b);
     return self;
 }
@@ -945,7 +945,7 @@ struct BSGeometrySegment {
 // The per-geometry table of top-level segments.  src: reasoned name
 struct BSGeometrySegmentSharedData {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SSFFileName_pData;
     uint32_t numTopLevelSegments;  // src: reasoned name
     uint32_t numSegments;          // src: reasoned name
     uint32_t* topLevelSegments;    // src: reasoned name
@@ -964,8 +964,8 @@ public:
     uint64_t unk08;
     BSGeometrySegmentSharedData* sharedData;  // src: reasoned name
     BSGeometrySegment* segments;              // src: reasoned name
-    uint64_t unk20;
-    uint32_t unk28;
+    uint64_t pSegmentDrawData;
+    uint32_t uiNumDraws;
     uint32_t numTopLevelSegments;  // src: reasoned name
     uint32_t numSegments;          // src: reasoned name
 };
@@ -3143,7 +3143,7 @@ struct Segment {
     unsigned int numPrimitives;
     unsigned int parent;
     unsigned int numSubSegments;
-    unsigned int unk10;
+    unsigned int End_y;
 };
 
 struct SharedData {

@@ -473,9 +473,9 @@ namespace BSScript
         virtual bool Unk_05(unsigned __int64 ahHandle);                                          // 05
         virtual unsigned __int64 EmptyHandle() const;                                            // 06
         virtual unsigned __int64 GetHandleForObject(unsigned int auiType, const void* apObject) const;   // 07
-        virtual void Unk_08();                                                                   // 08
+        virtual void ClearData();                                                                   // 08
         virtual unsigned __int64 GetParentHandle(unsigned __int64 ahHandle) const;              // 09
-        virtual void Unk_0A();                                                                   // 0a
+        virtual void LoadPartial();                                                                   // 0a
         virtual unsigned __int64 GetSaveRemappedHandle(unsigned __int64 ahHandle) const;        // 0b
         virtual void* GetObjectForHandle(unsigned int auiType, unsigned __int64 ahHandle) const; // 0c
     };
@@ -485,55 +485,55 @@ namespace BSScript
     {
     public:
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk_05();
     virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
-    virtual void Unk_16();
-    virtual void Unk_17();
-    virtual void Unk_18();
-    virtual void Unk_19();
-    virtual void Unk_1A();
-    virtual void Unk_1B();
-    virtual void Unk_1C();
-    virtual void Unk_1D();
-    virtual void Unk_1E();
-    virtual void Unk_1F();
-    virtual void Unk_20();
-    virtual void Unk_21();
-    virtual void Unk_22();
-    virtual void Unk_23();
-    virtual void Unk_24();
-    virtual void Unk_25();
-    virtual void Unk_26();
-    virtual void Unk_27();
-    virtual void Unk_28();
-    virtual void Unk_29();
-    virtual void Unk_2A();
-    virtual void Unk_2B();
-    virtual void Unk_2C();
-    virtual void Unk_2D();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
     virtual void Unk_2E();
-    virtual void Unk_2F();
-    virtual void Unk_30();
-    virtual void Unk_31();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Unk_32();
     virtual BSScript::IObjectHandlePolicy& GetObjectHandlePolicy();   // 33
     };
@@ -551,55 +551,55 @@ public:
     };
 
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk_05();
     virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
-    virtual void Unk_16();
-    virtual void Unk_17();
-    virtual void Unk_18();
-    virtual void Unk_19();
-    virtual void Unk_1A();
-    virtual void Unk_1B();
-    virtual void Unk_1C();
-    virtual void Unk_1D();
-    virtual void Unk_1E();
-    virtual void Unk_1F();
-    virtual void Unk_20();
-    virtual void Unk_21();
-    virtual void Unk_22();
-    virtual void Unk_23();
-    virtual void Unk_24();
-    virtual void Unk_25();
-    virtual void Unk_26();
-    virtual void Unk_27();
-    virtual void Unk_28();
-    virtual void Unk_29();
-    virtual void Unk_2A();
-    virtual void Unk_2B();
-    virtual void Unk_2C();
-    virtual void Unk_2D();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
     virtual bool IsBoundObject() const;   // 2e
-    virtual void Unk_2F();
-    virtual void Unk_30();
-    virtual void Unk_31();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual TESObjectREFR* IsReference();   // 32
 
     char pad08[0x1a - 0x8];
@@ -889,61 +889,61 @@ public:
     virtual ~TESForm();
 
     // slots 1-45 are not used here
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot05();
     virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot40();
-    virtual void Slot41();
-    virtual void Slot42();
-    virtual void Slot43();
-    virtual void Slot44();
-    virtual void Slot45();
-    virtual bool Slot46();
-    virtual void Slot47();
-    virtual void Slot48();
-    virtual void Slot49();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual bool IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void* Slot50();
 
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t flags;
     uint32_t formID;
-    uint16_t unk18;
+    uint16_t sInGameFormFlags;
     uint8_t formType;
 };
 
@@ -1048,7 +1048,7 @@ bool ScriptOwner::GameScript_CombatEventHandler_ValidMagicEffectApplyCasterFilte
         if (form)
         {
             uint32_t type = form->formType;
-            result = type == 0x5e || type == 4 || type == 0xe || form->Slot46() || form->Slot50() != 0;
+            result = type == 0x5e || type == 4 || type == 0xe || form->IsBoundObject() || form->Slot50() != 0;
         }
         else
         {
@@ -2276,10 +2276,10 @@ struct StreamBuffer
 struct BSStorage
 {
     virtual void Slot00();
-    virtual void Slot08();
-    virtual void Slot10();
-    virtual void Slot18();
-    virtual void Slot20();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual int WriteBytes(uint64_t size, void* data);
     uint64_t unk08;
     StreamBuffer* upStreamBuffer;
@@ -2638,10 +2638,10 @@ struct BSStorageStreamBuffer {
 class BSStorage {
 public:
     virtual ~BSStorage();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual BSStorageDefs::ErrorCode WriteImpl(unsigned __int64 auiSize, const void* apData);
 
     template <class T>
@@ -2673,7 +2673,7 @@ namespace BSScript {
 class IHandleReaderWriter {
 public:
     virtual ~IHandleReaderWriter();
-    virtual void Unk01();
+    virtual void GetSize();
     virtual bool WriteHandle(BSStorage& arStorage, unsigned __int64 aHandle) const;
 };
 }
@@ -5101,7 +5101,7 @@ struct StreamBuffer
 class BSStorage
 {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v0(); virtual void GetSize(); virtual void GetPosition(); virtual void Seek(); virtual void Read();
     virtual int Write(uint64_t size, const void* data);     // slot 5
     uint32_t PrepareStreamBuffer(uint64_t size);
 
@@ -11632,10 +11632,10 @@ class Object;
 class IVMSaveLoadInterface {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual void Slot5();
     virtual void Slot6();
     virtual void Slot7();
@@ -11659,10 +11659,10 @@ struct WriteBuffer {
 class BSStorage {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual BSStorageDefs::ErrorCode Write(size_t size, const unsigned char* data);
     uintptr_t unknown08;
     WriteBuffer* buffer;
@@ -12885,9 +12885,9 @@ enum ErrorCode {
 class BSStorage {
 public:
     virtual ~BSStorage();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual BSStorageDefs::ErrorCode Read(unsigned __int64 auiSize, void* apBuffer) const;
 
     template <class T>
@@ -12907,8 +12907,8 @@ class Object;
 class IVMSaveLoadInterface;
 struct IHandleReaderWriter {
     virtual ~IHandleReaderWriter();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void GetSize();
+    virtual void GetPosition();
     virtual bool ReadHandle(const BSStorage& arStorage, unsigned __int64& aruiHandle) const;
 };
 }  // namespace BSScript
@@ -14553,10 +14553,10 @@ protected:
 
 public:
     virtual ~BSStorage();
-    virtual void VFunc1();
-    virtual void VFunc2();
-    virtual void VFunc3();
-    virtual void VFunc4();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual BSStorageDefs::ErrorCode Write(size_t aSize, const void* apData);
 
     BSStorageDefs::ErrorCode WriteUInt32(uint32_t aValue)
@@ -14589,7 +14589,7 @@ namespace BSScript
     struct IHandleReaderWriter
     {
         virtual ~IHandleReaderWriter();
-        virtual void VFunc1();
+        virtual void GetSize();
         virtual bool SaveHandle(BSStorage& arStorage, unsigned __int64 aHandle) const;
     };
 }
@@ -17447,8 +17447,8 @@ struct BSFixedString {
 class BGSBaseAlias {
 public:
     virtual ~BGSBaseAlias();
-    virtual void VFunc1();
-    virtual void VFunc2();
+    virtual void Load();
+    virtual void InitItem();
     virtual const BSFixedString& GetAliasType() const;
 };
 
@@ -17514,8 +17514,8 @@ struct BSFixedString {
 class BGSBaseAlias {
 public:
     virtual ~BGSBaseAlias();
-    virtual void VFunc1();
-    virtual void VFunc2();
+    virtual void Load();
+    virtual void InitItem();
     virtual const BSFixedString& GetAliasType() const;
 };
 
@@ -17581,8 +17581,8 @@ struct BSFixedString {
 class BGSBaseAlias {
 public:
     virtual ~BGSBaseAlias();
-    virtual void VFunc1();
-    virtual void VFunc2();
+    virtual void Load();
+    virtual void InitItem();
     virtual const BSFixedString& GetAliasType() const;
 };
 

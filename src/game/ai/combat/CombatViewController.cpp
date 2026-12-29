@@ -166,7 +166,7 @@ class CombatViewController : public NiRefObject {
 public:
     CombatViewController(void* target, int mode);
 
-    virtual void Slot1();
+    virtual void DeleteThis();
 
     char unknown10[0x10];
     void* target;
@@ -436,7 +436,7 @@ public:
         CombatController_AddViewController(this->target, this);
     }
 
-    virtual void Slot1();
+    virtual void DeleteThis();
 
     CombatVector position;
     char unknown1C[4];
@@ -462,7 +462,7 @@ class CombatViewControllerGlance : public CombatViewController {
 public:
     CombatViewControllerGlance(void* target, int mode, const CombatVector* start, float offset, float length);
 
-    virtual void Slot2();
+    virtual void GetObjectType();
 
     CombatGlanceState state;
 };
@@ -584,13 +584,13 @@ struct CombatViewControllerPath;
 struct CombatViewControllerPath
 {
     void* m0; // +0x0
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0x14];
-    void* m20; // +0x20
-    int m28; // +0x28
-    int m2c; // +0x2c
-    unsigned int m30; // +0x30
-    unsigned int m34; // +0x34
+    void* pCombatController; // +0x20
+    int ePriority; // +0x28
+    int Flags_Flags; // +0x2c
+    unsigned int Timer_fStartTime; // +0x30
+    unsigned int Timer_fTargetTime; // +0x34
 };
 
 struct StackObj20
@@ -614,20 +614,20 @@ void* CombatViewControllerPath_ctor(CombatViewControllerPath* apThis, void* apCo
 {
     StackObj20 tmp;
     apThis->m0 = NiRefObject_vftable;
-    apThis->m8 = 0;
+    apThis->m_uiRefCount = 0;
     _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
-    apThis->m20 = apCombatController;
-    apThis->m28 = aePriority;
+    apThis->pCombatController = apCombatController;
+    apThis->ePriority = aePriority;
     apThis->m0 = CombatViewController_vftable;
-    (&apThis->m2c)[0] = 0;
-    CombatController_AddViewController(apThis->m20, apThis, aePriority);
+    (&apThis->Flags_Flags)[0] = 0;
+    CombatController_AddViewController(apThis->pCombatController, apThis, aePriority);
     (&apThis->m0)[0] = CombatViewControllerPath_vftable;
-    apThis->m30 = 0xff7fffff;
-    apThis->m34 = 0xff7fffff;
+    apThis->Timer_fStartTime = 0xff7fffff;
+    apThis->Timer_fTargetTime = 0xff7fffff;
     CombatPtr_ctor(&tmp, apThis);
     tmp.m10 = (void*)CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath;
     CombatEventSource_Register(apCombatController, CombatEventT_CombatPathStateChangeEvent_uiEventID, &tmp);
-    apThis->m2c |= 2;
+    apThis->Flags_Flags |= 2;
     return apThis;
 }
 }   // namespace ns_CombatViewControllerPath_ctor
@@ -2163,13 +2163,13 @@ public:
 // src: RTTI
 class CombatViewController : public CombatObject {
 public:
-    CombatViewController() : unk2c(0) {}
+    CombatViewController() : Flags_Flags(0) {}
 
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint32_t unk28;
-    uint32_t unk2c;
+    uint64_t pCombatController;
+    uint32_t ePriority;
+    uint32_t Flags_Flags;
 };
 
 // src: RTTI
@@ -2181,9 +2181,9 @@ public:
         float end;
     };
 
-    CombatViewControllerGlance() : unk30(0) {}
+    CombatViewControllerGlance() : hRef_iBits(0) {}
 
-    uint32_t unk30;
+    uint32_t hRef_iBits;
     Timer timer;
 };
 

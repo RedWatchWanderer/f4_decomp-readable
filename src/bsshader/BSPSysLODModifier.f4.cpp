@@ -58,13 +58,13 @@ protected:
 // src: RTTI
 class BSPSysLODModifier : public NiPSysModifier {
 public:
-    BSPSysLODModifier() : field030(1.0f), field034(1.0f), field038(1.0f), field03c(1.0f) {}
+    BSPSysLODModifier() : fBeginLODDist(1.0f), fEndLODDist(1.0f), fEndEmitScale(1.0f), fEndSizeScale(1.0f) {}
     static NiObject* CreateObject();
 
-    float field030;  // src: reasoned (+0x30)
-    float field034;  // src: reasoned (+0x34)
-    float field038;  // src: reasoned (+0x38)
-    float field03c;  // src: reasoned (+0x3c)
+    float fBeginLODDist;  // src: reasoned (+0x30)
+    float fEndLODDist;  // src: reasoned (+0x34)
+    float fEndEmitScale;  // src: reasoned (+0x38)
+    float fEndSizeScale;  // src: reasoned (+0x3c)
 };
 
 // Makes an empty object for the stream loader.  src: PC_PDB_2019 0x1428c7e40

@@ -3377,9 +3377,9 @@ struct QueryTarget {
 struct hknpShapeTagCodec {
     virtual void vf00();
     virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void overrideInitialFilterData();
     virtual void decode(uint16_t shapeTag, int context, const void* body, const hknpShape* rootShape,
         const hknpShape* parentShape, uint32_t shapeKey, const hknpShape* shape, hknpQueryFilterData* filterData);
 };
@@ -5604,9 +5604,9 @@ class hknpSimulationThreadContext
 {
 public:
     char m_pad[0x270];
-    void* m_270;
+    void* m_tempAllocator_m_storage;
     hkThreadLocalBlockStreamAllocator* m_tempAllocator;
-    void* m_280;
+    void* m_jacobianAllocator_m_storage;
 };
 
 class hknpSimulationContext
@@ -5686,7 +5686,7 @@ public:
     char m_pad0[0x10];
     hknpBodyManager m_bodyManager;
     char m_padd8[0x160 - 0xd8];
-    hknpVirtualA* m_160;
+    hknpVirtualA* m_stepLocalStreamAllocator;
     char m_pad168[0x208 - 0x168];
     bool m_keepContactCaches;
     char m_pad209[7];
@@ -5697,7 +5697,7 @@ public:
     hkSignal1<hknpWorld*> m_postSolveSignal;
     hkPrimaryCommandDispatcher* m_commandDispatcher;
     char m_pad5a0[0x648 - 0x5a0];
-    hknpVirtualA* m_648;
+    hknpVirtualA* m_eventDispatcher_m_pntr;
     char m_pad650[0x670 - 0x650];
     int m_simulationStage;
 };
@@ -5731,7 +5731,7 @@ void hknpWorldEx::postSolve(hknpSolverData* solverData)
         hkMonitorStream& timerStream = hkMonitorStream::getInstance();
         timerStream.timerCommand("TtDispatchCommands");
         simulationContext->dispatchCommands(m_commandDispatcher);
-        m_648->vf6();
+        m_eventDispatcher_m_pntr->vf6();
         timerStream.timerCommand("Et");
     }
 
@@ -5761,14 +5761,14 @@ void hknpWorldEx::postSolve(hknpSolverData* solverData)
     {
         hkMonitorStream& timerStream = hkMonitorStream::getInstance();
         timerStream.timerCommand("TtDeleteSimulationContext");
-        solverData->clear(threadContext->m_280, threadContext->m_270);
+        solverData->clear(threadContext->m_jacobianAllocator_m_storage, threadContext->m_tempAllocator_m_storage);
         delete solverData;
         simulationContext->clear();
         delete simulationContext;
         timerStream.timerCommand("Et");
     }
 
-    m_160->vf9();
+    m_stepLocalStreamAllocator->vf9();
 
     hkMonitorStream::getInstance().timerCommand("EtPostSolve");
 }
@@ -8656,8 +8656,8 @@ class hknpShape
 public:
     virtual ~hknpShape();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual int getType() const;
 
     hkUint32 m_memSizeAndRefCount;
@@ -8725,8 +8725,8 @@ public:
 
     virtual ~hknpCollisionFilter();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual bool isCollisionEnabled(int queryType, bool queryAndTargetSwapped, const FilterInput& a, const FilterInput& b) const;
     virtual bool isCollisionEnabled(int queryType, const FilterInput& a, const FilterInput& b) const;
 };
@@ -8856,8 +8856,8 @@ class hknpShape
 public:
     virtual ~hknpShape();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual int getType() const;
 
     hkUint32 m_memSizeAndRefCount;
@@ -8925,8 +8925,8 @@ public:
 
     virtual ~hknpCollisionFilter();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual bool isCollisionEnabled(int queryType, bool queryAndTargetSwapped, const FilterInput& a, const FilterInput& b) const;
     virtual bool isCollisionEnabled(int queryType, const FilterInput& a, const FilterInput& b) const;
 };
@@ -9063,8 +9063,8 @@ class hknpShape
 public:
     virtual ~hknpShape();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual int getType() const;
 
     hkUint32 m_memSizeAndRefCount;
@@ -9132,8 +9132,8 @@ public:
 
     virtual ~hknpCollisionFilter();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual bool isCollisionEnabled(int queryType, bool queryAndTargetSwapped, const FilterInput& a, const FilterInput& b) const;
     virtual bool isCollisionEnabled(int queryType, const FilterInput& a, const FilterInput& b) const;
 };
@@ -9272,8 +9272,8 @@ class hknpShape
 public:
     virtual ~hknpShape();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual int getType() const;
 
     hkUint32 m_memSizeAndRefCount;
@@ -9345,8 +9345,8 @@ public:
 
     virtual ~hknpCollisionFilter();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual bool isCollisionEnabled(int queryType, bool queryAndTargetSwapped, const FilterInput& a, const FilterInput& b) const;
     virtual bool isCollisionEnabled(int queryType, const FilterInput& a, const FilterInput& b) const;
 };
@@ -9509,8 +9509,8 @@ class hknpShape
 public:
     virtual ~hknpShape();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual int getType() const;
 
     hkUint32 m_memSizeAndRefCount;
@@ -9582,8 +9582,8 @@ public:
 
     virtual ~hknpCollisionFilter();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual bool isCollisionEnabled(int queryType, bool queryAndTargetSwapped, const FilterInput& a, const FilterInput& b) const;
     virtual bool isCollisionEnabled(int queryType, const FilterInput& a, const FilterInput& b) const;
 };
@@ -9752,8 +9752,8 @@ class hknpShape
 public:
     virtual ~hknpShape();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual int getType() const;
 
     hkUint32 m_memSizeAndRefCount;
@@ -9825,8 +9825,8 @@ public:
 
     virtual ~hknpCollisionFilter();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual bool isCollisionEnabled(int queryType, bool queryAndTargetSwapped, const FilterInput& a, const FilterInput& b) const;
     virtual bool isCollisionEnabled(int queryType, const FilterInput& a, const FilterInput& b) const;
 };
@@ -10807,8 +10807,8 @@ class hknpShape
 public:
     virtual ~hknpShape();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual int getType() const;
 
     hkUint32 m_memSizeAndRefCount;
@@ -10878,8 +10878,8 @@ public:
 
     virtual ~hknpCollisionFilter();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual bool isCollisionEnabled(int queryType, bool queryAndTargetSwapped, const FilterInput& a, const FilterInput& b) const;
     virtual bool isCollisionEnabled(int queryType, const FilterInput& a, const FilterInput& b) const;
 };
@@ -13003,9 +13003,9 @@ namespace ns_hknpSimulationThreadContext_dtor {
 class hkMemoryAllocator {
 public:
     virtual void V00();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void bufFree(void* p, int numBytes);
 };
 
@@ -16309,10 +16309,10 @@ struct hkMemoryRouter;
 struct hknpConstraint
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* m_data_m_pntr; // +0x8
     uint8_t pad10[0x16];
-    unsigned short m26; // +0x26
-    void* m28; // +0x28
+    unsigned short m_runtimeSize; // +0x26
+    void* m_runtime; // +0x28
 };
 
 struct hkMemoryRouter
@@ -16349,19 +16349,19 @@ static inline void HkRemoveReference(void* p)
 // src: PC_PDB_2019 0x1414cf4a0 (hknpConstraint scalar deleting destructor)
 hknpConstraint* hknpConstraint_ScalarDeletingDestructor(hknpConstraint* self, int flags)
 {
-    void* value3 = self->m28;
-    if ((unsigned __int64)((unsigned __int64)self->m28) > 1)
+    void* value3 = self->m_runtime;
+    if ((unsigned __int64)((unsigned __int64)self->m_runtime) > 1)
     {
-        void* value = self->m28;
-        int value2 = self->m26;
+        void* value = self->m_runtime;
+        int value2 = self->m_runtimeSize;
         TlsGetValue(hkMemoryRouter_s_memoryRouter)->m_heap->blockFree(value, value2);
         value3 = value;
     }
-    if (self->m8 != 0)
+    if (self->m_data_m_pntr != 0)
     {
-        HkRemoveReference(self->m8);
+        HkRemoveReference(self->m_data_m_pntr);
     }
-    self->m8 = 0;
+    self->m_data_m_pntr = 0;
     if ((flags & 1) != 0)
     {
         TlsGetValue(hkMemoryRouter_s_memoryRouter)->m_heap->blockFree(self, 0x38);
@@ -18015,8 +18015,8 @@ public:
     void _detachBodyFromMotion(hknpBody* __restrict body, hknpBodyId bodyId, hknpMotion* __restrict motion);
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_bodyManager_m_world;
+    uint64_t m_bodyManager_m_motionManager;
     hknpBody* m_bodies;   // 20
 };
 
@@ -20440,9 +20440,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

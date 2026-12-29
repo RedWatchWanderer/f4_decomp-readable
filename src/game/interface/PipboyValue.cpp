@@ -64,9 +64,9 @@ class PipboyValue
 {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
     virtual uint8_t GetType();
 
     uint32_t id;        // 0x08

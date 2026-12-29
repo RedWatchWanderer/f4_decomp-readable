@@ -750,9 +750,9 @@ protected:
 
 
 public:
-    uint32_t unk1c0;
-    uint32_t unk1c4;
-    uint32_t unk1c8;
+    uint32_t uiTag;
+    uint32_t uiVersion;
+    uint32_t uiHeaderSize;
     uint32_t uiFlags;
 };
 
@@ -969,19 +969,19 @@ unsigned int field028;
 unsigned int field02c;
 unsigned int field030;
 unsigned int field034;
-unsigned int field038;
+unsigned int m_kSystemFile_uiFlags;
 unsigned int field03c;
 unsigned int field040;
 unsigned int field044;
-unsigned int field048;
+unsigned int m_eMode;
 unsigned int field04c;
 unsigned int field050;
 unsigned int field054;
 unsigned int field058;
 unsigned int field05c;
-unsigned int field060;
-unsigned int field064;
-unsigned int field068;
+unsigned int iAuxTrueFilePos;
+unsigned int iAuxBufferMinIndex;
+unsigned int iAuxBufferMaxIndex;
 unsigned int field06c;
 unsigned int field070;
 unsigned int field074;
@@ -1059,22 +1059,22 @@ unsigned int field190;
 unsigned int field194;
 unsigned int field198;
 unsigned int field19c;
-unsigned int field1a0;
-unsigned int field1a4;
+unsigned int PathID_uiID;
+unsigned int uiStreamerPriority;
 unsigned int field1a8;
 unsigned int field1ac;
 unsigned int field1b0;
 unsigned int field1b4;
-unsigned int field1b8;
+unsigned int m_uiRefCount;
 unsigned int field1bc;
-unsigned int field1c0;
-unsigned int field1c4;
-unsigned int field1c8;
+unsigned int uiTag;
+unsigned int uiVersion;
+unsigned int uiHeaderSize;
 unsigned flags1cc,count,field1d4;unsigned __int64 field1d8,field1e0;Entry* entries;unsigned __int64 field1f0,field1f8;size_t cached;__int64 status;
 unsigned int field210;
 unsigned int field214;
-unsigned int field218;
-unsigned int field21c;
+unsigned int ArchiveCriticalSection_CriticalSection_LockCount;
+unsigned int ArchiveCriticalSection_CriticalSection_RecursionCount;
 unsigned int field220;
 unsigned int field224;
 unsigned int field228;
@@ -2018,17 +2018,17 @@ class ArchiveFile {
 public:
     virtual ~ArchiveFile();
 
-    void* unk08;
-    void* unk10;
+    void* m_uiAbsoluteCurrentPos;
+    void* m_uiBufferAllocSize;
     uint64_t bufferEnd;      // 18
     uint64_t bufferOffset;   // 20
-    void* unk28;
-    void* unk30;
+    void* m_uiCurrentFilePos;
+    void* m_pBuffer;
     void* unk38;
-    void* unk40;
+    void* m_kSystemFile_hFile;
     void* unk48;
     void* unk50;
-    void* unk58;
+    void* m_pAuxBuffer;
     void* unk60;
     void* unk68;
     void* unk70;
@@ -2063,8 +2063,8 @@ public:
     void* unk158;
     void* unk160;
     void* unk168;
-    void* unk170;
-    void* unk178;
+    void* uiResult;
+    void* uiIOSize;
     uint64_t position;       // 180
     uint64_t size;           // 188
 };
@@ -2657,10 +2657,10 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t Read(void* buffer, uint64_t size);
-    virtual void Unk06();
+    virtual void DoWrite();
     virtual void Seek(uint64_t size);
 
     uint64_t position;

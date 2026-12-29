@@ -560,11 +560,11 @@ public:
     CursorMoveEvent* CursorMoveEvent_ctor(); // constructor
 
     void**   vtable; // 0x00
-    uint32_t unk08;  // 0x08
-    uint32_t unk0C;
-    uint32_t unk10;  // 0x10
+    uint32_t eDevice;  // 0x08
+    uint32_t _DeviceID;
+    uint32_t eEventType;  // 0x10
     uint8_t  unk14[0x1c];
-    uint32_t unk30;  // 0x30
+    uint32_t iIDCode;  // 0x30
     uint32_t unk34;
     Handle unk38; // 0x38
 };
@@ -573,10 +573,10 @@ CursorMoveEvent* CursorMoveEvent::CursorMoveEvent_ctor()
 {
     IDEvent_ctor(this);
     vtable = CursorMoveEvent_vftable;
-    unk08 = 1;
+    eDevice = 1;
     unk38 = Handle();
-    unk10 = 2;
-    unk30 = 0xa00;
+    eEventType = 2;
+    iIDCode = 0xa00;
     return this;
 }
 }   // namespace ns_CursorMoveEvent_ctor
@@ -631,11 +631,11 @@ public:
     MouseMoveEvent* MouseMoveEvent_ctor(); // constructor
 
     void**   vtable; // 0x00
-    uint32_t unk08;  // 0x08
-    uint32_t unk0C;
-    uint32_t unk10;  // 0x10
+    uint32_t eDevice;  // 0x08
+    uint32_t _DeviceID;
+    uint32_t eEventType;  // 0x10
     uint8_t  unk14[0x1c];
-    uint32_t unk30;  // 0x30
+    uint32_t iIDCode;  // 0x30
     uint32_t unk34;
     Handle unk38; // 0x38
 };
@@ -644,10 +644,10 @@ MouseMoveEvent* MouseMoveEvent::MouseMoveEvent_ctor()
 {
     IDEvent_ctor(this);
     vtable = MouseMoveEvent_vftable;
-    unk08 = 1;
+    eDevice = 1;
     unk38 = Handle();
-    unk10 = 1;
-    unk30 = 0xa00;
+    eEventType = 1;
+    iIDCode = 0xa00;
     return this;
 }
 }   // namespace ns_MouseMoveEvent_ctor

@@ -2286,7 +2286,7 @@ public:
 class TESObjectREFR {
 public:
 	void* vftable;
-	void* field08;
+	void* SourceFiles_pArray;
 	void* field10;
 	void* field18;
 	BSHandleRefObject handleRef;
@@ -8631,10 +8631,10 @@ class CombatMovementRequest
 {
 public:
     virtual ~CombatMovementRequest();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Update();   // 28
 
     char unk08[0x14 - 0x08];

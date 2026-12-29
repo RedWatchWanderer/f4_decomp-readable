@@ -432,10 +432,10 @@ public:
 
     void* vtable;
     void* unk08;
-    void* unk10;
+    void* spBoundChannelA_pBuffer;
     void* unk18;
     void* unk20;
-    void* unk28;
+    void* spBumpedChannelA_pBuffer;
     void* unk30;
     void* unk38;
     uint32_t graphCapacity;   // the top bit: the only graph is stored in place of the pointer
@@ -443,20 +443,20 @@ public:
     BSAnimationGraphManagerPtr* graphs;
     uint32_t graphCount;
     uint32_t pad54;
-    void* unk58;
+    void* spSubManagersA_pBuffer;
     void* unk60;
     void* unk68;
-    void* unk70;
+    void* EventQueueA_pBuffer;
     void* unk78;
     void* unk80;
-    void* unk88;
+    void* VariableCache_VariableCacheA_pBuffer;
     void* unk90;
     void* unk98;
-    void* unkA0;
+    void* VariableCache_VariableQuickLookupA_pBuffer;
     void* unkA8;
     void* unkB0;
-    void* unkB8;
-    void* unkC0;
+    void* VariableCache_rLock;
+    void* VariableCache_spGraphToCacheFor_pPtr;
     BSSpinLock updateLock;
     void* unkD0;
     uint32_t activeGraph;

@@ -47,19 +47,19 @@ class RefrInteraction
 public:
     // Slot 0 is the deleting destructor; the flag 1 frees the memory.
     virtual void DeleteThis(unsigned int auiFlags);
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
+    virtual void QueuedSync();
+    virtual void GetTargetActorHandle();
+    virtual void QInteractMethod();
+    virtual void CanInteractionTeleport();
+    virtual void InitHavok();
+    virtual void GetFurnMarkerIndex();
+    virtual void AssignInteractionImpl();
+    virtual void CanBeginInteractionImpl();
+    virtual void SyncImpl();
+    virtual void DesyncImpl();
+    virtual void SaveGameImpl();
+    virtual void LoadGameImpl();
+    virtual void FinishLoadGameImpl();
     virtual void OnBeginInteractionFinalize();  // +0x70
 
     static void BeginInteractionFinalize(class TESObjectREFR& arRef);

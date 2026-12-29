@@ -278,7 +278,7 @@ public:
     uint64_t unk68[3];
     uint16_t usFlags;
     uint8_t ucGoalFlags;
-    uint8_t unk83;
+    uint8_t Goal_Location_uiClientData;
     uint32_t unk84;
     uint64_t unk88[23];
 };

@@ -5529,15 +5529,15 @@ class MemoryHeap
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08();
-	virtual void Unk09();
+	virtual void Size();
+	virtual void GetMemoryStats();
+	virtual void ContainsBlockImpl();
+	virtual void AllocateAlignImpl();
+	virtual void DeallocateAlignImpl();
+	virtual void TryAllocateImpl();
+	virtual void GetName();
+	virtual void Allocate();
+	virtual void Deallocate();
 	virtual void* Alloc(size_t a_size, const AllocInfo* a_info);  // 50
 
 	void* AllocWithInfo(size_t a_size, uint32_t a_statId) { AllocInfo info(a_statId); return Alloc(a_size, &info); }

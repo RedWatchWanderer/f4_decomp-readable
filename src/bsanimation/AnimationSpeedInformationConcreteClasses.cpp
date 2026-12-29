@@ -126,29 +126,29 @@ public:
 
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t DirectionMinA_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t DirectionMaxA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t EventToReachNode_pData;
+    uint64_t StateVariableToSet_pData;
     uint64_t unk50;
-    float unk58;
-    float unk5C;
-    float unk60;
-    uint64_t unk68;
-    float unk70;
+    float MovementDirection_x;
+    float MovementDirection_y;
+    float MovementDirection_z;
+    uint64_t PlaybackSpeedVariable_pData;
+    float fSpeed;
 };
 
 // Loads the contour's three values, its curve and its last value from stream.
 void IndividualClipAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream* stream) {
-    stream->Read(&unk58, 4);
-    stream->Read(&unk5C, 4);
-    stream->Read(&unk60, 4);
-    SaveLoadBinaryHelpers_LoadFixedString(stream, &unk68);
-    stream->Read(&unk70, 4);
+    stream->Read(&MovementDirection_x, 4);
+    stream->Read(&MovementDirection_y, 4);
+    stream->Read(&MovementDirection_z, 4);
+    SaveLoadBinaryHelpers_LoadFixedString(stream, &PlaybackSpeedVariable_pData);
+    stream->Read(&fSpeed, 4);
 }
 }   // namespace ns_IndividualClipAnimationSpeedContour_LoadBinaryImpl
 
@@ -477,7 +477,7 @@ namespace ns_CollectionAnimationSpeedContour_GetOptimalSpeedsForDirectionImpl {
 class AnimationSpeedContour {
 public:
     virtual ~AnimationSpeedContour();
-    virtual void Unk01();
+    virtual void GetGraphSpeedForRequestedSpeedAndDirectionImpl();
     virtual bool Evaluate(float time, void* context);
 };
 
@@ -487,14 +487,14 @@ public:
     virtual ~CollectionAnimationSpeedContour();
 
     void* unk08;
-    void* unk10;
+    void* DirectionMinA_pBuffer;
     void* unk18;
     void* unk20;
-    void* unk28;
+    void* DirectionMaxA_pBuffer;
     void* unk30;
     void* unk38;
-    void* unk40;
-    void* unk48;
+    void* EventToReachNode_pData;
+    void* StateVariableToSet_pData;
     void* unk50;
     AnimationSpeedContour** contours;  // 58 (array storage)
     void* unk60;
@@ -2737,7 +2737,7 @@ struct IndividualClipAnimationSpeedContour {
     float offset[3];
     uint32_t unknown64;
     uint8_t member68[8];
-    uint32_t unknown70;
+    uint32_t fSpeed;
 };
 
 // src: RTTI (BSTDerivedCreator<IndividualClipAnimationSpeedContour, AnimationSpeedContour>: creates one contour)
@@ -2754,7 +2754,7 @@ IndividualClipAnimationSpeedContour* CreateIndividualClipAnimationSpeedContour()
         contour->offset[1] = NiPoint3_ZERO[1];
         contour->offset[2] = NiPoint3_ZERO[2];
         BSFixedString_ctor(contour->member68);
-        contour->unknown70 = 0;
+        contour->fSpeed = 0;
         return contour;
     }
     return 0;

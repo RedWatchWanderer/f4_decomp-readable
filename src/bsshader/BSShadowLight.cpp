@@ -49,36 +49,36 @@ public:
     virtual void Slot0();
 
     LocalBSTArray<void*> arrayA;   // 0x198
-    uint32_t field1b0;                  // 0x1b0
-    uint32_t field1b4;                  // 0x1b4
+    uint32_t uiMaskIndex;                  // 0x1b0
+    uint32_t uiAccumulationIndex;                  // 0x1b4
     LocalBSTArray<void*> arrayB;   // 0x1b8
-    float field1d0;                     // 0x1d0
-    uint8_t field1d4;                   // 0x1d4
+    float fShadowBias;                     // 0x1d0
+    uint8_t bVolumetricLight;                   // 0x1d4
     char pad1d5[3];
-    uint32_t field1d8;                  // 0x1d8
-    uint8_t field1dc;                   // 0x1dc
+    uint32_t fVolumetricLightIntensity;                  // 0x1d8
+    uint8_t bIsGodrayEmitter;                   // 0x1dc
     char pad1dd[3];
-    float field1e0;                     // 0x1e0
-    float field1e4;                     // 0x1e4
-    uint32_t field1e8;                  // 0x1e8
+    float fGodrayIntensity;                     // 0x1e0
+    float fGodrayNearClipDistance;                     // 0x1e4
+    uint32_t uiGodrayGridResolution;                  // 0x1e8
     uint64_t field1ec;                  // 0x1ec
     uint64_t field1f4;                  // 0x1f4
 };
 #pragma pack(pop)
 
-BSShadowLight::BSShadowLight() throw() : field1b4(0)
+BSShadowLight::BSShadowLight() throw() : uiAccumulationIndex(0)
 {
-    field1d8 = 0;
+    fVolumetricLightIntensity = 0;
     field1ec = 0;
     field1f4 = 0;
     field190 = 0;
-    field1dc = 0;
-    field1b0 = 0xff;
-    field1e0 = 1.0f;
-    field1e4 = -1.0f;
-    field1e8 = 1;
-    field1d0 = fShadowBiasScale_uValue_str;
-    field1d4 = 0;
+    bIsGodrayEmitter = 0;
+    uiMaskIndex = 0xff;
+    fGodrayIntensity = 1.0f;
+    fGodrayNearClipDistance = -1.0f;
+    uiGodrayGridResolution = 1;
+    fShadowBias = fShadowBiasScale_uValue_str;
+    bVolumetricLight = 0;
 }
 }   // namespace ns_BSShadowLight_ctor
 
@@ -180,36 +180,36 @@ public:
     uint64_t unk88;
     uint64_t unk90;
     uint64_t unk98;
-    uint64_t unkA0;
+    uint64_t fSpotParam;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
+    uint64_t spLight_m_pObject;
+    uint64_t lFadeNodeList_m_pkHead;
+    uint64_t lFadeNodeList_m_pkTail;
     uint64_t unkD0;
-    uint64_t unkD8;
+    uint64_t lFadeNodeList_pFence;
     uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
+    uint64_t kGeomListFence;
+    uint64_t kMultiboundRooms_pBuffer;
     uint64_t unkF8;
     uint64_t unk100;
-    uint64_t unk108;
+    uint64_t kPortals_pBuffer;
     uint64_t unk110;
     uint64_t unk118;
-    uint64_t unk120;
+    uint64_t kProcessedNodes_pBuffer;
     uint64_t unk128;
     uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
+    uint64_t pPortalGraph;
+    uint64_t pCullingProcess;
+    uint64_t spGeometry_m_pObject;
+    uint64_t spCamera_m_pObject;
+    uint64_t spGoboTexture_m_pObject;
     uint64_t unk160;
     uint64_t unk168;
     uint64_t unk170;
     uint64_t unk178;
     uint64_t unk180;
-    uint64_t unk188;
+    uint64_t pLensFlare;
     uint64_t unk190;
 };
 

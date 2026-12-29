@@ -683,11 +683,11 @@ class BGSSceneAction
 {
 public:
     virtual ~BGSSceneAction();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy();
     virtual bool IsDone() throw();   // slot 6 (name assumed)
 
     unsigned int uiActorID;      // 0x08
@@ -759,18 +759,18 @@ public:
     void ResetActionData();
 
     unsigned char unknown008[0x20];
-    uint32_t unknown028;   // 028
-    bool unknown02C;       // 02C
-    bool unknown02D;       // 02D
+    uint32_t fTimer;   // 028
+    bool bScriptEndRun;       // 02C
+    bool bRunEnd;       // 02D
     unsigned char unknown02E[0x2];
-    uint32_t unknown030;   // 030
+    uint32_t fCurrentSeconds;   // 030
 };
 
 void BGSSceneActionTimer::ResetActionData()
 {
-    unknown028 = 0;
-    unknown02C = false;
-    unknown02D = false;
+    fTimer = 0;
+    bScriptEndRun = false;
+    bRunEnd = false;
     BGSSceneAction::ResetActionData();
 }
 }   // namespace ns_BGSSceneActionTimer_ResetActionData
@@ -904,19 +904,19 @@ public:
     void Revert();
 
     unsigned char unknown008[0x20];
-    uint32_t unknown028;   // 028
-    bool unknown02C;       // 02C
-    bool unknown02D;       // 02D
+    uint32_t fTimer;   // 028
+    bool bScriptEndRun;       // 02C
+    bool bRunEnd;       // 02D
     unsigned char unknown02E[0x2];
-    uint32_t unknown030;   // 030
+    uint32_t fCurrentSeconds;   // 030
 };
 
 void BGSSceneActionTimer::Revert()
 {
-    unknown028 = 0;
-    unknown02C = false;
-    unknown02D = false;
-    unknown030 = 0;
+    fTimer = 0;
+    bScriptEndRun = false;
+    bRunEnd = false;
+    fCurrentSeconds = 0;
     BGSSceneAction::Revert();
 }
 }   // namespace ns_BGSSceneActionTimer_Revert

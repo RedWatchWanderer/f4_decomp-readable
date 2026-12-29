@@ -63,8 +63,8 @@ class hknpShape
 public:
     virtual ~hknpShape();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual int getType() const;
 
     hkUint32 m_memSizeAndRefCount;
@@ -132,8 +132,8 @@ public:
 
     virtual ~hknpCollisionFilter();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual bool isCollisionEnabled(int queryType, bool queryAndTargetSwapped, const FilterInput& a, const FilterInput& b) const;
     virtual bool isCollisionEnabled(int queryType, const FilterInput& a, const FilterInput& b) const;
 };

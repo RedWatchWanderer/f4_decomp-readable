@@ -1863,79 +1863,79 @@ class TESForm {
 public:
     virtual ~TESForm();
     // vtable slots 0x008-0x458 are not used here
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk028();
     virtual void Unk030();
-    virtual void Unk038();
-    virtual void Unk040();
-    virtual void Unk048();
-    virtual void Unk050();
-    virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068();
-    virtual void Unk070();
-    virtual void Unk078();
-    virtual void Unk080();
-    virtual void Unk088();
-    virtual void Unk090();
-    virtual void Unk098();
-    virtual void Unk0a0();
-    virtual void Unk0a8();
-    virtual void Unk0b0();
-    virtual void Unk0b8();
-    virtual void Unk0c0();
-    virtual void Unk0c8();
-    virtual void Unk0d0();
-    virtual void Unk0d8();
-    virtual void Unk0e0();
-    virtual void Unk0e8();
-    virtual void Unk0f0();
-    virtual void Unk0f8();
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
-    virtual void Unk128();
-    virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
-    virtual void Unk168();
-    virtual void Unk170();
-    virtual void Unk178();
-    virtual void Unk180();
-    virtual void Unk188();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Unk190();
     virtual void Unk198();
-    virtual void Unk1a0();
-    virtual void Unk1a8();
-    virtual void Unk1b0();
-    virtual void Unk1b8();
-    virtual void Unk1c0();
-    virtual void Unk1c8();
-    virtual void Unk1d0();
-    virtual void Unk1d8();
-    virtual void Unk1e0();
-    virtual void Unk1e8();
-    virtual void Unk1f0();
-    virtual void Unk1f8();
-    virtual void Unk200();
-    virtual void Unk208();
-    virtual void Unk210();
-    virtual void Unk218();
-    virtual void Unk220();
-    virtual void Unk228();
-    virtual void Unk230();
-    virtual void Unk238();
-    virtual void Unk240();
-    virtual void Unk248();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
     virtual void Unk250();
     virtual void Unk258();
     virtual void Unk260();
@@ -2579,13 +2579,13 @@ public:
     ActorValueOwner actorValueOwner;        // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
@@ -2719,33 +2719,33 @@ public:
     uint64_t unk008;                        // 008
     uint64_t unk010;                        // 010
     uint64_t unk018;                        // 018
-    uint64_t unk020;                        // 020
+    uint64_t MenuObj_pObjectInterface;                        // 020
     uint64_t unk028;                        // 028
-    uint64_t unk030;                        // 030
-    uint64_t unk038;                        // 038
-    uint64_t unk040;                        // 040
-    uint64_t unk048;                        // 048
-    uint64_t unk050;                        // 050
+    uint64_t MenuObj_mValue;                        // 030
+    uint64_t MenuObj_DataAux;                        // 038
+    uint64_t pUIMovie_pObject;                        // 040
+    uint64_t CustomRendererName_pData;                        // 048
+    uint64_t MenuName_pData;                        // 050
     uint64_t unk058;                        // 058
     uint64_t unk060;                        // 060
     uint64_t unk068;                        // 068
-    uint64_t unk070;                        // 070
+    uint64_t ShaderFXObjectsA_pBuffer;                        // 070
     uint64_t unk078;                        // 078
     uint64_t unk080;                        // 080
-    uint64_t unk088;                        // 088
-    uint64_t unk090;                        // 090
-    uint64_t unk098;                        // 098
+    uint64_t pFilterHolder__Myptr;                        // 088
+    uint64_t pButtonHintBar_mc__Myptr;                        // 090
+    uint64_t CachedColorFXInfosA_pBuffer;                        // 098
     uint64_t unk0a0;                        // 0a0
     uint64_t unk0a8;                        // 0a8
-    uint64_t unk0b0;                        // 0b0
+    uint64_t CachedBackgroundFXInfosA_pBuffer;                        // 0b0
     uint64_t unk0b8;                        // 0b8
     uint64_t unk0c0;                        // 0c0
     uint64_t unk0c8;                        // 0c8
-    uint64_t unk0d0;                        // 0d0
+    uint64_t MenuHUDMode_AlignedBuffer;                        // 0d0
     uint64_t unk0d8;                        // 0d8
-    uint64_t unk0e0;                        // 0e0
-    uint64_t unk0e8;                        // 0e8
-    uint64_t unk0f0;                        // 0f0
+    uint64_t spSharedContainerRef_m_pObject;                        // 0e0
+    uint64_t spWorkbenchContainerRef_m_pObject;                        // 0e8
+    uint64_t SharedContainersA_pBuffer;                        // 0f0
     uint64_t unk0f8;                        // 0f8
     uint64_t unk100;                        // 100
     uint64_t unk108;                        // 108
@@ -2755,7 +2755,7 @@ public:
     uint64_t unk128;                        // 128
     uint64_t unk130;                        // 130
     uint64_t unk138;                        // 138
-    uint64_t unk140;                        // 140
+    uint64_t _3DModelManager_LoadedModelsA_pBuffer;                        // 140
     uint64_t unk148;                        // 148
     uint64_t unk150;                        // 150
     uint64_t unk158;                        // 158
@@ -2770,74 +2770,74 @@ public:
     uint64_t unk1a0;                        // 1a0
     uint64_t unk1a8;                        // 1a8
     uint64_t unk1b0;                        // 1b0
-    uint64_t unk1b8;                        // 1b8
-    uint64_t unk1c0;                        // 1c0
-    uint64_t unk1c8;                        // 1c8
-    uint64_t unk1d0;                        // 1d0
-    uint64_t unk1d8;                        // 1d8
-    uint64_t unk1e0;                        // 1e0
+    uint64_t _3DModelManager_spLoadTask_m_pObject;                        // 1b8
+    uint64_t _3DModelManager_pTempRef;                        // 1c0
+    uint64_t _3DModelManager_spOriginalExtra_pPtr;                        // 1c8
+    uint64_t _3DModelManager_str3DRendererName_pData;                        // 1d0
+    uint64_t _3DModelManager_QueuedDisplayItem_pObject;                        // 1d8
+    uint64_t _3DModelManager_QueuedDisplayItem_spStackData_pPtr;                        // 1e0
     uint64_t unk1e8;                        // 1e8
-    uint64_t unk1f0;                        // 1f0
+    uint64_t _3DModelManager_pItemBase;                        // 1f0
     uint64_t unk1f8;                        // 1f8
     uint64_t unk200;                        // 200
     uint64_t unk208;                        // 208
     uint64_t unk210;                        // 210
-    uint64_t unk218;                        // 218
+    uint64_t _3DModelManager_DisableRendererUsers_pTerminator;                        // 218
     uint64_t unk220;                        // 220
-    uint64_t unk228;                        // 228
+    uint64_t _3DModelManager_DisableRendererUsers_pTable;                        // 228
     uint64_t unk230;                        // 230
     uint64_t unk238;                        // 238
     uint64_t unk240;                        // 240
     uint64_t unk248;                        // 248
     uint64_t unk250;                        // 250
-    uint64_t unk258;                        // 258
+    uint64_t OptimizedAutoBuildInv_pSinksA_pBuffer;                        // 258
     uint64_t unk260;                        // 260
     uint64_t unk268;                        // 268
-    uint64_t unk270;                        // 270
+    uint64_t OptimizedAutoBuildInv_pPendingRegistersA_pBuffer;                        // 270
     uint64_t unk278;                        // 278
     uint64_t unk280;                        // 280
-    uint64_t unk288;                        // 288
+    uint64_t OptimizedAutoBuildInv_pPendingUnregistersA_pBuffer;                        // 288
     uint64_t unk290;                        // 290
     uint64_t unk298;                        // 298
     uint64_t unk2a0;                        // 2a0
-    uint64_t unk2a8;                        // 2a8
+    uint64_t OptimizedAutoBuildInv_DataA_pBuffer;                        // 2a8
     uint64_t unk2b0;                        // 2b0
     uint64_t unk2b8;                        // 2b8
     uint64_t unk2c0;                        // 2c0
     uint64_t unk2c8;                        // 2c8
-    uint64_t unk2d0;                        // 2d0
+    uint64_t ModChoiceArray_pBuffer;                        // 2d0
     uint64_t unk2d8;                        // 2d8
     uint64_t unk2e0;                        // 2e0
     uint64_t unk2e8;                        // 2e8
     uint64_t unk2f0;                        // 2f0
-    uint64_t unk2f8;                        // 2f8
-    uint64_t unk300;                        // 300
-    uint64_t unk308;                        // 308
-    uint64_t unk310;                        // 310
+    uint64_t spWorkbenchRef_m_pObject;                        // 2f8
+    uint64_t spRecipeExtraDataList_pPtr;                        // 300
+    uint64_t spdbItem3DGeometry_m_pObject;                        // 308
+    uint64_t QueuedCraftingComponentsA_pBuffer;                        // 310
     uint64_t unk318;                        // 318
     uint64_t unk320;                        // 320
-    uint64_t unk328;                        // 328
+    uint64_t uiSoundTimer;                        // 328
     uint64_t unk330;                        // 330
     uint64_t unk338;                        // 338
-    uint64_t unk340;                        // 340
+    uint64_t ComponentFunctor_Components_pBuffer;                        // 340
     uint64_t unk348;                        // 348
     uint64_t unk350;                        // 350
-    uint64_t unk358;                        // 358
+    uint64_t ComponentFunctor_pObject;                        // 358
     uint64_t unk360;                        // 360
     uint64_t unk368;                        // 368
     uint64_t unk370;                        // 370
-    uint64_t unk378;                        // 378
+    uint64_t InvInterface_pSinksA_pBuffer;                        // 378
     uint64_t unk380;                        // 380
     uint64_t unk388;                        // 388
-    uint64_t unk390;                        // 390
+    uint64_t InvInterface_pPendingRegistersA_pBuffer;                        // 390
     uint64_t unk398;                        // 398
     uint64_t unk3a0;                        // 3a0
-    uint64_t unk3a8;                        // 3a8
+    uint64_t InvInterface_pPendingUnregistersA_pBuffer;                        // 3a8
     uint64_t unk3b0;                        // 3b0
     uint64_t unk3b8;                        // 3b8
     uint64_t unk3c0;                        // 3c0
     uint64_t unk3c8;                        // 3c8
-    uint64_t unk3d0;                        // 3d0
+    uint64_t InvInterface_StackedEntriesA_pBuffer;                        // 3d0
     uint64_t unk3d8;                        // 3d8
     uint64_t unk3e0;                        // 3e0
     uint64_t unk3e8;                        // 3e8
@@ -2845,25 +2845,25 @@ public:
     uint64_t unk3f8;                        // 3f8
     uint64_t unk400;                        // 400
     uint64_t unk408;                        // 408
-    uint64_t unk410;                        // 410
+    uint64_t ScrappableItemsMap_pTerminator;                        // 410
     uint64_t unk418;                        // 418
-    uint64_t unk420;                        // 420
-    uint64_t unk428;                        // 428
+    uint64_t ScrappableItemsMap_pTable;                        // 420
+    uint64_t ScrappingArrayA_pBuffer;                        // 428
     uint64_t unk430;                        // 430
     uint64_t unk438;                        // 438
-    uint64_t unk440;                        // 440
+    uint64_t SlotObjects_pBuffer;                        // 440
     uint64_t unk448;                        // 448
     uint64_t unk450;                        // 450
-    uint64_t unk458;                        // 458
+    uint64_t spExtraDataList_pPtr;                        // 458
     uint64_t unk460;                        // 460
-    uint64_t unk468;                        // 468
+    uint64_t ButtonAnimBase_pObjectInterface;                        // 468
     uint64_t unk470;                        // 470
-    uint64_t unk478;                        // 478
-    uint64_t unk480;                        // 480
-    uint64_t unk488;                        // 488
+    uint64_t ButtonAnimBase_mValue;                        // 478
+    uint64_t ButtonAnimBase_DataAux;                        // 480
+    uint64_t ItemList_pObjectInterface;                        // 488
     uint64_t unk490;                        // 490
-    uint64_t unk498;                        // 498
-    uint64_t unk4a0;                        // 4a0
+    uint64_t ItemList_mValue;                        // 498
+    uint64_t ItemList_DataAux;                        // 4a0
     // src: reasoned name (the menu's text field that shows the current name)
     Scaleform::GFx::Value CurrentNameText;  // 4a8
 };
@@ -3693,19 +3693,19 @@ public:
     bool unk16cBit1() const { return (flags >> 1) & 1; }
 
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t SourceFiles_pArray;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
     uint64_t unk048;
     uint64_t unk050;
     uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
+    uint64_t pModifiedCallback__Impl;
+    uint64_t cFormEditorID_pString;
     uint64_t unk070;
     uint64_t unk078;
     uint64_t unk080;
@@ -3725,7 +3725,7 @@ public:
     uint64_t unk0F0;
     uint64_t unk0F8;
     uint64_t unk100;
-    uint64_t unk108;
+    uint64_t pDerivationFunction__Impl;
     uint64_t unk110;
     uint64_t unk118;
     uint64_t unk120;
@@ -3736,8 +3736,8 @@ public:
     uint64_t unk148;
     uint64_t unk150;
     uint64_t unk158;
-    uint64_t unk160;
-    uint32_t unk168;
+    uint64_t strAbbreviation_StringData_pData;
+    uint32_t iOldActorValue;
     uint32_t flags;
     uint32_t type;
 };
@@ -3745,18 +3745,18 @@ public:
 class TESDataHandler {
 public:
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk010;
     uint64_t unk018;
-    uint64_t unk020;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk028;
     uint64_t unk030;
-    uint64_t unk038;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk040;
     uint64_t unk048;
     uint64_t unk050;
     uint64_t unk058;
-    uint64_t unk060;
+    uint64_t pObjectList;
     uint64_t unk068;
     uint64_t unk070;
     uint64_t unk078;
@@ -4063,33 +4063,33 @@ public:
     uint64_t unk008;
     uint64_t unk010;
     uint64_t unk018;
-    uint64_t unk020;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie_pObject;
+    uint64_t CustomRendererName_pData;
+    uint64_t MenuName_pData;
     uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
-    uint64_t unk070;
+    uint64_t ShaderFXObjectsA_pBuffer;
     uint64_t unk078;
     uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
+    uint64_t pFilterHolder__Myptr;
+    uint64_t pButtonHintBar_mc__Myptr;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unk0A0;
     uint64_t unk0A8;
-    uint64_t unk0B0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unk0B8;
     uint64_t unk0C0;
     uint64_t unk0C8;
-    uint64_t unk0D0;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unk0D8;
-    uint64_t unk0E0;
-    uint64_t unk0E8;
-    uint64_t unk0F0;
+    uint64_t spSharedContainerRef_m_pObject;
+    uint64_t spWorkbenchContainerRef_m_pObject;
+    uint64_t SharedContainersA_pBuffer;
     uint64_t unk0F8;
     uint64_t unk100;
     uint64_t unk108;
@@ -4099,7 +4099,7 @@ public:
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;
-    uint64_t unk140;
+    uint64_t _3DModelManager_LoadedModelsA_pBuffer;
     uint64_t unk148;
     uint64_t unk150;
     uint64_t unk158;
@@ -4114,74 +4114,74 @@ public:
     uint64_t unk1A0;
     uint64_t unk1A8;
     uint64_t unk1B0;
-    uint64_t unk1B8;
-    uint64_t unk1C0;
-    uint64_t unk1C8;
-    uint64_t unk1D0;
-    uint64_t unk1D8;
-    uint64_t unk1E0;
+    uint64_t _3DModelManager_spLoadTask_m_pObject;
+    uint64_t _3DModelManager_pTempRef;
+    uint64_t _3DModelManager_spOriginalExtra_pPtr;
+    uint64_t _3DModelManager_str3DRendererName_pData;
+    uint64_t _3DModelManager_QueuedDisplayItem_pObject;
+    uint64_t _3DModelManager_QueuedDisplayItem_spStackData_pPtr;
     uint64_t unk1E8;
-    uint64_t unk1F0;
+    uint64_t _3DModelManager_pItemBase;
     uint64_t unk1F8;
     uint64_t unk200;
     uint64_t unk208;
     uint64_t unk210;
-    uint64_t unk218;
+    uint64_t _3DModelManager_DisableRendererUsers_pTerminator;
     uint64_t unk220;
-    uint64_t unk228;
+    uint64_t _3DModelManager_DisableRendererUsers_pTable;
     uint64_t unk230;
     uint64_t unk238;
     uint64_t unk240;
     uint64_t unk248;
     uint64_t unk250;
-    uint64_t unk258;
+    uint64_t OptimizedAutoBuildInv_pSinksA_pBuffer;
     uint64_t unk260;
     uint64_t unk268;
-    uint64_t unk270;
+    uint64_t OptimizedAutoBuildInv_pPendingRegistersA_pBuffer;
     uint64_t unk278;
     uint64_t unk280;
-    uint64_t unk288;
+    uint64_t OptimizedAutoBuildInv_pPendingUnregistersA_pBuffer;
     uint64_t unk290;
     uint64_t unk298;
     uint64_t unk2A0;
-    uint64_t unk2A8;
+    uint64_t OptimizedAutoBuildInv_DataA_pBuffer;
     uint64_t unk2B0;
     uint64_t unk2B8;
     uint64_t unk2C0;
     uint64_t unk2C8;
-    uint64_t unk2D0;
+    uint64_t ModChoiceArray_pBuffer;
     uint64_t unk2D8;
     uint64_t unk2E0;
     uint64_t unk2E8;
     uint64_t unk2F0;
-    uint64_t unk2F8;
-    uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
+    uint64_t spWorkbenchRef_m_pObject;
+    uint64_t spRecipeExtraDataList_pPtr;
+    uint64_t spdbItem3DGeometry_m_pObject;
+    uint64_t QueuedCraftingComponentsA_pBuffer;
     uint64_t unk318;
     uint64_t unk320;
-    uint64_t unk328;
+    uint64_t uiSoundTimer;
     uint64_t unk330;
     uint64_t unk338;
-    uint64_t unk340;
+    uint64_t ComponentFunctor_Components_pBuffer;
     uint64_t unk348;
     uint64_t unk350;
-    uint64_t unk358;
+    uint64_t ComponentFunctor_pObject;
     uint64_t unk360;
     uint64_t unk368;
     uint64_t unk370;
-    uint64_t unk378;
+    uint64_t InvInterface_pSinksA_pBuffer;
     uint64_t unk380;
     uint64_t unk388;
-    uint64_t unk390;
+    uint64_t InvInterface_pPendingRegistersA_pBuffer;
     uint64_t unk398;
     uint64_t unk3A0;
-    uint64_t unk3A8;
+    uint64_t InvInterface_pPendingUnregistersA_pBuffer;
     uint64_t unk3B0;
     uint64_t unk3B8;
     uint64_t unk3C0;
     uint64_t unk3C8;
-    uint64_t unk3D0;
+    uint64_t InvInterface_StackedEntriesA_pBuffer;
     uint64_t unk3D8;
     uint64_t unk3E0;
     uint64_t unk3E8;
@@ -4189,65 +4189,65 @@ public:
     uint64_t unk3F8;
     uint64_t unk400;
     uint64_t unk408;
-    uint64_t unk410;
+    uint64_t ScrappableItemsMap_pTerminator;
     uint64_t unk418;
-    uint64_t unk420;
-    uint64_t unk428;
+    uint64_t ScrappableItemsMap_pTable;
+    uint64_t ScrappingArrayA_pBuffer;
     uint64_t unk430;
     uint64_t unk438;
-    uint64_t unk440;
+    uint64_t SlotObjects_pBuffer;
     uint64_t unk448;
     uint64_t unk450;
-    uint64_t unk458;
+    uint64_t spExtraDataList_pPtr;
     uint64_t unk460;
-    uint64_t unk468;
+    uint64_t ButtonAnimBase_pObjectInterface;
     uint64_t unk470;
-    uint64_t unk478;
-    uint64_t unk480;
-    uint64_t unk488;
+    uint64_t ButtonAnimBase_mValue;
+    uint64_t ButtonAnimBase_DataAux;
+    uint64_t ItemList_pObjectInterface;
     uint64_t unk490;
-    uint64_t unk498;
-    uint64_t unk4A0;
-    uint64_t unk4A8;
+    uint64_t ItemList_mValue;
+    uint64_t ItemList_DataAux;
+    uint64_t ItemNameTextField_pObjectInterface;
     uint64_t unk4B0;
-    uint64_t unk4B8;
-    uint64_t unk4C0;
-    uint64_t unk4C8;
+    uint64_t ItemNameTextField_mValue;
+    uint64_t ItemNameTextField_DataAux;
+    uint64_t ItemInfoList_pObjectInterface;
     uint64_t unk4D0;
-    uint64_t unk4D8;
-    uint64_t unk4E0;
-    uint64_t unk4E8;
+    uint64_t ItemInfoList_mValue;
+    uint64_t ItemInfoList_DataAux;
+    uint64_t ModChoiceList_pObjectInterface;
     uint64_t unk4F0;
-    uint64_t unk4F8;
-    uint64_t unk500;
-    uint64_t unk508;
+    uint64_t ModChoiceList_mValue;
+    uint64_t ModChoiceList_DataAux;
+    uint64_t ModSlotList_pObjectInterface;
     uint64_t unk510;
-    uint64_t unk518;
-    uint64_t unk520;
-    uint64_t unk528;
+    uint64_t ModSlotList_mValue;
+    uint64_t ModSlotList_DataAux;
+    uint64_t CurrentModsList_pObjectInterface;
     uint64_t unk530;
-    uint64_t unk538;
-    uint64_t unk540;
-    uint64_t unk548;
-    uint64_t unk550;
+    uint64_t CurrentModsList_mValue;
+    uint64_t CurrentModsList_DataAux;
+    uint64_t ModdedInventoryItem_pObject;
+    uint64_t ModdedInventoryItem_spStackData_pPtr;
     uint64_t unk558;
     uint64_t unk560;
     uint64_t unk568;
     uint64_t unk570;
-    uint64_t unk578;
+    uint64_t QueuedSoundArray_pBuffer;
     uint64_t unk580;
     uint64_t unk588;
-    uint64_t unk590;
-    uint64_t unk598;
-    uint64_t unk5A0;
+    uint64_t hattachPointSource3D_pEntry;
+    uint64_t pNullMod;
+    uint64_t RequirementsList_pObjectInterface;
     uint64_t unk5A8;
-    uint64_t unk5B0;
-    uint64_t unk5B8;
-    uint64_t unk5C0;
+    uint64_t RequirementsList_mValue;
+    uint64_t RequirementsList_DataAux;
+    uint64_t ItemSelectList_pObjectInterface;
     uint64_t unk5C8;
-    uint64_t unk5D0;
-    uint64_t unk5D8;
-    uint64_t unk5E0;
+    uint64_t ItemSelectList_mValue;
+    uint64_t ItemSelectList_DataAux;
+    uint64_t pKeyword;
     uint64_t unk5E8;
     uint64_t unk5F0;
     uint64_t unk5F8;
@@ -4315,15 +4315,15 @@ public:
     uint64_t unk7E8;
     uint64_t unk7F0;
     uint64_t unk7F8;
-    uint64_t unk800;
+    uint64_t spInputLayer_pPtr;
     uint64_t unk808;
     uint64_t unk810;
     uint64_t unk818;
     uint64_t unk820;
     uint64_t unk828;
-    uint64_t unk830;
+    uint64_t SlotIndexMap_pTerminator;
     uint64_t unk838;
-    uint64_t unk840;
+    uint64_t SlotIndexMap_pTable;
     BSTArray<BSTTuple<unsigned int, float>, BSTArrayHeapAllocator> CachedResistInfo;
 };
 
@@ -4602,33 +4602,33 @@ public:
         uint8_t pad[0x38];
     };
     virtual void v00();
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
-    virtual void v38();
-    virtual void v40();
-    virtual void v48();
-    virtual void v50();
-    virtual void v58();
-    virtual void v60();
-    virtual void v68();
-    virtual void v70();
-    virtual void v78();
-    virtual void v80();
-    virtual void v88();
-    virtual void v90();
-    virtual void v98();
-    virtual void va0();
-    virtual void va8();
-    virtual void vb0();
-    virtual void vb8();
-    virtual void vc0();
-    virtual void vc8();
-    virtual void vd0();
-    virtual void vd8();
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
+    virtual void PassesRenderConditionText();
+    virtual void SetIsTopButtonBar();
+    virtual void OnMenuStackChanged();
+    virtual void OnMenuDisplayStateChanged();
+    virtual void OnAddedToMenuStack();
+    virtual void OnRemovedFromMenuStack();
+    virtual void CanAdvanceMovie();
+    virtual void CanHandleWhenDisabled();
+    virtual void OnButtonEventRelease();
+    virtual void CacheShaderFXQuadsForRenderer_Impl();
+    virtual void TransferCachedShaderFXQuadsForRenderer();
+    virtual void SetViewportRect();
+    virtual void AppendShaderFXInfos();
+    virtual void OnHideMenu();
+    virtual void UpdateMenu();
+    virtual void BuildCanceled();
+    virtual void BuildConfirmed();
+    virtual void GetWorkbenchHasInventory();
+    virtual void QCurrentModChoiceData();
+    virtual void ShowBuildFailureMessage();
+    virtual void TryCreate();
     virtual void ve0();
     virtual void ve8();
     virtual void vf0();
@@ -5626,23 +5626,23 @@ public:
 class MagicItem {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t pKeywordsA;
     uint64_t unk90;
     EffectArray<EffectItem*> listOfEffects;   // 98
 };

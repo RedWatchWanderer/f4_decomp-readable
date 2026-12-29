@@ -271,9 +271,9 @@ public:
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspManager) const;
 };
 
@@ -326,9 +326,9 @@ public:
 class BGSActionData {
 public:
     virtual ~BGSActionData();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
+    virtual void GetActorState();
+    virtual void GetActionQueue();
+    virtual void GetAnimationSequencer();
     virtual BGSActionData* Clone() const;
     virtual bool Process();
 };
@@ -338,20 +338,20 @@ class TESActionData : public BGSActionData {};
 class RefrInteraction {
 public:
     virtual ~RefrInteraction();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
+    virtual void QueuedSync();
+    virtual void GetTargetActorHandle();
+    virtual void QInteractMethod();
+    virtual void CanInteractionTeleport();
+    virtual void InitHavok();
+    virtual void GetFurnMarkerIndex();
+    virtual void AssignInteractionImpl();
+    virtual void CanBeginInteractionImpl();
+    virtual void SyncImpl();
     virtual void EndInteraction(bool abSuccess, bool abNotify);
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
+    virtual void SaveGameImpl();
+    virtual void LoadGameImpl();
+    virtual void FinishLoadGameImpl();
+    virtual void BeginInteractionFinalizeImpl();
     virtual void ClearActors();
 
     bool GetTargetAsActor(NiPointer<Actor>& arspActor) const;
@@ -1283,9 +1283,9 @@ public:
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-    virtual void V1();
-    virtual void V2();
-    virtual void V3();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& arspManager) const;
     bool GetAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager>& arspManager) const { return GetAnimationGraphManagerImpl(arspManager); }
 };

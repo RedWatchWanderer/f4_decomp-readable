@@ -317,7 +317,7 @@ struct Object_142537250
 struct MovementCorrection
 {
     void Read(Object_142537250* arStream);
-    int m0; // +0x0
+    int eCorrectionType; // +0x0
     uint8_t pad4[0x8];
     unsigned char mc; // +0xc
     uint8_t padd[0x6f];
@@ -339,7 +339,7 @@ void MovementCorrection::Read(Object_142537250* arStream)
     {
         int tmp;
         arStream->vf4(&tmp);
-        this->m0 = tmp;
+        this->eCorrectionType = tmp;
     }
     void* cur = &this->mc;
     __int64 cur2 = 0xa;

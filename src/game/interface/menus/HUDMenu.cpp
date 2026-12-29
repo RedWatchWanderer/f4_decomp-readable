@@ -454,7 +454,7 @@ struct HUDMenu
     uint8_t padf1[0x10f];
     unsigned char m200; // +0x200
     uint8_t pad201[0x17];
-    int m218; // +0x218
+    int eHUDShowMenuState; // +0x218
 };
 
 struct Object2
@@ -511,7 +511,7 @@ HUDMenu::~HUDMenu()
         BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry = 0;
     }
     BSInputEnableManager_UnregisterForUserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &this->me0);
-    if (this->m218 == 3)
+    if (this->eHUDShowMenuState == 3)
     {
         SendHUDMessage_ShowHUD();
     }
@@ -917,11 +917,11 @@ struct ColorUpdateEvent {
 class HUDComponentBase {
 public:
     virtual void vfunc00();
-    virtual void vfunc08();
-    virtual void vfunc10();
-    virtual void vfunc18();
-    virtual void vfunc20();
-    virtual void vfunc28();
+    virtual void AppendShaderFXInfos();
+    virtual void ProcessHUDMessage();
+    virtual void Reinitialize();
+    virtual void UpdateDisplayObject();
+    virtual void UpdateHUDMode();
     virtual void updateColor();
 };
 
@@ -964,29 +964,29 @@ struct GameMenuBase {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie_pObject;
+    uint64_t CustomRendererName_pData;
+    uint64_t MenuName_pData;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t ShaderFXObjectsA_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pFilterHolder__Myptr;
+    uint64_t pButtonHintBar_mc__Myptr;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
-    uint64_t unkB0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkB8;
     uint64_t unkC0;
     uint64_t unkC8;
-    uint64_t unkD0;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkD8;
 };
 
@@ -2722,13 +2722,13 @@ struct HUDLocationText {
     uint8_t unk08[0x48];
     void* vtable50;
     uint8_t unk58[0xb8];
-    void* unk110;
-    void* unk118;
-    void* unk120;
-    void* unk128;
-    void* unk130;
-    void* unk138;
-    uint32_t unk140;
+    void* ThrottleA_pHead;
+    void* ThrottleA_ppTail;
+    void* ThrottleA_pCurr;
+    void* ThrottleA_pAvail;
+    void* ThrottleA_pCurrAddPos;
+    void* ThrottleA_pCurrHeadPos;
+    uint32_t ThrottleA_Size;
 };
 
 extern "C" HUDLocationText* HUDLocationText_ctor(HUDLocationText* self)
@@ -2736,7 +2736,7 @@ extern "C" HUDLocationText* HUDLocationText_ctor(HUDLocationText* self)
     FlashLocationText_ctor(self);
     self->vtable = &HUDLocationText_vftable_BSGFxDisplayObject;
     self->vtable50 = &HUDLocationText_vftable_BSTEventSink;
-    void** p = &self->unk110;
+    void** p = &self->ThrottleA_pHead;
     p[0] = nullptr;
     p[1] = reinterpret_cast<void*>(p);
     p[2] = nullptr;
@@ -2782,15 +2782,15 @@ class HUDComponentBase : public BSGFxShaderFXTarget {
 public:
 	virtual void UpdateDisplayObject();   // 0x140a22b10
 
-	uint64_t unkB0;       // 0xB0
-	uint64_t unkB8;       // 0xB8
-	bool     unkC0;       // 0xC0
+	uint64_t FadeOutTimer_StartTime;       // 0xB0
+	uint64_t FadeOutTimer_EndTime;       // 0xB8
+	bool     FadeOutTimer_IsActive;       // 0xC0
 	uint64_t unkC8[4];    // 0xC8  the component's HUD modes
-	float    unkE8;       // 0xE8
-	float    unkEC;       // 0xEC
-	bool     unkF0;       // 0xF0
-	bool     unkF1;       // 0xF1
-	bool     unkF2;       // 0xF2
+	float    fFadePerSecond;       // 0xE8
+	float    eFadeState;       // 0xEC
+	bool     bFlashElementsRegistered;       // 0xF0
+	bool     bWidgetDisplayEnabled;       // 0xF1
+	bool     DisplayWarningColor;       // 0xF2
 };
 
 // The base classes' destructors, which the shared header does not declare yet.
@@ -13812,7 +13812,7 @@ namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_RemoveAt {
 // An element of the array; its fields are not identified yet.  src: PC_PDB_2019 (class name)
 class HUDModeType
 {
-    uint64_t unk00;
+    uint64_t ModeString_pData;
 };
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)

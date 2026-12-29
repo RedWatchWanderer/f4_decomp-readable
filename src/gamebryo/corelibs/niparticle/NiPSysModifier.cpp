@@ -64,9 +64,9 @@ struct NiBinaryStream
 {
 	virtual void v00();
 	virtual void v01();
-	virtual void v02();
-	virtual void v03();
-	virtual void v04();
+	virtual void Seek();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
 	size_t absolutePos;
 };
@@ -323,19 +323,19 @@ namespace ns_NiPSysModifier_IsEqual {
 struct NiPSysModifier
 {
 	char pad00[0x10];
-	void* field10;  // +0x10
-	uint32_t field18;  // +0x18
+	void* m_kName_pData;  // +0x10
+	uint32_t m_uiOrder;  // +0x18
 	char pad1C[0xC];
-	bool field28;  // +0x28
+	bool m_bActive;  // +0x28
 };
 
 bool NiObject_IsEqual(NiPSysModifier* self, NiPSysModifier* other);
 
 bool NiPSysModifier_IsEqual(NiPSysModifier* self, NiPSysModifier* other)
 {
-	return NiObject_IsEqual(self, other) && self->field10 == other->field10
-		&& self->field18 == other->field18
-		&& self->field28 == other->field28;
+	return NiObject_IsEqual(self, other) && self->m_kName_pData == other->m_kName_pData
+		&& self->m_uiOrder == other->m_uiOrder
+		&& self->m_bActive == other->m_bActive;
 }
 }   // namespace ns_NiPSysModifier_IsEqual
 

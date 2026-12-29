@@ -269,14 +269,14 @@ class hkDataWorld {
 public:
     virtual ~hkDataWorld();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void newClass();
+    virtual void newObject();
+    virtual void newArray();
+    virtual void getType();
+    virtual void getContents();
+    virtual void findAllClasses();
     virtual hkDataClassImpl* findClass(const char* name); // +0x50
 };
 
@@ -287,7 +287,7 @@ public:
     virtual const char* getName() const;           // +0x10
     virtual int getVersion() const;                // +0x18
     virtual hkDataClassImpl* getParent() const;    // +0x20
-    virtual void v5();
+    virtual void isSuperClass();
     virtual int getNumDeclaredMembers() const;     // +0x30
 };
 
@@ -519,26 +519,26 @@ class hkDataObjectImpl;
 
 class hkDataArrayImpl : public hkDataRefCounted {
 public:
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
     virtual int getSize() const;
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
+    virtual void getClass();
+    virtual void getWorld();
+    virtual void asStridedBasicArray();
+    virtual void getUnderlyingIntegerSize();
+    virtual void swizzleObjectMember();
+    virtual void asVec();
+    virtual void setVec();
+    virtual void asString();
+    virtual void setString();
+    virtual void asReal();
+    virtual void setReal();
+    virtual void asInt();
+    virtual void setInt();
+    virtual void asInt64();
+    virtual void setInt64();
     virtual hkDataObjectImpl* asObject(int idx) const;
 };
 
@@ -546,18 +546,18 @@ class hkDataObject_Value;
 
 class hkDataObjectImpl : public hkDataRefCounted {
 public:
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void getHandle();
+    virtual void getClass();
+    virtual void accessByName();
+    virtual void hasMember();
     virtual int getMemberIterator() const;
     virtual int isValid(int it) const;
     virtual int getNextMember(int it) const;
-    virtual void v8();
+    virtual void getMemberName();
     virtual void getMemberValue(hkDataObject_Value& out, int it) const;
     virtual hkDataArrayImpl* asArray(void* handle) const;
-    virtual void v11();
-    virtual void v12();
+    virtual void asString();
+    virtual void asInt();
     virtual hkDataObjectImpl* asObject(void* handle) const;
 };
 
@@ -980,10 +980,10 @@ public:
 class hkDataArrayImpl {
 public:
     virtual ~hkDataArrayImpl();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
     virtual int getSize() const; // +0x28
 
     hkUint16 m_externalCount; // +0x08
@@ -1020,10 +1020,10 @@ class hkDataObject_Value;
 class hkDataObjectImpl {
 public:
     virtual ~hkDataObjectImpl();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void getHandle();
+    virtual void getClass();
+    virtual void accessByName();
+    virtual void hasMember();
     virtual int getIterator() const;                  // +0x28
     virtual int isValid(int it) const;                // +0x30
     virtual int getNext(int it) const;                // +0x38

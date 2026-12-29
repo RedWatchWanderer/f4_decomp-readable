@@ -119,11 +119,11 @@ public:
   bool moving() const {
     return eState == 1 || eState == 3 || eState == 7 || eState == 9;
   }
-  virtual void slot2();
-  virtual void slot3();
-  virtual void slot4();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
   virtual void Update();
-  virtual void slot6();
+  virtual void Queue();
   virtual void Repath();
 };
 class CombatCoverSearchResult : public NiRefObject {};

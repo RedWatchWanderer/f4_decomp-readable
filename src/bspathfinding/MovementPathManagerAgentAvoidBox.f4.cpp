@@ -382,8 +382,8 @@ public:
 class BSPathingCell {
 public:
     virtual ~BSPathingCell();
-    virtual void Slot08(); virtual void Slot10(); virtual void Slot18(); virtual void Slot20();
-    virtual void Slot28(); virtual void Slot30(); virtual void Slot38(); virtual void Slot40();
+    virtual void GetType(); virtual void Write(); virtual void Read(); virtual void FixupNumericID();
+    virtual void IsEqual(); virtual void GetSpace(); virtual void GetBhkWorld(); virtual void QValid();
     virtual bool HasDoors() const;
     long uiRefCount;
 };
@@ -419,7 +419,7 @@ public:
 };
 class IMovementState {
 public:
-    virtual void Slot00(); virtual void Slot08();
+    virtual void Slot00(); virtual void DoGetNumericID();
     virtual void GetLocation(BSPathingLocation&) const;
     void GetDirectionVector(NiPoint3&, bool) const;
 };

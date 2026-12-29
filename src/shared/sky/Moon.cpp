@@ -140,12 +140,12 @@ struct Object10;
 struct Moon
 {
     void* m0;
-    Object6* m8;
-    Object10* m10;
-    Object5* m18;
-    Object4* m20;
-    Object3* m28;
-    Object2* m30;
+    Object6* spRoot_m_pObject;
+    Object10* spMoonBaseNode_m_pObject;
+    Object5* spMoonNode_m_pObject;
+    Object4* spShadowNode_m_pObject;
+    Object3* spMoonMesh_m_pObject;
+    Object2* spShadowMesh_m_pObject;
     uint8_t pad38[0x80];
     uint8_t* strTextures;
 };
@@ -270,51 +270,51 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void Moon_dtor(Moon* apThis)
 {
     apThis->m0 = Moon_vftable;
-    if (apThis->m30 != 0)
+    if (apThis->spShadowMesh_m_pObject != 0)
     {
-        Object2* value = apThis->m30;
-        apThis->m30 = 0;
+        Object2* value = apThis->spShadowMesh_m_pObject;
+        apThis->spShadowMesh_m_pObject = 0;
         long count0 = _InterlockedDecrement((long*)&value->m8);
         if (count0 == 0)
         {
             value->vf1();
         }
     }
-    if (apThis->m28 != 0)
+    if (apThis->spMoonMesh_m_pObject != 0)
     {
-        Object3* value3 = apThis->m28;
-        apThis->m28 = 0;
+        Object3* value3 = apThis->spMoonMesh_m_pObject;
+        apThis->spMoonMesh_m_pObject = 0;
         if (_InterlockedDecrement((long*)&value3->m8) == 0)
         {
             value3->vf1();
         }
     }
-    if (apThis->m20 != 0)
+    if (apThis->spShadowNode_m_pObject != 0)
     {
-        Object4* value5 = apThis->m20;
-        apThis->m20 = 0;
+        Object4* value5 = apThis->spShadowNode_m_pObject;
+        apThis->spShadowNode_m_pObject = 0;
         if (_InterlockedDecrement((long*)&value5->m8) == 0)
         {
             value5->vf1();
         }
     }
-    if (apThis->m18 != 0)
+    if (apThis->spMoonNode_m_pObject != 0)
     {
-        Object5* value7 = apThis->m18;
-        apThis->m18 = 0;
+        Object5* value7 = apThis->spMoonNode_m_pObject;
+        apThis->spMoonNode_m_pObject = 0;
         if (_InterlockedDecrement((long*)&value7->m8) == 0)
         {
             value7->vf1();
         }
     }
-    if (apThis->m8->m28 != 0)
+    if (apThis->spRoot_m_pObject->m28 != 0)
     {
-        apThis->m8->m28->vf61(apThis->m8);
+        apThis->spRoot_m_pObject->m28->vf61(apThis->spRoot_m_pObject);
     }
-    if (apThis->m8 != 0)
+    if (apThis->spRoot_m_pObject != 0)
     {
-        Object6* value10 = apThis->m8;
-        apThis->m8 = 0;
+        Object6* value10 = apThis->spRoot_m_pObject;
+        apThis->spRoot_m_pObject = 0;
         if (_InterlockedDecrement((long*)&value10->m8) == 0)
         {
             value10->vf1();
@@ -338,42 +338,42 @@ void Moon_dtor(Moon* apThis)
         count--;
         cur = entry;
     } while (count >= 0);
-    if (apThis->m30 != 0)
+    if (apThis->spShadowMesh_m_pObject != 0)
     {
-        Object2* value21 = apThis->m30;
-        if (_InterlockedDecrement((long*)&apThis->m30->m8) == 0)
+        Object2* value21 = apThis->spShadowMesh_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spShadowMesh_m_pObject->m8) == 0)
         {
             value21->vf1();
         }
     }
-    if (apThis->m28 != 0)
+    if (apThis->spMoonMesh_m_pObject != 0)
     {
-        Object3* value23 = apThis->m28;
-        if (_InterlockedDecrement((long*)&apThis->m28->m8) == 0)
+        Object3* value23 = apThis->spMoonMesh_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spMoonMesh_m_pObject->m8) == 0)
         {
             value23->vf1();
         }
     }
-    if (apThis->m20 != 0)
+    if (apThis->spShadowNode_m_pObject != 0)
     {
-        Object4* value25 = apThis->m20;
-        if (_InterlockedDecrement((long*)&apThis->m20->m8) == 0)
+        Object4* value25 = apThis->spShadowNode_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spShadowNode_m_pObject->m8) == 0)
         {
             value25->vf1();
         }
     }
-    if (apThis->m18 != 0)
+    if (apThis->spMoonNode_m_pObject != 0)
     {
-        Object5* value27 = apThis->m18;
-        if (_InterlockedDecrement((long*)&apThis->m18->m8) == 0)
+        Object5* value27 = apThis->spMoonNode_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spMoonNode_m_pObject->m8) == 0)
         {
             value27->vf1();
         }
     }
-    if (apThis->m10 != 0)
+    if (apThis->spMoonBaseNode_m_pObject != 0)
     {
-        Object10* value29 = apThis->m10;
-        if (_InterlockedDecrement((long*)&apThis->m10->m8) == 0)
+        Object10* value29 = apThis->spMoonBaseNode_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spMoonBaseNode_m_pObject->m8) == 0)
         {
             value29->vf1();
         }

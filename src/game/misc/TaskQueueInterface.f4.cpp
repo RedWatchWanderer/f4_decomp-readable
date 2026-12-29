@@ -489,7 +489,7 @@ namespace ns_TaskQueueInterface_QueueActorKnockParalyze {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct Ref1 {
-    uint8_t unk00[0x28];
+    uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
 
@@ -512,8 +512,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueActorKnockParalyze(Ref1* a_object, bool a_flag);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -712,7 +712,7 @@ public:
 };
 
 struct Form {
-    uint8_t unk00[0x14];
+    uint8_t pQueue[0x14];
     uint32_t formID;   // +0x14
 };
 
@@ -736,8 +736,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueActorGreetPlayer(TESObjectREFR* a_ref, Form* a_form);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -894,8 +894,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueCombatEvent(const uint32_t& a_arg1, uint64_t a_arg2);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -1012,7 +1012,7 @@ namespace ns_TaskQueueInterface_QueueHavokMotionChange {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct Ref1 {
-    uint8_t unk00[0x8];
+    uint8_t pQueue[0x8];
     volatile long refCount;   // +0x8
 };
 
@@ -1037,8 +1037,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueHavokMotionChange(Ref1* a_object, uint32_t a_value, bool a_flag);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -1082,7 +1082,7 @@ namespace ns_TaskQueueInterface_QueueHavokCollisionGroupChangeForFlyActionReques
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct Ref1 {
-    uint8_t unk00[0x28];
+    uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
 
@@ -1105,8 +1105,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueHavokCollisionGroupChangeForFlyActionRequest(Ref1* a_object, bool a_flag);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -1149,7 +1149,7 @@ namespace ns_TaskQueueInterface_QueueCharConBumperState {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct RefObject_1 {
-    uint8_t unk00[0x28];
+    uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
 
@@ -1172,8 +1172,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueCharConBumperState(RefObject_1* a_arg1, bool a_arg2);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -1245,8 +1245,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueClothScaleSkinBones(RefObject* a_object, TESObjectREFR* a_ref);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -1285,7 +1285,7 @@ namespace ns_TaskQueueInterface_QueueAttachAnimationObject {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct RefObject_1 {
-    uint8_t unk00[0x30];
+    uint8_t pQueue[0x30];
     volatile long refCount;   // +0x30
 };
 
@@ -1307,8 +1307,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueAttachAnimationObject(RefObject_1* a_arg1);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -1584,7 +1584,7 @@ public:
     virtual void Unk_8B();
     virtual void* GetActor();   // +0x460
 
-    uint8_t unk08[0x20];
+    uint8_t pSecondaryQueue[0x20];
     volatile long refCount;   // +0x28
 };
 
@@ -1607,8 +1607,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueSetSwitchnodeIndex(Ref* a_object, uint32_t a_value);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -1650,7 +1650,7 @@ namespace ns_TaskQueueInterface_QueueObstacleDoorOpenClose {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct Ref {
-    uint8_t unk00[0x28];
+    uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
 
@@ -1672,8 +1672,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueObstacleDoorOpenClose(Ref* a_object, bool a_first);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -1713,7 +1713,7 @@ namespace ns_TaskQueueInterface_QueueSetOpenState {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct RefObject_1 {
-    uint8_t unk00[0x28];
+    uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
 
@@ -1738,8 +1738,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueSetOpenState(RefObject_1* a_arg1, bool a_arg2, bool a_arg3);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -1804,8 +1804,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueWaterSplashEffects(float a_value, const NiPoint3& a_point);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -1869,8 +1869,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueAddRipple(float a_value, const NiPoint3& a_point);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -1911,7 +1911,7 @@ namespace ns_TaskQueueInterface_QueueActorMoveCharController {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct Ref1 {
-    uint8_t unk00[0x28];
+    uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
 
@@ -1934,8 +1934,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueActorMoveCharController(Ref1* a_object, bool a_flag);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -1978,12 +1978,12 @@ namespace ns_TaskQueueInterface_QueueActorSetWorldCharController {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct Ref1 {
-    uint8_t unk00[0x28];
+    uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
 
 struct Ref2 {
-    uint8_t unk00[0x8];
+    uint8_t pQueue[0x8];
     volatile long refCount;   // +0x8
 };
 
@@ -2006,8 +2006,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueActorSetWorldCharController(Ref1* a_object, Ref2* a_other);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -2078,8 +2078,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueDeleteActiveEffect(ActiveEffect* a_effect);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -2141,8 +2141,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueRemoveSpell(const uint32_t& a_arg1, uint64_t a_arg2);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -2204,8 +2204,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueSetDisplacementSpell(const uint32_t& a_id, Target* a_target);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -2343,7 +2343,7 @@ namespace ns_TaskQueueInterface_QueueAttachDetachCastingAudioVisuals {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct Ref {
-    uint8_t unk00[0x28];
+    uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
 
@@ -2370,8 +2370,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueAttachDetachCastingAudioVisuals(Ref* a_object, uint32_t a_value, bool a_first, bool a_second);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -2487,7 +2487,7 @@ public:
     virtual void Unk_40();
     virtual Counted* GetCounted();   // +0x208
 
-    uint8_t unk08[0x30];
+    uint8_t pSecondaryQueue[0x30];
     uint32_t value;      // +0x38
     uint8_t unk3c[0xf0 - 0x3c];
     void* second;        // +0xf0
@@ -2516,8 +2516,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueClearShaderReferenceEffect(Source* a_source);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -2579,8 +2579,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueForceWeather(uint64_t a_arg1, bool a_arg2);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -2665,8 +2665,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueKillHazard(Hazard* a_hazard);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -2750,8 +2750,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueInitializeHazard3D(Hazard* a_hazard);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -2837,8 +2837,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueUpdateHazardLight(Hazard* a_hazard, float a_value);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -2923,8 +2923,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueDetachHazardLight(Hazard* a_hazard);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -2961,7 +2961,7 @@ namespace ns_TaskQueueInterface_QueueActorSetFlyState {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct RefObject_1 {
-    uint8_t unk00[0x28];
+    uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
 
@@ -2984,8 +2984,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueActorSetFlyState(RefObject_1* a_arg1, uint32_t a_arg2);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -3045,8 +3045,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueRemoveDecal(uint32_t a_arg1, bool a_arg2);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -3105,8 +3105,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueTask(bool a_arg);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -3143,12 +3143,12 @@ namespace ns_TaskQueueInterface_QueueSetRagdollPhysicsWorld {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct RefObject_1 {
-    uint8_t unk00[0x28];
+    uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
 
 struct RefObject_2 {
-    uint8_t unk00[0x8];
+    uint8_t pQueue[0x8];
     volatile long refCount;   // +0x08
 };
 
@@ -3171,8 +3171,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueSetRagdollPhysicsWorld(RefObject_1* a_arg1, RefObject_2* a_arg2);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -3216,7 +3216,7 @@ namespace ns_TaskQueueInterface_QueueAddRagdollToWorld {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct RefObject_1 {
-    uint8_t unk00[0x28];
+    uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
 
@@ -3238,8 +3238,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueAddRagdollToWorld(RefObject_1* a_arg1);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -3296,8 +3296,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueShow1stPerson(bool a_arg1);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -3334,7 +3334,7 @@ namespace ns_TaskQueueInterface_QueueRemoveTempEffect {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct RefObject_1 {
-    uint8_t unk00[0x8];
+    uint8_t pQueue[0x8];
     volatile long refCount;   // +0x08
 };
 
@@ -3356,8 +3356,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueRemoveTempEffect(RefObject_1* a_arg1);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -3395,7 +3395,7 @@ namespace ns_TaskQueueInterface_QueueDetachTempEffect {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct RefObject_1 {
-    uint8_t unk00[0x8];
+    uint8_t pQueue[0x8];
     volatile long refCount;   // +0x08
 };
 
@@ -3417,8 +3417,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueDetachTempEffect(RefObject_1* a_arg1);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -3490,8 +3490,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueRemovePerk(TESObjectREFR* a_ref, void* a_object, bool a_flag);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -3549,8 +3549,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueActorDisarm(const uint32_t& a_arg1, const uint32_t& a_arg2);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -3914,7 +3914,7 @@ namespace ns_TaskQueueInterface_QueueSwapTextures {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct RefObject_1 {
-    uint8_t unk00[0x8];
+    uint8_t pQueue[0x8];
     volatile long refCount;   // +0x08
 };
 
@@ -3937,8 +3937,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueSwapTextures(RefObject_1* a_arg1, uint64_t a_arg2);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -4061,7 +4061,7 @@ namespace ns_TaskQueueInterface_QueueVATSEffectHighlight {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct Counted0 { volatile long refCount; };
-struct Counted8 { uint64_t unk00; volatile long refCount; };
+struct Counted8 { uint64_t pQueue; volatile long refCount; };
 
 template <class T>
 struct Ptr {
@@ -4088,8 +4088,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueVATSEffectHighlight(Counted0* const& a_first, Counted8* const& a_second);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -4158,8 +4158,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueTintScenegraph(RefObject* a_object, const float* a_values);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -4221,8 +4221,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueShowPipboy(uint32_t a_arg1);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -4278,8 +4278,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueSetTimeSlowdown(float a_first, float a_second);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -4321,7 +4321,7 @@ template <unsigned A, unsigned B> class BSUntypedPointerHandle { public: uint32_
 
 
 struct Ref {
-    uint8_t unk00[0x28];
+    uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
 
@@ -4349,8 +4349,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueSyncPowerArmorFurnitureVisuals(Ref* a_object, bool a_first, void* a_other, bool a_second, bool a_third);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -4415,8 +4415,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueAddFollower(const uint32_t& a_first, const uint32_t& a_second, float a_value);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -4488,8 +4488,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueCallForHelp(TESObjectREFR* a_ref, void* a_arg);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -4527,7 +4527,7 @@ namespace ns_TaskQueueInterface_QueueAddActiveEffect {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct Ref2 {
-    uint8_t unk00[0x8];
+    uint8_t pQueue[0x8];
     volatile long refCount;   // +0x8
 };
 
@@ -4551,8 +4551,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueAddActiveEffect(const uint32_t& a_id, Ref2* a_other);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -4620,8 +4620,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueRemoveActiveEffect(const uint32_t& a_id, Ref* a_object);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -4684,8 +4684,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueReplaceHeadPart(const uint32_t& a_id, void* a_first, void* a_second);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -4724,7 +4724,7 @@ namespace ns_TaskQueueInterface_QueueSetLightState {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 struct RefObject_1 {
-    uint8_t unk00[0x28];
+    uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
 
@@ -4747,8 +4747,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueSetLightState(RefObject_1* a_arg1, bool a_arg2);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -4822,8 +4822,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueAddOrRemoveLight(TESObjectREFR* a_ref, bool a_first, bool a_second);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 
@@ -4965,8 +4965,8 @@ public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
     void QueueApplyMaterialSwap(Ref* a_object, void* a_other, float a_value, bool a_first, bool a_second);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* queue;   // +0x10
 };
 

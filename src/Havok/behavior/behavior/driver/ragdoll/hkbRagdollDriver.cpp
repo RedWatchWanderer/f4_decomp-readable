@@ -299,22 +299,22 @@ class hkbRagdollInterface : public hkReferencedObject
 {
 public:
     virtual bool isInWorld() const;
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
+    virtual void clone();
+    virtual void scaleBy();
+    virtual void getRigidBodyOfBone();
+    virtual void getConstraintOfBone();
+    virtual void updateConstraints();
     virtual const hkbRagdollSkeleton* getSkeleton() const;
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
+    virtual void setSkeleton();
+    virtual void getPoseWorldSpace();
+    virtual void setPoseWorldSpace();
+    virtual void addToWorld();
     virtual void removeFromWorld();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
+    virtual void setRigidBodyDisabled();
+    virtual void isRigidBodyDisabled();
+    virtual void isAnyRigidBodyDisabled();
+    virtual void isBoneDisabled();
+    virtual void addRagdollToWorld();
     virtual void setNumBones(int numBones);
 };
 
@@ -435,17 +435,17 @@ class hkbRagdollInterface
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isInWorld();
+    virtual void clone();
+    virtual void scaleBy();
+    virtual void getRigidBodyOfBone();
+    virtual void getConstraintOfBone();
+    virtual void updateConstraints();
+    virtual void getSkeleton();
+    virtual void setSkeleton();
+    virtual void getPoseWorldSpace();
     virtual void setPoseWorldSpace(const hkQsTransformf* poseWS);
 };
 
@@ -817,14 +817,14 @@ class hkbRagdollInterface {
 public:
     virtual ~hkbRagdollInterface();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isInWorld();
+    virtual void clone();
+    virtual void scaleBy();
     virtual hkReferencedObject* getRigidBodyOfBone(int boneIndex) const;
-    virtual void unk40();
-    virtual void unk48();
+    virtual void getConstraintOfBone();
+    virtual void updateConstraints();
     virtual const hkaSkeleton* getSkeleton() const;
 };
 
@@ -2511,14 +2511,14 @@ class hkbRagdollInterface {
 public:
     virtual ~hkbRagdollInterface();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isInWorld();
+    virtual void clone();
+    virtual void scaleBy();
     virtual hkReferencedObject* getRigidBodyOfBone(int boneIndex) const;
-    virtual void unk40();
-    virtual void unk48();
+    virtual void getConstraintOfBone();
+    virtual void updateConstraints();
     virtual const hkaSkeleton* getSkeleton() const;
 
     int getBoneIndexOfRigidBody(hkReferencedObject* rb) const;

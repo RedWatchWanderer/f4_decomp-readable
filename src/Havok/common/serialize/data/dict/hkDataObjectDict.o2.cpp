@@ -1197,9 +1197,9 @@ class hkDataRefCounted { public: virtual ~hkDataRefCounted(); unsigned int m_mem
 class hkDataClassImpl : public hkDataRefCounted
 {
 public:
-    virtual void v1();
+    virtual void getWorld();
     virtual const char* getName() const;
-    virtual void v3();
+    virtual void getVersion();
     virtual hkDataClassImpl* getSuperClass() const;
 };
 struct ObjectTracker
@@ -2566,8 +2566,8 @@ class hkDataArrayImpl
 {
 public:
 	virtual ~hkDataArrayImpl();
-	virtual void V01();
-	virtual void V02();
+	virtual void getType();
+	virtual void clear();
 	virtual void reserve(int n);
 
 	uint32_t m_memSizeAndFlags;
@@ -3295,8 +3295,8 @@ class hkDataClassDict;
 class hkDataObjectDict {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual hkDataClassDict* unk10() const;
+    virtual void getHandle();
+    virtual hkDataClassDict* getClass() const;
 };
 
 // src: symbol map
@@ -3346,7 +3346,7 @@ void hkDataWorldDict::ObjectTracker::retractCastedObject(hkDataObjectDict* obj, 
 {
     // The object being looked for; insert() below takes the parameter itself by reference.
     hkDataObjectDict* const target = obj;
-    hkDataClassDict* oldClass = obj->unk10();
+    hkDataClassDict* oldClass = obj->getClass();
     for (int i = hkSerializeMultiMap_getFirstIndex_hkDataObjectDict(&m_objectsFromClass, oldClass); oldClass && i != -1;
          i = m_objectsFromClass.getNextIndex(i)) {
         if (target == m_objectsFromClass.getValue(i)) {
@@ -3673,32 +3673,32 @@ class RealArrayImplementation
 {
 public:
 	virtual void v0();
-	virtual void v1();
-	virtual void v2();
-	virtual void v3();
-	virtual void v4();
-	virtual void v5();
-	virtual void v6();
-	virtual void v7();
-	virtual void v8();
-	virtual void v9();
-	virtual void v10();
-	virtual void v11();
-	virtual void v12();
-	virtual void v13();
-	virtual void v14();
-	virtual void v15();
-	virtual void v16();
-	virtual void v17();
-	virtual void v18();
-	virtual void v19();
-	virtual void v20();
-	virtual void v21();
-	virtual void v22();
-	virtual void v23();
-	virtual void v24();
-	virtual void v25();
-	virtual void v26();
+	virtual void getType();
+	virtual void clear();
+	virtual void reserve();
+	virtual void setSize();
+	virtual void getSize();
+	virtual void getClass();
+	virtual void getWorld();
+	virtual void asStridedBasicArray();
+	virtual void getUnderlyingIntegerSize();
+	virtual void swizzleObjectMember();
+	virtual void asVec();
+	virtual void setVec();
+	virtual void asString();
+	virtual void setString();
+	virtual void asReal();
+	virtual void setReal();
+	virtual void asInt();
+	virtual void setInt();
+	virtual void asInt64();
+	virtual void setInt64();
+	virtual void asObject();
+	virtual void setObject();
+	virtual void asArray();
+	virtual void setArray();
+	virtual void asHalf();
+	virtual void setHalf();
 	virtual void v27();
 	virtual void setAll(const float* vals, int n);
 
@@ -3853,7 +3853,7 @@ public:
     hkMemoryAllocator& getAllocator() const { return *m_allocator; }
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_tracker;
     hkMemoryAllocator* m_allocator;   // 18
 };
 class hkDataArrayImpl {
@@ -4201,7 +4201,7 @@ struct hkDataWorldDict
     unsigned short m_externalReferenceCount;        // 0x08  decremented by removeExternalReference
     unsigned short unk0A;                           // 0x0A
     int m_referenceCount;                           // 0x0C
-    void* unk10;                                    // 0x10
+    void* m_tracker;                                    // 0x10
     hkMemoryAllocator* m_allocator;                 // 0x18
 };
 
@@ -5264,8 +5264,8 @@ namespace ns_hkDataClassDict_setMemberDefault {
 struct hkDataClassDict
 {
     uint8_t pad0[0x40];
-    void* m40;
-    int m48;
+    void* m_memberInfo_m_data;
+    int m_memberInfo_m_size;
 };
 
 struct Object2
@@ -5283,9 +5283,9 @@ void hkDataClassDict_setMemberDefault(hkDataClassDict* apThis, void* name, void*
     __int64 cur2;
     Object2* cur3;
     void* value8;
-    value = apThis->m48 - 1;
+    value = apThis->m_memberInfo_m_size - 1;
     value2 = (__int64)value;
-    value3 = (uint8_t*)apThis->m40 + (value2 << 5);
+    value3 = (uint8_t*)apThis->m_memberInfo_m_data + (value2 << 5);
     if (value >= 0)
     {
         cur = value;
@@ -5305,7 +5305,7 @@ void hkDataClassDict_setMemberDefault(hkDataClassDict* apThis, void* name, void*
     }
     value7 = -1;
 L_35: ;
-    value8 = apThis->m40;
+    value8 = apThis->m_memberInfo_m_data;
     (*(void**)((uint8_t*)value8 + ((__int64)value7 << 5) + 0x18)) = valuePtr;
 }
 }   // namespace ns_hkDataClassDict_setMemberDefault
@@ -6324,15 +6324,15 @@ public:
 
 class hkDataArrayImpl : public hkDataRefCounted {
 public:
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
+    virtual void getSize();
+    virtual void getClass();
+    virtual void getWorld();
+    virtual void asStridedBasicArray();
+    virtual void getUnderlyingIntegerSize();
     virtual hkDataArrayImpl* swizzleObjectMember(const char* name) const = 0;
 };
 

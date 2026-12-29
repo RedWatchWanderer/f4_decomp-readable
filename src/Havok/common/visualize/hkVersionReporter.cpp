@@ -32,9 +32,9 @@ namespace ns_hkVersionReporter_receiveVersionInformation_hkDisplaySerializeIStre
 class hkMemoryAllocator {
 public:
     virtual void slot0() = 0;
-    virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual void bufAlloc() = 0;
     virtual void deallocate(void* block, int capacity) = 0;
 };
 

@@ -32,10 +32,10 @@ class NiQuaternionInterpolator : public NiKeyBasedInterpolator
 public:
     void CopyMembers(NiQuaternionInterpolator*, NiCloningProcess&);
 
-    uint32_t unknown018;
-    uint32_t unknown01c;
-    uint32_t unknown020;
-    uint32_t unknown024;
+    uint32_t m_kQuaternionValue_m_fW;
+    uint32_t m_kQuaternionValue_m_fX;
+    uint32_t m_kQuaternionValue_m_fY;
+    uint32_t m_kQuaternionValue_m_fZ;
     NiPointer<NiRotData> m_spQuaternionData;
     uint32_t m_uiLastIdx;
 };
@@ -50,10 +50,10 @@ void NiQuaternionInterpolator::CopyMembers(NiQuaternionInterpolator* dest, NiClo
 {
     // 0x141c2c970 is NiKeyBasedInterpolator::CopyMembers (PDB 1.10.155); the shared map names this address NiKeyBasedInterpolator::LinkObject
     NiKeyBasedInterpolator::CopyMembers(dest, cloning);
-    dest->unknown018 = this->unknown018;
-    dest->unknown01c = this->unknown01c;
-    dest->unknown020 = this->unknown020;
-    dest->unknown024 = this->unknown024;
+    dest->m_kQuaternionValue_m_fW = this->m_kQuaternionValue_m_fW;
+    dest->m_kQuaternionValue_m_fX = this->m_kQuaternionValue_m_fX;
+    dest->m_kQuaternionValue_m_fY = this->m_kQuaternionValue_m_fY;
+    dest->m_kQuaternionValue_m_fZ = this->m_kQuaternionValue_m_fZ;
     dest->m_spQuaternionData = this->m_spQuaternionData;
     dest->m_uiLastIdx = this->m_uiLastIdx;
 }

@@ -2581,10 +2581,10 @@ protected:
 
 public:
     uint8_t pad0[0x10];
-    int m10;
+    int m_slabSize;
     uint8_t pad14[4];
-    void* m18;
-    void* m20;
+    void* m_cur;
+    void* m_end;
 };
 
 class hkLifoAllocatorAccess : public hkLifoAllocator
@@ -2626,11 +2626,11 @@ hkcdTreeQueriesStacks::Dynamic<64, unsigned __int64>::Dynamic(int reserve)
     {
         hkLifoAllocator* allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int bytes = (capacity * 8 + 0x7f) & 0xffffff80;
-        void* oldTop = allocator->m18;
+        void* oldTop = allocator->m_cur;
         void* newTop = (void*)((uint8_t*)oldTop + (intptr_t)bytes);
-        if (bytes <= allocator->m10 && newTop <= allocator->m20)
+        if (bytes <= allocator->m_slabSize && newTop <= allocator->m_end)
         {
-            allocator->m18 = newTop;
+            allocator->m_cur = newTop;
             storage = oldTop;
         }
         else
@@ -3367,7 +3367,7 @@ namespace ns_hkArray_hkgpIndexedMesh_EdgeMatch_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -3405,7 +3405,7 @@ namespace ns_hkArray_dtor_hkGeometryProcessing {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -3443,7 +3443,7 @@ namespace ns_hkArray_dtor_ClusterQueueNode {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -3631,7 +3631,7 @@ namespace ns_hkSortedTree_dtor_hkGeometryProcessingInternals {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -4246,7 +4246,7 @@ namespace ns_hkArrayBase_hkgpIndexedMesh_EdgeMatch_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -4280,9 +4280,9 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkGeometryProcessingInternals {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
-    virtual void v3();
+    virtual void bufAlloc();
     virtual void blockFree(void* p, int32_t numBytes);
 };
 
@@ -4308,9 +4308,9 @@ namespace ns_hkArrayBase_clearAndDeallocate_ClusterQueueNode {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
-    virtual void v3();
+    virtual void bufAlloc();
     virtual void blockFree(void* p, int32_t numBytes);
 };
 
@@ -4435,9 +4435,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -5498,7 +5498,7 @@ namespace ns_hkArray_clearAndDeallocate_hkGeometryProcessing {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -5536,7 +5536,7 @@ namespace ns_hkArray_clearAndDeallocate_hkGeometryProcessing_2 {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -5574,7 +5574,7 @@ namespace ns_hkArray_clearAndDeallocate_ClusterQueueNode {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -8916,7 +8916,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void blockAlloc();
     virtual void Free(void* block, int numBytes) throw();   // 0x10
 };
 

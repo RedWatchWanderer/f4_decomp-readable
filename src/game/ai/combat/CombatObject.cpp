@@ -2064,7 +2064,7 @@ class BGSSaveGameBuffer;
 class CombatObjectBase {
 public:
     virtual ~CombatObjectBase();
-    virtual void vf1();
+    virtual void DeleteThis();
     virtual unsigned int GetObjectType();
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
 };
@@ -2152,7 +2152,7 @@ class BGSSaveGameBuffer;
 class CombatObjectBase {
 public:
     virtual ~CombatObjectBase();
-    virtual void vf1();
+    virtual void DeleteThis();
     virtual unsigned int GetObjectType();
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
 };

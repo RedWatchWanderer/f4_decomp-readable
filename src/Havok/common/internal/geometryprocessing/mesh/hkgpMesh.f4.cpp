@@ -1786,7 +1786,7 @@ public:
     {
         Vertex* m_next;
         uint64_t unk08;
-        uint64_t unk10;
+        uint64_t m_vertices_m_allocator_m_firstPool;
         uint64_t unk18;
         hkVector4f m_position;
     };
@@ -1796,7 +1796,7 @@ public:
         Triangle* m_next;
         uint64_t unk08;
         Vertex* m_vertices[3];
-        uint64_t unk28;
+        uint64_t m_triangles_m_allocator_m_firstPool;
         uint64_t unk30;
         uint64_t unk38;
         uint64_t unk40;
@@ -1809,11 +1809,11 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_vertices_m_allocator_m_firstPool;
     Vertex* m_vertices;
     int m_numVertices;
-    uint32_t unk24;
-    uint64_t unk28;
+    uint32_t m_vertices_m_uid;
+    uint64_t m_triangles_m_allocator_m_firstPool;
     Triangle* m_triangles;
     int m_numTriangles;
 };

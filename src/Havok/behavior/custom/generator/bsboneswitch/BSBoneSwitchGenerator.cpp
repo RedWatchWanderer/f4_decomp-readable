@@ -132,23 +132,23 @@ public:
     virtual ~BSBoneSwitchGenerator();
 
     void* unk08;
-    void* unk10;
-    void* unk18;
+    void* m_variableBindingSet_m_pntr;
+    void* m_cachedBindables_m_data;
     void* unk20;
     void* unk28;
-    void* unk30;
-    void* unk38;
+    void* m_userData;
+    void* m_name_m_stringAndFlag;
     void* unk40;
-    void* unk48;
+    void* m_nodeInfo;
     void* unk50;
     void* unk58;
     void* unk60;
     void* unk68;
     void* unk70;
-    void* unk78;
+    void* m_syncInfo;
     void* unk80;
     void* unk88;
-    void* unk90;
+    void* m_pDefaultGenerator;
     ChildGenerator** children;  // 98 (array storage)
     int32_t childCount;         // A0
 };
@@ -250,13 +250,13 @@ public:
   struct ChildrenInfo {
     hkArray<hkbNodeChildInfo> &m_childInfos;
   };
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
-  virtual void v8();
-  virtual void v9();
+  virtual void collectBindables();
+  virtual void copyVariablesToMembers();
+  virtual void copyVariableToEnable();
+  virtual void activate();
+  virtual void update();
+  virtual void handleEvent();
+  virtual void deactivate();
   virtual int getMaxNumChildren(int flags);
   virtual void getChildren(int flags, ChildrenInfo &childrenInfo);
 };

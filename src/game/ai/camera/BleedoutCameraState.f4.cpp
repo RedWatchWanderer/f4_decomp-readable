@@ -11,7 +11,7 @@ namespace ns_BleedoutCameraState_GetTargetPos {
 class TESForm {
 public:
     virtual void Unk00();
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;

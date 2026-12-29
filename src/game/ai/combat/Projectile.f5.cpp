@@ -1699,6 +1699,7 @@ void Projectile::GetDesiredTargetWorldLoc(Actor* apCaster, NiPoint3& arLocation)
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("VF1")
 namespace ns_Projectile_CheckExplosion {
+class Projectile;
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS

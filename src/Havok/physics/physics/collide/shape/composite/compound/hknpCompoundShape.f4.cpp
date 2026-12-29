@@ -1904,7 +1904,7 @@ public:
 	}
 
 	uint64_t unk00;           // 00
-	uint64_t unk08;           // 08
+	uint64_t m_impl;           // 08
 	int m_slabSize;           // 10
 	int pad14;                // 14
 	void* m_cur;              // 18
@@ -1933,9 +1933,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void bufFree(void* p, int numBytes);  // 20
 };
 

@@ -123,10 +123,10 @@ void CombatBehaviorThread_Ascend(CombatBehaviorThread* thread);
 struct CombatPath
 {
 	virtual void VFunc00();
-	virtual void VFunc08();
-	virtual void VFunc10();
-	virtual void VFunc18();
-	virtual void VFunc20();
+	virtual void DeleteThis();
+	virtual void GetObjectType();
+	virtual void SaveGame();
+	virtual void LoadGame();
 	virtual void Update(); // 0x28
 	char pad08[0x0C];
 	int eState; // 0x14

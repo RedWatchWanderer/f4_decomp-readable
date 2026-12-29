@@ -197,12 +197,12 @@ public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_int_4();
 
     void* vtable;
-    void* unk08;
+    void* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_int_4()
 {
-    return vtable != unk08;
+    return vtable != SourceFiles_pArray;
 }
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_int_4
 
@@ -213,12 +213,12 @@ public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_BNetErrorResult();
 
     void* vtable;
-    void* unk08;
+    void* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_BNetErrorResult()
 {
-    return vtable != unk08;
+    return vtable != SourceFiles_pArray;
 }
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_BNetErrorResult
 
@@ -229,12 +229,12 @@ public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_uint64();
 
     void* vtable;
-    void* unk08;
+    void* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_uint64()
 {
-    return vtable != unk08;
+    return vtable != SourceFiles_pArray;
 }
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_uint64
 

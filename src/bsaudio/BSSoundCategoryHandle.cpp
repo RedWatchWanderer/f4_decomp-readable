@@ -177,11 +177,11 @@ extern int NiPoint3_ZERO;
 class BSISoundCategory {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
+    virtual void Matches();
+    virtual void GetCategoryVolume();
+    virtual void SetCategoryVolume();
+    virtual void GetCategoryFrequency();
+    virtual void SetCategoryFrequency();
 };
 
 void* BSAudioManager_QInstance();
@@ -197,7 +197,7 @@ public:
 void BSSoundCategoryHandle::SetFrequency(float afFrequencyCoeffecient)
 {
     if (pCategory) {
-        pCategory->Slot5();
+        pCategory->SetCategoryFrequency();
         BSAudioManager_ComposeMessage(BSAudioManager_QInstance(), 0x2e, 4, 0, pCategory, nullptr, &NiPoint3_ZERO);
     }
 }

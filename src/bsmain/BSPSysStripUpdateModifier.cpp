@@ -203,9 +203,9 @@ public:
     virtual ~BSPSysStripUpdateModifier();
 
     void* unk08;
-    void* unk10;
+    void* m_kName_pData;
     void* unk18;
-    void* unk20;
+    void* m_pkTarget;
     void* unk28;
     float updateDelta;  // 30
 };

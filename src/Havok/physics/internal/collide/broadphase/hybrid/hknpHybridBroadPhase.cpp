@@ -522,9 +522,9 @@ namespace ns_hkArrayBase_BuildWorkStruct_clearAndDeallocate {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
-    virtual void v3();
+    virtual void bufAlloc();
     virtual void blockFree(void* p, int32_t numBytes);
 };
 
@@ -550,9 +550,9 @@ namespace ns_hkArrayBase_clearAndDeallocate_TraverseHelper {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
-    virtual void v3();
+    virtual void bufAlloc();
     virtual void blockFree(void* p, int32_t numBytes);
 };
 
@@ -634,9 +634,9 @@ namespace ns_hkArrayBase_UpdateWorkStruct_clearAndDeallocate {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
-    virtual void v3();
+    virtual void bufAlloc();
     virtual void blockFree(void* p, int32_t numBytes);
 };
 
@@ -1236,24 +1236,24 @@ public:
 class hknpShape : public hkReferencedObject
 {
 public:
-	virtual int vf4() const { return 0; }
-	virtual int vf5() const { return 0; }
-	virtual void vf6() const {}
-	virtual void* vf7() { return 0; }
-	virtual int vf8() const { return 0; }
-	virtual const void* vf9(void*, int) const { return 0; }
-	virtual void vf10() const {}
-	virtual void vf11() const {}
-	virtual int vf12() const { return 0; }
-	virtual void vf13() const {}
-	virtual int vf14() const { return 0; }
-	virtual int vf15() const { return 0; }
-	virtual float vf16() const { return 0; }
-	virtual void vf17() const {}
-	virtual int vf18() const { return 0; }
-	virtual void* vf19() const { return 0; }
-	virtual int vf20() const { return 0; }
-	virtual int vf21() const { return 0; }
+	virtual int getType() const { return 0; }
+	virtual int calcSize() const { return 0; }
+	virtual void calcAabb() const {}
+	virtual void* getMutationSignals() { return 0; }
+	virtual int getNumberOfSupportVertices() const { return 0; }
+	virtual const void* getSupportVertices(void*, int) const { return 0; }
+	virtual void getSupportingVertex() const {}
+	virtual void convertVertexIdsToVertices() const {}
+	virtual int getNumberOfFaces() const { return 0; }
+	virtual void getFaceInfo() const {}
+	virtual int getFaceVertices() const { return 0; }
+	virtual int getSupportingFace() const { return 0; }
+	virtual float calcMinAngleBetweenFaces() const { return 0; }
+	virtual void getSignedDistances() const {}
+	virtual int getSignedDistanceContacts() const { return 0; }
+	virtual void* createShapeKeyMask() const { return 0; }
+	virtual int getShapeKeys() const { return 0; }
+	virtual int getLeafShapes() const { return 0; }
 	virtual void castRayImpl(
 		hknpCollisionQueryContext* queryContext,
 		hknpRayCastQuery const& query,

@@ -64,79 +64,79 @@ class TESForm
 {
 public:
 	virtual ~TESForm();
-	virtual void vf01();
-	virtual void vf02();
-	virtual void vf03();
-	virtual void vf04();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void vf05();
 	virtual void vf06();
-	virtual void vf07();
-	virtual void vf08();
-	virtual void vf09();
-	virtual void vf0a();
-	virtual void vf0b();
-	virtual void vf0c();
-	virtual void vf0d();
-	virtual void vf0e();
-	virtual void vf0f();
-	virtual void vf10();
-	virtual void vf11();
-	virtual void vf12();
-	virtual void vf13();
-	virtual void vf14();
-	virtual void vf15();
-	virtual void vf16();
-	virtual void vf17();
-	virtual void vf18();
-	virtual void vf19();
-	virtual void vf1a();
-	virtual void vf1b();
-	virtual void vf1c();
-	virtual void vf1d();
-	virtual void vf1e();
-	virtual void vf1f();
-	virtual void vf20();
-	virtual void vf21();
-	virtual void vf22();
-	virtual void vf23();
-	virtual void vf24();
-	virtual void vf25();
-	virtual void vf26();
-	virtual void vf27();
-	virtual void vf28();
-	virtual void vf29();
-	virtual void vf2a();
-	virtual void vf2b();
-	virtual void vf2c();
-	virtual void vf2d();
-	virtual void vf2e();
-	virtual void vf2f();
-	virtual void vf30();
-	virtual void vf31();
+	virtual void InitializeData();
+	virtual void ClearData();
+	virtual void Load();
+	virtual void LoadPartial();
+	virtual void LoadEdit();
+	virtual void CreateDuplicateForm();
+	virtual void AddChange();
+	virtual void RemoveChange();
+	virtual void FindInFileFast();
+	virtual void CheckSaveGame();
+	virtual void SaveGame();
+	virtual void LoadGame();
+	virtual void InitLoadGame();
+	virtual void FinishLoadGame();
+	virtual void Revert();
+	virtual void InitItemImpl();
+	virtual void GetRevertFile();
+	virtual void GetDescriptionOwnerFile();
+	virtual void GetSavedFormType();
+	virtual void GetFormDetailedString();
+	virtual void GetKnown();
+	virtual void GetRandomAnim();
+	virtual void GetPlayable();
+	virtual void IsHeadingMarker();
+	virtual void IsHeadtrackMarker();
+	virtual void GetDangerous();
+	virtual void QHasCurrents();
+	virtual void GetObstacle();
+	virtual void QIsLODLandObject();
+	virtual void GetOnLocalMap();
+	virtual void GetMustUpdate();
+	virtual void SetOnLocalMap();
+	virtual void GetIgnoredBySandbox();
+	virtual void SetDelete();
+	virtual void SetAltered();
+	virtual void SaveObjectBound();
+	virtual void LoadObjectBound();
+	virtual void SavePreviewTransform();
+	virtual void LoadPreviewTransform();
+	virtual void IsBoundObject();
+	virtual void IsObject();
+	virtual void IsMagicItem();
+	virtual void IsWater();
 	virtual void vf32();
 	virtual void vf33();
-	virtual void vf34();
-	virtual void vf35();
-	virtual void vf36();
-	virtual void vf37();
-	virtual void vf38();
-	virtual void vf39();
-	virtual void vf3a();
-	virtual void vf3b();
-	virtual void vf3c();
-	virtual void vf3d();
-	virtual void vf3e();
-	virtual void vf3f();
-	virtual void vf40();
-	virtual void vf41();
-	virtual void vf42();
-	virtual void vf43();
-	virtual void vf44();
-	virtual void vf45();
-	virtual void vf46();
-	virtual void vf47();
-	virtual void vf48();
-	virtual void vf49();
+	virtual void GetRefCount();
+	virtual void GetTextForParsedSubTag();
+	virtual void Copy();
+	virtual void BelongsInGroup();
+	virtual void CreateGroupData();
+	virtual void GetFormEditorIDLength();
+	virtual void GetFormEditorID();
+	virtual void SetFormEditorID();
+	virtual void IsParentForm();
+	virtual void IsParentFormTree();
+	virtual void IsFormTypeChild();
+	virtual void LoopingActivate();
+	virtual void Activate();
+	virtual void SetFormID();
+	virtual void GetObjectTypeName();
+	virtual void QAvailableInGame();
+	virtual void GetObjectTemplate();
+	virtual void GetPreviewTransform();
+	virtual void GetSoundTagComponent();
+	virtual void GetFilledSlots();
+	virtual void GetFilledSlotsImpl();
+	virtual void GetDesirability();
 	virtual void vf4a();
 	virtual void vf4b();
 	virtual void vf4c();
@@ -940,7 +940,7 @@ class CombatArea : public CombatObject
 {
 public:
 	virtual void Unk38();
-	virtual void Unk40();
+	virtual void CheckStraightLine();
 	virtual BGSWorldLocation GetWorldLocation() const;   // slot 9
 };
 
@@ -972,7 +972,7 @@ public:
 	uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
 	uint64_t unk40, unk48, unk50, unk58, unk60;
 	ActorHandle hAttacker;            // 0x68
-	uint32_t unk6c;
+	uint32_t hTarget_iBits;
 	uint64_t unk70, unk78, unk80, unk88, unk90, unk98, unka0, unka8;
 	uint64_t unkb0, unkb8, unkc0, unkc8, unkd0, unkd8, unke0, unke8, unkf0;
 	NiPointer<CombatArea> spCombatArea; // 0xf8
@@ -1410,21 +1410,21 @@ struct CombatPathParameters {
 };
 class CombatPath : public NiRefObject {
 public:
-  virtual void vf2();
-  virtual void vf3();
-  virtual void vf4();
-  virtual void vf5();
-  virtual void vf6();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
+  virtual void Update();
+  virtual void Queue();
   virtual void Start() throw();
   virtual void vf7();
   virtual void vf8();
-  virtual void vf9();
-  virtual void vf10();
-  virtual void vf11();
+  virtual void GetPathDistance();
+  virtual void CheckFinalPathSegment();
+  virtual void CalculatePathLocation();
   virtual void vf12();
   virtual void vf13();
-  virtual void vf14();
-  virtual void vf15();
+  virtual void SetAccelerationDecelerationMult();
+  virtual void GetPathRequest();
   virtual CombatPathParameters *GetParameters() throw();
 };
 
@@ -2772,11 +2772,11 @@ class CombatPath
 public:
 	virtual ~CombatPath();
 	virtual void DeleteThis();
-	virtual void vf02();
-	virtual void vf03();
-	virtual void vf04();
-	virtual void vf05();
-	virtual void vf06();
+	virtual void GetObjectType();
+	virtual void SaveGame();
+	virtual void LoadGame();
+	virtual void Update();
+	virtual void Queue();
 	virtual void Start();
 
 	void IncRef() { _InterlockedIncrement((long*)&uiRefCount); }
@@ -4843,8 +4843,8 @@ public:
     virtual void Slot08();
     virtual void Slot09();
     virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
+    virtual void DoWriteNumericID();
+    virtual void DoWritePathingRequest();
     virtual void WriteSmartPointer(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& arPointer) throw();   // slot 13
 };
 
@@ -4861,8 +4861,8 @@ class CombatPath
 {
 public:
     virtual ~CombatPath();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
     char pad08[0x40 - 0x8];
     int iType;          // 0x40

@@ -1035,29 +1035,29 @@ struct TerminalMenu
     uint64_t unk008;
     uint64_t unk010;
     uint64_t unk018;
-    uint64_t unk020;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie_pObject;
+    uint64_t CustomRendererName_pData;
+    uint64_t MenuName_pData;
     uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
-    uint64_t unk070;
+    uint64_t ShaderFXObjectsA_pBuffer;
     uint64_t unk078;
     uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
+    uint64_t pFilterHolder__Myptr;
+    uint64_t pButtonHintBar_mc__Myptr;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unk0a0;
     uint64_t unk0a8;
-    uint64_t unk0b0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unk0b8;
     uint64_t unk0c0;
     uint64_t unk0c8;
-    uint64_t unk0d0;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unk0d8;
     uint64_t unk0e0;
     uint64_t unk0e8;
@@ -1086,19 +1086,19 @@ struct TerminalMenu
     BSTArrayHeapAllocator items;  // 1a0
     BSTArrayBase itemCount;       // 1b0
     uint32_t unk1b4;
-    uint64_t unk1b8;
+    uint64_t CulledObjectsA_pBuffer;
     uint64_t unk1c0;
     uint64_t unk1c8;
-    uint64_t unk1d0;
+    uint64_t HistoryA_pBuffer;
     uint64_t unk1d8;
     uint64_t unk1e0;
     uint64_t unk1e8;
     TerminalTextMap textMap;      // 1f0
     uint64_t textMapKey;          // 210
     TerminalSoundState* soundState; // 218
-    uint64_t unk220;
+    uint64_t DisplayImage_spGamebryoTexture_m_pObject;
     uint64_t unk228;
-    uint64_t unk230;
+    uint64_t DisplayImage_TexturePath_pData;
     uint64_t unk238;
     uint32_t state;               // 240
     uint32_t unk244;
@@ -2349,11 +2349,11 @@ namespace ns_TerminalMenu_lambda_2b4f0ff9_operator_call {
 struct TESForm
 {
     void* vtable;
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
     uint16_t unk14;
     uint16_t unk16;
-    uint16_t unk18;
+    uint16_t sInGameFormFlags;
     uint8_t formType;
 };
 

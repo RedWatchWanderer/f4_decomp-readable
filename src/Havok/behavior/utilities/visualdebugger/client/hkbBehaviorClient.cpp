@@ -912,7 +912,7 @@ public:
 class hkbSetSelectedCharacterCommand : public hkReferencedObject
 {
 public:
-    uint32_t unknown008;
+    uint32_t m_memSizeAndRefCount;
     uint8_t unknown00c[0x4];
     uint64_t characterId;
 };
@@ -934,7 +934,7 @@ public:
 void hkbBehaviorClient_selectCharacter(hkbBehaviorClient* object, uint64_t characterId)
 {
     hkbSetSelectedCharacterCommand command;
-    command.unknown008 = 0xffff0001;
+    command.m_memSizeAndRefCount = 0xffff0001;
     command.characterId = characterId;
     object->listener.sendObject(&command);
 }
@@ -1742,7 +1742,7 @@ namespace ns_hkArray_hkbBehaviorClientListener_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2646,7 +2646,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkbClientCharacterState_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -2958,7 +2958,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkbClientCharacterState_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -3013,7 +3013,7 @@ namespace ns_hkArray_clearAndDeallocate_hkbBehaviorClientListener {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -3072,7 +3072,7 @@ class hkReferencedObject
 public:
     virtual ~hkReferencedObject();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject() const;
 
     void removeReference() const
@@ -3249,7 +3249,7 @@ struct hkResult {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;

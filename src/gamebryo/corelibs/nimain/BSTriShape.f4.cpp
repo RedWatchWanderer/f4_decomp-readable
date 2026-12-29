@@ -72,10 +72,10 @@ public:
     // src: PC_PDB_2019 0x141bb0bc0
     BSGeometry();
 
-    uint64_t unk010;  // 010
-    uint64_t unk018;  // 018
-    uint64_t unk020;  // 020
-    uint64_t unk028;  // 028
+    uint64_t m_kName_pData;  // 010
+    uint64_t m_spControllers_m_pObject;  // 018
+    uint64_t pExtra;  // 020
+    uint64_t m_pkParent;  // 028
     uint64_t unk030;  // 030
     uint64_t unk038;  // 038
     uint64_t unk040;  // 040
@@ -102,17 +102,17 @@ public:
     uint64_t unk0E8;  // 0E8
     uint64_t unk0F0;  // 0F0
     uint64_t unk0F8;  // 0F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
+    uint64_t m_spCollisionObject_m_pObject;  // 100
+    uint64_t m_uFlags_Flags;  // 108
+    uint64_t uiUserData;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
     uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
+    uint64_t spSkinInstance_m_pObject;  // 140
+    uint64_t pRendererData;  // 148
+    uint64_t uiVertexDesc;  // 150
     uint8_t type;  // 158
 };
 
@@ -319,16 +319,16 @@ public:
 // src: RTTI
 class BSTriShape : public BSGeometry {
 public:
-    BSTriShape() : field158(3), field160(0), field164(0) {}
+    BSTriShape() : ucType(3), TriangleCount(0), VertexCount(0) {}
     static NiObject* CreateObject();
 
-    uint8_t field158;  // src: reasoned (+0x158)
-    uint8_t unk159;  // src: reasoned (not set by the constructor)
+    uint8_t ucType;  // src: reasoned (+0x158)
+    uint8_t Registered;  // src: reasoned (not set by the constructor)
     uint8_t unk15a;  // src: reasoned (not set by the constructor)
     uint8_t unk15b;  // src: reasoned (not set by the constructor)
     uint32_t unk15c;  // src: reasoned (not set by the constructor)
-    uint32_t field160;  // src: reasoned (+0x160)
-    uint16_t field164;  // src: reasoned (+0x164)
+    uint32_t TriangleCount;  // src: reasoned (+0x160)
+    uint16_t VertexCount;  // src: reasoned (+0x164)
     uint8_t unk166;  // src: reasoned (not set by the constructor)
     uint8_t unk167;  // src: reasoned (not set by the constructor)
     uint64_t unk168;  // src: reasoned (not set by the constructor)

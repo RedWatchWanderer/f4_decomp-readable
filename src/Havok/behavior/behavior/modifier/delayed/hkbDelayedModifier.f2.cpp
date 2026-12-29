@@ -14,14 +14,14 @@ class hkbModifier
 public:
     void* unk00;
     void* unk08;
-    void* unk10;
-    void* unk18;
+    void* m_variableBindingSet_m_pntr;
+    void* m_cachedBindables_m_data;
     void* unk20;
     void* unk28;
-    void* unk30;
-    void* unk38;
+    void* m_userData;
+    void* m_name_m_stringAndFlag;
     void* unk40;
-    void* unk48;
+    void* m_nodeInfo;
     void* unk50;
 };
 

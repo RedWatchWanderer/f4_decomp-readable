@@ -95,15 +95,15 @@ struct Object2;
 struct BSAnimationGraphVariableCache
 {
     ~BSAnimationGraphVariableCache();
-    void* m0; // +0x0
+    void* VariableCacheA_pBuffer; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int VariableCacheA_iSize; // +0x10
     uint8_t pad14[0x4];
-    void* m18; // +0x18
+    void* VariableQuickLookupA_pBuffer; // +0x18
     uint8_t pad20[0x8];
-    int m28; // +0x28
+    int VariableQuickLookupA_iSize; // +0x28
     uint8_t pad2c[0xc];
-    Object2* m38; // +0x38
+    Object2* spGraphToCacheFor_pPtr; // +0x38
 };
 
 struct Object2
@@ -121,14 +121,14 @@ void* BSFixedString_dtor(void*);
 // src: PC_PDB_2019 0x1417212f0
 BSAnimationGraphVariableCache::~BSAnimationGraphVariableCache()
 {
-    void* value8 = this->m0;
-    if (this->m0 != 0)
+    void* value8 = this->VariableCacheA_pBuffer;
+    if (this->VariableCacheA_pBuffer != 0)
     {
-        void* value6 = this->m0;
-        if (this->m10 != 0)
+        void* value6 = this->VariableCacheA_pBuffer;
+        if (this->VariableCacheA_iSize != 0)
         {
-            void* value = this->m0;
-            int value2 = this->m10;
+            void* value = this->VariableCacheA_pBuffer;
+            int value2 = this->VariableCacheA_iSize;
             void* cur = value;
             unsigned __int64 cur2 = (unsigned int)value2;
             do
@@ -140,41 +140,41 @@ BSAnimationGraphVariableCache::~BSAnimationGraphVariableCache()
             value6 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(this);
-        this->m10 = 0;
+        this->VariableCacheA_iSize = 0;
         value8 = value6;
     }
-    if (this->m38 != 0)
+    if (this->spGraphToCacheFor_pPtr != 0)
     {
-        Object2* value9 = this->m38;
-        this->m38 = 0;
+        Object2* value9 = this->spGraphToCacheFor_pPtr;
+        this->spGraphToCacheFor_pPtr = 0;
         if (_InterlockedDecrement((long*)&value9->m8) == 0)
         {
             value9->vf0(1);
         }
     }
-    if (this->m38 != 0)
+    if (this->spGraphToCacheFor_pPtr != 0)
     {
-        Object2* value11 = this->m38;
-        if (_InterlockedDecrement((long*)&this->m38->m8) == 0)
+        Object2* value11 = this->spGraphToCacheFor_pPtr;
+        if (_InterlockedDecrement((long*)&this->spGraphToCacheFor_pPtr->m8) == 0)
         {
             value11->vf0(1);
         }
     }
-    if (this->m18 != 0)
+    if (this->VariableQuickLookupA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&this->m18);
-        this->m28 = 0;
+        BSTArrayHeapAllocator_Deallocate(&this->VariableQuickLookupA_pBuffer);
+        this->VariableQuickLookupA_iSize = 0;
     }
-    BSTArrayBase_dtor(&this->m28);
-    BSTArrayHeapAllocator_dtor(&this->m18);
-    void* value23 = this->m0;
-    if (this->m0 != 0)
+    BSTArrayBase_dtor(&this->VariableQuickLookupA_iSize);
+    BSTArrayHeapAllocator_dtor(&this->VariableQuickLookupA_pBuffer);
+    void* value23 = this->VariableCacheA_pBuffer;
+    if (this->VariableCacheA_pBuffer != 0)
     {
-        void* value21 = this->m0;
-        if (this->m10 != 0)
+        void* value21 = this->VariableCacheA_pBuffer;
+        if (this->VariableCacheA_iSize != 0)
         {
-            void* value16 = this->m0;
-            int value17 = this->m10;
+            void* value16 = this->VariableCacheA_pBuffer;
+            int value17 = this->VariableCacheA_iSize;
             void* cur3 = value16;
             unsigned __int64 cur4 = (unsigned int)value17;
             do
@@ -186,10 +186,10 @@ BSAnimationGraphVariableCache::~BSAnimationGraphVariableCache()
             value21 = cur3;
         }
         BSTArrayHeapAllocator_Deallocate(this);
-        this->m10 = 0;
+        this->VariableCacheA_iSize = 0;
         value23 = value21;
     }
-    BSTArrayBase_dtor(&this->m10);
+    BSTArrayBase_dtor(&this->VariableCacheA_iSize);
     BSTArrayHeapAllocator_dtor(this);
 }
 }   // namespace ns_BSAnimationGraphVariableCache_dtor
@@ -303,7 +303,7 @@ struct BSAnimationGraphVariableCache
     bool GetGraphVariable(uint32_t, uint32_t*);
 
     uint8_t unknown000[0x18];
-    uint32_t** unknown018;
+    uint32_t** VariableQuickLookupA_pBuffer;
 };
 
 // src: PDB 1.10.155 (function name, parameter names, class names)
@@ -311,7 +311,7 @@ bool BSAnimationGraphVariableCache::GetGraphVariable(uint32_t graphVarId, uint32
 {
     uint32_t* object;
 
-    object = this->unknown018[graphVarId];
+    object = this->VariableQuickLookupA_pBuffer[graphVarId];
     if (object != NULL)
     {
         *out = *object;

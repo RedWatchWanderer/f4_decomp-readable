@@ -59,9 +59,9 @@ class ExtraDataList
 {
 public:
     uint64_t unknown000;
-    uint64_t unknown008;
-    uint64_t unknown010;
-    uint64_t unknown018;
+    uint64_t ExtraData_pHead;
+    uint64_t ExtraData_ppTail;
+    uint64_t ExtraData_pFlags;
     BSReadWriteLock lock;
 };
 
@@ -88,13 +88,13 @@ public:
     uint64_t unknown050;
     uint64_t unknown058;
     uint64_t unknown060;
-    uint64_t unknown068;
+    uint64_t pSinksA_pBuffer;
     uint64_t unknown070;
     uint64_t unknown078;
-    uint64_t unknown080;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unknown088;
     uint64_t unknown090;
-    uint64_t unknown098;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unknown0a0;
     uint64_t unknown0a8;
     uint64_t unknown0b0;
@@ -103,10 +103,10 @@ public:
     uint64_t unknown0c8;
     uint64_t unknown0d0;
     uint64_t unknown0d8;
-    uint64_t unknown0e0;
+    uint64_t data_pObjectReference;
     uint64_t unknown0e8;
-    uint64_t unknown0f0;
-    uint64_t unknown0f8;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
     ExtraDataList* pExtraList;
     uint64_t unknown108;
 };
@@ -315,54 +315,54 @@ public:
     {
         Goal_Location_uiClientData &= 0xf7;
         Goal_Location_uiClientData |= 4;
-        unknown048 = afValue;
+        Goal_TargetPoint_x = afValue;
         if (afRadius != afDefaultRadius)
             Goal_fTargetAngleTolerance = afRadius;
     }
 
     uint64_t unknown010;
     uint64_t unknown018;
-    uint64_t unknown020;
-    uint64_t unknown028;
-    uint64_t unknown030;
+    uint64_t Start_Location_pNavMesh;
+    uint64_t Start_Location_pNavMeshes;
+    uint64_t Start_Location_spCell_pPtr;
     uint64_t unknown038;
     uint64_t unknown040;
-    float unknown048;
-    uint32_t unknown04c;
-    uint32_t unknown050;
+    float Goal_TargetPoint_x;
+    uint32_t Goal_TargetPoint_y;
+    uint32_t Goal_TargetPoint_z;
     float Goal_fTargetAngleTolerance;
     uint64_t unknown058;
     uint64_t unknown060;
-    uint64_t unknown068;
-    uint64_t unknown070;
-    uint64_t unknown078;
-    uint16_t unknown080;
+    uint64_t Goal_Location_pNavMesh;
+    uint64_t Goal_Location_pNavMeshes;
+    uint64_t Goal_Location_spCell_pPtr;
+    uint16_t Goal_Location_usTriangle;
     uint8_t Goal_Location_uiFlags;
     uint8_t Goal_Location_uiClientData;
     uint32_t unknown084;
     uint64_t unknown088;
     float fNormalizedSpeed;
     uint32_t unknown094;
-    uint64_t unknown098;
+    uint64_t Restrictions_spAvoidNodeArray_m_pObject;
     uint64_t unknown0a0;
     uint64_t unknown0a8;
     uint64_t unknown0b0;
-    uint16_t unknown0b8;
+    uint16_t SearchParameters_uiRetryCount;
     uint16_t SearchParameters_uiFlags;
     uint32_t unknown0bc;
     uint64_t unknown0c0;
     uint64_t unknown0c8;
-    uint64_t unknown0d0;
+    uint64_t ActorAttributes_spLockData_pPtr;
     uint64_t unknown0d8;
     uint64_t unknown0e0;
     uint64_t unknown0e8;
     uint64_t unknown0f0;
     uint64_t unknown0f8;
-    uint64_t unknown100;
+    uint64_t spDefaultParameters_pPtr;
     uint64_t unknown108;
     uint64_t unknown110;
     uint64_t unknown118;
-    uint64_t unknown120;
+    uint64_t OptionalStartArray_pBuffer;
     uint64_t unknown128;
     uint64_t unknown130;
     uint16_t unknown138;
@@ -490,9 +490,9 @@ public:
     bool BuildPath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& spRequest, const BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount>& spQueue, bool bUnknown);
 
     void* pImpl;
-    uint64_t unknown008;
-    uint64_t unknown010;
-    uint8_t unknown018;
+    uint64_t UpdateTimer_iStartTime;
+    uint64_t UpdateTimer_iTargetTime;
+    uint8_t PerformanceTimer;
     bool bForceImmediate;
     uint16_t unknown01a;
     uint32_t unknown01c;

@@ -56,15 +56,15 @@ struct RefCounted {
 struct ThirdPersonState {
     void* vtable;
     uint8_t unk08[0xC0];
-    void* unkC8;
+    void* AnimatedBoneName_pData;
     uint8_t unkD0[0x10];
-    RefCounted* unkE0;
+    RefCounted* spAnimatedBone_m_pObject;
 };
 
 extern "C" void FurnitureCameraState_dtor(ThirdPersonState* self)
 {
     self->vtable = &ThirdPersonState_vftable;
-    RefCounted* ref = self->unkE0;
+    RefCounted* ref = self->spAnimatedBone_m_pObject;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
             reinterpret_cast<void(*)(RefCounted*)>(ref->vtable[1])(ref);

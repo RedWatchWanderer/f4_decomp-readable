@@ -142,21 +142,21 @@ struct PathState {
 };
 class CombatPath : public NiRefObject {
 public:
-  virtual void vf2();
-  virtual void vf3();
-  virtual void vf4();
-  virtual void vf5();
-  virtual void vf6();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
+  virtual void Update();
+  virtual void Queue();
   virtual void Start();
   virtual void vf8();
   virtual void vf9();
-  virtual void vf10();
-  virtual void vf11();
-  virtual void vf12();
+  virtual void GetPathDistance();
+  virtual void CheckFinalPathSegment();
+  virtual void CalculatePathLocation();
   virtual void vf13();
   virtual void vf14();
-  virtual void vf15();
-  virtual void vf16();
+  virtual void SetAccelerationDecelerationMult();
+  virtual void GetPathRequest();
   virtual PathState *GetState();
 };
 struct CombatPathingSearchPolicyStandard {
@@ -222,17 +222,17 @@ struct CommandOptions {
 class CombatDisableAimController : public NiRefObject {
 public:
   enum PRIORITY { FleePriority = 5 };
-  virtual void vf2();
-  virtual void vf3();
-  virtual void vf4();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
   virtual void vf5();
   virtual void vf6();
   virtual void vf7();
   virtual void vf8();
   virtual void vf9();
   virtual void vf10();
-  virtual void vf11();
-  virtual void vf12();
+  virtual void CheckExactAim();
+  virtual void GetTargetLocation();
   virtual void Update();
   char command[0x24];
   unsigned Flags;

@@ -315,9 +315,9 @@ public:
 
     void* vtable00;
     uint8_t pad08[0x10];
-    uint64_t unk18;   // 18
-    uint32_t unk20;   // 20
-    uint32_t unk24;   // 24
+    uint64_t m_cachedBindables_m_data;   // 18
+    uint32_t m_cachedBindables_m_size;   // 20
+    uint32_t m_cachedBindables_m_capacityAndFlags;   // 24
     uint8_t pad28[0x8];
     unsigned __int64 m_userData;   // 30
     uint8_t m_name[0x8];   // 38 hkStringPtr
@@ -329,9 +329,9 @@ public:
 
 hkbNode::hkbNode(hkFinishLoadedObjectFlag flag)
 {
-    unk24 = (uint32_t)0x80000000;
-    unk18 = 0;
-    unk20 = 0;
+    m_cachedBindables_m_capacityAndFlags = (uint32_t)0x80000000;
+    m_cachedBindables_m_data = 0;
+    m_cachedBindables_m_size = 0;
     ((void**)this)[0] = (void*)hkbNode_vftable;
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&m_name, flag);
     if (flag.unk00) {

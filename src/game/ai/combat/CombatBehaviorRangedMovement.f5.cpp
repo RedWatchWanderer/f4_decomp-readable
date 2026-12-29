@@ -584,17 +584,17 @@ public:
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
-    uint64_t unk068;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk0a0;
     uint64_t unk0a8;
     uint64_t unk0b0;
-    uint64_t unk0b8;
+    uint64_t pParentCell;
     ActorData data;
 };
 
@@ -622,10 +622,10 @@ public:
 class ActorStance
 {
 public:
-    ActorStance() : unknown000(false), unknown001(false), unknown002(false) {}
-    bool unknown000;
-    bool unknown001;
-    bool unknown002;
+    ActorStance() : ucStance(false), ucStanceModifier(false), bMirrored(false) {}
+    bool ucStance;
+    bool ucStanceModifier;
+    bool bMirrored;
 };
 
 template <class T>
@@ -639,7 +639,7 @@ public:
 class CombatInventory
 {
 public:
-    uint64_t unk000;
+    uint64_t pCombatController;
     uint64_t unk008;
     uint64_t unk010;
     uint64_t unk018;
@@ -661,46 +661,46 @@ public:
     uint64_t unk098;
     uint64_t unk0a0;
     uint64_t unk0a8;
-    uint64_t unk0b0;
+    uint64_t PrimaryItemArray_pBuffer;
     uint64_t unk0b8;
     uint64_t unk0c0;
-    uint64_t unk0c8;
+    uint64_t SecondaryItemArray_pBuffer;
     uint64_t unk0d0;
     uint64_t unk0d8;
-    uint64_t unk0e0;
+    uint64_t pEquipSlotArray;
     uint64_t unk0e8;
     uint64_t unk0f0;
     uint64_t unk0f8;
-    uint64_t unk100;
+    uint64_t ItemDataMap_Map_pTerminator;
     uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
+    uint64_t ItemDataMap_Map_pTable;
+    uint64_t DefaultEquipmentArray_pBuffer;
     uint64_t unk120;
     uint64_t unk128;
-    uint64_t unk130;
+    uint64_t DesiredEquipment_ItemArray_pBuffer;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
     uint64_t unk158;
-    uint64_t unk160;
+    uint64_t CurrentEquipment_ItemArray_pBuffer;
     uint64_t unk168;
     uint64_t unk170;
     uint64_t unk178;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t unk190;
+    uint64_t EquippedItemArray_pBuffer;
     uint64_t unk198;
     uint64_t unk1a0;
     uint64_t unk1a8;
-    float unknown1b0;
-    uint32_t unk1b4;
+    float fMaxRange;
+    uint32_t fOptimalMinRange;
     uint64_t unk1b8;
     uint64_t unk1c0;
     uint64_t unk1c8;
     uint64_t unk1d0;
-    uint32_t unk1d8;
-    float unknown1dc;
+    uint32_t fOptimalRangeMult;
+    float fDetectionRange;
 };
 
 class CombatController
@@ -716,50 +716,50 @@ public:
     uint64_t unk000;
     uint64_t unk008;
     uint64_t unk010;
-    uint64_t unk018;
+    uint64_t Map_pTerminator;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t Map_pTable;
     uint64_t unk030;
     uint64_t unk038;
     void* pCombatGroup;
     CombatState* pCombatState;
     CombatInventory* pCombatInventory;
-    uint64_t unk058;
-    uint64_t unk060;
+    uint64_t pCombatBlackboard;
+    uint64_t pBehaviorController;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hAttacker;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;
     uint64_t unk070;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t pCurrentCombatStyle;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t AimControllerArray_pBuffer;
     uint64_t unk0a0;
     uint64_t unk0a8;
-    uint64_t unk0b0;
-    uint64_t unk0b8;
-    uint64_t unk0c0;
+    uint64_t pActiveAimController;
+    uint64_t pCurrentAimController;
+    uint64_t ViewControllerArray_pBuffer;
     uint64_t unk0c8;
     uint64_t unk0d0;
-    uint64_t unk0d8;
-    uint64_t unk0e0;
+    uint64_t pActiveViewController;
+    uint64_t CombatAreaArray_pBuffer;
     uint64_t unk0e8;
     uint64_t unk0f0;
-    uint64_t unk0f8;
-    uint64_t unk100;
+    uint64_t pActiveCombatArea;
+    uint64_t TargetSelectorArray_pBuffer;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
+    uint64_t spDefaultTargetSelector_m_pObject;
+    uint64_t pActiveTargetSelector;
+    uint64_t CombatObjectArray_pBuffer;
     uint64_t unk130;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
-    uint64_t unk158;
+    uint64_t BehaviorTreeMap_pTerminator;
     uint64_t unk160;
-    uint64_t unk168;
+    uint64_t BehaviorTreeMap_pTable;
     uint64_t unk170;
     Actor* pCachedAttacker;
     Actor* pCachedTarget;
@@ -771,23 +771,23 @@ public:
     uint64_t unk000;
     uint64_t unk008;
     uint64_t unk010;
-    uint64_t unk018;
+    uint64_t ResourceMap_pTerminator;
     uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
+    uint64_t ResourceMap_pTable;
+    uint64_t ThreadArray_pBuffer;
     uint64_t unk038;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t CurrentThreadStack_pBuffer;
     uint64_t unk050;
     uint64_t unk058;
-    uint64_t unk060;
+    uint64_t pDefaultThread;
     CombatController* pCombatController;
 };
 
 class CombatBehaviorThread
 {
 public:
-    uint64_t unk000;
+    uint64_t Stack_pBuffer;
     uint64_t unk008;
     uint64_t unk010;
     uint64_t unk018;
@@ -824,10 +824,10 @@ public:
     uint64_t unk110;
     uint64_t unk118;
     uint64_t unk120;
-    uint64_t unk128;
+    uint64_t ContextPtr_pThread;
     uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
+    uint64_t pCurrentNode;
+    uint64_t pPreviousNode;
     uint64_t unk148;
     uint64_t unk150;
     CombatBehaviorController* pController;
@@ -891,22 +891,22 @@ class CombatApproachTargetPathController : public CombatPathController
 public:
     CombatApproachTargetPathController(CombatObjectHandle<Actor> ahTarget, float afRange, float afFullSpeedRadius) : hTarget(ahTarget)
     {
-        unknown024 = FLT_MAX;
-        unknown028 = 5;
-        unknown01c = afRange;
-        unknown020 = afFullSpeedRadius + afRange;
-        unknown02c = -FLT_MAX;
-        unknown030 = -FLT_MAX;
-        unknown034 = 2;
+        fPathingDistance = FLT_MAX;
+        eSpeed = 5;
+        fInnerRadius = afRange;
+        fOuterRadius = afFullSpeedRadius + afRange;
+        UpdateTimer_fStartTime = -FLT_MAX;
+        UpdateTimer_fTargetTime = -FLT_MAX;
+        Flags_Flags = 2;
     }
     CombatObjectHandle<Actor> hTarget;
-    float unknown01c;
-    float unknown020;
-    float unknown024;
-    unsigned int unknown028;
-    float unknown02c;
-    float unknown030;
-    unsigned int unknown034;
+    float fInnerRadius;
+    float fOuterRadius;
+    float fPathingDistance;
+    unsigned int eSpeed;
+    float UpdateTimer_fStartTime;
+    float UpdateTimer_fTargetTime;
+    unsigned int Flags_Flags;
 };
 
 class CombatPathUtilities
@@ -1158,7 +1158,7 @@ bool CombatBehaviorMaintainOptimalRange::CreatePath()
             fDistanceToTarget = NI_MIN(fRange, fDistanceToTarget - fForward);
         else
             fDistanceToTarget = NI_MAX(fRange, fCombatMaintainOptimalRangeMinBackwardDistance.uValue.f + fDistanceToTarget);
-        float fSettingLimit = Smaller(pCombatController->pCombatInventory->unknown1b0, pCombatController->pCombatInventory->unknown1dc);
+        float fSettingLimit = Smaller(pCombatController->pCombatInventory->fMaxRange, pCombatController->pCombatInventory->fDetectionRange);
         if (fDistanceToTarget < fSettingLimit)
         {
             float fWidthRatio = spattacker->GetWidth() / fDistanceToTarget;
@@ -1532,20 +1532,20 @@ class CombatState
 {
 public:
     bool GetTargetLastSuspectedLocation(NiPoint3& arLocation) const;
-    uint64_t unk00;
+    uint64_t UnreachableTargetArray_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pCombatController;
     uint32_t unk20;
     uint16_t unk24;
-    uint8_t unk26;
+    uint8_t bTargetLOS;
     bool bUnk27;
 };
 
 class CombatInventory
 {
 public:
-    uint64_t unk00;
+    uint64_t pCombatController;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -1567,35 +1567,35 @@ public:
     uint64_t unk98;
     uint64_t unkA0;
     uint64_t unkA8;
-    uint64_t unkB0;
+    uint64_t PrimaryItemArray_pBuffer;
     uint64_t unkB8;
     uint64_t unkC0;
-    uint64_t unkC8;
+    uint64_t SecondaryItemArray_pBuffer;
     uint64_t unkD0;
     uint64_t unkD8;
-    uint64_t unkE0;
+    uint64_t pEquipSlotArray;
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t ItemDataMap_Map_pTerminator;
     uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
+    uint64_t ItemDataMap_Map_pTable;
+    uint64_t DefaultEquipmentArray_pBuffer;
     uint64_t unk120;
     uint64_t unk128;
-    uint64_t unk130;
+    uint64_t DesiredEquipment_ItemArray_pBuffer;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
     uint64_t unk158;
-    uint64_t unk160;
+    uint64_t CurrentEquipment_ItemArray_pBuffer;
     uint64_t unk168;
     uint64_t unk170;
     uint64_t unk178;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t unk190;
+    uint64_t EquippedItemArray_pBuffer;
     uint64_t unk198;
     uint64_t unk1A0;
     uint64_t unk1A8;
@@ -1613,7 +1613,7 @@ class CombatAimController : public CombatObject
 {
 public:
     void ClearAim();
-    uint64_t unk10;
+    uint64_t pCombatController;
     NiPoint3 AimLocation;
     uint32_t hTarget;
     int ePriority;
@@ -1652,50 +1652,50 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t Map_pTerminator;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t Map_pTable;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pCombatGroup;
     CombatState* pState;
     CombatInventory* pInventory;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pCombatBlackboard;
+    uint64_t pBehaviorController;
     ActorHandle hAttacker;
     ActorHandle hTarget;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pCurrentCombatStyle;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t AimControllerArray_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
     CombatAimSource* pAimSource;
-    uint64_t unkB8;
-    uint64_t unkC0;
+    uint64_t pCurrentAimController;
+    uint64_t ViewControllerArray_pBuffer;
     uint64_t unkC8;
     uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
+    uint64_t pActiveViewController;
+    uint64_t CombatAreaArray_pBuffer;
     uint64_t unkE8;
     uint64_t unkF0;
-    uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t pActiveCombatArea;
+    uint64_t TargetSelectorArray_pBuffer;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
+    uint64_t spDefaultTargetSelector_m_pObject;
+    uint64_t pActiveTargetSelector;
+    uint64_t CombatObjectArray_pBuffer;
     uint64_t unk130;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
-    uint64_t unk158;
+    uint64_t BehaviorTreeMap_pTerminator;
     uint64_t unk160;
-    uint64_t unk168;
+    uint64_t BehaviorTreeMap_pTable;
     uint64_t unk170;
     Actor* pCachedAttacker;
     Actor* pCachedTarget;
@@ -1711,16 +1711,16 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t ResourceMap_pTerminator;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t ResourceMap_pTable;
+    uint64_t ThreadArray_pBuffer;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t CurrentThreadStack_pBuffer;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pDefaultThread;
     CombatController* pCombatController;
 };
 
@@ -1779,7 +1779,7 @@ public:
         CombatBehaviorFramePtr frame = CurrentFrame;
         return reinterpret_cast<T*>(frame.pStack->pData + frame.pStack->GetFrame(frame.uiIndex).uiDataOffset + MaintainOptimalRangeRestrictionTimer_uiOffset);
     }
-    uint64_t unk00;
+    uint64_t Stack_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -1817,8 +1817,8 @@ public:
     uint64_t unk118;
     uint64_t unk120;
     CombatBehaviorFramePtr CurrentFrame;
-    uint64_t unk138;
-    uint64_t unk140;
+    uint64_t pCurrentNode;
+    uint64_t pPreviousNode;
     uint64_t unk148;
     uint64_t unk150;
     CombatBehaviorController* pBehaviorController;
@@ -1890,26 +1890,26 @@ public:
     uint32_t unk0C;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t Start_Location_pNavMesh;
+    uint64_t Start_Location_pNavMeshes;
+    uint64_t Start_Location_spCell_pPtr;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
+    uint64_t Goal_Location_pNavMesh;
+    uint64_t Goal_Location_pNavMeshes;
+    uint64_t Goal_Location_spCell_pPtr;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t Restrictions_spAvoidNodeArray_m_pObject;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint16_t unkB8;
+    uint16_t SearchParameters_uiRetryCount;
     uint16_t usFlags;
 };
 
@@ -2023,7 +2023,7 @@ public:
     CombatPathingGoalPolicyFindAttackLocation(const CombatPathingGoalPolicyFindAttackLocation& arOther);
     ~CombatPathingGoalPolicyFindAttackLocation();
 
-    uint64_t unk08;
+    uint64_t Goal_pNavMesh;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -2442,16 +2442,16 @@ public:
 class CombatState
 {
 public:
-    uint64_t unk00;
+    uint64_t UnreachableTargetArray_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint8_t unk20;
+    uint64_t pCombatController;
+    uint8_t bTargetDetected;
     bool bUnk21;
-    uint8_t unk22;
-    uint8_t unk23;
+    uint8_t bTargetKnown;
+    uint8_t bTargetSuspected;
     uint16_t unk24;
-    uint8_t unk26;
+    uint8_t bTargetLOS;
     bool bUnk27;
 };
 
@@ -2576,9 +2576,9 @@ class ActionInput
 public:
     virtual ~ActionInput() throw();
 
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t spRef_m_pObject;
+    uint64_t spTargetRef_m_pObject;
+    uint64_t pAction;
     uint64_t unk20;
 };
 
@@ -2591,8 +2591,8 @@ public:
     BSFixedString strAnimEvent;                      // +0x028
     BSFixedString strTargetAnimEvent;                // +0x030
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t pSequence;
+    uint64_t pAnimObjIdle;
     uint64_t unk50;
     uint64_t unk58;
 };
@@ -2604,7 +2604,7 @@ namespace AnimationSystemUtils
     public:
         ~UtilsClipData() throw();
 
-        uint64_t unk00;
+        uint64_t UnreachableTargetArray_pBuffer;
         uint64_t unk08;
         uint64_t unk10;
         uint64_t unk18;
@@ -2656,9 +2656,9 @@ public:
     bool Execute();
 
     uint64_t unk88;                                  // +0x088
-    uint32_t unk90;                                  // +0x090
+    uint32_t MovementVector_z;                                  // +0x090
     NiPoint3 Location;                               // +0x094
-    float unkA0;                                     // +0x0a0
+    float fMovementDirection;                                     // +0x0a0
     float fDistance;                                 // +0x0a4
 };
 

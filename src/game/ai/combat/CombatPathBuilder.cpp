@@ -1112,18 +1112,18 @@ class CombatPathingRequest
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
+    virtual void StartSearch();
+    virtual void FinishSearch();
+    virtual void FinishedPath();
+    virtual void FinishedSearch();
     virtual void Abandon(CombatPathBuilder* builder);
 };
 
@@ -1148,8 +1148,8 @@ class CombatPathBuilder : public IPathBuilder
 {
 public:
     virtual bool BuildPath();
-    virtual void Unknown2();
-    virtual void Unknown3();
+    virtual void CheckSearchFinished();
+    virtual void GetGoalRadius();
     virtual void Advance();
     virtual void Finish();
 
@@ -1820,22 +1820,22 @@ public:
     uint64_t unk008;
     uint64_t unk010;
     uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
+    uint64_t Start_Location_pNavMesh;
+    uint64_t Start_Location_pNavMeshes;
+    uint64_t Start_Location_spCell_pPtr;
     uint64_t unk038;
     uint64_t unk040;
     uint64_t unk048;
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
+    uint64_t Goal_Location_pNavMesh;
+    uint64_t Goal_Location_pNavMeshes;
+    uint64_t Goal_Location_spCell_pPtr;
     uint64_t unk080;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t Restrictions_spAvoidNodeArray_m_pObject;
     uint64_t unk0A0;
     uint64_t unk0A8;
     uint64_t unk0B0;
@@ -1850,7 +1850,7 @@ public:
     uint64_t unk0E8;
     uint64_t unk0F0;
     uint64_t unk0F8;
-    uint64_t unk100;
+    uint64_t spDefaultParameters_pPtr;
     uint64_t unk108;
     uint64_t unk110;
     uint64_t unk118;
@@ -2358,7 +2358,7 @@ struct CombatPathBuilder
 {
     virtual float LocalUnk00();
     virtual float LocalUnk08();
-    virtual float unk10();
+    virtual float CheckSearchFinished();
     virtual float getRadius();
 
     uint8_t unk08[0x10];
@@ -2628,12 +2628,12 @@ class CombatPathBuilder;
 class CombatNavmeshSearch {
 public:
   virtual ~CombatNavmeshSearch();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
+  virtual void GetNodeConnections();
+  virtual void IsGoalNode();
+  virtual void AddStartNode();
+  virtual void AddStartNodes();
+  virtual void AddNode();
+  virtual void AddGoalNode();
   virtual unsigned GetSearchResult();
   char searchData[0x168 - 8];
   CombatPathBuilder *pBuilder;
@@ -2996,8 +2996,8 @@ extern "C" float real_41200000;
 class CombatPathBuilder {
 public:
     virtual void vf00() = 0;
-    virtual void vf08() = 0;
-    virtual void vf10() = 0;
+    virtual void BuildPath() = 0;
+    virtual void CheckSearchFinished() = 0;
     virtual float GetGoalRadius() const = 0;
 
     PathingQueryData* m_pkQuery;
@@ -3290,7 +3290,7 @@ struct CombatNavmeshSearch
     void* m0; // +0x0
     uint8_t pad8[0x160];
     void* pBuilder; // +0x168
-    void* m170; // +0x170
+    void* spRequest_pPtr; // +0x170
     unsigned char m178; // +0x178
     uint8_t pad179[0x17];
     unsigned char m190; // +0x190
@@ -3300,7 +3300,7 @@ struct CombatNavmeshSearch
     unsigned char m1b8; // +0x1b8
     uint8_t pad1b9[0x7];
     void* pAlternateGoalNode; // +0x1c0
-    int m1c8; // +0x1c8
+    int eState; // +0x1c8
 };
 
 struct Object2
@@ -3353,7 +3353,7 @@ void* CombatNavmeshSearch_ctor(CombatNavmeshSearch* apThis, void* apBuilder, Obj
     AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_ctor(apThis, apBuilder, arspRequest);
     apThis->pBuilder = apBuilder;
     (&apThis->m0)[0] = CombatNavmeshSearch_vftable;
-    apThis->m170 = arspRequest->m0;
+    apThis->spRequest_pPtr = arspRequest->m0;
     if (arspRequest->m0 != 0)
     {
         _InterlockedIncrement((long*)&arspRequest->m0->m8);
@@ -3373,7 +3373,7 @@ void* CombatNavmeshSearch_ctor(CombatNavmeshSearch* apThis, void* apBuilder, Obj
     BSTArrayHeapAllocator_ctor(&apThis->m1a8);
     BSTArrayBase_ctor(&apThis->m1b8);
     apThis->pAlternateGoalNode = 0;
-    apThis->m1c8 = 0;
+    apThis->eState = 0;
     return apThis;
 }
 }   // namespace ns_CombatNavmeshSearch_ctor

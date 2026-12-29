@@ -90,8 +90,8 @@ public:
     virtual void Unk04();
     virtual void BorrowTextures(ImageSpaceEffectParam* apParam);
     virtual void ReturnTextures();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void UpdateComputeShaderParam();
+    virtual void IsActive();
     virtual void SetRenderStates(ImageSpaceEffectParam* apParam);
     virtual void SetShaderParam(ImageSpaceShaderParam* apParam);
     virtual void RestoreShaderParam(ImageSpaceShaderParam* apParam);

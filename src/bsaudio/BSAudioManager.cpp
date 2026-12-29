@@ -641,8 +641,8 @@ public:
     NiPoint3 BackupPosition;              // 0x3c
     void* unk48;                          // 0x48: BSResource::ID File
     void* unk50;
-    void* unk58;                          // 0x58: SoundMessageList QueuedMessages
-    void* unk60;
+    void* QueuedMessages_pHead;                          // 0x58: SoundMessageList QueuedMessages
+    void* QueuedMessages_pTail;
     void* spSource;                       // 0x68
     const void* pCategory;                // 0x70
     const void* pOutputModel;             // 0x78
@@ -816,8 +816,8 @@ public:
     void* unk00;
     void* unk08;
     void* unk10;
-    void* unk18;
-    void* unk20;
+    void* pFreeMessages;
+    void* pGarbageMessages;
     void* unk28;
     ActiveSoundMap m_SoundTable;          // 0x30
 };
@@ -888,7 +888,7 @@ public:
     void* vtbl00;
     uint64_t unk08; uint64_t unk10; uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38;
     uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78;
-    uint64_t unk80; uint64_t unk88;
+    uint64_t pEffectChain; uint64_t unk88;
     unsigned int uiSoundID;
 };
 
@@ -1669,7 +1669,7 @@ protected:
     BSSoundMessage* AcquireMessage(SOUND_MSG msg, unsigned int id, long long a3, void* a4, NiAVObject* obj, const NiPoint3& pt);
 public:
     int activeIdx;
-    unsigned int unk04;
+    unsigned int iMessageProcessingListIndex;
     RenderCommandList* lists[2];
     unsigned char unk18[0x1F4];
     unsigned int flags20C;
@@ -3509,20 +3509,20 @@ namespace ns_BSAudioManager_UpdateSound {
 class BSGameSound
 {
 public:
-    virtual void Unk00() {}
+    virtual void OutputModelChangedImpl() {}
     virtual void Unk01() {}
-    virtual void Unk02() {}
-    virtual void Unk03() {}
-    virtual void Unk04() {}
-    virtual void Unk05() {}
-    virtual void Unk06() {}
-    virtual void Unk07() {}
-    virtual void Unk08() {}
-    virtual void Unk09() {}
-    virtual bool Unk10() { return false; }
-    virtual void Unk11() {}
-    virtual void Unk12() {}
-    virtual void Unk13() {}
+    virtual void IsSeeking() {}
+    virtual void GetCurrentPlaybackPosition() {}
+    virtual void PriorityTest() {}
+    virtual void SyncOpen() {}
+    virtual void StartAsyncOpen() {}
+    virtual void TestAsyncOpenReady() {}
+    virtual void FinishAsyncOpen() {}
+    virtual void HandleExternalOpen() {}
+    virtual bool Prepare() { return false; }
+    virtual void Copy() {}
+    virtual void UpdateEmitterPosition() {}
+    virtual void Update() {}
 
     char pad08[0x98 - 8];
     unsigned int flags;
@@ -3564,10 +3564,10 @@ bool BSAudioManager::UpdateSound(BSGameSound& sound)
             if ((bit4 & 1) == 0) {
                 PendingIOComplete(&sound, true);
                 BSAudioManager_AddToCache(this, &sound);
-                if (sound.Unk10())
+                if (sound.Prepare())
                     BSAudioManager_PostPrepareStuff(this, sound);
             } else {
-                sound.Unk13();
+                sound.Update();
                 if (BSGameSound_IsFinishedOneShot(&sound))
                     sound.flags |= 0x400;
                 unsigned int fresh = sound.flags;
@@ -4678,15 +4678,15 @@ struct SoundListener {
 
 class BSGameSound {
 public:
-    virtual void vf00();
+    virtual void OutputModelChangedImpl();
     virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
-    virtual void vf28();
-    virtual void vf30();
-    virtual bool vf38();
-    virtual bool vf40();
+    virtual void IsSeeking();
+    virtual void GetCurrentPlaybackPosition();
+    virtual void PriorityTest();
+    virtual void SyncOpen();
+    virtual void StartAsyncOpen();
+    virtual bool TestAsyncOpenReady();
+    virtual bool FinishAsyncOpen();
     uint64_t unk008;
     uint64_t unk010;
     uint64_t unk018;
@@ -4697,13 +4697,13 @@ public:
     uint64_t unk040;
     uint64_t unk048;
     uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
+    uint64_t QueuedMessages_pHead;
+    uint64_t QueuedMessages_pTail;
     SoundListener* pListener;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
+    uint64_t pCategory;
+    uint64_t pOutputModel;
+    uint64_t pEffectChain;
+    uint64_t uiLastPositionSetTime;
     uint64_t unk090;
     uint32_t uiFlags;
 };
@@ -4740,7 +4740,7 @@ int BSAudioManager::BSAudioManager_lambda_09be600c_operator_call(UpdateContext* 
 {
     bool bShouldUpdate = (uint8_t)~(uint8_t)apSound->uiFlags & 1;
     if (!bShouldUpdate) {
-        if ((bool)((apSound->uiFlags >> 1) & 1) && apSound->vf38() && apSound->vf40()) {
+        if ((bool)((apSound->uiFlags >> 1) & 1) && apSound->TestAsyncOpenReady() && apSound->FinishAsyncOpen()) {
             SoundListener* listener = apSound->pListener;
             if (listener && (listener->uiFlags & 0x3000000))
                 listener->Update();
@@ -13076,7 +13076,7 @@ extern "C" volatile long AudioLoadTask_uiTaskCount;
 struct AudioLoadForPlaybackTask {
     void* vtable;
     uint8_t unk08[0x58];
-    void* field60;
+    void* pSound;
 };
 
 extern "C" AudioLoadForPlaybackTask* AudioLoadForPlaybackTask_ctor(AudioLoadForPlaybackTask* self, void* arg)
@@ -13087,7 +13087,7 @@ extern "C" AudioLoadForPlaybackTask* AudioLoadForPlaybackTask_ctor(AudioLoadForP
         edx = eax;
     }
     QueuedFile_ctor(self, edx, 0, 1);
-    self->field60 = arg;
+    self->pSound = arg;
     self->vtable = &AudioLoadTask_vftable;
     _InterlockedIncrement(&AudioLoadTask_uiTaskCount);
     self->vtable = &AudioLoadForPlaybackTask_vftable;
@@ -15040,12 +15040,12 @@ struct BSAudioManagerThread {
     uint8_t unk08[0x48];
     void* handle50;
     void* handle58;
-    uint8_t unk60;
+    uint8_t bExit;
 };
 
 extern "C" void BSAudioManagerThread_dtor(BSAudioManagerThread* self)
 {
-    self->unk60 = 1;
+    self->bExit = 1;
     self->vtable = &BSAudioManagerThread_vftable;
     reinterpret_cast<void(__stdcall*)(void*)>(imp_CloseHandle)(self->handle58);
     reinterpret_cast<void(__stdcall*)(void*)>(imp_CloseHandle)(self->handle50);

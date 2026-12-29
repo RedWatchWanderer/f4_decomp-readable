@@ -75,8 +75,8 @@ public:
     virtual void Unk08();
     virtual void Unk09();
     virtual void Unk0A();
-    virtual void Unk0B();
-    virtual bool Unk0C(const BSTSmartPointer<BSPathingRequest>& a_request);   // writes a pathing request
+    virtual void DoWriteNumericID();
+    virtual bool DoWritePathingRequest(const BSTSmartPointer<BSPathingRequest>& a_request);   // writes a pathing request
 };
 
 namespace BSPathingStream
@@ -90,7 +90,7 @@ namespace BSPathingStream
     {
         static bool Write(BSPathingStreamWrite& a_stream, const BSTSmartPointer<BSPathingRequest>& a_value)
         {
-            return a_stream.Unk0C(a_value);
+            return a_stream.DoWritePathingRequest(a_value);
         }
     };
 }
@@ -110,13 +110,13 @@ class CombatPathingSearchPolicyStandard
 public:
     void SaveGame(BGSSaveGameBuffer* a_buffer) const;
 
-    uint64_t unk00;
+    uint64_t pSearch;
     BSTSmartPointer<BSPathingRequest> object;
-    bool unk10;
-    bool unk11;
-    bool unk12;
-    bool unk13;
-    bool unk14;
+    bool bBackwardSearch;
+    bool bLargeActor;
+    bool bCanWalk;
+    bool bCanSwim;
+    bool bCanFloat;
 };
 
 // src: PC_PDB_2019 0x1411ece80
@@ -125,10 +125,10 @@ void CombatPathingSearchPolicyStandard::SaveGame(BGSSaveGameBuffer* a_buffer) co
     PathingStreamSaveGame stream(a_buffer);
     BSTSmartPointer<BSPathingRequest> saved(object);
     BSPathingStream::Trait<BSTSmartPointer<BSPathingRequest> >::Write(stream, saved);
-    a_buffer->WriteByte(unk10);
-    a_buffer->WriteByte(unk11);
-    a_buffer->WriteByte(unk12);
-    a_buffer->WriteByte(unk13);
-    a_buffer->WriteByte(unk14);
+    a_buffer->WriteByte(bBackwardSearch);
+    a_buffer->WriteByte(bLargeActor);
+    a_buffer->WriteByte(bCanWalk);
+    a_buffer->WriteByte(bCanSwim);
+    a_buffer->WriteByte(bCanFloat);
 }
 }   // namespace ns_CombatPathingSearchPolicyStandard_SaveGame

@@ -78,19 +78,19 @@ public:
     virtual void* IsSwitchNode();            // slot 4
     virtual void* IsFadeNode();              // slot 5
     virtual void* IsMultiBoundNode();        // slot 6 (+0x30)
-    virtual void Unk07(); virtual void Unk08(); virtual void Unk09(); virtual void Unk10(); virtual void Unk11();
-    virtual void Unk12(); virtual void Unk13(); virtual void Unk14(); virtual void Unk15(); virtual void Unk16();
-    virtual void Unk17(); virtual void Unk18(); virtual void Unk19(); virtual void Unk20(); virtual void Unk21();
-    virtual void Unk22(); virtual void Unk23(); virtual void Unk24(); virtual void Unk25(); virtual void Unk26();
-    virtual void Unk27(); virtual void Unk28(); virtual void Unk29(); virtual void Unk30(); virtual void Unk31();
-    virtual void Unk32(); virtual void Unk33(); virtual void Unk34(); virtual void Unk35(); virtual void Unk36();
-    virtual void Unk37(); virtual void Unk38(); virtual void Unk39(); virtual void Unk40(); virtual void Unk41();
+    virtual void Unk07(); virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape();
+    virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight(); virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone();
+    virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
+    virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize();
+    virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void Unk40(); virtual void Unk41();
     virtual void Unk42(); virtual void Unk43();
 };
 
 class NiTimeController : public NiObject {
 public:
-    virtual bool Unk44();   // slot 44 (+0x160)
+    virtual bool IsTransformController();   // slot 44 (+0x160)
 
     unsigned char pad10[0x40 - 0x10];
     NiPointer<NiTimeController> m_spNext;   // 0x40
@@ -106,7 +106,7 @@ public:
 class NiAVObject : public NiObjectNET {
 public:
     static void* operator new(size_t stSize);
-    virtual void Unk44();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
     virtual void SetAppCulled(bool abAppCulled);   // slot 45 (+0x168)
 
     NiNode* m_pkParent;                 // 0x28
@@ -119,9 +119,9 @@ public:
 
 class NiNode : public NiAVObject {
 public:
-    virtual void Unk46(); virtual void Unk47(); virtual void Unk48(); virtual void Unk49(); virtual void Unk50();
-    virtual void Unk51(); virtual void Unk52(); virtual void Unk53(); virtual void Unk54(); virtual void Unk55();
-    virtual void Unk56(); virtual void Unk57();
+    virtual void GetObjectByName(); virtual void SetSelectiveUpdateFlags(); virtual void UpdateDownwardPass(); virtual void UpdateSelectedDownwardPass(); virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound(); virtual void UpdateWorldData(); virtual void UpdateTransformAndBounds(); virtual void UpdateTransforms(); virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate(); virtual void OnVisible();
     virtual void AttachChild(NiAVObject* apChild, bool abFirstAvail);   // slot 58 (+0x1d0)
 };
 
@@ -169,18 +169,18 @@ public:
 class TESForm {
 public:
     virtual ~TESForm();
-    virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04(); virtual void Unk05();
-    virtual void Unk06(); virtual void Unk07(); virtual void Unk08(); virtual void Unk09(); virtual void Unk10();
-    virtual void Unk11(); virtual void Unk12(); virtual void Unk13(); virtual void Unk14(); virtual void Unk15();
-    virtual void Unk16(); virtual void Unk17(); virtual void Unk18(); virtual void Unk19(); virtual void Unk20();
-    virtual void Unk21(); virtual void Unk22(); virtual void Unk23(); virtual void Unk24(); virtual void Unk25();
-    virtual void Unk26(); virtual void Unk27(); virtual void Unk28(); virtual void Unk29(); virtual void Unk30();
-    virtual void Unk31(); virtual void Unk32(); virtual void Unk33(); virtual void Unk34(); virtual void Unk35();
-    virtual void Unk36(); virtual void Unk37(); virtual void Unk38(); virtual void Unk39(); virtual void Unk40();
-    virtual void Unk41(); virtual void Unk42(); virtual void Unk43(); virtual void Unk44(); virtual void Unk45();
-    virtual void Unk46(); virtual void Unk47(); virtual void Unk48(); virtual void Unk49(); virtual void Unk50();
-    virtual void Unk51(); virtual void Unk52(); virtual void Unk53(); virtual void Unk54(); virtual void Unk55();
-    virtual void Unk56(); virtual void Unk57();
+    virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void Unk05();
+    virtual void Unk06(); virtual void InitializeData(); virtual void ClearData(); virtual void Load(); virtual void LoadPartial();
+    virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
+    virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame();
+    virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType();
+    virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox(); virtual void SetDelete();
+    virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(); virtual void SavePreviewTransform(); virtual void LoadPreviewTransform();
+    virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater(); virtual void Unk50();
+    virtual void Unk51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup();
+    virtual void CreateGroupData(); virtual void GetFormEditorIDLength();
     virtual const char* GetFormEditorID() const;   // slot 58 (+0x1d0)
 
     void SetFireOff(bool abOff);
@@ -214,23 +214,23 @@ struct REFR_LIGHT {
 
 class TESObjectREFR : public TESForm {
 public:
-    virtual void Unk59(); virtual void Unk60();
-    virtual void Unk61(); virtual void Unk62(); virtual void Unk63(); virtual void Unk64(); virtual void Unk65();
-    virtual void Unk66(); virtual void Unk67(); virtual void Unk68(); virtual void Unk69(); virtual void Unk70();
-    virtual void Unk71(); virtual void Unk72(); virtual void Unk73(); virtual void Unk74(); virtual void Unk75();
-    virtual void Unk76(); virtual void Unk77(); virtual void Unk78(); virtual void Unk79(); virtual void Unk80();
-    virtual void Unk81(); virtual void Unk82(); virtual void Unk83(); virtual void Unk84(); virtual void Unk85();
-    virtual void Unk86(); virtual void Unk87(); virtual void Unk88(); virtual void Unk89(); virtual void Unk90();
-    virtual void Unk91(); virtual void Unk92(); virtual void Unk93(); virtual void Unk94(); virtual void Unk95();
-    virtual void Unk96(); virtual void Unk97(); virtual void Unk98(); virtual void Unk99(); virtual void Unk100();
-    virtual void Unk101(); virtual void Unk102(); virtual void Unk103(); virtual void Unk104(); virtual void Unk105();
-    virtual void Unk106(); virtual void Unk107(); virtual void Unk108(); virtual void Unk109(); virtual void Unk110();
-    virtual void Unk111(); virtual void Unk112(); virtual void Unk113(); virtual void Unk114(); virtual void Unk115();
-    virtual void Unk116(); virtual void Unk117(); virtual void Unk118(); virtual void Unk119(); virtual void Unk120();
-    virtual void Unk121(); virtual void Unk122(); virtual void Unk123(); virtual void Unk124(); virtual void Unk125();
-    virtual void Unk126(); virtual void Unk127(); virtual void Unk128(); virtual void Unk129(); virtual void Unk130();
-    virtual void Unk131(); virtual void Unk132(); virtual void Unk133(); virtual void Unk134(); virtual void Unk135();
-    virtual void Unk136(); virtual void Unk137(); virtual void Unk138(); virtual void Unk139();
+    virtual void SetFormEditorID(); virtual void IsParentForm();
+    virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate(); virtual void SetFormID();
+    virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void GetObjectTemplate(); virtual void GetPreviewTransform(); virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots(); virtual void GetFilledSlotsImpl(); virtual void GetDesirability(); virtual void Predestroy(); virtual void PreModelLoaderQueueing();
+    virtual void Unk76(); virtual void Unk77(); virtual void IsTalking(); virtual void ForceEditorLocation(); virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack(); virtual void SetDialoguewithPlayer(); virtual void AddDynamicIdleCRC(); virtual void GetPreviousDynamicIdleCRCS(); virtual void GetFullLODRef();
+    virtual void SetFullLODRef(); virtual void GetSequencer(); virtual void QCanUpdateSync(); virtual void GetAllowPromoteToPersistent(); virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage(); virtual void GetCurrentScene(); virtual void SetCurrentScene(); virtual void UpdateInDialogue(); virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch(); virtual void StopCurrentDialogue(); virtual void FadeCurrentDialogue(); virtual void PauseCurrentDialogue(); virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause(); virtual void GetActorCause(); virtual void GetActorWidthOrRefDiameter(); virtual void GetActorHeightOrRefBound(); virtual void GetStartingAngle();
+    virtual void GetStartingLocation(); virtual void SetStartingPosition(); virtual void UpdateRefLight(); virtual void RemoveItem(); virtual void AddWornOutfitImpl();
+    virtual void AddWornItem(); virtual void Unk112(); virtual void Unk113(); virtual void SetEquipStateLocked(); virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot(); virtual void RemoveAllObjectsWorn(); virtual void PostRemoveWornObject(); virtual void Set3DUpdateFlag(); virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight(); virtual void AddObjecttoContainer(); virtual void GetLookingAtLocation(); virtual void GetMagicCaster(); virtual void GetMagicTarget();
+    virtual void IsChild(); virtual void GetTemplateActorBase(); virtual void SetTemplateActorBase(); virtual void GetFaceNodeSkinned(); virtual void GetFaceNode();
+    virtual void ClampToGround(); virtual void DetachHavok(); virtual void InitHavok(); virtual void Load3D(); virtual void Release3DRelatedData();
+    virtual void Set3D(); virtual void ShouldBackgroundClone(); virtual void IsReadyForAttach(); virtual void Unk139();
     virtual NiAVObject* Get3D() const;   // slot 140 (+0x460)
 
     bool GetLight(REFR_LIGHT& arLight) const;
@@ -488,7 +488,7 @@ NiLight* TESObjectLIGH::GenDynamic(TESObjectREFR* apRequester, NiAVObject* apMod
         pLight->m_kDiff = tint;
 
         for (NiTimeController* pController = apModel->m_spControllers; pController; pController = pController->m_spNext) {
-            if (pController->Unk44() || pController->GetRTTI() == &NiMultiTargetTransformController_ms_RTTI) {
+            if (pController->IsTransformController() || pController->GetRTTI() == &NiMultiTargetTransformController_ms_RTTI) {
                 data.flags |= 1;
                 break;
             }

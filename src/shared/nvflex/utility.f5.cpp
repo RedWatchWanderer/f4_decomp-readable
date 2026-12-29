@@ -42,33 +42,33 @@ class hknpShape
   public:
     struct GetShapeKeysConfig
     {
-        GetShapeKeysConfig() : unknown000(-1), unknown004(0), unknown008(0), unknown010(0) {}
+        GetShapeKeysConfig() : unknown000(-1), unknown004(0), unknown008(0), getClassType(0) {}
         unsigned int unknown000;
         unsigned int unknown004;
         void *unknown008;
-        unsigned int unknown010;
+        unsigned int getClassType;
     };
 
     virtual ~hknpShape() {}
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual hknpShapeType::Enum getType() const;
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
+    virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces();
+    virtual void getSignedDistances();
+    virtual void getSignedDistanceContacts();
+    virtual void createShapeKeyMask();
     virtual int getShapeKeys(unsigned int *keys, int numKeys, unsigned int previousKey,
                              const GetShapeKeysConfig &config) const;
     virtual int getLeafShapes(const unsigned int *keys, int numKeys,

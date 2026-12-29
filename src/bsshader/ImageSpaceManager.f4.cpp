@@ -515,8 +515,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -550,7 +550,7 @@ BSImagespaceShaderBokehDepthOfFieldPass1::BSImagespaceShaderBokehDepthOfFieldPas
     shaderTextures.PushBack("colorMap");
     shaderTextures.PushBack("colorMap2");
     shaderTextures.PushBack("depthMap");
-    unk1d8 = 1;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderBokehDepthOfFieldPass1_ctor
@@ -598,8 +598,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -633,7 +633,7 @@ BSImagespaceShaderBokehDepthOfFieldPass4::BSImagespaceShaderBokehDepthOfFieldPas
     shaderTextures.PushBack("colorMap");
     shaderTextures.PushBack("colorMap2");
     shaderTextures.PushBack("depthMap");
-    unk1d8 = 1;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderBokehDepthOfFieldPass4_ctor
@@ -681,8 +681,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -718,7 +718,7 @@ BSImagespaceShaderBokehDepthOfFieldPass4Fogged::BSImagespaceShaderBokehDepthOfFi
     shaderTextures.PushBack("colorMap");
     shaderTextures.PushBack("colorMap2");
     shaderTextures.PushBack("depthMap");
-    unk1d8 = 1;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderBokehDepthOfFieldPass4Fogged_ctor
@@ -766,8 +766,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -789,7 +789,7 @@ BSImagespaceShaderCopyScaleBias::BSImagespaceShaderCopyScaleBias()
     fxName = "ISCopy";
     shaderTextures.PushBack("Image");
     vsParams.PushBack("ScaleBias");
-    unk1d8 = 2;
+    uiVersion = 2;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderCopyScaleBias_ctor
@@ -811,34 +811,34 @@ public:
     uint64_t unk020;
     uint64_t unk028;
     uint64_t unk030;
-    uint64_t unk038;
+    uint64_t VertexShaderMap_pTerminator;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t VertexShaderMap_pTable;
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
-    uint64_t unk068;
+    uint64_t HullShaderMap_pTerminator;
     uint64_t unk070;
-    uint64_t unk078;
+    uint64_t HullShaderMap_pTable;
     uint64_t unk080;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t DomainShaderMap_pTerminator;
     uint64_t unk0A0;
-    uint64_t unk0A8;
+    uint64_t DomainShaderMap_pTable;
     uint64_t unk0B0;
     uint64_t unk0B8;
     uint64_t unk0C0;
-    uint64_t unk0C8;
+    uint64_t PixelShaderMap_pTerminator;
     uint64_t unk0D0;
-    uint64_t unk0D8;
+    uint64_t PixelShaderMap_pTable;
     uint64_t unk0E0;
     uint64_t unk0E8;
     uint64_t unk0F0;
-    uint64_t unk0F8;
+    uint64_t ComputeShaderMap_pTerminator;
     uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t ComputeShaderMap_pTable;
+    uint64_t pFXPFilename;
 };
 
 // src: RTTI (NiTArray<ImageSpaceTexture *, NiTMallocInterface<ImageSpaceTexture *> >)
@@ -881,13 +881,13 @@ public:
     NiTPrimitiveArray<ImageSpaceEffectParam*> m_EffectParamList; // src: modding community
     NiTPrimitiveArray<ImageSpaceTexture*> m_Textures;            // src: modding community
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pVSTextures_m_pBase;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t pEffectInputs_m_pBase;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t pEffectOutput_m_pBase;
     uint64_t unk98;
     uint64_t unkA0;
     uint64_t unkA8;
@@ -916,12 +916,12 @@ public:
 
     const char* shaderName;     // 1C8  src: reasoned name
     const char* fileName;       // 1D0  src: reasoned name
-    uint32_t unk1D8;
+    uint32_t uiVersion;
     uint32_t unk1DC;
-    uint64_t unk1E0;
+    uint64_t VertexConstantNamesA_pBuffer;
     uint64_t unk1E8;
     uint64_t unk1F0;
-    uint64_t unk1F8;
+    uint64_t PixelConstantNamesA_pBuffer;
     uint64_t unk200;
     uint64_t unk208;
     BSTArray<const char*, BSTArrayHeapAllocator> textureNames;  // 210  src: reasoned name
@@ -945,7 +945,7 @@ BSImagespaceShaderCopyVisAlpha::BSImagespaceShaderCopyVisAlpha() : BSImagespaceS
     shaderName = "BSImagespaceShaderCopyVisAlpha";
     fileName = "ISCopy";
     textureNames.push_back("Image");
-    unk1D8 = 2;
+    uiVersion = 2;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderCopyVisAlpha_ctor
@@ -993,8 +993,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -1024,7 +1024,7 @@ BSImagespaceShaderDepthOfField::BSImagespaceShaderDepthOfField()
     shaderTextures.PushBack("Image");
     shaderTextures.PushBack("Blurred");
     shaderTextures.PushBack("Depth");
-    unk1d8 = 1;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderDepthOfField_ctor
@@ -1072,8 +1072,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -1147,8 +1147,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -1173,7 +1173,7 @@ BSImagespaceShaderFullScreenColor::BSImagespaceShaderFullScreenColor()
     psParams.ReserveTo(cap > needed ? cap : needed);
     psParams.PushBack("FullScreenColor");
     shaderTextures.PushBack("Image");
-    unk1d8 = 2;
+    uiVersion = 2;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderFullScreenColor_ctor
@@ -1221,8 +1221,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -1246,8 +1246,8 @@ BSImagespaceShaderGammaCorrect::BSImagespaceShaderGammaCorrect()
     uint32_t cap = psParams.alloc.capacity;
     psParams.ReserveTo(cap > needed ? cap : needed);
     shaderTextures.PushBack("Image");
-    unk1dc = 4;
-    unk1d8 = 1;
+    ucMinTempRegisters = 4;
+    uiVersion = 1;
     unk120 = 0;
     BSImagespaceShader_Initialize(this);
 }
@@ -1272,15 +1272,15 @@ class ImageSpaceEffect {
 public:
     virtual ~ImageSpaceEffect();
     struct SubItem { uint8_t unk00[0xa8]; uint8_t flagA8; };
-    uint8_t unk120;
+    uint8_t bIsActive;
     uint8_t unk121[0x0f];
     SubItem** subItems;
-    uint16_t unk138;
+    uint16_t pEffectList_m_usMaxSize;
     uint16_t subItemCount;
     uint8_t unk13c[0x1c];
     NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > textures;
     uint8_t unk170[0x50];
-    uint8_t unk1c0;
+    uint8_t bUseDynamicResolution;
     uint8_t unk1c1[0x07];
 };
 
@@ -1314,8 +1314,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -1341,9 +1341,9 @@ BSImagespaceShaderGammaCorrectLUT::BSImagespaceShaderGammaCorrectLUT()
     psParams.PushBack("dynamicResolutionInfos");
     psParams.PushBack("LUTWeights");
     shaderTextures.PushBack("Image");
-    unk1dc = 4;
-    unk1d8 = 1;
-    unk120 = 1;
+    ucMinTempRegisters = 4;
+    uiVersion = 1;
+    bIsActive = 1;
     for (uint32_t i = 0; i < subItemCount; ++i) {
         subItems[i]->flagA8 = 1;
     }
@@ -1394,8 +1394,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -1420,8 +1420,8 @@ BSImagespaceShaderGammaCorrectResize::BSImagespaceShaderGammaCorrectResize()
     psParams.ReserveTo(cap > needed ? cap : needed);
     psParams.PushBack("dynamicResolutionInfos");
     shaderTextures.PushBack("Image");
-    unk1dc = 4;
-    unk1d8 = 1;
+    ucMinTempRegisters = 4;
+    uiVersion = 1;
     unk1c0 = 0;
     unk120 = 0;
     BSImagespaceShader_Initialize(this);
@@ -1471,8 +1471,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -1496,8 +1496,8 @@ BSImagespaceShaderGammaLinearize::BSImagespaceShaderGammaLinearize()
     uint32_t cap = psParams.alloc.capacity;
     psParams.ReserveTo(cap > needed ? cap : needed);
     shaderTextures.PushBack("Image");
-    unk1dc = 4;
-    unk1d8 = 1;
+    ucMinTempRegisters = 4;
+    uiVersion = 1;
     unk120 = 1;
     BSImagespaceShader_Initialize(this);
 }
@@ -1546,8 +1546,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -1569,7 +1569,7 @@ BSImagespaceShaderGreyScale::BSImagespaceShaderGreyScale()
     fxName = "ISCopy";
     shaderTextures.PushBack("Image");
     psParams.PushBack("ColorSelect");
-    unk1d8 = 2;
+    uiVersion = 2;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderGreyScale_ctor
@@ -1617,8 +1617,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -1648,7 +1648,7 @@ BSImagespaceShaderHDRTonemapBlendCinematic::BSImagespaceShaderHDRTonemapBlendCin
     shaderTextures.PushBack("Image");
     shaderTextures.PushBack("Blend");
     shaderTextures.PushBack("Avg");
-    unk1d8 = 3;
+    uiVersion = 3;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderHDRTonemapBlendCinematic_ctor
@@ -1696,8 +1696,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -1728,7 +1728,7 @@ BSImagespaceShaderHDRTonemapBlendCinematicFade::BSImagespaceShaderHDRTonemapBlen
     shaderTextures.PushBack("Image");
     shaderTextures.PushBack("Blend");
     shaderTextures.PushBack("Avg");
-    unk1d8 = 0;
+    uiVersion = 0;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderHDRTonemapBlendCinematicFade_ctor
@@ -1776,8 +1776,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -1803,8 +1803,8 @@ BSImagespaceShaderHUDGlass::BSImagespaceShaderHUDGlass()
     psParams.PushBack("Params0");
     shaderTextures.PushBack("Image");
     shaderTextures.PushBack("Blur");
-    unk1dc = 13;
-    unk1d8 = 0;
+    ucMinTempRegisters = 13;
+    uiVersion = 0;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderHUDGlass_ctor
@@ -1852,8 +1852,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -1874,7 +1874,7 @@ BSImagespaceShaderHUDGlassBlurX::BSImagespaceShaderHUDGlassBlurX()
     name = "BSImagespaceShaderHUDGlassBlurX";
     fxName = "ISHUDGlass";
     shaderTextures.PushBack("Image");
-    unk1d8 = 0;
+    uiVersion = 0;
     uint32_t needed_5 = psParams.base.size + 1;
     psParams.ReserveTo(needed_5);
     psParams.PushBack("TexelSize");
@@ -1925,8 +1925,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -1947,7 +1947,7 @@ BSImagespaceShaderHUDGlassBlurY::BSImagespaceShaderHUDGlassBlurY()
     name = "BSImagespaceShaderHUDGlassBlurY";
     fxName = "ISHUDGlass";
     shaderTextures.PushBack("Image");
-    unk1d8 = 0;
+    uiVersion = 0;
     uint32_t needed_5 = psParams.base.size + 1;
     psParams.ReserveTo(needed_5);
     psParams.PushBack("TexelSize");
@@ -2079,34 +2079,34 @@ public:
     uint64_t unk020;
     uint64_t unk028;
     uint64_t unk030;
-    uint64_t unk038;
+    uint64_t VertexShaderMap_pTerminator;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t VertexShaderMap_pTable;
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
-    uint64_t unk068;
+    uint64_t HullShaderMap_pTerminator;
     uint64_t unk070;
-    uint64_t unk078;
+    uint64_t HullShaderMap_pTable;
     uint64_t unk080;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t DomainShaderMap_pTerminator;
     uint64_t unk0A0;
-    uint64_t unk0A8;
+    uint64_t DomainShaderMap_pTable;
     uint64_t unk0B0;
     uint64_t unk0B8;
     uint64_t unk0C0;
-    uint64_t unk0C8;
+    uint64_t PixelShaderMap_pTerminator;
     uint64_t unk0D0;
-    uint64_t unk0D8;
+    uint64_t PixelShaderMap_pTable;
     uint64_t unk0E0;
     uint64_t unk0E8;
     uint64_t unk0F0;
-    uint64_t unk0F8;
+    uint64_t ComputeShaderMap_pTerminator;
     uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t ComputeShaderMap_pTable;
+    uint64_t pFXPFilename;
 };
 
 // src: RTTI (NiTArray<ImageSpaceTexture *, NiTMallocInterface<ImageSpaceTexture *> >)
@@ -2149,13 +2149,13 @@ public:
     NiTPrimitiveArray<ImageSpaceEffectParam*> m_EffectParamList; // src: modding community
     NiTPrimitiveArray<ImageSpaceTexture*> m_Textures;            // src: modding community
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pVSTextures_m_pBase;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t pEffectInputs_m_pBase;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t pEffectOutput_m_pBase;
     uint64_t unk98;
     uint64_t unkA0;
     uint64_t unkA8;
@@ -2184,12 +2184,12 @@ public:
 
     const char* shaderName;     // 1C8  src: reasoned name
     const char* fileName;       // 1D0  src: reasoned name
-    uint32_t unk1D8;
+    uint32_t uiVersion;
     uint32_t unk1DC;
-    uint64_t unk1E0;
+    uint64_t VertexConstantNamesA_pBuffer;
     uint64_t unk1E8;
     uint64_t unk1F0;
-    uint64_t unk1F8;
+    uint64_t PixelConstantNamesA_pBuffer;
     uint64_t unk200;
     uint64_t unk208;
     BSTArray<const char*, BSTArrayHeapAllocator> textureNames;  // 210  src: reasoned name
@@ -2213,7 +2213,7 @@ BSImagespaceShaderHUDGlassDropShadow::BSImagespaceShaderHUDGlassDropShadow() : B
     shaderName = "BSImagespaceShaderHUDGlassDropShadow";
     fileName = "ISHUDGlass";
     textureNames.push_back("Image");
-    unk1D8 = 0;
+    uiVersion = 0;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderHUDGlassDropShadow_ctor
@@ -2261,8 +2261,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -2289,7 +2289,7 @@ BSImagespaceShaderLocalMap::BSImagespaceShaderLocalMap()
     shaderTextures.PushBack("Image");
     shaderTextures.PushBack("Depth");
     shaderTextures.PushBack("Normals");
-    unk1d8 = 3;
+    uiVersion = 3;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderLocalMap_ctor
@@ -2337,8 +2337,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -2365,7 +2365,7 @@ BSImagespaceShaderLocalMapCompanion::BSImagespaceShaderLocalMapCompanion()
     shaderTextures.PushBack("Image");
     shaderTextures.PushBack("Depth");
     shaderTextures.PushBack("Normals");
-    unk1d8 = 3;
+    uiVersion = 3;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderLocalMapCompanion_ctor
@@ -2413,8 +2413,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -2486,8 +2486,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -2518,8 +2518,8 @@ BSImagespaceShaderModMenuEffect::BSImagespaceShaderModMenuEffect()
     shaderTextures.PushBack("Mask");
     shaderTextures.PushBack("Normals");
     shaderTextures.PushBack("Image");
-    unk1dc = 5;
-    unk1d8 = 5;
+    ucMinTempRegisters = 5;
+    uiVersion = 5;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderModMenuEffect_ctor
@@ -2567,8 +2567,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -2600,8 +2600,8 @@ BSImagespaceShaderModMenuGlowComposite::BSImagespaceShaderModMenuGlowComposite()
     shaderTextures.PushBack("Normals");
     shaderTextures.PushBack("Image");
     shaderTextures.PushBack("FX");
-    unk1dc = 5;
-    unk1d8 = 5;
+    ucMinTempRegisters = 5;
+    uiVersion = 5;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderModMenuGlowComposite_ctor
@@ -2649,8 +2649,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -2677,8 +2677,8 @@ BSImagespaceShaderMotionBlur::BSImagespaceShaderMotionBlur()
     psParams.PushBack("g_DynamicResolutionParam");
     shaderTextures.PushBack("source");
     shaderTextures.PushBack("MotionVectors");
-    unk1dc = 4;
-    unk1d8 = 1;
+    ucMinTempRegisters = 4;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderMotionBlur_ctor
@@ -2726,8 +2726,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -2757,7 +2757,7 @@ BSImagespaceShaderNoiseNormalmap::BSImagespaceShaderNoiseNormalmap()
     psParams.PushBack("fTexScale");
     psParams.PushBack("fAmplitude");
     shaderTextures.PushBack("NoiseMap");
-    unk1dc = 13;
+    ucMinTempRegisters = 13;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderNoiseNormalmap_ctor
@@ -2805,8 +2805,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -2836,7 +2836,7 @@ BSImagespaceShaderNoiseScrollAndBlend::BSImagespaceShaderNoiseScrollAndBlend()
     psParams.PushBack("fTexScale");
     psParams.PushBack("fAmplitude");
     shaderTextures.PushBack("NoiseMap");
-    unk1dc = 17;
+    ucMinTempRegisters = 17;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderNoiseScrollAndBlend_ctor
@@ -2884,8 +2884,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -2958,8 +2958,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -2991,7 +2991,7 @@ BSImagespaceShaderRainSplash::BSImagespaceShaderRainSplash()
     shaderTextures.PushBack("Normal");
     shaderTextures.PushBack("Depth");
     shaderTextures.PushBack("OcclusionMap");
-    unk1d8 = 1;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderRainSplash_ctor
@@ -3039,8 +3039,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -3065,7 +3065,7 @@ BSImagespaceShaderRainSplashUpdate::BSImagespaceShaderRainSplashUpdate()
     psParams.ReserveTo(cap > needed ? cap : needed);
     psParams.PushBack("GameSpeed");
     shaderTextures.PushBack("Source");
-    unk1d8 = 1;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderRainSplashUpdate_ctor
@@ -3113,8 +3113,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -3140,8 +3140,8 @@ BSImagespaceShaderRefraction::BSImagespaceShaderRefraction()
     psParams.PushBack("Tint");
     shaderTextures.PushBack("Src0");
     shaderTextures.PushBack("Src1");
-    unk1dc = 6;
-    unk1d8 = 3;
+    ucMinTempRegisters = 6;
+    uiVersion = 3;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderRefraction_ctor
@@ -3189,8 +3189,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -3220,8 +3220,8 @@ BSImagespaceShaderSAOBlurHCS::BSImagespaceShaderSAOBlurHCS()
     psParams.ReserveTo(cap > needed ? cap : needed);
     psParams.PushBack("g_ScreenInfos");
     shaderTextures.PushBack("source");
-    unk1dc = 4;
-    unk1d8 = 1;
+    ucMinTempRegisters = 4;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderSAOBlurHCS_ctor
@@ -3269,8 +3269,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -3295,8 +3295,8 @@ BSImagespaceShaderSAOBlurV::BSImagespaceShaderSAOBlurV()
     psParams.ReserveTo(cap > needed ? cap : needed);
     psParams.PushBack("g_ScreenInfos");
     shaderTextures.PushBack("source");
-    unk1dc = 4;
-    unk1d8 = 1;
+    ucMinTempRegisters = 4;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderSAOBlurV_ctor
@@ -3344,8 +3344,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -3375,8 +3375,8 @@ BSImagespaceShaderSAOBlurVCS::BSImagespaceShaderSAOBlurVCS()
     psParams.ReserveTo(cap > needed ? cap : needed);
     psParams.PushBack("g_ScreenInfos");
     shaderTextures.PushBack("source");
-    unk1dc = 4;
-    unk1d8 = 1;
+    ucMinTempRegisters = 4;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderSAOBlurVCS_ctor
@@ -3424,8 +3424,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -3455,7 +3455,7 @@ BSImagespaceShaderSAOCameraAndMipsZCS::BSImagespaceShaderSAOCameraAndMipsZCS()
     psParams.ReserveTo(cap > needed ? cap : needed);
     psParams.PushBack("g_ClipInfos");
     shaderTextures.PushBack("Depth");
-    unk1d8 = 1;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderSAOCameraAndMipsZCS_ctor
@@ -3503,8 +3503,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -3530,7 +3530,7 @@ BSImagespaceShaderSAOCameraZ::BSImagespaceShaderSAOCameraZ()
     psParams.PushBack("g_ClipInfos");
     psParams.PushBack("g_ScreenInfos");
     shaderTextures.PushBack("Depth");
-    unk1d8 = 1;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderSAOCameraZ_ctor
@@ -3578,8 +3578,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -3609,7 +3609,7 @@ BSImagespaceShaderSAOCameraZCS::BSImagespaceShaderSAOCameraZCS()
     psParams.ReserveTo(cap > needed ? cap : needed);
     psParams.PushBack("g_ClipInfos");
     shaderTextures.PushBack("Depth");
-    unk1d8 = 1;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderSAOCameraZCS_ctor
@@ -3657,8 +3657,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -3683,7 +3683,7 @@ BSImagespaceShaderSAOMinify::BSImagespaceShaderSAOMinify()
     psParams.ReserveTo(cap > needed ? cap : needed);
     psParams.PushBack("g_RenderTargetResolution");
     shaderTextures.PushBack("source");
-    unk1d8 = 1;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderSAOMinify_ctor
@@ -3731,8 +3731,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -3761,7 +3761,7 @@ BSImagespaceShaderSAOMinifyCS::BSImagespaceShaderSAOMinifyCS()
     fxName = "ISSAOMinifyCS";
     psParams.ReserveTo(cap > needed ? cap : needed);
     shaderTextures.PushBack("source");
-    unk1d8 = 1;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderSAOMinifyCS_ctor
@@ -3809,8 +3809,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -3839,7 +3839,7 @@ BSImagespaceShaderSAOMipsZCS::BSImagespaceShaderSAOMipsZCS()
     fxName = "ISSAOMipsCS";
     psParams.ReserveTo(cap > needed ? cap : needed);
     shaderTextures.PushBack("source");
-    unk1d8 = 1;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderSAOMipsZCS_ctor
@@ -3887,8 +3887,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -3919,7 +3919,7 @@ BSImagespaceShaderSAORawAO::BSImagespaceShaderSAORawAO()
     shaderTextures.PushBack("Normals");
     shaderTextures.PushBack("AccumAO");
     shaderTextures.PushBack("MotionVectors");
-    unk1d8 = 1;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderSAORawAO_ctor
@@ -3967,8 +3967,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -4003,7 +4003,7 @@ BSImagespaceShaderSAORawAOCS::BSImagespaceShaderSAORawAOCS()
     shaderTextures.PushBack("Normals");
     shaderTextures.PushBack("AccumAO");
     shaderTextures.PushBack("MotionVectors");
-    unk1d8 = 1;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderSAORawAOCS_ctor
@@ -4051,8 +4051,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -4078,7 +4078,7 @@ BSImagespaceShaderSSLRBlurH::BSImagespaceShaderSSLRBlurH()
     uint32_t cap_5 = vsParams.alloc.capacity;
     vsParams.ReserveTo(cap_5 > needed_5 ? cap_5 : needed_5);
     vsParams.PushBack("ViewportSize");
-    unk1d8 = 0;
+    uiVersion = 0;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderSSLRBlurH_ctor
@@ -4126,8 +4126,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -4149,7 +4149,7 @@ BSImagespaceShaderSSLRBlurV::BSImagespaceShaderSSLRBlurV()
     fxName = "ISSSLRBlur";
     shaderTextures.PushBack("SrcBuffer");
     shaderTextures.PushBack("SSRInfo");
-    unk1d8 = 0;
+    uiVersion = 0;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderSSLRBlurV_ctor
@@ -4197,8 +4197,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -4232,8 +4232,8 @@ BSImagespaceShaderTemporalAAPipboy::BSImagespaceShaderTemporalAAPipboy()
     shaderTextures.PushBack("motionBuffer");
     shaderTextures.PushBack("depthBuffer");
     shaderTextures.PushBack("effectMask");
-    unk1dc = 4;
-    unk1d8 = 1;
+    ucMinTempRegisters = 4;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderTemporalAAPipboy_ctor
@@ -4281,8 +4281,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -4304,7 +4304,7 @@ BSImagespaceShaderTextureMask::BSImagespaceShaderTextureMask()
     fxName = "ISCopy";
     shaderTextures.PushBack("Image");
     vsParams.PushBack("RotationMatrix");
-    unk1d8 = 2;
+    uiVersion = 2;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderTextureMask_ctor
@@ -4352,8 +4352,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -4381,8 +4381,8 @@ BSImagespaceShaderUpsampleDynamicResolution::BSImagespaceShaderUpsampleDynamicRe
     vsParams.ReserveTo(cap_4 > needed_4 ? cap_4 : needed_4);
     psParams.PushBack("g_UpsampleParameters");
     shaderTextures.PushBack("source");
-    unk1dc = 4;
-    unk1d8 = 1;
+    ucMinTempRegisters = 4;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderUpsampleDynamicResolution_ctor
@@ -4430,8 +4430,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -4457,7 +4457,7 @@ BSImagespaceShaderVLSComposite::BSImagespaceShaderVLSComposite()
     psParams.PushBack("Param");
     shaderTextures.PushBack("Image");
     shaderTextures.PushBack("Depth");
-    unk1d8 = 1;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderVLSComposite_ctor
@@ -4505,8 +4505,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -4518,13 +4518,13 @@ public:
 
 class BSImagespaceShaderVLSSliceInterp : public BSImagespaceShader {
 public:
-    void* unk240;
+    void* pLight;
     BSImagespaceShaderVLSSliceInterp();
 };
 
 // src: PC_PDB_2019 0x1427fa360
 BSImagespaceShaderVLSSliceInterp::BSImagespaceShaderVLSSliceInterp()
-    : BSImagespaceShader("ISVLSSliceInterp"), unk240(0) {
+    : BSImagespaceShader("ISVLSSliceInterp"), pLight(0) {
     textures.SetSize(3);
     uint32_t needed = psParams.base.size + 2;
     name = "BSImagespaceShaderVLSSliceInterp";
@@ -4535,7 +4535,7 @@ BSImagespaceShaderVLSSliceInterp::BSImagespaceShaderVLSSliceInterp()
     psParams.PushBack("lightscreenpos_numslice_numsampperslice");
     shaderTextures.PushBack("Image");
     shaderTextures.PushBack("slice_camz");
-    unk1d8 = 1;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderVLSSliceInterp_ctor
@@ -4583,8 +4583,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -4609,7 +4609,7 @@ BSImagespaceShaderVLSSliceScatterInterp::BSImagespaceShaderVLSSliceScatterInterp
     psParams.ReserveTo(cap > needed ? cap : needed);
     psParams.PushBack("worldtolightr");
     shaderTextures.PushBack("Image");
-    unk1d8 = 1;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderVLSSliceScatterInterp_ctor
@@ -4657,8 +4657,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -4670,13 +4670,13 @@ public:
 
 class BSImagespaceShaderVLSSliceStencil : public BSImagespaceShader {
 public:
-    void* unk240;
+    void* pLight;
     BSImagespaceShaderVLSSliceStencil();
 };
 
 // src: PC_PDB_2019 0x1427facc0
 BSImagespaceShaderVLSSliceStencil::BSImagespaceShaderVLSSliceStencil()
-    : BSImagespaceShader("ISVLSSliceStencil"), unk240(0) {
+    : BSImagespaceShader("ISVLSSliceStencil"), pLight(0) {
     textures.SetSize(3);
     uint32_t needed = psParams.base.size + 1;
     name = "BSImagespaceShaderVLSSliceStencil";
@@ -4686,7 +4686,7 @@ BSImagespaceShaderVLSSliceStencil::BSImagespaceShaderVLSSliceStencil()
     psParams.PushBack("lightscreenpos_numslice_numsampperslice");
     shaderTextures.PushBack("Image");
     shaderTextures.PushBack("slice_interp");
-    unk1d8 = 1;
+    uiVersion = 1;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderVLSSliceStencil_ctor
@@ -4734,8 +4734,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -4765,8 +4765,8 @@ BSImagespaceShaderVatsTarget::BSImagespaceShaderVatsTarget()
     shaderTextures.PushBack("Mask");
     shaderTextures.PushBack("Effects");
     shaderTextures.PushBack("VScan");
-    unk1dc = 5;
-    unk1d8 = 5;
+    ucMinTempRegisters = 5;
+    uiVersion = 5;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderVatsTarget_ctor
@@ -4814,8 +4814,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -4846,8 +4846,8 @@ BSImagespaceShaderVatsTargetDebug::BSImagespaceShaderVatsTargetDebug()
     shaderTextures.PushBack("Normals");
     shaderTextures.PushBack("Effects");
     shaderTextures.PushBack("VScan");
-    unk1dc = 5;
-    unk1d8 = 5;
+    ucMinTempRegisters = 5;
+    uiVersion = 5;
     BSImagespaceShader_Initialize(this);
 }
 }   // namespace ns_BSImagespaceShaderVatsTargetDebug_ctor
@@ -4895,8 +4895,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;
@@ -4974,8 +4974,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name;
     const char* fxName;
-    uint32_t unk1d8;
-    uint8_t unk1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[0x03];
     ConstCharArray vsParams;
     ConstCharArray psParams;

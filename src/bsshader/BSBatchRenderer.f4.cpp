@@ -241,12 +241,12 @@ class BSShader
 {
 public:
     virtual void v00() = 0;
-    virtual void v01() = 0;
-    virtual void v02() = 0;
-    virtual void v03() = 0;
-    virtual void v04() = 0;
-    virtual void v05() = 0;
-    virtual void v06() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void SetupTechnique() = 0;
+    virtual void RestoreTechnique() = 0;
+    virtual void SetupMaterial() = 0;
+    virtual void RestoreMaterial() = 0;
+    virtual void SetupMaterialSecondary() = 0;
     virtual void preDraw(BSRenderPass* pass) = 0;
     virtual void postDraw(BSRenderPass* pass) = 0;
 

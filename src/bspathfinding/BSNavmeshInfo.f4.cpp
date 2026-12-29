@@ -46,7 +46,7 @@ public:
 class BSPathingDoor : public BSIntrusiveRefCountedObject {
 public:
   virtual uint32_t QType() const;
-  virtual void v2();
+  virtual void GetNumericID();
   virtual void Write(BSPathingStreamWrite& arStream) const;
 };
 
@@ -306,8 +306,8 @@ public:
 private:
     uint64_t field00, field08, field10, field18, field20, field28, field30, field38, field40;
     BSCompressedNavmeshBounds* compressedBounds; // +0x48
-    uint64_t field50;
-    uint16_t field58;
+    uint64_t spCell_pPtr;
+    uint16_t usPreferredStartIndex;
     uint8_t flags; // +0x5a
 };
 

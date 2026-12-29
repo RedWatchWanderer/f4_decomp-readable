@@ -399,7 +399,7 @@ public:
     }
 
     void* unk00;
-    uint32_t unk08;
+    uint32_t ReceiverA_m_pBase;
     uint32_t uiSize;
     uint32_t uiFree;
     uint32_t uiGood;
@@ -432,7 +432,7 @@ public:
     static void operator delete(void* pMem) { MemoryManager::Instance().Deallocate(pMem, false); }
 
     void* unk00;
-    void* unk08;
+    void* ReceiverA_m_pBase;
     void* unk10;
 };
 

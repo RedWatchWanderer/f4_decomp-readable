@@ -17,7 +17,7 @@ class hkReferencedObject
 public:
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject();
 
     void addReference()
@@ -274,7 +274,7 @@ void Owner::hclClothInstance_addAction(Shared* item)
 // @f4 0x141ddc960
 namespace ns_hclClothInstance_getActiveSimClothIndices {
 class hclOperator:public hkReferencedObject {public:
- unsigned __int64 field10; int m_type; unsigned field1c;
+ unsigned __int64 m_name_m_stringAndFlag; int m_type; unsigned field1c;
 };
 class hclSimulateOperator:public hclOperator {public:unsigned m_simClothIndex;};
 class hclClothState {public:

@@ -283,12 +283,12 @@ public:
     uint64_t unk0C0, unk0C8, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8;
     uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
     uint64_t unk140, unk148, unk150, unk158, unk160;
-    unsigned int unk168;
+    unsigned int iOldActorValue;
     unsigned int flags;   // 0x16c
     bool IsUnused() const { return ((flags >> 1) & 1) != 0; }
     unsigned int GetIndex(CACHED_VALUE_KIND kind) const { return kind == CACHED_VALUE ? cachedIndex : cachedPermanentIndex; }
     uint64_t unk170;
-    unsigned int unk178;
+    unsigned int uiEnumCount;
     unsigned int cachedIndex;   // 0x17c
     unsigned int cachedPermanentIndex;   // 0x180
 };
@@ -301,7 +301,7 @@ public:
     uint64_t unk080, unk088, unk090, unk098, unk0A0, unk0A8, unk0B0, unk0B8;
     uint64_t unk0C0, unk0C8, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8;
     uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
-    uint64_t unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
+    uint64_t unk140, unk148, unk150, unk158, unk160, iOldActorValue, unk170, unk178;
     uint64_t unk180, unk188, unk190, unk198, unk1A0, unk1A8, unk1B0, unk1B8;
     uint64_t unk1C0, unk1C8, unk1D0, unk1D8, unk1E0, unk1E8, unk1F0, unk1F8;
     uint64_t unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238;
@@ -413,12 +413,12 @@ public:
     uint64_t unk0C0, unk0C8, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8;
     uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
     uint64_t unk140, unk148, unk150, unk158, unk160;
-    unsigned int unk168;
+    unsigned int iOldActorValue;
     unsigned int flags;   // 0x16c
     bool IsUnused() const { return ((flags >> 1) & 1) != 0; }
     unsigned int GetIndex(CACHED_VALUE_KIND kind) const { return kind == CACHED_VALUE ? cachedIndex : cachedPermanentIndex; }
     uint64_t unk170;
-    unsigned int unk178;
+    unsigned int uiEnumCount;
     unsigned int cachedIndex;   // 0x17c
     unsigned int cachedPermanentIndex;   // 0x180
 };
@@ -431,7 +431,7 @@ public:
     uint64_t unk080, unk088, unk090, unk098, unk0A0, unk0A8, unk0B0, unk0B8;
     uint64_t unk0C0, unk0C8, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8;
     uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
-    uint64_t unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
+    uint64_t unk140, unk148, unk150, unk158, unk160, iOldActorValue, unk170, unk178;
     uint64_t unk180, unk188, unk190, unk198, unk1A0, unk1A8, unk1B0, unk1B8;
     uint64_t unk1C0, unk1C8, unk1D0, unk1D8, unk1E0, unk1E8, unk1F0, unk1F8;
     uint64_t unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238;
@@ -1531,8 +1531,8 @@ struct ActorValueInfo
     uint8_t pad38[0x10];
     unsigned char m48; // +0x48
     uint8_t pad49[0x17];
-    Object4* m60; // +0x60
-    void* m68; // +0x68
+    Object4* pModifiedCallback__Impl; // +0x60
+    void* cFormEditorID_pString; // +0x68
     uint8_t pad70[0x80];
     unsigned char mf0; // +0xf0
     uint8_t padf1[0x6f];
@@ -1607,24 +1607,24 @@ ActorValueInfo::~ActorValueInfo()
         sub->m18->vf4(((void*)sub->m18 != (void*)sub));
         sub->m18 = 0;
     }
-    void* value9 = this->m68;
-    if (this->m68 != 0)
+    void* value9 = this->cFormEditorID_pString;
+    if (this->cFormEditorID_pString != 0)
     {
-        void* value7 = this->m68;
+        void* value7 = this->cFormEditorID_pString;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            void* value5 = this->m68;
+            void* value5 = this->cFormEditorID_pString;
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             value7 = value5;
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value7, 0);
-        this->m68 = 0;
+        this->cFormEditorID_pString = 0;
         value9 = value7;
     }
     Object5* value12 = (Object5*)&this->m48;
-    if (this->m60 != 0)
+    if (this->pModifiedCallback__Impl != 0)
     {
-        this->m60->vf4(((void*)this->m60 != (void*)&this->m48));
+        this->pModifiedCallback__Impl->vf4(((void*)this->pModifiedCallback__Impl != (void*)&this->m48));
         Object5* sub2 = (Object5*)&this->m48;
         sub2->m18 = 0;
         value12 = sub2;
@@ -1850,8 +1850,8 @@ struct TESFile
 {
     uint64_t unk000[86];
     uint16_t version;            // +0x2b0
-    uint16_t unk2b2;
-    uint32_t unk2b4;
+    uint16_t m_currentform_sVCVersion;
+    uint32_t m_currentchunkID;
     uint32_t chunkSize;          // +0x2b8
 };
 
@@ -1918,7 +1918,7 @@ public:
     uint64_t unk50[34];
     uint8_t  unk160[0x0c];       // +0x160
     uint32_t flags;              // +0x16c
-    uint32_t unk170;             // +0x170
+    uint32_t eAVType;             // +0x170
     uint32_t unk174[4];
     float    defaultValue;       // +0x184
 };
@@ -1959,7 +1959,7 @@ bool ActorValueInfo::Load(TESFile* file)
                 {
                     uint32_t value = 0;
                     TESFile_GetChunkData_uint(file, &value, 4);
-                    unk170 = value;
+                    eAVType = value;
                 }
                 break;
             case '0MAN':

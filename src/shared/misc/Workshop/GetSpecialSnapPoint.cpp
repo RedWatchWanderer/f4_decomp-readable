@@ -38,7 +38,7 @@ public:
 
     NiExtraData* GetExtraData(const BSFixedString& kKey) const;
 
-    uint8_t unknown008[0x20];
+    uint8_t GetFormComponentType[0x20];
 };
 
 // src: PDB 1.10.155 (base; the size, 0x120)
@@ -54,7 +54,7 @@ class NiExtraData
 public:
     virtual ~NiExtraData();
 
-    uint8_t unknown008[0x10];
+    uint8_t GetFormComponentType[0x10];
 };
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)
@@ -143,7 +143,7 @@ class TESObjectREFR
 {
 public:
     virtual ~TESObjectREFR();
-    virtual void unknown008();
+    virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent();

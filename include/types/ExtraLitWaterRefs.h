@@ -1,0 +1,19 @@
+// ExtraLitWaterRefs: class
+// src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
+#pragma once
+#include "f4_common.h"
+#include "BSExtraData.h"
+#include "BSSimpleList.h"
+#include "TESObjectREFR.h"
+
+class TESForm;
+
+class ExtraLitWaterRefs : public BSExtraData
+{
+public:
+    virtual ~ExtraLitWaterRefs();
+    void InitItem(TESForm *);
+    void ClearReferenceData();
+
+    BSSimpleList<TESObjectREFR *> RefList;   // 0x18
+};   // 0x28

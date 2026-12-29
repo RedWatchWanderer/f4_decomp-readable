@@ -79,10 +79,10 @@ class TESForm {
 public:
     virtual ~TESForm();
 
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint16_t unk18;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
     uint8_t formType;
     uint32_t unk1C;
 };
@@ -98,7 +98,7 @@ public:
 
 struct REFR_LOCK {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pKey;
     uint8_t flags;
 };
 
@@ -128,13 +128,13 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
@@ -1386,25 +1386,25 @@ public:
 
     uint64_t unk058;
     uint64_t unk060;
-    uint64_t unk068;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk0a0;
     uint64_t unk0a8;
     uint64_t unk0b0;
-    uint64_t unk0b8;
+    uint64_t pParentCell;
     uint64_t unk0c0;
     uint64_t unk0c8;
     uint64_t unk0d0;
     uint64_t unk0d8;
-    uint64_t unk0e0;
+    uint64_t data_pObjectReference;
     uint64_t unk0e8;
-    uint64_t unk0f0;
-    uint64_t unk0f8;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
     ExtraDataList* extraList;
 };
 

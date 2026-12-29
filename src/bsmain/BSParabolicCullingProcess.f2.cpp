@@ -27,7 +27,7 @@ public:
     bool TestBaseVisibility(const NiBound& bound);
 
     uint8_t unk000[0x1a8];
-    void* unk1A8;
+    void* spBackAccumulator_m_pObject;
     NiPlane plane;
     NiBound sphere;
 };
@@ -40,7 +40,7 @@ bool BSParabolicCullingProcess::TestBaseVisibility(const NiBound& bound) {
         if (planeDistance - bound.radius < 0.0f)
             return true;
         int side = planeDistance < 0.0f ? 2 : (planeDistance > 0.0f ? 1 : 0);
-        if (unk1A8 || side == 1)
+        if (spBackAccumulator_m_pObject || side == 1)
             return true;
     }
     return false;

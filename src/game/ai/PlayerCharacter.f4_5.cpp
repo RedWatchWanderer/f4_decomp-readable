@@ -247,69 +247,69 @@ class NiAVObject : public NiRefObject
 {
 public:
     virtual ~NiAVObject();
-    virtual void unknown010();
+    virtual void GetRTTI();
     virtual void unknown018();
     virtual void unknown020();
     virtual void unknown028Virtual();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0A0();
-    virtual void unknown0A8();
-    virtual void unknown0B0();
-    virtual void unknown0B8();
-    virtual void unknown0C0();
-    virtual void unknown0C8();
-    virtual void unknown0D0();
-    virtual void unknown0D8();
-    virtual void unknown0E0();
-    virtual void unknown0E8();
-    virtual void unknown0F0();
-    virtual void unknown0F8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1A0();
-    virtual void unknown1A8();
-    virtual void unknown1B0();
-    virtual void unknown1B8();
-    virtual void unknown1C0();
-    virtual void unknown1C8();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
     virtual void unknown1D0();
     virtual void unknown1D8();
     virtual void unknown1E0();
     virtual void unknown1E8(NiAVObject* object);
 
     uint8_t unknown010Bytes[0x18];
-    NiAVObject* unknown028;
+    NiAVObject* m_pkParent;
     uint8_t unknown030Bytes[0x38];
 };
 
@@ -438,7 +438,7 @@ public:
     unsigned int uiSize;
     unsigned int uiFree;
     unsigned int uiLastFree;
-    uint8_t unknown010[0x10];
+    uint8_t GetRTTI[0x10];
     typename Traits::EntryType* pTable;
 };
 
@@ -717,15 +717,15 @@ struct BSTOptional
 {
     ~BSTOptional()
     {
-        if (unknown010)
+        if (GetRTTI)
         {
             value.~T();
-            unknown010 = false;
+            GetRTTI = false;
         }
     }
 
     T value;
-    bool unknown010;
+    bool GetRTTI;
     uint8_t unknown011[0x3];
 };
 
@@ -766,7 +766,7 @@ public:
     virtual ~TESObjectREFR();
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle();
 
-    uint8_t unknown0B8[0x58];
+    uint8_t IsBhkRigidBody[0x58];
 };
 
 class AIProcess
@@ -810,12 +810,12 @@ public:
     virtual ~NiTMapBase()
     {
         RemoveAll();
-        NiFree(unknown010);
+        NiFree(GetRTTI);
     }
     void RemoveAll();
 
     uint8_t unknown008[0x8];
-    void* unknown010;
+    void* GetRTTI;
     uint8_t unknown018[0x8];
 };
 
@@ -1027,7 +1027,7 @@ PlayerCharacter::~PlayerCharacter()
 
     if (spAutoAimDebugSphere)
     {
-        spAutoAimDebugSphere->unknown028->unknown1E8(spAutoAimDebugSphere);
+        spAutoAimDebugSphere->m_pkParent->unknown1E8(spAutoAimDebugSphere);
         spAutoAimDebugSphere = nullptr;
     }
 

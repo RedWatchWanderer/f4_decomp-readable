@@ -219,10 +219,10 @@ struct NiLight {
 
 struct BSLight {
     virtual void VFunc00() = 0;
-    virtual void VFunc08() = 0;
-    virtual void VFunc10() = 0;
-    virtual void VFunc18() = 0;
-    virtual void VFunc20() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void SetLight() = 0;
+    virtual void GetIsShadowLight() = 0;
+    virtual void GetProjection() = 0;
     virtual void VFunc28() = 0;
     virtual bool IsDirectional() = 0;
 
@@ -241,7 +241,7 @@ struct CFilter {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void VFunc08();
-    virtual void VFunc10();
+    virtual void getClassType();
     virtual void DeleteThisReferencedObject();
 
     union {
@@ -656,10 +656,10 @@ namespace ns_DetectionManager_lambda_0ab4827b_operator_call {
 struct TESForm
 {
     uint64_t vtable;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint16_t unk18;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
     uint8_t formType;
 };
 

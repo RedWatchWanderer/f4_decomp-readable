@@ -485,73 +485,73 @@ class TESForm
 {
 public:
     virtual ~TESForm();
-    virtual void vf001();
-    virtual void vf002();
-    virtual void vf003();
-    virtual void vf004();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf005();
     virtual void vf006();
-    virtual void vf007();
-    virtual void vf008();
-    virtual void vf009();
-    virtual void vf00a();
-    virtual void vf00b();
-    virtual void vf00c();
-    virtual void vf00d();
-    virtual void vf00e();
-    virtual void vf00f();
-    virtual void vf010();
-    virtual void vf011();
-    virtual void vf012();
-    virtual void vf013();
-    virtual void vf014();
-    virtual void vf015();
-    virtual void vf016();
-    virtual void vf017();
-    virtual void vf018();
-    virtual void vf019();
-    virtual void vf01a();
-    virtual void vf01b();
-    virtual void vf01c();
-    virtual void vf01d();
-    virtual void vf01e();
-    virtual void vf01f();
-    virtual void vf020();
-    virtual void vf021();
-    virtual void vf022();
-    virtual void vf023();
-    virtual void vf024();
-    virtual void vf025();
-    virtual void vf026();
-    virtual void vf027();
-    virtual void vf028();
-    virtual void vf029();
-    virtual void vf02a();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
     virtual void LoadBoundData(TESFile* file);
-    virtual void vf02c();
+    virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform(TESFile* file);
-    virtual void vf02e();
-    virtual void vf02f();
-    virtual void vf030();
-    virtual void vf031();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void vf032();
     virtual void vf033();
-    virtual void vf034();
-    virtual void vf035();
-    virtual void vf036();
-    virtual void vf037();
-    virtual void vf038();
-    virtual void vf039();
-    virtual void vf03a();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
     virtual bool SetFormEditorID(const char* editorID);
-    virtual void vf03c();
-    virtual void vf03d();
-    virtual void vf03e();
-    virtual void vf03f();
-    virtual void vf040();
-    virtual void vf041();
-    virtual void vf042();
-    virtual void vf043();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
     virtual BGSObjectTemplate* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
@@ -2041,31 +2041,31 @@ public:
 struct TESBoundObject
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
 };
 
 struct TESFullName
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t strFullName_StringData_pData;
 };
 
 struct BGSKeywordForm
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pKeywordsA;
     uint64_t unk18;
 };
 
@@ -2144,19 +2144,19 @@ class EffectSetting
 {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pMenuDispObject;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t pKeywordsA;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pFilterValidationFunction;
+    uint64_t pFilterValidationItem;
     EffectSettingFlags flags;  // 0x70
 };
 
@@ -2182,7 +2182,7 @@ class TESForm
 public:
     virtual void Unk00() {}
 
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -3180,7 +3180,7 @@ struct QueuedMagicItem
 struct EffectSetting
 {
     uint8_t pad0[0xe0];
-    Object3* me0; // +0xe0
+    Object3* data_pProjectileBase; // +0xe0
 };
 
 struct Object3
@@ -3218,9 +3218,9 @@ void* QueuedMagicItem_ctor(QueuedMagicItem* apThis, void* apMagicItem, EffectSet
     apThis->md8 = 0;
     apThis->m60 = QueuedMagicItem_vftable_BSResource;
     void* value3;
-    if (apAVEffect != 0 && apAVEffect->me0 != 0)
+    if (apAVEffect != 0 && apAVEffect->data_pProjectileBase != 0)
     {
-        value3 = &apAVEffect->me0->m78;
+        value3 = &apAVEffect->data_pProjectileBase->m78;
     }
     else
     {
@@ -3750,16 +3750,16 @@ void QueuedFile_dtor(void* object) throw();
 struct QueuedFile {
     ~QueuedFile() throw() { QueuedFile_dtor(this); }
     void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t spParent_m_pObject;
+    uint64_t pChildren;
     uint64_t unk58;
 };
 
@@ -4490,14 +4490,14 @@ public:
     virtual bool MatchCondition(__int64 value);
 
 private:
-    __int64 unk08;
+    __int64 result;
     __int64 unk10;
-    __int64 unk18;
+    __int64 pLookFor;
 };
 
 bool FindEqualsFunctor::MatchCondition(__int64 value)
 {
-    return value == unk18;
+    return value == pLookFor;
 }
 }   // namespace ns_FindEqualsFunctor_MatchCondition
 

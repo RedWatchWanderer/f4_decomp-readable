@@ -173,23 +173,23 @@ class BGSAIWorldLocationPointRadius
 public:
     virtual float GetOrientation(void);
 
-    int unk08;
-    int unk0c;
-    int unk10;
+    int Point_x;
+    int Point_y;
+    int Point_z;
     int unk14;
     int unk18;
     int unk1c;
     int unk20;
     int unk24;
-    int unk28;
-    float unk2c;
+    int fRadius;
+    float fOrientation;
 };
 
-static_assert(offsetof(BGSAIWorldLocationPointRadius, unk2c) == 0x2c, "");
+static_assert(offsetof(BGSAIWorldLocationPointRadius, fOrientation) == 0x2c, "");
 
 float BGSAIWorldLocationPointRadius::GetOrientation(void)
 {
-    return unk2c;
+    return fOrientation;
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_GetOrientation
 
@@ -498,16 +498,16 @@ class BGSAIWorldLocationPointRadius
 public:
     virtual ~BGSAIWorldLocationPointRadius();
 
-    float     unk08;    // 08
-    float     unk0c;    // 0c
-    float     unk10;    // 10
+    float     Point_x;    // 08
+    float     Point_y;    // 0c
+    float     Point_z;    // 10
     uint32_t  unk14;    // 14
-    void*     unk18;    // 18
-    void*     unk20;    // 20
-    float     unk28;    // 28
-    float     unk2c;    // 2c
-    uint8_t   unk30;    // 30
-    uint8_t   unk31;    // 31
+    void*     pParentCell;    // 18
+    void*     pWorldSpace;    // 20
+    float     fRadius;    // 28
+    float     fOrientation;    // 2c
+    uint8_t   bShouldOrient;    // 30
+    uint8_t   bPreferSoftPathing;    // 31
 };
 
 void BGSSaveGameBuffer_SaveFormID_TESForm(void* writer, const void* value, bool flag);
@@ -548,18 +548,18 @@ inline void WriterVector(Writer* writer, float x, float y, float z)
 
 void BGSAIWorldLocationPointRadius_SaveGame(BGSAIWorldLocationPointRadius* location, Writer* writer)
 {
-    float x = location->unk08;
-    float y = location->unk0c;
-    float z = location->unk10;
+    float x = location->Point_x;
+    float y = location->Point_y;
+    float z = location->Point_z;
     WriterVector(writer, x, y, z);
 
-    BGSSaveGameBuffer_SaveFormID_TESForm(writer, location->unk18, false);
-    BGSSaveGameBuffer_SaveFormID_TESForm(writer, location->unk20, false);
+    BGSSaveGameBuffer_SaveFormID_TESForm(writer, location->pParentCell, false);
+    BGSSaveGameBuffer_SaveFormID_TESForm(writer, location->pWorldSpace, false);
 
-    WriterFloat(writer, location->unk28);
-    WriterFloat(writer, location->unk2c);
-    WriterByte(writer, location->unk30);
-    WriterByte(writer, location->unk31);
+    WriterFloat(writer, location->fRadius);
+    WriterFloat(writer, location->fOrientation);
+    WriterByte(writer, location->bShouldOrient);
+    WriterByte(writer, location->bPreferSoftPathing);
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_SaveGame
 

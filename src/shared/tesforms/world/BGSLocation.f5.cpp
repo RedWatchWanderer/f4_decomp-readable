@@ -76,29 +76,29 @@ public:
 
     virtual void Vfunc00();
 
-    virtual void Vfunc01();
+    virtual void GetFormComponentType();
 
-    virtual void Vfunc02();
+    virtual void InitializeDataComponent();
 
-    virtual void Vfunc03();
+    virtual void ClearDataComponent();
 
-    virtual void Vfunc04();
+    virtual void InitComponent();
 
     virtual void Vfunc05();
 
     virtual void Vfunc06();
 
-    virtual void Vfunc07();
+    virtual void InitializeData();
 
-    virtual void Vfunc08();
+    virtual void ClearData();
 
-    virtual void Vfunc09();
+    virtual void Load();
 
-    virtual void Vfunc0A();
+    virtual void LoadPartial();
 
-    virtual void Vfunc0B();
+    virtual void LoadEdit();
 
-    virtual void Vfunc0C();
+    virtual void CreateDuplicateForm();
 
     // src: PC_PDB_2019 (TESForm::AddChange)
 

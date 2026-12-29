@@ -305,9 +305,9 @@ class hkDisplayGeometryBuilder {
 public:
     virtual ~hkDisplayGeometryBuilder() {}
     virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
+    virtual void buildDisplayGeometries() = 0;
     virtual hkBool buildPartialDisplayGeometries(const void* source, int& numGeoms, void* continueData, hkArray<hkDisplayGeometry*>& geoms) const = 0; // +0x28
     virtual void* getInitialContinueData(const void* source) const = 0; // +0x30
 };

@@ -16253,6 +16253,7 @@ void Actor::RemoveAllObjectsWorn()
 
 // @f4 0x140d8e7d0
 namespace ns_Actor_PostRemoveWornObject {
+class BGSObjectInstance;
 class Actor;
 class BGSEquipSlot;
 class LOADED_REF_DATA;

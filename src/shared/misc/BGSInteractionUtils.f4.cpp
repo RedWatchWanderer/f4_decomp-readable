@@ -1071,9 +1071,9 @@ public:
     // src: PC_PDB_2019
     BGSBehaviorRootData(const BSFixedString&, const BSFixedString&, const SubgraphIdentifier&, bool);
 
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t IdleManagerRootToUse_pData;
+    uint64_t BehaviorRootFilename_pData;
+    uint64_t Identifier_ulIdentifier;
     uint64_t unk18;
 };
 

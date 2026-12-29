@@ -792,7 +792,7 @@ namespace ns_hkArray_clearAndDeallocate_hknpCompressedMeshShapeTreeDataRun_hkCon
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -876,9 +876,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -2953,8 +2953,8 @@ public:
 struct hknpShapeKeyMask : public hkBaseObject
 {
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void setShapeKeyEnabled();
+    virtual void commitChanges();
     virtual bool isShapeKeyEnabled(uint32_t key) const;     // slot 4
 };
 
@@ -4595,16 +4595,16 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_userData;
+    uint64_t m_properties;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_edgeWeldingMap_m_primaryKeyToIndex_m_data;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_edgeWeldingMap_m_valueAndSecondaryKeys_m_data;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t m_data;
     hkBitField m_quadIsFlat;   // 68
 };
 namespace hknpCompressedMeshShapeInternals {

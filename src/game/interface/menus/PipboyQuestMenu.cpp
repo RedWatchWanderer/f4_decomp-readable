@@ -71,7 +71,7 @@ struct Object5;
 struct PipboyQuestMenu
 {
     uint8_t pad0[0x8];
-    Object2* m8;
+    Object2* rDataObj;
 };
 
 struct Object2
@@ -127,7 +127,7 @@ void PipboyQuestMenu_UpdateData(PipboyQuestMenu* apThis)
     StackObj40 tmp;
     void* tmp2;
     StackObj30 tmp3;
-    Object2* value = apThis->m8;
+    Object2* value = apThis->rDataObj;
     tmp.m0 = 0;
     tmp.m8 = 0;
     Scaleform_GFx_Value_ObjectInterface_GetMember(value->m0, value->m10, &str_QuestsList, &tmp, (unsigned char)((value->m8 & 0x8f) == 0xau));

@@ -46,9 +46,9 @@ namespace ns_hkaSplineCompressedAnimation_AnimationCompressionParams_ctor {
 
 struct hkBool
 {
-    hkBool() : unk00(0) {}
+    hkBool() : m_bool(0) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_bool;   // 00
     uint8_t pad01[0x1];
 };
 
@@ -171,8 +171,8 @@ struct hkaAnimation {
     uint64_t f08;
     uint64_t f10;
     uint64_t f18;
-    uint64_t f20;
-    uint64_t f28;
+    uint64_t m_extractedMotion_m_pntr;
+    uint64_t m_annotationTracks_m_data;
     uint64_t f30;
     uint64_t f38;
     uint64_t f40;

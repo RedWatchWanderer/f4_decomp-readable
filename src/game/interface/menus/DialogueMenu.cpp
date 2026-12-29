@@ -816,12 +816,12 @@ public:
 // A menu.  src: PC_PDB_2019 (class name and virtual order); layout src: reasoned (the menu's movie object at +20)
 class IMenu : public SWFToCodeFunctionHandler {
 public:
-    virtual void Unknown18();
+    virtual void ProcessMessage();
     virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
-    virtual void Unknown38();
-    virtual void Unknown40();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
+    virtual void PassesRenderConditionText();
+    virtual void SetIsTopButtonBar();
     // src: PC_PDB_2019 (bound name)
     virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);
     uint8_t pad08[0x18];

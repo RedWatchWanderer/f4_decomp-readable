@@ -1458,7 +1458,7 @@ public:
 class MovementControllerNPC {
 public:
     virtual ~MovementControllerNPC();
-    virtual void unk08() = 0;
+    virtual void RegisterInterface() = 0;
     virtual void unk10() = 0;
     virtual SolutionProvider* FindInterface(const uint8_t&) = 0;
     volatile long refCount;

@@ -487,9 +487,9 @@ class NiBinaryStream
 public:
     virtual ~NiBinaryStream();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     // Reads size bytes into buffer and returns the count read.  src: reasoned name
     virtual uint64_t ReadBytes(void* buffer, uint32_t size);
     // Writes size bytes from buffer and returns the count written.  src: reasoned name
@@ -516,10 +516,10 @@ public:
     virtual void Unk04();
     virtual void Unk05();
     virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
+    virtual void RegisterFixedString();
+    virtual void RegisterSaveObject();
+    virtual void ChangeObject();
+    virtual void GetLinkIDFromObject();
     // Writes the link id of a saved object.  src: reasoned name
     virtual void SaveLinkID(NiObject* object);
 
@@ -544,8 +544,8 @@ public:
     uint64_t unk280; uint64_t unk288; uint64_t unk290; uint64_t unk298; uint64_t unk2A0; uint64_t unk2A8;
     uint64_t unk2B0; uint64_t unk2B8; uint64_t unk2C0; uint64_t unk2C8; uint64_t unk2D0; uint64_t unk2D8;
     uint64_t unk2E0; uint64_t unk2E8; uint64_t unk2F0; uint64_t unk2F8; uint64_t unk300; uint64_t unk308;
-    uint64_t unk310; uint64_t unk318; uint64_t unk320; uint64_t unk328; uint64_t unk330; uint64_t unk338;
-    uint64_t unk340; uint64_t unk348; uint64_t unk350; uint64_t unk358; uint64_t unk360; uint64_t unk368;
+    uint64_t m_pkSearchPath; uint64_t unk318; uint64_t unk320; uint64_t unk328; uint64_t unk330; uint64_t unk338;
+    uint64_t m_kObjectSizes_m_pBase; uint64_t unk348; uint64_t unk350; uint64_t unk358; uint64_t unk360; uint64_t unk368;
     uint64_t unk370; uint64_t unk378; uint64_t unk380; uint64_t unk388; uint64_t unk390;
     NiBinaryStream* istr;
     NiBinaryStream* ostr;
@@ -575,15 +575,15 @@ class BSShaderMaterial
 {
 public:
     virtual ~BSShaderMaterial();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void Create();
+    virtual void CopyMembers();
+    virtual void ComputeCRC32();
+    virtual void GetDefault();
     // src: modding community
     virtual uint32_t GetFeature() const;
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void GetType();
+    virtual void ReceiveValuesFromRootMaterial();
+    virtual void DoIsCopy();
     virtual void Unk09();
     virtual void Unk0A();
     virtual void Unk0B();
@@ -606,7 +606,7 @@ public:
     virtual void SaveBinary(NiStream& stream);
 
     uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030;
-    uint64_t unk038; uint64_t unk040; uint64_t unk048; uint64_t unk050;
+    uint64_t kRenderPassList_pPassList; uint64_t unk040; uint64_t unk048; uint64_t unk050;
     BSShaderMaterial* material;
 };
 

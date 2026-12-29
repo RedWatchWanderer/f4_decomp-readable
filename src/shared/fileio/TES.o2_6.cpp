@@ -1157,15 +1157,15 @@ public:
     void AttachLights(bool abAttach);
 
     uint64_t unk000;   // +0x00
-    uint64_t unk008;   // +0x08
+    uint64_t SourceFiles_pArray;   // +0x08
     uint64_t unk010;   // +0x10
     uint64_t unk018;   // +0x18
     uint64_t unk020;   // +0x20
-    uint64_t unk028;   // +0x28
+    uint64_t strFullName_StringData_pData;   // +0x28
     uint64_t unk030;   // +0x30
     uint64_t unk038;   // +0x38
     uint32_t unk040;   // +0x40
-    uint8_t  unk044;   // +0x44
+    uint8_t  cCellState;   // +0x44
 };
 
 class TESWorldSpace
@@ -1232,7 +1232,7 @@ void TES::UpdateGridLights()
         for (unsigned int y = 0; y < uGridsToLoad.uValue.u; ++y)
         {
             TESObjectCELL* pCell = pGridCellA->Get(x, y)->pCell;
-            if (pCell && pCell->unk044 == 8)
+            if (pCell && pCell->cCellState == 8)
                 pCell->AttachLights(true);
         }
     }
@@ -1240,7 +1240,7 @@ void TES::UpdateGridLights()
     if (pWorldSpace)
     {
         TESObjectCELL* pSkyCell = pWorldSpace->GetSkyCell();
-        if (pSkyCell && pSkyCell->unk044 == 8)
+        if (pSkyCell && pSkyCell->cCellState == 8)
             pSkyCell->AttachLights(true);
     }
 }

@@ -103,7 +103,7 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    uint64_t unk008;
+    uint64_t SourceFiles_pArray;
     uint64_t unk010;
     uint64_t unk018;
 };
@@ -358,7 +358,7 @@ public:
 class CombatController
 {
 public:
-    uint64_t unk000[12];                             // +0x000
+    uint64_t spAimController_m_pObject[12];                             // +0x000
     CombatBehaviorController* pBehaviorController;   // +0x060
     ActorHandle hAttacker;                           // +0x068
     ActorHandle hTarget;                             // +0x06c
@@ -438,8 +438,8 @@ class CombatBehaviorEventSink
 class CombatBehaviorContextCloseMovement
 {
 public:
-    uint64_t unk000;
-    uint64_t unk008;
+    uint64_t spAimController_m_pObject;
+    uint64_t spTargetLocation_m_pObject;
 };
 
 // src: PC_PDB_2019 CombatBehaviorContextChargingMovement

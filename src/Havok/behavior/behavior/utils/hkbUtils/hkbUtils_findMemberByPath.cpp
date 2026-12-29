@@ -15,8 +15,8 @@ public:
     virtual void slot1();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual void slot4();
-    virtual void slot5();
+    virtual void registerVtable();
+    virtual void getClassFromVtable();
     virtual const hkClass* getClassFromVirtualInstance(const void* object) const;
 };
 
@@ -27,8 +27,8 @@ public:
     virtual void slot1();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual void slot4();
-    virtual void slot5();
+    virtual void getTypeInfoRegistry();
+    virtual void getClassNameRegistry();
     virtual hkVtableClassRegistry* getVtableClassRegistry();
 };
 

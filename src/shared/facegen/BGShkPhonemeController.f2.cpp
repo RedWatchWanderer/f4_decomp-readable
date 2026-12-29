@@ -12,7 +12,7 @@ class BShkFloatController
 {
 public:
     virtual ~BShkFloatController();
-    virtual void vf08();
+    virtual void Init();
 
     float GetRawValue(const hkbGeneratorOutput& arOutput) const;
 

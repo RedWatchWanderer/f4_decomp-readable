@@ -339,7 +339,7 @@ public:
 
     char unk20[0x58 - 0x20];
     uint32_t menuFlags;               // 58
-    uint32_t unk5c;                   // 5c
+    uint32_t AdvanceWithoutRenderCount_Value;                   // 5c
 };
 
 // src: RTTI (LockpickingMenu)

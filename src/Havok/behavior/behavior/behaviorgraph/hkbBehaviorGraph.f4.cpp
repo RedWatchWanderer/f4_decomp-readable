@@ -994,8 +994,8 @@ extern const hkClass hkbSequenceClass;
 class hkVtableClassRegistry : public hkReferencedObject
 {
 public:
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
+    virtual void registerVtable() = 0;
+    virtual void getClassFromVtable() = 0;
     virtual const hkClass* getClassFromVirtualInstance(const void* obj) const = 0;
 };
 
@@ -1004,7 +1004,7 @@ class hkBuiltinTypeRegistry : public hkReferencedObject
 {
 public:
     virtual hkTypeInfoRegistry* getTypeInfoRegistry() = 0;
-    virtual void unknown028() = 0;
+    virtual void getClassNameRegistry() = 0;
     virtual hkVtableClassRegistry* getVtableClassRegistry() = 0;
 };
 
@@ -1033,13 +1033,13 @@ class hkbNode : public hkReferencedObject
 {
 public:
     uint64_t unk0x10;
-    uint64_t unk18;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_userData;
     hkStringPtr m_name;
     uint64_t unk0x40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
 };
 
 class hkbGenerator : public hkbNode
@@ -1050,7 +1050,7 @@ public:
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_syncInfo;
     char m_pad[4];
 };
 
@@ -1060,9 +1060,9 @@ public:
     hkaDefaultAnimationControl(const hkaAnimationBinding* binding, hkBool startEasedIn, int maxCycles);
 
     uint64_t unk0x10;
-    uint64_t unk18;
+    uint64_t m_transformTrackWeights_m_data;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_floatTrackWeights_m_data;
     uint64_t unk30;
     const hkaAnimationBinding* m_binding;
     uint64_t unk0x40;
@@ -1078,9 +1078,9 @@ public:
     uint64_t unk90;
     uint64_t unk98;
     uint64_t unka0;
-    uint64_t unka8;
+    uint64_t m_defaultListeners_m_data;
     uint64_t unkb0;
-    uint64_t unkb8;
+    uint64_t m_mapper;
 };
 
 class hkbClipGenerator : public hkbGenerator
@@ -1089,13 +1089,13 @@ public:
     void setAnimationControl(hkaDefaultAnimationControl* control);
 
     uint64_t unk0x88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t m_animationName_m_stringAndFlag;
+    uint64_t m_triggers_m_pntr;
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
     uint64_t unkb8;
-    uint64_t unkc0;
+    uint64_t m_animDatas_m_data;
     uint64_t unkc8;
     hkRefPtr<hkaDefaultAnimationControl> m_animationControl;
 };
@@ -1105,7 +1105,7 @@ class hkbBehaviorReferenceGenerator : public hkbGenerator
 public:
     void setBehavior(hkbBehaviorGraph* behavior);
 
-    uint64_t unk88;
+    uint64_t m_behaviorName_m_stringAndFlag;
     hkRefPtr<hkbBehaviorGraph> m_behavior;
 };
 
@@ -1119,7 +1119,7 @@ public:
     uint64_t unk0x88;
     uint64_t unk90;
     uint64_t unk98;
-    uint64_t unka0;
+    uint64_t m_stringData_m_pntr;
     hkRefPtr<hkbSymbolIdMap> m_variableIdMap;
     hkRefPtr<hkbSymbolIdMap> m_eventIdMap;
 };
@@ -1645,7 +1645,7 @@ class hkbNodeInternalStateInfo;
 class hkbContext {
 public:
     hkbCharacter* m_character;  // src: Havok
-    uint64_t unk08;
+    uint64_t m_rootBehavior;
     mutable hkbBehaviorGraph* m_behavior;  // src: Havok
 };
 
@@ -1654,17 +1654,17 @@ class hkbNode {
 public:
     virtual ~hkbNode();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
+    virtual void activate();
+    virtual void update();
+    virtual void handleEvent();
+    virtual void deactivate();
+    virtual void getMaxNumChildren();
+    virtual void getChildren();
     // src: PC_PDB_2019 0x1418bb680
     virtual bool isValid(const hkbCharacter* character, hkStringPtr& errorString) const;
 };
@@ -1692,60 +1692,60 @@ private:
 
 public:
     uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t m_nodeInfo;
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
     uint64_t unk070;
-    uint64_t unk078;
+    uint64_t m_syncInfo;
     uint64_t unk080;
     uint64_t unk088;
-    uint64_t unk090;
+    uint64_t m_uniqueIdPool_m_data;
     uint64_t unk098;
-    uint64_t unk0a0;
-    uint64_t unk0a8;
+    uint64_t m_idToStateMachineTemplateMap;
+    uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unk0b0;
-    uint64_t unk0b8;
-    uint64_t unk0c0;
-    uint64_t unk0c8;
-    uint64_t unk0d0;
-    uint64_t unk0d8;
-    uint64_t unk0e0;
-    uint64_t unk0e8;
-    uint64_t unk0f0;
-    uint64_t unk0f8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
+    uint64_t m_pseudoRandomGenerator;
+    uint64_t m_rootGenerator_m_pntr;
+    uint64_t m_data_m_pntr;
+    uint64_t m_template_m_pntr;
+    uint64_t m_rootGeneratorClone;
+    uint64_t m_activeNodes;
+    uint64_t m_globalTransitionData_m_pntr;
+    uint64_t m_eventIdMap_m_pntr;
+    uint64_t m_attributeIdMap_m_pntr;
+    uint64_t m_variableIdMap_m_pntr;
+    uint64_t m_characterPropertyIdMap_m_pntr;
+    uint64_t m_variableValueSet;
+    uint64_t m_nodeTemplateToCloneMap;
+    uint64_t m_stateListenerTemplateToCloneMap;
+    uint64_t m_recentlyCreatedClones_m_data;
     uint64_t unk130;
-    uint64_t unk138;
+    uint64_t m_nodePartitionInfo;
     uint64_t unk140;
-    uint64_t unk148;
+    uint64_t m_intermediateOutputSizes_m_data;
     uint64_t unk150;
-    uint64_t unk158;
+    uint64_t m_jobs_m_data;
     uint64_t unk160;
-    uint64_t unk168;
+    uint64_t m_allPartitionMemory_m_data;
     uint64_t unk170;
-    uint64_t unk178;
+    uint64_t m_internalToRootVariableIdMap_m_data;
     uint64_t unk180;
-    uint64_t unk188;
+    uint64_t m_internalToCharacterCharacterPropertyIdMap_m_data;
     uint64_t unk190;
-    uint64_t unk198;
+    uint64_t m_internalToRootAttributeIdMap_m_data;
     uint64_t unk1a0;
     uint32_t unk1a8;
     bool m_isActive;  // src: reasoned name
-    uint8_t unk1ad;
+    uint8_t m_updateActiveNodesForEnable_m_bool;
     bool m_isLinked;  // src: reasoned name
 };
 
@@ -3027,14 +3027,14 @@ struct ErrorString {
 
 class hkbNode {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12();
+    virtual void v00(); virtual void v01(); virtual void getClassType(); virtual void deleteThisReferencedObject();
+    virtual void collectBindables(); virtual void copyVariablesToMembers(); virtual void copyVariableToEnable(); virtual void activate();
+    virtual void update(); virtual void handleEvent(); virtual void deactivate(); virtual void getMaxNumChildren();
+    virtual void getChildren();
     virtual bool isValid(const hkbCharacter *character, ErrorString &errorString) const;
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
-    virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void precompute(); virtual void cloneNode(); virtual void createInternalState(); virtual void getInternalState();
+    virtual void getInternalStateUser(); virtual void setInternalState(); virtual void setInternalStateUser(); virtual void getActiveEvents();
+    virtual void getActiveVariablesSpecial(); virtual void v23(); virtual void v24();
     virtual void updateSync(const hkbContext &context);
     char m_pad[0x78 - 8];
     hkbGeneratorSyncInfo *m_syncInfo;
@@ -3308,23 +3308,23 @@ class hkbNode {
 public:
   virtual void v0();
   virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
+  virtual void getClassType();
+  virtual void deleteThisReferencedObject();
+  virtual void collectBindables();
   virtual hkBool32 copyVariablesToMembers(hkbSyncVariableSetup &sync, hkbBehaviorGraph &root, bool reverse);
-  virtual void v6();
+  virtual void copyVariableToEnable();
   virtual void activate(const hkbContext &context);
-  virtual void v8();
-  virtual void v9();
+  virtual void update();
+  virtual void handleEvent();
   virtual void deactivate(const hkbContext &context);
-  virtual void v11();
-  virtual void v12();
+  virtual void getMaxNumChildren();
+  virtual void getChildren();
   virtual bool isValid(const hkbCharacter *character, StrBuf &errorString) const;
-  virtual void v14();
-  virtual void v15();
-  virtual void v16();
-  virtual void v17();
-  virtual void v18();
+  virtual void precompute();
+  virtual void cloneNode();
+  virtual void createInternalState();
+  virtual void getInternalState();
+  virtual void getInternalStateUser();
   virtual void setInternalState(const hkReferencedObject &internalState);
   virtual void setInternalStateUser(const hkbContext &context, const hkReferencedObject &internalState, void *map);
   char m_pad[0x40 - 8];
@@ -3996,9 +3996,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

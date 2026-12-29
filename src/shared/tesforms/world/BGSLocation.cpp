@@ -1265,9 +1265,9 @@ struct TESObjectREFR
 {
     VTable13* vtable;
     uint8_t pad8[0xc];
-    int m14;
+    int iFormID;
     uint8_t pad18[0xe8];
-    void* m100;
+    void* spExtraList_pPtr;
 };
 
 struct BGSLocation
@@ -5821,7 +5821,7 @@ enum ENUM_FORM_ID : int32_t {};
 struct TESQuest
 {
     uint8_t unk00[0xd8];
-    void* field_d8;
+    void* pNonDormantLocation;
 };
 
 struct Lambda
@@ -5851,7 +5851,7 @@ void TESDataHandler_ForEachFormOfType_lambda_9923557d(TESDataHandler* handler, E
     TESQuest** end = array.base.size == 0 ? nullptr : static_cast<TESQuest**>(array.allocator.data) + array.base.size;
     for (; current != end; ++current) {
         TESQuest* form = *current;
-        if (form && form->field_d8 == arFunc.value)
+        if (form && form->pNonDormantLocation == arFunc.value)
             TESQuest_SetWantDormant(form, true);
     }
 }

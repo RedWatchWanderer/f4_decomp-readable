@@ -977,7 +977,7 @@ public:
     unsigned char eMultType;
     unsigned char cMeshLODFadingLevel;
     unsigned char ucCurrentMeshLODLevel;
-    unsigned char unknown11f;
+    unsigned char ucPreviousMeshLODLevel;
 };
 
 // src: PDB 1.10.155 (base, the destructor, virtual slots 40 to 49, members at their offsets, DontDoUpdate and its

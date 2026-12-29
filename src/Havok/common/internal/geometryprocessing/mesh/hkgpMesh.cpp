@@ -3084,22 +3084,22 @@ public:
     void removePartTriangles(int id);
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_vertices_m_allocator_m_firstPool;
+    uint64_t m_vertices_m_used;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_triangles_m_allocator_m_firstPool;
     hkgpMeshBase::Triangle* m_triangles;   // 30 (list head)
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_iconvexoverlap;
+    uint64_t m_trianglesTree;
+    uint64_t m_randSamples_m_data;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t m_planes_m_data;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t m_planeRoots_m_data;
     uint64_t unk78;
-    uint64_t unk80;
-    uint8_t unk88;
+    uint64_t m_convexHull;
+    uint8_t m_hasErrors;
     bool m_hasPartIds;                     // 89
 };
 
@@ -3137,7 +3137,7 @@ public:
     uint8_t unknown000[0x30];
     hkgpMeshBase::Triangle* planeTriangles;
     uint8_t unknown038[0x51];
-    uint8_t unknown089;
+    uint8_t m_hasPerVertexNormals;
 };
 
 void hkgpMesh_removePlaneTriangles(hkgpMesh* object, int32_t plane)
@@ -3152,11 +3152,11 @@ void hkgpMesh_removePlaneTriangles(hkgpMesh* object, int32_t plane)
                 object->removeTriangle(triangle);
             triangle = next;
         }
-        object->unknown089 = (uint8_t)triangle;
+        object->m_hasPerVertexNormals = (uint8_t)triangle;
     }
     else
     {
-        object->unknown089 = 0;
+        object->m_hasPerVertexNormals = 0;
     }
 }
 }   // namespace ns_hkgpMesh_removePlaneTriangles
@@ -8935,7 +8935,7 @@ namespace ns_hkArray_hkgpMesh_SingleEdge_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -9383,7 +9383,7 @@ namespace ns_hkInplaceArray_unsigned_int64_2_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -9730,7 +9730,7 @@ namespace ns_hkgpMeshInternals_SimpleCollector_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -10831,9 +10831,9 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_mem
 class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void*, int) throw();
 };
 
@@ -14961,9 +14961,9 @@ namespace ns_hkGeometryProcessing_HashTable_clear_hkgpMesh {
 class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void*, int) throw();
 };
 
@@ -15020,9 +15020,9 @@ class hkMemoryAllocator
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* data, int bytes);   // 0x20
 };
 
@@ -15423,9 +15423,9 @@ class hkMemoryAllocator
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* data, int bytes);   // 0x20
 };
 

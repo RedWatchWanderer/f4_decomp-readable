@@ -107,17 +107,17 @@ public:
 // src: RTTI
 class NiPSysUpdateCtlr : public NiTimeController {
 public:
-    NiPSysUpdateCtlr() : field01c(0), field020(0.0f) {}
+    NiPSysUpdateCtlr() : m_fLoKeyTime(0), m_fHiKeyTime(0.0f) {}
     static NiObject* CreateObject();
 
-    uint32_t unk018;  // src: reasoned (not set by the constructor)
-    uint32_t field01c;  // src: reasoned (+0x1c)
-    float field020;  // src: reasoned (+0x20)
-    uint32_t unk024;  // src: reasoned (not set by the constructor)
+    uint32_t m_fPhase;  // src: reasoned (not set by the constructor)
+    uint32_t m_fLoKeyTime;  // src: reasoned (+0x1c)
+    float m_fHiKeyTime;  // src: reasoned (+0x20)
+    uint32_t m_fStartTime;  // src: reasoned (not set by the constructor)
     uint64_t unk028;  // src: reasoned (not set by the constructor)
     uint64_t unk030;  // src: reasoned (not set by the constructor)
-    uint64_t unk038;  // src: reasoned (not set by the constructor)
-    uint64_t unk040;  // src: reasoned (not set by the constructor)
+    uint64_t m_pkTarget;  // src: reasoned (not set by the constructor)
+    uint64_t m_spNext_m_pObject;  // src: reasoned (not set by the constructor)
 };
 
 // Makes an empty object for the stream loader.  src: PC_PDB_2019 0x141c67670

@@ -34,10 +34,10 @@ public:
     TESFollowPackageData(float v)
     {
         value = v;
-        field08 = 0;
+        pStartLocation = 0;
     }
     virtual void Reset() {}
-    uint64_t field08;
+    uint64_t pStartLocation;
     float value;
 };
 

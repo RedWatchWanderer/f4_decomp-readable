@@ -50,15 +50,15 @@ protected:
 // src: RTTI
 class NiTriStripsData : public NiTriBasedGeomData {
 public:
-    NiTriStripsData() : field080(0), field088(0), field090(0) {}
+    NiTriStripsData() : m_usStrips(0), m_pusStripLengths(0), m_pusStripLists(0) {}
     static NiObject* CreateObject();
 
-    uint16_t field080;  // src: reasoned (+0x80)
+    uint16_t m_usStrips;  // src: reasoned (+0x80)
     uint8_t unk082;  // src: reasoned (not set by the constructor)
     uint8_t unk083;  // src: reasoned (not set by the constructor)
     uint32_t unk084;  // src: reasoned (not set by the constructor)
-    void* field088;  // src: reasoned (+0x88)
-    void* field090;  // src: reasoned (+0x90)
+    void* m_pusStripLengths;  // src: reasoned (+0x88)
+    void* m_pusStripLists;  // src: reasoned (+0x90)
     uint64_t unk098;  // src: reasoned (not set by the constructor)
 };
 

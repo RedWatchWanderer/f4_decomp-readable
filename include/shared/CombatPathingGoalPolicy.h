@@ -2,8 +2,23 @@
 #include "f4_common.h"
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicy)
+class BGSLoadGameBuffer;
+class BGSSaveGameBuffer;
+class CombatNavmeshSearch;
+class CombatNavmeshSearchNode;
+class NiPoint3;
 class CombatPathingGoalPolicy
 {
 public:
     void* pSearch;                  // 00 (reasoned name: the search the policy belongs to)
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsGoal(const CombatNavmeshSearchNode &) const;
+    float GetGoalHeuristic(const CombatNavmeshSearchNode &) const;
+    float GetHeuristic(const CombatNavmeshSearchNode &) const;
+    bool GetGoalLocation(NiPoint3 &) const;
+    void Setup(CombatNavmeshSearch *);
+    void SaveGame(BGSSaveGameBuffer *) const;
+    void LoadGame(BGSLoadGameBuffer *);
 };

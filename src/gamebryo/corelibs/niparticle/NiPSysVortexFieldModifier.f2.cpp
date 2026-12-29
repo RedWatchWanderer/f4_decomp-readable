@@ -21,16 +21,16 @@ namespace ns_NiPSysVortexFieldModifier_IsEqual {
 struct NiPSysVortexFieldModifier
 {
 	char pad00[0x50];
-	float field50;  // +0x50
-	float field54;  // +0x54
-	float field58;  // +0x58
+	float m_kDirection_x;  // +0x50
+	float m_kDirection_y;  // +0x54
+	float m_kDirection_z;  // +0x58
 };
 
 bool NiPSysFieldModifier_IsEqual(NiPSysVortexFieldModifier* self, NiPSysVortexFieldModifier* other);
 
 bool NiPSysVortexFieldModifier_IsEqual(NiPSysVortexFieldModifier* self, NiPSysVortexFieldModifier* other)
 {
-	return NiPSysFieldModifier_IsEqual(self, other) && other->field50 == self->field50 && other->field54 == self->field54 && other->field58 == self->field58;
+	return NiPSysFieldModifier_IsEqual(self, other) && other->m_kDirection_x == self->m_kDirection_x && other->m_kDirection_y == self->m_kDirection_y && other->m_kDirection_z == self->m_kDirection_z;
 }
 }   // namespace ns_NiPSysVortexFieldModifier_IsEqual
 

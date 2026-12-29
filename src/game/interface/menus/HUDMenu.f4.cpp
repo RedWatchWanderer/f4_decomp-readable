@@ -1279,7 +1279,7 @@ class PowerArmorHUDCompass : public HUDComponentBase
 {
 public:
     PowerArmorHUDCompass(const Scaleform::GFx::Value& val, const char* name);
-    uint64_t unk08;
+    uint64_t pObjectInterface;
 };
 
 struct ComponentsArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -1308,27 +1308,27 @@ public:
 
     uint64_t unk18;
     Scaleform::GFx::Value gfxValue20;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
     Scaleform::Ptr<Scaleform::GFx::Movie> uiMovie;
     BSFixedString menuName;
-    uint64_t unk50;
+    uint64_t MenuName_pData;
     uint32_t menuFlags;
-    uint32_t unk5c;
+    uint32_t AdvanceWithoutRenderCount_Value;
     uint32_t unk60;
     uint8_t depthPriority;
     uint64_t unk68;
     ComponentsArray components;
     std::unique_ptr<BSGFxShaderFXTarget> shaderTarget;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc__Myptr;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
     uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
 };
 
@@ -2880,15 +2880,15 @@ class HUDComponentBase : public BSGFxShaderFXTarget {
 public:
 	virtual void UpdateDisplayObject();   // 0x140a22b10
 
-	uint64_t unkB0;       // 0xB0
-	uint64_t unkB8;       // 0xB8
-	bool     unkC0;       // 0xC0
+	uint64_t FadeOutTimer_StartTime;       // 0xB0
+	uint64_t FadeOutTimer_EndTime;       // 0xB8
+	bool     FadeOutTimer_IsActive;       // 0xC0
 	uint64_t unkC8[4];    // 0xC8  the component's HUD modes
-	float    unkE8;       // 0xE8
-	float    unkEC;       // 0xEC
-	bool     unkF0;       // 0xF0
-	bool     unkF1;       // 0xF1
-	bool     unkF2;       // 0xF2
+	float    fFadePerSecond;       // 0xE8
+	float    eFadeState;       // 0xEC
+	bool     bFlashElementsRegistered;       // 0xF0
+	bool     bWidgetDisplayEnabled;       // 0xF1
+	bool     DisplayWarningColor;       // 0xF2
 };
 
 // The base classes' destructors, which the shared header does not declare yet.

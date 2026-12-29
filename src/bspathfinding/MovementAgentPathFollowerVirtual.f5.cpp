@@ -146,7 +146,7 @@ class IMovementControllerRegisterInterface {
 public:
   template <class T> T *QueryInterface() { return static_cast<T *>(GetInterface(IMovementMessageInterface_TypeString)); }
   virtual ~IMovementControllerRegisterInterface();
-  virtual void vf1();
+  virtual void RegisterInterface();
   virtual void vf2();
   virtual IMovementMessageInterface *GetInterface(const MovementInterfaceName &arName);
 };

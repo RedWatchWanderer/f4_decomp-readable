@@ -358,7 +358,7 @@ void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
 class __declspec(novtable) BShkNonTransformController
 {
 public:
-    BShkNonTransformController() : unk08(0), unk10(0) {}
+    BShkNonTransformController() : uiSource(0), spTarget_m_pObject(0) {}
     virtual ~BShkNonTransformController();
 
     static void* operator new(size_t size)
@@ -369,8 +369,8 @@ public:
     }
     static void operator delete(void* block);
 
-    uint32_t unk08;   // 08
-    void* unk10;      // 10
+    uint32_t uiSource;   // 08
+    void* spTarget_m_pObject;      // 10
 };
 
 // src: RTTI (BShkVisibilityController)

@@ -175,14 +175,14 @@ public:
         HK_REFERENCE_POSE_ANIMATION = 6
     };
 
-    virtual void slot4() = 0;
-    virtual void slot5() = 0;
-    virtual void slot6() = 0;
-    virtual void slot7() = 0;
+    virtual void sampleTracks() = 0;
+    virtual void samplePartialTracks() = 0;
+    virtual void sampleIndividualTransformTracks() = 0;
+    virtual void sampleIndividualFloatTracks() = 0;
     virtual int getApproxMemoryFootprint() const = 0;        // +0x40
     virtual int getNumOriginalFrames() const = 0;            // +0x48
-    virtual void slot10() = 0;
-    virtual void slot11() = 0;
+    virtual void getNumDataChunks() = 0;
+    virtual void getDataChunks() = 0;
     virtual int getMaxSizeOfCombinedDataChunks() const = 0;  // +0x60
 
     hkEnum<AnimationType, hkInt32> m_type;               // 0x10

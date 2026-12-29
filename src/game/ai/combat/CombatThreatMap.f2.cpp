@@ -277,13 +277,13 @@ class CombatThreat
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Initialize();
+    virtual void CheckValid();
+    virtual void CheckExpired();
     virtual bool CheckDetection(NiPoint3 const& arActorLocation, float afActorHeading) const;
 
     char pad10[0x10];

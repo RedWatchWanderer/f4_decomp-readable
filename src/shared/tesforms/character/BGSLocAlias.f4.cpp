@@ -127,9 +127,9 @@ public:
     void RemoveFromLinkedExternalMap();
 
     BSFixedString AliasName;  // +0x08
-    void* unk10;              // +0x10
-    uint32_t unk18;           // +0x18
-    uint32_t unk1c;           // +0x1C
+    void* pOwningQuest;              // +0x10
+    uint32_t uiAliasID;           // +0x18
+    uint32_t uiFlags;           // +0x1C
     uint32_t unk20;           // +0x20
 };
 

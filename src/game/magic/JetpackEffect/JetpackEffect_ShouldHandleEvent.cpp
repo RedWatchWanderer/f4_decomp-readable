@@ -20,7 +20,7 @@ public:
 class ValueModifierEffect {
 public:
     virtual void vf0();
-    virtual void vf1();
+    virtual void AdjustForPerks();
 protected:
     Actor* GetTarget();
 private:
@@ -29,7 +29,7 @@ private:
 
 class BSInputEventReceiver {
 public:
-    virtual void vf0();
+    virtual void PerformInputProcessing();
     virtual void vf1();
 private:
     char pad0[0x08];
@@ -49,7 +49,7 @@ class BSInputEventSingleUser : public BSInputEventReceiver, public BSInputEventU
 class InputEvent {
 public:
     virtual void vf0();
-    virtual void vf1();
+    virtual void HasIDCode();
     virtual BSFixedString const& GetName() const;
 };
 

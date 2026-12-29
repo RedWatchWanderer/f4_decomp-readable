@@ -237,7 +237,7 @@ public:
     void UnregisterInventoryEventSink(BSTEventSink<BGSInventoryListEvent::Event>* sink);
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -812,10 +812,10 @@ public:
 class PipboyValue {
 public:
     virtual ~PipboyValue();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     virtual void Unk28();
 
     uint32_t uiId;
@@ -963,23 +963,23 @@ public:
     void UnlockDataGroup();
 
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PipboyDataMutex_CriticalSection_DebugInfo;
     uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
+    uint64_t PipboyDataMutex_CriticalSection_OwningThread;
+    uint64_t PipboyDataMutex_CriticalSection_LockSemaphore;
+    uint64_t PipboyDataMutex_CriticalSection_SpinCount;
+    uint64_t rThrottleManager;
+    uint64_t rRootValue;
 };
 
 // The player info data's level key.
@@ -1050,10 +1050,10 @@ public:
 class PipboyValue {
 public:
     virtual ~PipboyValue();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     virtual void Unk28();
 
     uint32_t uiId;
@@ -1196,23 +1196,23 @@ public:
     void UnlockDataGroup();
 
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PipboyDataMutex_CriticalSection_DebugInfo;
     uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
+    uint64_t PipboyDataMutex_CriticalSection_OwningThread;
+    uint64_t PipboyDataMutex_CriticalSection_LockSemaphore;
+    uint64_t PipboyDataMutex_CriticalSection_SpinCount;
+    uint64_t rThrottleManager;
+    uint64_t rRootValue;
 };
 
 // PipboyPlayerInfoData::PerkPointsKeySC.
@@ -1456,10 +1456,10 @@ struct LocalTESObjectREFR
 struct PipboyValue
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     virtual void SetDirty() throw();  // +0x28
     char pad08[0x18 - 0x08];
     LocalBSFixedStringCS kValue;           // +0x18
@@ -1666,7 +1666,7 @@ extern TESObjectREFR* pPlayer_2;
 
 struct PipboyValue {
     virtual ~PipboyValue();
-    virtual void V1(); virtual void V2(); virtual void V3(); virtual void V4();
+    virtual void ClearDirtyToGame(); virtual void Serialize(); virtual void SerializeChanges(); virtual void GetType();
     virtual void SetDirty();
     char pad[0x10];
     unsigned int value;

@@ -187,10 +187,10 @@ class PipboyValue
 {
 public:
     virtual ~PipboyValue();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     // src: reasoned name (slot 5, marks the value as changed)
     virtual void MarkDirty();
 

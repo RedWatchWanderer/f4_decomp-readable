@@ -482,8 +482,8 @@ class IProcedureTreeExecState
 {
 public:
     virtual ~IProcedureTreeExecState();
-    virtual void Unknown08();
-    virtual void Unknown10();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
     virtual const BGSTopicSubtypeUnion* GetDialogueTopicSelection() const;
 };
 
@@ -640,10 +640,10 @@ class IProcedureTreeExecState  // src: RTTI
 {
 public:
     virtual ~IProcedureTreeExecState();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual IProcedureTreeExecState* Unk04();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual IProcedureTreeExecState* GetHoldPositionLocation();
 };
 
 struct ChildState
@@ -676,7 +676,7 @@ IProcedureTreeExecState* BGSProcedureTreeSimultaneousExecState::GetHoldPositionL
     {
         if (child.state)
         {
-            result = child.state->Unk04();
+            result = child.state->GetHoldPositionLocation();
             if (result)
                 break;
         }

@@ -881,14 +881,14 @@ public:
     virtual ~MovementPathManagerArbiter();
 
     void* unk08;
-    void* unk10;
+    void* pMovementState;
     void* unk18;
     void* unk20;
     uint32_t pathState;      // 28 (0 done, 1-3 in progress)
     uint32_t unk2C;
     void* currentRequest;    // 30
     void* unk38;
-    void* unk40;
+    void* pRegisterInterface;
     BSReadWriteLock lock;    // 48
 };
 
@@ -956,14 +956,14 @@ struct MovementPathManagerArbiter
 {
     const void* const* vtable;  // 00
     uint64_t unk08;             // 08
-    uint64_t unk10;             // 10
+    uint64_t pMovementState;             // 10
     uint64_t unk18;             // 18
     uint64_t unk20;             // 20
     uint32_t pathState;         // 28
     uint32_t unk2C;             // 2C
     MovementPath* currentPath;  // 30
     uint64_t unk38;             // 38
-    uint64_t unk40;             // 40
+    uint64_t pRegisterInterface;             // 40
     BSReadWriteLock lock;       // 48
 
     uint32_t DidRequestComplete(const MovementPathPointer& path);
@@ -1030,14 +1030,14 @@ public:
     virtual ~MovementPathManagerArbiter();
 
     void* unk08;
-    void* unk10;
+    void* pMovementState;
     void* unk18;
     void* unk20;
     uint32_t pathState;      // 28 (0 done, 1-3 in progress)
     uint32_t unk2C;
     void* currentRequest;    // 30
     void* unk38;
-    void* unk40;
+    void* pRegisterInterface;
     BSReadWriteLock lock;    // 48
 };
 
@@ -1099,14 +1099,14 @@ public:
 
 private:
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
     uint64_t unk18;
     uint64_t unk20;
     PATH_MANAGER_STATE eState;
     uint32_t unk2C;
     BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pRegisterInterface;
     mutable BSReadWriteLock Lock;
 };
 
@@ -2565,7 +2565,7 @@ struct RefCounted {
 struct MovementMessageNewPath {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t spRequest_pPtr;
     RefCounted* ref;
 };
 
@@ -2591,7 +2591,7 @@ extern "C" void* MovementMessageUpdateRequestImmediate_vftable;
 struct MovementMessageNewPath {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t spRequest_pPtr;
     volatile long* ref18;
 };
 

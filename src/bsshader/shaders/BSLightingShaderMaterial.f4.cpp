@@ -119,14 +119,14 @@ extern bool bAllowTexturePrefetch;
 class BSShaderMaterial {
 public:
   virtual void v00();
-  virtual void v01();
-  virtual void v02();
-  virtual void v03();
-  virtual void v04();
-  virtual void v05();
-  virtual void v06();
-  virtual void v07();
-  virtual void v08();
+  virtual void Create();
+  virtual void CopyMembers();
+  virtual void ComputeCRC32();
+  virtual void GetDefault();
+  virtual void GetFeature();
+  virtual void GetType();
+  virtual void ReceiveValuesFromRootMaterial();
+  virtual void DoIsCopy();
   virtual void v09();
   virtual void v10();
   virtual void v11();

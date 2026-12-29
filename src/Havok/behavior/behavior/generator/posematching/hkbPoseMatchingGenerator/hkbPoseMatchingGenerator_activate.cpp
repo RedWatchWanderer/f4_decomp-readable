@@ -56,7 +56,7 @@ public:
     virtual hkbRagdollInterface* clone() const;
     virtual void scaleBy(hkReal scale);
     virtual void getRigidBodyOfBone();
-    virtual void vf8();
+    virtual void getConstraintOfBone();
     virtual void updateConstraints();
     virtual const hkaSkeleton* getSkeleton() const;
 };
@@ -102,7 +102,7 @@ public:
     virtual void copyVariablesToMembers();
     virtual void copyVariableToEnable();
     virtual void activate(const hkbContext& context);
-    virtual void vf8();
+    virtual void update();
     virtual void handleEvent();
     virtual void deactivate(const hkbContext& context);
     static void* operator new(size_t n) throw()

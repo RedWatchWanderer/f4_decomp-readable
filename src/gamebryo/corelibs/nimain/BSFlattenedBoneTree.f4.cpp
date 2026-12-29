@@ -75,11 +75,11 @@ public:
         iBoneCount = 0;
         iExpandedBoneCount = 0;
         pBoneA = nullptr;
-        f348a = 0;
-        f348b = 0;
-        f356 = 0;
+        BoneMap_uiSize = 0;
+        BoneMap_uiFree = 0;
+        BoneMap_uiLastFree = 0;
         ((void**)this)[0x168 / 8] = BSTScatterTableKernel_deadbeef_BSFixedString_int;
-        f376 = nullptr;
+        BoneMap_pTable = nullptr;
     }
 
     static void* operator new(size_t size) throw()
@@ -95,12 +95,12 @@ private:
     int iExpandedBoneCount;
     void* pBoneA;
     char pad336[12];
-    int f348a;
-    int f348b;
-    int f356;
-    void* f360;
+    int BoneMap_uiSize;
+    int BoneMap_uiFree;
+    int BoneMap_uiLastFree;
+    void* BoneMap_pTerminator;
     char pad368[8];
-    void* f376;
+    void* BoneMap_pTable;
 };
 
 // src: PC_PDB_2019 0x141ba07b0

@@ -637,7 +637,7 @@ struct Object
 struct TBO_InstanceData
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* GetKeywordData();
 };
 
 struct RuleSet : BSTArrayHeapAllocator, BSTArrayBase
@@ -676,7 +676,7 @@ bool BGSInstanceNamingRules::GenerateName(const Object& arObj, TBO_InstanceData*
         return false;
     }
 
-    void* pkeywordForm = apInstanceData->vf1();
+    void* pkeywordForm = apInstanceData->GetKeywordData();
     if (pkeywordForm == 0)
     {
         pkeywordForm = TESForm_GetFormComponent(&arObj, 0x44574b43);

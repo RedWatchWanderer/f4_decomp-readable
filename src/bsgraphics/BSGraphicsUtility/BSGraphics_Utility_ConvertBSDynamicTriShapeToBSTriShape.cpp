@@ -154,7 +154,7 @@ public:
     static char ms_cAppendCharacter;
 
     BSFixedString m_kName;              // 10
-    uint64_t unk018;
+    uint64_t m_spControllers_m_pObject;
     NiExtraDataContainer* pExtra;       // 20
 };
 
@@ -249,7 +249,7 @@ public:
     static const unsigned __int64 FORCE_NO_LIGHTING_UPDATE;
     static NiBound NullBoundS;
 
-    uint64_t unk028;
+    uint64_t m_pkParent;
 
     uint64_t unk030;
 
@@ -391,7 +391,7 @@ public:
 
     uint64_t pDynamicData;
 
-    uint64_t unk188;
+    uint64_t spSegments_m_pObject;
 
     uint64_t DynamicData_pVB;
 
@@ -408,7 +408,7 @@ class BSGeometrySegmentData : public NiObject
 public:
     uint64_t spSharedData_pPtr;
 
-    uint64_t unk018;
+    uint64_t pSegments;
 
     uint64_t pSegmentDrawData;
 

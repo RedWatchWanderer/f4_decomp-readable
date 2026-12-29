@@ -136,8 +136,8 @@ class hkDisplayGeometry
 public:
     virtual ~hkDisplayGeometry();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void buildGeometry() = 0;
 
     char pad08[8];

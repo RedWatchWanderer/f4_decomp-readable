@@ -81,9 +81,9 @@ struct NiBinaryStream
 {
 	virtual void v00();
 	virtual void v01();
-	virtual void v02();
-	virtual void v03();
-	virtual void v04();
+	virtual void Seek();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
 	size_t absolutePos;
 };
@@ -466,10 +466,10 @@ public:
     NiPSysEmitter() throw();
     virtual ~NiPSysEmitter();
 
-    uint32_t f0;    // 0x4c
-    uint32_t f1;    // 0x50
-    uint32_t f2;    // 0x54
-    uint32_t f3;    // 0x58
+    uint32_t m_kInitialColor_r;    // 0x4c
+    uint32_t m_kInitialColor_g;    // 0x50
+    uint32_t m_kInitialColor_b;    // 0x54
+    uint32_t m_kInitialColor_a;    // 0x58
     float g0;       // 0x5c
     float g1;       // 0x60
     uint32_t h0;    // 0x64
@@ -481,7 +481,7 @@ public:
 
 // src: RTTI (vtable ??_7NiPSysEmitter@@6B@)
 NiPSysEmitter::NiPSysEmitter() throw() :
-    f0(NiColorA_WHITE), f1(NiColorA_WHITE_g), f2(NiColorA_WHITE_b), f3(NiColorA_WHITE_a),
+    m_kInitialColor_r(NiColorA_WHITE), m_kInitialColor_g(NiColorA_WHITE_g), m_kInitialColor_b(NiColorA_WHITE_b), m_kInitialColor_a(NiColorA_WHITE_a),
     g0(1.0f), g1(0.0f), h0(0), h1(0), i(1.0f)
 {
 }

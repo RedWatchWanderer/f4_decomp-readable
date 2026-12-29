@@ -31,7 +31,7 @@ extern const void* HUDCRC32_HDT_SHOW_HIT_MARKER;
 struct UIMessage
 {
     const void* unk00;
-    const void* unk08;
+    const void* Menu_pData;
     const void* unk10;
     const void* type;
 };
@@ -312,7 +312,7 @@ extern void BSGFxDisplayObjectScopedUpdate_SetRotation(BSGFxDisplayObjectScopedU
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject {
 public:
-  virtual void Unk08() throw();
+  virtual void AppendShaderFXInfos() throw();
   char shaderState[96];
 };
 

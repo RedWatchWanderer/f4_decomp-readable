@@ -180,9 +180,9 @@ public:
 
     bool IsDisabled() const throw() { return (flags >> 13) & 1; }
 
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t flags;
-    uint32_t unk14;
+    uint32_t iFormID;
     uint64_t unk18;
 };
 
@@ -257,14 +257,14 @@ bool TESObjectREFR_IsMarker(TESObjectREFR* reference) throw();
 class BGSProcedurePatrol {
 public:
     virtual void Slot00() throw();
-    virtual void Slot01() throw();
-    virtual void Slot02() throw();
-    virtual void Slot03() throw();
-    virtual void Slot04() throw();
-    virtual void Slot05() throw();
-    virtual void Slot06() throw();
-    virtual void Slot07() throw();
-    virtual void Slot08() throw();
+    virtual void Copy() throw();
+    virtual void Compare() throw();
+    virtual void Save() throw();
+    virtual void Load() throw();
+    virtual void InitItem() throw();
+    virtual void Validate() throw();
+    virtual void ValidateExecState() throw();
+    virtual void CreateExecState() throw();
     virtual void Prepare(ProcedureData* data) throw();
     virtual void InitActorLocation(ProcedureData* data, ProcedureResult* result) throw();
 };
@@ -2201,12 +2201,12 @@ struct ParamList {
 // The base of every AI procedure.  src: RTTI
 class BGSProcedureBase {
 public:
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     ParamList  params;  // 08
-    uint32_t             unk28;   // 28
-    uint64_t             unk30;   // 30
+    uint32_t             uiFlags;   // 28
+    uint64_t             pFlagOverrides;   // 30
 };
 
 // A procedure with a fixed table of parameter types.  src: RTTI
@@ -2232,9 +2232,9 @@ extern "C" void BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t 
 extern "C" void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 
 struct BSScrapArrayAllocator {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t pScrapHeap;
+    uint64_t pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unk14;
     BSTArrayBase array;
 };
@@ -2246,9 +2246,9 @@ struct Functor {
 
 extern "C" BSScrapArrayAllocator* BSScrapArray_BSPathingLocation_ctor(BSScrapArrayAllocator* self, uint32_t count)
 {
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
+    self->pScrapHeap = 0;
+    self->pBuffer = 0;
+    self->uiAllocSize = 0;
     BSTArrayBase_ctor(&self->array);
     Functor functor;
     functor.vtable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -2326,13 +2326,13 @@ struct BGSProcedureBaseUnknown28
 class BGSProcedureBase
 {
 public:
-    BGSProcedureBase() : unknown20(false)
+    BGSProcedureBase() : Parameters_bPointerMode(false)
     {
     }
     virtual ~BGSProcedureBase();
 
     BGSProcedureBaseArray unknown08;
-    bool unknown20;
+    bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
 

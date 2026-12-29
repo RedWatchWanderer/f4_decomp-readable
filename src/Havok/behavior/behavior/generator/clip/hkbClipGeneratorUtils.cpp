@@ -312,8 +312,8 @@ class hkaAnimation
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void v4();
     virtual void sampleTracks(float time, int numTransformTracks, hkQsTransformf* transformTracks, int numFloatTracks, float* floatTracks) const;
 };
@@ -509,9 +509,9 @@ class hkaDefaultAnimationControl {
 public:
   virtual void v0();
   virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
+  virtual void getClassType();
+  virtual void deleteThisReferencedObject();
+  virtual void update();
   virtual void getFutureTime(float time, float &localTimeOut, int &loopsOut) const;
   char m_pad[0x38 - 8];
   hkaAnimationBinding *m_binding;

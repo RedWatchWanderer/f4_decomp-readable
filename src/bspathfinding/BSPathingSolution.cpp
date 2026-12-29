@@ -370,16 +370,16 @@ private:
 class BSPathingCell {
 public:
     virtual ~BSPathingCell();
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
-    virtual void Slot5() = 0;
-    virtual void Slot6() = 0;
-    virtual void Slot7() = 0;
-    virtual void Slot8() = 0;
-    virtual void Slot9() = 0;
-    virtual void Slot10() = 0;
+    virtual void GetType() = 0;
+    virtual void Write() = 0;
+    virtual void Read() = 0;
+    virtual void FixupNumericID() = 0;
+    virtual void IsEqual() = 0;
+    virtual void GetSpace() = 0;
+    virtual void GetBhkWorld() = 0;
+    virtual void QValid() = 0;
+    virtual void QAttached() = 0;
+    virtual void QLoaded() = 0;
     virtual bool IsInSameSpace(const BSTSmartPointer<BSPathingCell>& cell) const = 0;
 };
 
@@ -859,11 +859,11 @@ class BSPathingNode {
 public:
     NiPoint3 Location;      // +0x00
     uint32_t unkc;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t Location_pNavMesh;
+    uint64_t Location_pNavMeshes;
+    uint64_t Location_spCell_pPtr;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t spActionAtNode_pPtr;
     NiPoint3 Tangent;       // +0x38
     float unk44;
 };

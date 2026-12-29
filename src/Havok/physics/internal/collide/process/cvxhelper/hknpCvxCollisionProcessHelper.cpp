@@ -20,15 +20,15 @@ struct hknpShape
 {
     virtual void v00() = 0;
     virtual void v01() = 0;
-    virtual void v02() = 0;
-    virtual void v03() = 0;
-    virtual void v04() = 0;
-    virtual void v05() = 0;
-    virtual void v06() = 0;
-    virtual void v07() = 0;
-    virtual void v08() = 0;
-    virtual void v09() = 0;
-    virtual void v10() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
+    virtual void getType() = 0;
+    virtual void calcSize() = 0;
+    virtual void calcAabb() = 0;
+    virtual void getMutationSignals() = 0;
+    virtual void getNumberOfSupportVertices() = 0;
+    virtual void getSupportVertices() = 0;
+    virtual void getSupportingVertex() = 0;
     virtual void unpack(const void* cache, int flags, void* extra) = 0;
 };
 

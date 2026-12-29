@@ -1292,7 +1292,7 @@ public:
 class TESObjectREFR {
 public:
     void* vtable;              // +0
-    uint64_t unk08;            // +8
+    uint64_t SourceFiles_pArray;            // +8
     uint64_t unk10;            // +0x10
     uint64_t unk18;            // +0x18
     RefCountBase handleRef;    // +0x20

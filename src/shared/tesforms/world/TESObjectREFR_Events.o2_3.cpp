@@ -2010,10 +2010,10 @@ struct StreamBuffer {
 
 struct BSStorage {
     virtual void slot0() = 0;
-    virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
-    virtual void slot4() = 0;
+    virtual void GetSize() = 0;
+    virtual void GetPosition() = 0;
+    virtual void Seek() = 0;
+    virtual void Read() = 0;
     virtual ErrorCode Write(size_t a_size, const void *a_data) = 0;
 
     uint32_t refCount;                    // 0x08
@@ -15331,10 +15331,10 @@ class BSStorage : public BSIntrusiveRefCounted
 {
 public:
 	virtual ~BSStorage();
-	virtual void v1();
-	virtual void v2();
-	virtual void v3();
-	virtual void v4();
+	virtual void GetSize();
+	virtual void GetPosition();
+	virtual void Seek();
+	virtual void Read();
 	virtual BSStorageDefs::ErrorCode Write(unsigned __int64 aSize, const char* apBytes);
 
 	__forceinline BSStorageDefs::ErrorCode FlushStreamBuffer()

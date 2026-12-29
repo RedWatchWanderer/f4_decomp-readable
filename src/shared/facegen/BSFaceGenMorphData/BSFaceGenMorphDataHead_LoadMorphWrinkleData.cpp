@@ -77,7 +77,7 @@ class NiNode;
 class NiAVObject : public NiRefObject
 {
 public:
-    virtual void unknown010();
+    virtual void GetRTTI();
     virtual void unknown018();
     virtual NiNode* IsNode();   // slot 4 (+0x20)
     virtual void IsSwitchNode();
@@ -91,7 +91,7 @@ public:
 class NiNode : public NiAVObject
 {
 public:
-    unsigned char unknown010[0x110];
+    unsigned char GetRTTI[0x110];
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
 };
 

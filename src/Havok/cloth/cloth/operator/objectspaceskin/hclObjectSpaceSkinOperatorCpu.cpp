@@ -113,12 +113,12 @@ class hclObjectSpaceSkinOperator
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void spuSupported();
+    virtual void spuElfsSupported();
+    virtual void notifyPreExecution();
+    virtual void getBufferUsage();
     virtual void RegisterUsage(hclOperatorDependencies* deps) const;
 
     char unk08[0x30 - 0x08];

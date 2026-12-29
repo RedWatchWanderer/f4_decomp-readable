@@ -164,7 +164,7 @@ class NiOBBNode
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void IsLeaf();
     virtual bool TestCollision(NiOBBNode* other, void* a, void* b, uint32_t c, uint32_t d, uint32_t time0,
                                uint32_t time1);
 };

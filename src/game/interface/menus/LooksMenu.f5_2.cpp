@@ -513,9 +513,9 @@ private:
     unsigned char unknown0D0[0x20];
     LooksInputRepeatHandler InputRepeatHandler;   // e0
     unsigned char unknown128[0xd0];
-    unsigned char unknown1F8;
-    bool unknown1F9;
-    bool unknown1FA;
+    unsigned char MotionBlurActive;
+    bool LeftMouseDrag;
+    bool RightMouseDrag;
     unsigned char unknown1FB[5];
 };
 
@@ -562,7 +562,7 @@ void LooksMenu::HandleEvent(const ButtonEvent* apEvent)
     {
         if (apEvent->iIDCode == 0)
         {
-            unknown1F9 = apEvent->fValue > 0.0f;
+            LeftMouseDrag = apEvent->fValue > 0.0f;
 
             Scaleform::GFx::Value mode;
             MenuObj.GetMember("menuMode", &mode);
@@ -571,7 +571,7 @@ void LooksMenu::HandleEvent(const ButtonEvent* apEvent)
         }
         else if (apEvent->iIDCode == 1)
         {
-            unknown1FA = apEvent->fValue > 0.0f;
+            RightMouseDrag = apEvent->fValue > 0.0f;
         }
         else if (apEvent->iIDCode == 2048 || apEvent->iIDCode == 2304)
         {

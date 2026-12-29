@@ -196,7 +196,7 @@ public:
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t LightningInstance_Resources_Normals_Ptr;
     uint64_t unk50;
 };
 
@@ -210,8 +210,8 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_pkTarget;
+    uint64_t m_spNext_m_pObject;
 };
 
 class NiInterpController : public NiTimeController {};
@@ -226,24 +226,24 @@ public:
             delete this;
     }
 
-    uint64_t unk8;
-    uint64_t unk10;
+    uint64_t pNext;
+    uint64_t pOwner;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t LightningInstance_Resources_Verts_Ptr;
+    uint64_t LightningInstance_Resources_TexCoords_Ptr;
+    uint64_t LightningInstance_Resources_pTriIndices;
+    uint64_t LightningInstance_Resources_VertColors_Ptr;
+    uint64_t LightningInstance_Resources_Normals_Ptr;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t LightningInstance_Branches_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t spShape_m_pObject;
     uint64_t unk98;
     uint64_t unka0;
     uint64_t unka8;
@@ -271,7 +271,7 @@ public:
     uint8_t unk42;
     uint8_t unk43;
     uint32_t unk44;
-    uint64_t unk48;
+    uint64_t LightningInstance_Resources_Normals_Ptr;
 };
 
 namespace Lightning {

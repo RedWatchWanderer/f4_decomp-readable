@@ -11121,8 +11121,8 @@ namespace ns_StreamContactSolver_solveNormals_0_1_1_0_1 {
 
 struct hknpCsUint8Reader
 {
-    uint64_t m0;
-    uint64_t m8;
+    uint64_t m_currentBlock;
+    uint64_t m_currentByteLocation;
     uint64_t m10;
 };
 
@@ -12773,15 +12773,15 @@ namespace ns_hknpCsContactJacRange_ctor {
 class hknpCsJacAndTempsRange
 {
 public:
-    hknpCsJacAndTempsRange() : unk0C(0), unk10(0), unk20(0), unk3C(0) {}
+    hknpCsJacAndTempsRange() : m_numElements(0), m_next(0), m_solverId(0), m_tempsRange_m_numElements(0) {}
 
     uint8_t pad00[0xc];
-    uint32_t unk0C;   // 0C
-    uint64_t unk10;   // 10
+    uint32_t m_numElements;   // 0C
+    uint64_t m_next;   // 10
     uint8_t pad18[0x8];
-    uint8_t unk20;   // 20
+    uint8_t m_solverId;   // 20
     uint8_t pad21[0x1b];
-    uint32_t unk3C;   // 3C
+    uint32_t m_tempsRange_m_numElements;   // 3C
 };
 
 struct hknpCsContactJacWriter_SolveStateInfo
@@ -13474,10 +13474,10 @@ class hknpModifier
 {
 public:
 	virtual ~hknpModifier();
-	virtual void v1();
-	virtual void v2();
-	virtual void v3();
-	virtual void v4();
+	virtual void getEnabledFunctions();
+	virtual void manifoldCreatedCallback();
+	virtual void manifoldProcessCallback();
+	virtual void manifoldDestroyedCallback();
 	virtual void postContactJacobianSetup(const hknpSimulationThreadContext& tc, const hknpSolverInfo& solverInfo,
 		const hknpCdBodyBase& cdBodyA, const hknpCdBodyBase& cdBodyB, hknpManifoldCollisionCache* cache,
 		const hknpManifold* manifold, hknpStreamContactJacobian* jacobian, int manifoldIndex);
@@ -13612,12 +13612,12 @@ public:
     };
 
     virtual ~hknpModifier();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
+    virtual void getEnabledFunctions();
+    virtual void manifoldCreatedCallback();
+    virtual void manifoldProcessCallback();
+    virtual void manifoldDestroyedCallback();
+    virtual void postContactJacobianSetup();
+    virtual void postContactJacobianReused();
     virtual void postContactSolve(const hknpSimulationThreadContext& tc,
         const ContactSolverCallbackInput& input, const hkVector4f& contactImpulses, float frictionFraction);
     virtual void postContactSolveImpulseClipped(const hknpSimulationThreadContext& tc,
@@ -13719,8 +13719,8 @@ class hkBlockStreamCommandWriter
 public:
     virtual ~hkBlockStreamCommandWriter();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void exec(const hkCommand& command, int size);
 };
 

@@ -21,10 +21,10 @@ struct BSXAudio2AudioListener {
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint32_t unk68;
-    uint32_t unk6c;
+    uint32_t X3DListener_Position_z;
+    uint32_t X3DListener_Velocity_x;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t X3DListener_pCone;
 };
 
 extern "C" BSXAudio2AudioListener* BSXAudio2AudioListener_ctor(BSXAudio2AudioListener* self)
@@ -32,9 +32,9 @@ extern "C" BSXAudio2AudioListener* BSXAudio2AudioListener_ctor(BSXAudio2AudioLis
     BSAudioListener_ctor(self);
     self->vtable = &BSXAudio2AudioListener_vftable;
     self->unk48 = 0x3F800000ULL;
-    self->unk78 = 0;
+    self->X3DListener_pCone = 0;
     self->unk60 = 0;
-    self->unk68 = 0;
+    self->X3DListener_Position_z = 0;
     self->unk50 = 0;
     self->unk58 = 0x3F800000ULL;
     return self;
@@ -75,7 +75,7 @@ public:
     NiPoint3 kUp;
     NiPoint3 kVelocity;
     unsigned __int64 uiLastUpdateTime;
-    unsigned int unk40;
+    unsigned int fVelocity;
 };
 
 class BSXAudio2AudioListener : public BSAudioListener {

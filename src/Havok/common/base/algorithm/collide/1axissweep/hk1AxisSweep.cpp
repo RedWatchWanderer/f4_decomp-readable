@@ -741,8 +741,8 @@ namespace ns_hkArray_hk1AxisSweep_AabbInt_hkContainerTempAllocator_ctor {
 class hkMemoryAllocator {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* bufAlloc(int& reqNumBytesInOut);
 };
 

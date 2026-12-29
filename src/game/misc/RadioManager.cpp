@@ -2686,7 +2686,7 @@ class BGSSoundOutput
 {
 public:
     void* vtbl;
-    void* field08;
+    void* SourceFiles_pArray;
     void* field10;
     void* field18;
     char  outputModel[8];                 // +0x20
@@ -2696,11 +2696,11 @@ class BGSSoundCategory
 {
 public:
     void* vtbl;
-    void* field08;
+    void* SourceFiles_pArray;
     void* field10;
     void* field18;
     void* field20;
-    void* field28;
+    void* strFullName_StringData_pData;
     char  category[8];                    // +0x30
 };
 
@@ -4151,8 +4151,8 @@ public:
 struct RADIO_DATA {
     float fFrequency;
     float fUnk04;
-    uint32_t unk08;
-    bool unk0C;
+    uint32_t fMaxWeakSignalRange;
+    bool bIgnoreDistanceCheck;
 };
 
 namespace A0xa30a2e76 {

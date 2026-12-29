@@ -21,16 +21,16 @@ namespace ns_NiPSysAirFieldModifier_IsEqual {
 struct NiPSysAirFieldModifier
 {
 	char pad00[0x60];
-	float field60;  // +0x60
-	float field64;  // +0x64
-	float field68;  // +0x68
+	float m_kDirection_x;  // +0x60
+	float m_kDirection_y;  // +0x64
+	float m_kDirection_z;  // +0x68
 };
 
 bool NiPSysFieldModifier_IsEqual(NiPSysAirFieldModifier* self, NiPSysAirFieldModifier* other);
 
 bool NiPSysAirFieldModifier_IsEqual(NiPSysAirFieldModifier* self, NiPSysAirFieldModifier* other)
 {
-	return NiPSysFieldModifier_IsEqual(self, other) && other->field60 == self->field60 && other->field64 == self->field64 && other->field68 == self->field68;
+	return NiPSysFieldModifier_IsEqual(self, other) && other->m_kDirection_x == self->m_kDirection_x && other->m_kDirection_y == self->m_kDirection_y && other->m_kDirection_z == self->m_kDirection_z;
 }
 }   // namespace ns_NiPSysAirFieldModifier_IsEqual
 

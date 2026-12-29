@@ -732,7 +732,7 @@ public:
     BSGFxObject(const Scaleform::GFx::Value& arValue);
 
     Scaleform::GFx::Value value;
-    void* unk20;
+    void* pFunctionsA_pBuffer;
     void* unk28;
     void* unk30;
 };

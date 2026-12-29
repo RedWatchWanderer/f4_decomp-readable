@@ -93,9 +93,9 @@ class NiBinaryStream {
 public:
     virtual ~NiBinaryStream();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual void Slot5();
     virtual size_t DoRead(void* buffer, size_t bytes);
 
@@ -332,7 +332,7 @@ struct BSGrabIKNote
     uint8_t pad8[0x8];
     __int64 m10; // +0x10
     void* m18; // +0x18
-    unsigned int m20; // +0x20
+    unsigned int eState; // +0x20
     BSGrabIKNote() throw();
 };
 
@@ -345,7 +345,7 @@ BSGrabIKNote::BSGrabIKNote()
     (&this->m18)[0] = 0;
     (&this->m0)[0] = BSGrabIKNote_vftable;
     (&this->m10)[0] = 1;
-    this->m20 = 0;
+    this->eState = 0;
 }
 }   // namespace ns_BSGrabIKNote_ctor
 

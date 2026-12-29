@@ -295,14 +295,14 @@ private:
                          const hkbContext* context, const hkStringMap<int, hkContainerHeapAllocator>* variableIndices);
 
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
     hkbExpressionDataArray* m_expressions;  // src: Havok
 };
@@ -389,9 +389,9 @@ struct hkbExpressionData
 	hkStringPtr m_expression;
 	int m_i0;
 	int m_i1;
-	char m_c0;
-	char m_c1;
-	char m_c2;
+	char m_eventMode_m_storage;
+	char m_raisedEvent_m_bool;
+	char m_wasTrueInPreviousFrame_m_bool;
 };
 
 // src: PC_PDB_2019 0x141ed23a0

@@ -45475,7 +45475,7 @@
 },
 {
 "address":"0x141dca720",
-"symbol":"?RemoveFromWorld@bhkCharRigidBodyController@ns_bhkCharRigidBodyController_RemoveFromWorld@@QEAAXXZ",
+"symbol":"?RemoveFromWorld@bhkCharRigidBodyController@ns_bhkCharRigidBodyController_RemoveFromWorld@@UEAAXXZ",
 "size":167
 },
 {

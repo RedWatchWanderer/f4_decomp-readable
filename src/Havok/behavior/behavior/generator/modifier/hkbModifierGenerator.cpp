@@ -734,20 +734,20 @@ class hkbModifierGenerator : public hkReferencedObject
 public:
     void setModifier(hkbModifier* mod);
 
-    uint64_t unk010;
-    uint64_t unk018;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t m_nodeInfo;
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
     uint64_t unk070;
-    uint64_t unk078;
+    uint64_t m_syncInfo;
     uint64_t unk080;
     hkRefPtr<hkbModifier> m_modifier;
 };
@@ -775,22 +775,22 @@ class hkbModifierGenerator : public hkReferencedObject
 public:
     void setGenerator(hkbGenerator* gen);
 
-    uint64_t unk010;
-    uint64_t unk018;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t m_nodeInfo;
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
     uint64_t unk070;
-    uint64_t unk078;
+    uint64_t m_syncInfo;
     uint64_t unk080;
-    uint64_t unk088;
+    uint64_t m_modifier_m_pntr;
     hkRefPtr<hkbGenerator> m_generator;
 };
 

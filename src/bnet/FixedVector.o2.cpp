@@ -1502,12 +1502,12 @@ public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_10();
 
     void* vtable;
-    void* unk08;
+    void* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_10()
 {
-    return vtable != unk08;
+    return vtable != SourceFiles_pArray;
 }
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_10
 
@@ -1518,12 +1518,12 @@ public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_16();
 
     void* vtable;
-    void* unk08;
+    void* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_16()
 {
-    return vtable != unk08;
+    return vtable != SourceFiles_pArray;
 }
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_16
 
@@ -1534,12 +1534,12 @@ public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_20();
 
     void* vtable;
-    void* unk08;
+    void* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_20()
 {
-    return vtable != unk08;
+    return vtable != SourceFiles_pArray;
 }
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_20
 
@@ -1550,12 +1550,12 @@ public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_25();
 
     void* vtable;
-    void* unk08;
+    void* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_25()
 {
-    return vtable != unk08;
+    return vtable != SourceFiles_pArray;
 }
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_25
 
@@ -1566,12 +1566,12 @@ public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_JsonSubString_10();
 
     void* vtable;
-    void* unk08;
+    void* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_JsonSubString_10()
 {
-    return vtable != unk08;
+    return vtable != SourceFiles_pArray;
 }
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_JsonSubString_10
 
@@ -1582,12 +1582,12 @@ public:
     bool IsInitialized();
 
     void* vtable;
-    void* unk08;
+    void* SourceFiles_pArray;
 };
 
 bool TESForm::IsInitialized()
 {
-    return vtable != unk08;
+    return vtable != SourceFiles_pArray;
 }
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_UgcComment
 

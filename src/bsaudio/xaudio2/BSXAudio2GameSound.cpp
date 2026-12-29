@@ -214,16 +214,16 @@ struct BSXAudio2GameSound {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t QueuedMessages_pHead;
+    uint64_t QueuedMessages_pTail;
     void* soundSource;              // +0x68
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
+    uint64_t pCategory;
+    uint64_t pOutputModel;
+    uint64_t pEffectChain;
+    uint64_t uiLastPositionSetTime;
     uint64_t unk90;
     uint32_t flags;                 // +0x98
-    uint32_t unk9C;
+    uint32_t uiSourceID;
 
     void FinishAsyncOpen();
 };
@@ -793,13 +793,13 @@ struct XAUDIO2_VOICE_STATE
 class IXAudio2SourceVoice
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
-    virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18();
+    virtual void GetVoiceDetails(); virtual void SetOutputVoices(); virtual void SetEffectChain(); virtual void EnableEffect();
+    virtual void DisableEffect(); virtual void GetEffectState(); virtual void SetEffectParameters(); virtual void GetEffectParameters();
+    virtual void SetFilterParameters(); virtual void GetFilterParameters(); virtual void SetOutputFilterParameters(); virtual void GetOutputFilterParameters();
+    virtual void SetVolume(); virtual void GetVolume(); virtual void SetChannelVolumes(); virtual void GetChannelVolumes();
+    virtual void SetOutputMatrix(); virtual void GetOutputMatrix(); virtual void DestroyVoice(); virtual void Start();
+    virtual void Stop(); virtual void SubmitSourceBuffer(); virtual void FlushSourceBuffers(); virtual void Discontinuity();
+    virtual void ExitLoop();
     virtual void GetState(XAUDIO2_VOICE_STATE* pVoiceState);
 };
 
@@ -966,8 +966,8 @@ public:
     uint64_t unk40;
     uint64_t File;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t QueuedMessages_pHead;
+    uint64_t QueuedMessages_pTail;
     void* spSource;
     const void* pCategory;
     const void* pOutputModel;
@@ -1009,7 +1009,7 @@ private:
 
 public:
     // The X3DAudio curve, DSP settings, emitter and cone (packed structures) are not modelled yet.
-    uint64_t unk0d8;
+    uint64_t Curve_pPoints;
     uint64_t unk0e0;
     uint64_t unk0e8;
     uint64_t unk0f0;
@@ -1197,26 +1197,26 @@ namespace ns_BSXAudio2GameSound_PauseImpl {
 class IXAudio2SourceVoice
 {
 public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0a();
-    virtual void Slot0b();
-    virtual void Slot0c();
-    virtual void Slot0d();
-    virtual void Slot0e();
-    virtual void Slot0f();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
+    virtual void GetVoiceDetails();
+    virtual void SetOutputVoices();
+    virtual void SetEffectChain();
+    virtual void EnableEffect();
+    virtual void DisableEffect();
+    virtual void GetEffectState();
+    virtual void SetEffectParameters();
+    virtual void GetEffectParameters();
+    virtual void SetFilterParameters();
+    virtual void GetFilterParameters();
+    virtual void SetOutputFilterParameters();
+    virtual void GetOutputFilterParameters();
+    virtual void SetVolume();
+    virtual void GetVolume();
+    virtual void SetChannelVolumes();
+    virtual void GetChannelVolumes();
+    virtual void SetOutputMatrix();
+    virtual void GetOutputMatrix();
+    virtual void DestroyVoice();
+    virtual void Start();
     virtual int Stop(unsigned int flags, unsigned int operationSet);
 };
 
@@ -1655,28 +1655,28 @@ void BSXAudio2StreamState_UnregisterForStreamEvents(void* target, void* argument
 class BSXAudio2GameSound
 {
 public:
-    virtual void v00();
+    virtual void OutputModelChangedImpl();
     virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
-    virtual void v38();
-    virtual void v40();
-    virtual void v48();
-    virtual void v50();
-    virtual void v58();
-    virtual void v60();
-    virtual void v68();
-    virtual void v70();
-    virtual void v78();
-    virtual void v80();
-    virtual void v88();
-    virtual void v90();
-    virtual void v98();
-    virtual void va0();
-    virtual void va8();
+    virtual void IsSeeking();
+    virtual void GetCurrentPlaybackPosition();
+    virtual void PriorityTest();
+    virtual void SyncOpen();
+    virtual void StartAsyncOpen();
+    virtual void TestAsyncOpenReady();
+    virtual void FinishAsyncOpen();
+    virtual void HandleExternalOpen();
+    virtual void Prepare();
+    virtual void Copy();
+    virtual void UpdateEmitterPosition();
+    virtual void Update();
+    virtual void DoApplyFrequency();
+    virtual void Seek();
+    virtual void WaitForSyncedSeek();
+    virtual void SeekForClone();
+    virtual void PlayImpl();
+    virtual void PauseImpl();
+    virtual void StopImpl();
+    virtual void StartSyncedPlaybackImpl();
     virtual void StopSyncedPlaybackImpl();       // 0xb0
 
     char pad08[0x90];

@@ -378,10 +378,10 @@ struct NodeBase;
 struct BSMagicShaderParticles
 {
     uint8_t pad0[0x8];
-    NodeBase* m8;
+    NodeBase* spParticlesRoot_m_pObject;
     uint8_t pad10[0x1];
-    unsigned char m11;
-    unsigned char m12;
+    unsigned char bAttached;
+    unsigned char bStopped;
 };
 
 struct FadeNode;
@@ -488,23 +488,23 @@ extern "C" void* BSFadeNode_AtomicUpdateGeomArray(RefObj*, int);
 
 void BSMagicShaderParticles_Remove(BSMagicShaderParticles* apThis)
 {
-    if (apThis->m11 != 0)
+    if (apThis->bAttached != 0)
     {
-        void* value = apThis->m8;
+        void* value = apThis->spParticlesRoot_m_pObject;
         StopFlag flag = {};
         BSVisit_TraverseScenegraphAVObjects_lambda_4d73cf71(value, flag.stopped);
-        NodeBase* value9 = (NodeBase *)(apThis->m8->m28);
-        if (apThis->m8->m28 != 0)
+        NodeBase* value9 = (NodeBase *)(apThis->spParticlesRoot_m_pObject->m28);
+        if (apThis->spParticlesRoot_m_pObject->m28 != 0)
         {
-            FadeNode* value3 = apThis->m8->m28;
-            FlagsObj* result2 = BSXFlags_Find(apThis->m8->m28);
+            FadeNode* value3 = apThis->spParticlesRoot_m_pObject->m28;
+            FlagsObj* result2 = BSXFlags_Find(apThis->spParticlesRoot_m_pObject->m28);
             result2->m18 &= -0x401;
-            RefObj* result3 = BSFadeNode_FindParentFadeNode(apThis->m8);
+            RefObj* result3 = BSFadeNode_FindParentFadeNode(apThis->spParticlesRoot_m_pObject);
             if (result3 != 0)
             {
                 _InterlockedIncrement((long*)&result3->m8);
             }
-            value3->vf61(apThis->m8);
+            value3->vf61(apThis->spParticlesRoot_m_pObject);
             if (result3 != 0)
             {
                 result3->m108 &= -0x40000001;
@@ -518,18 +518,18 @@ void BSMagicShaderParticles_Remove(BSMagicShaderParticles* apThis)
             value9 = (NodeBase *)(value3);
         }
     }
-    if (apThis->m8 != 0)
+    if (apThis->spParticlesRoot_m_pObject != 0)
     {
-        NodeBase* value10 = apThis->m8;
-        apThis->m8 = 0;
+        NodeBase* value10 = apThis->spParticlesRoot_m_pObject;
+        apThis->spParticlesRoot_m_pObject = 0;
         long count1 = _InterlockedDecrement((long*)&value10->m8);
         if (count1 == 0)
         {
             value10->vf1();
         }
     }
-    apThis->m11 = 0;
-    apThis->m12 = 0;
+    apThis->bAttached = 0;
+    apThis->bStopped = 0;
 }
 }   // namespace ns_BSMagicShaderParticles_Remove
 
@@ -1015,24 +1015,24 @@ public:
 class NiAVObject {
 public:
     virtual ~NiAVObject();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual void Unk40();
-    virtual void Unk48();
-    virtual void Unk50();
-    virtual void Unk58();
-    virtual void Unk60();
-    virtual void Unk68();
-    virtual void Unk70();
-    virtual void Unk78();
-    virtual void Unk80();
-    virtual void Unk88();
-    virtual NiParticleSystem* Unk90();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual NiParticleSystem* IsParticleSystem();
 };
 
 // The settings the visitor reads.
@@ -1074,7 +1074,7 @@ public:
 
 uint32_t Unknown_Visitor::BSMagicShaderParticles_lambda_dd558914_operator_call(NiAVObject* apObj)
 {
-    NiParticleSystem* system = apObj->Unk90();
+    NiParticleSystem* system = apObj->IsParticleSystem();
     if (system) {
         NiTListItem<NiPointer<NiPSysModifier> >* pos = system->m_kModifierList.m_pkHead;
         while (pos) {
@@ -1652,23 +1652,23 @@ class NiAVObject
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Slot03();
     virtual NiNode* AsNode();  // slot 4
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
     virtual ObjectExtra* GetExtra();  // slot 18
 };
 

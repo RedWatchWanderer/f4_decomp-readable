@@ -1021,8 +1021,8 @@ struct RefCountedObject
 
 struct BGSObjectInstance
 {
-    void* m0;
-    RefCountedObject* m8;
+    void* pObject;
+    RefCountedObject* spInstanceData_pPtr;
 };
 
 extern "C" void BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_ConstructDefaultItems(void*, uint32_t, uint32_t);
@@ -1049,7 +1049,7 @@ bool BSTArray_BGSObjectInstance::BSTArray_BGSObjectInstance_BSTArrayHeapAllocato
                 uint64_t count = size;
                 do
                 {
-                    RefCountedObject* obj = entry->m8;
+                    RefCountedObject* obj = entry->spInstanceData_pPtr;
                     if (obj != nullptr)
                     {
                         if (_InterlockedDecrement(&obj->refCount) == 0)

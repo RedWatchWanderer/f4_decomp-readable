@@ -254,9 +254,9 @@ extern "C" void hclConstraintSet_ctor_hclConstraintSetType(void* self, uint32_t 
 struct hclTransitionConstraintSet {
     void** vftable;
     uint8_t unk08[0x18];
-    void* unk20;
-    uint32_t unk28;
-    uint32_t unk2c;
+    void* m_perParticleData_m_data;
+    uint32_t m_perParticleData_m_size;
+    uint32_t m_perParticleData_m_capacityAndFlags;
 };
 
 extern "C" void* hclTransitionConstraintSet_vftable;
@@ -267,9 +267,9 @@ extern "C" hclTransitionConstraintSet* hclTransitionConstraintSet_ctor(hclTransi
     hclConstraintSet_ctor_hclConstraintSetType(self, 8);
     self->vftable = vtbl;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->unk2c = 0x80000000U;
-    self->unk20 = nullptr;
-    self->unk28 = 0;
+    self->m_perParticleData_m_capacityAndFlags = 0x80000000U;
+    self->m_perParticleData_m_data = nullptr;
+    self->m_perParticleData_m_size = 0;
     return self;
 }
 }   // namespace ns_hclTransitionConstraintSet_ctor_hclTransitionConstraintSetCpu
@@ -344,16 +344,16 @@ struct hkMemoryRouter {
     static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_stack_m_impl;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_stack_m_cur;
+    uint64_t m_stack_m_end;
+    uint64_t m_stack_m_firstNonLifoEnd;
+    uint64_t m_stack_m_cachedEmptySlab;
+    uint64_t m_stack_m_slabAllocator;
+    uint64_t m_stack_m_largeAllocator;
+    uint64_t m_stack_m_internalAllocator;
+    uint64_t m_temp;
     hkMemoryAllocator* heap;
 };
 
@@ -410,11 +410,11 @@ class hclTransitionConstraintSet {
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void createInstanceData();
+    virtual void spuSupported();
+    virtual void spuElfsSupported();
     virtual void getBufferUsage(void* target);
 
     char pad8[0x18];
@@ -473,13 +473,13 @@ public:
     class PreserveVelocityFunctor {};
     virtual void v0();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void createInstanceData();
+    virtual void spuSupported();
+    virtual void spuElfsSupported();
+    virtual void getBufferUsage();
+    virtual void getTransformSetUsage();
     char pad08[0x18];
 };
 

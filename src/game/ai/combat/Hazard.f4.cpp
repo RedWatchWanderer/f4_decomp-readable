@@ -729,10 +729,10 @@ class TESModel
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unknown028();
     virtual void unknown030();
     virtual const char* GetModel() const;
@@ -743,7 +743,7 @@ class BGSHazardLeadingBases
 {
 public:
     virtual void unknown000();
-    uint8_t unknown008[0x70];
+    uint8_t GetFormComponentType[0x70];
 };
 
 // src: PDB 1.10.155 (the base order and the offsets)

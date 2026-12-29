@@ -288,17 +288,17 @@ public:
 
 	uint64_t unk00;  // 00
 	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
+	uint64_t pMovementState;  // 10
 	uint64_t unk18;  // 18
 	uint64_t unk20;  // 20
-	uint64_t unk28;  // 28
-	uint64_t unk30;  // 30
+	uint64_t spRequest_pPtr;  // 28
+	uint64_t spPath_pPtr;  // 30
 };
 
 void MovementPathManagerAgentLoadedAreaMonitor::SaveGame(SaveStream* a_stream)
 {
-	a_stream->Serialize12(&unk28);
-	a_stream->Serialize13(&unk30);
+	a_stream->Serialize12(&spRequest_pPtr);
+	a_stream->Serialize13(&spPath_pPtr);
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_SaveGame
 
@@ -669,10 +669,10 @@ struct MovementPathManagerAgentLoadedAreaMonitor {
     const void* const* vtable;
     char unknown08[0x10];
     const void* const* vtableIMovementPathManagerAgent;
-    uint32_t field20;
+    uint32_t MyID;
     char unknown24[0x04];
-    uint64_t field28;
-    uint64_t field30;
+    uint64_t spRequest_pPtr;
+    uint64_t spPath_pPtr;
 };
 
 // base class constructor
@@ -688,9 +688,9 @@ MovementPathManagerAgentLoadedAreaMonitor* CreateMovementPathManagerAgentLoadedA
         MovementPathManagerAgent_ctor(object);
         object->vtable = MovementPathManagerAgentLoadedAreaMonitor_vftable_MovementAgent;
         object->vtableIMovementPathManagerAgent = MovementPathManagerAgentLoadedAreaMonitor_vftable_IMovementPathManagerAgent;
-        object->field20 = 0;
-        object->field28 = 0;
-        object->field30 = 0;
+        object->MyID = 0;
+        object->spRequest_pPtr = 0;
+        object->spPath_pPtr = 0;
         return object;
     }
     return 0;

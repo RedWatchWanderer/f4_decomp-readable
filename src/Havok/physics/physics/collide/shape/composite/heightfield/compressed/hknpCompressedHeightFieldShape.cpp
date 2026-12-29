@@ -153,15 +153,15 @@ namespace ns_hkMemoryAllocator_bufAlloc_unsigned_short {
 struct hkMemoryAllocator
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int& n);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int& n);
 };
 
 unsigned short* hkMemoryAllocator_bufAlloc_unsigned_short(hkMemoryAllocator* object, int& reqNumInOut)
 {
     int n = reqNumInOut + reqNumInOut;
-    void* result = object->unknown018(n);
+    void* result = object->bufAlloc(n);
     reqNumInOut = n / 2;
     return (unsigned short*)result;
 }

@@ -563,7 +563,7 @@ void hknpArrayAction::getBodies(const hknpBodyId*& bodiesOut, int& numBodiesOut)
 namespace ns_hknpArrayAction_removeBody {
 struct hknpBodyId
 {
-	unsigned int unk00;
+	unsigned int m_value;
 };
 
 struct BodyIdArray_hy73
@@ -575,7 +575,7 @@ struct BodyIdArray_hy73
 	{
 		for (int i = 0; i < m_size; ++i)
 		{
-			if (m_data[i].unk00 == id.unk00)
+			if (m_data[i].m_value == id.m_value)
 				return i;
 		}
 		return -1;
@@ -586,7 +586,7 @@ struct hknpArrayAction
 {
 	void* unk00;
 	void* unk08;
-	void* unk10;
+	void* m_userData;
 	BodyIdArray_hy73 m_bodyIds;
 
 	void removeBody(hknpBodyId bodyId);
@@ -600,7 +600,7 @@ void hknpArrayAction::removeBody(hknpBodyId bodyId)
 		int i = m_bodyIds.indexOf(bodyId);
 		if (i == -1)
 			return;
-		m_bodyIds.m_data[i].unk00 = 0x7fffffff;
+		m_bodyIds.m_data[i].m_value = 0x7fffffff;
 	}
 }
 }   // namespace ns_hknpArrayAction_removeBody

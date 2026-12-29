@@ -280,31 +280,31 @@ class ReferenceEffectController
 {
   public:
     virtual ~ReferenceEffectController();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void HandleEvent();
+    virtual void GetElapsedTime();
+    virtual void GetScale();
+    virtual void SwitchAttachedRoot();
     virtual const NiPoint3& GetSourcePosition() const;
     virtual bool GetUseSourcePosition() const;
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
+    virtual void GetNoInitialFlare();
+    virtual void GetEffectPersists();
+    virtual void GetGoryVisuals();
+    virtual void RemoveHitEffect();
+    virtual void GetTargetReference();
+    virtual void GetHitEffectArt();
+    virtual void GetHitEffectShader();
+    virtual void GetManagerHandlesSaveLoad();
+    virtual void GetAttachRoot();
+    virtual void GetParticleAttachExtent();
+    virtual void GetUseParticleAttachExtent();
+    virtual void GetDoParticles();
+    virtual void GetParticlesUseLocalSpace();
+    virtual void GetUseRootWorldRotate();
+    virtual void GetIsRootActor();
+    virtual void GetClearWhenCellIsUnloaded();
+    virtual void EffectShouldFaceTarget();
+    virtual void GetFacingTarget();
+    virtual void GetShaderUseParentCell();
     virtual bool EffectAttachesToCamera() const;
     virtual bool EffectRotatesWithCamera() const;
 };
@@ -313,20 +313,20 @@ class RefAttachTechniqueInput
 {
   public:
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t spRoot_m_pObject;
+    uint64_t spAttaching_m_pObject;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t pObject;
+    uint64_t pRace;
+    uint64_t pHavokWorld;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t TechniqueSuffix_pData;
 };
 
 class BGSLoadGameSubBuffer
 {
   public:
-    uint64_t unk00;
+    uint64_t Buffer_pBuffer;
 };
 
 class BSUtilities
@@ -355,31 +355,31 @@ class ReferenceEffect
 {
   public:
     virtual ~ReferenceEffect();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unknown018();
     virtual void unknown020();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
     virtual void CreateClone();
     virtual void LoadBinary();
     virtual void LinkObject();
@@ -398,7 +398,7 @@ class ReferenceEffect
     virtual void Attach();
     virtual void Detach();
     virtual void Update();
-    virtual void unknown160();
+    virtual void Get3D();
     virtual void GetManagerHandlesSaveLoad();
     virtual void GetClearWhenCellIsUnloaded();
     virtual void GetType();
@@ -425,7 +425,7 @@ class ReferenceEffect
     static void GetAimVectorEndpoint(TESObjectREFR* pkReference, NiPoint3& kPoint);
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pCell;
     uint64_t unk20;
     uint64_t unk28;
     ReferenceEffectController* pController;
@@ -440,8 +440,8 @@ class ModelReferenceEffect : public ReferenceEffect
     virtual void UpdateParentCell(NiAVObject* pkObject);
     virtual void UpdatePosition();
     uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t spAnimationGraphManager_pPtr;
+    uint64_t spLoadingTask_m_pObject;
     uint64_t unk60;
     RefAttachTechniqueInput HitEffectArtData;
     BGSLoadGameSubBuffer LoadedDataSubBuffer;

@@ -51,9 +51,9 @@ class TESForm
 {
 public:
     virtual ~TESForm();
-    virtual void vf01(); virtual void vf02(); virtual void vf03(); virtual void vf04(); virtual void vf05();
-    virtual void vf06(); virtual void vf07(); virtual void vf08(); virtual void vf09(); virtual void vf0a();
-    virtual void vf0b(); virtual void vf0c();
+    virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void vf05();
+    virtual void vf06(); virtual void InitializeData(); virtual void ClearData(); virtual void Load(); virtual void LoadPartial();
+    virtual void LoadEdit(); virtual void CreateDuplicateForm();
     // src: reasoned name (slot 13, sets change flags)
     virtual void AddChange(uint32_t aiChangeFlags);
     // src: reasoned name (slot 14, clears change flags)
@@ -849,23 +849,23 @@ public:
     uint64_t unk30;             // 30
     uint64_t unk38;             // 38
     uint16_t cellFlags;         // 40
-    uint16_t unk42;             // 42
+    uint16_t sCellGameFlags;             // 42
     uint32_t unk44;             // 44
-    uint64_t unk48;             // 48
-    uint64_t unk50;             // 50
-    uint64_t unk58;             // 58
+    uint64_t spExtraList_pPtr;             // 48
+    uint64_t pCellDataInterior;             // 50
+    uint64_t pCellLand;             // 58
     uint64_t unk60;             // 60
-    uint64_t unk68;             // 68
-    uint64_t unk70;             // 70
+    uint64_t pNavMeshes;             // 68
+    uint64_t ReferencesA_pBuffer;             // 70
     uint64_t unk78;             // 78
     uint64_t unk80;             // 80
-    uint64_t unk88;             // 88
+    uint64_t spAutoWater_pPtr;             // 88
     uint64_t unk90;             // 90
     uint64_t unk98;             // 98
     uint64_t unka0;             // a0
-    uint64_t unka8;             // a8
+    uint64_t WaterSet_pTerminator;             // a8
     uint64_t unkb0;             // b0
-    uint64_t unkb8;             // b8
+    uint64_t WaterSet_pTable;             // b8
     uint64_t unkc0;             // c0
     TESWorldSpace* worldSpace;  // c8
 };
@@ -886,13 +886,13 @@ public:
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
@@ -903,11 +903,11 @@ public:
     NiPoint3 location;                      // d0
     float unkdc;                            // dc
     // src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes: the first base sub-object of Actor after it starts at 110)
-    uint64_t unke0;                         // e0
+    uint64_t data_pObjectReference;                         // e0
     uint64_t unke8;                         // e8
-    uint64_t unkf0;                         // f0
-    uint64_t unkf8;                         // f8
-    uint64_t unk100;                        // 100
+    uint64_t pLoadedData;                         // f0
+    uint64_t pInventoryList;                         // f8
+    uint64_t spExtraList_pPtr;                        // 100
     uint64_t unk108;                        // 108
 };
 
@@ -930,7 +930,7 @@ public:
     // src: PC_PDB_2019 (base sub-objects: MagicTarget at 110, ActorState at 128, six event sinks from 138,
     // IPostAnimationChannelUpdateFunctor at 168 and four event sources of 0x58 bytes each from 170)
     void* magicTarget;                      // 110  MagicTarget (its virtual table pointer)
-    uint64_t unk118;                        // 118
+    uint64_t pPostUpdateDispelList;                        // 118
     uint64_t unk120;                        // 120
     void* actorState;                       // 128  ActorState (its virtual table pointer)
     uint64_t unk130;                        // 130
@@ -943,7 +943,7 @@ public:
     void* postAnimationChannelUpdateFunctor;   // 168  IPostAnimationChannelUpdateFunctor
     // BSTEventSource<MovementMessageUpdateRequestImmediate>, 170 to 1c8
     uint64_t unk170;                        // 170
-    uint64_t unk178;                        // 178
+    uint64_t pSinksA_pBuffer;                        // 178
     uint64_t unk180;                        // 180
     uint64_t unk188;                        // 188
     uint64_t unk190;                        // 190
@@ -961,7 +961,7 @@ public:
     uint64_t unk1e8;                        // 1e8
     uint64_t unk1f0;                        // 1f0
     uint64_t unk1f8;                        // 1f8
-    uint64_t unk200;                        // 200
+    uint64_t pPendingUnregistersA_pBuffer;                        // 200
     uint64_t unk208;                        // 208
     uint64_t unk210;                        // 210
     uint64_t unk218;                        // 218
@@ -970,7 +970,7 @@ public:
     uint64_t unk228;                        // 228
     uint64_t unk230;                        // 230
     uint64_t unk238;                        // 238
-    uint64_t unk240;                        // 240
+    uint64_t pPendingRegistersA_pBuffer;                        // 240
     uint64_t unk248;                        // 248
     uint64_t unk250;                        // 250
     uint64_t unk258;                        // 258
@@ -1231,23 +1231,23 @@ public:
     uint64_t unk30;             // 30
     uint64_t unk38;             // 38
     uint16_t cellFlags;         // 40
-    uint16_t unk42;             // 42
+    uint16_t sCellGameFlags;             // 42
     uint32_t unk44;             // 44
-    uint64_t unk48;             // 48
-    uint64_t unk50;             // 50
-    uint64_t unk58;             // 58
+    uint64_t spExtraList_pPtr;             // 48
+    uint64_t pCellDataInterior;             // 50
+    uint64_t pCellLand;             // 58
     uint64_t unk60;             // 60
-    uint64_t unk68;             // 68
-    uint64_t unk70;             // 70
+    uint64_t pNavMeshes;             // 68
+    uint64_t ReferencesA_pBuffer;             // 70
     uint64_t unk78;             // 78
     uint64_t unk80;             // 80
-    uint64_t unk88;             // 88
+    uint64_t spAutoWater_pPtr;             // 88
     uint64_t unk90;             // 90
     uint64_t unk98;             // 98
     uint64_t unka0;             // a0
-    uint64_t unka8;             // a8
+    uint64_t WaterSet_pTerminator;             // a8
     uint64_t unkb0;             // b0
-    uint64_t unkb8;             // b8
+    uint64_t WaterSet_pTable;             // b8
     uint64_t unkc0;             // c0
     TESWorldSpace* worldSpace;  // c8
 };
@@ -1268,13 +1268,13 @@ public:
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
@@ -1285,11 +1285,11 @@ public:
     NiPoint3 location;                      // d0
     float unkdc;                            // dc
     // src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes: the first base sub-object of Actor after it starts at 110)
-    uint64_t unke0;                         // e0
+    uint64_t data_pObjectReference;                         // e0
     uint64_t unke8;                         // e8
-    uint64_t unkf0;                         // f0
-    uint64_t unkf8;                         // f8
-    uint64_t unk100;                        // 100
+    uint64_t pLoadedData;                         // f0
+    uint64_t pInventoryList;                         // f8
+    uint64_t spExtraList_pPtr;                        // 100
     uint64_t unk108;                        // 108
 };
 
@@ -1312,7 +1312,7 @@ public:
     // src: PC_PDB_2019 (base sub-objects: MagicTarget at 110, ActorState at 128, six event sinks from 138,
     // IPostAnimationChannelUpdateFunctor at 168 and four event sources of 0x58 bytes each from 170)
     void* magicTarget;                      // 110  MagicTarget (its virtual table pointer)
-    uint64_t unk118;                        // 118
+    uint64_t pPostUpdateDispelList;                        // 118
     uint64_t unk120;                        // 120
     void* actorState;                       // 128  ActorState (its virtual table pointer)
     uint64_t unk130;                        // 130
@@ -1325,7 +1325,7 @@ public:
     void* postAnimationChannelUpdateFunctor;   // 168  IPostAnimationChannelUpdateFunctor
     // BSTEventSource<MovementMessageUpdateRequestImmediate>, 170 to 1c8
     uint64_t unk170;                        // 170
-    uint64_t unk178;                        // 178
+    uint64_t pSinksA_pBuffer;                        // 178
     uint64_t unk180;                        // 180
     uint64_t unk188;                        // 188
     uint64_t unk190;                        // 190
@@ -1343,7 +1343,7 @@ public:
     uint64_t unk1e8;                        // 1e8
     uint64_t unk1f0;                        // 1f0
     uint64_t unk1f8;                        // 1f8
-    uint64_t unk200;                        // 200
+    uint64_t pPendingUnregistersA_pBuffer;                        // 200
     uint64_t unk208;                        // 208
     uint64_t unk210;                        // 210
     uint64_t unk218;                        // 218
@@ -1352,7 +1352,7 @@ public:
     uint64_t unk228;                        // 228
     uint64_t unk230;                        // 230
     uint64_t unk238;                        // 238
-    uint64_t unk240;                        // 240
+    uint64_t pPendingRegistersA_pBuffer;                        // 240
     uint64_t unk248;                        // 248
     uint64_t unk250;                        // 250
     uint64_t unk258;                        // 258
@@ -1479,7 +1479,7 @@ public:
     // src: modding-community layout (the package flags at 20 and the package type at 24)
     uint32_t packFlags;             // 20
     uint8_t packType;               // 24
-    uint8_t unk25;                  // 25
+    uint8_t PackData_cInterruptOverrideType;                  // 25
     uint16_t unk26;                 // 26
     uint64_t unk28;                 // 28
     // src: PC_PDB_2019 (the members; the member structures are written as plain words)
@@ -1511,7 +1511,7 @@ public:
 class DialoguePackage : public TESPackage
 {
 public:
-    uint32_t unkc8;                             // c8
+    uint32_t hTalkingActor_iBits;                             // c8
     BSPointerHandle<TESObjectREFR> hTarget;     // cc
 };
 

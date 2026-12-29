@@ -20,18 +20,18 @@ void GenerateCRC(unsigned &, unsigned __int64, unsigned);
 class TESForm {
 public:
   virtual ~TESForm();
-  virtual void vf01();
-  virtual void vf02();
-  virtual void vf03();
-  virtual void vf04();
+  virtual void GetFormComponentType();
+  virtual void InitializeDataComponent();
+  virtual void ClearDataComponent();
+  virtual void InitComponent();
   virtual void vf05();
   virtual void vf06();
-  virtual void vf07();
-  virtual void vf08();
-  virtual void vf09();
-  virtual void vf10();
-  virtual void vf11();
-  virtual void vf12();
+  virtual void InitializeData();
+  virtual void ClearData();
+  virtual void Load();
+  virtual void LoadPartial();
+  virtual void LoadEdit();
+  virtual void CreateDuplicateForm();
   virtual void MarkChanged(unsigned);
   TESFile *GetFile(int) const;
   char pad08[0x08];

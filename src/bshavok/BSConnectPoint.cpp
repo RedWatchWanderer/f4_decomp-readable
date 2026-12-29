@@ -275,10 +275,10 @@ class NiBinaryStream {
 public:
     virtual ~NiBinaryStream();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     // Writes raw bytes and returns how many were written.  src: reasoned name
     virtual size_t DoWrite(const void* buffer, size_t bytes);
 
@@ -390,24 +390,24 @@ public:
     uint64_t unk2F8;
     uint64_t unk300;
     uint64_t unk308;
-    uint64_t unk310;
+    uint64_t m_pkSearchPath;
     uint64_t unk318;
-    uint64_t unk320;
+    uint64_t m_kObjects_m_pBase;
     uint64_t unk328;
     uint64_t unk330;
     uint64_t unk338;
-    uint64_t unk340;
+    uint64_t m_kObjectSizes_m_pBase;
     uint64_t unk348;
     uint64_t unk350;
     uint64_t unk358;
-    uint64_t unk360;
+    uint64_t m_kTopObjects_m_pBase;
     uint64_t unk368;
     uint64_t unk370;
     uint64_t unk378;
-    uint64_t unk380;
+    uint64_t m_kFixedStrings_m_pBase;
     uint64_t unk388;
     uint64_t unk390;
-    uint64_t unk398;
+    uint64_t m_pkIstr;
 
     NiBinaryStream* ostr;  // 3A0
 };
@@ -509,7 +509,7 @@ public:
 
 class NiExtraData : public NiObject {
 public:
-    uint64_t unk10;
+    uint64_t m_kName_pData;
 };
 
 struct ChildArray {
@@ -1188,12 +1188,12 @@ public:
 class NiNode : public NiObjectNET
 {
 public:
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0a();
-    virtual void v0b(); virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b(); virtual void v1c(); virtual void v1d(); virtual void v1e();
-    virtual void v1f(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
-    virtual void v29(); virtual void v2a(); virtual void v2b(); virtual void v2c(); virtual void v2d(); virtual void v2e(); virtual void v2f(); virtual void v30(); virtual void v31(); virtual void v32();
-    virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void DeleteThis(); virtual void GetRTTI(); virtual void v03(); virtual void v04(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode(); virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape();
+    virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight();
+    virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary();
+    virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void UpdateControllers();
+    virtual void PerformOp(); virtual void AttachProperty(); virtual void SetMaterialNeedsUpdate(); virtual void SetDefaultMaterialNeedsUpdateFlag(); virtual void SetAppCulled(); virtual void GetObjectByName(); virtual void SetSelectiveUpdateFlags(); virtual void UpdateDownwardPass(); virtual void UpdateSelectedDownwardPass(); virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound(); virtual void UpdateWorldData(); virtual void UpdateTransformAndBounds(); virtual void UpdateTransforms(); virtual void PreAttachUpdate(); virtual void PostAttachUpdate(); virtual void OnVisible();
     virtual void AttachChild(NiNode* apChild, bool abFirstAvail);
 };
 
@@ -1520,7 +1520,7 @@ struct TargetHolder {
 
 class BSScrapArrayAllocator {
 public:
-    uint64_t f0;
+    uint64_t pScrapHeap;
     void** data;
     uint32_t capacity;
 };

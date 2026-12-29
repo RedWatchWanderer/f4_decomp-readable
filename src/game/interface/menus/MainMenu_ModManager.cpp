@@ -274,12 +274,12 @@ struct VirtualKeyboardInfo {
 
 class BSVirtualKeyboardDevice {
 public:
-  virtual void Unk00();
-  virtual void Unk01();
-  virtual void Unk02();
-  virtual void Unk03();
+  virtual void Initialize();
+  virtual void Poll();
+  virtual void Shutdown();
+  virtual void IsConnected();
   virtual void Unk04();
-  virtual void Unk05();
+  virtual void ClearInputState();
   virtual void Open(VirtualKeyboardInfo &info);
 };
 
@@ -3041,9 +3041,9 @@ struct BSGameDataSystemUtility
     uint64_t unk420;
     uint64_t unk428;
     uint64_t unk430;
-    uint64_t unk438;
+    uint64_t pcCacheDrivePartitionPrefixesA;
     uint64_t unk440;
-    uint32_t unk448;
+    uint32_t uiAttributes;
     char dataPath[0x104];
 };
 

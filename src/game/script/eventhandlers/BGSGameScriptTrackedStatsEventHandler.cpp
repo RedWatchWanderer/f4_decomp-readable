@@ -788,10 +788,10 @@ class BSStorage
 {
 public:
     virtual ~BSStorage();
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual BSStorageDefs::ErrorCode Write(unsigned __int64 auiNumBytes, const void* apBuffer);
 
     template <class T>
@@ -1061,10 +1061,10 @@ class BSStorage
 {
 public:
     virtual ~BSStorage();
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual BSStorageDefs::ErrorCode Write(uint64_t aNumBytes, const char* apBytes);
 
     template <class T>
@@ -1104,10 +1104,10 @@ namespace BSScript
     {
     public:
         virtual void v00();
-        virtual void v08();
-        virtual void v10();
-        virtual void v18();
-        virtual void v20();
+        virtual void GetSize();
+        virtual void GetPosition();
+        virtual void Seek();
+        virtual void Read();
         virtual void v28();
         virtual void v30();
         virtual void v38();
@@ -1244,10 +1244,10 @@ struct BSStorageStreamBuffer {
 class BSStorage {
 public:
     virtual void VFunc0();
-    virtual void VFunc1();
-    virtual void VFunc2();
-    virtual void VFunc3();
-    virtual void VFunc4();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual BSStorageDefs::ErrorCode WriteRaw(size_t aLength, const void* apData);
 
     template <class T>
@@ -2290,10 +2290,10 @@ struct BSStorageStream {
 class BSStorage {
 public:
 	virtual ~BSStorage();
-	virtual void v08();
-	virtual void v10();
-	virtual void v18();
-	virtual void v20();
+	virtual void GetSize();
+	virtual void GetPosition();
+	virtual void Seek();
+	virtual void Read();
 	virtual BSStorageDefs::ErrorCode Write(uint64_t aNumBytes, const char* apBytes);
 
 

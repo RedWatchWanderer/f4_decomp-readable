@@ -14,43 +14,43 @@ class Actor;
 class TESObjectDOOR {
 public:
     uint64_t unk0;
-    uint64_t unk8;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t cModel_pData;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unka0;
-    uint64_t unka8;
+    uint64_t pSwapForm;
     uint64_t unkb0;
     uint64_t unkb8;
-    uint64_t unkc0;
+    uint64_t pData;
     uint64_t unkc8;
     uint64_t unkd0;
     uint64_t unkd8;
-    uint64_t unke0;
+    uint64_t pKeywordsA;
     uint64_t unke8;
     uint64_t unkf0;
-    uint64_t unkf8;
+    uint64_t pTerminal;
     uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
+    uint64_t AltOpenText_StringData_pData;
+    uint64_t AltCloseText_StringData_pData;
+    uint64_t pOpenSound;
+    uint64_t pCloseSound;
+    uint64_t pLoopSound;
     uint8_t cFlags;  // +0x130
     static bool CanActorIgnoreLock(class DoorLock* apDoorLock, Actor* apActor, class TESObjectREFR* apDoorRef,
                                    bool abactivate, bool abmovement);
@@ -59,11 +59,11 @@ public:
 class TESObjectCELL {
 public:
     uint64_t unk0;
-    uint64_t unk8;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk30;
     uint64_t unk38;
     uint16_t cCellFlags;  // +0x40
@@ -89,7 +89,7 @@ struct OBJ_REFR {
 class TESObjectREFR {
 public:
     uint64_t unk0;
-    uint64_t unk8;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -101,13 +101,13 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;

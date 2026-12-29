@@ -2391,19 +2391,19 @@ public:
     float computeStartTime(void) const;
 
     uint8_t unknown000[0xac];
-    float unknown0ac;
+    float m_startTime;
     uint8_t unknown0b0[0x04];
-    float unknown0b4;
+    float m_enforcedDuration;
 };
 
 float hkbClipGenerator::computeStartTime(void) const
 {
     float duration = getDurationLocalTime();
     float startTime;
-    if (unknown0b4 > 0.0f)
-        startTime = unknown0ac / unknown0b4 * duration;
+    if (m_enforcedDuration > 0.0f)
+        startTime = m_startTime / m_enforcedDuration * duration;
     else
-        startTime = unknown0ac;
+        startTime = m_startTime;
     if (startTime > duration)
         startTime = duration;
     return startTime;
@@ -3125,7 +3125,7 @@ class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject() const;   // 18
     void removeReference() const {
         if (m_memSizeAndFlags != 0) {

@@ -83,16 +83,16 @@ public:
     virtual void activate(const hkbContext& context);
 
     uint8_t unknown008[0x78];
-    float unknown080;
-    float unknown084;
-    uint8_t unknown088;
+    float m_timeSinceBegin;
+    float m_timeStep;
+    uint8_t m_initNextModify_m_bool;
 };
 
 void hkbGetUpModifier_activate(hkbGetUpModifier* object, const hkbContext& context)
 {
-    object->unknown088 = 1;
-    object->unknown080 = 0.0f;
-    object->unknown084 = 0.0f;
+    object->m_initNextModify_m_bool = 1;
+    object->m_timeSinceBegin = 0.0f;
+    object->m_timeStep = 0.0f;
 }
 }   // namespace ns_hkbGetUpModifier_activate
 

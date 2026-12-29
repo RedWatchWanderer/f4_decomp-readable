@@ -273,37 +273,37 @@ struct hkbJigglerModifier
 {
     virtual void v00();
     virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
+    virtual void activate();
+    virtual void update();
+    virtual void handleEvent();
+    virtual void deactivate();
+    virtual void getMaxNumChildren();
+    virtual void getChildren();
+    virtual void isValid();
+    virtual void precompute();
+    virtual void cloneNode();
+    virtual void createInternalState();
+    virtual void getInternalState();
+    virtual void getInternalStateUser();
+    virtual void setInternalState();
+    virtual void setInternalStateUser();
+    virtual void getActiveEvents();
+    virtual void getActiveVariablesSpecial();
     virtual void modify(hkbContext const& context, hkbGeneratorOutput& inOut);
-    virtual void v24(hkbContext const& context, hkbGeneratorOutput& inOut, float timeStep);
-    virtual void v25();
-    virtual void v26();
+    virtual void predictiveModify(hkbContext const& context, hkbGeneratorOutput& inOut, float timeStep);
+    virtual void modifySyncInfo();
+    virtual void modifyPartitionInfo();
 };
 
 // src: PC_PDB_2019 0x141ee6290
 void hkbJigglerModifier::modify(hkbContext const& context, hkbGeneratorOutput& inOut)
 {
-    v24(context, inOut, 0.0f);
+    predictiveModify(context, inOut, 0.0f);
 }
 }   // namespace ns_hkbJigglerModifier_modify
 
@@ -1058,7 +1058,7 @@ namespace ns_hkArray_hkbJigglerGroup_hkContainerHeapAllocator_clearAndDeallocate
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

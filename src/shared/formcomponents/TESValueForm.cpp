@@ -261,19 +261,19 @@ class TESForm
 {
 public:
     virtual void Unk000();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk028();
     virtual void Unk030();
-    virtual void Unk038();
-    virtual void Unk040();
-    virtual void Unk048();
-    virtual void Unk050();
-    virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068(int32_t arg);
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange(int32_t arg);
 
     uint32_t unk08;
 };
@@ -292,7 +292,7 @@ void TESValueForm_SetFormValue(TESValueForm* self, int32_t value)
     self->unk08 = value;
     TESForm* form = (TESForm*)RTDynamicCast(self, 0, &typeid(TESValueForm), &typeid(TESForm), 0);
     if (form)
-        form->Unk068(2);
+        form->AddChange(2);
 }
 }   // namespace ns_TESValueForm_SetFormValue
 

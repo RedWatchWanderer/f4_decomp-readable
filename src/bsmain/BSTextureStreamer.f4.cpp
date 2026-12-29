@@ -2611,7 +2611,7 @@ struct EntryBase
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName_pData;
     uint64_t unk18;
 };
 class IEntryDB
@@ -2688,11 +2688,11 @@ public:
 class NiTexture : public NiRefObject
 {
 public:
-    uint64_t unk10;
+    uint64_t m_kName_pData;
     uint32_t uiFlags;
     uint32_t unk1c;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_pkPrev;
+    uint64_t m_pkNext;
     BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spStream;
     BSGraphics::Texture* pRendererTexture;
 };
@@ -2778,7 +2778,7 @@ struct StreamChunk
     uint64_t uiOffset;
     uint32_t uiSize;
     uint32_t unk0c;
-    uint64_t unk10;
+    uint64_t m_kName_pData;
 };
 struct TextureRequest
 {
@@ -2796,10 +2796,10 @@ struct TextureRequest
     uint8_t ucStreamIndex;
     uint8_t unk0d;
     uint16_t usChunkOffset;
-    uint64_t unk10;
+    uint64_t m_kName_pData;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_pkPrev;
+    uint64_t m_pkNext;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -2897,7 +2897,7 @@ struct TextureIndex
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName_pData;
     uint64_t unk18;
     StreamArray<BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> > Streams;
     void* apPages[389];
@@ -2914,10 +2914,10 @@ struct LooseTextureSet
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName_pData;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_pkPrev;
+    uint64_t m_pkNext;
 };
 class RequestPool
 {
@@ -2936,7 +2936,7 @@ struct EscalateRequest
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName_pData;
     uint64_t unk18;
 };
 struct EscalateQueue
@@ -2952,10 +2952,10 @@ public:
     virtual ~BSThreadBase();
     virtual unsigned int ThreadProc() = 0;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName_pData;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_pkPrev;
+    uint64_t m_pkNext;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;

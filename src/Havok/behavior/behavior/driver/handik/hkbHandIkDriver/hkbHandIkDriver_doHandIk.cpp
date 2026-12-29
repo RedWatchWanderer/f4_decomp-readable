@@ -40,17 +40,17 @@ class hkaSkeleton
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_parentIndices_m_data;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_bones_m_data;
     int numBones;
     int m_bones_m_capacityAndFlags;
-    uint64_t unk38;
+    uint64_t m_referencePose_m_data;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_referenceFloats_m_data;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t m_floatSlots_m_data;
     int numFloatSlots;
 };
 
@@ -201,9 +201,9 @@ public:
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_characterControllerSetup_m_rigidBodySetup_m_shapeSetup_m_fileName_m_stringAndFlag;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_characterControllerSetup_m_controllerCinfo_m_pntr;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
@@ -211,7 +211,7 @@ public:
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t m_characterPropertyInfos_m_data;
     uint64_t unk78;
     uint64_t m_numBonesPerLod_m_data;
     uint64_t unk88;
@@ -224,12 +224,12 @@ class hkbCharacterSetup
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_retargetingSkeletonMappers_m_data;
     uint64_t unk18;
     const hkaSkeleton* skeleton;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_ragdollToAnimationSkeletonMapper_m_pntr;
+    uint64_t m_animationToRagdollSkeletonMapper_m_pntr;
+    uint64_t m_animationBindingSet_m_pntr;
     const hkbCharacterData* data;
 };
 class hkbCharacter
@@ -237,19 +237,19 @@ class hkbCharacter
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_nearbyCharacters_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_userData;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t m_generatorOutput;
+    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_ragdollDriver_m_pntr;
+    uint64_t m_ragdollInterface_m_pntr;
+    uint64_t m_characterControllerDriver_m_pntr;
+    uint64_t m_footIkDriver_m_pntr;
+    uint64_t m_handIkDriver_m_pntr;
+    uint64_t m_dockingDriver_m_pntr;
+    uint64_t m_aiControlDriver_m_pntr;
     const hkbCharacterSetup* setup;
     __forceinline const hkaSkeleton* getSkeleton() const { return setup->skeleton; }
 };

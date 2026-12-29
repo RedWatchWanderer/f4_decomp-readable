@@ -74,32 +74,32 @@ extern "C" void* ImageSpaceModifierInstanceForm_vftable;
 struct ImageSpaceModifierInstanceForm {
     void* vtable;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t fStrength;
     uint32_t unk14;
-    void* unk18;
+    void* spTarget_m_pObject;
     void* unk20;
-    void* unk28;
-    void* unk30;
-    uint32_t unk38;
+    void* pImageSpaceMod;
+    void* pLastImageSpaceMod;
+    uint32_t fLastStrength;
     uint32_t unk3c;
-    void* unk40;
-    uint32_t unk48;
+    void* spLastTarget_m_pObject;
+    uint32_t fTransitionTime;
     uint32_t unk4c;
 };
 
 extern "C" ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_ctor(ImageSpaceModifierInstanceForm* self)
 {
     NiObject_ctor(self);
-    self->unk10 = 0;
-    self->unk18 = nullptr;
+    self->fStrength = 0;
+    self->spTarget_m_pObject = nullptr;
     self->vtable = &ImageSpaceModifierInstanceForm_vftable;
     self->unk20 = nullptr;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->unk28 = nullptr;
-    self->unk30 = nullptr;
-    self->unk38 = 0;
-    self->unk40 = nullptr;
-    self->unk48 = 0;
+    self->pImageSpaceMod = nullptr;
+    self->pLastImageSpaceMod = nullptr;
+    self->fLastStrength = 0;
+    self->spLastTarget_m_pObject = nullptr;
+    self->fTransitionTime = 0;
     return self;
 }
 }   // namespace ns_ImageSpaceModifierInstanceForm_ctor
@@ -123,9 +123,9 @@ public:
     ImageSpaceModifierInstanceForm(TESImageSpaceModifier*, float, NiAVObject*);
 
     uint8_t base00[0x10];   // NiObject (constructor 0x141b94ee0)
-    float unk10;   // 10
+    float fStrength;   // 10
     uint8_t pad14[0x4];
-    void* unk18;   // 18
+    void* spTarget_m_pObject;   // 18
     uint64_t unk20;   // 20
     TESImageSpaceModifier* pImageSpaceMod;   // 28
     TESImageSpaceModifier* pLastImageSpaceMod;   // 30
@@ -137,9 +137,9 @@ public:
 ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm(TESImageSpaceModifier* apMod, float afStrength, NiAVObject* apTarget)
 {
     NiObject_ctor(this);
-    unk10 = afStrength;
+    fStrength = afStrength;
     *(void**)this = (void*)ImageSpaceModifierInstance_vftable;
-    (&unk18)[0] = (void*)apTarget;
+    (&spTarget_m_pObject)[0] = (void*)apTarget;
     if (apTarget) {
         _InterlockedIncrement((long*)((uint8_t*)apTarget + 0x8));
     }
@@ -805,7 +805,7 @@ class ImageSpaceModifierInstance : public NiObject_ctor_
 {
 public:
     ImageSpaceModifierInstance(float s, ImageSpaceModifierTarget* t, float v) throw()
-        : strength(s), target(t), field20(0), field24(0), value(v)
+        : strength(s), target(t), fAge(0), uiFlags(0), value(v)
     {
     }
     virtual ~ImageSpaceModifierInstance() throw();
@@ -813,8 +813,8 @@ public:
     float strength;     // 0x10
     float pad14;
     NiPointer<ImageSpaceModifierTarget> target;   // 0x18
-    uint32_t field20;   // 0x20
-    uint32_t field24;   // 0x24
+    uint32_t fAge;   // 0x20
+    uint32_t uiFlags;   // 0x24
     float value;        // 0x28
 };
 

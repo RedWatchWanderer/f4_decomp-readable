@@ -126,7 +126,7 @@ extern bool hknpBody_s_isShapeReferenceCountingEnabled;
 class hknpShape : public hkReferencedObject
 {
 public:
-    virtual void Unk04();
+    virtual void getType();
     virtual int calcSize() const;   // slot 5
 
     // The game's hkReferencedObject::addReference/removeReference, which also test the global switch above

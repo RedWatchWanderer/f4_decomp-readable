@@ -157,7 +157,7 @@ public:
     bool UsesSkyLighting() const { return (cCellFlags & 0x100) != 0; }
 
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk30;
     uint64_t unk38;
     uint16_t cCellFlags;  // 40
@@ -291,7 +291,7 @@ class Moon : public SkyObject
 protected:
     static bool UpdatePhase(const Sky* apSky);
 public:
-    uint64_t unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+    uint64_t unk10, unk18, unk20, strFullName_StringData_pData, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
     uint64_t unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8, unkc0, unkc8;
     int iUpdateMoonTexture;  // d0
 };

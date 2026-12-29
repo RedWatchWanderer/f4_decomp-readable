@@ -2123,11 +2123,11 @@ public:
     IOTask(IO_TASK_PRIORITY priority, bool flag);
     virtual void Run();
 
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     uint64_t unk30;
     uint64_t unk38;
 };
@@ -3322,11 +3322,11 @@ struct Object6;
 struct QueuedPromoteLargeReferencesTask
 {
     uint8_t pad0[0x58];
-    void* m58;
+    void* PromotedRefsArray_pBuffer;
     uint8_t pad60[0x8];
-    unsigned int m68;
+    unsigned int PromotedRefsArray_iSize;
     uint8_t pad6c[0x4];
-    Object5* m70;
+    Object5* pOwner;
 };
 
 struct Object2
@@ -3563,16 +3563,16 @@ void* TESWorldSpace_AddToSky(void*, void*);
 
 void QueuedPromoteLargeReferencesTask_PostProcess(QueuedPromoteLargeReferencesTask* apThis)
 {
-    Object5* lrd = apThis->m70;
+    Object5* lrd = apThis->pOwner;
     void* skyCell = TES_GetSkyCell(tes_2);
     void* nullRef = 0;
     unsigned int i = (unsigned int)(uintptr_t)nullRef;
-    if (apThis->m68 > (unsigned int)(uintptr_t)nullRef)
+    if (apThis->PromotedRefsArray_iSize > (unsigned int)(uintptr_t)nullRef)
     {
         do
         {
             void* spref = nullRef;
-            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive((uint8_t*)apThis->m58 + ((unsigned __int64)i) * 4, &spref);
+            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive((uint8_t*)apThis->PromotedRefsArray_pBuffer + ((unsigned __int64)i) * 4, &spref);
             Object2* refr = (Object2*)spref;
             if (spref != 0)
             {
@@ -3601,7 +3601,7 @@ void QueuedPromoteLargeReferencesTask_PostProcess(QueuedPromoteLargeReferencesTa
                     sub->vf1();
                 }
             }
-        } while (++i < apThis->m68);
+        } while (++i < apThis->PromotedRefsArray_iSize);
     }
     if ((lrd->m40 & 1) == 0 && lrd->mc8 != 0)
     {

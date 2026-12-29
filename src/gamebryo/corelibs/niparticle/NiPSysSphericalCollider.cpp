@@ -43,9 +43,9 @@ struct NiBinaryStream
 {
 	virtual void v00();
 	virtual void v01();
-	virtual void v02();
-	virtual void v03();
-	virtual void v04();
+	virtual void Seek();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
 	size_t absolutePos;
 };
@@ -491,44 +491,44 @@ public:
     NiPSysCollider* m_spNext;
 
     // Slots 2 through 41 precede the collider chain update.
-    virtual void Slot02();
+    virtual void GetRTTI();
     virtual void Slot03();
     virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
     virtual NiPSysCollider* Resolve(float start, float& hitTime, NiPSysData* data,
                                     unsigned short particle, const NiPoint3& position);
     virtual void Update(float time, NiPSysData* data, unsigned short particle,
@@ -718,11 +718,11 @@ struct NiPSysSphericalCollider
     const void* const* vtable;
     long refCount;
     void* unk10;
-    void* unk18;
+    void* m_pkSpawnModifier;
     void* unk20;
     void* unk28;
-    void* unk30;
-    NiRefCountedTarget* unk38;
+    void* m_pkManager;
+    NiRefCountedTarget* m_spNext_m_pObject;
 
     NiPSysSphericalCollider* NiPSysSphericalCollider_scalar_deleting_dtor(uint32_t flags);
 };
@@ -730,7 +730,7 @@ struct NiPSysSphericalCollider
 // Deleting destructor: drops the held object, falls back to the NiRefObject state, then frees the block when asked.
 NiPSysSphericalCollider* NiPSysSphericalCollider::NiPSysSphericalCollider_scalar_deleting_dtor(uint32_t flags)
 {
-    NiRefCountedTarget* held = unk38;
+    NiRefCountedTarget* held = m_spNext_m_pObject;
     if (held && _InterlockedDecrement(&held->refCount) == 0)
         held->DeleteThis();
     vtable = NiRefObject_vftable;

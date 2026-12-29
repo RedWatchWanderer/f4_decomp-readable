@@ -593,9 +593,9 @@ class hknpCollisionFilter
 public:
     virtual ~hknpCollisionFilter();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void filterBodyPairs();
     virtual void v5();
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, hknpBodyId bodyIdA, hknpBodyId bodyIdB) const;
     char base[16];
@@ -642,7 +642,7 @@ struct hknpCollisionQueryType
 struct hknpPairCollisionFilter
 {
     uint8_t unknown000[0x28];
-    void* unknown028;
+    void* m_childFilter_m_pntr;
 };
 
 struct PairFilterCallback
@@ -659,7 +659,7 @@ struct PairFilterCallback
 
 bool hknpPairCollisionFilter_isCollisionEnabled_hknpQueryFilterData(const hknpPairCollisionFilter* object, hknpCollisionQueryType::Enum type, const hknpQueryFilterData& filterData, const hknpBody& body)
 {
-    PairFilterCallback* callback = (PairFilterCallback*)object->unknown028;
+    PairFilterCallback* callback = (PairFilterCallback*)object->m_childFilter_m_pntr;
     if (callback != NULL)
     {
         if (!callback->unknown038())
@@ -689,9 +689,9 @@ struct hknpCollisionFilter
 
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void filterBodyPairs();
     virtual bool unknown028(hknpCollisionQueryType::Enum queryType, bool targetShapeIsB, const FilterInput& shapeInputA, const FilterInput& shapeInputB) const;
 };
 

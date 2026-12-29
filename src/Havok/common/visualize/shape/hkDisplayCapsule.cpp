@@ -21,15 +21,15 @@ struct Object3;
 struct hkDisplayCapsule
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* m_geometry; // +0x10
     uint8_t pad18[0x8];
     __m128 m20; // +0x20
     __m128 m30; // +0x30
     __m128 m40; // +0x40
     __m128 m50; // +0x50
-    int m60; // +0x60
+    int m_type; // +0x60
     uint8_t pad64[0xc];
     __m128 m70; // +0x70
     __m128 m80; // +0x80
@@ -57,9 +57,9 @@ extern unsigned char hkDisplayCapsule_vftable[];
 
 hkDisplayCapsule* hkDisplayCapsule_ctor(hkDisplayCapsule* apThis, Object2* top, Object3* bottom, float radius, int numSides, int numHeightSegments)
 {
-    apThis->m8 = 0xffff0001;
-    apThis->m10 = 0;
-    apThis->m60 = 8;
+    apThis->m_memSizeAndRefCount = 0xffff0001;
+    apThis->m_geometry = 0;
+    apThis->m_type = 8;
     (&apThis->m0)[0] = hkDisplayGeometry_vftable;
     apThis->m20 = g_vectorfConstants_29_m128_f32_0;
     apThis->m30 = g_vectorfConstants_30_m128_f32_0;

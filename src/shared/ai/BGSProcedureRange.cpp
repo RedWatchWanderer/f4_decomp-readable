@@ -1281,7 +1281,7 @@ public:
     virtual void vf08();
     virtual void vf09();
     virtual void vf0a();
-    virtual void vf0b();
+    virtual void DoWriteNumericID();
     // src: reasoned name (slot 12, writes a pathing request smart pointer)
     virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
 };
@@ -5071,70 +5071,70 @@ struct bhkPickData;
 
 struct bhkPickData
 {
-    void* m0; // +0x0
-    unsigned short m8; // +0x8
+    void* npCastQuery_m_filter_m_storage; // +0x0
+    unsigned short npCastQuery_m_filterData_m_materialId_m_value; // +0x8
     uint8_t pada[0x2];
-    int mc; // +0xc
-    void* m10; // +0x10
-    unsigned char m18; // +0x18
+    int npCastQuery_m_filterData_m_collisionFilterInfo_m_storage; // +0xc
+    void* npCastQuery_m_filterData_m_userData_m_storage; // +0x10
+    unsigned char npCastQuery_m_levelOfDetail; // +0x18
     uint8_t pad19[0x37];
-    int m50; // +0x50
+    int npCastQuery_m_flags_m_storage; // +0x50
     uint8_t pad54[0xc];
     __m128 m60; // +0x60
     __m128 m70; // +0x70
-    int m80; // +0x80
+    int npResult_m_fraction_m_storage; // +0x80
     uint8_t pad84[0x4];
-    int m88; // +0x88
-    unsigned short m8c; // +0x8c
+    int npResult_m_queryBodyInfo_m_bodyId_m_value; // +0x88
+    unsigned short npResult_m_queryBodyInfo_m_shapeMaterialId_m_value; // +0x8c
     uint8_t pad8e[0x2];
-    unsigned int m90; // +0x90
-    int m94; // +0x94
-    void* m98; // +0x98
-    int ma0; // +0xa0
-    unsigned short ma4; // +0xa4
+    unsigned int npResult_m_queryBodyInfo_m_shapeKey_m_storage; // +0x90
+    int npResult_m_queryBodyInfo_m_shapeCollisionFilterInfo_m_storage; // +0x94
+    void* npResult_m_queryBodyInfo_m_shapeUserData_m_storage; // +0x98
+    int npResult_m_hitBodyInfo_m_bodyId_m_value; // +0xa0
+    unsigned short npResult_m_hitBodyInfo_m_shapeMaterialId_m_value; // +0xa4
     uint8_t pada6[0x2];
-    unsigned int ma8; // +0xa8
-    int mac; // +0xac
-    void* mb0; // +0xb0
+    unsigned int npResult_m_hitBodyInfo_m_shapeKey_m_storage; // +0xa8
+    int npResult_m_hitBodyInfo_m_shapeCollisionFilterInfo_m_storage; // +0xac
+    void* npResult_m_hitBodyInfo_m_shapeUserData_m_storage; // +0xb0
     void* mb8; // +0xb8
-    void* mc0; // +0xc0
+    void* spCastWorld_m_pntr; // +0xc0
     void* CustomCollideLayers; // +0xc8
     void* pnpCollector; // +0xd0
-    int md8; // +0xd8
-    uint8_t mdc;
+    int eCollectorType; // +0xd8
+    uint8_t IncrementPickTime;
     uint8_t mdc_hi; // +0xdc
-    unsigned char mde; // +0xde
+    unsigned char bPickFailed; // +0xde
     bhkPickData();
 };
 
 bhkPickData::bhkPickData()
 {
-    this->m8 = 0xffff;
-    this->mc = 0;
-    this->m10 = 0;
-    this->m0 = 0;
-    this->m18 = 0;
-    this->m50 = 0;
+    this->npCastQuery_m_filterData_m_materialId_m_value = 0xffff;
+    this->npCastQuery_m_filterData_m_collisionFilterInfo_m_storage = 0;
+    this->npCastQuery_m_filterData_m_userData_m_storage = 0;
+    this->npCastQuery_m_filter_m_storage = 0;
+    this->npCastQuery_m_levelOfDetail = 0;
+    this->npCastQuery_m_flags_m_storage = 0;
     (&this->m60)[0] = _mm_setzero_ps();
     this->m70 = _mm_setzero_ps();
     this->mb8 = 0;
-    this->m80 = 0x7f7fffee;
-    this->m88 = 0x7fffffff;
-    this->m90 = 0xffffffff;
-    (&this->m8c)[0] = 0xffff;
-    this->m94 = 0;
-    this->m98 = 0;
-    this->ma0 = 0x7fffffff;
-    this->ma8 = 0xffffffff;
-    (&this->ma4)[0] = 0xffff;
-    this->mac = 0;
-    this->mb0 = 0;
-    (&this->mc0)[0] = 0;
+    this->npResult_m_fraction_m_storage = 0x7f7fffee;
+    this->npResult_m_queryBodyInfo_m_bodyId_m_value = 0x7fffffff;
+    this->npResult_m_queryBodyInfo_m_shapeKey_m_storage = 0xffffffff;
+    (&this->npResult_m_queryBodyInfo_m_shapeMaterialId_m_value)[0] = 0xffff;
+    this->npResult_m_queryBodyInfo_m_shapeCollisionFilterInfo_m_storage = 0;
+    this->npResult_m_queryBodyInfo_m_shapeUserData_m_storage = 0;
+    this->npResult_m_hitBodyInfo_m_bodyId_m_value = 0x7fffffff;
+    this->npResult_m_hitBodyInfo_m_shapeKey_m_storage = 0xffffffff;
+    (&this->npResult_m_hitBodyInfo_m_shapeMaterialId_m_value)[0] = 0xffff;
+    this->npResult_m_hitBodyInfo_m_shapeCollisionFilterInfo_m_storage = 0;
+    this->npResult_m_hitBodyInfo_m_shapeUserData_m_storage = 0;
+    (&this->spCastWorld_m_pntr)[0] = 0;
     this->CustomCollideLayers = 0;
     this->pnpCollector = 0;
-    this->md8 = 3;
-    this->mdc = 0x1; this->mdc_hi = 0x1;
-    this->mde = 0;
+    this->eCollectorType = 3;
+    this->IncrementPickTime = 0x1; this->mdc_hi = 0x1;
+    this->bPickFailed = 0;
 }
 }   // namespace ns_bhkPickData_ctor_BGSProcedureRange
 
@@ -5239,25 +5239,25 @@ struct hknpClosestHitCollector;
 struct hknpClosestHitCollector
 {
     void* m0; // +0x0
-    int m8; // +0x8
+    int m_hints; // +0x8
     uint8_t padc[0x4];
     __m128 m10; // +0x10
     __m128 m20; // +0x20
     __m128 m30; // +0x30
-    int m40; // +0x40
+    int m_hit_m_fraction_m_storage; // +0x40
     uint8_t pad44[0x4];
-    int m48; // +0x48
-    unsigned short m4c; // +0x4c
+    int m_hit_m_queryBodyInfo_m_bodyId_m_value; // +0x48
+    unsigned short m_hit_m_queryBodyInfo_m_shapeMaterialId_m_value; // +0x4c
     uint8_t pad4e[0x2];
-    unsigned int m50; // +0x50
-    int m54; // +0x54
-    void* m58; // +0x58
-    int m60; // +0x60
-    unsigned short m64; // +0x64
+    unsigned int m_hit_m_queryBodyInfo_m_shapeKey_m_storage; // +0x50
+    int m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo_m_storage; // +0x54
+    void* m_hit_m_queryBodyInfo_m_shapeUserData_m_storage; // +0x58
+    int m_hit_m_hitBodyInfo_m_bodyId_m_value; // +0x60
+    unsigned short m_hit_m_hitBodyInfo_m_shapeMaterialId_m_value; // +0x64
     uint8_t pad66[0x2];
-    unsigned int m68; // +0x68
-    int m6c; // +0x6c
-    void* m70; // +0x70
+    unsigned int m_hit_m_hitBodyInfo_m_shapeKey_m_storage; // +0x68
+    int m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo_m_storage; // +0x6c
+    void* m_hit_m_hitBodyInfo_m_shapeUserData_m_storage; // +0x70
     void* m78; // +0x78
     volatile unsigned char m80; // +0x80
     hknpClosestHitCollector();
@@ -5271,39 +5271,39 @@ extern unsigned char hknpClosestHitCollector_vftable[];
 hknpClosestHitCollector::hknpClosestHitCollector()
 {
     this->m0 = hknpCollisionQueryCollector_vftable;
-    this->m8 = 0;
+    this->m_hints = 0;
     this->m10 = g_vectorfConstants_34_m128_f32_0;
     this->m0 = hknpClosestHitCollector_vftable;
     this->m78 = 0;
-    (&this->m40)[0] = 0x7f7fffee;
+    (&this->m_hit_m_fraction_m_storage)[0] = 0x7f7fffee;
     this->m20 = _mm_setzero_ps();
     this->m30 = _mm_setzero_ps();
-    this->m48 = 0x7fffffff;
-    this->m50 = 0xffffffff;
-    (&this->m4c)[0] = 0xffff;
-    this->m54 = 0;
-    this->m60 = 0x7fffffff;
-    this->m58 = 0;
-    this->m60 = 0x7fffffff;
-    (&this->m68)[0] = 0xffffffff;
-    this->m64 = 0xffff;
-    this->m6c = 0;
-    this->m70 = 0;
+    this->m_hit_m_queryBodyInfo_m_bodyId_m_value = 0x7fffffff;
+    this->m_hit_m_queryBodyInfo_m_shapeKey_m_storage = 0xffffffff;
+    (&this->m_hit_m_queryBodyInfo_m_shapeMaterialId_m_value)[0] = 0xffff;
+    this->m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo_m_storage = 0;
+    this->m_hit_m_hitBodyInfo_m_bodyId_m_value = 0x7fffffff;
+    this->m_hit_m_queryBodyInfo_m_shapeUserData_m_storage = 0;
+    this->m_hit_m_hitBodyInfo_m_bodyId_m_value = 0x7fffffff;
+    (&this->m_hit_m_hitBodyInfo_m_shapeKey_m_storage)[0] = 0xffffffff;
+    this->m_hit_m_hitBodyInfo_m_shapeMaterialId_m_value = 0xffff;
+    this->m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo_m_storage = 0;
+    this->m_hit_m_hitBodyInfo_m_shapeUserData_m_storage = 0;
     this->m10 = g_vectorfConstants_34_m128_f32_0;
     (&this->m78)[0] = 0;
     this->m20 = _mm_setzero_ps();
-    (&this->m40)[0] = 0x7f7fffee;
+    (&this->m_hit_m_fraction_m_storage)[0] = 0x7f7fffee;
     (&this->m30)[0] = _mm_setzero_ps();
-    this->m48 = 0x7fffffff;
-    this->m50 = 0xffffffff;
-    (&this->m4c)[0] = 0xffff;
-    this->m54 = 0;
-    this->m58 = 0;
-    (&this->m60)[0] = 0x7fffffff;
-    (&this->m68)[0] = 0xffffffff;
-    this->m64 = 0xffff;
-    this->m6c = 0;
-    this->m70 = 0;
+    this->m_hit_m_queryBodyInfo_m_bodyId_m_value = 0x7fffffff;
+    this->m_hit_m_queryBodyInfo_m_shapeKey_m_storage = 0xffffffff;
+    (&this->m_hit_m_queryBodyInfo_m_shapeMaterialId_m_value)[0] = 0xffff;
+    this->m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo_m_storage = 0;
+    this->m_hit_m_queryBodyInfo_m_shapeUserData_m_storage = 0;
+    (&this->m_hit_m_hitBodyInfo_m_bodyId_m_value)[0] = 0x7fffffff;
+    (&this->m_hit_m_hitBodyInfo_m_shapeKey_m_storage)[0] = 0xffffffff;
+    this->m_hit_m_hitBodyInfo_m_shapeMaterialId_m_value = 0xffff;
+    this->m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo_m_storage = 0;
+    this->m_hit_m_hitBodyInfo_m_shapeUserData_m_storage = 0;
     this->m80 = 0;
 }
 }   // namespace ns_hknpClosestHitCollector_ctor
@@ -5339,7 +5339,7 @@ public:
     hknpCollisionQueryCollector();
 
     void* vtable;
-    uint32_t field_08;
+    uint32_t m_hints;
     uint32_t field_0c;
     __m128 field_10;
 };
@@ -5347,7 +5347,7 @@ public:
 // src: RTTI (class and vtable ??_7hknpCollisionQueryCollector@@6B@)
 hknpCollisionQueryCollector::hknpCollisionQueryCollector()
 {
-    field_08 = 0;
+    m_hints = 0;
     vtable = &hknpCollisionQueryCollector_vftable;
     field_10 = g_vectorfConstants_34_m128_f32_0;
 }
@@ -9035,17 +9035,17 @@ class MovementParameters {
 public:
     virtual float GetMaxSpeed();
 
-    int unk08;
+    int uiRefCount;
     int unk0C;
-    int unk10;
-    int unk14;
-    int unk18;
-    float unk1C;
+    int MaxRotationSpeedMult_x;
+    int MaxRotationSpeedMult_y;
+    int MaxRotationSpeedMult_z;
+    float fMaxSpeed;
 };
 
 // Read-only accessor for the float stored at +0x1c.
 float MovementParameters::GetMaxSpeed() {
-    return unk1C;
+    return fMaxSpeed;
 }
 }   // namespace ns_MovementParameters_GetMaxSpeed
 
@@ -9707,9 +9707,9 @@ public:
     virtual void anchor() {}
     uint8_t f8;
     char pad9[0x107];
-    void* f110;
-    void* f118;
-    void* f120;
+    void* pHandle;
+    void* SettingsA_m_item;
+    void* SettingsA_m_pkNext;
 };
 
 void SettingT_INISettingCollection_InitCollection()
@@ -9720,10 +9720,10 @@ void SettingT_INISettingCollection_InitCollection()
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     INISettingCollection* p = (INISettingCollection*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x128, 0, 0);
     if (p) {
-        p->f110 = nullptr;
+        p->pHandle = nullptr;
         p->f8 = 0;
-        p->f118 = nullptr;
-        p->f120 = nullptr;
+        p->SettingsA_m_item = nullptr;
+        p->SettingsA_m_pkNext = nullptr;
         p->INISettingCollection::INISettingCollection();
         SettingT_INISettingCollection_pCollection = p;
     } else {

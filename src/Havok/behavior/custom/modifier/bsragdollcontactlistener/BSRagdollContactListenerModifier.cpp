@@ -254,8 +254,8 @@ struct hkbSymbolIdMap
 {
     virtual void* unk00();
     virtual void* unk08();
-    virtual void* unk10();
-    virtual void* unk18();
+    virtual void* getClassType();
+    virtual void* deleteThisReferencedObject();
     virtual int getExternal(int id); // 0x20
 };
 
@@ -270,7 +270,7 @@ struct hkbContext
     hkbCharacter* m_character;        // 0x00
     hkbBehaviorGraph* m_rootBehavior; // 0x08
     hkbBehaviorGraph* m_behavior;     // 0x10
-    uint8_t unk18[8];
+    uint8_t deleteThisReferencedObject[8];
     hkQueue<hkbEvent>* m_eventQueue;  // 0x20
 };
 

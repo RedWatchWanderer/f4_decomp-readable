@@ -145,8 +145,8 @@ class NiCullingProcess {
 public:
     virtual ~NiCullingProcess();
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_pkVisibleSet;
+    uint64_t m_pkCamera;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
@@ -213,10 +213,10 @@ public:
     virtual ~NiNode();
     uint16_t GetArrayCount() const { return m_kChildren.GetSize(); }
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -243,9 +243,9 @@ public:
     uint64_t unke8;
     uint64_t unkf0;
     uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t m_uFlags_Flags;
+    uint64_t uiUserData;
     uint64_t unk118;
     NiTArray<NiAVObject*> m_kChildren;   // 120
 };
@@ -331,31 +331,31 @@ class BSPortal : public Base_BSOcclusionPlane_ctor
 {
 public:
     BSPortal() throw() { shared.object = 0; second = 0; first = 0; shared.reset(); }
-    virtual void v1() {}
+    virtual void GetRTTI() {}
     virtual void v2() {}
     virtual void v3() {}
-    virtual void v4() {}
-    virtual void v5() {}
-    virtual void v6() {}
-    virtual void v7() {}
-    virtual void v8() {}
-    virtual void v9() {}
-    virtual void v10() {}
-    virtual void v11() {}
-    virtual void v12() {}
-    virtual void v13() {}
-    virtual void v14() {}
-    virtual void v15() {}
-    virtual void v16() {}
-    virtual void v17() {}
-    virtual void v18() {}
-    virtual void v19() {}
-    virtual void v20() {}
-    virtual void v21() {}
-    virtual void v22() {}
-    virtual void v23() {}
-    virtual void v24() {}
-    virtual void v25() {}
+    virtual void IsSwitchNode() {}
+    virtual void IsFadeNode() {}
+    virtual void IsMultiBoundNode() {}
+    virtual void IsGeometry() {}
+    virtual void IsTriStrips() {}
+    virtual void IsTriShape() {}
+    virtual void IsDynamicTriShape() {}
+    virtual void IsSegmentedTriShape() {}
+    virtual void IsSubIndexTriShape() {}
+    virtual void IsNiGeometry() {}
+    virtual void IsNiTriBasedGeom() {}
+    virtual void IsNiTriShape() {}
+    virtual void IsParticlesGeom() {}
+    virtual void IsParticleSystem() {}
+    virtual void IsLinesGeom() {}
+    virtual void IsLight() {}
+    virtual void IsBhkNiCollisionObject() {}
+    virtual void IsBhkBlendCollisionObject() {}
+    virtual void IsBhkRigidBody() {}
+    virtual void IsBhkLimitedHingeConstraint() {}
+    virtual void IsbhkNPCollisionObject() {}
+    virtual void CreateClone() {}
     virtual BSPortal* Clone();
 
     void* first;

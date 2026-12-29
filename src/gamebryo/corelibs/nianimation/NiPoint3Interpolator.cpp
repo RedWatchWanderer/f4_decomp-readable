@@ -30,9 +30,9 @@ class NiPoint3Interpolator : public NiKeyBasedInterpolator
 public:
     void CopyMembers(NiPoint3Interpolator*, NiCloningProcess&);
 
-    uint32_t unknown018;
-    uint32_t unknown01c;
-    uint32_t unknown020;
+    uint32_t m_kPoint3Value_x;
+    uint32_t m_kPoint3Value_y;
+    uint32_t m_kPoint3Value_z;
     uint8_t unknown024[0x4];
     NiPointer<NiPosData> m_spPoint3Data;
     uint32_t m_uiLastIdx;
@@ -48,9 +48,9 @@ void NiPoint3Interpolator::CopyMembers(NiPoint3Interpolator* dest, NiCloningProc
 {
     // 0x141c2c970 is NiKeyBasedInterpolator::CopyMembers (PDB 1.10.155); the shared map names this address NiKeyBasedInterpolator::LinkObject
     NiKeyBasedInterpolator::CopyMembers(dest, cloning);
-    dest->unknown018 = this->unknown018;
-    dest->unknown01c = this->unknown01c;
-    dest->unknown020 = this->unknown020;
+    dest->m_kPoint3Value_x = this->m_kPoint3Value_x;
+    dest->m_kPoint3Value_y = this->m_kPoint3Value_y;
+    dest->m_kPoint3Value_z = this->m_kPoint3Value_z;
     dest->m_spPoint3Data = this->m_spPoint3Data;
     dest->m_uiLastIdx = this->m_uiLastIdx;
 }
@@ -527,13 +527,13 @@ struct NiInterpFlagRecord {
 struct NiPoint3Interpolator {
     int unk00;
     int unk04;
-    int unk08;
+    int m_uiRefCount;
     int unk0C;
-    int unk10;
+    int m_fLastTime;
     int unk14;
-    int unk18;
-    int unk1C;
-    int unk20;
+    int m_kPoint3Value_x;
+    int m_kPoint3Value_y;
+    int m_kPoint3Value_z;
     int unk24;
     NiInterpFlagRecord* flags; // 0x28
 

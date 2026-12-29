@@ -234,21 +234,21 @@ public:
 };
 class CombatPath : public NiRefObject {
 public:
-  virtual void Slot2();
-  virtual void Slot3();
-  virtual void Slot4();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
   virtual void Update();
-  virtual void Slot6();
+  virtual void Queue();
   virtual void Start();
   virtual void Slot8();
   virtual bool GetDestination(BSPathingLocation &) const;
-  virtual void Slot10();
+  virtual void GetPathDistance();
   virtual bool HasDestination() const;
-  virtual void Slot12();
+  virtual void CalculatePathLocation();
   virtual void Slot13();
   virtual void Slot14();
-  virtual void Slot15();
-  virtual void Slot16();
+  virtual void SetAccelerationDecelerationMult();
+  virtual void GetPathRequest();
   virtual BSPathingRequest *GetRequest();
   unsigned hActor, eState;
   bool Failed() const { return eState == 6; }
@@ -1076,7 +1076,7 @@ public:
 
     ActorHandle attackerHandle;   // +0x68
 
-    uint32_t unk6c;
+    uint32_t hTarget_iBits;
 
     uint64_t unk70[33];
 
@@ -6757,25 +6757,25 @@ class CombatNavmeshSearch
 {
 public:
     virtual ~CombatNavmeshSearch();
-    virtual void VFunc01();
-    virtual void VFunc02();
-    virtual void VFunc03();
-    virtual void VFunc04();
-    virtual void VFunc05();
+    virtual void GetNodeConnections();
+    virtual void IsGoalNode();
+    virtual void AddStartNode();
+    virtual void AddStartNodes();
+    virtual void AddNode();
     virtual CombatNavmeshAStarNode* AddGoalNode(CombatNavmeshAStarNode& arNode, const NiPoint3& arLocation, uint16_t ausUserData);
 
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t NodeHeap_Arena_pHead;
+    uint64_t NodeHeap_Arena_ppTail;
+    uint64_t NodeHeap_Arena_pCurr;
+    uint64_t NodeHeap_Arena_pAvail;
+    uint64_t NodeHeap_Arena_pCurrAddPos;
+    uint64_t NodeHeap_Arena_pCurrHeadPos;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t AStarNodeMap_pRoot;
+    uint64_t AStarNodeMap_pAvailNodes;
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;
@@ -6797,7 +6797,7 @@ public:
     uint64_t unkF8;
     uint64_t unk100;
     uint64_t unk108;
-    uint64_t unk110;
+    uint64_t pBestNodeSoFar;
     CombatNavmeshAStarNode* pLastSearchedNode;  // +0x118
 };
 

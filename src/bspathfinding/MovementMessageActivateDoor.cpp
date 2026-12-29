@@ -1044,9 +1044,9 @@ public:
 class __declspec(novtable) MovementMessageDoor : public MovementMessage
 {
 public:
-    MovementMessageDoor() throw() : unk10(0) {}
-    virtual void v1() {}
-    uint64_t unk10;
+    MovementMessageDoor() throw() : spDoor_pPtr(0) {}
+    virtual void GetMessageType() {}
+    uint64_t spDoor_pPtr;
 };
 
 

@@ -285,8 +285,8 @@ class hkSecondaryCommandDispatcher
 public:
     virtual ~hkSecondaryCommandDispatcher();
     virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void exec(const hkCommand& command) = 0;
 
     char m_pad08[8];

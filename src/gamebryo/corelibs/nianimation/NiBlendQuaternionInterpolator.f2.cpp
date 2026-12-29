@@ -16,9 +16,9 @@ class NiBlendQuaternionInterpolator {
 public:
     virtual ~NiBlendQuaternionInterpolator();
 
-    uint32_t unk8;
+    uint32_t m_uiRefCount;
     uint32_t unkC;
-    uint32_t unk10;
+    uint32_t m_fLastTime;
     uint32_t unk14;
     uint32_t unk18;
     uint32_t unk1C;
@@ -26,11 +26,11 @@ public:
     uint32_t unk24;
     uint32_t unk28;
     uint32_t unk2C;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint32_t unk38;
-    uint32_t unk3C;
-    uint32_t unk40;
+    uint32_t m_fWeightThreshold;
+    uint32_t m_fSingleTime;
+    uint32_t m_fHighSumOfWeights;
+    uint32_t m_fNextHighSumOfWeights;
+    uint32_t m_fHighEaseSpinner;
     uint32_t unk44;
     float value48;  // 48
     float value4C;  // 4C

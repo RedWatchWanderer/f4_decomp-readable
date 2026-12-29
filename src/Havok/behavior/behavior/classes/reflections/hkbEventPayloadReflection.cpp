@@ -600,7 +600,7 @@ struct hkbNamedEventPayload {
 };
 
 struct hkStringPtr {
-    void* unk00;
+    void* m_stringAndFlag;
 };
 
 struct hkbNamedRealEventPayload : hkbNamedEventPayload {

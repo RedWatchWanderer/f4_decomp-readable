@@ -56,14 +56,14 @@ protected:
     hkbNode(const hkbNode& other);
 
 public:
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
 };
 
 
@@ -204,7 +204,7 @@ class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject() const;   // 18
     void removeReference() const {
         if (m_memSizeAndFlags != 0) {

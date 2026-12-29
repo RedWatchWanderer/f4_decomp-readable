@@ -183,20 +183,20 @@ public:
     BSPathingLocation kStart;
     uint64_t unknown088;
     uint64_t unknown090;
-    uint64_t unknown098;
+    uint64_t Restrictions_spAvoidNodeArray_m_pObject;
     uint64_t unknown0a0;
     uint64_t unknown0a8;
     uint64_t unknown0b0;
     uint64_t unknown0b8;
     uint64_t unknown0c0;
     uint64_t unknown0c8;
-    uint64_t unknown0d0;
+    uint64_t ActorAttributes_spLockData_pPtr;
     uint64_t unknown0d8;
     uint64_t unknown0e0;
     uint64_t unknown0e8;
     uint64_t unknown0f0;
     uint64_t unknown0f8;
-    uint64_t unknown100;
+    uint64_t spDefaultParameters_pPtr;
     uint64_t unknown108;
     uint64_t unknown110;
     uint64_t unknown118;
@@ -224,7 +224,7 @@ class BSPathingNode
 {
 public:
     BSPathingLocation Location;
-    uint64_t unknown030;
+    uint64_t spActionAtNode_pPtr;
     NiPoint3 Tangent;
     uint32_t unknown044;
 };
@@ -336,9 +336,9 @@ class ExtraDataList
 {
 public:
     uint64_t unknown000;
-    uint64_t unknown008;
-    uint64_t unknown010;
-    uint64_t unknown018;
+    uint64_t ExtraData_pHead;
+    uint64_t ExtraData_ppTail;
+    uint64_t ExtraData_pFlags;
     BSReadWriteLock kLock;
 };
 
@@ -610,13 +610,13 @@ public:
     uint64_t unknown050;
     uint64_t unknown058;
     uint64_t unknown060;
-    uint64_t unknown068;
+    uint64_t pSinksA_pBuffer;
     uint64_t unknown070;
     uint64_t unknown078;
-    uint64_t unknown080;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unknown088;
     uint64_t unknown090;
-    uint64_t unknown098;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unknown0a0;
     uint64_t unknown0a8;
     uint64_t unknown0b0;
@@ -625,10 +625,10 @@ public:
     uint64_t unknown0c8;
     uint64_t unknown0d0;
     uint64_t unknown0d8;
-    uint64_t unknown0e0;
+    uint64_t data_pObjectReference;
     uint64_t unknown0e8;
-    uint64_t unknown0f0;
-    uint64_t unknown0f8;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
     ExtraDataList* pExtraList;
     uint64_t unknown108;
 };
@@ -689,8 +689,8 @@ class IMovementSetGoal
 {
 public:
     virtual ~IMovementSetGoal();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void SetGoal();
+    virtual void SetRequestRestrictions();
     virtual void SetPathingSolution(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& arspSolution, const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& arspRequest);
 
     static const BSFixedString TypeString;
@@ -700,7 +700,7 @@ class MovementControllerNPC
 {
 public:
     virtual ~MovementControllerNPC();
-    virtual void unknown008();
+    virtual void RegisterInterface();
     virtual void unknown010();
     virtual IMovementSetGoal* QueryInterface(const BSFixedString& arType);
 };
@@ -728,10 +728,10 @@ public:
     uint64_t unknown160;
     uint64_t unknown168;
     uint64_t unknown170;
-    uint64_t unknown178;
+    uint64_t pSinksA_pBuffer;
     uint64_t unknown180;
     uint64_t unknown188;
-    uint64_t unknown190;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unknown198;
     uint64_t unknown1a0;
     uint64_t unknown1a8;
@@ -767,7 +767,7 @@ public:
     uint64_t unknown298;
     uint64_t unknown2a0;
     uint64_t unknown2a8;
-    uint64_t unknown2b0;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unknown2b8;
     uint64_t unknown2c0;
     uint64_t unknown2c8;
@@ -775,8 +775,8 @@ public:
     uint64_t unknown2d8;
     uint64_t unknown2e0;
     uint64_t unknown2e8;
-    uint64_t unknown2f0;
-    uint64_t unknown2f8;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
     AIProcess* pCurrentProcess;
 };
 
@@ -786,12 +786,12 @@ class IAIWorldLocation
 {
 public:
     virtual ~IAIWorldLocation();
-    virtual void unknown008() const;
-    virtual void unknown010() const;
-    virtual void unknown018() const;
-    virtual void unknown020() const;
-    virtual void unknown028() const;
-    virtual void unknown030() const;
+    virtual void Clone() const;
+    virtual void RecycleChildren() const;
+    virtual void IsInSameSpaceAs() const;
+    virtual void GetRefDistanceSqFrom() const;
+    virtual void IsRefAt() const;
+    virtual void GetOrientation() const;
     virtual const NiPoint3* GetPosition() const;
     virtual TESObjectCELL* GetCell() const;
     virtual TESWorldSpace* GetWorldSpace() const;
@@ -815,11 +815,11 @@ class TESObjectCELL
 public:
     bool IsInterior() const { return (cCellFlags & 1) != 0; }   // Q14: the cell's interior flag bit
     uint64_t unknown000;
-    uint64_t unknown008;
+    uint64_t SourceFiles_pArray;
     uint64_t unknown010;
     uint64_t unknown018;
     uint64_t unknown020;
-    uint64_t unknown028;
+    uint64_t strFullName_StringData_pData;
     uint64_t unknown030;
     uint64_t unknown038;
     unsigned char cCellFlags;
@@ -1167,8 +1167,8 @@ class BGSPackageDataRef
 public:
     uint64_t unknown000;
     uint64_t unknown008;
-    uint64_t unknown010;
-    uint64_t unknown018;
+    uint64_t NameAndFlags;
+    uint64_t Pointer;
 };
 
 class BGSProcedureSandboxExecState : public IProcedureTreeExecState

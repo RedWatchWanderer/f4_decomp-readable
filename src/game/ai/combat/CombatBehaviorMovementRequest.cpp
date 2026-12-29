@@ -165,11 +165,11 @@ class CombatMovementRequest
 public:
     virtual void v00();
     virtual void DeleteThis();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Start();
+    virtual void Update();
     virtual void Finish();
 
     void IncRefCount() { _InterlockedIncrement(&refCount); }
@@ -399,9 +399,9 @@ public:
         STATUS_STARTED = 4
     };
 
-    virtual void Unk02() = 0;
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetObjectType() = 0;
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Start();   // 28  src: reasoned name (starts the request)
 
     // src: reasoned name (the status bits)
@@ -4588,8 +4588,8 @@ class CombatBehaviorTreeCreateContextNodeBase
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void GetName();
+    virtual void Enter();
     char pad08[0x28 - 0x8];
 };
 
@@ -5678,7 +5678,7 @@ class CombatBehaviorThread {
 public:
     uint8_t unk00[0x148];
     int iStatus;
-    uint32_t unk14c;
+    uint32_t eState;
     uint32_t uiFlags;
     bool GetAscendingUpdate() const;
     void Ascend();

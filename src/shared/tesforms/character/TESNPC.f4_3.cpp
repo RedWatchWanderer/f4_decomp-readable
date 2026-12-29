@@ -121,13 +121,13 @@ public:
     ~DialogueItem();
     bool FirstResponse();
 
-    void* unk00;
+    void* lResponses_pBuffer;
     void* unk08;
     void* unk10;
     void* pCurrentTopicInfo;
-    void* unk20;
-    void* unk28;
-    void* unk30;
+    void* pTopic;
+    void* pQuest;
+    void* pSpeaker;
     void* unk38;
 };
 

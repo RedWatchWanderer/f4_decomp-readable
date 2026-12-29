@@ -1197,7 +1197,7 @@ struct BSTObjectArenaScrapAlloc
 {
     void* Allocate(unsigned int size) const;
 
-    void* unk00;
+    void* pScrapHeap;
 };
 
 template <class Key>

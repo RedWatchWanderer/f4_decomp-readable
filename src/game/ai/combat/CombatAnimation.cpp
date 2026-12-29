@@ -980,9 +980,9 @@ public:
     };
 
     virtual ~ActionInput();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
+    virtual void GetActorState();
+    virtual void GetActionQueue();
+    virtual void GetAnimationSequencer();
     virtual void Unk_04();
 
 protected:

@@ -340,16 +340,16 @@ public:
     virtual ~NiSpotLight();
 
     Vec3 vec190;  // 0x190
-    uint32_t field19c;  // 0x19c
-    uint32_t field1a0;  // 0x1a0
-    float field1a4;     // 0x1a4
+    uint32_t m_fOuterSpotAngle;  // 0x19c
+    uint32_t m_fInnerSpotAngle;  // 0x1a0
+    float m_fSpotExponent;     // 0x1a4
 };
 
 NiSpotLight::NiSpotLight() throw()
 {
-    field19c = 0;
-    field1a0 = 0;
-    field1a4 = 1.0f;
+    m_fOuterSpotAngle = 0;
+    m_fInnerSpotAngle = 0;
+    m_fSpotExponent = 1.0f;
 }
 }   // namespace ns_NiSpotLight_ctor
 

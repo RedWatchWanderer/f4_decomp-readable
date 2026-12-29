@@ -2229,15 +2229,15 @@ struct TimerCollector
 struct hkMemoryAllocator
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int& size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int& size);
 };
 
 TimerCollector* hkMemoryAllocator_bufAlloc_hkMonitorStreamAnalyzer_TimerCollector(hkMemoryAllocator* object, int& reqNumInOut)
 {
     int n = reqNumInOut * 0xb0;
-    void* memory = object->unknown018(n);
+    void* memory = object->bufAlloc(n);
     reqNumInOut = n / 0xb0;
     return static_cast<TimerCollector*>(memory);
 }
@@ -4068,7 +4068,7 @@ namespace ns_hkArrayBase_hkMonitorStream_TimerCommand_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -4103,9 +4103,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -5328,7 +5328,7 @@ namespace ns_hkArray_double_hkContainerHeapAllocator_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -5366,7 +5366,7 @@ namespace ns_hkArray_clearAndDeallocate_hkMonitorStreamAnalyzer_Node {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -5699,7 +5699,7 @@ namespace ns_hkArrayBase_hkMonitorStreamAnalyzer_Node_copyFromArray {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
     virtual void* bufAlloc(int32_t& reqNumBytesInOut);
     virtual void blockFree(void* p, int32_t numBytes);

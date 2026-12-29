@@ -353,7 +353,7 @@ class TESPackage
 {
 public:
     uint64_t field00;
-    uint64_t field08;
+    uint64_t SourceFiles_pArray;
     uint64_t field10;
     uint64_t field18;
     uint32_t flags;
@@ -386,7 +386,7 @@ public:
     void EndInterruptPackage(bool force);
 
     uint64_t field00;
-    uint64_t field08;
+    uint64_t SourceFiles_pArray;
     uint64_t field10;
     uint64_t field18;
     BSHandleRefObject refObject;
@@ -954,79 +954,79 @@ class TESFile;
 class TESForm {
 public:
     virtual ~TESForm();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk028();
     virtual void Unk030();
-    virtual void Unk038();
-    virtual void Unk040();
-    virtual void Unk048();
-    virtual void Unk050();
-    virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068();
-    virtual void Unk070();
-    virtual void Unk078();
-    virtual void Unk080();
-    virtual void Unk088();
-    virtual void Unk090();
-    virtual void Unk098();
-    virtual void Unk0A0();
-    virtual void Unk0A8();
-    virtual void Unk0B0();
-    virtual void Unk0B8();
-    virtual void Unk0C0();
-    virtual void Unk0C8();
-    virtual void Unk0D0();
-    virtual void Unk0D8();
-    virtual void Unk0E0();
-    virtual void Unk0E8();
-    virtual void Unk0F0();
-    virtual void Unk0F8();
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
-    virtual void Unk128();
-    virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
-    virtual void Unk168();
-    virtual void Unk170();
-    virtual void Unk178();
-    virtual void Unk180();
-    virtual void Unk188();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Unk190();
     virtual void Unk198();
-    virtual void Unk1A0();
-    virtual void Unk1A8();
-    virtual void Unk1B0();
-    virtual void Unk1B8();
-    virtual void Unk1C0();
-    virtual void Unk1C8();
-    virtual void Unk1D0();
-    virtual void Unk1D8();
-    virtual void Unk1E0();
-    virtual void Unk1E8();
-    virtual void Unk1F0();
-    virtual void Unk1F8();
-    virtual void Unk200();
-    virtual void Unk208();
-    virtual void Unk210();
-    virtual void Unk218();
-    virtual void Unk220();
-    virtual void Unk228();
-    virtual void Unk230();
-    virtual void Unk238();
-    virtual void Unk240();
-    virtual void Unk248();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
     virtual void Unk250();
     virtual void Unk258();
     virtual void Unk260();
@@ -1324,12 +1324,12 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 class IAIWorldLocation {
 public:
     virtual ~IAIWorldLocation();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
     // Whether the reference is at this location.
-    virtual bool Unk028(const TESObjectREFR* apRef) const;
+    virtual bool IsRefAt(const TESObjectREFR* apRef) const;
 };
 
 // src: PC_PDB_2019 BGSProcessParams
@@ -1413,7 +1413,7 @@ void BGSProcedureDialogueActivateExecState::ProcessLow(BGSProcessContext& arCont
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActorToSpeakTo, sptargetActor);
         if (sptargetActor) {
             if (!sptargetActor->IsDeleted() && !sptargetActor->IsDisabled()) {
-                if (pWaitLocation && pWaitLocation->Unk028(pActor)) {
+                if (pWaitLocation && pWaitLocation->IsRefAt(pActor)) {
                     if (sptargetActor != pPlayer_2) {
                         BGSDialogueEvent actordialogueevent(pActor->GetCurrentLocation(), pActor, sptargetActor);
                         BSTSingletonImplicit<BGSStoryEventManager>::QInstance().AddEvent(actordialogueevent);
@@ -1469,12 +1469,12 @@ public:
     }
     void operator delete(void* memory);
 
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     UnkList unk08;
-    uint32_t unk28;
-    uint64_t unk30;
+    uint32_t uiFlags;
+    uint64_t pFlagOverrides;
 };
 
 class BGSProcedureDialogueActivate : public BGSProcedureBase

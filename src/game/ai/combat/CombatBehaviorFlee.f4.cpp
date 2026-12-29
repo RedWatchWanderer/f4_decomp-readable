@@ -1008,18 +1008,18 @@ public:
 		PRIORITY_5 = 5
 	};
 
-	virtual void vf02();
-	virtual void vf03();
-	virtual void vf04();
+	virtual void GetObjectType();
+	virtual void SaveGame();
+	virtual void LoadGame();
 	virtual void vf05();
 	virtual void vf06();
 	virtual void vf07();
 	virtual void vf08();
 	virtual void vf09();
 	virtual void vf10();
-	virtual void vf11();
-	virtual void vf12();
-	virtual void vf13();
+	virtual void CheckExactAim();
+	virtual void GetTargetLocation();
+	virtual void Update();
 
 	bool QFlag(uint32_t n) const { return (uiFlags >> n) & 1; }
 	bool IsNotFlag1() const { return !((uiFlags >> 1) & 1); }
@@ -1050,21 +1050,21 @@ public:
 class CombatPath : public CombatObject
 {
 public:
-	virtual void vf02();
-	virtual void vf03();
-	virtual void vf04();
+	virtual void GetObjectType();
+	virtual void SaveGame();
+	virtual void LoadGame();
 	virtual void Update();
-	virtual void vf06();
-	virtual void vf07();
+	virtual void Queue();
+	virtual void Start();
 	virtual void vf08();
 	virtual void vf09();
-	virtual void vf0a();
-	virtual void vf0b();
-	virtual void vf0c();
+	virtual void GetPathDistance();
+	virtual void CheckFinalPathSegment();
+	virtual void CalculatePathLocation();
 	virtual void vf0d();
 	virtual void vf0e();
-	virtual void vf0f();
-	virtual void vf10();
+	virtual void SetAccelerationDecelerationMult();
+	virtual void GetPathRequest();
 	virtual CombatPathingRequestStandIn* GetRequest();   // slot 17 (+0x88)
 
 	enum SPEED
@@ -1076,7 +1076,7 @@ public:
 	bool IsDone() const { return eState == 5 || eState == 6; }
 	bool IsFailed() const { return eState == 6; }
 
-	uint32_t unk10;
+	uint32_t hActor_iBits;
 	uint32_t eState;
 	uint32_t eLastState;
 };
@@ -1249,10 +1249,10 @@ void CombatBehaviorFleeToAlly::Enter()
 			spPath = CombatPathUtilities::CreatePath(spattacker.pPointer, allyLocations, CombatFlagsT<__int64>(7));
 			spPath->GetRequest()->SetFlag2(spattacker.pPointer->DoesSwim());
 			CombatBehaviorContextFlee::AddFleeAvoidNodes(spPath, real_7f7fffff);
-			spPath->vf07();
+			spPath->Start();
 			spAimController = new CombatDisableAimController(CombatBehaviorController_pCurrentThread->GetCombatController(), CombatAimController::PRIORITY_5, CombatFlagsT<int>());
 			if (spAimController->Timer.IsExpired() && spAimController->IsNotFlag1())
-				spAimController->vf13();
+				spAimController->Update();
 		}
 	}
 	if (!spPath)
@@ -1568,21 +1568,21 @@ struct PathingRequestData {
 
 class CombatPath : public NiRefObject {
 public:
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Update();
     virtual void Start();                       // 0x30
     virtual void Unk_07();
     virtual void Unk_08();
     virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void Unk_0D();
     virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
+    virtual void SetAccelerationDecelerationMult();
+    virtual void GetPathRequest();
     virtual PathingRequestData* GetRequestData();   // 0x88
 
     void SetSearchRadius(float afDistance);
@@ -1926,18 +1926,18 @@ public:
 		PRIORITY_5 = 5
 	};
 
-	virtual void vf02();
-	virtual void vf03();
-	virtual void vf04();
+	virtual void GetObjectType();
+	virtual void SaveGame();
+	virtual void LoadGame();
 	virtual void vf05();
 	virtual void vf06();
 	virtual void vf07();
 	virtual void vf08();
 	virtual void vf09();
 	virtual void vf10();
-	virtual void vf11();
-	virtual void vf12();
-	virtual void vf13();
+	virtual void CheckExactAim();
+	virtual void GetTargetLocation();
+	virtual void Update();
 
 	bool QFlag(uint32_t n) const { return (uiFlags >> n) & 1; }
 	bool IsNotFlag1() const { return !((uiFlags >> 1) & 1); }
@@ -1957,18 +1957,18 @@ public:
 class CombatPath : public CombatObject
 {
 public:
-	virtual void vf02();
-	virtual void vf03();
-	virtual void vf04();
+	virtual void GetObjectType();
+	virtual void SaveGame();
+	virtual void LoadGame();
 	virtual void Update();
-	virtual void vf06();
-	virtual void vf07();
+	virtual void Queue();
+	virtual void Start();
 
 	void AddPathController(CombatPathController* apController);
 	bool IsDone() const { return eState == 5 || eState == 6; }
 	bool IsFailed() const { return eState == 6; }
 
-	uint32_t unk10;
+	uint32_t hActor_iBits;
 	uint32_t eState;
 	uint32_t eLastState;
 };
@@ -2003,10 +2003,10 @@ void CombatBehaviorFleeToCover::Update()
 		spCoverSearch = 0;
 		spCoverSearchResult = 0;
 		spPath->AddPathController(new CombatEnterCoverPathController(spCoverLocation, real_ff7fffff, real_ff7fffff, real_ff7fffff, real_ff7fffff));
-		spPath->vf07();
+		spPath->Start();
 		spAimController = new CombatDisableAimController(CombatBehaviorController_pCurrentThread->GetCombatController(), CombatAimController::PRIORITY_5, CombatFlagsT<int>());
 		if (spAimController->Timer.IsExpired() && spAimController->IsNotFlag1())
-			spAimController->vf13();
+			spAimController->Update();
 	}
 	if (spPath->IsDone())
 	{
@@ -2134,50 +2134,50 @@ public:
     uint64_t unk0;                      // 0
     uint64_t unk8;                      // 8
     uint64_t unk10;                     // 10
-    uint64_t unk18;                     // 18
+    uint64_t Map_pTerminator;                     // 18
     uint64_t unk20;                     // 20
-    uint64_t unk28;                     // 28
+    uint64_t Map_pTable;                     // 28
     uint64_t unk30;                     // 30
     uint64_t unk38;                     // 38
-    uint64_t unk40;                     // 40
-    uint64_t unk48;                     // 48
-    uint64_t unk50;                     // 50
-    uint64_t unk58;                     // 58
-    uint64_t unk60;                     // 60
+    uint64_t pCombatGroup;                     // 40
+    uint64_t pCombatState;                     // 48
+    uint64_t pCombatInventory;                     // 50
+    uint64_t pCombatBlackboard;                     // 58
+    uint64_t pBehaviorController;                     // 60
     BSPointerHandle<Actor> hAttacker;   // 68
-    uint32_t unk6c;                     // 6c
+    uint32_t hTarget_iBits;                     // 6c
     uint64_t unk70;                     // 70
     uint64_t unk78;                     // 78
-    uint64_t unk80;                     // 80
+    uint64_t pCurrentCombatStyle;                     // 80
     uint64_t unk88;                     // 88
     uint64_t unk90;                     // 90
-    uint64_t unk98;                     // 98
+    uint64_t AimControllerArray_pBuffer;                     // 98
     uint64_t unka0;                     // a0
     uint64_t unka8;                     // a8
-    uint64_t unkb0;                     // b0
-    uint64_t unkb8;                     // b8
-    uint64_t unkc0;                     // c0
+    uint64_t pActiveAimController;                     // b0
+    uint64_t pCurrentAimController;                     // b8
+    uint64_t ViewControllerArray_pBuffer;                     // c0
     uint64_t unkc8;                     // c8
     uint64_t unkd0;                     // d0
-    uint64_t unkd8;                     // d8
-    uint64_t unke0;                     // e0
+    uint64_t pActiveViewController;                     // d8
+    uint64_t CombatAreaArray_pBuffer;                     // e0
     uint64_t unke8;                     // e8
     uint64_t unkf0;                     // f0
-    uint64_t unkf8;                     // f8
-    uint64_t unk100;                    // 100
+    uint64_t pActiveCombatArea;                     // f8
+    uint64_t TargetSelectorArray_pBuffer;                    // 100
     uint64_t unk108;                    // 108
     uint64_t unk110;                    // 110
-    uint64_t unk118;                    // 118
-    uint64_t unk120;                    // 120
-    uint64_t unk128;                    // 128
+    uint64_t spDefaultTargetSelector_m_pObject;                    // 118
+    uint64_t pActiveTargetSelector;                    // 120
+    uint64_t CombatObjectArray_pBuffer;                    // 128
     uint64_t unk130;                    // 130
     uint64_t unk138;                    // 138
     uint64_t unk140;                    // 140
     uint64_t unk148;                    // 148
     uint64_t unk150;                    // 150
-    uint64_t unk158;                    // 158
+    uint64_t BehaviorTreeMap_pTerminator;                    // 158
     uint64_t unk160;                    // 160
-    uint64_t unk168;                    // 168
+    uint64_t BehaviorTreeMap_pTable;                    // 168
     uint64_t unk170;                    // 170
     Actor* pAttacker;                   // 178
 };
@@ -2190,16 +2190,16 @@ public:
     uint64_t unk0;                      // 0
     uint64_t unk8;                      // 8
     uint64_t unk10;                     // 10
-    uint64_t unk18;                     // 18
+    uint64_t ResourceMap_pTerminator;                     // 18
     uint64_t unk20;                     // 20
-    uint64_t unk28;                     // 28
-    uint64_t unk30;                     // 30
+    uint64_t ResourceMap_pTable;                     // 28
+    uint64_t ThreadArray_pBuffer;                     // 30
     uint64_t unk38;                     // 38
     uint64_t unk40;                     // 40
-    uint64_t unk48;                     // 48
+    uint64_t CurrentThreadStack_pBuffer;                     // 48
     uint64_t unk50;                     // 50
     uint64_t unk58;                     // 58
-    uint64_t unk60;                     // 60
+    uint64_t pDefaultThread;                     // 60
     CombatController* pCombatController;    // 68
 };
 
@@ -2208,7 +2208,7 @@ public:
 class CombatBehaviorThread
 {
 public:
-    uint64_t unk0;                      // 0
+    uint64_t Stack_pBuffer;                      // 0
     uint64_t unk8;                      // 8
     uint64_t unk10;                     // 10
     uint64_t unk18;                     // 18
@@ -2245,13 +2245,13 @@ public:
     uint64_t unk110;                    // 110
     uint64_t unk118;                    // 118
     uint64_t unk120;                    // 120
-    uint64_t unk128;                    // 128
+    uint64_t ContextPtr_pThread;                    // 128
     uint64_t unk130;                    // 130
-    uint64_t unk138;                    // 138
-    uint64_t unk140;                    // 140
+    uint64_t pCurrentNode;                    // 138
+    uint64_t pPreviousNode;                    // 140
     uint64_t unk148;                    // 148
-    uint32_t unk150;                    // 150
-    uint32_t unk154;                    // 154
+    uint32_t Flags_Flags;                    // 150
+    uint32_t uiThreadID;                    // 154
     CombatBehaviorController* pController;  // 158
 
     // src: PC_PDB_2019 0x1410c7be0
@@ -3379,10 +3379,10 @@ class CombatInventory
 {
 public:
 	uint8_t pad00[0x1bc];
-	float f1bc;
+	float fActorExtents;
 	uint8_t pad1c0[0x1d0 - 0x1c0];
-	float f1d0;
-	float f1d4;
+	float fMaximumOptimalOffensiveRange;
+	float fMinimumRange;
 };
 
 class CombatController
@@ -3467,7 +3467,7 @@ void CombatBehaviorContextHide::Update()
 {
 	CombatController* pController = CombatBehaviorController_pCurrentThread->pTree->pController;
 	CombatInventory* pInventory = pController->pInventory;
-	if (pInventory->f1bc + pInventory->f1d0 > AddEps(pInventory->f1d4))
+	if (pInventory->fActorExtents + pInventory->fMaximumOptimalOffensiveRange > AddEps(pInventory->fMinimumRange))
 	{
 		ActorSmartPtr<Actor> spattacker(pController->GetAttacker());
 		ActorSmartPtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pTree->pController->GetTarget());
@@ -3487,7 +3487,7 @@ void CombatBehaviorContextHide::Update()
 			if (bFail)
 				Fail();
 		}
-		else if (AddEps(fUnreachableTargetDistance) >= pInventory->f1d0)
+		else if (AddEps(fUnreachableTargetDistance) >= pInventory->fMaximumOptimalOffensiveRange)
 		{
 			UnreachableTargetWorldLoc = sptarget.pPointer->GetWorldLocation();
 		}
@@ -3684,8 +3684,8 @@ struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
 	BSFixedString m_name;         // 08
-	void* unk10;                  // 10
-	void* unk18;                  // 18
+	void* pParent;                  // 10
+	void* pChildArray;                  // 18
 	void* unk20;                  // 20
 };
 

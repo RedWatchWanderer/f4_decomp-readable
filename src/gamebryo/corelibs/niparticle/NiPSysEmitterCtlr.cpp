@@ -245,11 +245,11 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t m_pkTarget;
+    uint64_t m_spNext_m_pObject;
+    uint64_t m_spInterpolator_m_pObject;
+    uint64_t m_kModifierName_pData;
+    uint64_t m_pkModifier;
 };
 
 // Counted pointer that starts out null.  src: Gamebryo naming
@@ -267,7 +267,7 @@ class NiInterpolator;
 class NiPSysEmitterCtlr : public NiPSysModifierCtlr {
 public:
     NiPSysEmitterCtlr() throw()
-        : lastBirthInterpolator(0), unk74(0), lastActive(false)
+        : lastBirthInterpolator(0), fFracParticle(0), lastActive(false)
     {
         lastScaledTime = -FLT_MAX;
     }
@@ -278,7 +278,7 @@ public:
     NiPointer<NiInterpolator> activeInterpolator;
     void* lastBirthInterpolator;
     float lastScaledTime;
-    uint32_t unk74;
+    uint32_t fFracParticle;
     bool lastActive;
 };
 
@@ -319,14 +319,14 @@ public:
     void Stop();
 
     unsigned char unknown010[0x60];
-    float unknown070;      // 070
-    uint32_t unknown074;   // 074
+    float m_fLastScaledTime;      // 070
+    uint32_t fFracParticle;   // 074
 };
 
 void NiPSysEmitterCtlr::Stop()
 {
-    unknown074 = 0;
-    unknown070 = -FLT_MAX;
+    fFracParticle = 0;
+    m_fLastScaledTime = -FLT_MAX;
     NiTimeController::Stop();
 }
 }   // namespace ns_NiPSysEmitterCtlr_Stop

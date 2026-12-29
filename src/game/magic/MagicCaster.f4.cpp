@@ -270,7 +270,7 @@ public:
     float GetDistanceFromPoint(const NiPoint3& arPoint) const;
     float GetDistanceSqFromPoint(const NiPoint3& arPoint) const;
 
-    uint8_t unknown028[0x88];
+    uint8_t StartChargeImpl[0x88];
     TESObjectCELL* pParentCell;  // b8
     OBJ_REFR data;  // c0
     uint8_t unknown0f0[0x20];
@@ -358,12 +358,12 @@ struct EffectSettingData
 {
     unsigned int iFlags;  // 00
     float fBaseCost;  // 04
-    uint8_t unknown008[0x58];
+    uint8_t Update[0x58];
     EffectArchetypes::ArchetypeID eArchetype;  // 60
     uint8_t unknown064[0x1c];
     MagicSystem::CastingType eCastingType;  // 80
     MagicSystem::Delivery eDelivery;  // 84
-    uint8_t unknown088[0x30];
+    uint8_t SetCurrentSpellImpl[0x30];
     float fDualCastScale;  // b8
     uint8_t unknown0bc[0x44];
 
@@ -378,7 +378,7 @@ public:
     BGSExplosion* GetExplosion(bool abDualCast);
     bool IsExplosionScaleOverridden() const;
 
-    uint8_t unknown020[0x50];
+    uint8_t RequestCastImpl[0x50];
     EffectSettingData data;  // 70
     uint8_t unknown170[0x40];
 };
@@ -614,29 +614,29 @@ public:
     };
 
     virtual ~MagicCaster();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
+    virtual void Update();
+    virtual void CastSpellImmediate();
+    virtual void FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual void StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl();
+    virtual void SpellCast();
+    virtual void CheckCast();
+    virtual void GetCasterStatsObject();
     virtual Actor* GetCasterAsActor() const;
-    virtual TESObjectREFR* unknown070();
+    virtual TESObjectREFR* GetCasterObjectReference();
     virtual NiNode* GetMagicNode();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0A0();
-    virtual void unknown0A8();
+    virtual void ClearMagicNode();
+    virtual void SetCurrentSpellImpl();
+    virtual void SelectSpellImpl();
+    virtual void DeselectSpellImpl();
+    virtual void SetSkipCheckCast();
+    virtual void SetCastingTimerForCharge();
     virtual MagicSystem::CastingSource GetCastingSource() const;
-    virtual bool unknown0B8();
+    virtual bool GetIsDualCasting();
 
     void DoExplosion(const NiPoint3& arSourceLoc, TESObjectCELL* apCell, MagicItem* apSpell, EffectItem* apDominantEffect, BSScrapArray<NiPointer<TESObjectREFR> >& arTargetList);
     void ExplodeActor(Actor* apTargetActor, NiPoint3 aSourceLoc, EffectItem* apDominantEffect);
@@ -673,14 +673,14 @@ void MagicCaster::DoExplosion(const NiPoint3& arSourceLoc, TESObjectCELL* apCell
 {
     // Q14: the effect setting read into a local before the dual-casting query
     EffectSetting* pBaseEffect = apDominantEffect->pEffectSetting;
-    BGSExplosion* pExplosion = pBaseEffect->GetExplosion(unknown0B8());
+    BGSExplosion* pExplosion = pBaseEffect->GetExplosion(GetIsDualCasting());
     if (pExplosion)
     {
         NiNode* pMagicNode = GetMagicNode();
         NiMatrix3 rotMatrix = pMagicNode ? pMagicNode->m_kWorld.m_Rotate : NiMatrix3_IDENTITY;
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptarget(hDesiredTarget);
         float fScale = 1.0f;
-        if (unknown0B8() && !apDominantEffect->pEffectSetting->IsExplosionScaleOverridden())
+        if (GetIsDualCasting() && !apDominantEffect->pEffectSetting->IsExplosionScaleOverridden())
             fScale = apDominantEffect->pEffectSetting->data.fDualCastScale;
         SpawnExplosionData data;
         data.pExplosionBase = pExplosion;

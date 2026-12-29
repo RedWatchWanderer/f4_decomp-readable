@@ -195,7 +195,7 @@ public:
     uint64_t unk00, unk08, unk10;
     Item* items;
     uint32_t itemCount;
-    uint32_t unk24;
+    uint32_t fCurrLerp;
     uint64_t unk28;
     void* target;
 

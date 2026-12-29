@@ -16,9 +16,9 @@ struct hknpCsJacGridSchedulerInfo;
 
 struct hknpCsAbstractJacGrid
 {
-    int m0;
-    int m4;
-    void* m8;
+    int m_stride;
+    int m_size;
+    void* m_ranges;
     int m10;
     int m14;
     void* m18;
@@ -30,20 +30,20 @@ struct hknpCsAbstractJacGrid
 struct hknpSolverData
 {
     uint8_t pad0[0x10];
-    void* m10;
-    int m18;
+    void* m_jacMovingGrid_m_entries_m_data;
+    int m_jacMovingGrid_m_entries_m_size;
     uint8_t pad1c[0x4];
-    void* m20;
-    int m28;
+    void* m_jacFixedGrid_m_entries_m_data;
+    int m_jacFixedGrid_m_entries_m_size;
     uint8_t pad2c[0x4];
-    void* m30;
-    int m38;
+    void* m_jacConstraintsGrid_m_entries_m_data;
+    int m_jacConstraintsGrid_m_entries_m_size;
 };
 
 struct hknpCsJacGridSchedulerInfo
 {
-    int m0;
-    unsigned char m4;
+    int m_flags_m_storage;
+    unsigned char m_priority;
     uint8_t pad5[0x3];
     int m8;
     unsigned char mc;
@@ -54,17 +54,17 @@ struct hknpCsJacGridSchedulerInfo
 
 void hknpSolverUtil_initSolverJacGrids(hknpSolverData* solverData, hknpCsAbstractJacGrid* grids, hknpCsJacGridSchedulerInfo* infos)
 {
-    grids->m0 = 0x40;
-    grids->m4 = solverData->m38;
-    (&grids->m8)[0] = solverData->m30;
+    grids->m_stride = 0x40;
+    grids->m_size = solverData->m_jacConstraintsGrid_m_entries_m_size;
+    (&grids->m_ranges)[0] = solverData->m_jacConstraintsGrid_m_entries_m_data;
     grids->m10 = 0x50;
-    grids->m14 = solverData->m18;
-    grids->m18 = solverData->m10;
+    grids->m14 = solverData->m_jacMovingGrid_m_entries_m_size;
+    grids->m18 = solverData->m_jacMovingGrid_m_entries_m_data;
     (&grids->m20)[0] = 0x50;
-    grids->m24 = solverData->m28;
-    grids->m28 = solverData->m20;
-    infos->m0 = (infos->m0 & ~1) | 2;
-    (&infos->m4)[0] = 0xa;
+    grids->m24 = solverData->m_jacFixedGrid_m_entries_m_size;
+    grids->m28 = solverData->m_jacFixedGrid_m_entries_m_data;
+    infos->m_flags_m_storage = (infos->m_flags_m_storage & ~1) | 2;
+    (&infos->m_priority)[0] = 0xa;
     infos->m8 = (infos->m8 & ~1) | 2;
     (&infos->mc)[0] = 0x14;
     infos->m10 = (infos->m10 & ~3) | 1;

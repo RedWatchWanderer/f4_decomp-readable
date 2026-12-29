@@ -284,7 +284,7 @@ struct ThreadData
 struct hkDummySingleton
 {
     virtual void unknown000();
-    uint32_t unknown008;
+    uint32_t m_memSizeAndRefCount;
 };
 
 void* hkDummySingletoncreate()
@@ -294,7 +294,7 @@ void* hkDummySingletoncreate()
     if (memory != NULL)
     {
         hkDummySingleton* singleton = (hkDummySingleton*)memory;
-        singleton->unknown008 = 0xffff0001;
+        singleton->m_memSizeAndRefCount = 0xffff0001;
         new (singleton) hkDummySingleton;
         return singleton;
     }

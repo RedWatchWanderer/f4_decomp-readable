@@ -58,7 +58,7 @@ class NiAVObject {
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName_pData;
     uint64_t m_spControllers_m_pObject;
     uint64_t pExtra;
     NiNode* m_pkParent;

@@ -83,18 +83,18 @@ protected:
 // src: RTTI
 class NiPSysGrowFadeModifier : public NiPSysModifier {
 public:
-    NiPSysGrowFadeModifier() : field030(0), field034(0), field038(0), field03c(0), field040(0.0f) {}
+    NiPSysGrowFadeModifier() : m_fGrowTime(0), m_usGrowGeneration(0), m_fFadeTime(0), m_usFadeGeneration(0), m_fBaseScale(0.0f) {}
     static NiObject* CreateObject();
 
-    uint32_t field030;  // src: reasoned (+0x30)
-    uint16_t field034;  // src: reasoned (+0x34)
+    uint32_t m_fGrowTime;  // src: reasoned (+0x30)
+    uint16_t m_usGrowGeneration;  // src: reasoned (+0x34)
     uint8_t unk036;  // src: reasoned (not set by the constructor)
     uint8_t unk037;  // src: reasoned (not set by the constructor)
-    uint32_t field038;  // src: reasoned (+0x38)
-    uint16_t field03c;  // src: reasoned (+0x3c)
+    uint32_t m_fFadeTime;  // src: reasoned (+0x38)
+    uint16_t m_usFadeGeneration;  // src: reasoned (+0x3c)
     uint8_t unk03e;  // src: reasoned (not set by the constructor)
     uint8_t unk03f;  // src: reasoned (not set by the constructor)
-    float field040;  // src: reasoned (+0x40)
+    float m_fBaseScale;  // src: reasoned (+0x40)
     uint32_t unk044;  // src: reasoned (not set by the constructor)
 };
 

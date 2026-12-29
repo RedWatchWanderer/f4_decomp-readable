@@ -71,9 +71,9 @@ public:
 class IAnimationGraphManagerHolder {
 public:
   virtual ~IAnimationGraphManagerHolder();
-  virtual void Unk1();
-  virtual void Unk2();
-  virtual void Unk3();
+  virtual void NotifyAnimationGraphImpl();
+  virtual void EventSuccessfullyProcessed();
+  virtual void ModifyInitialAnimationStateImpl();
   virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager> &arspGraphManager) const;
 };
 

@@ -178,16 +178,16 @@ struct DecalSlots {
 // The decal manager singleton; its constructor registers the instance first.  src: RTTI
 struct BGSDecalManager {
     uint8_t singleton;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0C;
-    uint32_t unk10;
+    uint32_t uiDecalsThisFrame;
+    uint32_t uiSkinnedDecalsThisFrame;
+    uint32_t uiDecalCount;
+    uint32_t uiSkinnedDecalCount;
     PendingSkinnedDecalQueue pendingSkinnedDecals;
     DecalArray unk2180;
     DecalArray unk2198;
-    uint32_t unk21B0;
+    uint32_t uiDecalNodeARemoveIter;
     DecalArray unk21B8;
-    uint32_t unk21D0;
+    uint32_t uiNextDecalWriteIdx;
     DecalArray unk21D8;
     DecalSlots unk21F0;
 
@@ -198,16 +198,16 @@ extern BGSDecalManager* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
 
 BGSDecalManager* BGSDecalManager::BGSDecalManager_ctor() {
     BSTSingletonSDMBase_pinstanceS_BGSDecalManager = this;
-    unk04 = 0;
-    unk08 = 0;
-    unk0C = 0;
-    unk10 = 0;
+    uiDecalsThisFrame = 0;
+    uiSkinnedDecalsThisFrame = 0;
+    uiDecalCount = 0;
+    uiSkinnedDecalCount = 0;
     pendingSkinnedDecals.Construct();
     unk2180.Construct();
     unk2198.Construct();
-    unk21B0 = 0;
+    uiDecalNodeARemoveIter = 0;
     unk21B8.Construct();
-    unk21D0 = 0;
+    uiNextDecalWriteIdx = 0;
     unk21D8.Construct();
     uint32_t savedContext = etMemContextS;
     memset(&unk21F0, 0, sizeof(unk21F0));
@@ -1029,11 +1029,11 @@ class NiNode
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v3();
     virtual void v4();
-    virtual void v5();
+    virtual void IsSwitchNode();
     virtual void* GetObjectOwner();         // slot 6
 
     char pad08[0x20];
@@ -1668,9 +1668,9 @@ namespace ns_BGSDecalManager_UpdateDecalNodeA {
 class BGSDecalNode : public NiRefObject
 {
 public:
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
     void* pParent;
 };
 
@@ -2048,13 +2048,13 @@ class NiAVObject
 {
 public:
     virtual ~NiAVObject();
-    virtual void Unk08();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI() const;   // 0x10
     virtual void Unk18();
     virtual NiNode* IsNode();                // 0x20
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual BSGeometry* IsGeometry();        // 0x40
 };
 
@@ -2082,7 +2082,7 @@ class BSShaderProperty
 {
 public:
     virtual ~BSShaderProperty();
-    virtual void Unk08();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI() const;   // 0x10
 };
 
@@ -3600,7 +3600,7 @@ struct BSMultiBoundOBB
 {
     const void* const* vtable;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t kCullResult;
     uint32_t unk14;
     uint64_t unk18;
     NiPoint3 center;
@@ -4703,15 +4703,15 @@ struct AlphaProp {
 
 class NiAVObject : public IntrusiveSharedObject {
 public:
-    virtual void v08();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI() const;
     virtual void v18();
     virtual void v20();
-    virtual void v28();
-    virtual void v30();
-    virtual void v38();
-    virtual void v40();
-    virtual void v48();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
     virtual void* IsTriShape();
     virtual void* IsDynamicTriShape();
     char pad08[8];

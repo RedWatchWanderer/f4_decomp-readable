@@ -81,11 +81,11 @@ extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator*, void*, int);
 struct hkLifoAllocator
 {
     uint8_t pad00[0x10];
-    int m10;
+    int m_slabSize;
     uint8_t pad14[4];
-    char* m18;
-    char* m20;
-    void* m28;
+    char* m_cur;
+    char* m_end;
+    void* m_firstNonLifoEnd;
 };
 
 struct hkbGeneratorOutput
@@ -121,21 +121,21 @@ void hkbGeneratorOutputUtils::overlayPaletteTrack(const hkbGeneratorOutput::Cons
     int capacity = header->m00;
     hkLifoAllocator* allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int rounded = (capacity * 4 + 0x7f) & 0xffffff80;
-    char* block = allocator->m18;
+    char* block = allocator->m_cur;
     char* end = block + rounded;
-    if (rounded > allocator->m10 || end > allocator->m20)
+    if (rounded > allocator->m_slabSize || end > allocator->m_end)
         block = (char*)hkLifoAllocator_allocateFromNewSlab(allocator, rounded);
     else
-        allocator->m18 = end;
+        allocator->m_cur = end;
 
     hkbGeneratorOutputUtils_blendInPaletteTrack(trackIn, real_3f800000, trackInOut, (float*)block, true);
 
     allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int aligned = (rounded + 0xf) & 0xfffffff0;
-    if (rounded > allocator->m10 || block + aligned != allocator->m18 || allocator->m28 == block)
+    if (rounded > allocator->m_slabSize || block + aligned != allocator->m_cur || allocator->m_firstNonLifoEnd == block)
         hkLifoAllocator_slowBlockFree(allocator, block, aligned);
     else
-        allocator->m18 = block;
+        allocator->m_cur = block;
 }
 }   // namespace ns_hkbGeneratorOutputUtils_overlayPaletteTrack
 
@@ -1294,10 +1294,10 @@ public:
 class hkLifoAllocator {
 public:
     void* vtbl;
-    void* unk08;
+    void* m_impl;
     int m_maxSize;
     void* m_lastFreedBlock;
-    void* unk20;
+    void* m_end;
     void* m_lastAllocedBlock;
 };
 

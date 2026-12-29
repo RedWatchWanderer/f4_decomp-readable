@@ -89,7 +89,7 @@ struct BGSQueuedGrassModelHandles {
     uint8_t unk8c[0x34];
     uint32_t queueSize;
     uint32_t unkc4;
-    int32_t unkc8;
+    int32_t BusyList;
 };
 
 // vtables of the collection base and of BGSQueuedGrassModelHandles (primary, PostFlushNotify) (src: RTTI)
@@ -110,7 +110,7 @@ BGSQueuedGrassModelHandles* ConstructBGSQueuedGrassModelHandles(BGSQueuedGrassMo
     handles->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB;
     handles->queueState = 0x80000000;
     BSTArrayBase_ctor(&handles->queueSize);
-    handles->unkc8 = -1;
+    handles->BusyList = -1;
     handles->vtable = BGSQueuedGrassModelHandles_vftable_QueuedFile;
     handles->postFlushNotifyVtable = BGSQueuedGrassModelHandles_vftable_BSResource;
     return handles;
@@ -2567,7 +2567,7 @@ class GrassType {
 public:
     ~GrassType();
 
-    void* unk00;
+    void* pTriShape;
     ModelEntry* model;
 };
 
@@ -3211,16 +3211,16 @@ void QueuedFile_dtor(void* object) throw();
 struct QueuedFile {
     ~QueuedFile() throw() { QueuedFile_dtor(this); }
     void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t spParent_m_pObject;
+    uint64_t pChildren;
     uint64_t unk58;
 };
 
@@ -3852,46 +3852,46 @@ class NiProperty : public NiRefObject
 class NiShadeProperty : public NiProperty
 {
 public:
-    virtual void unknown010();
+    virtual void GetRTTI();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void Type();
+    virtual void Update();
     // src: PDB 1.10.155 (virtual function name, vtable slot 42)
     virtual bool SetupGeometry(BSGeometry*);
 };

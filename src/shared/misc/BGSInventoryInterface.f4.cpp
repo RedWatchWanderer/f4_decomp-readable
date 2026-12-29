@@ -408,7 +408,7 @@ public:
     // src: PC_PDB_2019 (BSTEventSource<InventoryInterface::CountChangedEvent> base sub-object, 08 to 60,
     // and BSTEventSource<InventoryInterface::FavoriteChangedEvent> base sub-object, 60 to b8)
     uint64_t unk08;                                       // 08
-    uint64_t unk10;                                       // 10
+    uint64_t pSinksA_pBuffer;                                       // 10
     uint64_t unk18;                                       // 18
     uint64_t unk20;                                       // 20
     uint64_t unk28;                                       // 28
@@ -422,10 +422,10 @@ public:
     uint64_t unk68;                                       // 68
     uint64_t unk70;                                       // 70
     uint64_t unk78;                                       // 78
-    uint64_t unk80;                                       // 80
+    uint64_t pPendingRegistersA_pBuffer;                                       // 80
     uint64_t unk88;                                       // 88
     uint64_t unk90;                                       // 90
-    uint64_t unk98;                                       // 98
+    uint64_t pPendingUnregistersA_pBuffer;                                       // 98
     uint64_t unka0;                                       // a0
     uint64_t unka8;                                       // a8
     uint64_t unkb0;                                       // b0

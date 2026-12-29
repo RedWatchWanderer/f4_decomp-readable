@@ -58,10 +58,10 @@ public:
     BSResourceNiBinaryStream(const BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>& arStream, bool abWriteable, bool abHasBuffer);
 
     void* vtbl;          // 00
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
+    unsigned __int64 m_uiAbsoluteCurrentPos;
+    unsigned __int64 spStream_pPtr;
+    unsigned __int64 pBuffer;
+    unsigned __int64 uiStreamPos;
     unsigned __int64 unk28;
 };
 
@@ -74,11 +74,11 @@ void futSetLastError(FutErrorCodeE aeCode, std::string aMessage);
 class FutBinaryFileC {
 public:
     virtual ~FutBinaryFileC();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
+    virtual void openForRead();
+    virtual void openForOverwrite();
+    virtual void openForUpdate();
+    virtual void openForAppend();
+    virtual void writeHeader();
     virtual bool read(char* apBuffer, unsigned int auiSize, int aiExact);
     virtual void write();
     virtual void unk40();

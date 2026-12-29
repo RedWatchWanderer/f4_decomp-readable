@@ -569,17 +569,17 @@ class hkbClipGenerator {
 public:
     virtual void v0() = 0;
     virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
-    virtual void v7() = 0;
-    virtual void v8() = 0;
-    virtual void v9() = 0;
-    virtual void v10() = 0;
-    virtual void v11() = 0;
-    virtual void v12() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
+    virtual void collectBindables() = 0;
+    virtual void copyVariablesToMembers() = 0;
+    virtual void copyVariableToEnable() = 0;
+    virtual void activate() = 0;
+    virtual void update() = 0;
+    virtual void handleEvent() = 0;
+    virtual void deactivate() = 0;
+    virtual void getMaxNumChildren() = 0;
+    virtual void getChildren() = 0;
     virtual bool isValid(const hkbCharacter* character, hkStringPtr& errorOut) const = 0;
 
     uint8_t m_unk08[0x3b];
@@ -1582,7 +1582,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkbGenerator_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -1752,7 +1752,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkbGenerator_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -1962,7 +1962,7 @@ struct hkResult {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;

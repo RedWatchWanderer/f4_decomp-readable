@@ -120,14 +120,14 @@ class BSGetTimeStepModifier
 public:
     int unk00;
     int unk04;
-    int unk08;
+    int m_memSizeAndRefCount;
     int unk0c;
     int unk10;
     int unk14;
     int unk18;
     int unk1c;
-    int unk20;
-    int unk24;
+    int m_cachedBindables_m_size;
+    int m_cachedBindables_m_capacityAndFlags;
     int unk28;
     int unk2c;
     int unk30;
@@ -140,14 +140,14 @@ public:
     int unk4c;
     int unk50;
     int unk54;
-    float unk58;
+    float m_timeStep;
 
     void update(float a, float b);
 };
 
 void BSGetTimeStepModifier::update(float a, float b)
 {
-    unk58 = b;
+    m_timeStep = b;
 }
 }   // namespace ns_BSGetTimeStepModifier_update
 

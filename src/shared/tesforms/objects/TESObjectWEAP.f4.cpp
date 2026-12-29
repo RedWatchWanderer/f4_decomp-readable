@@ -1461,7 +1461,7 @@ class TESCameraState
 {
 public:
     virtual ~TESCameraState();
-    virtual void unknown8();
+    virtual void ShouldHandleEvent();
     virtual void unknown10();
     virtual void unknown18();
     virtual void unknown20();

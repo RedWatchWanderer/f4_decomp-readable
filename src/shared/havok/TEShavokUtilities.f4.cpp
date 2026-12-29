@@ -737,14 +737,14 @@ struct hknpCollisionQueryContext
     {
         if (m_flag == 0)
         {
-            m_a->removeReference();
-            m_b->removeReference();
+            m_queryTriangle->removeReference();
+            m_targetTriangle->removeReference();
         }
     }
     const hknpCollisionQueryDispatcherBase *m_dispatcher;
     void *m_pad8;
-    hkReferencedObject *m_a;
-    hkReferencedObject *m_b;
+    hkReferencedObject *m_queryTriangle;
+    hkReferencedObject *m_targetTriangle;
     int m_flag;
 };
 
@@ -1465,7 +1465,7 @@ class hknpBodyManager
 public:
     struct PropertyBuffer
     {
-        void* unk00;
+        void* m_world;
         hkBitField m_occupancy;
         uint8_t* m_properties;
     };
@@ -1482,7 +1482,7 @@ public:
         return 0;
     }
 
-    uint8_t unk00[0x48];
+    uint8_t m_world[0x48];
     hkMapBase<unsigned short, PropertyBuffer*, hkMapOperations<unsigned short> > m_propertyMap;
 };
 

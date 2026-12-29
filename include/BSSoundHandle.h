@@ -8,6 +8,10 @@
 #pragma once
 #include "f4_common.h"
 
+class BSISoundCategory;
+class BSISoundOutputModel;
+class NiAVObject;
+class NiPoint3;
 class BSSoundHandle {
 public:
 #if defined(BSSOUNDHANDLE_SPECIAL_MEMBERS)
@@ -18,4 +22,33 @@ public:
     unsigned int iSoundID;   // 0x0
     bool bAssumeSuccess;   // 0x4
     unsigned char eState;   // 0x5
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Clear();
+    bool Play();
+    bool Pause();
+    bool Stop();
+    bool IsPaused() const;
+    bool IsValid() const;
+    unsigned int GetSoundType() const;
+    void SetSoundCategory(const BSISoundCategory *, unsigned short);
+    void SetOutputModel(const BSISoundOutputModel *);
+    bool SetVolume(float);
+    bool FadeVolume(float, unsigned short, unsigned short, unsigned short);
+    bool SetStaticAttenuation(unsigned short);
+    unsigned __int64 GetDuration() const;
+    bool IsReady() const;
+    bool SetPosition(const NiPoint3 &);
+    bool SetBeamEnd(const NiPoint3 &);
+    void SetObjectToFollow(NiAVObject *);
+    void Seek(unsigned __int64);
+    unsigned int GetPlaybackPosition() const;
+    void SetCompletionCallback(void *, void *);
+    bool Release(bool);
+    bool NonForwardingRelease(bool);
+    bool FadeInPlay(unsigned short);
+    bool FadeOutAndRelease(unsigned short);
+    void SetPriority(unsigned char);
+    void CloneState(unsigned int);
 };

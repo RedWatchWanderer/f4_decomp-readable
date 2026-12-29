@@ -11108,10 +11108,10 @@ namespace ns_BSCounterStorage_Write {
 
 struct BSCounterStorage {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual int Add(uint64_t amount);
 
     char     pad18[0x18];

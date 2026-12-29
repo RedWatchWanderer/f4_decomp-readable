@@ -583,8 +583,8 @@ class hknpBroadPhase
 class hknpConstraintSolver : public hkReferencedObject
 {
   public:
-    virtual void unknown20();
-    virtual void unknown28();
+    virtual void allocateTemps();
+    virtual void solveJacobians();
 };
 class hknpContactConstraintSolver : public hknpConstraintSolver
 {
@@ -3078,7 +3078,7 @@ public:
     hkSimdFloat32 m_solverDamp;
     unsigned char m_f8[0x94];
     int m_solverMicrosteps;
-    unsigned int m_f9;
+    unsigned int m_solverInfo_m_invNumSteps;
     int m_solverIterations;
     unsigned int m_f10[2];
     int m_maxApproachVelocity;
@@ -4419,26 +4419,26 @@ protected:
 	void clearPendingAddLists();
 public:
 
-	void* unk00;
-	void* unk08;
-	void* unk10;
+	void* m_world;
+	void* m_motionManager;
+	void* m_bodies_m_data;
 	void* unk18;
 	void* unk20;
-	void* unk28;
+	void* m_previousAabbs_m_data;
 	void* unk30;
-	void* unk38;
+	void* m_bodyNames_m_data;
 	void* unk40;
-	void* unk48;
+	void* m_propertyMap_m_elem;
 	void* unk50;
 	void* unk58;
 	void* unk60;
-	void* unk68;
+	void* m_activeBodyIds_m_data;
 	void* unk70;
-	void* unk78;
+	void* m_bodyIdToCellIndexMap_m_data;
 	void* unk80;
-	void* unk88;
+	void* m_scheduledBodyChanges_m_data;
 	void* unk90;
-	void* unk98;
+	void* m_scheduledBodyChangeIndices_m_data;
 	void* unkA0;
 	hkArray<hknpBodyId, hkContainerHeapAllocator> m_bodiesToAddAsActive;
 	hkArray<hknpBodyId, hkContainerHeapAllocator> m_bodiesToAddAsInactive;
@@ -4455,7 +4455,7 @@ public:
 	void commitAddBodies();
 
 	hknpBodyManager m_bodyManager;
-	void* unkC8;
+	void* m_motionManager_m_bodyManager;
 	char unkD0;
 	hknpThreadSafetyCheck& GetCheck() { return *(hknpThreadSafetyCheck*)((char*)this + 0x690); }
 };
@@ -6631,8 +6631,8 @@ public:
 
 struct hknpBodyIdPair
 {
-	uint32_t m_a;
-	uint32_t m_b;
+	uint32_t m_bodyA_m_value;
+	uint32_t m_bodyB_m_value;
 };
 
 struct hkCommand {};
@@ -8779,7 +8779,7 @@ class hkReferencedObject
 public:
     virtual ~hkReferencedObject();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject() const;  // slot 3
 
     void removeReference() const

@@ -1059,34 +1059,34 @@ namespace ns_InventoryUserUIUtils_IsValidItem_Stack {
 class TESForm {
 public:
 	virtual ~TESForm();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void Unk05();
 	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08();
-	virtual void Unk09();
-	virtual void Unk10();
-	virtual void Unk11();
-	virtual void Unk12();
-	virtual void Unk13();
-	virtual void Unk14();
-	virtual void Unk15();
-	virtual void Unk16();
-	virtual void Unk17();
-	virtual void Unk18();
-	virtual void Unk19();
-	virtual void Unk20();
-	virtual void Unk21();
-	virtual void Unk22();
-	virtual void Unk23();
-	virtual void Unk24();
-	virtual void Unk25();
-	virtual void Unk26();
-	virtual void Unk27();
-	virtual void Unk28();
+	virtual void InitializeData();
+	virtual void ClearData();
+	virtual void Load();
+	virtual void LoadPartial();
+	virtual void LoadEdit();
+	virtual void CreateDuplicateForm();
+	virtual void AddChange();
+	virtual void RemoveChange();
+	virtual void FindInFileFast();
+	virtual void CheckSaveGame();
+	virtual void SaveGame();
+	virtual void LoadGame();
+	virtual void InitLoadGame();
+	virtual void FinishLoadGame();
+	virtual void Revert();
+	virtual void InitItemImpl();
+	virtual void GetRevertFile();
+	virtual void GetDescriptionOwnerFile();
+	virtual void GetSavedFormType();
+	virtual void GetFormDetailedString();
+	virtual void GetKnown();
+	virtual void GetRandomAnim();
 	static TESForm* GetFormByNumericID(uint32_t aiID);
 	uint8_t pad8[0x0C];
 	uint32_t uiFormID;
@@ -3407,32 +3407,32 @@ struct Context
 struct EffectSetting
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pMenuDispObject;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t pKeywordsA;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pFilterValidationFunction;
+    uint64_t pFilterValidationItem;
     uint32_t flags;
-    uint64_t unk74;
-    uint64_t unk7c;
-    uint64_t unk84;
+    uint64_t data_pAssociatedForm;
+    uint64_t data_pAssociatedSkill;
+    uint64_t data_pResistVariable;
     uint64_t unk8c;
-    uint64_t unk94;
+    uint64_t data_pLight;
     uint64_t unk9c;
-    uint64_t unka4;
-    uint64_t unkac;
+    uint64_t data_pEffectShader;
+    uint64_t data_pEnchantEffect;
     uint64_t unkb4;
     uint64_t unkbc;
     uint64_t unkc4;
-    uint32_t unkD0;
+    uint32_t data_eArchetype;
     uint32_t unkD4;
     void* actorValue;
 };
@@ -3448,33 +3448,33 @@ struct EffectItem
 
 struct ActorValue
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    void* unkD0;
+    uint64_t pABSORB_CHANCE;
+    uint64_t pACTION_POINTS;
+    uint64_t pAGGRESSION;
+    uint64_t pAGILITY;
+    uint64_t pAIM_STABILITY;
+    uint64_t pALCHEMY;
+    uint64_t pANIMATION_MULT;
+    uint64_t pARMOR_PERKS;
+    uint64_t pASSISTANCE;
+    uint64_t pATTACK_DAMAGE_MULT;
+    uint64_t pBLINDNESS;
+    uint64_t pBLOCK;
+    uint64_t pBLOODY_MESS;
+    uint64_t pBOW_SPEED_BONUS;
+    uint64_t pBOW_STAGGER_BONUS;
+    uint64_t pBRAIN_CONDITION;
+    uint64_t pCARRY_WEIGHT;
+    uint64_t pCHARISMA;
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;
+    uint64_t pCONFIDENCE;
+    uint64_t pCRITICAL_CHANCE;
+    uint64_t pDAMAGE_RESISTANCE;
+    uint64_t pDEAFNESS;
+    uint64_t pENCHANTING;
+    uint64_t pENDURANCE;
+    uint64_t pENDURANCE_CONDITION;
+    void* pEXPERIENCE;
 };
 
 extern void* pPlayer_2;
@@ -3574,7 +3574,7 @@ int InventoryUserUIInterface_lambda_594ce6ab_operator_call(Context* context, Eff
     bool isSpecial = true;
     bool percentFlag = false;
 
-    if (effect->setting->unkD0 == 0 &&
+    if (effect->setting->data_eArchetype == 0 &&
         duration > 0.0f &&
         (static_cast<uint8_t>(effect->setting->flags >> 1) & 1) == 0)
         showAsPercent = isSpecial;
@@ -3586,7 +3586,7 @@ int InventoryUserUIInterface_lambda_594ce6ab_operator_call(Context* context, Eff
     if (abbrev.length != 0)
         ReplaceString(&name, abbrev.data != 0 ? abbrev.data : fallback);
 
-    if (effect->setting->unkD0 == 0x1f)
+    if (effect->setting->data_eArchetype == 0x1f)
     {
         isSpecial = false;
         percentFlag = true;
@@ -3596,7 +3596,7 @@ int InventoryUserUIInterface_lambda_594ce6ab_operator_call(Context* context, Eff
     {
         void* actorValue = effect->setting->actorValue;
         ActorValue* instance = BSTSingletonImplicit_ActorValue_QInstance();
-        if (instance->unkD0 == actorValue)
+        if (instance->pEXPERIENCE == actorValue)
         {
             percentFlag = true;
         }

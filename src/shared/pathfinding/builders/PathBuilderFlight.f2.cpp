@@ -104,9 +104,9 @@ public:
 
     NiPoint3 pos;
     uint32_t unk0C;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pNavMesh;
+    uint64_t pNavMeshes;
+    uint64_t spCell_pPtr;
     uint64_t unk28;
 };
 
@@ -115,7 +115,7 @@ class BSPathingNode
 public:
     BSPathingLocation location;
     NiPoint3 tangent;
-    uint32_t unk3C;
+    uint32_t Tangent_y;
     uint64_t unk40;
 };
 

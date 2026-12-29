@@ -620,14 +620,14 @@ struct TES
     void UpdateLoadedAreaBound(bool);
 
     uint8_t unknown000[0x18];
-    void* unknown018;
+    void* pGridCellA;
     uint8_t unknown020[0x28];
     int iCurrentGridX;
     int iCurrentGridY;
     uint8_t unknown050[0x8];
-    void* unknown058;
+    void* pInteriorCell;
     uint8_t unknown060[0xd0];
-    void* unknown130;
+    void* spLoadedAreaBound_m_pObject;
 };
 
 void* TES_GetGridCellCell(TES*, int, int);  // TES::GetGridCellCell (src: PDB 1.10.155)
@@ -641,9 +641,9 @@ void TES::UpdateLoadedAreaBound(bool clearFirst)
 
     if (clearFirst)
     {
-        LoadedAreaBound_Clear(this->unknown130);
+        LoadedAreaBound_Clear(this->spLoadedAreaBound_m_pObject);
     }
-    object = this->unknown058;
+    object = this->pInteriorCell;
     if (object == NULL)
     {
         if (this->iCurrentGridX == 0x7fffffff || this->iCurrentGridY == 0x7fffffff)
@@ -655,7 +655,7 @@ void TES::UpdateLoadedAreaBound(bool clearFirst)
             object = TES_GetGridCellCell(this, this->iCurrentGridX, this->iCurrentGridY);
         }
     }
-    LoadedAreaBound_Update(this->unknown130, object, this->unknown018);
+    LoadedAreaBound_Update(this->spLoadedAreaBound_m_pObject, object, this->pGridCellA);
 }
 }   // namespace ns_TES_UpdateLoadedAreaBound
 
@@ -2640,18 +2640,18 @@ public:
 	unsigned int unk04;
 	unsigned int unk08;
 	unsigned int unk0C;
-	unsigned int unk10;
-	unsigned int unk14;
+	unsigned int iFormFlags;
+	unsigned int iFormID;
 	unsigned int unk18;
 	unsigned int unk1C;
 	unsigned int unk20;
 	unsigned int unk24;
 	unsigned int unk28;
 	unsigned int unk2C;
-	unsigned int unk30;
-	unsigned int unk34;
-	unsigned int unk38;
-	unsigned int unk3C;
+	unsigned int GrassCreateLock_OwningThread;
+	unsigned int GrassCreateLock_uiLockCount;
+	unsigned int GrassTaskLock_OwningThread;
+	unsigned int GrassTaskLock_uiLockCount;
 	unsigned int unk40;
 	unsigned char cellState;
 };
@@ -2899,15 +2899,15 @@ public:
 class TESObjectCELL {
 public:
     void* unk00;      // 0x00
-    void* unk08;      // 0x08
+    void* SourceFiles_pArray;      // 0x08
     void* unk10;      // 0x10
     void* unk18;      // 0x18
     void* unk20;      // 0x20
-    void* unk28;      // 0x28
+    void* strFullName_StringData_pData;      // 0x28
     void* unk30;      // 0x30
     void* unk38;      // 0x38
     uint32_t unk40;   // 0x40
-    uint8_t unk44;    // 0x44
+    uint8_t cCellState;    // 0x44
 };
 
 class TESWorldSpace {
@@ -2921,8 +2921,8 @@ public:
     uint32_t unk04;    // 0x04
     uint32_t unk08;    // 0x08
     uint32_t unk0c;    // 0x0C
-    uint32_t unk10;    // 0x10
-    uint32_t unk14;    // 0x14
+    uint32_t Flags;    // 0x10
+    uint32_t RenderObjects;    // 0x14
     uint32_t uiFlags;  // 0x18
 };
 
@@ -3007,7 +3007,7 @@ void TES::CullMarkers(bool abDohide)
     for (unsigned int i = 0; i < uGridsToLoad_uValue_str; ++i) {
         for (unsigned int j = 0; j < uGridsToLoad_uValue_str; ++j) {
             TESObjectCELL* pCell = pGridCellA->Get(i, j)->pCell;
-            if (pCell && pCell->unk44 == 8)
+            if (pCell && pCell->cCellState == 8)
                 SetCullCellMarkers(pCell, abDohide);
         }
     }
@@ -3025,8 +3025,8 @@ void TES::CullMarkers(bool abDohide)
     updateData.fTime = 0.0f;
     updateData.unk08 = 0;
     updateData.unk0c = 0;
-    updateData.unk10 = 0;
-    updateData.unk14 = 0;
+    updateData.Flags = 0;
+    updateData.RenderObjects = 0;
     updateData.uiFlags = 0;
     pObjRoot->Update(updateData);
 }
@@ -3054,15 +3054,15 @@ public:
 class TESObjectCELL {
 public:
     void* unk00;      // 0x00
-    void* unk08;      // 0x08
+    void* SourceFiles_pArray;      // 0x08
     void* unk10;      // 0x10
     void* unk18;      // 0x18
     void* unk20;      // 0x20
-    void* unk28;      // 0x28
+    void* strFullName_StringData_pData;      // 0x28
     void* unk30;      // 0x30
     void* unk38;      // 0x38
     uint32_t unk40;   // 0x40
-    uint8_t unk44;    // 0x44
+    uint8_t cCellState;    // 0x44
 };
 
 class TESWorldSpace {
@@ -3076,8 +3076,8 @@ public:
     uint32_t unk04;    // 0x04
     uint32_t unk08;    // 0x08
     uint32_t unk0c;    // 0x0C
-    uint32_t unk10;    // 0x10
-    uint32_t unk14;    // 0x14
+    uint32_t Flags;    // 0x10
+    uint32_t RenderObjects;    // 0x14
     uint32_t uiFlags;  // 0x18
 };
 
@@ -3161,7 +3161,7 @@ void TES::CullMultibounds(bool abDohide)
     for (unsigned int i = 0; i < uGridsToLoad_uValue_str; ++i) {
         for (unsigned int j = 0; j < uGridsToLoad_uValue_str; ++j) {
             TESObjectCELL* pCell = pGridCellA->Get(i, j)->pCell;
-            if (pCell && pCell->unk44 == 8) {
+            if (pCell && pCell->cCellState == 8) {
                 SetCullMarkersMultiBoundFunctor kFunctor;
                 kFunctor.pCell = pBoundMarker;
                 kFunctor.abDohide = abDohide;
@@ -3191,8 +3191,8 @@ void TES::CullMultibounds(bool abDohide)
     updateData.fTime = 0.0f;
     updateData.unk08 = 0;
     updateData.unk0c = 0;
-    updateData.unk10 = 0;
-    updateData.unk14 = 0;
+    updateData.Flags = 0;
+    updateData.RenderObjects = 0;
     updateData.uiFlags = 0;
     pObjRoot->Update(updateData);
 }

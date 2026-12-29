@@ -1116,20 +1116,20 @@ public:
     unsigned int GetSize() const;
 
     // The value at an index
-    PipboyValue* GetAt(unsigned int auiIndex) const { return unk018[auiIndex]; }
+    PipboyValue* GetAt(unsigned int auiIndex) const { return Elements_pBuffer[auiIndex]; }
 
     void* unk008;   // 0x008
-    void* unk010;   // 0x010
-    PipboyValue** unk018;   // 0x018
+    void* pParentValue;   // 0x010
+    PipboyValue** Elements_pBuffer;   // 0x018
     void* unk020;   // 0x020
     void* unk028;   // 0x028
     void* unk030;   // 0x030
     void* unk038;   // 0x038
     void* unk040;   // 0x040
-    void* unk048;   // 0x048
+    void* AddedElementsIds_pTerminator;   // 0x048
     void* unk050;   // 0x050
-    void* unk058;   // 0x058
-    void* unk060;   // 0x060
+    void* AddedElementsIds_pTable;   // 0x058
+    void* RemovedElementIds_pBuffer;   // 0x060
     void* unk068;   // 0x068
     void* unk070;   // 0x070
     void* unk078;   // 0x078
@@ -1240,15 +1240,15 @@ public:
     }
 
     void* unk008;   // 0x008
-    void* unk010;   // 0x010
+    void* pParentValue;   // 0x010
     BSTHashMap<BSFixedString, PipboyValue*> unk018;   // 0x018
     void* unk048;   // 0x048
     void* unk050;   // 0x050
     void* unk058;   // 0x058
-    void* unk060;   // 0x060
+    void* AddedMemberIds_pTerminator;   // 0x060
     void* unk068;   // 0x068
-    void* unk070;   // 0x070
-    void* unk078;   // 0x078
+    void* AddedMemberIds_pTable;   // 0x070
+    void* RemovedMemberIds_pBuffer;   // 0x078
     void* unk080;   // 0x080
     void* unk088;   // 0x088
     void* unk090;   // 0x090
@@ -1261,19 +1261,19 @@ public:
     virtual ~PipboyDataGroup();
 
     void* unk008;   // 0x008
-    PipboyObject* unk010;   // 0x010
+    PipboyObject* pSinksA_pBuffer;   // 0x010
     void* unk018;   // 0x018
     void* unk020;   // 0x020
-    void* unk028;   // 0x028
+    void* pPendingRegistersA_pBuffer;   // 0x028
     void* unk030;   // 0x030
     void* unk038;   // 0x038
-    void* unk040;   // 0x040
+    void* pPendingUnregistersA_pBuffer;   // 0x040
     void* unk048;   // 0x048
     void* unk050;   // 0x050
     void* unk058;   // 0x058
     CRITICAL_SECTION lock;   // 0x60
-    void* unk088;   // 0x088
-    void* unk090;   // 0x090
+    void* rThrottleManager;   // 0x088
+    void* rRootValue;   // 0x090
 };
 
 // Goes through one list of the inventory for a component event.  src: PC_PDB_2019 (name of the call operator)
@@ -1322,7 +1322,7 @@ void SetPipboyValue(PipboyPrimitiveValue<bool>& arValue, bool abValue)
 BSEventNotifyControl PipboyInventoryData::ProcessEvent(const FavoriteMgr_Events::ComponentFavoriteEvent& arEvent,
                                                        BSTEventSource<FavoriteMgr_Events::ComponentFavoriteEvent>*)
 {
-    PipboyArray* pComponents = unk010->GetMember<PipboyArray>(PipboyInventoryData_InventoryComponentsKeySC);
+    PipboyArray* pComponents = pSinksA_pBuffer->GetMember<PipboyArray>(PipboyInventoryData_InventoryComponentsKeySC);
     unsigned int uiIndex = 0;
     // Q14: the loop is left through its own end flag, so that its condition stays at its head
     bool bDone = false;
@@ -1345,10 +1345,10 @@ BSEventNotifyControl PipboyInventoryData::ProcessEvent(const FavoriteMgr_Events:
     char arrayKeyChar[10];
     BSsprintf(arrayKeyChar, 10, &str_d, 35);
     BSFixedString arrayKey(arrayKeyChar);
-    fnProcessPipboyArray(unk010->GetMember<PipboyArray>(arrayKey));
+    fnProcessPipboyArray(pSinksA_pBuffer->GetMember<PipboyArray>(arrayKey));
     BSsprintf(arrayKeyChar, 10, &str_d, 48);
     arrayKey = arrayKeyChar;
-    fnProcessPipboyArray(unk010->GetMember<PipboyArray>(arrayKey));
+    fnProcessPipboyArray(pSinksA_pBuffer->GetMember<PipboyArray>(arrayKey));
     return BSEventNotifyControl_Continue;
 }
 }   // namespace ns_PipboyInventoryData_ProcessEvent_FavoriteMgr_Events
@@ -1388,7 +1388,7 @@ public:
     PipboyValue_ctor_(PipboyObject* parent);
     virtual ~PipboyValue_ctor_();
 
-    uint64_t unk08[2];
+    uint64_t SourceFiles_pArray[2];
 };
 
 template <class T>
@@ -1405,8 +1405,8 @@ public:
 struct TESForm
 {
     void*    vtbl;
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
     uint32_t formID;             // +0x14
 };
 
@@ -1688,7 +1688,7 @@ public:
     static void* operator new(size_t auiSize) throw() { return GetMemoryManager().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory);
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pParentValue;
 };
 
 template <class T>
@@ -3136,7 +3136,7 @@ struct Manager {
 
 struct Actor {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     void* unk20;
@@ -3370,13 +3370,13 @@ public:
 };
 struct TESFullName {
   virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
+  virtual void GetFormComponentType();
+  virtual void InitializeDataComponent();
+  virtual void ClearDataComponent();
+  virtual void InitComponent();
   virtual void v5();
   virtual void v6();
-  virtual void v7();
+  virtual void GetFullNameLength();
   virtual const char *GetFullName() const;
 };
 struct BGSComponent {
@@ -4436,8 +4436,8 @@ public:
 
 struct TESBoundObject {
     uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
     uint32_t formID;
 };
 

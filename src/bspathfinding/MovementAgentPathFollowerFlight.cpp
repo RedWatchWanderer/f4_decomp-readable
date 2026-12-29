@@ -32,8 +32,8 @@ struct MovementAgentPathFollowerFlight
     void* m40; // +0x40
     void* m48; // +0x48
     uint8_t pad50[0x8];
-    Object3* m58; // +0x58
-    Object2* m60; // +0x60
+    Object3* spRequest_pPtr; // +0x58
+    Object2* spPath_pPtr; // +0x60
     uint8_t pad68[0x10];
     unsigned char m78; // +0x78
 };
@@ -86,11 +86,11 @@ MovementAgentPathFollowerFlight::~MovementAgentPathFollowerFlight()
     this->m40 = MovementAgentPathFollowerFlight_vftable_IMovementQueryPathFollowing;
     MovementAgentPathFollowerFlight_UnregisterWithController(this);
     BSBezierCurve_dtor(&this->m78);
-    void* value7 = this->m60;
-    if (this->m60 != 0)
+    void* value7 = this->spPath_pPtr;
+    if (this->spPath_pPtr != 0)
     {
-        void* value3 = this->m60;
-        if (_InterlockedDecrement((long*)&this->m60->m0) == 0)
+        void* value3 = this->spPath_pPtr;
+        if (_InterlockedDecrement((long*)&this->spPath_pPtr->m0) == 0)
         {
             BSPathingSolution_dtor(value3);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -101,10 +101,10 @@ MovementAgentPathFollowerFlight::~MovementAgentPathFollowerFlight()
         }
         value7 = value3;
     }
-    if (this->m58 != 0)
+    if (this->spRequest_pPtr != 0)
     {
-        Object3* value8 = this->m58;
-        if (_InterlockedDecrement((long*)&this->m58->m8) == 0)
+        Object3* value8 = this->spRequest_pPtr;
+        if (_InterlockedDecrement((long*)&this->spRequest_pPtr->m8) == 0)
         {
             value8->vf0(1);
         }
@@ -763,7 +763,7 @@ public:
     virtual ~MovementAgentPathFollowerFlight();
 
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
     uint64_t unk18;
     PathPointer path;
     uint64_t unk28[10];

@@ -94,9 +94,9 @@ struct NiBinaryStream
 {
     virtual void v00();
     virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual size_t DoRead(void* buffer, size_t bytes);
     size_t absolutePos;
 };
@@ -368,7 +368,7 @@ class NiObject
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI();   // 0x10
 };
 
@@ -683,11 +683,11 @@ class BSTriShape;
 class NiAVObject
 {
 public:
-    virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();
+    virtual void vf00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void vf03();
     virtual NiNode* IsNode();          // slot 4
-    virtual void vf05(); virtual void vf06(); virtual void vf07();
+    virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
     virtual BSGeometry* IsGeometry();  // slot 8
-    virtual void vf09();
+    virtual void IsTriStrips();
     virtual BSTriShape* IsTriShape();  // slot 10
 };
 

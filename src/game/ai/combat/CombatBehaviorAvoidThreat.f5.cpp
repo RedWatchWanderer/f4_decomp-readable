@@ -180,17 +180,17 @@ class CombatPath : public NiRefObject {
 public:
   enum SPEED { SPEED_5 = 5 };
   enum DIRECTION { DIRECTION_1 = 1, DIRECTION_2 = 2, DIRECTION_3 = 3 };
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
+  virtual void Update();
+  virtual void Queue();
   virtual void Start();
   virtual void v8();
   virtual void v9();
-  virtual void v10();
-  virtual void v11();
-  virtual void v12();
+  virtual void GetPathDistance();
+  virtual void CheckFinalPathSegment();
+  virtual void CalculatePathLocation();
   virtual void v13();
   virtual void v14();
   virtual void SetSpeeds(float, float);
@@ -685,18 +685,18 @@ extern void CombatBehaviorThread_SetFailed(CombatBehaviorThread *, bool);
 extern void CombatBehaviorThread_Ascend(CombatBehaviorThread *);
 
 struct CombatPath : NiRefObject {
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     bool CanResumePath() const { return eState != 1 && eState != 3 && eState != 7 && eState != 9; }
     virtual void Update();
     virtual void Start();
     virtual void Resume();
     virtual void Slot8();
     virtual bool GetEndLocation(BSPathingLocation &);
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void Slot13();
     virtual void SetSpeed(int);
     unsigned hActor, eState, eLastState;

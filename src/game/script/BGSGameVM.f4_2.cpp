@@ -83,9 +83,9 @@ void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(ErrorLogger* apLog
 class BSStorage {
 public:
     virtual ~BSStorage();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual int Read(uint64_t auiSize, void* apBuffer) const;
 };
 

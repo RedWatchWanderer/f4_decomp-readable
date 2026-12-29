@@ -31,7 +31,7 @@ public:
     BGSMusicTrack();
     virtual ~BGSMusicTrack();
     void* unk08;
-    void* unk10;
+    void* pConditions;
 };
 
 class BGSMusicSingleTrack : public BGSMusicTrack {
@@ -43,8 +43,8 @@ public:
     void* unk28;
     CueArray cues;
     void* unk48;
-    uint32_t unk50;
-    void* unk58;
+    uint32_t uiLastKnownPlaybackPosition;
+    void* pLoopData;
     TrackIndex first;
     TrackIndex second;
 };
@@ -66,8 +66,8 @@ BGSMusicSingleTrack::BGSMusicSingleTrack()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&c->allocator);
     BSTArrayBase_InitialReserve(c->base, &functor, 0, 4);
     unk48 = 0;
-    unk50 = 0;
-    unk58 = 0;
+    uiLastKnownPlaybackPosition = 0;
+    pLoopData = 0;
     Reset(&first);
     Reset(&second);
 }

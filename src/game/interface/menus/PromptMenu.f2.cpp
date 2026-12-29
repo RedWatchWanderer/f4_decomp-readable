@@ -28,14 +28,14 @@ extern "C" {
 
 struct PromptMenu {
     uint8_t unk0[0x61];
-    uint8_t m_61;
+    uint8_t bMenuCanBeVisible;
     uint8_t unk1[0x9e];
-    Sub* m_100;
-    float m_108;
+    Sub* spRequestObj_pPtr;
+    float DisplayTimer_TimeRemaining;
     uint8_t unk2[4];
-    uint8_t m_110;
+    uint8_t DisplayTimer_IsActive;
     uint8_t unk3[0x27];
-    uint8_t m_138;
+    uint8_t SaveLoadMessage_EventDataStruct_EventReceived;
     uint8_t unk4[7];
     BSSpinLock m_140;
 
@@ -47,20 +47,20 @@ void PromptMenu::AdvanceMovie(float dt, uint64_t flags) {
     uint8_t changed;
     {
         LockGuard guard(&m_140);
-        changed = m_138;
-        m_138 = 0;
+        changed = SaveLoadMessage_EventDataStruct_EventReceived;
+        SaveLoadMessage_EventDataStruct_EventReceived = 0;
     }
     if (changed) {
         PromptMenu_UpdateVisibility(this);
     }
     IMenu_AdvanceMovie(this, dt, flags);
-    if (m_61) {
-        m_108 -= appTimer_fRealTimeDelta;
-        if (m_108 < 0.0f) {
-            m_108 = 0.0f;
+    if (bMenuCanBeVisible) {
+        DisplayTimer_TimeRemaining -= appTimer_fRealTimeDelta;
+        if (DisplayTimer_TimeRemaining < 0.0f) {
+            DisplayTimer_TimeRemaining = 0.0f;
         }
-        if (!m_100->v10() || (m_110 && m_108 == 0.0f)) {
-            m_110 = 0;
+        if (!spRequestObj_pPtr->v10() || (DisplayTimer_IsActive && DisplayTimer_TimeRemaining == 0.0f)) {
+            DisplayTimer_IsActive = 0;
             void* q = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
             UIMessageQueue_AddMessage(q, InterfaceStrings_QPromptMenu(), 3);
         }

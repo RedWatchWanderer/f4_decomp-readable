@@ -223,7 +223,7 @@ class NiPSysVolumeEmitter : public NiPSysEmitter
 public:
     NiPSysVolumeEmitter(const char* name, NiAVObject* emitterObject, float f1, float f2, float f3,
                         float f4, float f5, float f6, NiColorA color, float g1, float g2, float g3, float g4);
-    virtual void Unk08();
+    virtual void DeleteThis();
 
     NiAVObject* emitterObject;    // 0x70
 };

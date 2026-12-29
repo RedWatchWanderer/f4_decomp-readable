@@ -617,7 +617,7 @@ public:
 	uint64_t unk18;
 	uint64_t unk20;
 	uint64_t unk28;
-	uint64_t unk30;
+	uint64_t m_name_m_stringAndFlag;
 	hkArray<hclSimClothDataParticleData> m_particleDatas;
 	hkArray<hkUint16> m_fixedParticles;
 	hkArray<hkUint16> m_triangleIndices;
@@ -939,10 +939,10 @@ class hclAction
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void apply();
+    virtual void getSpuDispatchId();
     virtual const bool* isActive(char* out);
 };
 

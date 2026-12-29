@@ -262,7 +262,7 @@ public:
 
     void* entries;     // +0x08
     void* holder;      // +0x10
-    uint32_t field18;  // +0x18
+    uint32_t Buffer_uiSize;  // +0x18
     void* field20;     // +0x20
 };
 
@@ -277,7 +277,7 @@ bool BGSSaveLoadGame_LoadForm(void* self, void* arg)
     ScrapHeap_Deallocate(buffer->holder, buffer->entries);
     buffer->entries = nullptr;
     buffer->holder = nullptr;
-    buffer->field18 = 0;
+    buffer->Buffer_uiSize = 0;
     buffer->field20 = nullptr;
     BGSLoadGameBuffer_dtor(buffer);
     return result;
@@ -1561,52 +1561,52 @@ class BGSSaveLoadGame {
 public:
     void AddChangedFormID(unsigned int aiOldFormID, unsigned int aiNewFormID);
 
-    uint64_t unk000;
+    uint64_t SavedFiles_FileA_pBuffer;
     uint64_t unk008;
     uint64_t unk010;
-    uint64_t unk018;
+    uint64_t SavedFiles_SmallFileA_pBuffer;
     uint64_t unk020;
     uint64_t unk028;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t WorldspaceFormIDMap_FormIDToIndexMap_pTerminator;
     uint64_t unk050;
-    uint64_t unk058;
+    uint64_t WorldspaceFormIDMap_FormIDToIndexMap_pTable;
     uint64_t unk060;
     uint64_t unk068;
     uint64_t unk070;
-    uint64_t unk078;
+    uint64_t WorldspaceFormIDMap_IndexToFormIDMap_pTerminator;
     uint64_t unk080;
-    uint64_t unk088;
+    uint64_t WorldspaceFormIDMap_IndexToFormIDMap_pTable;
     uint64_t unk090;
     uint64_t unk098;
     uint64_t unk0A0;
     uint64_t unk0A8;
-    uint64_t unk0B0;
+    uint64_t QueuedInitPackageLocationsActorMap_pTerminator;
     uint64_t unk0B8;
-    uint64_t unk0C0;
-    uint64_t unk0C8;
+    uint64_t QueuedInitPackageLocationsActorMap_pTable;
+    uint64_t QueuedMoveToEditorLocationArray_pBuffer;
     uint64_t unk0D0;
     uint64_t unk0D8;
     uint64_t unk0E0;
     uint64_t unk0E8;
     uint64_t unk0F0;
-    uint64_t unk0F8;
+    uint64_t ReferencesMap_MovedReferencesMap_pTerminator;
     uint64_t unk100;
-    uint64_t unk108;
+    uint64_t ReferencesMap_MovedReferencesMap_pTable;
     uint64_t unk110;
     uint64_t unk118;
     uint64_t unk120;
-    uint64_t unk128;
+    uint64_t ReferencesMap_InteriorReferencesMap_pTerminator;
     uint64_t unk130;
-    uint64_t unk138;
+    uint64_t ReferencesMap_InteriorReferencesMap_pTable;
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
-    uint64_t unk158;
+    uint64_t ReferencesMap_WorldspaceReferencesMap_pTerminator;
     uint64_t unk160;
-    uint64_t unk168;
+    uint64_t ReferencesMap_WorldspaceReferencesMap_pTable;
     uint64_t unk170;
     BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> ChangedFormIDMap;
 };
@@ -3134,55 +3134,55 @@ namespace ns_BGSConstructedForms_ForEach_LoadReconstructedFormFunctor {
 class Actor {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk05();
     virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
-    virtual void Unk2B();
-    virtual void Unk2C();
-    virtual void Unk2D();
-    virtual void Unk2E();
-    virtual void Unk2F();
-    virtual void Unk30();
-    virtual void Unk31();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Unk32();
     virtual void* GetCombatGroup();
 };
@@ -3929,9 +3929,9 @@ namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_c
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
 class BSScrapArrayAllocator {
 public:
-    void* field_00;
-    void* field_08;
-    uint32_t field_10;
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 struct ScrapArray {
@@ -3945,9 +3945,9 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 // Constructs an empty scratch array and reserves room for the requested number of eight byte items.
 ScrapArray* BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_ctor_BGSSaveLoadGame(ScrapArray* array, uint32_t capacity)
 {
-    array->allocator.field_00 = 0;
-    array->allocator.field_08 = 0;
-    array->allocator.field_10 = 0;
+    array->allocator.pScrapHeap = 0;
+    array->allocator.pBuffer = 0;
+    array->allocator.uiAllocSize = 0;
     BSTArrayBase_ctor(&array->base);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
     BSTArrayBase_InitialReserve(&array->base, functor, capacity, 8);
@@ -4129,9 +4129,9 @@ namespace ns_GatherSaveFormsFunctor_ctor {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
 class BSScrapArrayAllocator {
 public:
-    void* field_00;
-    void* field_08;
-    uint32_t field_10;
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 struct ScrapArray {
@@ -4145,9 +4145,9 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 // Constructs an empty scratch array and reserves room for the requested number of eight byte items.
 ScrapArray* GatherSaveFormsFunctor_ctor(ScrapArray* array, uint32_t capacity)
 {
-    array->allocator.field_00 = 0;
-    array->allocator.field_08 = 0;
-    array->allocator.field_10 = 0;
+    array->allocator.pScrapHeap = 0;
+    array->allocator.pBuffer = 0;
+    array->allocator.uiAllocSize = 0;
     BSTArrayBase_ctor(&array->base);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
     BSTArrayBase_InitialReserve(&array->base, functor, capacity, 8);
@@ -4162,55 +4162,55 @@ public:
     static TESForm* GetFormByNumericID(unsigned int aiFormID);
 
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot5();
     virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot40();
-    virtual void Slot41();
-    virtual void Slot42();
-    virtual void Slot43();
-    virtual void Slot44();
-    virtual void Slot45();
-    virtual void Slot46();
-    virtual void Slot47();
-    virtual void Slot48();
-    virtual void Slot49();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Slot50();
     virtual void* AsReference();
     char pad08[0x1a - 0x08];
@@ -4578,7 +4578,7 @@ namespace BSContainer
 class BGSUnloadedFormBuffer
 {
 public:
-    void* unk00;  // 0x00
+    void* Buffer_pBuffer;  // 0x00
 };
 
 class BGSFormChanges
@@ -5129,7 +5129,7 @@ struct BGSLoadFormData
 
     uint64_t unknown000;
     uint64_t unknown008;
-    uint64_t unknown010;
+    uint64_t pForm;
     uint64_t unknown018;
     uint64_t unknown020;
 };
@@ -5153,7 +5153,7 @@ Object* BGSLoadFormData::CreateDataCopy()
     {
         object->unknown000 = this->unknown000;
         object->unknown008 = this->unknown008;
-        object->unknown010 = this->unknown010;
+        object->unknown010 = this->pForm;
         object->unknown018 = this->unknown018;
         object->unknown020 = this->unknown020;
         return object;

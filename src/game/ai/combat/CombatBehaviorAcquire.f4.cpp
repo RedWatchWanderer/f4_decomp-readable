@@ -68,9 +68,9 @@ struct BSHandleRefObject
 struct TESObjectREFR
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t uiFormFlags;
-    uint32_t unk14;
+    uint32_t iFormID;
     uint64_t unk18;
     BSHandleRefObject refObject;
     uint64_t unk30[22];
@@ -843,17 +843,17 @@ public:
 
     uint64_t field00; uint64_t field08; uint64_t field10; uint64_t field18;
     uint64_t field20; uint64_t field28; uint64_t field30; uint64_t field38;
-    uint64_t field40; uint64_t field48; uint64_t field50; uint64_t field58;
-    uint64_t field60;
+    uint64_t pCombatGroup; uint64_t field48; uint64_t field50; uint64_t field58;
+    uint64_t pBehaviorController;
     BSPointerHandle<Actor> hAttacker;
     BSPointerHandle<Actor> hTarget;
     uint64_t field70; uint64_t field78; uint64_t field80; uint64_t field88;
     uint64_t field90; uint64_t field98; uint64_t fielda0; uint64_t fielda8;
-    uint64_t fieldb0; uint64_t fieldb8; uint64_t fieldc0; uint64_t fieldc8;
+    uint64_t pActiveAimController; uint64_t fieldb8; uint64_t fieldc0; uint64_t fieldc8;
     uint64_t fieldd0; uint64_t fieldd8; uint64_t fielde0; uint64_t fielde8;
     uint64_t fieldf0; uint64_t fieldf8; uint64_t field100; uint64_t field108;
     uint64_t field110; uint64_t field118; uint64_t field120; uint64_t field128;
-    uint64_t field130; uint64_t field138; uint64_t field140; uint64_t field148;
+    uint64_t field130; uint64_t field138; uint64_t pPreviousNode; uint64_t field148;
     uint64_t field150; uint64_t field158; uint64_t field160; uint64_t field168;
     uint64_t field170;
     Actor* pAttacker;
@@ -866,24 +866,24 @@ public:
     uint64_t field00; uint64_t field08; uint64_t field10; uint64_t field18;
     uint64_t field20; uint64_t field28; uint64_t field30; uint64_t field38;
     uint64_t field40; uint64_t field48; uint64_t field50; uint64_t field58;
-    uint64_t field60;
+    uint64_t pDefaultThread;
     CombatController* pCombatController;
 };
 
 class CombatBehaviorThread
 {
 public:
-    uint64_t field00; uint64_t field08; uint64_t field10; uint64_t field18;
+    uint64_t Stack_pBuffer; uint64_t field08; uint64_t field10; uint64_t field18;
     uint64_t field20; uint64_t field28; uint64_t field30; uint64_t field38;
     uint64_t field40; uint64_t field48; uint64_t field50; uint64_t field58;
     uint64_t field60; uint64_t field68; uint64_t field70; uint64_t field78;
     uint64_t field80; uint64_t field88; uint64_t field90; uint64_t field98;
-    uint64_t fielda0; uint64_t fielda8; uint64_t fieldb0; uint64_t fieldb8;
+    uint64_t fielda0; uint64_t fielda8; uint64_t pActiveAimController; uint64_t fieldb8;
     uint64_t fieldc0; uint64_t fieldc8; uint64_t fieldd0; uint64_t fieldd8;
     uint64_t fielde0; uint64_t fielde8; uint64_t fieldf0; uint64_t fieldf8;
     uint64_t field100; uint64_t field108; uint64_t field110; uint64_t field118;
     uint64_t field120; uint64_t field128; uint64_t field130; uint64_t field138;
-    uint64_t field140; uint64_t field148; uint64_t field150;
+    uint64_t pPreviousNode; uint64_t field148; uint64_t field150;
     CombatBehaviorController* pController;
 };
 

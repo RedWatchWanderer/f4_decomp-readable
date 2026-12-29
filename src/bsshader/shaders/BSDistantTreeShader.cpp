@@ -17,17 +17,17 @@ struct BSDistantTreeShader {
     void* vtable;
     void* unk08;
     void* vtable10;
-    uint32_t unk18;
+    uint32_t iShaderType;
     uint8_t unk1c[0x100];
-    uint32_t unk11c;
+    uint32_t uiNumInstances;
 };
 
 extern "C" BSDistantTreeShader* BSDistantTreeShader_ctor(BSDistantTreeShader* self)
 {
     BSShader_ctor(self, "DistantTree");
-    self->unk11c = 0;
+    self->uiNumInstances = 0;
     self->vtable = &BSDistantTreeShader_vftable_NiRefObject;
-    self->unk18 = 2;
+    self->iShaderType = 2;
     self->vtable10 = &BSDistantTreeShader_vftable_BSReloadShaderI;
     BSDistantTreeShader_pInstance = self;
     return self;

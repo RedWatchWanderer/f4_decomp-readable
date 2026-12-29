@@ -121,8 +121,8 @@ public:
     bool CheckStopCast(CombatController* controller);
 
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t spMagicItem_m_pObject;
+    uint64_t pMagic;
     CombatTimer timer;  // 20
 };
 

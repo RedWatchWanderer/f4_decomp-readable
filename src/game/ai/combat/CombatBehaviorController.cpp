@@ -726,7 +726,7 @@ void CombatBehaviorController_RemoveThread(Holder* obj, uint64_t val) {
 namespace ns_CombatBehaviorController_GetThread {
 class CombatBehaviorThread {
 public:
-    unsigned __int64 unk0;
+    unsigned __int64 Stack_pBuffer;
     unsigned __int64 unk8;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
@@ -763,10 +763,10 @@ public:
     unsigned __int64 unk110;
     unsigned __int64 unk118;
     unsigned __int64 unk120;
-    unsigned __int64 unk128;
+    unsigned __int64 ContextPtr_pThread;
     unsigned __int64 unk130;
-    unsigned __int64 unk138;
-    unsigned __int64 unk140;
+    unsigned __int64 pCurrentNode;
+    unsigned __int64 pPreviousNode;
     unsigned __int64 unk148;
     unsigned int Flags;
     unsigned int uiThreadID;
@@ -1930,7 +1930,7 @@ public:
 class CombatBehaviorThread {
 public:
     uint64_t unk000[42];
-    uint32_t unk150;
+    uint32_t Flags_Flags;
     uint32_t uiThreadID;
     CombatBehaviorThread* pController;
     CombatBehaviorThread* pParentThread;

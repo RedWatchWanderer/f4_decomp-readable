@@ -163,11 +163,11 @@ public:
     };
 
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
+    virtual void addBodies();
+    virtual void removeBodies();
+    virtual void markBodiesDirty();
+    virtual void update();
+    virtual void optimize();
     virtual BuildResult buildTaskGraph(hknpWorld* world, hknpSimulationContext& simulationContext,
         hkBlockStream<hknpBodyIdPair>* newPairs, hkTaskGraph* taskGraph);
 };
@@ -2705,8 +2705,8 @@ namespace ns_hknpNarrowPhaseTask_dtor {
 class hkMemoryAllocator {
 public:
     virtual void f00();
-    virtual void f08();
-    virtual void f10();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* bufAlloc(int& reqNumBytesInOut);
     virtual void bufFree(void* p, int numBytes);
 };

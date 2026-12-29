@@ -238,19 +238,19 @@ public:
     Member10 m10;
     NiPointer<NiRefObject> m20;
     NiPointer<NiRefObject> m28;
-    uint64_t m30;
+    uint64_t pWaterType;
     NiPointer<NiRefObject> m38;
     NiPointer<NiRefObject> m40;
     NiPointer<NiRefObject> m48;
     ObjArray m50;
-    uint8_t m68;
+    uint8_t ucFlags;
 };
 
 TESWaterObject::TESWaterObject(NiRefObject* param) throw()
 {
     m20 = param;
-    m68 = 0;
-    m30 = 0;
+    ucFlags = 0;
+    pWaterType = 0;
 }
 }   // namespace ns_TESWaterObject_ctor
 
@@ -584,7 +584,7 @@ extern NiRTTI BSWaterShaderProperty_ms_RTTI;
 struct BSShaderProperty
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI() const;
     uint8_t pad08[0x7c];
     float fWaterHeight;
@@ -599,13 +599,13 @@ struct BSGeometry
 struct NiAVObject
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual BSGeometry* IsGeometry();
     uint8_t pad08[0x58];
     NiPoint3 kLocalTranslate;
@@ -2487,49 +2487,49 @@ public:
 
 class NiAVObject : public NiRefObject {
 public:
-  virtual void Slot02();
+  virtual void GetRTTI();
   virtual void Slot03();
   virtual void Slot04();
-  virtual void Slot05();
-  virtual void Slot06();
-  virtual void Slot07();
-  virtual void Slot08();
-  virtual void Slot09();
-  virtual void Slot0A();
-  virtual void Slot0B();
-  virtual void Slot0C();
-  virtual void Slot0D();
-  virtual void Slot0E();
-  virtual void Slot0F();
-  virtual void Slot10();
-  virtual void Slot11();
-  virtual void Slot12();
-  virtual void Slot13();
-  virtual void Slot14();
-  virtual void Slot15();
-  virtual void Slot16();
-  virtual void Slot17();
-  virtual void Slot18();
-  virtual void Slot19();
-  virtual void Slot1A();
-  virtual void Slot1B();
-  virtual void Slot1C();
-  virtual void Slot1D();
-  virtual void Slot1E();
-  virtual void Slot1F();
-  virtual void Slot20();
-  virtual void Slot21();
-  virtual void Slot22();
-  virtual void Slot23();
-  virtual void Slot24();
-  virtual void Slot25();
-  virtual void Slot26();
-  virtual void Slot27();
-  virtual void Slot28();
-  virtual void Slot29();
-  virtual void Slot2A();
-  virtual void Slot2B();
-  virtual void Slot2C();
+  virtual void IsSwitchNode();
+  virtual void IsFadeNode();
+  virtual void IsMultiBoundNode();
+  virtual void IsGeometry();
+  virtual void IsTriStrips();
+  virtual void IsTriShape();
+  virtual void IsDynamicTriShape();
+  virtual void IsSegmentedTriShape();
+  virtual void IsSubIndexTriShape();
+  virtual void IsNiGeometry();
+  virtual void IsNiTriBasedGeom();
+  virtual void IsNiTriShape();
+  virtual void IsParticlesGeom();
+  virtual void IsParticleSystem();
+  virtual void IsLinesGeom();
+  virtual void IsLight();
+  virtual void IsBhkNiCollisionObject();
+  virtual void IsBhkBlendCollisionObject();
+  virtual void IsBhkRigidBody();
+  virtual void IsBhkLimitedHingeConstraint();
+  virtual void IsbhkNPCollisionObject();
+  virtual void CreateClone();
+  virtual void LoadBinary();
+  virtual void LinkObject();
+  virtual void RegisterStreamables();
+  virtual void SaveBinary();
+  virtual void IsEqual();
+  virtual void ProcessClone();
+  virtual void PostLinkObject();
+  virtual void StreamCanSkip();
+  virtual void GetStreamableRTTI();
+  virtual void GetBlockAllocationSize();
+  virtual void GetGroup();
+  virtual void SetGroup();
+  virtual void IsNiControllerManager();
+  virtual void UpdateControllers();
+  virtual void PerformOp();
+  virtual void AttachProperty();
+  virtual void SetMaterialNeedsUpdate();
+  virtual void SetDefaultMaterialNeedsUpdateFlag();
   virtual void SetAppCulled(bool abAppCulled);
 };
 
@@ -3548,9 +3548,9 @@ struct QueryTarget {
 struct hknpShapeTagCodec {
     virtual void vf00();
     virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void overrideInitialFilterData();
     virtual void decode(uint16_t shapeTag, int context, const void* body, const hknpShape* rootShape,
         const hknpShape* parentShape, uint32_t shapeKey, const hknpShape* shape, hknpQueryFilterData* filterData);
 };
@@ -4594,15 +4594,15 @@ public:
 // src: RTTI (NiObjectNET)
 class NiObjectNET : public NiObject {
 public:
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
 };
 
 // src: RTTI (NiAVObject)
 class NiAVObject : public NiObjectNET {
 public:
-    uint64_t unk028;
+    uint64_t m_pkParent;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
@@ -4629,9 +4629,9 @@ public:
     uint64_t unk0E8;
     uint64_t unk0F0;
     uint64_t unk0F8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t m_uFlags_Flags;
+    uint64_t uiUserData;
     uint64_t unk118;
 };
 
@@ -4683,9 +4683,9 @@ public:
 // src: RTTI (BSWaterShaderMaterial)
 class BSWaterShaderMaterial : public BSShaderMaterial {
 public:
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t spStaticReflectionMap_m_pObject;
+    uint64_t spNormalMap01_m_pObject;
+    uint64_t spNormalMap02_m_pObject;
     uint32_t unk50;
     float unk54;
 };
@@ -4702,11 +4702,11 @@ class NiShadeProperty : public NiProperty {
 class BSShaderProperty : public NiShadeProperty {
 public:
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t ulFlags;
+    uint64_t kRenderPassList_pPassList;
+    uint64_t kDebugRenderPassList_pPassList;
+    uint64_t pFadeNode;
+    uint64_t pEffectData;
     BSShaderMaterial* material;  // 58
 };
 
@@ -4726,12 +4726,12 @@ public:
     {
         BSShaderProperty* shaderProperty = apGeometry->shaderProperty;
         if (shaderProperty) {
-            static_cast<BSWaterShaderMaterial*>(shaderProperty->material)->unk54 = fFade;
+            static_cast<BSWaterShaderMaterial*>(shaderProperty->material)->unk54 = fFadeAmount;
         }
         return BSVisit::kContinue;
     }
 
-    float fFade;  // 00  src: reasoned name
+    float fFadeAmount;  // 00  src: reasoned name
 };
 
 namespace BSVisit {

@@ -2312,7 +2312,7 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 struct ExtraLargeRefOwnerCells {
     void* vtable;
-    void* field_08;
+    void* pNext;
     void* field_10;
     BSTArrayHeapAllocator cells;
     BSTArrayBase cellCount;

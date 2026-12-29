@@ -24,7 +24,7 @@ class NiNode;
 class NiObject {
 public:
 	virtual void v00();
-	virtual void v08();
+	virtual void DeleteThis();
 	virtual const NiRTTI* GetRTTI() const;
 	virtual void v18();
 	virtual NiNode* IsNode();
@@ -42,9 +42,9 @@ public:
 class NiPSysModifier : public NiObject {
 public:
 	void* unk08;
-	void* unk10;
+	void* m_kName_pData;
 	void* unk18;
-	void* unk20;
+	void* m_pkTarget;
 	void* unk28;
 	void* unk30;
 	void* unk38;

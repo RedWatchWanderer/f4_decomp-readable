@@ -59,9 +59,9 @@ namespace ns_NiPSysRotationModifier_LoadBinary {
 struct NiBinaryStream {
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual size_t Read(void* buffer, size_t byteCount);
 
     size_t bytesRead;
@@ -86,32 +86,32 @@ void NiPoint3_LoadBinary(void* axis, NiStream* stream);
 
 struct NiPSysRotationModifier {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Slot3();
     virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
     virtual void LoadBinary(NiStream* stream);
 
     uint8_t base_8[0x28];
@@ -267,19 +267,19 @@ struct NiPSysData {
     void* unk18;
     void* unk20;
     void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
+    void* m_pkRotations;
+    void* pPositions;
+    void* pColors;
+    void* m_pfRadii;
+    void* m_pfSizes;
+    void* m_pfRotationAngles;
+    void* m_pkRotationAxes;
+    void* m_pkSubTextureOffsets;
+    void* m_pucTextureIndices;
     void* unk78;
     void* unk80;
     void* unk88;
-    void* unk90;
+    void* m_pkParticleInfo;
     float* rotationSpeeds;    // 98
 };
 
@@ -287,10 +287,10 @@ struct NiPSysData {
 struct NiParticleSystem {
     void* unk00;
     void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
+    void* m_kName_pData;
+    void* m_spControllers_m_pObject;
+    void* pExtra;
+    void* m_pkParent;
     void* unk30;
     void* unk38;
     void* unk40;
@@ -317,17 +317,17 @@ struct NiParticleSystem {
     void* unkE8;
     void* unkF0;
     void* unkF8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
+    void* m_spCollisionObject_m_pObject;
+    void* m_uFlags_Flags;
+    void* uiUserData;
     void* unk118;
     void* unk120;
     void* unk128;
     void* unk130;
     void* unk138;
-    void* unk140;
-    void* unk148;
-    void* unk150;
+    void* spSkinInstance_m_pObject;
+    void* pRendererData;
+    void* uiVertexDesc;
     void* unk158;
     NiPSysData* data;         // 160
 };
@@ -407,7 +407,7 @@ public:
     virtual ~NiPSysRotationModifier();
 
     void* unk08;
-    void* unk10;
+    void* m_kName_pData;
     void* unk18;
     NiParticleSystem* target;      // 20
     void* unk28;
@@ -447,11 +447,11 @@ protected:
 
 struct NiPoint3
 {
-    NiPoint3(const NiPoint3& a) : unk00(a.unk00), unk04(a.unk04), unk08(a.unk08) {}
+    NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
 
-    float unk00;
-    float unk04;
-    float unk08;
+    float x;
+    float y;
+    float z;
 };
 
 extern NiPoint3 NiPoint3_UNIT_X;

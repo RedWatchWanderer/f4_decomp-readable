@@ -68,9 +68,9 @@ namespace ns_hclBoneSpaceSkinOperator_dtor {
 class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void*, int) throw();
 };
 
@@ -169,17 +169,17 @@ class hclBoneSpaceSkinOperator
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void spuSupported();
+    virtual void spuElfsSupported();
+    virtual void notifyPreExecution();
+    virtual void getBufferUsage();
     virtual void UpdateTransformUsage(hclTransformSetUsage* usage);   // slot 8
 
     char unk08[0x20 - 0x08];
     LocalHkArray<uint16_t> m_transformSubset;   // 20
-    uint32_t unk30;                                // 30
+    uint32_t m_outputBufferIndex;                                // 30
     uint32_t m_transformSetIndex;                  // 34
     Skinning m_skinning;                  // 38
 };

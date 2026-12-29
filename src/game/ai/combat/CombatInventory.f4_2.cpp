@@ -8,6 +8,7 @@
 
 // @f4 0x141045770
 namespace ns_CombatInventory_lambda_26edd084_operator_call {
+class Actor;
 class TBO_InstanceData
 {
 public:
@@ -226,6 +227,7 @@ BSContainer::ForEachResult AddStacksFunctor::CombatInventory_lambda_26edd084_ope
 
 // @f4 0x141045e10
 namespace ns_CombatInventory_lambda_be1f6e86_operator_call {
+class Actor;
 class TBO_InstanceData
 {
 public:
@@ -457,6 +459,7 @@ BSContainer::ForEachResult lambda_be1f6e86120b40297901aae7a89ec023::operator()(B
 
 // @f4 0x141048620
 namespace ns_BGSInventoryItem_ForEachStack_lambda_26edd084 {
+class Actor;
 class TBO_InstanceData
 {
 public:
@@ -681,6 +684,7 @@ BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_26edd084(const B
 
 // @f4 0x1410488a0
 namespace ns_BGSInventoryItem_ForEachStack_lambda_be1f6e86 {
+class Actor;
 class TBO_InstanceData
 {
 public:

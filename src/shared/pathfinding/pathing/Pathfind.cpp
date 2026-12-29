@@ -2891,12 +2891,12 @@ namespace ns_BSTArray_Add_BSPathingAvoidNode_Pathfind {
 struct BSPathingAvoidNode
 {
     NiPoint3 position;  // 0x00
-    float unk0c;                  // 0x0c
-    float unk10;                  // 0x10
-    float unk14;                  // 0x14
-    float f18;                    // 0x18
-    float f1c;                    // 0x1c
-    uint32_t unk20;               // 0x20
+    float Point2_x;                  // 0x0c
+    float Point2_y;                  // 0x10
+    float Point2_z;                  // 0x14
+    float fRadius;                    // 0x18
+    float fCost;                    // 0x1c
+    uint32_t eType;               // 0x20
 };
 
 struct AvoidNodeArray : public BSTArrayHeapAllocator
@@ -2918,9 +2918,9 @@ unsigned int BSTArray_Add_BSPathingAvoidNode_NiPoint3(AvoidNodeArray* arr, NiPoi
             pos.x = aP0.x;
             pos.y = aP0.y;
             pos.z = aP0.z;
-            element->unk20 = 0;
-            element->f18 = aP1;
-            element->f1c = aP2;
+            element->eType = 0;
+            element->fRadius = aP1;
+            element->fCost = aP2;
         }
     }
     return index;
@@ -5856,9 +5856,9 @@ extern "C" bool BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t 
 extern "C" void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 
 struct BSScrapArrayAllocator {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t pScrapHeap;
+    uint64_t pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unk14;
     uint32_t size;
 };
@@ -5870,9 +5870,9 @@ struct Functor {
 
 extern "C" BSScrapArrayAllocator* BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_uint_Pathfind(BSScrapArrayAllocator* self, uint32_t capacity, uint32_t size)
 {
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
+    self->pScrapHeap = 0;
+    self->pBuffer = 0;
+    self->uiAllocSize = 0;
     BSTArrayBase_ctor(&self->size);
     Functor functor;
     functor.vtable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;

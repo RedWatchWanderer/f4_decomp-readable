@@ -244,19 +244,19 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);
 
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t pThreadSafeParent;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t ThreadSafeFileMap_pTerminator;
     uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
+    uint64_t ThreadSafeFileMap_pTable;
+    uint64_t spPageCache_pPtr;
+    uint64_t m_pLockedFile;
+    uint64_t m_pFile;
+    uint64_t pFormUserDataBitArray;
+    uint64_t pFormVersionBitArray;
+    uint64_t pFormIDBitArray;
     uint64_t unk070;
     uint64_t unk078;
     uint64_t unk080;
@@ -322,10 +322,10 @@ public:
     uint64_t unk260;
     uint64_t unk268;
     uint64_t unk270;
-    uint64_t unk278;
+    uint64_t m_pBuffer;
     uint64_t unk280;
     uint64_t unk288;
-    uint64_t unk290;
+    uint64_t m_pCurrCell;
     uint64_t unk298;
     uint64_t unk2A0;
     uint64_t unk2A8;
@@ -350,10 +350,10 @@ public:
     // src: PC_PDB_2019 0x140152c90
     static TESForm* GetFormByNumericID(uint32_t formID);
 
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
     uint32_t formID;
-    uint16_t unk18;
+    uint16_t sInGameFormFlags;
     uint8_t formType;
 };
 

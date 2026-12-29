@@ -220,9 +220,9 @@ typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefHandleM
 class NiObjectNET : public NiObject
 {
 public:
-    uint64_t unknown010;
-    uint64_t unknown018;
-    uint64_t unknown020;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
     uint64_t unknown028;
 };
 
@@ -292,18 +292,18 @@ class BGSMaterialType
 {
 public:
     uint64_t unknown000;
-    uint64_t unknown008;
+    uint64_t SourceFiles_pArray;
     uint64_t unknown010;
     uint64_t unknown018;
     uint64_t unknown020;
-    uint64_t unknown028;
-    uint64_t unknown030;
-    uint64_t unknown038;
-    uint64_t unknown040;
+    uint64_t BreakableFXModel_cModel_pData;
+    uint64_t BreakableFXModel_pTexturesA;
+    uint64_t BreakableFXModel_pMaterialsA;
+    uint64_t BreakableFXModel_pAddonsA;
     uint64_t unknown048;
-    uint64_t unknown050;
-    uint64_t unknown058;
-    uint64_t unknown060;
+    uint64_t pParentType;
+    uint64_t pHavokImpactDataSet;
+    uint64_t MaterialName_pData;
     unsigned int uiMaterialID;   // 0x68
 };
 
@@ -402,38 +402,38 @@ public:
     uint64_t unknown020;
     uint64_t unknown028;
     uint64_t unknown030;
-    uint64_t unknown038;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unknown040;
     uint64_t unknown048;
     uint64_t unknown050;
-    uint64_t unknown058;
-    uint64_t unknown060;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     uint64_t unknown068;
-    uint64_t unknown070;
+    uint64_t strFullName_StringData_pData;
     uint64_t unknown078;
-    uint64_t unknown080;
-    uint64_t unknown088;
-    uint64_t unknown090;
-    uint64_t unknown098;
+    uint64_t cModel_pData;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unknown0a0;
-    uint64_t unknown0a8;
+    uint64_t pSwapForm;
     uint64_t unknown0b0;
     uint64_t unknown0b8;
-    uint64_t unknown0c0;
+    uint64_t TextureName_pData;
     uint64_t unknown0c8;
-    uint64_t unknown0d0;
+    uint64_t pFormEnchanting;
     uint64_t unknown0d8;
     uint64_t unknown0e0;
-    uint64_t unknown0e8;
+    uint64_t pData;
     uint64_t unknown0f0;
-    uint64_t unknown0f8;
+    uint64_t pEquipSlot;
     uint64_t unknown100;
     uint64_t unknown108;
     uint64_t unknown110;
-    uint64_t unknown118;
+    uint64_t Icon_TextureName_pData;
     uint64_t unknown120;
-    uint64_t unknown128;
-    uint64_t unknown130;
+    uint64_t pPickupSound;
+    uint64_t pPutdownSound;
     uint64_t unknown138;
     uint64_t pBlockBashImpactDataSet;
     uint64_t pAltBlockMaterialType;
@@ -469,23 +469,23 @@ public:
     uint64_t unknown020;
     uint64_t unknown028;
     uint64_t unknown030;
-    uint64_t unknown038;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unknown040;
     uint64_t unknown048;
     uint64_t unknown050;
-    uint64_t unknown058;
-    uint64_t unknown060;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     uint64_t unknown068;
-    uint64_t unknown070;
+    uint64_t strFullName_StringData_pData;
     uint64_t unknown078;
-    uint64_t unknown080;
-    uint64_t unknown088;
-    uint64_t unknown090;
-    uint64_t unknown098;
+    uint64_t cModel_pData;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unknown0a0;
     uint64_t unknown0a8;
     uint64_t unknown0b0;
-    uint64_t unknown0b8;
+    uint64_t pData;
     unsigned int iFlags;   // 0xc0
 };
 
@@ -494,44 +494,44 @@ class BGSExplosion
 {
 public:
     uint64_t unknown000;
-    uint64_t unknown008;
+    uint64_t SourceFiles_pArray;
     uint64_t unknown010;
     uint64_t unknown018;
     uint64_t unknown020;
     uint64_t unknown028;
     uint64_t unknown030;
-    uint64_t unknown038;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unknown040;
     uint64_t unknown048;
     uint64_t unknown050;
-    uint64_t unknown058;
-    uint64_t unknown060;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     uint64_t unknown068;
-    uint64_t unknown070;
+    uint64_t strFullName_StringData_pData;
     uint64_t unknown078;
-    uint64_t unknown080;
-    uint64_t unknown088;
-    uint64_t unknown090;
-    uint64_t unknown098;
+    uint64_t cModel_pData;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unknown0a0;
     uint64_t unknown0a8;
-    uint64_t unknown0b0;
+    uint64_t pFormEnchanting;
     uint64_t unknown0b8;
     uint64_t unknown0c0;
     uint64_t unknown0c8;
-    uint64_t unknown0d0;
-    uint64_t unknown0d8;
-    uint64_t unknown0e0;
-    uint64_t unknown0e8;
-    uint64_t unknown0f0;
-    uint64_t unknown0f8;
-    uint64_t unknown100;
+    uint64_t pFormImageSpaceModifying;
+    uint64_t Data_pLight;
+    uint64_t Data_pSound1;
+    uint64_t Data_pSound2;
+    uint64_t Data_pImpactDataSet;
+    uint64_t Data_pImpactPlacedObject;
+    uint64_t Data_pSpawnProjectile;
     uint64_t unknown108;
     uint64_t unknown110;
     uint64_t unknown118;
     uint64_t unknown120;
     uint64_t unknown128;
-    unsigned int unknown130;
+    unsigned int Data_fVerticalOffsetMult;
     unsigned int iFlags;   // 0x134
 };
 
@@ -611,9 +611,9 @@ class BaseExtraList
 public:
     BSExtraData* GetExtraData(unsigned char aucType) const;
 
-    uint64_t unknown000;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    uint64_t pHead;
+    uint64_t ppTail;
+    uint64_t pFlags;
 };
 
 // src: PC_PDB_2019 (ExtraDataList: the extra list and its lock)
@@ -934,7 +934,7 @@ inline Actor* TESObjectREFR::GetAsActor()
 class BGSBodyPart
 {
 public:
-    uint64_t unknown000;
+    uint64_t NodeName_pData;
     BSFixedString sPartNode;   // 0x8
 };
 
@@ -1034,18 +1034,18 @@ public:
     uint64_t unknown018;
     uint64_t unknown020;
     uint64_t unknown028;
-    uint64_t unknown030;
+    uint64_t ImpactData_spColObj_m_pObject;
     uint64_t unknown038;
     uint64_t unknown040;
     uint64_t unknown048;
-    uint64_t unknown050;
-    uint64_t unknown058;
-    uint64_t unknown060;
-    uint64_t unknown068;
-    uint64_t unknown070;
-    uint64_t unknown078;
-    uint64_t unknown080;
-    uint64_t unknown088;
+    uint64_t spAttackData_m_pObject;
+    uint64_t Weapon_pObject;
+    uint64_t Weapon_spInstanceData_pPtr;
+    uint64_t pCriticalEffect;
+    uint64_t pHitEffect;
+    uint64_t spVATSCommand_pPtr;
+    uint64_t pAmmo;
+    uint64_t pDamageTypesA;
     uint64_t unknown090;
     uint64_t unknown098;
     uint64_t unknown0a0;

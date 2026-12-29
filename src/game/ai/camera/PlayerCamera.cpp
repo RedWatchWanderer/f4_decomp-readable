@@ -106,7 +106,7 @@ class BSInputEventUser {
 public:
     virtual ~BSInputEventUser();
     virtual bool ShouldHandleEvent(const InputEvent* apEvent);
-    uint8_t unk08;
+    uint8_t InputEventHandlingEnabled;
     virtual void OnKinectEvent(const InputEvent* apEvent);
     virtual void OnDeviceConnectEvent(const InputEvent* apEvent);
     virtual void OnThumbstickEvent(const InputEvent* apEvent);
@@ -123,7 +123,7 @@ public:
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t spCameraRoot_m_pObject;
     BSInputEventUser* pCurrentState;  // +0x28
     uint64_t unk30;
 };
@@ -169,8 +169,8 @@ public:
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
+    uint64_t spCameraShape_m_pntr;
+    uint64_t spPhysicsWorld_m_pntr;
     uint64_t unk160;
     float fWorldFOV;
     float f1stPersonFOV;
@@ -206,7 +206,7 @@ void PlayerCamera::PerformInputProcessing(const InputEvent* apQueueHead)
         if (ev->eHandled == 2)
             continue;
         BSInputEventUser* st = pCurrentState;
-        if (st->unk08 && st->ShouldHandleEvent(ev)) {
+        if (st->InputEventHandlingEnabled && st->ShouldHandleEvent(ev)) {
             switch (ev->eEventType) {
             case 0: st->OnButtonEvent(ev); break;
             case 3: st->OnCharEvent(ev); break;
@@ -958,8 +958,8 @@ public:
 class TESCamera {
 public:
     virtual ~TESCamera();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void SetCameraRoot();
+    virtual void SetEnabled();
     virtual void Update();
 
     void SetCameraState(TESCameraState* apState);
@@ -1092,8 +1092,8 @@ public:
 class TESCamera {
 public:
     virtual ~TESCamera();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void SetCameraRoot();
+    virtual void SetEnabled();
     virtual void Update();
 
     void SetCameraState(TESCameraState* apState);
@@ -1531,8 +1531,8 @@ public:
 class TESCamera {
 public:
     virtual ~TESCamera();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void SetCameraRoot();
+    virtual void SetEnabled();
     virtual void Update();
 
     void SetCameraState(TESCameraState* apState);
@@ -1938,8 +1938,8 @@ public:
 class TESCamera {
 public:
     virtual ~TESCamera();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void SetCameraRoot();
+    virtual void SetEnabled();
     virtual void Update();
 
     void SetCameraState(TESCameraState* apState);
@@ -2758,7 +2758,7 @@ namespace ns_PlayerCamera_StartTweenMenuMode {
 class TESCameraState {
 public:
     virtual ~TESCameraState();
-    virtual void Unk01();
+    virtual void ShouldHandleEvent();
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();
@@ -2766,9 +2766,9 @@ public:
     virtual void Unk06();
     virtual void Unk07();
     virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
+    virtual void Begin();
+    virtual void End();
+    virtual void Update();
     virtual void GetRotation(NiQuaternion& arRotation) const;   // slot 12 (+0x60)
 
     uint64_t uiUnk08;    // 0x8

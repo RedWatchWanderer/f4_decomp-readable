@@ -32,9 +32,9 @@ public:
 class hkbModifier : public hkbNode
 {
 public:
-    hkbModifier(hkbNodeType c0) : hkbNode(c0), unk50((uint8_t)0x1) {}
+    hkbModifier(hkbNodeType c0) : hkbNode(c0), m_enable_m_bool((uint8_t)0x1) {}
 
-    uint8_t unk50;   // 50
+    uint8_t m_enable_m_bool;   // 50
     uint8_t pad51[0x7];
 };
 
@@ -242,7 +242,7 @@ class hkbSymbolIdMap
 public:
     virtual ~hkbSymbolIdMap();
     virtual void __first_virtual_table_function__();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject();
     virtual int getExternal(int) const;
     virtual int getInternal(int) const;
@@ -519,9 +519,9 @@ public:
 
 struct hkBool
 {
-    hkBool() : unk00((uint8_t)0x1) {}
+    hkBool() : m_bool((uint8_t)0x1) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_bool;   // 00
 };
 
 class hkbModifier : public hkbNode
@@ -546,7 +546,7 @@ namespace ns_hkArray_hkbBoolVariableSequencedData_hkContainerHeapAllocator_dtor 
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -584,7 +584,7 @@ namespace ns_hkArray_hkbEventSequencedData_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -622,7 +622,7 @@ namespace ns_hkArray_hkbIntVariableSequencedData_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -660,7 +660,7 @@ namespace ns_hkArray_hkbRealVariableSequencedData_hkContainerHeapAllocator_dtor 
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1174,7 +1174,7 @@ namespace ns_hkArray_clearAndDeallocate_hkbBoolVariableSequencedData_hkContainer
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1212,7 +1212,7 @@ namespace ns_hkArray_clearAndDeallocate_hkbEventSequencedData_hkContainerHeapAll
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

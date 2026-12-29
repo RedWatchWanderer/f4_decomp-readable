@@ -264,7 +264,7 @@ public:
     static ENUM_FORM_ID GetFormTypeByNumericID(unsigned int auiFormID);
 
     uint64_t f00[3];
-    uint16_t f18;
+    uint16_t sInGameFormFlags;
     uint8_t formType; // +0x1a
 };
 
@@ -780,26 +780,26 @@ public:
 
 class TESForm {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
-    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14();
-    virtual void V15(); virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23(); virtual void V24();
-    virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29();
-    virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33(); virtual void V34();
-    virtual void V35(); virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
-    virtual void V40(); virtual void V41(); virtual void V42(); virtual void V43(); virtual void V44();
-    virtual void V45(); virtual void V46(); virtual void V47(); virtual void V48(); virtual void V49();
-    virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54();
-    virtual void V55(); virtual void V56(); virtual void V57();
+    virtual void V00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent();
+    virtual void V05(); virtual void V06(); virtual void InitializeData(); virtual void ClearData(); virtual void Load();
+    virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange();
+    virtual void FindInFileFast(); virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
+    virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
+    virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle();
+    virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(); virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
+    virtual void V50(); virtual void V51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy();
+    virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength();
     virtual const char* GetEditorName();
 
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t uiFlags;
     uint32_t uiFormID;
-    uint16_t unk18;
+    uint16_t sInGameFormFlags;
     uint8_t ucFormType;
 };
 
@@ -899,11 +899,11 @@ class IObjectHandlePolicy {
 public:
     virtual void V00();
     virtual bool HandleIsType(uint32_t auiType, uint64_t auiHandle) const;
-    virtual void V02(); virtual void V03(); virtual void V04(); virtual void V05();
+    virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void V05();
     virtual uint64_t EmptyHandle() const;
-    virtual void V07(); virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11();
+    virtual void InitializeData(); virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
     virtual void* GetObjectForHandle(uint32_t auiType, uint64_t auiHandle) const;
-    virtual void V13(); virtual void V14();
+    virtual void AddChange(); virtual void RemoveChange();
 };
 }
 

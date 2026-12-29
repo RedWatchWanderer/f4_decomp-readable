@@ -38,63 +38,63 @@ class TESForm
 {
 public:
     virtual void v000();
-    virtual void v008();
-    virtual void v010();
-    virtual void v018();
-    virtual void v020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v028();
     virtual void v030();
-    virtual void v038();
-    virtual void v040();
-    virtual void v048();
-    virtual void v050();
-    virtual void v058();
-    virtual void v060();
-    virtual void v068();
-    virtual void v070();
-    virtual void v078();
-    virtual void v080();
-    virtual void v088();
-    virtual void v090();
-    virtual void v098();
-    virtual void v0a0();
-    virtual void v0a8();
-    virtual void v0b0();
-    virtual void v0b8();
-    virtual void v0c0();
-    virtual void v0c8();
-    virtual void v0d0();
-    virtual void v0d8();
-    virtual void v0e0();
-    virtual void v0e8();
-    virtual void v0f0();
-    virtual void v0f8();
-    virtual void v100();
-    virtual void v108();
-    virtual void v110();
-    virtual void v118();
-    virtual void v120();
-    virtual void v128();
-    virtual void v130();
-    virtual void v138();
-    virtual void v140();
-    virtual void v148();
-    virtual void v150();
-    virtual void v158();
-    virtual void v160();
-    virtual void v168();
-    virtual void v170();
-    virtual void v178();
-    virtual void v180();
-    virtual void v188();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void v190();
     virtual void v198();
-    virtual void v1a0();
-    virtual void v1a8();
-    virtual void v1b0();
-    virtual void v1b8();
-    virtual void v1c0();
-    virtual void v1c8();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
 
     TESFile* GetFile(int auiIndex);
     static void AddCompileIndex(unsigned int& auiFormID, TESFile* apFile);
@@ -144,7 +144,7 @@ public:
     unsigned long long unk108;
     unsigned long long unk110;
     unsigned long long unk118;
-    float f120;                  // 0x120
+    float Data_fDamage;                  // 0x120
 };
 
 class BGSDebris : public TESForm
@@ -156,9 +156,9 @@ class BGSModelMaterialSwap
 {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
     virtual void InitComponent(TESForm* apOwner);
 };
 
@@ -173,9 +173,9 @@ namespace BGSTypedFormValuePair
 struct DestructibleObjectStage
 {
     unsigned short unk00;        // 0x00
-    unsigned char unk02;         // 0x02
+    unsigned char cFlags;         // 0x02
     unsigned char pad03;         // 0x03
-    unsigned int unk04;          // 0x04
+    unsigned int iSelfDamagePerSecond;          // 0x04
     union
     {
         unsigned int uiExplosionID;
@@ -186,7 +186,7 @@ struct DestructibleObjectStage
         unsigned int uiDebrisID;
         BGSDebris* pDebris;
     };                           // 0x10
-    unsigned int unk18;          // 0x18
+    unsigned int iDebrisCount;          // 0x18
     unsigned int pad1c;          // 0x1c
     BGSModelMaterialSwap* pModel; // 0x20
     void* pReplacementName;      // 0x28
@@ -227,9 +227,9 @@ void BGSDestructibleObjectForm::InitComponent(TESForm* apOwner)
             pData->ppStages[i]->pExplosion =
                 dynamic_cast<BGSExplosion*>(TESForm::GetFormByNumericID(uitempint));
             bHasExplosion = bHasExplosion || (pData->ppStages[i]->pExplosion &&
-                                             0.0f < pData->ppStages[i]->pExplosion->f120);
+                                             0.0f < pData->ppStages[i]->pExplosion->Data_fDamage);
             if (!pData->ppStages[i]->pExplosion && apOwner)
-                apOwner->v1c8();
+                apOwner->GetFormEditorIDLength();
         }
         if (pData->ppStages[i]->pDebris)
         {
@@ -238,7 +238,7 @@ void BGSDestructibleObjectForm::InitComponent(TESForm* apOwner)
             pData->ppStages[i]->pDebris =
                 dynamic_cast<BGSDebris*>(TESForm::GetFormByNumericID(uitempint));
             if (!pData->ppStages[i]->pDebris && apOwner)
-                apOwner->v1c8();
+                apOwner->GetFormEditorIDLength();
         }
         if (pData->ppStages[i]->pModel)
             pData->ppStages[i]->pModel->InitComponent(apOwner);
@@ -667,12 +667,12 @@ struct DestructibleObjectData {
 };
 
 struct BGSExplosionData {
-    uint64_t unk0;
-    uint64_t unk8;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pLight;
+    uint64_t pSound1;
+    uint64_t pSound2;
+    uint64_t pImpactDataSet;
+    uint64_t pImpactPlacedObject;
+    uint64_t pSpawnProjectile;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -684,32 +684,32 @@ struct BGSExplosionData {
 class BGSExplosion {
 public:
     uint64_t unk0;
-    uint64_t unk8;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t cModel_pData;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t pFormEnchanting;
     uint64_t unkb8;
     uint64_t unkc0;
     uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t pFormImageSpaceModifying;
     BGSExplosionData Data;  // +0xd8
 };
 
@@ -834,12 +834,12 @@ class NiAVObject
 {
 public:
     virtual ~NiAVObject();
-    virtual void v001();
-    virtual void v002();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v003();
     virtual NiAVObject* v004();
-    virtual void v005();
-    virtual NiAVObject* v006();
+    virtual void IsSwitchNode();
+    virtual NiAVObject* IsFadeNode();
 
     char pad08[0x108 - 0x08];
     uint64_t uiFlags;
@@ -921,7 +921,7 @@ public:
 
     void SetDestroyed(bool abDestroyed);
 
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t cInGameFormFlags;
@@ -1224,7 +1224,7 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
                         NiAVObject* pNode = p3D->v004();
                         if (pNode && TestBit(pNode->uiFlags, 14))
                         {
-                            NiAVObject* pGeom = pNode->v006();
+                            NiAVObject* pGeom = pNode->IsFadeNode();
                             if (pGeom)
                             {
                                 pGeom->f1b4 = 1.0f;

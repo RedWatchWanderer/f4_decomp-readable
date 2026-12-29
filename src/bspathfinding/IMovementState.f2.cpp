@@ -27,14 +27,14 @@ struct MaxSpeeds {
 class IMovementState {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
     virtual float GetMovementSpeed();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
     virtual void GetEulerAngles(NiPoint3& angles);
     virtual bool GetCurrentMaxSpeeds(MaxSpeeds& speeds);
 };

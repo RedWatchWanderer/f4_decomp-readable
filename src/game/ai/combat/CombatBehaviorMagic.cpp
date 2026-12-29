@@ -378,7 +378,7 @@ class CombatBehaviorContextMagic
 public:
     MagicSystem::CastingType GetCastingType() const;
 
-    uint64_t unk00;
+    uint64_t pMagicCaster;
     MagicItem* magicItem;       // 0x08
 };
 
@@ -512,15 +512,15 @@ class CombatMagicCaster
 {
 public:
     virtual ~CombatMagicCaster();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
-    virtual void Unknown38();
-    virtual void Unknown40();
-    virtual void Unknown48();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetCategory();
+    virtual void CheckStartCast();
+    virtual void CheckStopCast();
+    virtual void CalcCastMagicChance();
+    virtual void CalcMagicHoldTime();
     virtual CombatTargetPtrProxy GetTarget(CombatController* apController) const;   // slot 10
 };
 
@@ -634,25 +634,25 @@ struct TargetResult {
 class CombatMagicCaster {
 public:
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetCategory();
+    virtual void CheckStartCast();
+    virtual void CheckStopCast();
+    virtual void CalcCastMagicChance();
+    virtual void CalcMagicHoldTime();
     virtual void GetTarget(TargetResult& out, PlayerHolder* holder);
 };
 
 class CombatProjectileAimController {
 public:
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
@@ -4381,7 +4381,7 @@ class CombatBehaviorTreeNode
 {
 public:
     virtual ~CombatBehaviorTreeNode();
-    virtual void Unk1() const;
+    virtual void GetName() const;
     virtual void Enter(CombatBehaviorThread* apThread) const;
 
     char unk08[0x20];
@@ -4808,8 +4808,8 @@ class CombatBehaviorTreeCreateContextNodeBase
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void GetName();
+    virtual void Enter();
     char pad08[0x28 - 0x8];
 };
 
@@ -5371,13 +5371,13 @@ struct CombatController;
 
 // The state of the concentration-spell behavior on a thread's stack.  src: RTTI (name of the owning node's object)
 struct CombatBehaviorCastConcentrationSpell {
-    CombatBehaviorCastConcentrationSpell() : unk00(-FLT_MAX), unk04(-FLT_MAX), unk08(false) {}
+    CombatBehaviorCastConcentrationSpell() : CheckCastTimer_fStartTime(-FLT_MAX), CheckCastTimer_fTargetTime(-FLT_MAX), bDualCast(false) {}
 
     void AITimer_LoadGame(CombatController* controller);
 
-    float unk00;
-    float unk04;
-    bool unk08;
+    float CheckCastTimer_fStartTime;
+    float CheckCastTimer_fTargetTime;
+    bool bDualCast;
 };
 
 void BGSLoadGameBuffer_LoadDataEndian(CombatController* controller, bool* flag, uint32_t unknown1, uint32_t unknown2);
@@ -5450,7 +5450,7 @@ void CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObjectBase_LoadGame_Com
     CombatBehaviorCastConcentrationSpell* object =
         reinterpret_cast<CombatBehaviorCastConcentrationSpell*>(thread->buffer + thread->current);
     object->AITimer_LoadGame(controller);
-    BGSLoadGameBuffer_LoadDataEndian(controller, &object->unk08, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(controller, &object->bDualCast, 1, 1);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorCastConcentrationSpell
 

@@ -383,7 +383,7 @@ struct TESForm;
 struct TESForm
 {
     uint8_t pad0[0x1a];
-    uint8_t m1a;
+    uint8_t cFormType;
 };
 
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
@@ -397,7 +397,7 @@ void* RTDynamicCast(void*, int, void*, void*, int);
 
 void TESSpellList_RemoveSpell_TESForm(void* apThis, TESForm* apSpell, unsigned char abMaintainOrder)
 {
-    uint32_t type = apSpell->m1a;
+    uint32_t type = apSpell->cFormType;
     unsigned char maintain = abMaintainOrder;
     TESForm* form = apSpell;
     void* self = apThis;

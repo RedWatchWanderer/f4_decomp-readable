@@ -20,9 +20,9 @@ struct BSQueuedResourceCollectionBase {
     uint8_t unk08[0x58];
     void* vtable60;
     uint8_t unk68[0x10];
-    uint32_t unk78;
-    uint32_t unk7c;
-    uint8_t unk80;
+    uint32_t uiBusyCount;
+    uint32_t ePreviousPriority;
+    uint8_t bWarnOnError;
 };
 
 extern "C" BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase_ctor(BSQueuedResourceCollectionBase* self)
@@ -30,10 +30,10 @@ extern "C" BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase_ctor(B
     QueuedFile_ctor(self, 5, 0, true);
     BSResource_IEntryDB_PostFlushNotify_ctor(&self->vtable60);
     self->vtable = &BSQueuedResourceCollectionBase_vftable_QueuedFile;
-    self->unk78 = 0;
+    self->uiBusyCount = 0;
     self->vtable60 = &BSQueuedResourceCollectionBase_vftable_BSResource;
-    self->unk7c = 5;
-    self->unk80 = 1;
+    self->ePreviousPriority = 5;
+    self->bWarnOnError = 1;
     return self;
 }
 }   // namespace ns_BSQueuedResourceCollectionBase_ctor
@@ -51,9 +51,9 @@ struct BSQueuedResourceCollectionBase {
     uint8_t unk08[0x58];
     void* vtable60;
     uint8_t unk68[0x10];
-    uint32_t unk78;
-    uint32_t unk7c;
-    uint8_t unk80;
+    uint32_t uiBusyCount;
+    uint32_t ePreviousPriority;
+    uint8_t bWarnOnError;
 };
 
 extern "C" BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(BSQueuedResourceCollectionBase* self)
@@ -61,9 +61,9 @@ extern "C" BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase_ctor_I
     QueuedFile_ctor(self);
     BSResource_IEntryDB_PostFlushNotify_ctor(&self->vtable60);
     self->vtable = &BSQueuedResourceCollectionBase_vftable_QueuedFile;
-    self->unk78 = 0;
-    self->unk7c = 5;
-    self->unk80 = 1;
+    self->uiBusyCount = 0;
+    self->ePreviousPriority = 5;
+    self->bWarnOnError = 1;
     self->vtable60 = &BSQueuedResourceCollectionBase_vftable_BSResource;
     QueuedFile_BeginQueuing(self);
     return self;
@@ -249,20 +249,20 @@ class IOTask
 public:
     virtual ~IOTask();
     virtual bool GetName(char* apBuffer, unsigned int auiBufferSize);
-    virtual void Vf10();
+    virtual void Run();
     virtual void Finish() = 0;
     virtual void Cancel(BS_TASK_STATE aeState, void* apArg);
-    virtual void Vf28();
-    virtual void Vf30();
+    virtual void Process();
+    virtual void PostProcess();
     virtual void Requeue(IO_TASK_PRIORITY aePriority);
     virtual void GenerateKey();
     virtual bool TryCompleteTask();
 
     uint64_t uiKey;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
+    void* pLeft;
+    void* pRight;
+    void* ppRoot;
+    void* uiParentAndBlack;
     unsigned int uiRefCount;
     BS_TASK_STATE eTaskState;
     bool bRequiresMainThread;
@@ -274,7 +274,7 @@ public:
     virtual ~QueuedFile();
     virtual void Cancel(BS_TASK_STATE aeState, void* apArg);
     virtual void Requeue(IO_TASK_PRIORITY aePriority);
-    virtual void Vf50();
+    virtual void DoOnQueueMe();
     virtual void DoOnChildrenFinished();
     virtual void DoOnTaskFinished();
     virtual void Vf68();
@@ -493,8 +493,8 @@ public:
     uint8_t pad08[7];
     uint8_t field0F;
     uint8_t pad10[0x68];
-    uint32_t field78;
-    uint32_t field7C;
+    uint32_t uiBusyCount;
+    uint32_t ePreviousPriority;
 
     bool RunRequeueOrForce();
 };
@@ -503,18 +503,18 @@ public:
 bool BSQueuedResourceCollectionBase::RunRequeueOrForce()
 {
     uint32_t value = (uint32_t)field0F;
-    uint32_t old = field7C;
+    uint32_t old = ePreviousPriority;
     if ((int)value < (int)old)
     {
         uint32_t result = vtbl->fn90(this, old, value);
-        field7C = value;
-        field78 = result;
+        ePreviousPriority = value;
+        uiBusyCount = result;
     }
     else
     {
         vtbl->fnA0(this);
     }
-    return field78 == 0;
+    return uiBusyCount == 0;
 }
 }   // namespace ns_BSQueuedResourceCollectionBase_RunRequeueOrForce
 
@@ -531,18 +531,18 @@ class QueuedFile
 {
 public:
     virtual ~QueuedFile();                  // 00
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void GetDescription();
+    virtual void Run();
+    virtual void Finish();
+    virtual void Cancel();
+    virtual void Process();
+    virtual void PostProcess();
+    virtual void Requeue();
+    virtual void GenerateKey();
     virtual bool TryCompleteTask();         // 09
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
+    virtual void DoOnQueueMe();
+    virtual void DoOnChildrenFinished();
+    virtual void DoOnTaskFinished();
     virtual void Unk0D();
     virtual void Unk0E();
     virtual void Unk0F();

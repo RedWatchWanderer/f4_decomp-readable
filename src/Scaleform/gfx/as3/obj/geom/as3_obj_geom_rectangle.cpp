@@ -10778,17 +10778,17 @@ class MemoryHeap
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
+	virtual void Size();
+	virtual void GetMemoryStats();
+	virtual void ContainsBlockImpl();
+	virtual void AllocateAlignImpl();
+	virtual void DeallocateAlignImpl();
+	virtual void TryAllocateImpl();
+	virtual void GetName();
+	virtual void Allocate();
 	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
+	virtual void PointerInHeap();
+	virtual void TotalSize();
 	virtual void Deallocate(void* apMemory);
 };
 
@@ -10933,17 +10933,17 @@ class MemoryHeap
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
+	virtual void Size();
+	virtual void GetMemoryStats();
+	virtual void ContainsBlockImpl();
+	virtual void AllocateAlignImpl();
+	virtual void DeallocateAlignImpl();
+	virtual void TryAllocateImpl();
+	virtual void GetName();
+	virtual void Allocate();
 	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
+	virtual void PointerInHeap();
+	virtual void TotalSize();
 	virtual void Deallocate(void* apMemory);
 };
 
@@ -11052,17 +11052,17 @@ class MemoryHeap
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
+	virtual void Size();
+	virtual void GetMemoryStats();
+	virtual void ContainsBlockImpl();
+	virtual void AllocateAlignImpl();
+	virtual void DeallocateAlignImpl();
+	virtual void TryAllocateImpl();
+	virtual void GetName();
+	virtual void Allocate();
 	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
+	virtual void PointerInHeap();
+	virtual void TotalSize();
 	virtual void Deallocate(void* apMemory);
 };
 
@@ -11171,17 +11171,17 @@ class MemoryHeap
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
+	virtual void Size();
+	virtual void GetMemoryStats();
+	virtual void ContainsBlockImpl();
+	virtual void AllocateAlignImpl();
+	virtual void DeallocateAlignImpl();
+	virtual void TryAllocateImpl();
+	virtual void GetName();
+	virtual void Allocate();
 	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
+	virtual void PointerInHeap();
+	virtual void TotalSize();
 	virtual void Deallocate(void* apMemory);
 };
 
@@ -11253,17 +11253,17 @@ class MemoryHeap
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
+	virtual void Size();
+	virtual void GetMemoryStats();
+	virtual void ContainsBlockImpl();
+	virtual void AllocateAlignImpl();
+	virtual void DeallocateAlignImpl();
+	virtual void TryAllocateImpl();
+	virtual void GetName();
+	virtual void Allocate();
 	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
+	virtual void PointerInHeap();
+	virtual void TotalSize();
 	virtual void Deallocate(void* apMemory);
 };
 
@@ -11322,17 +11322,17 @@ class MemoryHeap
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
+	virtual void Size();
+	virtual void GetMemoryStats();
+	virtual void ContainsBlockImpl();
+	virtual void AllocateAlignImpl();
+	virtual void DeallocateAlignImpl();
+	virtual void TryAllocateImpl();
+	virtual void GetName();
+	virtual void Allocate();
 	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
+	virtual void PointerInHeap();
+	virtual void TotalSize();
 	virtual void Deallocate(void* apMemory);
 };
 
@@ -11441,17 +11441,17 @@ class MemoryHeap
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
+	virtual void Size();
+	virtual void GetMemoryStats();
+	virtual void ContainsBlockImpl();
+	virtual void AllocateAlignImpl();
+	virtual void DeallocateAlignImpl();
+	virtual void TryAllocateImpl();
+	virtual void GetName();
+	virtual void Allocate();
 	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
+	virtual void PointerInHeap();
+	virtual void TotalSize();
 	virtual void Deallocate(void* apMemory);
 };
 
@@ -11560,17 +11560,17 @@ class MemoryHeap
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
+	virtual void Size();
+	virtual void GetMemoryStats();
+	virtual void ContainsBlockImpl();
+	virtual void AllocateAlignImpl();
+	virtual void DeallocateAlignImpl();
+	virtual void TryAllocateImpl();
+	virtual void GetName();
+	virtual void Allocate();
 	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
+	virtual void PointerInHeap();
+	virtual void TotalSize();
 	virtual void Deallocate(void* apMemory);
 };
 
@@ -11600,12 +11600,12 @@ struct PoolEntry {
 // Heap interface reached through the global memory manager.
 struct ScrapHeap {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void Size();
+    virtual void GetMemoryStats();
+    virtual void ContainsBlockImpl();
+    virtual void AllocateAlignImpl();
+    virtual void DeallocateAlignImpl();
+    virtual void TryAllocateImpl();
     virtual void Unknown07();
     virtual void Unknown08();
     virtual void Unknown09();
@@ -11649,17 +11649,17 @@ class MemoryHeap
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
+	virtual void Size();
+	virtual void GetMemoryStats();
+	virtual void ContainsBlockImpl();
+	virtual void AllocateAlignImpl();
+	virtual void DeallocateAlignImpl();
+	virtual void TryAllocateImpl();
+	virtual void GetName();
+	virtual void Allocate();
 	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
+	virtual void PointerInHeap();
+	virtual void TotalSize();
 	virtual void Deallocate(void* apMemory);
 };
 
@@ -11718,17 +11718,17 @@ class MemoryHeap
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
+	virtual void Size();
+	virtual void GetMemoryStats();
+	virtual void ContainsBlockImpl();
+	virtual void AllocateAlignImpl();
+	virtual void DeallocateAlignImpl();
+	virtual void TryAllocateImpl();
+	virtual void GetName();
+	virtual void Allocate();
 	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
+	virtual void PointerInHeap();
+	virtual void TotalSize();
 	virtual void Deallocate(void* apMemory);
 };
 

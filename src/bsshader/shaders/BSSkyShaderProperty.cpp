@@ -308,10 +308,10 @@ public:
     uint32_t color[4];                         // 0x70
     NiRefObject* textures[3];     // 0x80
     FixedString name;             // 0x98
-    uint32_t field_a0;
-    uint16_t field_a4;
+    uint32_t fBlendValue;
+    uint16_t usCloudLayer;
     uint16_t pad_a6;
-    uint32_t field_a8;
+    uint32_t SkyObjectType;
 };
 
 BSSkyShaderProperty::BSSkyShaderProperty()  // src: PC_PDB_2019 0x14287c260
@@ -322,9 +322,9 @@ BSSkyShaderProperty::BSSkyShaderProperty()  // src: PC_PDB_2019 0x14287c260
     tex[1] = 0;
     tex[2] = 0;
     BSFixedString_ctor(&name);
-    field_a0 = 0;
-    field_a8 = 8;
-    field_a4 = 0;
+    fBlendValue = 0;
+    SkyObjectType = 8;
+    usCloudLayer = 0;
     color[0] = NiColorA_WHITE;
     color[1] = NiColorA_WHITE_g;
     color[2] = NiColorA_WHITE_b;

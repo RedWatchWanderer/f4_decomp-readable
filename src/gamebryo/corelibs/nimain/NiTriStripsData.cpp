@@ -171,7 +171,7 @@ bool NiTriBasedGeomData_IsEqual(NiTriStripsData* self, NiTriStripsData* other);
 class NiTriStripsData {
 public:
     uint8_t unk00[0x70];
-    uint16_t unk70;
+    uint16_t m_usTriangles;
     uint8_t unk72[0xe];
     uint16_t stripCount;    // 0x80
     uint16_t unk82;
@@ -192,7 +192,7 @@ bool NiTriStripsData::IsEqual(NiTriStripsData* other)
         if (stripLengths[i] != other->stripLengths[i])
             return false;
     }
-    uint16_t total = stripCount + stripCount + unk70;
+    uint16_t total = stripCount + stripCount + m_usTriangles;
     uint32_t pointCount = total;
     for (uint32_t i = 0; i < pointCount; ++i) {
         if (points[i] != other->points[i])
@@ -748,13 +748,13 @@ public:
     void* unk18;
     void* unk20;
     void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
+    void* VertexA_Ptr;
+    void* NormalA_Ptr;
+    void* ColorA_Ptr;
+    void* TextureA_Ptr;
     void* unk50;
     void* unk58;
-    void* unk60;
+    void* m_spAdditionalGeomData_m_pObject;
     void* unk68;
     void* unk70;
     void* unk78;

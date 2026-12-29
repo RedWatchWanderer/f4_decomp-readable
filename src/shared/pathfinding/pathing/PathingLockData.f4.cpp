@@ -301,7 +301,7 @@ class BSPathingLockData
 {
 public:
     virtual ~BSPathingLockData();           // 00
-    virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04();
+    virtual void GetType(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04();
     virtual void Write(BSPathingStreamWrite& arStream) const = 0;   // 05
 
     uint64_t unk08;             // 08
@@ -311,10 +311,10 @@ public:
 class ActorLockData
 {
 public:
-    uint64_t unk00;             // 00
-    uint64_t unk08;             // 08
-    uint64_t unk10;             // 10
-    uint64_t unk18;             // 18
+    uint64_t pActorBase;             // 00
+    uint64_t pKey1;             // 08
+    uint64_t pKey2;             // 10
+    uint64_t pOtherKeysA;             // 18
     uint64_t unk20;             // 20
 };
 

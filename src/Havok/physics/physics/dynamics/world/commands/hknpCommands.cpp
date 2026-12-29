@@ -470,7 +470,7 @@ namespace ns_hknpAttachBodyCommand_executeCommand {
 // address-taken payload word at +0x08.
 struct hknpAttachBodyCommand {
     unsigned long long pad00;   // +0x00
-    unsigned int field08;       // +0x08
+    unsigned int m_bodyId_m_value;       // +0x08
     int m_compoundBodyId;       // +0x0c
     int m_updateInertia;        // +0x10
 };
@@ -486,7 +486,7 @@ extern void hknpWorld_attachBodies(World* world, int bodyId, unsigned long long*
 void hknpAttachBodyCommand_executeCommand(const hknpAttachBodyCommand* self, World* world)
 {
     hknpWorld_attachBodies(world, self->m_compoundBodyId,
-                  (unsigned long long*)&self->field08, 1, self->m_updateInertia);
+                  (unsigned long long*)&self->m_bodyId_m_value, 1, self->m_updateInertia);
 }
 }   // namespace ns_hknpAttachBodyCommand_executeCommand
 
@@ -1209,7 +1209,7 @@ class hknpSetBodyMaterialCommand
 public:
     uint8_t data[8];
     uint32_t m_material;
-    uint16_t field0c;
+    uint16_t m_material_m_value;
     uint8_t m_collisionCacheBehavior;
 
     // src: PC_PDB_2019 0x141771500
@@ -1218,7 +1218,7 @@ public:
 
 void hknpSetBodyMaterialCommand::printCommand(hknpWorld* world, hkOstream& out) const
 {
-    uint16_t materialId = field0c;
+    uint16_t materialId = m_material_m_value;
     uint32_t id = m_material;
     uint8_t cacheBehavior = m_collisionCacheBehavior;
 

@@ -38,7 +38,7 @@ struct hkReferencedObject
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void getClassType();
     virtual void DeleteThisReferencedObject();
     uint16_t m_refCount;
     uint16_t m_memSize;
@@ -797,7 +797,7 @@ namespace ns_hkArrayBase_hkbModifier_copyFromArray {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
     virtual void* bufAlloc(int32_t& reqNumBytesInOut);
     virtual void blockFree(void* p, int32_t numBytes);

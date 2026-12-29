@@ -167,7 +167,7 @@ public:
     virtual void unknownVirtual008();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void unknown020();
+    virtual void InitComponent();
     virtual void unknown028();
     virtual void unknown030();
     virtual void InitializeData();
@@ -215,7 +215,7 @@ public:
     bool SaveAnimation(BGSSaveFormBuffer* apSaveGameBuffer) const;
 
 private:
-    uint8_t unknown020[0xA0];
+    uint8_t InitComponent[0xA0];
     OBJ_REFR data;
     uint8_t unknown0f0[0x8];
     BGSInventoryList* pInventoryList;

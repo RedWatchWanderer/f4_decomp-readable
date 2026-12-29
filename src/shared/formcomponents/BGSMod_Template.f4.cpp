@@ -42,10 +42,10 @@ class TESFullName
 public:
     TESFullName() {}
     virtual ~TESFullName();
-    virtual bool v01() const;
+    virtual bool GetFormComponentType() const;
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void v04();
+    virtual void InitComponent();
     virtual void v05();
     virtual void CopyComponent(BaseFormComponent* apCopyFC);
     virtual unsigned int GetFullNameLength() const;
@@ -345,8 +345,8 @@ struct INSTANCE_FILTER
     unsigned char cTierStartLevel;   // 0x04
     unsigned char cAltLevelsPerTier; // 0x05
     bool bEpic;                      // 0x06
-    uint64_t unk08;                  // 0x08
-    uint64_t unk10;                  // 0x10
+    uint64_t KeywordChanceA_pScrapHeap;                  // 0x08
+    uint64_t KeywordChanceA_pBuffer;                  // 0x10
     uint64_t unk18;                  // 0x18
     uint64_t unk20;                  // 0x20
 };
@@ -365,21 +365,21 @@ class TESObjectREFR
 {
 public:
     virtual ~TESObjectREFR();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v05();
     virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
     virtual bool AddChange(int aiChange);
 
-    uint64_t unk08;             // 0x08
+    uint64_t SourceFiles_pArray;             // 0x08
     uint64_t unk10;             // 0x10
     uint64_t unk18;             // 0x18
     uint64_t unk20;             // 0x20
@@ -391,20 +391,20 @@ public:
     uint64_t unk50;             // 0x50
     uint64_t unk58;             // 0x58
     uint64_t unk60;             // 0x60
-    uint64_t unk68;             // 0x68
+    uint64_t pSinksA_pBuffer;             // 0x68
     uint64_t unk70;             // 0x70
     uint64_t unk78;             // 0x78
-    uint64_t unk80;             // 0x80
+    uint64_t pPendingRegistersA_pBuffer;             // 0x80
     uint64_t unk88;             // 0x88
     uint64_t unk90;             // 0x90
-    uint64_t unk98;             // 0x98
+    uint64_t pPendingUnregistersA_pBuffer;             // 0x98
     uint64_t unkA0;             // 0xA0
     uint64_t unkA8;             // 0xA8
     uint64_t unkB0;             // 0xB0
-    uint64_t unkB8;             // 0xB8
+    uint64_t pParentCell;             // 0xB8
     OBJ_REFR data;              // 0xC0
-    uint64_t unkF0;             // 0xF0
-    uint64_t unkF8;             // 0xF8
+    uint64_t pLoadedData;             // 0xF0
+    uint64_t pInventoryList;             // 0xF8
     ExtraDataList* spExtraList; // 0x100
 };
 

@@ -380,15 +380,15 @@ public:
 	};
 	virtual ~hkbNode();
 	virtual void v1();
-	virtual void v2();
-	virtual void v3();
-	virtual void v4();
-	virtual void v5();
-	virtual void v6();
-	virtual void v7();
-	virtual void v8();
-	virtual void v9();
-	virtual void v10();
+	virtual void getClassType();
+	virtual void deleteThisReferencedObject();
+	virtual void collectBindables();
+	virtual void copyVariablesToMembers();
+	virtual void copyVariableToEnable();
+	virtual void activate();
+	virtual void update();
+	virtual void handleEvent();
+	virtual void deactivate();
 	virtual int getMaxNumChildren(GetChildrenFlagBits flags);
 	virtual void getChildren(GetChildrenFlagBits flags, ChildrenInfo& childrenInfo);
 
@@ -452,9 +452,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

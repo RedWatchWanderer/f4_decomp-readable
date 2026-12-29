@@ -40,7 +40,7 @@ public:
     virtual void vf01();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual void vf04();
+    virtual void getType();
     virtual void calcSize();
     virtual void calcAabb();
     virtual void getMutationSignals();
@@ -150,7 +150,7 @@ public:
     virtual void vf01();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual void vf04();
+    virtual void overrideInitialFilterData();
     virtual void decode(hknpShapeTag shapeTag, int queryType, const hknpBody* body, const hknpShape* rootShape,
         const hknpShape* parentShape, hknpShapeKey shapeKey, const hknpShape* shape, hknpQueryFilterData* filterDataInOut) const;
 };
@@ -172,7 +172,7 @@ public:
     virtual void vf01();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual void vf04();
+    virtual void filterBodyPairs();
     virtual bool isCollisionEnabled(int queryType, bool targetShapeIsB, const FilterInput& shapeInputA, const FilterInput& shapeInputB) const;
 };
 

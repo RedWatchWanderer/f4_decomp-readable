@@ -890,14 +890,14 @@ class CombatGroup
 public:
     unsigned int uiGroupID;           // +0x00
     unsigned int uiGroupNum;          // +0x04
-    void* m08;                        // +0x08: TargetArray, a BSTArray<CombatTarget, BSTArrayHeapAllocator>
+    void* TargetArray_pBuffer;                        // +0x08: TargetArray, a BSTArray<CombatTarget, BSTArrayHeapAllocator>
     void* m10;                        // +0x10
     void* m18;                        // +0x18
-    void* m20;                        // +0x20: MemberArray, a BSTArray<CombatMember, BSTArrayHeapAllocator>
+    void* MemberArray_pBuffer;                        // +0x20: MemberArray, a BSTArray<CombatMember, BSTArrayHeapAllocator>
     void* m28;                        // +0x28
     void* m30;                        // +0x30
-    void* m38;                        // +0x38: spDetectionListener, a NiPointer<CombatGroupDetectionListener>
-    void* m40;                        // +0x40: ClusterArray, a BSTArray<NiPointer<CombatCluster>, BSTArrayHeapAllocator>
+    void* spDetectionListener_m_pObject;                        // +0x38: spDetectionListener, a NiPointer<CombatGroupDetectionListener>
+    void* ClusterArray_pBuffer;                        // +0x40: ClusterArray, a BSTArray<NiPointer<CombatCluster>, BSTArrayHeapAllocator>
     void* m48;                        // +0x48
     void* m50;                        // +0x50
     AITimer CombatStrengthTimer;      // +0x58
@@ -915,9 +915,9 @@ public:
     void* m00;                        // +0x00
     void* m08;                        // +0x08
     void* m10;                        // +0x10
-    void* m18;                        // +0x18
+    void* Map_pTerminator;                        // +0x18
     void* m20;                        // +0x20
-    void* m28;                        // +0x28
+    void* Map_pTable;                        // +0x28
     void* m30;                        // +0x30
     void* m38;                        // +0x38
     CombatGroup* pCombatGroup;        // +0x40

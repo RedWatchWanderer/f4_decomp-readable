@@ -293,12 +293,12 @@ class IAIWorldLocation
 {
 public:
     virtual ~IAIWorldLocation();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
     virtual bool IsInLocation(Actor* apActor) const;    // +0x28
-    virtual void Unk30();
+    virtual void GetOrientation();
     virtual const NiPoint3* GetCenter() const;          // +0x38
 };
 

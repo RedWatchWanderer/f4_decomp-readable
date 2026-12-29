@@ -3744,10 +3744,10 @@ public:
     };
 
     virtual ~BSStorage();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual BSStorageDefs::ErrorCode Write(uint64_t auiSize, const void* apData);  // +0x28
 
     template <class T>
@@ -4098,7 +4098,7 @@ struct BSTScatterTableDefaultHashPolicy {
 
 template <class E>
 struct BSTScatterTableHeapAllocator {
-    uint64_t unk00;
+    uint64_t pScrapHeap;
     E* entries;
 };
 
@@ -4159,7 +4159,7 @@ public:
 
     BSTScatterTableKernel(Entry* marker) : size(0), freeCount(0), lastFree(0), sentinel(marker) {}
 
-    uint32_t unk00;
+    uint32_t pScrapHeap;
     uint32_t size;
     uint32_t freeCount;
     uint32_t lastFree;
@@ -4262,7 +4262,7 @@ public:
     unsigned int size() const { return table.size - table.freeCount; }
     bool empty() const { return size() == 0; }
 
-    uint64_t unk00;
+    uint64_t pScrapHeap;
     BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
@@ -4315,7 +4315,7 @@ class BSTObjectArenaScrapAllocBase {
 public:
     BSTObjectArenaScrapAllocBase();
 
-    uint64_t unk00;
+    uint64_t pScrapHeap;
 };
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
@@ -4384,7 +4384,7 @@ private:
     bool GetOrCreateCallback(unsigned int auiFormID, BSTSmartPointer<Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount>& arpCallbackObj);
     void ProcessAnimationEvent(const BSTSmartPointer<Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount>& arspCallbacks, const BSFixedString& aEventName);
 
-    uint32_t unk00;
+    uint32_t pScrapHeap;
     BSSpinLock kWaitingObjectsLock;
     BSTHashMap<unsigned int, BSTSmartPointer<Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kWaitingObjects;
 public:
@@ -4477,7 +4477,7 @@ class BSTObjectArenaScrapAllocBase {
 public:
     BSTObjectArenaScrapAllocBase();
 
-    uint64_t unk00;
+    uint64_t pScrapHeap;
 };
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {

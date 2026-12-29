@@ -290,15 +290,15 @@ public:
     };
 
     virtual ~BGSProcedureBase();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09(BGSProcessContext& arContext) const;
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
+    virtual void InitExecState(BGSProcessContext& arContext) const;
 
     ParameterArray kParams;
 };
@@ -349,7 +349,7 @@ void BGSProcedurePatrol::ProcessStaticPath(BGSProcessContext& arContext) const
         ActorMover* pMover = pActor->GetCurrentActorMover();
         if (pMover)
         {
-            Unk09(arContext);
+            InitExecState(arContext);
             if (rState.pPatrolData->QHasPatrolPoints())
             {
                 NiPointer<TESObjectREFR> spstart;
@@ -426,12 +426,12 @@ public:
     }
     void operator delete(void* memory);
 
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     UnkList unk08;
-    uint32_t unk28;
-    uint64_t unk30;
+    uint32_t uiFlags;
+    uint64_t pFlagOverrides;
 };
 
 class BGSProcedurePatrol : public BGSProcedureBase

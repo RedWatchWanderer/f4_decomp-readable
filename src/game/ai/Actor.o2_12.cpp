@@ -8,6 +8,7 @@
 
 // @f4 0x140db7be0
 namespace ns_Actor_ShouldEscortPlayerToRef {
+class Actor;
 
 class NiPoint3 {
 public:
@@ -65,7 +66,7 @@ public:
 class MovementControllerNPC {
 public:
   virtual void v0();
-  virtual void v1();
+  virtual void RegisterInterface();
   virtual void v2();
   virtual IMovementPathInterface *QueryInterface(const void *apID);
   IMovementPathInterface *QueryInterfaceNoThrow(const void *apID) throw() { return QueryInterface(apID); }

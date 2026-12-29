@@ -134,10 +134,10 @@ protected:
 // src: RTTI
 class BSTreadTransfInterpolator : public NiKeyBasedInterpolator {
 public:
-    BSTreadTransfInterpolator() : field018(0), field020(0), field028(0), field030(0), field034(0.0f) {}
+    BSTreadTransfInterpolator() : Links(0), field020(0), field028(0), field030(0), field034(0.0f) {}
     static NiObject* CreateObject();
 
-    void* field018;  // src: reasoned (+0x18)
+    void* Links;  // src: reasoned (+0x18)
     void* field020;  // src: reasoned (+0x20)
     void* field028;  // src: reasoned (+0x28)
     uint32_t field030;  // src: reasoned (+0x30)

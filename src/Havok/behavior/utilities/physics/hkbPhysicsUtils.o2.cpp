@@ -17,24 +17,24 @@ class hkbPhysicsInterface {
 public:
   virtual void slot0();
   virtual void slot1();
-  virtual void slot2();
-  virtual void slot3();
-  virtual void slot4();
-  virtual void slot5();
-  virtual void slot6();
-  virtual void slot7();
-  virtual void slot8();
-  virtual void slot9();
-  virtual void slot10();
-  virtual void slot11();
+  virtual void getClassType();
+  virtual void deleteThisReferencedObject();
+  virtual void createRagdollInterface();
+  virtual void createCharacterController();
+  virtual void createRagdollController();
+  virtual void isRigidBodyInWorld();
+  virtual void isCollisionEnabled();
+  virtual void getGravity();
+  virtual void step();
+  virtual void endFrame();
   virtual void getCenterOfMassLocal(hkReferencedObject *, hkVector4f &) const;
-  virtual void slot13();
+  virtual void setRigidBodyTransformImpl();
   virtual void getRigidBodyTransform(hkReferencedObject *,
                                      hkQsTransformf &) const;
-  virtual void slot15();
-  virtual void slot16();
+  virtual void getRigidBodyFutureTransformImpl();
+  virtual void getRigidBodyLocalFrameImpl();
   virtual void setLinearVelocity(hkReferencedObject *, const hkVector4f &);
-  virtual void slot18();
+  virtual void getRigidBodyLinearVelocityImpl();
   virtual void setAngularVelocity(hkReferencedObject *, const hkVector4f &);
 };
 class hkbPhysicsUtils {

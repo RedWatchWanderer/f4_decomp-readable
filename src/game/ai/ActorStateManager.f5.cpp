@@ -319,11 +319,11 @@ public:
 class TESObjectWEAP : public TESForm
 {
 public:
-    WEAPON_TYPE QWeaponType() const { return static_cast<WEAPON_TYPE>(unknown2cf); }
+    WEAPON_TYPE QWeaponType() const { return static_cast<WEAPON_TYPE>(WeaponData_eType); }
 
 private:
     uint8_t unknown020[0x2cf - 0x20];
-    signed char unknown2cf;     // 0x2cf
+    signed char WeaponData_eType;     // 0x2cf
     uint8_t unknown2d0[0x300 - 0x2d0];
 };
 

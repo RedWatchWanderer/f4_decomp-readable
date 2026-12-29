@@ -27,9 +27,9 @@ struct hkOstream;
 struct hkOstream
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* m_writer_m_pntr; // +0x10
 };
 
 extern unsigned char hkOstream_vftable[];
@@ -51,13 +51,13 @@ static inline void HkAddReference(void* p)
 
 void* hkOstream_ctor_hkStreamWriter(hkOstream* apThis, void* sw)
 {
-    apThis->m8 = 0xffff0001;
+    apThis->m_memSizeAndRefCount = 0xffff0001;
     apThis->m0 = hkOstream_vftable;
     if (sw != 0)
     {
         HkAddReference(sw);
     }
-    apThis->m10 = sw;
+    apThis->m_writer_m_pntr = sw;
     return apThis;
 }
 }   // namespace ns_hkOstream_ctor_hkStreamWriter
@@ -76,7 +76,7 @@ class __declspec(novtable) hkReferencedObject : public hkBaseObject
 public:
     hkReferencedObject() { m_countAndSize = (long)0xFFFF0001; }
     virtual void V1();
-    virtual void V2();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject() const; // slot 3
     void removeReference() const
     {
@@ -126,9 +126,9 @@ public:
     enum OpenFlags { OPEN_DEFAULT = 3 };
     virtual ~hkFileSystem();
     virtual void V1();
-    virtual void V2();
-    virtual void V3();
-    virtual void V4();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void openReader();
     virtual hkRefNew<hkStreamWriter> openWriter(const char* name, OpenFlags flags); // slot 5
 };
 extern hkFileSystem* hkSingleton_hkFileSystem_s_instance; // hkSingleton<hkFileSystem>::s_instance

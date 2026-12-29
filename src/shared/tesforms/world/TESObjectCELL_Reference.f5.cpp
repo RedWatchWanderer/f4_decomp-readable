@@ -550,7 +550,7 @@ public:
     bool IsCreated() const;
     bool GetFormFlag13() const { return ((iFormFlags >> 13) & 1) != 0; }
     bool GetFormFlag14() const { return ((iFormFlags >> 14) & 1) != 0; }
-    uint64_t unk008;
+    uint64_t SourceFiles_pArray;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;

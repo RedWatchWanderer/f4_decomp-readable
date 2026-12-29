@@ -401,9 +401,9 @@ struct TESWaterForm
     uint8_t pad79[0xf];
     unsigned char m88; // +0x88
     uint8_t pad89[0x147];
-    Object2* m1d0; // +0x1d0
-    Object3* m1d8; // +0x1d8
-    Object4* m1e0; // +0x1e0
+    Object2* spNoiseTexture0_m_pObject; // +0x1d0
+    Object3* spNoiseTexture1_m_pObject; // +0x1d8
+    Object4* spNoiseTexture2_m_pObject; // +0x1e0
     Object5* pPlaceableAutoWater; // +0x1e8
     Object6* pPlaceableLODWater; // +0x1f0
 };
@@ -451,29 +451,29 @@ void TESWaterForm_dtor(TESWaterForm* apThis)
 {
     apThis->m0 = TESWaterForm_vftable_TESForm;
     apThis->m20 = TESWaterForm_vftable_TESFullName;
-    if (apThis->m1d0 != 0)
+    if (apThis->spNoiseTexture0_m_pObject != 0)
     {
-        Object2* value = apThis->m1d0;
-        apThis->m1d0 = 0;
+        Object2* value = apThis->spNoiseTexture0_m_pObject;
+        apThis->spNoiseTexture0_m_pObject = 0;
         long count0 = _InterlockedDecrement((long*)&value->m8);
         if (count0 == 0)
         {
             value->vf1();
         }
     }
-    if (apThis->m1d8 != 0)
+    if (apThis->spNoiseTexture1_m_pObject != 0)
     {
-        Object3* value3 = apThis->m1d8;
-        apThis->m1d8 = 0;
+        Object3* value3 = apThis->spNoiseTexture1_m_pObject;
+        apThis->spNoiseTexture1_m_pObject = 0;
         if (_InterlockedDecrement((long*)&value3->m8) == 0)
         {
             value3->vf1();
         }
     }
-    if (apThis->m1e0 != 0)
+    if (apThis->spNoiseTexture2_m_pObject != 0)
     {
-        Object4* value5 = apThis->m1e0;
-        apThis->m1e0 = 0;
+        Object4* value5 = apThis->spNoiseTexture2_m_pObject;
+        apThis->spNoiseTexture2_m_pObject = 0;
         if (_InterlockedDecrement((long*)&value5->m8) == 0)
         {
             value5->vf1();
@@ -489,7 +489,7 @@ void TESWaterForm_dtor(TESWaterForm* apThis)
     {
         pPlaceableLODWater2->vf0(1);
     }
-    Object4* value10 = apThis->m1e0;
+    Object4* value10 = apThis->spNoiseTexture2_m_pObject;
     apThis->pPlaceableLODWater = 0;
     if (value10 != 0)
     {
@@ -498,18 +498,18 @@ void TESWaterForm_dtor(TESWaterForm* apThis)
             value10->vf1();
         }
     }
-    if (apThis->m1d8 != 0)
+    if (apThis->spNoiseTexture1_m_pObject != 0)
     {
-        Object3* value12 = apThis->m1d8;
-        if (_InterlockedDecrement((long*)&apThis->m1d8->m8) == 0)
+        Object3* value12 = apThis->spNoiseTexture1_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spNoiseTexture1_m_pObject->m8) == 0)
         {
             value12->vf1();
         }
     }
-    if (apThis->m1d0 != 0)
+    if (apThis->spNoiseTexture0_m_pObject != 0)
     {
-        Object2* value14 = apThis->m1d0;
-        if (_InterlockedDecrement((long*)&apThis->m1d0->m8) == 0)
+        Object2* value14 = apThis->spNoiseTexture0_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spNoiseTexture0_m_pObject->m8) == 0)
         {
             value14->vf1();
         }

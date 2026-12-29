@@ -85,7 +85,7 @@ public:
     char arr[0x10];
     unsigned int arrSize;
     unsigned int padA;
-    unsigned __int64 f90;
+    unsigned __int64 uiVertexDesc;
     unsigned int f98, f9c, fa0, fa4;
 };
 extern "C" void BSTScatterTableBase_ForEachImpl_lambda_989cd099(void* map, void* closure);
@@ -104,7 +104,7 @@ struct SaveClosure {
 void BSPackedCombinedGeomDataExtra::SaveBinary(NiStream& arStream)
 {
     NiExtraData::SaveBinary(arStream);
-    StreamWrite(arStream, &f90, 8);
+    StreamWrite(arStream, &uiVertexDesc, 8);
     StreamWrite(arStream, &f98, 4);
     StreamWrite(arStream, &f9c, 4);
     StreamWrite(arStream, &fa0, 4);

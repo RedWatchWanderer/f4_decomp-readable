@@ -276,9 +276,9 @@ public:
 class TESForm {
 public:
     virtual ~TESForm();
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;   // 10
-    uint32_t unk14;
+    uint32_t iFormID;
     uint64_t unk18;
 };
 
@@ -484,19 +484,19 @@ public:
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
-    uint64_t unkb8;
+    uint64_t pParentCell;
     uint64_t unkc0;
     uint64_t unkc8;
     uint64_t unkd0;
     uint64_t unkd8;
-    uint64_t unke0;
+    uint64_t data_pObjectReference;
     uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList_pPtr;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
@@ -508,7 +508,7 @@ public:
     uint64_t unk160;
     uint64_t unk168;
     uint64_t unk170;
-    uint64_t unk178;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk180;
     uint64_t unk188;
     uint64_t unk190;
@@ -525,7 +525,7 @@ public:
     uint64_t unk1e8;
     uint64_t unk1f0;
     uint64_t unk1f8;
-    uint64_t unk200;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk208;
     uint64_t unk210;
     uint64_t unk218;
@@ -533,7 +533,7 @@ public:
     uint64_t unk228;
     uint64_t unk230;
     uint64_t unk238;
-    uint64_t unk240;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk248;
     uint64_t unk250;
     uint64_t unk258;

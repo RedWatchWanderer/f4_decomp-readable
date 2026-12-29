@@ -145,9 +145,9 @@ class NiBinaryStream
 public:
     virtual ~NiBinaryStream();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual unsigned __int64 Read(void* pvBuffer, unsigned int uiBytes);
 
     unsigned __int64 m_uiBytesRead;   // +0x08
@@ -722,49 +722,49 @@ class NiTimeController
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Slot03();
     virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot40();
-    virtual void Slot41();
-    virtual void Slot42();
-    virtual void Slot43();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void Start();
+    virtual void Stop();
+    virtual void Update();
+    virtual void SetTarget();
     virtual bool IsTransformController() const;  // slot 44
 
     uint8_t unk08[0x38];
@@ -1111,9 +1111,9 @@ class NiTimeController : public NiObject
 {
 public:
     // Slots 0x140-0x148 are not used here; named by their offsets.
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150(NiUpdateData& data);   // updates the controller
+    virtual void Start();
+    virtual void Stop();
+    virtual void Update(NiUpdateData& data);   // updates the controller
 
     unsigned char unknown010[0x30];
     NiTimeController* next;
@@ -1156,7 +1156,7 @@ void NiAVObject::NiAVObject_UpdateRigidDownwardPass(NiUpdateData& data, uint32_t
     if (data.flags & 1)
     {
         for (NiTimeController* controller = controllers; controller; controller = controller->next)
-            controller->unknown150(data);
+            controller->Update(data);
     }
     if (controllersFlag)
         data.flags |= 1;
@@ -1586,9 +1586,9 @@ struct BGSDecalNode {
     virtual void vm52();
     virtual void vm53(DecalParam* param);  // 0x1A8: receives the parameter block
     unsigned __int64 unk08;                // 0x08
-    unsigned __int64 unk10;                // 0x10
-    unsigned __int64 unk18;                // 0x18
-    unsigned __int64 unk20;                // 0x20
+    unsigned __int64 m_kName_pData;                // 0x10
+    unsigned __int64 m_spControllers_m_pObject;                // 0x18
+    unsigned __int64 pExtra;                // 0x20
     DecalManager*    manager;              // 0x28: object driven by the second call
 };
 

@@ -2213,8 +2213,8 @@ struct BGSBodyPart
     uint32_t unk84, unk88, unk8c, unk90, unk94, unk98, unk9c;
     uint64_t unka0, unka8, unkb0, unkb8, unkc0, unkc8, unkd0, unkd8;
     uint64_t unke0, unke8, unkf0, unkf8, unk100, unk108;
-    uint32_t unk110;
-    uint8_t unk114;
+    uint32_t Data_fExplosionSpecialDebrisScale;
+    uint8_t Data_cFlags;
     uint8_t flags115;
 };
 

@@ -436,8 +436,8 @@ struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
 	BSFixedString m_name;         // 08
-	void* unk10;                  // 10
-	void* unk18;                  // 18
+	void* pParent;                  // 10
+	void* pChildArray;                  // 18
 	void* unk20;                  // 20
 
 	CombatBehaviorTreeNode() { CombatBehaviorTreeNode_ctor(this); }

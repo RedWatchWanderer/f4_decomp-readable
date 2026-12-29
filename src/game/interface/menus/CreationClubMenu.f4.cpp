@@ -175,12 +175,12 @@ struct VirtualKeyboardInfo {
 
 class BSVirtualKeyboardDevice {
 public:
-  virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
+  virtual void Initialize();
+  virtual void Poll();
+  virtual void Shutdown();
+  virtual void IsConnected();
   virtual void v4();
-  virtual void v5();
+  virtual void ClearInputState();
   virtual void Start(const VirtualKeyboardInfo* apInfo);
 };
 
@@ -4216,14 +4216,14 @@ namespace ns_CreationClub_OpenStoreDialog {
 class ISteamFriends
 {
 public:
-    virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();
-    virtual void vf04(); virtual void vf05(); virtual void vf06(); virtual void vf07();
-    virtual void vf08(); virtual void vf09(); virtual void vf10(); virtual void vf11();
-    virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15();
-    virtual void vf16(); virtual void vf17(); virtual void vf18(); virtual void vf19();
-    virtual void vf20(); virtual void vf21(); virtual void vf22(); virtual void vf23();
-    virtual void vf24(); virtual void vf25(); virtual void vf26(); virtual void vf27();
-    virtual void vf28(); virtual void vf29(); virtual void vf30();
+    virtual void GetPersonaName(); virtual void SetPersonaName(); virtual void GetPersonaState(); virtual void GetFriendCount();
+    virtual void GetFriendByIndex(); virtual void GetFriendRelationship(); virtual void GetFriendPersonaState(); virtual void GetFriendPersonaName();
+    virtual void GetFriendGamePlayed(); virtual void GetFriendPersonaNameHistory(); virtual void GetFriendSteamLevel(); virtual void GetPlayerNickname();
+    virtual void GetFriendsGroupCount(); virtual void GetFriendsGroupIDByIndex(); virtual void GetFriendsGroupName(); virtual void GetFriendsGroupMembersCount();
+    virtual void GetFriendsGroupMembersList(); virtual void HasFriend(); virtual void GetClanCount(); virtual void GetClanByIndex();
+    virtual void GetClanName(); virtual void GetClanTag(); virtual void GetClanActivityCounts(); virtual void DownloadClanActivityCounts();
+    virtual void GetFriendCountFromSource(); virtual void GetFriendFromSourceByIndex(); virtual void IsUserInSource(); virtual void SetInGameVoiceSpeaking();
+    virtual void ActivateGameOverlay(); virtual void ActivateGameOverlayToUser(); virtual void ActivateGameOverlayToWebPage();
     virtual void ActivateGameOverlayToStore(unsigned int nAppID, int eFlag); // slot 31
 };
 extern "C" __declspec(dllimport) ISteamFriends* SteamFriends();

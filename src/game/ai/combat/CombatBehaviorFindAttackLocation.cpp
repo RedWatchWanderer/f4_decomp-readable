@@ -269,10 +269,10 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 class CombatPath {
 public:
     virtual void Unknown0();
-    virtual void Unknown1();
-    virtual void Unknown2();
-    virtual void Unknown3();
-    virtual void Unknown4();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Update();
 
     // Whether the path has failed (state 6).
@@ -281,7 +281,7 @@ public:
     bool IsActive() const { return state >= 1 && state <= 4; }
 
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t hActor_iBits;
     uint32_t state;
 };
 
@@ -1391,7 +1391,7 @@ struct ValueTable
 struct ProcessLists
 {
     uint8_t unk00[0x58];
-    ValueTable* unk58;
+    ValueTable* LowActorHandleArray_pBuffer;
 };
 
 struct ProcessManager
@@ -1418,7 +1418,7 @@ typedef float (*ValueGetter)();
 
 CallResult CombatBehaviorSetBlackboardData_ctor(const uint32_t& key, const ValueGetter& getter)
 {
-    ValueTable* table = CombatBehaviorController_pCurrentThread->unk158->unk68->unk58;
+    ValueTable* table = CombatBehaviorController_pCurrentThread->unk158->unk68->LowActorHandleArray_pBuffer;
     table->CombatBlackboard_Set_AITimeStamp(key, getter());
     return CallResult();
 }
@@ -14307,8 +14307,8 @@ struct PathingStreamSaveGame {
     virtual void slot08() = 0;
     virtual void slot09() = 0;
     virtual void slot10() = 0;
-    virtual void slot11() = 0;
-    virtual void slot12() = 0;
+    virtual void DoWriteNumericID() = 0;
+    virtual void DoWritePathingRequest() = 0;
     virtual void Write(void* out) = 0;
 
     void* request;
@@ -14324,19 +14324,19 @@ struct StreamStorage {
 struct CombatPath {
     int unk000;
     int unk004;
-    int unk008;
+    int m_uiRefCount;
     int unk00C;
-    int unk010;
-    int unk014;
-    int unk018;
-    int unk01C;
-    int unk020;
-    int unk024;
-    int unk028;
-    int unk02C;
+    int hActor_iBits;
+    int eState;
+    int eLastState;
+    int eSpeed;
+    int RetryTimer_fStartTime;
+    int RetryTimer_fTargetTime;
+    int WaitTimer_fStartTime;
+    int WaitTimer_fTargetTime;
     int unk030;
     int unk034;
-    int unk038;
+    int Flags_Flags;
     int unk03C;
     int unk040;
     int unk044;
@@ -14709,7 +14709,7 @@ struct BSFastNavmeshTriLocation {
 };
 
 struct BSFastNavmeshEdgeHandle {
-    uint64_t unk00;
+    uint64_t pNavMesh;
 };
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
@@ -14960,7 +14960,7 @@ struct BSFastNavmeshTriLocation {
 };
 
 struct BSFastNavmeshEdgeHandle {
-    uint64_t unk00;
+    uint64_t pNavMesh;
 };
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {

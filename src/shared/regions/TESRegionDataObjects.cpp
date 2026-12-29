@@ -61,14 +61,14 @@ public:
     virtual ~TESRegionDataObjects();
 
     RegionObjectList* objects;   // 10
-    bool unk18;                  // 18
+    bool bGeneratedObjects;                  // 18
 };
 
 TESRegionDataObjects::TESRegionDataObjects()
 {
     void* block = RegionObjectList::operator new(sizeof(RegionObjectList));
     objects = block ? TESRegionObjectList_ctor((RegionObjectList*)block, true) : 0;
-    unk18 = false;
+    bGeneratedObjects = false;
 }
 }   // namespace ns_TESRegionDataObjects_ctor
 
@@ -81,16 +81,16 @@ extern "C" void* TESRegionDataObjects_vftable;
 struct TESRegionDataObjects {
     void* vtable;
     uint64_t unk08;
-    void* unk10;
-    uint8_t unk18;
+    void* pObjects;
+    uint8_t bGeneratedObjects;
 };
 
 extern "C" TESRegionDataObjects* TESRegionDataObjects_ctor(TESRegionDataObjects* self, TESRegionDataObjects* src)
 {
     TESRegionData_ctor_2(self);
     self->vtable = &TESRegionDataObjects_vftable;
-    self->unk10 = TESRegionObjectList_Copy(src->unk10, 0);
-    self->unk18 = src->unk18;
+    self->pObjects = TESRegionObjectList_Copy(src->pObjects, 0);
+    self->bGeneratedObjects = src->bGeneratedObjects;
     return self;
 }
 }   // namespace ns_TESRegionDataObjects_ctor_2

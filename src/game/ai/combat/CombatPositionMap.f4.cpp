@@ -1297,7 +1297,7 @@ public:
     // src: PC_PDB_2019 (base sub-objects: MagicTarget at 110, ActorState at 128, six event sinks from 138,
     // IPostAnimationChannelUpdateFunctor at 168 and four event sources of 0x58 bytes each from 170)
     void* magicTarget;                      // 110  MagicTarget (its virtual table pointer)
-    uint64_t unk118;                        // 118
+    uint64_t pPostUpdateDispelList;                        // 118
     uint64_t unk120;                        // 120
     void* actorState;                       // 128  ActorState (its virtual table pointer)
     uint64_t unk130;                        // 130
@@ -1316,7 +1316,7 @@ public:
     uint64_t unk190;                        // 190
     uint64_t unk198;                        // 198
     uint64_t unk1a0;                        // 1a0
-    uint64_t unk1a8;                        // 1a8
+    uint64_t pPendingUnregistersA_pBuffer;                        // 1a8
     uint64_t unk1b0;                        // 1b0
     uint64_t unk1b8;                        // 1b8
     uint64_t unk1c0;                        // 1c0
@@ -1334,7 +1334,7 @@ public:
     uint64_t unk218;                        // 218
     // BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent>, 220 to 278
     uint64_t unk220;                        // 220
-    uint64_t unk228;                        // 228
+    uint64_t pSinksA_pBuffer;                        // 228
     uint64_t unk230;                        // 230
     uint64_t unk238;                        // 238
     uint64_t unk240;                        // 240
@@ -1349,7 +1349,7 @@ public:
     uint64_t unk280;                        // 280
     uint64_t unk288;                        // 288
     uint64_t unk290;                        // 290
-    uint64_t unk298;                        // 298
+    uint64_t pPendingRegistersA_pBuffer;                        // 298
     uint64_t unk2a0;                        // 2a0
     uint64_t unk2a8;                        // 2a8
     uint64_t unk2b0;                        // 2b0
@@ -1359,17 +1359,17 @@ public:
     // src: PC_PDB_2019 (the members)
     uint32_t m_uFlags;                      // 2d0  NiTFlags<unsigned int,Actor>
 
-    uint32_t unk2d4;                        // 2d4
+    uint32_t fUpdateTargetTimer;                        // 2d4
     uint64_t unk2d8;                        // 2d8
     uint64_t unk2e0;                        // 2e0
     uint64_t unk2e8;                        // 2e8
-    uint64_t unk2f0;                        // 2f0
-    uint64_t unk2f8;                        // 2f8
-    uint64_t unk300;                        // 300
-    uint64_t unk308;                        // 308
-    uint64_t unk310;                        // 310
-    uint64_t unk318;                        // 318
-    uint64_t unk320;                        // 320
+    uint64_t pEditorLocForm;                        // 2f0
+    uint64_t pEditorLocation;                        // 2f8
+    uint64_t pCurrentProcess;                        // 300
+    uint64_t pActorMover;                        // 308
+    uint64_t pSpeakingAnimArchType;                        // 310
+    uint64_t spMovementController_pPtr;                        // 318
+    uint64_t pInitialPackage;                        // 320
     // src: reasoned name (the object that sends this actor's combat events; trackers watching the actor
     // register with it)
     CombatEventSource* pCombatEventSource;  // 328

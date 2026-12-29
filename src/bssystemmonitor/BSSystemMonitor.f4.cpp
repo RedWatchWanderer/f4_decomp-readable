@@ -502,7 +502,7 @@ public:
 
     CRITICAL_SECTION criticalSection;
     HANDLE threadHandle;
-    uint64_t unknown38;
+    uint64_t m_ParentHandle;
     uint64_t unknown40;
     volatile bool bInitialized;
 };

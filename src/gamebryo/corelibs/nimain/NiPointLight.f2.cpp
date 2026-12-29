@@ -11,10 +11,10 @@ public:
     virtual ~NiPointLight();
 
     void* unk008;
-    void* unk010;
-    void* unk018;
-    void* unk020;
-    void* unk028;
+    void* m_kName_pData;
+    void* m_spControllers_m_pObject;
+    void* pExtra;
+    void* m_pkParent;
     void* unk030;
     void* unk038;
     void* unk040;
@@ -41,9 +41,9 @@ public:
     void* unk0E8;
     void* unk0F0;
     void* unk0F8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
+    void* m_spCollisionObject_m_pObject;
+    void* m_uFlags_Flags;
+    void* uiUserData;
     void* unk118;
     void* unk120;
     void* unk128;
@@ -53,7 +53,7 @@ public:
     void* unk148;
     void* unk150;
     void* unk158;
-    void* unk160;
+    void* m_pvRendererData;
     void* unk168;
     float constantAttenuation;   // 170
     float linearAttenuation;     // 174

@@ -1559,7 +1559,7 @@ struct IAnimationStreamRead_AnimationStreamLoadGame_dtor {
 
 class IAnimationStreamRead : public IAnimationStreamRead_AnimationStreamLoadGame_dtor {
 public:
-    virtual void Unk01();
+    virtual void DoGetVersion();
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();

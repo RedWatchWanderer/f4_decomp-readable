@@ -1578,7 +1578,7 @@ public:
     virtual ~MovementAgentPathFollowerStandard();
 
     void* unk008;
-    void* unk010;
+    void* pMovementState;
     void* unk018;
     void* unk020;
     void* unk028;
@@ -1587,7 +1587,7 @@ public:
     void* unk040;
     void* unk048;
     void* unk050;
-    void* unk058;
+    void* PlayIdleState_spIdleData_pPtr;
     void* unk060;
     void* unk068;
     void* unk070;
@@ -1598,8 +1598,8 @@ public:
     void* unk098;
     void* unk0A0;
     void* unk0A8;
-    void* unk0B0;
-    void* unk0B8;
+    void* FollowPathToParameterState_pEndReachedFunctor;
+    void* FollowPathToParameterState_spAnimationAtEndParameter_pPtr;
     void* unk0C0;
     void* unk0C8;
     void* unk0D0;
@@ -1607,17 +1607,17 @@ public:
     void* unk0E0;
     void* unk0E8;
     void* unk0F0;
-    void* unk0F8;
+    void* KeepLastDirectionState_pCheckEndReachedFunctor;
     void* unk100;
-    void* unk108;
-    void* unk110;
+    void* ShortcutState_hCastResult_ullData;
+    void* ShortcutState_spCastShape_m_pntr;
     void* unk118;
     void* unk120;
     void* unk128;
     void* unk130;
     void* unk138;
     void* unk140;
-    void* unk148;
+    void* StoppedMovingFunctor;
     void* unk150;
     void* unk158;
     void* unk160;
@@ -1625,7 +1625,7 @@ public:
     void* unk170;
     BSReadWriteLock lock;   // 178
     uint32_t state;         // 180
-    uint32_t unk184;
+    uint32_t LastPointOnPath_y;
     void* request;          // 188
     FollowedPath* path;     // 190
 };
@@ -2154,10 +2154,10 @@ class IMovementQueryPathFollowing
 {
 public:
     virtual ~IMovementQueryPathFollowing();
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10();
-    virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18();
+    virtual void QLastGoalReached(); virtual void QLastPathInterrupted(); virtual void QCurrentPathParameter(); virtual void IsPathing(); virtual void IsMoving();
+    virtual void GetCurrentRequest(); virtual void GetCurrentPath(); virtual void GetCurrentGoalAndRadius(); virtual void GetDistanceToCurrentGoal(); virtual void HasCurrentGoalAngle();
+    virtual void CalculateAnticipatedLocation(); virtual void CalculateAnticipatedLocationAndDirection(); virtual void CalculateMaximumSpeedToFollowPath(); virtual void v14(); virtual void v15();
+    virtual void FindClosestPointOnPath(); virtual void GetDistanceToParameter(); virtual void GetDistanceToStoppingPoint();
     virtual bool GetStoppingPoint(NiPoint3A& arRetStoppingPoint, float& arfRetDistance) const = 0;
 };
 
@@ -2258,7 +2258,7 @@ class BSPathingNode
 {
 public:
     BSPathingLocation Location;
-    uint64_t unk30;
+    uint64_t spActionAtNode_pPtr;
     uint64_t unk38;
     uint64_t unk40;
 
@@ -2309,7 +2309,7 @@ public:
 
     virtual bool GetNextAction(BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount>& aspOutAction, float& arfOutParameter, BSPathingLocation& arOutLocation) const;
 
-    uint64_t unk30[47];
+    uint64_t spActionAtNode_pPtr[47];
     PATH_FOLLOWER_STATE eState;
     uint32_t unk1AC;
     void* spRequest;
@@ -2352,8 +2352,8 @@ namespace ns_MovementAgentPathFollowerStandard_GetCurrentPathDirection {
 // The agent that owns the path follower; slot 3 writes its current position.
 struct MovementAgent {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
+    virtual void GetAgentType();
+    virtual void GetAgentSaveType();
     virtual void GetPosition(__m128* position);
 };
 
@@ -2478,7 +2478,7 @@ class IMovementControllerRegisterInterface
 {
 public:
     virtual ~IMovementControllerRegisterInterface();
-    virtual void v08();
+    virtual void RegisterInterface();
     virtual void v10();
     virtual FaceTargetHolder* GetData(const void* key);
 };
@@ -2499,9 +2499,9 @@ class IMovementQueryPathFollowing
 public:
     enum PATH_FOLLOWER_TURN_IN_PLACE_RESULT { kNone, kOne, kTwo, kThree, kFour };
     virtual ~IMovementQueryPathFollowing();
-    virtual void v08() const;
-    virtual void v10() const;
-    virtual void v18() const;
+    virtual void QLastGoalReached() const;
+    virtual void QLastPathInterrupted() const;
+    virtual void QCurrentPathParameter() const;
     virtual bool IsFollowing() const = 0;
     virtual PATH_FOLLOWER_TURN_IN_PLACE_RESULT IsPathFollowerTurningInPlace() const = 0;
 };
@@ -2666,8 +2666,8 @@ struct PathIdleData
     unsigned char gap00[0xa0];
     void* fieldA0;
     unsigned char gapA8[0xc8];
-    void* field170;
-    unsigned int field178;
+    void* IdleData_DynamicAnimationFilename_pData;
+    unsigned int IdleData_IdleFormID;
 };
 
 struct IdleResult;
@@ -2731,7 +2731,7 @@ void MovementAgentPathFollowerStandard_FinishLoadGame(Follower* owner)
     if (owner->state == 1)
         flags = 0;
 
-    bool accepted = vtbl->invoke(result, stored.ptr->field178, &stored.ptr->field170, &flags, &stored.ptr->fieldA0);
+    bool accepted = vtbl->invoke(result, stored.ptr->IdleData_IdleFormID, &stored.ptr->IdleData_DynamicAnimationFilename_pData, &flags, &stored.ptr->fieldA0);
     if (!accepted)
     {
         PathIdleData* previous = stored.ptr;
@@ -2778,7 +2778,7 @@ struct MovementHandlerUpdateDataSmallDelta;
 
 struct MovementHandlerOutputDataSmallDelta
 {
-    unsigned int unk00;                             // +0x00
+    unsigned int MovementRotation_x;                             // +0x00
 };
 
 struct MovementHandlerAgentUpdateDataSmallDelta
@@ -2803,7 +2803,7 @@ struct MovementHandlerUpdateDataSmallDelta
     unsigned int unk2C;
     unsigned int unk30;
     unsigned int unk34;
-    unsigned int unk38;
+    unsigned int MovingSphereObstacles_Size;
     unsigned int unk3C;
     unsigned int unk40;
     unsigned int unk44;
@@ -2819,31 +2819,31 @@ struct MovementHandlerUpdateDataSmallDelta
     unsigned int unk6C;
     unsigned int unk70;
     unsigned int unk74;
-    unsigned int unk78;
+    unsigned int PolygonObstacles_Size;
     unsigned int unk7C;
-    unsigned int unk80;
-    unsigned int unk84;
-    unsigned int unk88;
+    unsigned int Translation_EulerAngles_x;
+    unsigned int Translation_EulerAngles_y;
+    unsigned int Translation_EulerAngles_z;
     unsigned int unk8C;
     float fUnk90;                       // +0x90
     unsigned int unk94;
     unsigned int unk98;
     unsigned int unk9C;
-    unsigned int unkA0;
-    unsigned int unkA4;
-    unsigned int unkA8;
+    unsigned int Angle_x;
+    unsigned int Angle_y;
+    unsigned int Angle_z;
     bool bUnkAC;                        // +0xac
     unsigned char unkAD[3];             // +0xad
     float fUnkB0;                       // +0xb0
-    unsigned int unkB4;
+    unsigned int fPredictedGoalSpeedAtGoal;
     unsigned int unkB8;
-    unsigned int unkBC;
-    unsigned int unkC0;
-    unsigned int unkC4;
-    unsigned int unkC8;
+    unsigned int fDistanceUntilAction;
+    unsigned int fRequestedSpeedAtAction;
+    unsigned int fTimeDelta;
+    unsigned int fMaxAcceleration;
     float fUnkCC;                       // +0xcc
-    unsigned int unkD0;
-    unsigned int unkD4;
+    unsigned int MaxRotationSpeed_x;
+    unsigned int MaxRotationSpeed_y;
     float fUnkD8;                       // +0xd8
     float fUnkDC;                       // +0xdc
 };
@@ -3807,19 +3807,19 @@ struct UnknownData
 struct MovementAgentPathFollowerStandard
 {
     uint8_t unknown000[0x1a8];
-    uint32_t unknown1a8;
+    uint32_t eState;
     uint8_t unknown1ac[0x0c];
-    UnknownData* unknown1b8;
+    UnknownData* spPath_pPtr;
 };
 
 bool MovementAgentPathFollowerStandard_IsUsingDetailedPath(const MovementAgentPathFollowerStandard* agent)
 {
-    uint32_t state = agent->unknown1a8;
+    uint32_t state = agent->eState;
     if (state == 1 || state == 2 || state == 3 || state == 4 ||
         state == 6 || state == 7 || state == 8 || state == 13 ||
         state == 15 || state == 16 || state == 17)
     {
-        if (agent->unknown1b8 != NULL && agent->unknown1b8->unknown0a0 != 0)
+        if (agent->spPath_pPtr != NULL && agent->spPath_pPtr->unknown0a0 != 0)
             return true;
     }
     return false;
@@ -3874,9 +3874,9 @@ public:
 
     uint64_t unk0;
     uint64_t unk8;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t Location_pNavMesh;
+    uint64_t Location_pNavMeshes;
+    uint64_t Location_spCell_pPtr;
     uint64_t unk28;
     BSPathingDoorData* pDoorData;  // +0x30
     NiPoint3 Direction;            // +0x38
@@ -3910,14 +3910,14 @@ public:
     uint64_t unk78;
     uint32_t uiSegmentCount;    // +0x80
     uint32_t unk84;
-    uint32_t unk88;
+    uint32_t iFirstLoadedVirtualNodeIndex;
     uint32_t uiCurrentSegment;  // +0x8c
     BSPathingNode* pNodes;      // +0x90
     uint32_t uiNodeCapacity;    // +0x98
     uint32_t unk9c;
     uint32_t uiNodeCount;       // +0xa0
     uint32_t unka4;
-    uint32_t unka8;
+    uint32_t fGoalRadius;
     bool bComplete;             // +0xac
 };
 
@@ -3932,25 +3932,25 @@ public:
     uint64_t unk8;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t Start_Location_pNavMesh;
+    uint64_t Start_Location_pNavMeshes;
+    uint64_t Start_Location_spCell_pPtr;
     uint64_t unk38;
     uint64_t unk40;
     BSPathingGoal Goal;      // +0x48
     uint8_t unk49;
     uint8_t unk4a;
     uint8_t unk4b;
-    uint32_t unk4c;
+    uint32_t Goal_TargetPoint_y;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
+    uint64_t Goal_Location_pNavMesh;
+    uint64_t Goal_Location_pNavMeshes;
+    uint64_t Goal_Location_spCell_pPtr;
     uint8_t unk80;
     uint8_t unk81;
-    uint8_t unk82;
+    uint8_t Goal_Location_uiFlags;
     uint8_t ucGoalFlags;     // +0x83
 };
 
@@ -3972,7 +3972,7 @@ public:
 
     uint64_t unk0;
     uint64_t unk8;
-    uint64_t unk10;
+    uint64_t pMovementState;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -3981,7 +3981,7 @@ public:
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t PlayIdleState_spIdleData_pPtr;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
@@ -3992,8 +3992,8 @@ public:
     uint64_t unk98;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
+    uint64_t FollowPathToParameterState_pEndReachedFunctor;
+    uint64_t FollowPathToParameterState_spAnimationAtEndParameter_pPtr;
     uint64_t unkc0;
     uint64_t unkc8;
     uint64_t unkd0;
@@ -4001,17 +4001,17 @@ public:
     uint64_t unke0;
     uint64_t unke8;
     uint64_t unkf0;
-    uint64_t unkf8;
+    uint64_t KeepLastDirectionState_pCheckEndReachedFunctor;
     uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t ShortcutState_hCastResult_ullData;
+    uint64_t ShortcutState_spCastShape_m_pntr;
     uint64_t unk118;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;
     uint64_t unk140;
-    uint64_t unk148;
+    uint64_t StoppedMovingFunctor;
     uint64_t unk150;
     uint64_t unk158;
     uint64_t unk160;
@@ -4021,7 +4021,7 @@ public:
     uint64_t unk180;
     uint64_t unk188;
     uint64_t unk190;
-    uint64_t unk198;
+    uint64_t pRegisterInterface;
     uint64_t unk1a0;
     PATH_FOLLOWER_STATE eState;   // +0x1a8
     BSPathingRequest* spRequest;  // +0x1b0

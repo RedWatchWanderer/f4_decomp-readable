@@ -266,9 +266,9 @@ public:
 
     uint32_t GetFormType() const { return formType; }
 
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
-    uint16_t unk18;
+    uint16_t sInGameFormFlags;
     uint8_t formType;
 };
 

@@ -857,12 +857,12 @@ struct ParamList {
 // The base of every AI procedure.  src: RTTI
 class BGSProcedureBase {
 public:
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     ParamList  params;  // 08
-    uint32_t             unk28;   // 28
-    uint64_t             unk30;   // 30
+    uint32_t             uiFlags;   // 28
+    uint64_t             pFlagOverrides;   // 30
 };
 
 // A procedure with a fixed table of parameter types.  src: RTTI
@@ -986,13 +986,13 @@ struct BGSProcedureBaseUnknown28
 class BGSProcedureBase
 {
 public:
-    BGSProcedureBase() : unknown20(false)
+    BGSProcedureBase() : Parameters_bPointerMode(false)
     {
     }
     virtual ~BGSProcedureBase();
 
     BGSProcedureBaseArray unknown08;
-    bool unknown20;
+    bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
 

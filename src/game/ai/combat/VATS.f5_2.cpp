@@ -2319,13 +2319,13 @@ public:
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
@@ -2404,9 +2404,9 @@ public:
     BSPointerHandle<Actor> GetActorHandle() const { return hActor; }
 
     BSPointerHandle<Actor> hActor;              // 00
-    uint32_t unk04;                             // 04
+    uint32_t fWeightedDPS;                             // 04
     uint64_t unk08;                             // 08
-    uint64_t unk10;                             // 10
+    uint64_t spCluster_m_pObject;                             // 10
 };
 
 // src: PC_PDB_2019 (CombatGroup; the members before and after MemberArray are not used here)

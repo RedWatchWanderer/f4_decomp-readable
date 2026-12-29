@@ -626,7 +626,7 @@ public:
     uint64_t unk00[8];
     CombatGroup* pCombatGroup;
     uint64_t unk48[4];
-    uint32_t unk68;
+    uint32_t hAttacker_iBits;
     ActorHandle hTarget;
     uint64_t unk70[34];
     Actor* pCachedTarget;
@@ -1759,8 +1759,8 @@ public:
     virtual bool Unknown50();
     virtual bool Unknown58();
     virtual bool Unknown60();
-    virtual bool Unknown68();
-    virtual bool Unknown70(void* apSolution);
+    virtual bool DoReadPathingRequest();
+    virtual bool DoReadPathingSolution(void* apSolution);
 };
 
 // A pathing stream over a save game.  src: PC_PDB_2019 PathingStreamLoadGame
@@ -1795,7 +1795,7 @@ namespace BSPathingStream {
     struct Trait<BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> > {
         static bool Read(BSPathingStreamRead& arStream, BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& arValue)
         {
-            return arStream.Unknown70(&arValue);
+            return arStream.DoReadPathingSolution(&arValue);
         }
     };
 }
@@ -2207,17 +2207,17 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
-    CombatPathDestinationActor() : unk78(0) {}
+    CombatPathDestinationActor() : fHeight(0) {}
     virtual ~CombatPathDestinationActor();
-    int unk78;
+    int fHeight;
 };
 
 class TrackedSet {
@@ -2233,9 +2233,9 @@ public:
 };
 class CombatPathDestinationFollowActor : public CombatPathDestinationActor {
 public:
-    CombatPathDestinationFollowActor() : unk80(0) {}
+    CombatPathDestinationFollowActor() : fAimHeading(0) {}
     virtual ~CombatPathDestinationFollowActor();
-    int unk80;
+    int fAimHeading;
 };
 
 template <class Base, class Request, class Destination>
@@ -2295,17 +2295,17 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
-    CombatPathDestinationActor() : unk78(0) {}
+    CombatPathDestinationActor() : fHeight(0) {}
     virtual ~CombatPathDestinationActor();
-    int unk78;
+    int fHeight;
 };
 
 template <class Base, class Request, class Destination>
@@ -2365,9 +2365,9 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
@@ -2423,17 +2423,17 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
-    CombatPathDestinationActor() : unk78(0) {}
+    CombatPathDestinationActor() : fHeight(0) {}
     virtual ~CombatPathDestinationActor();
-    int unk78;
+    int fHeight;
 };
 
 class TrackedSet {
@@ -2449,9 +2449,9 @@ public:
 };
 class CombatPathDestinationFollowActor : public CombatPathDestinationActor {
 public:
-    CombatPathDestinationFollowActor() : unk80(0) {}
+    CombatPathDestinationFollowActor() : fAimHeading(0) {}
     virtual ~CombatPathDestinationFollowActor();
-    int unk80;
+    int fAimHeading;
 };
 
 template <class Base, class Request, class Destination>
@@ -2505,17 +2505,17 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
-    CombatPathDestinationActor() : unk78(0) {}
+    CombatPathDestinationActor() : fHeight(0) {}
     virtual ~CombatPathDestinationActor();
-    int unk78;
+    int fHeight;
 };
 
 template <class Base, class Request, class Destination>
@@ -2569,9 +2569,9 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
@@ -2625,17 +2625,17 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
-    CombatPathDestinationActor() : unk78(0) {}
+    CombatPathDestinationActor() : fHeight(0) {}
     virtual ~CombatPathDestinationActor();
-    int unk78;
+    int fHeight;
 };
 
 class TrackedSet {
@@ -2651,9 +2651,9 @@ public:
 };
 class CombatPathDestinationFollowActor : public CombatPathDestinationActor {
 public:
-    CombatPathDestinationFollowActor() : unk80(0) {}
+    CombatPathDestinationFollowActor() : fAimHeading(0) {}
     virtual ~CombatPathDestinationFollowActor();
-    int unk80;
+    int fAimHeading;
 };
 
 template <class Base, class Request, class Destination>
@@ -2705,17 +2705,17 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
-    CombatPathDestinationActor() : unk78(0) {}
+    CombatPathDestinationActor() : fHeight(0) {}
     virtual ~CombatPathDestinationActor();
-    int unk78;
+    int fHeight;
 };
 
 template <class Base, class Request, class Destination>
@@ -2767,9 +2767,9 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
@@ -2823,17 +2823,17 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
-    CombatPathDestinationActor() : unk78(0) {}
+    CombatPathDestinationActor() : fHeight(0) {}
     virtual ~CombatPathDestinationActor();
-    int unk78;
+    int fHeight;
 };
 
 class TrackedSet {
@@ -2849,9 +2849,9 @@ public:
 };
 class CombatPathDestinationFollowActor : public CombatPathDestinationActor {
 public:
-    CombatPathDestinationFollowActor() : unk80(0) {}
+    CombatPathDestinationFollowActor() : fAimHeading(0) {}
     virtual ~CombatPathDestinationFollowActor();
-    int unk80;
+    int fAimHeading;
 };
 
 template <class Base, class Request, class Destination>
@@ -2901,17 +2901,17 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
-    CombatPathDestinationActor() : unk78(0) {}
+    CombatPathDestinationActor() : fHeight(0) {}
     virtual ~CombatPathDestinationActor();
-    int unk78;
+    int fHeight;
 };
 
 template <class Base, class Request, class Destination>
@@ -3006,9 +3006,9 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
@@ -9367,47 +9367,47 @@ class CombatPathingRequestAdapter : public BSPathingRequest
 public:
     uint64_t unk10;           // 10
     uint64_t unk18;           // 18
-    uint64_t unk20;           // 20
-    uint64_t unk28;           // 28
-    uint64_t unk30;           // 30
+    uint64_t Start_Location_pNavMesh;           // 20
+    uint64_t Start_Location_pNavMeshes;           // 28
+    uint64_t Start_Location_spCell_pPtr;           // 30
     uint64_t unk38;           // 38
     uint64_t unk40;           // 40
     uint64_t unk48;           // 48
     uint64_t unk50;           // 50
     uint64_t unk58;           // 58
     uint64_t unk60;           // 60
-    uint64_t unk68;           // 68
-    uint64_t unk70;           // 70
-    uint64_t unk78;           // 78
+    uint64_t Goal_Location_pNavMesh;           // 68
+    uint64_t Goal_Location_pNavMeshes;           // 70
+    uint64_t Goal_Location_spCell_pPtr;           // 78
     uint64_t unk80;           // 80
     uint64_t unk88;           // 88
     uint64_t unk90;           // 90
-    uint64_t unk98;           // 98
+    uint64_t Restrictions_spAvoidNodeArray_m_pObject;           // 98
     uint64_t unka0;           // a0
     uint64_t unka8;           // a8
     uint64_t unkb0;           // b0
     uint64_t unkb8;           // b8
     uint64_t unkc0;           // c0
     uint64_t unkc8;           // c8
-    uint64_t unkd0;           // d0
+    uint64_t ActorAttributes_spLockData_pPtr;           // d0
     uint64_t unkd8;           // d8
     uint64_t unke0;           // e0
     uint64_t unke8;           // e8
     uint64_t unkf0;           // f0
     uint64_t unkf8;           // f8
-    uint64_t unk100;          // 100
+    uint64_t spDefaultParameters_pPtr;          // 100
     uint64_t unk108;          // 108
     uint64_t unk110;          // 110
     uint64_t unk118;          // 118
-    uint64_t unk120;          // 120
+    uint64_t OptionalStartArray_pBuffer;          // 120
     uint64_t unk128;          // 128
     uint64_t unk130;          // 130
     uint64_t unk138;          // 138
     uint64_t unk140;          // 140
     uint64_t unk148;          // 148
     uint64_t unk150;          // 150
-    uint64_t unk158;          // 158
-    uint64_t unk160;          // 160
+    uint64_t spSearchArea_m_pObject;          // 158
+    uint64_t spUpdatingPath_pPtr;          // 160
     BSTSmartPointer<PathingRequestFly> spRequest;   // 168
 };
 
@@ -9612,47 +9612,47 @@ class CombatPathingRequestAdapter : public BSPathingRequest
 public:
     uint64_t unk10;           // 10
     uint64_t unk18;           // 18
-    uint64_t unk20;           // 20
-    uint64_t unk28;           // 28
-    uint64_t unk30;           // 30
+    uint64_t Start_Location_pNavMesh;           // 20
+    uint64_t Start_Location_pNavMeshes;           // 28
+    uint64_t Start_Location_spCell_pPtr;           // 30
     uint64_t unk38;           // 38
     uint64_t unk40;           // 40
     uint64_t unk48;           // 48
     uint64_t unk50;           // 50
     uint64_t unk58;           // 58
     uint64_t unk60;           // 60
-    uint64_t unk68;           // 68
-    uint64_t unk70;           // 70
-    uint64_t unk78;           // 78
+    uint64_t Goal_Location_pNavMesh;           // 68
+    uint64_t Goal_Location_pNavMeshes;           // 70
+    uint64_t Goal_Location_spCell_pPtr;           // 78
     uint64_t unk80;           // 80
     uint64_t unk88;           // 88
     uint64_t unk90;           // 90
-    uint64_t unk98;           // 98
+    uint64_t Restrictions_spAvoidNodeArray_m_pObject;           // 98
     uint64_t unka0;           // a0
     uint64_t unka8;           // a8
     uint64_t unkb0;           // b0
     uint64_t unkb8;           // b8
     uint64_t unkc0;           // c0
     uint64_t unkc8;           // c8
-    uint64_t unkd0;           // d0
+    uint64_t ActorAttributes_spLockData_pPtr;           // d0
     uint64_t unkd8;           // d8
     uint64_t unke0;           // e0
     uint64_t unke8;           // e8
     uint64_t unkf0;           // f0
     uint64_t unkf8;           // f8
-    uint64_t unk100;          // 100
+    uint64_t spDefaultParameters_pPtr;          // 100
     uint64_t unk108;          // 108
     uint64_t unk110;          // 110
     uint64_t unk118;          // 118
-    uint64_t unk120;          // 120
+    uint64_t OptionalStartArray_pBuffer;          // 120
     uint64_t unk128;          // 128
     uint64_t unk130;          // 130
     uint64_t unk138;          // 138
     uint64_t unk140;          // 140
     uint64_t unk148;          // 148
     uint64_t unk150;          // 150
-    uint64_t unk158;          // 158
-    uint64_t unk160;          // 160
+    uint64_t spSearchArea_m_pObject;          // 158
+    uint64_t spUpdatingPath_pPtr;          // 160
     BSTSmartPointer<PathingRequestFly> spRequest;   // 168
 };
 
@@ -9857,47 +9857,47 @@ class CombatPathingRequestAdapter : public BSPathingRequest
 public:
     uint64_t unk10;           // 10
     uint64_t unk18;           // 18
-    uint64_t unk20;           // 20
-    uint64_t unk28;           // 28
-    uint64_t unk30;           // 30
+    uint64_t Start_Location_pNavMesh;           // 20
+    uint64_t Start_Location_pNavMeshes;           // 28
+    uint64_t Start_Location_spCell_pPtr;           // 30
     uint64_t unk38;           // 38
     uint64_t unk40;           // 40
     uint64_t unk48;           // 48
     uint64_t unk50;           // 50
     uint64_t unk58;           // 58
     uint64_t unk60;           // 60
-    uint64_t unk68;           // 68
-    uint64_t unk70;           // 70
-    uint64_t unk78;           // 78
+    uint64_t Goal_Location_pNavMesh;           // 68
+    uint64_t Goal_Location_pNavMeshes;           // 70
+    uint64_t Goal_Location_spCell_pPtr;           // 78
     uint64_t unk80;           // 80
     uint64_t unk88;           // 88
     uint64_t unk90;           // 90
-    uint64_t unk98;           // 98
+    uint64_t Restrictions_spAvoidNodeArray_m_pObject;           // 98
     uint64_t unka0;           // a0
     uint64_t unka8;           // a8
     uint64_t unkb0;           // b0
     uint64_t unkb8;           // b8
     uint64_t unkc0;           // c0
     uint64_t unkc8;           // c8
-    uint64_t unkd0;           // d0
+    uint64_t ActorAttributes_spLockData_pPtr;           // d0
     uint64_t unkd8;           // d8
     uint64_t unke0;           // e0
     uint64_t unke8;           // e8
     uint64_t unkf0;           // f0
     uint64_t unkf8;           // f8
-    uint64_t unk100;          // 100
+    uint64_t spDefaultParameters_pPtr;          // 100
     uint64_t unk108;          // 108
     uint64_t unk110;          // 110
     uint64_t unk118;          // 118
-    uint64_t unk120;          // 120
+    uint64_t OptionalStartArray_pBuffer;          // 120
     uint64_t unk128;          // 128
     uint64_t unk130;          // 130
     uint64_t unk138;          // 138
     uint64_t unk140;          // 140
     uint64_t unk148;          // 148
     uint64_t unk150;          // 150
-    uint64_t unk158;          // 158
-    uint64_t unk160;          // 160
+    uint64_t spSearchArea_m_pObject;          // 158
+    uint64_t spUpdatingPath_pPtr;          // 160
     BSTSmartPointer<PathingRequestFly> spRequest;   // 168
 };
 
@@ -10102,47 +10102,47 @@ class CombatPathingRequestAdapter : public BSPathingRequest
 public:
     uint64_t unk10;           // 10
     uint64_t unk18;           // 18
-    uint64_t unk20;           // 20
-    uint64_t unk28;           // 28
-    uint64_t unk30;           // 30
+    uint64_t Start_Location_pNavMesh;           // 20
+    uint64_t Start_Location_pNavMeshes;           // 28
+    uint64_t Start_Location_spCell_pPtr;           // 30
     uint64_t unk38;           // 38
     uint64_t unk40;           // 40
     uint64_t unk48;           // 48
     uint64_t unk50;           // 50
     uint64_t unk58;           // 58
     uint64_t unk60;           // 60
-    uint64_t unk68;           // 68
-    uint64_t unk70;           // 70
-    uint64_t unk78;           // 78
+    uint64_t Goal_Location_pNavMesh;           // 68
+    uint64_t Goal_Location_pNavMeshes;           // 70
+    uint64_t Goal_Location_spCell_pPtr;           // 78
     uint64_t unk80;           // 80
     uint64_t unk88;           // 88
     uint64_t unk90;           // 90
-    uint64_t unk98;           // 98
+    uint64_t Restrictions_spAvoidNodeArray_m_pObject;           // 98
     uint64_t unka0;           // a0
     uint64_t unka8;           // a8
     uint64_t unkb0;           // b0
     uint64_t unkb8;           // b8
     uint64_t unkc0;           // c0
     uint64_t unkc8;           // c8
-    uint64_t unkd0;           // d0
+    uint64_t ActorAttributes_spLockData_pPtr;           // d0
     uint64_t unkd8;           // d8
     uint64_t unke0;           // e0
     uint64_t unke8;           // e8
     uint64_t unkf0;           // f0
     uint64_t unkf8;           // f8
-    uint64_t unk100;          // 100
+    uint64_t spDefaultParameters_pPtr;          // 100
     uint64_t unk108;          // 108
     uint64_t unk110;          // 110
     uint64_t unk118;          // 118
-    uint64_t unk120;          // 120
+    uint64_t OptionalStartArray_pBuffer;          // 120
     uint64_t unk128;          // 128
     uint64_t unk130;          // 130
     uint64_t unk138;          // 138
     uint64_t unk140;          // 140
     uint64_t unk148;          // 148
     uint64_t unk150;          // 150
-    uint64_t unk158;          // 158
-    uint64_t unk160;          // 160
+    uint64_t spSearchArea_m_pObject;          // 158
+    uint64_t spUpdatingPath_pPtr;          // 160
     BSTSmartPointer<PathingRequestFly> spRequest;   // 168
 };
 

@@ -144,7 +144,7 @@ class hkReferencedObject
 public:
     virtual ~hkReferencedObject();
     virtual void Slot1();
-    virtual void Slot2();
+    virtual void getClassType();
     int memSizeAndRefs;
     int pad;
 };
@@ -168,9 +168,9 @@ public:
 
     hkResult parse(hkTree<hkRefPtr<Node> >& tree, hkStreamReader* reader);
 
-    virtual void Slot3();
+    virtual void deleteThisReferencedObject();
     virtual hkResult nextNode(Node*& node);
-    virtual void Slot5();
+    virtual void putBack();
     virtual hkResult parseNode(Node* node, hkTree<hkRefPtr<Node> >& tree, hkStreamReader* reader);
 
     char pad10[0x20 - 0x10];

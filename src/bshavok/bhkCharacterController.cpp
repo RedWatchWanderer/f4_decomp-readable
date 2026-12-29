@@ -620,7 +620,7 @@ class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject();
 
     void addReference()
@@ -751,7 +751,7 @@ class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject();
 
     void addReference()
@@ -1387,58 +1387,58 @@ class bhkCharacterController
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0a();
-    virtual void Unk0b();
-    virtual void Unk0c();
-    virtual void Unk0d();
-    virtual void Unk0e();
-    virtual void Unk0f();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1a();
-    virtual void Unk1b();
-    virtual void Unk1c();
-    virtual void Unk1d();
-    virtual void Unk1e();
-    virtual void Unk1f();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2a();
-    virtual void Unk2b();
-    virtual void Unk2c();
-    virtual void Unk2d();
-    virtual void Unk2e();
-    virtual void Unk2f();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34(const hkVector4f& arPos, bool abFlag1, bool abFlag2);   // slot 52, +0x1a0 (real name unknown)
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void SetSceneGraphObject();
+    virtual void UpdateWorldData();
+    virtual void Initialize();
+    virtual void Convert();
+    virtual void LockMotionImpl();
+    virtual void CreateInstance();
+    virtual void AddToWorld();
+    virtual void RemoveFromWorld();
+    virtual void SetCollisionFilterInfo();
+    virtual void GetKeepDistanceImpl();
+    virtual void InitPhysicsSystemImpl();
+    virtual void GetPositionImpl();
+    virtual void SetPositionImpl(const hkVector4f& arPos, bool abFlag1, bool abFlag2);   // slot 52, +0x1a0 (real name unknown)
     void SetPosition(const NiPoint3A& arPos);
 };
 
@@ -1447,7 +1447,7 @@ void bhkCharacterController::SetPosition(const NiPoint3A& arPos)
 {
     hkVector4f hkp;
     hkp.m_quad = _mm_and_ps(_mm_mul_ps(*(const __m128*)&arPos, vBS2HkScaleSC_bhkCharacterController), DirectX_g_XMMask3);
-    Unk34(hkp, true, true);
+    SetPositionImpl(hkp, true, true);
 }
 }   // namespace ns_bhkCharacterController_SetPosition_NiPoint3A
 
@@ -1920,20 +1920,20 @@ public:
     virtual ~NiCollisionObject();                                             // 00
     virtual void SetSceneGraphObject(NiAVObject* sceneGraphObject);           // 140
     virtual void UpdateWorldData(NiUpdateData& updateData) = 0;               // 148
-    virtual void unk150();                                                    // 150
-    virtual void unk158();                                                    // 158
+    virtual void Initialize();                                                    // 150
+    virtual void Convert();                                                    // 158
 };
 
 class bhkNPCollisionObjectBase : public NiCollisionObject
 {
 public:
-    virtual void unk160() = 0;                                                // 160
+    virtual void LockMotionImpl() = 0;                                                // 160
 };
 
 class bhkNPCollisionObject : public bhkNPCollisionObjectBase
 {
 public:
-    virtual void unk160();                                                    // 160
+    virtual void LockMotionImpl();                                                    // 160
     virtual void CreateInstance(bhkWorld& world);                             // 168
     virtual void AddToWorld(bhkWorld& world);                                 // 170
     virtual void RemoveFromWorld();                                           // 178
@@ -1972,7 +1972,7 @@ public:
     hkUint16 m_flags;                       // 10
     hkUint8 m_numShapeKeyBits;              // 12
     hkUint8 m_dispatchType;                 // 13
-    float unk14;                            // 14
+    float m_convexRadius;                            // 14
     hkUint64 m_userData;                    // 18
     hkRefCountedProperties* m_properties;   // 20
 };
@@ -2613,63 +2613,63 @@ struct ControllerPoint3 { float x, y, z; };
 class bhkCharacterController {
 public:
     virtual void Unk000();
-    virtual void Unk008();
-    virtual void Unk010();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk018();
     virtual void Unk020();
-    virtual void Unk028();
-    virtual void Unk030();
-    virtual void Unk038();
-    virtual void Unk040();
-    virtual void Unk048();
-    virtual void Unk050();
-    virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068();
-    virtual void Unk070();
-    virtual void Unk078();
-    virtual void Unk080();
-    virtual void Unk088();
-    virtual void Unk090();
-    virtual void Unk098();
-    virtual void Unk0a0();
-    virtual void Unk0a8();
-    virtual void Unk0b0();
-    virtual void Unk0b8();
-    virtual void Unk0c0();
-    virtual void Unk0c8();
-    virtual void Unk0d0();
-    virtual void Unk0d8();
-    virtual void Unk0e0();
-    virtual void Unk0e8();
-    virtual void Unk0f0();
-    virtual void Unk0f8();
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
-    virtual void Unk128();
-    virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
-    virtual void Unk168();
-    virtual void Unk170();
-    virtual void Unk178();
-    virtual void Unk180();
-    virtual void Unk188();
-    virtual void Unk190();
-    virtual void Unk198();
-    virtual void Unk1a0();
-    virtual void Unk1a8();
-    virtual void Unk1b0();
-    virtual void Unk1b8();
-    virtual void Unk1c0();
-    virtual void Unk1c8();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void SetSceneGraphObject();
+    virtual void UpdateWorldData();
+    virtual void Initialize();
+    virtual void Convert();
+    virtual void LockMotionImpl();
+    virtual void CreateInstance();
+    virtual void AddToWorld();
+    virtual void RemoveFromWorld();
+    virtual void SetCollisionFilterInfo();
+    virtual void GetKeepDistanceImpl();
+    virtual void InitPhysicsSystemImpl();
+    virtual void GetPositionImpl();
+    virtual void SetPositionImpl();
+    virtual void GetPredictedPositionImpl();
+    virtual void ClearPreviousStepCachedDataImpl();
+    virtual void GetTransformImpl();
+    virtual void SetTransformImpl();
+    virtual void GetLinearVelocityImpl();
     virtual void SetLinearVelocity(const hkVector4f& velocity);
     MOVE_RESULTS Move(MoveData& arData);
     void ClearHurtfulHits();
@@ -3562,69 +3562,69 @@ class bhkCharacterController
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
-    virtual void Unk40();
-    virtual void Unk41();
-    virtual void Unk42();
-    virtual void Unk43();
-    virtual void Unk44();
-    virtual void Unk45();
-    virtual void Unk46();
-    virtual void Unk47();
-    virtual void Unk48();
-    virtual void Unk49();
-    virtual void Unk50();
-    virtual void Unk51();
-    virtual void Unk52();
-    virtual void Unk53();
-    virtual void Unk54();
-    virtual void Unk55();
-    virtual void Unk56();
-    virtual void Unk57();
-    virtual void Unk58();
-    virtual void Unk59();
-    virtual void Unk60();
-    virtual void Unk61();
-    virtual void Unk62();
-    virtual void Unk63();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void SetSceneGraphObject();
+    virtual void UpdateWorldData();
+    virtual void Initialize();
+    virtual void Convert();
+    virtual void LockMotionImpl();
+    virtual void CreateInstance();
+    virtual void AddToWorld();
+    virtual void RemoveFromWorld();
+    virtual void SetCollisionFilterInfo();
+    virtual void GetKeepDistanceImpl();
+    virtual void InitPhysicsSystemImpl();
+    virtual void GetPositionImpl();
+    virtual void SetPositionImpl();
+    virtual void GetPredictedPositionImpl();
+    virtual void ClearPreviousStepCachedDataImpl();
+    virtual void GetTransformImpl();
+    virtual void SetTransformImpl();
+    virtual void GetLinearVelocityImpl();
+    virtual void SetLinearVelocityImpl();
+    virtual void CheckPenetrationImpl();
+    virtual void IntegrateStepImpl();
+    virtual void FinishMoveImpl();
+    virtual void CheckSupportImpl();
+    virtual void SetWorldImpl();
     virtual WorldHolder* GetWorldHolder();
 
 protected:
@@ -4389,9 +4389,9 @@ struct QueryTarget {
 struct hknpShapeTagCodec {
     virtual void vf00();
     virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void overrideInitialFilterData();
     virtual void decode(uint16_t shapeTag, int context, const void* body, const hknpShape* rootShape,
         const hknpShape* parentShape, uint32_t shapeKey, const hknpShape* shape, hknpQueryFilterData* filterData);
 };
@@ -7453,8 +7453,8 @@ class hknpShape
 public:
     virtual void V00();
     virtual void V01();
-    virtual void V02();
-    virtual void V03();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual unsigned int GetShapeType() const;
 
     unsigned __int64 m_pad08;

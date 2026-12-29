@@ -1087,16 +1087,16 @@ public:
     NiUpdateData()
     {
         fTime = 0.0f;
-        unk08 = 0;
+        pCamera = 0;
         unk10 = 0;
-        unk18 = 0;
+        FadeNodeDepth = 0;
     }
 
     float fTime;                   // 0x00
     float unk04;                   // 0x04
-    unsigned __int64 unk08;        // 0x08
+    unsigned __int64 pCamera;        // 0x08
     unsigned __int64 unk10;        // 0x10
-    unsigned int unk18;            // 0x18
+    unsigned int FadeNodeDepth;            // 0x18
 };
 
 // A node of the scene graph that has a transform of its own.
@@ -1107,9 +1107,9 @@ public:
 
     void* unk00;                   // 0x000
     void* unk08;                   // 0x008
-    void* unk10;                   // 0x010
-    void* unk18;                   // 0x018
-    void* unk20;                   // 0x020
+    void* m_kName_pData;                   // 0x010
+    void* m_spControllers_m_pObject;                   // 0x018
+    void* pExtra;                   // 0x020
     NiAVObject* pParent;           // 0x028
     void* unk30;                   // 0x030
     void* unk38;                   // 0x038
@@ -1129,18 +1129,18 @@ public:
 class LoadedInventoryModel
 {
 public:
-    void* unk00;                   // 0x000
-    void* unk08;                   // 0x008
+    void* spItemBase_pPtr;                   // 0x000
+    void* pModelObj;                   // 0x008
     NiAVObject* pObject;           // 0x010
-    float unk18;                   // 0x018
-    float unk1C;                   // 0x01C
-    float unk20;                   // 0x020
-    float unk24;                   // 0x024
-    float unk28;                   // 0x028
-    float unk2C;                   // 0x02C
-    float unk30;                   // 0x030
-    float unk34;                   // 0x034
-    float unk38;                   // 0x038
+    float PanMinima_x;                   // 0x018
+    float PanMinima_y;                   // 0x01C
+    float PanMaxima_x;                   // 0x020
+    float PanMaxima_y;                   // 0x024
+    float fInitialDistance;                   // 0x028
+    float fBoundRadius;                   // 0x02C
+    float HorizontalBound;                   // 0x030
+    float VerticalBound;                   // 0x034
+    float VerticalBoundOffset;                   // 0x038
     float unk3C;                   // 0x03C
     void* unk40;                   // 0x040
     void* unk48;                   // 0x048
@@ -1151,9 +1151,9 @@ public:
     void* unk70;                   // 0x070
     void* unk78;                   // 0x078
     void* unk80;                   // 0x080
-    void* unk88;                   // 0x088
-    void* unk90;                   // 0x090
-    void* unk98;                   // 0x098
+    void* pLightOffsetNode;                   // 0x088
+    void* ItemHash;                   // 0x090
+    void* pRenderCamera;                   // 0x098
 };
 
 // The engine's dynamic array over the heap allocator.
@@ -1216,10 +1216,10 @@ void Inventory3DManager::Pan(const NiPoint2& arDelta)
     NiPoint3 kPos(fX, p->m_kLocalTranslate.y, fZ);
 
     // Keep the item inside the area it may occupy.
-    kPos.x = Max(kPos.x, model.unk18 - (bound.center.x - model.pObject->m_kLocalTranslate.x));
-    kPos.x = Min(kPos.x, model.unk20 - (bound.center.x - model.pObject->m_kLocalTranslate.x));
-    kPos.z = Max(kPos.z, model.unk1C);
-    kPos.z = Min(kPos.z, model.unk24);
+    kPos.x = Max(kPos.x, model.PanMinima_x - (bound.center.x - model.pObject->m_kLocalTranslate.x));
+    kPos.x = Min(kPos.x, model.PanMaxima_x - (bound.center.x - model.pObject->m_kLocalTranslate.x));
+    kPos.z = Max(kPos.z, model.PanMinima_y);
+    kPos.z = Min(kPos.z, model.PanMaxima_y);
 
     NiPoint3& kT = model.pObject->m_kLocalTranslate;
     kT.z = kPos.z;
@@ -1242,16 +1242,16 @@ public:
     NiUpdateData()
     {
         fTime = 0.0f;
-        unk08 = 0;
+        pCamera = 0;
         unk10 = 0;
-        unk18 = 0;
+        FadeNodeDepth = 0;
     }
 
     float fTime;                   // 0x00
     float unk04;                   // 0x04
-    unsigned __int64 unk08;        // 0x08
+    unsigned __int64 pCamera;        // 0x08
     unsigned __int64 unk10;        // 0x10
-    unsigned int unk18;            // 0x18
+    unsigned int FadeNodeDepth;            // 0x18
 };
 
 // A node of the scene graph that has a transform of its own.
@@ -1262,9 +1262,9 @@ public:
 
     void* unk00;                   // 0x000
     void* unk08;                   // 0x008
-    void* unk10;                   // 0x010
-    void* unk18;                   // 0x018
-    void* unk20;                   // 0x020
+    void* m_kName_pData;                   // 0x010
+    void* m_spControllers_m_pObject;                   // 0x018
+    void* pExtra;                   // 0x020
     NiAVObject* pParent;           // 0x028
     void* unk30;                   // 0x030
     void* unk38;                   // 0x038
@@ -1284,18 +1284,18 @@ public:
 class LoadedInventoryModel
 {
 public:
-    void* unk00;                   // 0x000
-    void* unk08;                   // 0x008
+    void* spItemBase_pPtr;                   // 0x000
+    void* pModelObj;                   // 0x008
     NiAVObject* pObject;           // 0x010
-    float unk18;                   // 0x018
-    float unk1C;                   // 0x01C
-    float unk20;                   // 0x020
-    float unk24;                   // 0x024
-    float unk28;                   // 0x028
-    float unk2C;                   // 0x02C
-    float unk30;                   // 0x030
-    float unk34;                   // 0x034
-    float unk38;                   // 0x038
+    float PanMinima_x;                   // 0x018
+    float PanMinima_y;                   // 0x01C
+    float PanMaxima_x;                   // 0x020
+    float PanMaxima_y;                   // 0x024
+    float fInitialDistance;                   // 0x028
+    float fBoundRadius;                   // 0x02C
+    float HorizontalBound;                   // 0x030
+    float VerticalBound;                   // 0x034
+    float VerticalBoundOffset;                   // 0x038
     float unk3C;                   // 0x03C
     void* unk40;                   // 0x040
     void* unk48;                   // 0x048
@@ -1306,9 +1306,9 @@ public:
     void* unk70;                   // 0x070
     void* unk78;                   // 0x078
     void* unk80;                   // 0x080
-    void* unk88;                   // 0x088
-    void* unk90;                   // 0x090
-    void* unk98;                   // 0x098
+    void* pLightOffsetNode;                   // 0x088
+    void* ItemHash;                   // 0x090
+    void* pRenderCamera;                   // 0x098
 };
 
 // The engine's dynamic array over the heap allocator.
@@ -2382,10 +2382,10 @@ class BGSMenuDisplayObject {
  public:
   static BGSMenuDisplayObject* GetFormAsMenuDisplayObject(TESForm* apForm);
   virtual void vfunc0();
-  virtual void vfunc1();
-  virtual void vfunc2();
-  virtual void vfunc3();
-  virtual void vfunc4();
+  virtual void GetFormComponentType();
+  virtual void InitializeDataComponent();
+  virtual void ClearDataComponent();
+  virtual void InitComponent();
   virtual void vfunc5();
   virtual void vfunc6();
   virtual TESBoundObject* GetBoundObject();
@@ -6487,7 +6487,7 @@ public:
     BSQueuedResourceCollectionBase(IO_TASK_PRIORITY aePriority, QueuedFile* apParent, bool abFlag);
 
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t pNext;
     uint64_t unk78;
     uint64_t unk80;
 };
@@ -7139,16 +7139,16 @@ void QueuedFile_dtor(void* object) throw();
 struct QueuedFile {
     ~QueuedFile() throw() { QueuedFile_dtor(this); }
     void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t spParent_m_pObject;
+    uint64_t pChildren;
     uint64_t unk58;
 };
 
@@ -7216,16 +7216,16 @@ void QueuedFile_dtor(void* object) throw();
 struct QueuedFile {
     ~QueuedFile() throw() { QueuedFile_dtor(this); }
     void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t spParent_m_pObject;
+    uint64_t pChildren;
     uint64_t unk58;
 };
 

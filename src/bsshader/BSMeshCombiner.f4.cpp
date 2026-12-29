@@ -171,27 +171,27 @@ class BSShaderMaterial
 public:
     virtual void unknown000(int32_t flags);
     virtual BSShaderMaterial* unknownVirtual008();
-    virtual void unknown010(BSShaderMaterial* other);
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual int unknown030();
+    virtual void CopyMembers(BSShaderMaterial* other);
+    virtual void ComputeCRC32();
+    virtual void GetDefault();
+    virtual void GetFeature();
+    virtual int GetType();
 
-    uint8_t unknown008[0xb0];
+    uint8_t DeleteThis[0xb0];
     float fAlpha;
 };
 
 class NiObject
 {
 public:
-    virtual void unknown000(); virtual void unknown008(); virtual const NiRTTI* GetRTTI(); virtual void unknown018(); virtual void unknown020();
-    virtual void unknown028(); virtual void unknown030(); virtual void unknown038(); virtual void unknown040(); virtual void unknown048();
-    virtual void unknown050(); virtual void unknown058(); virtual void unknown060(); virtual void unknown068(); virtual void unknown070();
-    virtual void unknown078(); virtual void unknown080(); virtual void unknown088(); virtual void unknown090(); virtual void unknown098();
-    virtual void unknown0a0(); virtual void unknown0a8(); virtual void unknown0b0(); virtual void unknown0b8(); virtual void unknown0c0();
-    virtual void unknown0c8(); virtual void unknown0d0(); virtual void unknown0d8(); virtual void unknown0e0(); virtual void unknown0e8();
-    virtual void unknown0f0(); virtual void unknown0f8(); virtual void unknown100(); virtual void unknown108(); virtual void unknown110();
-    virtual void unknown118(); virtual void unknown120(); virtual void unknown128(); virtual void unknown130(); virtual void unknown138();
+    virtual void unknown000(); virtual void DeleteThis(); virtual const NiRTTI* GetRTTI(); virtual void unknown018(); virtual void unknown020();
+    virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode(); virtual void IsGeometry(); virtual void IsTriStrips();
+    virtual void IsTriShape(); virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
+    virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables();
+    virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
     virtual void unknown140(); virtual void unknown148(); virtual void AttachProperty(NiObject* object);
     virtual NiObject* unknown158(uint32_t* counts, int32_t listCount, uint64_t vertexDesc, uint32_t vertexCount,
         uint32_t triangleCount, void* rendererData);
@@ -205,9 +205,9 @@ public:
     void SetFlag(uint32_t flag, bool set);
     void SetMaterial(BSShaderMaterial* material, bool unique);
 
-    uint8_t unknown010[0x1c];
+    uint8_t CopyMembers[0x1c];
     uint64_t ulFlags;
-    uint8_t unknown038[0x20];
+    uint8_t IsMultiBoundNode[0x20];
     BSShaderMaterial* pMaterial;
 };
 
@@ -231,16 +231,16 @@ class BSTriShape : public NiObject
 public:
     BSTriShape(void* rendererData, uint64_t vertexDesc, uint32_t vertexCount, uint32_t triangleCount);
 
-    uint8_t unknown010[0x50];
+    uint8_t CopyMembers[0x50];
     NiPoint3 boundCenter;
-    uint32_t unknown06c;
+    uint32_t m_kLocal_m_fScale;
     NiTransform m_kWorld;
-    int8_t unknown0b0[0x58];
+    int8_t IsBhkBlendCollisionObject[0x58];
     int64_t m_uFlags;
-    uint8_t unknown110[16];
+    uint8_t StreamCanSkip[16];
     NiBound kModelBound;
     void* spProperties[2];
-    uint64_t unknown140;
+    uint64_t spSkinInstance_m_pObject;
     BSGraphics::TriShape* pRendererData;
     bool unknown150[0x10];
     int32_t TriangleCount;
@@ -655,7 +655,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
                 {
                     BSTriShape* pshape = list[i].shape;
                     BSShaderMaterial* material = ((BSShaderProperty*)pshape->spProperties[1])->pMaterial;
-                    if (useAlpha && material->unknown030() == 2)
+                    if (useAlpha && material->GetType() == 2)
                         items[item].fAlpha = material->fAlpha;
                     else
                         items[item].fAlpha = 1.0f;
@@ -740,7 +740,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
 
     if (useAlpha) {
         BSShaderMaterial* material = property->pMaterial->unknownVirtual008();
-        material->unknown010(property->pMaterial);
+        material->CopyMembers(property->pMaterial);
         material->fAlpha = 1.0f;
         property->SetMaterial(material, false);
         material->unknown000(1);
@@ -754,7 +754,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
             _InterlockedIncrement((long*)&clone->m_uiRefCount);
         *(1 + pshape->spProperties) = clone;
         if (old && _InterlockedDecrement((long*)&old->m_uiRefCount) == 0)
-            old->unknown008();
+            old->DeleteThis();
     }
     if (firstShape->spProperties[0])
         pshape->AttachProperty(NiObject_Clone((NiObject*)firstShape->spProperties[0]));

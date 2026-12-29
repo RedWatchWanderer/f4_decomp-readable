@@ -849,7 +849,7 @@ public:
 
 class BSGFxObject : public Scaleform::GFx::Value {
 public:
-    void* unknown20;
+    void* pFunctionsA_pBuffer;
     void* unknown28;
     void* unknown30;
     Scaleform::GFx::Value SourceButtons;

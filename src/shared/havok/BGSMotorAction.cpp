@@ -220,9 +220,9 @@ class BaseExtraList
 public:
     BSExtraData* GetExtraData(uint8_t aeType) const;
 
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pHead;
+    uint64_t ppTail;
+    uint64_t pFlags;
 };
 
 class ExtraDataList
@@ -1104,16 +1104,16 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 struct hkMemoryRouter
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_stack_m_impl;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_stack_m_cur;
+    uint64_t m_stack_m_end;
+    uint64_t m_stack_m_firstNonLifoEnd;
+    uint64_t m_stack_m_cachedEmptySlab;
+    uint64_t m_stack_m_slabAllocator;
+    uint64_t m_stack_m_largeAllocator;
+    uint64_t m_stack_m_internalAllocator;
+    uint64_t m_temp;
     hkMemoryAllocator* m_heap; // 0x58
 };
 
@@ -1161,16 +1161,16 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 struct hkMemoryRouter
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_stack_m_impl;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_stack_m_cur;
+    uint64_t m_stack_m_end;
+    uint64_t m_stack_m_firstNonLifoEnd;
+    uint64_t m_stack_m_cachedEmptySlab;
+    uint64_t m_stack_m_slabAllocator;
+    uint64_t m_stack_m_largeAllocator;
+    uint64_t m_stack_m_internalAllocator;
+    uint64_t m_temp;
     hkMemoryAllocator* m_heap; // 0x58
 };
 
@@ -1219,16 +1219,16 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 struct hkMemoryRouter
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_stack_m_impl;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_stack_m_cur;
+    uint64_t m_stack_m_end;
+    uint64_t m_stack_m_firstNonLifoEnd;
+    uint64_t m_stack_m_cachedEmptySlab;
+    uint64_t m_stack_m_slabAllocator;
+    uint64_t m_stack_m_largeAllocator;
+    uint64_t m_stack_m_internalAllocator;
+    uint64_t m_temp;
     hkMemoryAllocator* m_heap; // 0x58
 };
 
@@ -1353,7 +1353,7 @@ class hknpAction
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_userData;
     uint64_t unk18;
 };
 
@@ -1458,7 +1458,7 @@ class InitActionI
 {
 public:
     virtual ~InitActionI();
-    virtual void vf01();
+    virtual void OnInit();
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, ExtraInitActions& arActions);   // slot 2
 
     uint8_t pad08[0x10 - 0x08];
@@ -1565,8 +1565,8 @@ class InitActionI
 {
 public:
     virtual ~InitActionI();
-    virtual void vf01();
-    virtual void vf02();
+    virtual void OnInit();
+    virtual void OnDetach();
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;    // slot 3
 
     uint8_t pad08[0x10 - 0x08];
@@ -1728,20 +1728,20 @@ public:
     unsigned char unk041;
     unsigned char unk042;
     unsigned char unk043;
-    int unk044;
+    int m_collisionFilterInfo;
     int unk048;
     int unk04c;
     int unk050;
     int unk054;
     int unk058;
     int unk05c;
-    int unk060;
-    int unk064;
-    int unk068;
-    int unk06c;
+    int m_id_m_value;
+    int m_nextAttachedBodyId_m_value;
+    int m_motionId_m_value;
+    int m_broadPhaseId;
     int unk070;
     int unk074;
-    int unk078;
+    int m_indexIntoActiveListOrDeactivatedIslandId;
     int unk07c;
     int unk080;
     int unk084;
@@ -1763,47 +1763,47 @@ public:
     int m_numBodies;                 // 0x18
     unsigned int m_capacityAndFlags; // 0x1c
     int unk020;
-    int unk024;
+    int m_firstFreeBodyId_m_value;
     int unk028;
     int unk02c;
-    int unk030;
-    int unk034;
+    int m_previousAabbs_m_size;
+    int m_previousAabbs_m_capacityAndFlags;
     int unk038;
     int unk03c;
-    int unk040;
-    int unk044;
+    int m_bodyNames_m_size;
+    int m_bodyNames_m_capacityAndFlags;
     int unk048;
     int unk04c;
-    int unk050;
-    int unk054;
-    int unk058;
-    int unk05c;
-    int unk060;
+    int m_propertyMap_m_numElems;
+    int m_propertyMap_m_hashMod;
+    int m_numAllocatedBodies;
+    int m_numMarkedBodies;
+    int m_peakBodyIndex;
     int unk064;
     int unk068;
     int unk06c;
-    int unk070;
-    int unk074;
+    int m_activeBodyIds_m_size;
+    int m_activeBodyIds_m_capacityAndFlags;
     int unk078;
     int unk07c;
-    int unk080;
-    int unk084;
+    int m_bodyIdToCellIndexMap_m_size;
+    int m_bodyIdToCellIndexMap_m_capacityAndFlags;
     int unk088;
     int unk08c;
-    int unk090;
-    int unk094;
+    int m_scheduledBodyChanges_m_size;
+    int m_scheduledBodyChanges_m_capacityAndFlags;
     int unk098;
     int unk09c;
-    int unk0a0;
-    int unk0a4;
+    int m_scheduledBodyChangeIndices_m_size;
+    int m_scheduledBodyChangeIndices_m_capacityAndFlags;
     int unk0a8;
     int unk0ac;
-    int unk0b0;
-    int unk0b4;
+    int m_bodiesToAddAsActive_m_size;
+    int m_bodiesToAddAsActive_m_capacityAndFlags;
     int unk0b8;
     int unk0bc;
-    int unk0c0;
-    int unk0c4;
+    int m_bodiesToAddAsInactive_m_size;
+    int m_bodiesToAddAsInactive_m_capacityAndFlags;
 
     unsigned int getBodyCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
 
@@ -1838,30 +1838,30 @@ class hknpWorld
 public:
     int unk000;
     int unk004;
-    int unk008;
+    int m_memSizeAndRefCount;
     int unk00c;
     hknpBodyManager m_bodyManager;   // 0x10
-    uint64_t unk0d8;
-    uint64_t unk0e0;
+    uint64_t m_motionManager_m_bodyManager;
+    uint64_t m_motionManager_m_motions_m_data;
     uint64_t unk0e8;
     uint64_t unk0f0;
     uint64_t unk0f8;
     uint64_t unk100;
-    uint64_t unk108;
+    uint64_t m_motionManager_m_activeMotionGrid_m_data;
     uint64_t unk110;
     uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
+    uint64_t m_constraintManager_m_world;
+    uint64_t m_constraintManager_m_constraintBuffer;
     uint64_t unk130;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
+    uint64_t m_modifierManager;
+    uint64_t m_persistentStreamAllocator_m_pntr;
+    uint64_t m_stepLocalStreamAllocator;
+    uint64_t m_simulation;
+    uint64_t m_spaceSplitter;
+    uint64_t m_broadPhase;
     uint64_t unk180;
     uint64_t unk188;
     uint64_t unk190;
@@ -1876,15 +1876,15 @@ public:
     uint64_t unk1d8;
     uint64_t unk1e0;
     uint64_t unk1e8;
-    uint64_t unk1f0;
-    uint64_t unk1f8;
-    uint64_t unk200;
+    uint64_t m_collisionCacheManager;
+    uint64_t m_collisionDispatcher;
+    uint64_t m_collisionQueryDispatcher;
     uint64_t unk208;
-    uint64_t unk210;
+    uint64_t m_lastFrameContactData_m_allocator;
     uint64_t unk218;
-    uint64_t unk220;
+    uint64_t m_lastFrameContactData_m_blockStreamPpu;
     uint64_t unk228;
-    uint64_t unk230;
+    uint64_t m_lastFrameContactData_m_blocks_m_data;
     uint64_t unk238;
     uint64_t unk240;
     uint64_t unk248;
@@ -1913,8 +1913,8 @@ public:
     uint64_t unk300;
     uint64_t unk308;
     uint64_t unk310;
-    uint64_t unk318;
-    uint64_t unk320;
+    uint64_t m_contactSolver;
+    uint64_t m_constraintAtomSolver;
     uint64_t unk328;
     uint64_t unk330;
     uint64_t unk338;
@@ -1957,72 +1957,72 @@ public:
     uint64_t unk460;
     uint64_t unk468;
     uint64_t unk470;
-    uint64_t unk478;
+    uint64_t m_solverVelocities_m_data;
     uint64_t unk480;
-    uint64_t unk488;
+    uint64_t m_solverSumVelocities_m_data;
     uint64_t unk490;
     uint64_t unk498;
-    uint64_t unk4a0;
+    uint64_t m_deactivationManager;
     uint64_t unk4a8;
-    uint64_t unk4b0;
-    uint64_t unk4b8;
-    uint64_t unk4c0;
-    uint64_t unk4c8;
-    uint64_t unk4d0;
-    uint64_t unk4d8;
-    uint64_t unk4e0;
-    uint64_t unk4e8;
-    uint64_t unk4f0;
-    uint64_t unk4f8;
-    uint64_t unk500;
-    uint64_t unk508;
-    uint64_t unk510;
-    uint64_t unk518;
-    uint64_t unk520;
-    uint64_t unk528;
-    uint64_t unk530;
-    uint64_t unk538;
-    uint64_t unk540;
-    uint64_t unk548;
-    uint64_t unk550;
-    uint64_t unk558;
-    uint64_t unk560;
-    uint64_t unk568;
-    uint64_t unk570;
-    uint64_t unk578;
-    uint64_t unk580;
-    uint64_t unk588;
-    uint64_t unk590;
-    uint64_t unk598;
-    uint64_t unk5a0;
-    uint64_t unk5a8;
+    uint64_t m_signals_m_worldDestroyed_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_worldShifted_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_bodyBufferFull_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_bodyBufferChanged_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_bodyCreated_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_bodyAdded_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_bodyRemoved_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_bodyDestroyed_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_motionBufferFull_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_motionBufferChanged_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_motionCreated_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_motionDestroyed_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_staticBodyMoved_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_bodySwitchStaticDynamic_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_bodyAttached_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_bodyDetached_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_bodyShapeChanged_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_bodyChanged_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_constraintBufferFull_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_constraintBufferChanged_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_constraintCreated_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_constraintDestroyed_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_constraintEnabled_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_constraintDisabled_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_immediateConstraintAdded_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_preCollide_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_postCollide_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_preSolve_m_slots_m_ptrAndInt;
+    uint64_t m_signals_m_postSolve_m_slots_m_ptrAndInt;
+    uint64_t m_commandDispatcher;
+    uint64_t m_traceDispatcher_m_pntr;
+    uint64_t m_userData;
     uint64_t unk5b0;
     uint64_t unk5b8;
-    uint64_t unk5c0;
-    uint64_t unk5c8;
-    uint64_t unk5d0;
-    uint64_t unk5d8;
-    uint64_t unk5e0;
+    uint64_t m_defaultModifierSet_m_pntr;
+    uint64_t m_materialLibrary_m_pntr;
+    uint64_t m_motionPropertiesLibrary_m_pntr;
+    uint64_t m_qualityLibrary_m_pntr;
+    uint64_t m_dirtyMaterials_m_storage_m_words_m_data;
     uint64_t unk5e8;
     uint64_t unk5f0;
-    uint64_t unk5f8;
+    uint64_t m_dirtyQualities_m_storage_m_words_m_data;
     uint64_t unk600;
     uint64_t unk608;
-    uint64_t unk610;
+    uint64_t m_shapeManager_m_mutableShapeInfos_m_data;
     uint64_t unk618;
-    uint64_t unk620;
+    uint64_t m_shapeManager_m_freeMutableShapeInfos_m_data;
     uint64_t unk628;
     uint64_t unk630;
-    uint64_t unk638;
-    uint64_t unk640;
-    uint64_t unk648;
-    uint64_t unk650;
+    uint64_t m_shapeTagCodec_m_pntr;
+    uint64_t m_nullShapeTagCodec;
+    uint64_t m_eventDispatcher_m_pntr;
+    uint64_t m_internalPhysicsCommandDispatcher_m_pntr;
     uint64_t unk658;
-    uint64_t unk660;
-    uint64_t unk668;
+    uint64_t m_postCollideTask;
+    uint64_t m_postSolveTask;
     uint64_t unk670;
-    uint64_t unk678;
-    uint64_t unk680;
+    uint64_t m_simulationContext;
+    uint64_t m_actionManager;
     uint64_t unk688;
     mutable hknpThreadSafetyCheck m_threadSafetyCheck; // 0x690
 
@@ -2112,7 +2112,7 @@ class hknpAction
 public:
     virtual void Unk_00();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
 
     void* m_pWorld;           // 0x08
     unsigned int m_flags;     // 0x10

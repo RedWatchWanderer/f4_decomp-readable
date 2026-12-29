@@ -1341,9 +1341,9 @@ public:
     uint64_t unk08;
     BSPathingLocation unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t Location_pNavMesh;
+    uint64_t Location_pNavMeshes;
+    uint64_t Location_spCell_pPtr;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;

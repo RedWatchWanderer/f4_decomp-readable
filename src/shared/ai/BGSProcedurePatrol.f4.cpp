@@ -728,7 +728,7 @@ public:
 
     // The bases and fields from 0x110 to 0x300 are not used here.
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
@@ -740,13 +740,13 @@ public:
     uint64_t unk160;
     uint64_t unk168;
     uint64_t unk170;
-    uint64_t unk178;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t unk190;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk198;
     uint64_t unk1A0;
-    uint64_t unk1A8;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk1B0;
     uint64_t unk1B8;
     uint64_t unk1C0;
@@ -787,8 +787,8 @@ public:
     uint64_t unk2D8;
     uint64_t unk2E0;
     uint64_t unk2E8;
-    uint64_t unk2F0;
-    uint64_t unk2F8;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
     AIProcess* pCurrentProcess;
 };
 
@@ -1337,41 +1337,41 @@ class ActorState
 {
 public:
     virtual ~ActorState();
-    virtual void Vf08();
-    virtual void Vf10();
-    virtual void Vf18();
-    virtual void Vf20();
-    virtual void Vf28();
-    virtual void Vf30();
-    virtual void Vf38();
-    virtual void Vf40();
-    virtual void Vf48();
-    virtual void Vf50();
-    virtual void Vf58();
-    virtual void Vf60();
-    virtual void Vf68();
-    virtual void Vf70();
-    virtual void Vf78();
-    virtual void Vf80();
-    virtual void Vf88();
-    virtual void Vf90();
-    virtual void Vf98();
-    virtual void VfA0();
-    virtual void VfA8();
-    virtual void VfB0();
-    virtual void VfB8();
-    virtual void VfC0();
-    virtual void VfC8();
-    virtual void VfD0();
-    virtual void VfD8();
-    virtual void VfE0();
-    virtual void VfE8();
-    virtual void VfF0();
-    virtual void VfF8();
-    virtual void Vf100();
-    virtual void Vf108();
-    virtual void Vf110();
-    virtual void Vf118();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
+    virtual void DoGetCurrentMaxSpeeds();
+    virtual void DoGetMovementRadius();
+    virtual void DoGetMovementWidth();
+    virtual void DoGetMovementLength();
+    virtual void DoGetMovementHeight();
+    virtual void DoGetMovementPitch();
+    virtual void DoGetLookingHeight();
+    virtual void DoGetPathingRadius();
+    virtual void DoMakeDefaultMovementParameters();
+    virtual void DoGetDefaultMovementParameters();
+    virtual void DoGetFlightAngleGain();
+    virtual void DoGetCharacterState();
+    virtual void DoGetUseVelocityObstacles();
+    virtual void DoGetCollisionFilter();
+    virtual void DoCanRotate();
+    virtual void DoUpdatePathingRequest();
+    virtual void DoGetFaceTargetSource();
+    virtual void DoGetFaceTargetAllowRoll();
+    virtual void DoShouldDecelerateToStop();
+    virtual void DoGetMaxAngles();
+    virtual void DoGetLookingLocation();
+    virtual void DoGetSprinting();
+    virtual void DoIsHovering();
+    virtual void SetWeaponMagicDrawn();
+    virtual void SetWeaponState();
+    virtual void DoSetSitSleepState();
     virtual int GetFurnitureState() const; // +0x120
     uint32_t uiStateFlags;
     uint32_t pad0c;
@@ -1875,7 +1875,7 @@ public:
 class MovementControllerNPC {
 public:
     virtual ~MovementControllerNPC();
-    virtual void Unk01();
+    virtual void RegisterInterface();
     virtual void Unk02();
     virtual IMovementInterface* QueryInterface(const BSFixedString& arName);
 };
@@ -1941,9 +1941,9 @@ class IProcedureTreeExecState {
 public:
     virtual ~IProcedureTreeExecState();
     virtual void Exit(const ProcedureExecArgs& arArgs);
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
     virtual const BSFixedString& GetName() const;
 };
 
@@ -2662,9 +2662,9 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pNavMesh;
+    uint64_t pNavMeshes;
+    uint64_t spCell_pPtr;
     uint64_t unk28;
 };
 

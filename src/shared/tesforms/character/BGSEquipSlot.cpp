@@ -92,9 +92,9 @@ void TESForm_dtor(BGSEquipSlot* form);
 // src: RTTI
 struct BGSEquipSlot {
     const void* const* vtable;
-    void* unk08;
-    uint32_t unk10;
-    uint32_t unk14;
+    void* SourceFiles_pArray;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     void* unk18;
     EquipSlotArray parentSlots;
 
@@ -835,7 +835,7 @@ public:
     };
 
     void* vtable;
-    uint64_t field08;
+    uint64_t SourceFiles_pArray;
     uint64_t field10;
     uint64_t field18;
     SlotArray ParentSlots;

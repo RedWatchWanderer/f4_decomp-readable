@@ -2319,9 +2319,9 @@ public:
 
     virtual void Unknown0();
 
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t Name_pData;
+    uint64_t pParent;
+    uint64_t pChildArray;
     uint64_t unk20;
 };
 
@@ -4119,8 +4119,8 @@ class CombatBehaviorTreeCreateContextNodeBase
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void GetName();
+    virtual void Enter();
     char pad08[0x28 - 0x8];
 };
 

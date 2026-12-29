@@ -426,73 +426,73 @@ class TESForm
 {
 public:
     virtual ~TESForm();
-    virtual void vf001();
-    virtual void vf002();
-    virtual void vf003();
-    virtual void vf004();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf005();
     virtual void vf006();
-    virtual void vf007();
+    virtual void InitializeData();
     virtual void ClearData();                                     // slot 8
     virtual bool Load(TESFile* file);                             // slot 9
-    virtual void vf00a();
-    virtual void vf00b();
-    virtual void vf00c();
-    virtual void vf00d();
-    virtual void vf00e();
-    virtual void vf00f();
-    virtual void vf010();
-    virtual void vf011();
-    virtual void vf012();
-    virtual void vf013();
-    virtual void vf014();
-    virtual void vf015();
-    virtual void vf016();
-    virtual void vf017();
-    virtual void vf018();
-    virtual void vf019();
-    virtual void vf01a();
-    virtual void vf01b();
-    virtual void vf01c();
-    virtual void vf01d();
-    virtual void vf01e();
-    virtual void vf01f();
-    virtual void vf020();
-    virtual void vf021();
-    virtual void vf022();
-    virtual void vf023();
-    virtual void vf024();
-    virtual void vf025();
-    virtual void vf026();
-    virtual void vf027();
-    virtual void vf028();
-    virtual void vf029();
-    virtual void vf02a();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
     virtual void LoadBoundData(TESFile* file);
-    virtual void vf02c();
+    virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform(TESFile* file);
-    virtual void vf02e();
-    virtual void vf02f();
-    virtual void vf030();
-    virtual void vf031();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void vf032();
     virtual void vf033();
-    virtual void vf034();
-    virtual void vf035();
-    virtual void vf036();
-    virtual void vf037();
-    virtual void vf038();
-    virtual void vf039();
-    virtual void vf03a();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
     virtual bool SetFormEditorID(const char* editorID);
-    virtual void vf03c();
-    virtual void vf03d();
-    virtual void vf03e();
-    virtual void vf03f();
-    virtual void vf040();
-    virtual void vf041();
-    virtual void vf042();
-    virtual void vf043();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
     virtual BGSObjectTemplate* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
@@ -794,14 +794,14 @@ struct ChildObject {
 
 struct NiAVObject {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual ChildObject* unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void* unk40();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void* IsGeometry();
 
     void* unk08Data;
     LocalBSFixedString name;
@@ -837,7 +837,7 @@ uint32_t TESEffectShader_StartEffectShader(TESEffectShader* shader, NiAVObject* 
     if (object == 0)
         goto done;
 
-    if (object->unk40() != 0)
+    if (object->IsGeometry() != 0)
     {
         uint32_t flags = S19_TESEffectShader;
         target = object->unk138;
@@ -936,13 +936,13 @@ struct NiNode;
 // NiAVObject  // src: PDB 1.10.155
 struct NiAVObject {
     virtual void* slot0() {}
-    virtual void* slot1() {}
-    virtual void* slot2() {}
+    virtual void* DeleteThis() {}
+    virtual void* GetRTTI() {}
     virtual void* slot3() {}
     virtual NiNode* IsNode_2() { return nullptr; }   // slot 4, vtable +0x20
-    virtual void* slot5() {}
-    virtual void* slot6() {}
-    virtual void* slot7() {}
+    virtual void* IsSwitchNode() {}
+    virtual void* IsFadeNode() {}
+    virtual void* IsMultiBoundNode() {}
     virtual NiAVObject* IsGeometry() { return nullptr; }   // slot 8, vtable +0x40
 
     char pad[0x130];

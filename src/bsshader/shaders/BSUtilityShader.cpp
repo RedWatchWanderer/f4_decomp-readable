@@ -657,9 +657,9 @@ class BSLight
 {
 public:
     virtual ~BSLight();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void DeleteThis();
+    virtual void SetLight();
+    virtual void GetIsShadowLight();
     virtual void GetProjection(unsigned int auiIndex, XMFLOAT4X4A& arMatrix);
     virtual bool IsFrustumLight() const;
     virtual void unk30();

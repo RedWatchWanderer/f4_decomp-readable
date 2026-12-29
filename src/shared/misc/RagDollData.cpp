@@ -240,7 +240,7 @@ class BSFadeNode;
 class NiAVObject {
 public:
   virtual ~NiAVObject();
-  virtual void vf01();
+  virtual void DeleteThis();
   virtual const void *GetRTTI() const;
   virtual NiNode *IsNode();
   virtual const NiNode *IsNode() const;
@@ -590,8 +590,8 @@ struct NiNode;
 
 struct NiAVObject {
     virtual ~NiAVObject();
-    virtual void VFunc01();
-    virtual void VFunc02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void VFunc03();
     virtual NiNode* IsNode();
 

@@ -88,15 +88,15 @@ public:
     uint64_t actionType;            // 0x160
     Vec3 direction;       // 0x168
     uint32_t pad174;
-    void* field178;
-    void* field180;
-    void* field188;
+    void* pFormEntry;
+    void* pFormAction;
+    void* pFormActionFailed;
     uint8_t flag190;
-    uint32_t field194;
+    uint32_t uiTargetCollisionGroup;
 };
 
 PathingRequestFlyAction::PathingRequestFlyAction() throw()
-    : actionType(0x18a), field178(0), field180(0), field188(0), flag190(0), field194(0)
+    : actionType(0x18a), pFormEntry(0), pFormAction(0), pFormActionFailed(0), flag190(0), uiTargetCollisionGroup(0)
 {
 }
 }   // namespace ns_PathingRequestFlyAction_ctor

@@ -51,8 +51,8 @@ public:
 	void LoadData(T& arData) { LoadDataEndian(&arData, sizeof(T), sizeof(T)); }
 
 	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
+	uint64_t Buffer_pBuffer;
+	uint64_t Buffer_pScrapHeap;
 	uint64_t unk18;
 	uint64_t unk20;
 };
@@ -66,9 +66,9 @@ public:
 
 	uint64_t unk00;
 	uint64_t unk08;
-	uint64_t unk10;
+	uint64_t pForm;
 	unsigned int uiChangeFlags;   // 0x18
-	unsigned int unk1c;
+	unsigned int iOldChangeFlags_iFlags;
 	uint64_t unk20;
 };
 
@@ -487,7 +487,7 @@ public:
 			ucFlags &= ~1;
 	}
 
-	uint64_t unk00;
+	uint64_t ListStageItemsA_pBuffer;
 	uint64_t unk08;
 	uint64_t unk10;
 	unsigned short usIndex;   // 0x18
@@ -497,11 +497,11 @@ public:
 class BGSQuestObjective
 {
 public:
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	unsigned int unk18;
-	unsigned short unk1c;
+	uint64_t strDisplayText_StringData_pData;
+	uint64_t pOwnerQuest;
+	uint64_t pTargetsA;
+	unsigned int uiNumTargets;
+	unsigned short usIndex;
 	unsigned char bInitialized;
 	unsigned char eState;   // 0x1f
 };

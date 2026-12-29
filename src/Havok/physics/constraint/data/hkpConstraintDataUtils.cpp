@@ -215,8 +215,8 @@ class hkpConstraintData
 public:
     virtual ~hkpConstraintData();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual int getType() const;
 };
 namespace hkpConstraintDataUtils { int getSizeOfRuntime(const hkpConstraintData* dataIn); }
@@ -247,8 +247,8 @@ class hkpConstraintData
 public:
 	virtual void Unk00();
 	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
+	virtual void getClassType();
+	virtual void deleteThisReferencedObject();
 	virtual int getType() const;  // 20
 };
 
@@ -486,19 +486,19 @@ public:
     virtual void setMaximumAngularImpulse(float impulse);
     virtual void setBodyToNotify(int bodyIdx);
     virtual float getMaximumLinearImpulse() const;
-    virtual void Unk58(); // src: reasoned name
-    virtual void Unk60(); // src: reasoned name
+    virtual void getMaximumAngularImpulse(); // src: reasoned name
+    virtual void getBreachImpulse(); // src: reasoned name
     virtual void Unk68(); // src: reasoned name
     virtual uint8_t getNotifiedBodyIndex() const;
-    virtual void Unk78(); // src: reasoned name
-    virtual void Unk80(); // src: reasoned name
-    virtual void Unk88(); // src: reasoned name
+    virtual void setSolvingMethod(); // src: reasoned name
+    virtual void setInertiaStabilizationFactor(); // src: reasoned name
+    virtual void getInertiaStabilizationFactor(); // src: reasoned name
     virtual void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo& infoOut) const;
     virtual hkpSolverResults* getSolverResults(hkpConstraintRuntime* runtime) const;
     virtual void addInstance(hkpConstraintRuntime* runtime, int sizeOfRuntime) const;
-    virtual void UnkA8(); // src: reasoned name
+    virtual void buildJacobian(); // src: reasoned name
     virtual hkBool isBuildJacobianCallbackRequired() const;
-    virtual void UnkB8(); // src: reasoned name
+    virtual void buildJacobianCallback(); // src: reasoned name
 
     uint64_t m_userData; // src: reasoned name
 };
@@ -3303,7 +3303,7 @@ namespace ns_hkpRagdollMotorConstraintAtom_operator_assign {
 
 struct hkpConstraintAtom
 {
-    uint16_t unknown000;
+    uint16_t m_type_m_storage;
 };
 
 
@@ -3321,7 +3321,7 @@ struct hkpRagdollMotorConstraintAtom : hkpConstraintAtom
 
 hkpRagdollMotorConstraintAtom& hkpRagdollMotorConstraintAtom_operator_assign(hkpRagdollMotorConstraintAtom* object, const hkpRagdollMotorConstraintAtom& source)
 {
-    object->unknown000 = source.unknown000;
+    object->m_type_m_storage = source.m_type_m_storage;
     object->m_isEnabled = source.m_isEnabled;
     object->m_initializedOffset = source.m_initializedOffset;
     object->m_previousTargetAnglesOffset = source.m_previousTargetAnglesOffset;

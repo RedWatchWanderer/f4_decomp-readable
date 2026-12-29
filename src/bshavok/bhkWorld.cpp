@@ -4347,7 +4347,7 @@ class hknpBSWorld : public hknpWorld
 struct hknpRayCastQueryResult
 {
     Block64 blk00;
-    unsigned int unk40;
+    unsigned int m_hitBodyInfo_m_bodyId_m_value;
     struct hknpMaterialId { unsigned short v; bool isValid() const { return v != 0xffff; } } m_materialId;
     unsigned short unk46;
     unsigned long long unk48;
@@ -4899,7 +4899,7 @@ class hkReferencedObject
 public:
     virtual ~hkReferencedObject();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void getClassType();
     virtual void DeleteThisReferencedObject();
 
     union
@@ -5237,52 +5237,52 @@ namespace ns_BSTScatterTableBase_ForEachImpl_lambda_7f50d2d3 {
 class hknpBSWorld : public hkReferencedObject
 {
 public:
-	uint64_t unk010;
-	uint64_t unk018;
-	uint64_t unk020;
+	uint64_t m_bodyManager_m_world;
+	uint64_t m_bodyManager_m_motionManager;
+	uint64_t m_bodyManager_m_bodies_m_data;
 	uint64_t unk028;
 	uint64_t unk030;
-	uint64_t unk038;
+	uint64_t m_bodyManager_m_previousAabbs_m_data;
 	uint64_t unk040;
-	uint64_t unk048;
+	uint64_t m_bodyManager_m_bodyNames_m_data;
 	uint64_t unk050;
-	uint64_t unk058;
+	uint64_t m_bodyManager_m_propertyMap_m_elem;
 	uint64_t unk060;
 	uint64_t unk068;
 	uint64_t unk070;
-	uint64_t unk078;
+	uint64_t m_bodyManager_m_activeBodyIds_m_data;
 	uint64_t unk080;
-	uint64_t unk088;
+	uint64_t m_bodyManager_m_bodyIdToCellIndexMap_m_data;
 	uint64_t unk090;
-	uint64_t unk098;
+	uint64_t m_bodyManager_m_scheduledBodyChanges_m_data;
 	uint64_t unk0a0;
-	uint64_t unk0a8;
+	uint64_t m_bodyManager_m_scheduledBodyChangeIndices_m_data;
 	uint64_t unk0b0;
-	uint64_t unk0b8;
+	uint64_t m_bodyManager_m_bodiesToAddAsActive_m_data;
 	uint64_t unk0c0;
-	uint64_t unk0c8;
+	uint64_t m_bodyManager_m_bodiesToAddAsInactive_m_data;
 	uint64_t unk0d0;
-	uint64_t unk0d8;
-	uint64_t unk0e0;
+	uint64_t m_motionManager_m_bodyManager;
+	uint64_t m_motionManager_m_motions_m_data;
 	uint64_t unk0e8;
 	uint64_t unk0f0;
 	uint64_t unk0f8;
 	uint64_t unk100;
-	uint64_t unk108;
+	uint64_t m_motionManager_m_activeMotionGrid_m_data;
 	uint64_t unk110;
 	uint64_t unk118;
-	uint64_t unk120;
-	uint64_t unk128;
+	uint64_t m_constraintManager_m_world;
+	uint64_t m_constraintManager_m_constraintBuffer;
 	uint64_t unk130;
 	uint64_t unk138;
 	uint64_t unk140;
 	uint64_t unk148;
-	uint64_t unk150;
-	uint64_t unk158;
-	uint64_t unk160;
-	uint64_t unk168;
-	uint64_t unk170;
-	uint64_t unk178;
+	uint64_t m_modifierManager;
+	uint64_t m_persistentStreamAllocator_m_pntr;
+	uint64_t m_stepLocalStreamAllocator;
+	uint64_t m_simulation;
+	uint64_t m_spaceSplitter;
+	uint64_t m_broadPhase;
 	uint64_t unk180;
 	uint64_t unk188;
 	uint64_t unk190;
@@ -5297,15 +5297,15 @@ public:
 	uint64_t unk1d8;
 	uint64_t unk1e0;
 	uint64_t unk1e8;
-	uint64_t unk1f0;
-	uint64_t unk1f8;
-	uint64_t unk200;
+	uint64_t m_collisionCacheManager;
+	uint64_t m_collisionDispatcher;
+	uint64_t m_collisionQueryDispatcher;
 	uint64_t unk208;
-	uint64_t unk210;
+	uint64_t m_lastFrameContactData_m_allocator;
 	uint64_t unk218;
-	uint64_t unk220;
+	uint64_t m_lastFrameContactData_m_blockStreamPpu;
 	uint64_t unk228;
-	uint64_t unk230;
+	uint64_t m_lastFrameContactData_m_blocks_m_data;
 	uint64_t unk238;
 	uint64_t unk240;
 	uint64_t unk248;
@@ -5334,8 +5334,8 @@ public:
 	uint64_t unk300;
 	uint64_t unk308;
 	uint64_t unk310;
-	uint64_t unk318;
-	uint64_t unk320;
+	uint64_t m_contactSolver;
+	uint64_t m_constraintAtomSolver;
 	uint64_t unk328;
 	uint64_t unk330;
 	uint64_t unk338;
@@ -5378,79 +5378,79 @@ public:
 	uint64_t unk460;
 	uint64_t unk468;
 	uint64_t unk470;
-	uint64_t unk478;
+	uint64_t m_solverVelocities_m_data;
 	uint64_t unk480;
-	uint64_t unk488;
+	uint64_t m_solverSumVelocities_m_data;
 	uint64_t unk490;
 	uint64_t unk498;
-	uint64_t unk4a0;
+	uint64_t m_deactivationManager;
 	uint64_t unk4a8;
-	uint64_t unk4b0;
-	uint64_t unk4b8;
-	uint64_t unk4c0;
-	uint64_t unk4c8;
-	uint64_t unk4d0;
-	uint64_t unk4d8;
-	uint64_t unk4e0;
-	uint64_t unk4e8;
-	uint64_t unk4f0;
-	uint64_t unk4f8;
-	uint64_t unk500;
-	uint64_t unk508;
-	uint64_t unk510;
-	uint64_t unk518;
-	uint64_t unk520;
-	uint64_t unk528;
-	uint64_t unk530;
-	uint64_t unk538;
-	uint64_t unk540;
-	uint64_t unk548;
-	uint64_t unk550;
-	uint64_t unk558;
-	uint64_t unk560;
-	uint64_t unk568;
-	uint64_t unk570;
-	uint64_t unk578;
-	uint64_t unk580;
-	uint64_t unk588;
-	uint64_t unk590;
-	uint64_t unk598;
-	uint64_t unk5a0;
-	uint64_t unk5a8;
+	uint64_t m_signals_m_worldDestroyed_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_worldShifted_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_bodyBufferFull_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_bodyBufferChanged_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_bodyCreated_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_bodyAdded_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_bodyRemoved_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_bodyDestroyed_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_motionBufferFull_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_motionBufferChanged_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_motionCreated_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_motionDestroyed_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_staticBodyMoved_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_bodySwitchStaticDynamic_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_bodyAttached_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_bodyDetached_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_bodyShapeChanged_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_bodyChanged_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_constraintBufferFull_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_constraintBufferChanged_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_constraintCreated_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_constraintDestroyed_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_constraintEnabled_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_constraintDisabled_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_immediateConstraintAdded_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_preCollide_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_postCollide_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_preSolve_m_slots_m_ptrAndInt;
+	uint64_t m_signals_m_postSolve_m_slots_m_ptrAndInt;
+	uint64_t m_commandDispatcher;
+	uint64_t m_traceDispatcher_m_pntr;
+	uint64_t m_userData;
 	uint64_t unk5b0;
 	uint64_t unk5b8;
-	uint64_t unk5c0;
-	uint64_t unk5c8;
-	uint64_t unk5d0;
-	uint64_t unk5d8;
-	uint64_t unk5e0;
+	uint64_t m_defaultModifierSet_m_pntr;
+	uint64_t m_materialLibrary_m_pntr;
+	uint64_t m_motionPropertiesLibrary_m_pntr;
+	uint64_t m_qualityLibrary_m_pntr;
+	uint64_t m_dirtyMaterials_m_storage_m_words_m_data;
 	uint64_t unk5e8;
 	uint64_t unk5f0;
-	uint64_t unk5f8;
+	uint64_t m_dirtyQualities_m_storage_m_words_m_data;
 	uint64_t unk600;
 	uint64_t unk608;
-	uint64_t unk610;
+	uint64_t m_shapeManager_m_mutableShapeInfos_m_data;
 	uint64_t unk618;
-	uint64_t unk620;
+	uint64_t m_shapeManager_m_freeMutableShapeInfos_m_data;
 	uint64_t unk628;
 	uint64_t unk630;
-	uint64_t unk638;
-	uint64_t unk640;
-	uint64_t unk648;
-	uint64_t unk650;
+	uint64_t m_shapeTagCodec_m_pntr;
+	uint64_t m_nullShapeTagCodec;
+	uint64_t m_eventDispatcher_m_pntr;
+	uint64_t m_internalPhysicsCommandDispatcher_m_pntr;
 	uint64_t unk658;
-	uint64_t unk660;
-	uint64_t unk668;
+	uint64_t m_postCollideTask;
+	uint64_t m_postSolveTask;
 	uint64_t unk670;
-	uint64_t unk678;
-	uint64_t unk680;
+	uint64_t m_simulationContext;
+	uint64_t m_actionManager;
 	uint64_t unk688;
 	uint64_t unk690;
-	uint64_t unk698;
+	uint64_t m_threadSafetyCheck_m_criticalSection_m_section_DebugInfo;
 	uint64_t unk6a0;
-	uint64_t unk6a8;
-	uint64_t unk6b0;
-	uint64_t unk6b8;
+	uint64_t m_threadSafetyCheck_m_criticalSection_m_section_OwningThread;
+	uint64_t m_threadSafetyCheck_m_criticalSection_m_section_LockSemaphore;
+	uint64_t m_threadSafetyCheck_m_criticalSection_m_section_SpinCount;
 	uint64_t unk6c0;
 	uint64_t unk6c8;
 	uint64_t unk6d0;
@@ -7848,7 +7848,7 @@ struct hkSlot {
     }
 
     virtual void Unk00();
-    virtual void Unk01() = 0;
+    virtual void matchMethod() = 0;
 
     hkSlot* next;  // +0x08
     void* object;  // +0x10
@@ -7862,7 +7862,7 @@ struct hkSignal2 : hkSignal {
         GlobalSlot(hkSignal2* signal, F function);
 
         virtual void Unk00();
-        virtual void Unk01();
+        virtual void matchMethod();
         virtual void Unk02();
 
         F function;  // +0x18
@@ -8267,9 +8267,9 @@ extern uint8_t BSTScatterTableKernel_deadbeef_bhkCharProxyController[];
 
 class bhkIWorldStepListener {
 public:
-    bhkIWorldStepListener() : unk08(0) {}
+    bhkIWorldStepListener() : pDeferredReleaseColObjs(0) {}
     virtual ~bhkIWorldStepListener();
-    uint64_t unk08;
+    uint64_t pDeferredReleaseColObjs;
 };
 
 struct BSTAlignedHeapArrayAllocatorBase {
@@ -8337,9 +8337,9 @@ extern uint8_t BSTScatterTableKernel_deadbeef_bhkCharRigidBodyController[];
 
 class bhkIWorldStepListener {
 public:
-    bhkIWorldStepListener() : unk08(0) {}
+    bhkIWorldStepListener() : pDeferredReleaseColObjs(0) {}
     virtual ~bhkIWorldStepListener();
-    uint64_t unk08;
+    uint64_t pDeferredReleaseColObjs;
 };
 
 struct BSTAlignedHeapArrayAllocatorBase {
@@ -9178,7 +9178,7 @@ class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject();
 
     void addReference()
@@ -11758,8 +11758,8 @@ class hknpBSWorld;
 struct __declspec(align(16)) hknpSetBodyPositionCommand {
     uint32_t m0;
     uint32_t m1;
-    uint32_t m2;
-    uint32_t m3;
+    uint32_t m_bodyId_m_value;
+    uint32_t m_activationBehavior;
     __m128 m4;
 };
 
@@ -11890,10 +11890,10 @@ class hknpBSWorld;
 struct hknpSetBodyVelocityCommand
 {
     hknpSetBodyVelocityCommand(const hknpSetBodyVelocityCommand& o) throw()
-        : m_a(o.m_a), m_b(o.m_b), m_c(o.m_c), m_linearVelocity(o.m_linearVelocity), m_angularVelocity(o.m_angularVelocity) {}
+        : m_a(o.m_a), m_b(o.m_b), m_bodyId_m_value(o.m_bodyId_m_value), m_linearVelocity(o.m_linearVelocity), m_angularVelocity(o.m_angularVelocity) {}
     uint32_t m_a;                   // 0x00
     uint32_t m_b;                   // 0x04
-    uint32_t m_c;                   // 0x08
+    uint32_t m_bodyId_m_value;                   // 0x08
     hkVector4f m_linearVelocity;    // 0x10
     hkVector4f m_angularVelocity;   // 0x20
 };
@@ -12881,9 +12881,9 @@ namespace ns_BSTArray_DestructItems_DeferredHkObjectInteractionsCmd {
 class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void*, int) throw();
 };
 
@@ -14508,7 +14508,7 @@ class hknpWorld;  // src: RTTI
 // src: RTTI (type name); a private stand-in, its contents are not used here
 struct hknpBodyId
 {
-    uint32_t unknown000;
+    uint32_t m_value;
 };
 
 class __single_inheritance bhkTrapListener;  // src: RTTI
@@ -14677,7 +14677,7 @@ class hknpWorld;  // src: RTTI
 // src: RTTI (type name); a private stand-in, its contents are not used here
 struct hknpBodyId
 {
-    uint32_t unknown000;
+    uint32_t m_value;
 };
 
 class __single_inheritance hknpBSWorld;  // src: RTTI
@@ -14898,12 +14898,12 @@ class hkBlockStreamAllocator
 public:
     virtual ~hkBlockStreamAllocator();
     virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
-    virtual void vf28();
-    virtual void vf30();
-    virtual void vf38();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void blockAllocBatch();
+    virtual void blockFreeBatch();
+    virtual void getBytesUsed();
+    virtual void getMaxBytesUsed();
     virtual int getBlockCount() const;
 };
 

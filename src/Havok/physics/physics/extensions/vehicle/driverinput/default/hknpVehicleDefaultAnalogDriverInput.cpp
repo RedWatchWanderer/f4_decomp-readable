@@ -113,8 +113,8 @@ public:
 
     virtual ~hknpVehicleDriverInput();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void calcDriverInput(float deltaTime, const hknpVehicleInstance* vehicle, const hknpVehicleDriverInputStatus* deviceStatus, FilteredDriverInputOutput& filteredInputOut) = 0;
 };
 

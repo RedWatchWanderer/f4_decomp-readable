@@ -24,7 +24,7 @@ class ButtonEvent
 {
 public:
     virtual void v0();
-    virtual void v1();
+    virtual void HasIDCode();
     virtual const BSFixedString& QUserEvent() const;    // 0x10
 
     char pad08[0x24 - 0x8];
@@ -49,8 +49,8 @@ extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 class IMenu
 {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v0(); virtual void Call(); virtual void MapCodeObjectFunctions(); virtual void ProcessMessage();
+    virtual void AdvanceMovie(); virtual void PreDisplay(); virtual void PostDisplay(); virtual void PassesRenderConditionText();
     virtual void HandleEvent(const ButtonEvent* apEvent);   // 0x40
 };
 

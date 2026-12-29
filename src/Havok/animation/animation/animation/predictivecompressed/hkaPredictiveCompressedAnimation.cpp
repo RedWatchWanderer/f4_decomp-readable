@@ -203,8 +203,8 @@ public:
     uint64_t unk08;                  // 0x08
     uint64_t unk10;                  // 0x10
     uint64_t unk18;                  // 0x18
-    uint64_t unk20;                  // 0x20
-    uint64_t unk28;                  // 0x28
+    uint64_t m_extractedMotion_m_pntr;                  // 0x20
+    uint64_t m_annotationTracks_m_data;                  // 0x28
     uint64_t unk30;                  // 0x30
     hkArray<uint8_t> m_compressedData;   // 0x38
     hkArray<uint16_t> m_intData;         // 0x48
@@ -871,10 +871,10 @@ public:
 class hkLifoAllocator {
 public:
     void* vtbl;
-    void* unk08;
+    void* m_impl;
     int m_maxSize;
     void* m_lastFreedBlock;
-    void* unk20;
+    void* m_end;
     void* m_lastAllocedBlock;
 };
 

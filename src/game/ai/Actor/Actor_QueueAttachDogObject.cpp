@@ -423,7 +423,7 @@ public:
     BSSpinLock MessageLock;
     BSTArray<BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> spMessagesA;
     BSTArray<OptWarpToMessage, BSTArrayHeapAllocator> WarpToMessagesA;
-    unsigned char unknown188[0x20];
+    unsigned char UpdateSelectedDownwardPass[0x20];
 };
 
 // src: PDB 1.10.155 (QueueLowMovementMessage with its parameter)
@@ -552,7 +552,7 @@ public:
     static unsigned int iBufferSize;
     static bool bOptimizingESM;
 
-    unsigned char unknown008[0x18];
+    unsigned char GetKeywordData[0x18];
 };
 
 
@@ -739,7 +739,7 @@ public:
 
     TESObjectCELL* pParentCell;   // 0xb8
     OBJ_REFR data;   // c0
-    uint8_t unknown0f0[0x110 - 0xf0];
+    uint8_t SaveBinary[0x110 - 0xf0];
     TESWorldSpace* GetWorldSpace() const;
 };
 
@@ -836,11 +836,11 @@ public:
     void SetFaceToArchetypeExpression();
     bool StartGreetingPlayer(TESTopicInfo* apTopicInfo, bool abForceGreet);
 
-    uint8_t unknown110[0x24];
+    uint8_t StreamCanSkip[0x24];
     unsigned int unknown134a : 18;
     unsigned int nInteractingState : 2;
     unsigned int unknown134b : 12;
-    uint8_t unknown138[0x2d0 - 0x138];
+    uint8_t IsNiControllerManager[0x2d0 - 0x138];
     NiTFlags<unsigned int, Actor> m_uFlags;   // 2d0
     uint8_t unknown2d4[0x300 - 0x2d4];
     AIProcess* pCurrentProcess;   // 300
@@ -936,7 +936,7 @@ public:
     NiPoint3 GetBoundMin() const;   // TESBoundObject::GetBoundMin (src: PDB 1.10.155)
     NiPoint3 GetBoundMax() const;   // TESBoundObject::GetBoundMax (src: PDB 1.10.155)
 
-    uint8_t unknown020[0x48];
+    uint8_t GetBlockBashData[0x48];
 };
 
 // src: PC_PDB_2019 0x140315130 (QMustExitToTalk); src: PDB 1.10.155 (class, base TESBoundObject)
@@ -984,14 +984,14 @@ class TESQuest : public TESForm
 public:
     uint8_t unknown000[0xf0];
     QUEST_DATA data;   // f0
-    uint8_t unknown0f8[0x2f0 - 0xf8];
+    uint8_t IsEqual[0x2f0 - 0xf8];
 };
 
 // src: PDB 1.10.155 (class, member pOwnerQuest; the size, 0x78)
 class TESTopic : public TESForm
 {
 public:
-    uint8_t unknown020[0x20];
+    uint8_t GetBlockBashData[0x20];
     TESQuest* pOwnerQuest;   // 40
     uint8_t unknown048[0x78 - 0x48];
 };
@@ -1026,7 +1026,7 @@ class BGSScene : public TESForm
 public:
     void EvaluateOutsideActorAction(const TESObjectREFR* apRef, ACTOR_ACTION_TYPE aeAction, bool abForce);
 
-    uint8_t unknown020[0x8];
+    uint8_t GetBlockBashData[0x8];
     NiTFlags<unsigned int, BGSScene> m_uFlags;   // 28
     uint8_t unknown02c[0xe8 - 0x2c];
 };
@@ -1215,21 +1215,21 @@ class NiObject : public NiRefObject
 {
 public:
     virtual ~NiObject();
-    virtual void unknown010();
+    virtual void GetRTTI();
     virtual const NiNode* unknown018() const;
     virtual NiNode* IsNode();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
     virtual void IsParticlesGeom();
     virtual void IsParticleSystem();
     virtual void IsLinesGeom();
@@ -1243,16 +1243,16 @@ public:
     virtual void LoadBinary();
     virtual void LinkObject();
     virtual void RegisterStreamables();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
     virtual void PostLinkObject();
-    virtual void unknown110();
+    virtual void StreamCanSkip();
     virtual void GetStreamableRTTI();
-    virtual void* unknown120();
+    virtual void* GetBlockAllocationSize();
     virtual void GetGroup();
     virtual void SetGroup();
-    virtual void unknown138();
+    virtual void IsNiControllerManager();
 
     NiObject* Clone();
 };
@@ -1287,10 +1287,10 @@ public:
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
     virtual void SetAppCulled();
-    virtual NiAVObject* unknown170();
+    virtual NiAVObject* GetObjectByName();
     virtual void SetSelectiveUpdateFlags();
     virtual void UpdateDownwardPass();
-    virtual void unknown188();
+    virtual void UpdateSelectedDownwardPass();
     virtual void UpdateRigidDownwardPass();
     virtual void UpdateWorldBound();
     virtual void UpdateWorldData();
@@ -1305,7 +1305,7 @@ public:
     NiTransform m_kWorld;   // 70
     NiBound m_kWorldBound;   // b0
     NiTransform m_kPreviousWorld;   // c0
-    uint8_t unknown100[0x120 - 0x100];
+    uint8_t ProcessClone[0x120 - 0x100];
 };
 
 // src: PDB 1.10.155 (class, AttachChild with its parameters; virtual slot 58; the size, 0x140)
@@ -1314,7 +1314,7 @@ class NiNode : public NiAVObject
 public:
     virtual void AttachChild(NiAVObject* apChild, bool abFirstChild);
 
-    uint8_t unknown120[0x140 - 0x120];
+    uint8_t GetBlockAllocationSize[0x140 - 0x120];
 };
 
 // src: PC_PDB_2019 0x141c93980 (GetObjectByName); src: PDB 1.10.155 (class)
@@ -1390,22 +1390,22 @@ class TBO_InstanceData
 {
 public:
     virtual ~TBO_InstanceData();
-    virtual void* unknown008() const;
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void* unknown028() const;
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void* unknown040() const;
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void* unknown058() const;
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual float unknown070() const;
-    virtual int unknown078() const;
-    virtual unsigned int unknown080() const;
+    virtual void* GetKeywordData() const;
+    virtual void DeleteKeywordData();
+    virtual void CreateKeywordData();
+    virtual void GetBlockBashData();
+    virtual void* DeleteBlockBashData() const;
+    virtual void CreateBlockBashData();
+    virtual void GetEnchantmentArray();
+    virtual void* DeleteEnchantmentArray() const;
+    virtual void CreateEnchantmentArray();
+    virtual void GetMaterialSwapArray();
+    virtual void* DeleteMaterialSwapArray() const;
+    virtual void CreateMaterialSwapArray();
+    virtual void GetWeight();
+    virtual float GetValue() const;
+    virtual int GetHealth() const;
+    virtual unsigned int GetColorRemappingIndex() const;
     virtual void PostAttach3D(NiAVObject* apObject, TESObjectREFR* apRef) const;
 
     uint8_t unknown000[0x10];

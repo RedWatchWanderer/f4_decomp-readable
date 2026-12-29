@@ -33,9 +33,9 @@ class NiBinaryStream {
 public:
     virtual void unknown00()=0;
     virtual void unknown08()=0;
-    virtual void unknown10()=0;
-    virtual void unknown18()=0;
-    virtual void unknown20()=0;
+    virtual void Seek()=0;
+    virtual void GetPosition()=0;
+    virtual void GetBufferInfo()=0;
     virtual size_t DoRead(void*,size_t)=0;
     size_t m_uiAbsoluteCurrentPos;
     template<class T> void Read(T& field) {

@@ -214,7 +214,7 @@ public:
     // src: PC_PDB_2019 (bound name)
     static BSSystemUtility& QInstance();
     uint8_t pad00[0xe4];
-    bool unknownE4;                 // +E4
+    bool UserEngaged;                 // +E4
 };
 
 // A form's name.  src: PC_PDB_2019 (class name); layout src: reasoned (0x10 bytes)
@@ -312,7 +312,7 @@ public:
     virtual void DoLoadGame(int saveIndex);
 
     uint8_t pad08[0x218];
-    bool unknown220;                 // +220, src: reasoned
+    bool GameDataReady;                 // +220, src: reasoned
     uint8_t pad221[7];
 };
 
@@ -354,7 +354,7 @@ void MainMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
     StartMenuBase::AdvanceMovie(afTimeDelta, auiTime);
     if (CreationTime == 0) {
         CreationTime = auiTime;
-    } else if (!BSSystemUtility::QInstance().unknownE4 && !bAllowSkip
+    } else if (!BSSystemUtility::QInstance().UserEngaged && !bAllowSkip
                && auiTime - CreationTime >= uMainMenuDelayBeforeAllowSkip.uValue.u) {
         bAllowSkip = true;
         InvokeSetAllowSkip(true, bMainBinkShown);
@@ -367,7 +367,7 @@ void MainMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
         settings.unknownFlag2 = 1;
         pMoviePlayer->PlayBackground(settings);
         bMainBinkShown = true;
-        if (!BSSystemUtility::QInstance().unknownE4) {
+        if (!BSSystemUtility::QInstance().UserEngaged) {
             InvokeSetAllowSkip(true, true);
         }
     }
@@ -388,7 +388,7 @@ void MainMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
             ContinueLastSavedGame();
         }
     }
-    if (unknown220 && !nsMainMenu_MusicCategoryApplied) {
+    if (GameDataReady && !nsMainMenu_MusicCategoryApplied) {
         nsMainMenu_hMainMenuMusicHandle.SetSoundCategory(BGSAudio::QMasterSoundCategory(), 1000);
         nsMainMenu_MusicCategoryApplied = true;
     }

@@ -184,7 +184,7 @@ extern "C" void* NiVectorExtraData_vftable;
 struct NiVectorExtraData {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName_pData;
     uint32_t unk18;
     uint32_t unk1c;
     uint32_t unk20;

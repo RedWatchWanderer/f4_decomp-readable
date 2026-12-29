@@ -252,11 +252,11 @@ namespace ns_BGSDestructibleObjectForm_ctor {
 struct BGSDestructibleObjectForm
 {
     virtual void unknown000();
-    uint64_t unknown008;
+    uint64_t pData;
 
     BGSDestructibleObjectForm()
     {
-        unknown008 = 0;
+        pData = 0;
     }
 };
 
@@ -672,12 +672,12 @@ class DestructibleObjectStage
 {
 public:
     uint16_t unk00;                        // 0x00
-    uint8_t unk02;                         // 0x02
+    uint8_t cFlags;                         // 0x02
     uint8_t unk03;                         // 0x03
-    uint32_t unk04;                        // 0x04
-    void* unk08;                           // 0x08
-    void* unk10;                           // 0x10
-    uint32_t unk18;                        // 0x18
+    uint32_t iSelfDamagePerSecond;                        // 0x04
+    void* pExplosion;                           // 0x08
+    void* pDebris;                           // 0x10
+    uint32_t iDebrisCount;                        // 0x18
     uint32_t unk1C;                        // 0x1c
     StageObject* pObject;                  // 0x20
     BSFixedString name;                    // 0x28
@@ -686,9 +686,9 @@ public:
 class DestructibleObjectData
 {
 public:
-    uint32_t unk00;                        // 0x00
+    uint32_t iHealth;                        // 0x00
     uint8_t numStages;                     // 0x04
-    uint8_t unk05;                         // 0x05
+    uint8_t cFlags;                         // 0x05
     uint8_t unk06;                         // 0x06
     uint8_t unk07;                         // 0x07
     DestructibleObjectStage** stages;      // 0x08
@@ -1343,8 +1343,8 @@ const char* BSFixedString_QString(const BSFixedString* string);
 struct NiAVObject
 {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Slot3();
     virtual NiNode* GetAsNiNode();  // slot 4
 };

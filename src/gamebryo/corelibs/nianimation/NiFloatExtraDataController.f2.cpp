@@ -13,16 +13,16 @@ namespace ns_NiTimeController_DontDoUpdate {
 class NiObject {
 public:
     virtual ~NiObject();
-    virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08();
-    virtual void V09(); virtual void V10(); virtual void V11(); virtual void V12();
-    virtual void V13(); virtual void V14(); virtual void V15(); virtual void V16();
-    virtual void V17(); virtual void V18(); virtual void V19(); virtual void V20();
-    virtual void V21(); virtual void V22(); virtual void V23(); virtual void V24();
-    virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28();
-    virtual void V29(); virtual void V30(); virtual void V31(); virtual void V32();
-    virtual void V33(); virtual void V34(); virtual void V35(); virtual void V36();
-    virtual void V37(); virtual void V38(); virtual void V39(); virtual void V40();
+    virtual void DeleteThis(); virtual void GetRTTI(); virtual void V03(); virtual void V04();
+    virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode(); virtual void IsGeometry();
+    virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape();
+    virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight();
+    virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject();
+    virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone();
+    virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize();
+    virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void V40();
     virtual void V41(); virtual void V42(); virtual void V43(); virtual void V44();
     virtual void V45();
     virtual float ComputeScaledTime(float fTime);

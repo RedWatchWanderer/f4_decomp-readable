@@ -613,26 +613,26 @@ extern "C" uint8_t hkbVariableBindingSet_vftable[];
 
 struct hkbVariableBindingSet {
     void* vftable;
-    uint32_t unk08;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0c;
-    void* unk10;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
+    void* m_bindings_m_data;
+    uint32_t m_bindings_m_size;
+    uint32_t m_bindings_m_capacityAndFlags;
+    uint32_t m_indexOfBindingToEnable;
     uint16_t unk24;
 };
 
 extern "C" hkbVariableBindingSet* hkbVariableBindingSet_ctor(hkbVariableBindingSet* self)
 {
-    self->unk08 = 0xffff0001U;
+    self->m_memSizeAndRefCount = 0xffff0001U;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     void* vt = hkbVariableBindingSet_vftable;
     self->vftable = vt;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->unk1c = 0x80000000U;
-    self->unk20 = 0xffffffffU;
-    self->unk10 = nullptr;
-    self->unk18 = 0;
+    self->m_bindings_m_capacityAndFlags = 0x80000000U;
+    self->m_indexOfBindingToEnable = 0xffffffffU;
+    self->m_bindings_m_data = nullptr;
+    self->m_bindings_m_size = 0;
     self->unk24 = 0;
     return self;
 }

@@ -635,7 +635,7 @@ namespace ns_hkArray_WriteLocation_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1099,15 +1099,15 @@ class hkRelocationInfo
 public:
     ~hkRelocationInfo();
 
-    void* unk00;
+    void* m_local_m_data;
     void* unk08;
-    void* unk10;
+    void* m_global_m_data;
     void* unk18;
-    void* unk20;
+    void* m_finish_m_data;
     void* unk28;
-    void* unk30;
+    void* m_imports_m_data;
     void* unk38;
-    void* unk40;
+    void* m_pool;
 };
 
 // src: PC_PDB_2019 0x1417e1b90
@@ -1881,15 +1881,15 @@ class hkRelocationInfo
 public:
     ~hkRelocationInfo();
 
-    uint64_t unk00;
+    uint64_t m_local_m_data;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_global_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_finish_m_data;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_imports_m_data;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_pool;
 };
 
 
@@ -1903,7 +1903,7 @@ namespace ns_hkArray_WriteLocation_hkContainerHeapAllocator_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

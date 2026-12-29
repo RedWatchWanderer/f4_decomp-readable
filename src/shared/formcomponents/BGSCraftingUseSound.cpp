@@ -10,11 +10,11 @@ namespace ns_BGSCraftingUseSound_ctor {
 class BGSCraftingUseSound {
 public:
     virtual ~BGSCraftingUseSound() {}
-    uint64_t unk08;
+    uint64_t pCraftingUseSound;
     BGSCraftingUseSound();
 };
 
-BGSCraftingUseSound::BGSCraftingUseSound() : unk08(0) {}
+BGSCraftingUseSound::BGSCraftingUseSound() : pCraftingUseSound(0) {}
 
 BGSCraftingUseSound* BGSCraftingUseSound_ctor(BGSCraftingUseSound* self)
 {

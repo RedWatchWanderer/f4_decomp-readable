@@ -13,9 +13,9 @@ public:
     virtual ~BSPSysSubTexModifier();
 
     void* unk08;
-    void* unk10;
+    void* m_kName_pData;
     void* unk18;
-    void* unk20;
+    void* m_pkTarget;
     void* unk28;
     float startFrame;  // 30
     float startFrameFudge;  // 34

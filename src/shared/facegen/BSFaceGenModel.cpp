@@ -107,10 +107,10 @@ struct RefCounted
 struct BSFaceGenModel
 {
     void* vtable;
-    uint32_t unk08;
+    uint32_t m_uiRefCount;
     uint32_t unk0c;
-    RefCounted* unk10;
-    uint32_t unk18;
+    RefCounted* spMeshData_pPtr;
+    uint32_t MeshProtect_uiLock;
 };
 
 extern void* NiRefObject_vftable;
@@ -120,17 +120,17 @@ extern long NiRefObject_ms_uiObjects;
 BSFaceGenModel* BSFaceGenModel_ctor_2(BSFaceGenModel* self, BSFaceGenModel* source)
 {
     self->vtable = &NiRefObject_vftable;
-    self->unk08 = 0;
+    self->m_uiRefCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
 
     self->vtable = &BSFaceGenModel_vftable;
 
-    self->unk10 = source->unk10;
-    RefCounted* ref = source->unk10;
+    self->spMeshData_pPtr = source->spMeshData_pPtr;
+    RefCounted* ref = source->spMeshData_pPtr;
     if (ref)
         _InterlockedIncrement(&ref->refCount);
 
-    self->unk18 = 0;
+    self->MeshProtect_uiLock = 0;
     return self;
 }
 }   // namespace ns_BSFaceGenModel_ctor_2

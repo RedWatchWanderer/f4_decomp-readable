@@ -861,30 +861,30 @@ class BGSGamebryoSequenceGenerator
 public:
     virtual ~BGSGamebryoSequenceGenerator();
     virtual void V08();
-    virtual void V10();
-    virtual void V18();
-    virtual void V20();
-    virtual void V28();
-    virtual void V30();
-    virtual void V38();
-    virtual void V40();
-    virtual void V48();
-    virtual void V50();
-    virtual void V58();
-    virtual void V60();
-    virtual void V68();
-    virtual void V70();
-    virtual void V78();
-    virtual void V80();
-    virtual void V88();
-    virtual void V90();
-    virtual void V98();
-    virtual void VA0();
-    virtual void VA8();
-    virtual void VB0();
-    virtual void VB8();
-    virtual void VC0();
-    virtual void VC8();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
+    virtual void activate();
+    virtual void update();
+    virtual void handleEvent();
+    virtual void deactivate();
+    virtual void getMaxNumChildren();
+    virtual void getChildren();
+    virtual void isValid();
+    virtual void precompute();
+    virtual void cloneNode();
+    virtual void createInternalState();
+    virtual void getInternalState();
+    virtual void getInternalStateUser();
+    virtual void setInternalState();
+    virtual void setInternalStateUser();
+    virtual void getActiveEvents();
+    virtual void getActiveVariablesSpecial();
+    virtual void generate();
+    virtual void canRecycleOutput();
+    virtual void updateSync();
     virtual void SetLoadedValue(const hkbContext& arContext, float afValue);    // d0
 };
 
@@ -972,12 +972,12 @@ struct hkbLayerGenerator
 {
     virtual void vf0() {}
     virtual void vf1() {}
-    virtual void vf2() {}
-    virtual void vf3() {}
-    virtual void vf4() {}
-    virtual void vf5() {}
-    virtual void vf6() {}
-    virtual void vf7() {}
+    virtual void getClassType() {}
+    virtual void deleteThisReferencedObject() {}
+    virtual void collectBindables() {}
+    virtual void copyVariablesToMembers() {}
+    virtual void copyVariableToEnable() {}
+    virtual void activate() {}
     virtual int update(const hkbContext* arContext, float arDeltaTime) { return 0; }   // slot 8 // src: PDB 1.10.155
 
     char pad8[0x80];                            // 0x08
@@ -1078,19 +1078,19 @@ class hkbTransitionEffect {
 public:
     virtual ~hkbTransitionEffect();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
+    virtual void activate();
+    virtual void update();
+    virtual void handleEvent();
+    virtual void deactivate();
+    virtual void getMaxNumChildren();
+    virtual void getChildren();
+    virtual void isValid();
+    virtual void precompute();
     virtual hkbTransitionEffect* clone(hkbBehaviorGraph* behavior);
 
     hkUint8 m_pad8[0x38];

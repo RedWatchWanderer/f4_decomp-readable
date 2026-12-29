@@ -26,10 +26,10 @@ public:
 class PipboyValue {
 public:
     virtual ~PipboyValue();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     __declspec(nothrow) virtual void SetDirty();
 
     uint32_t uiID;

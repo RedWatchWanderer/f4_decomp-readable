@@ -84,8 +84,8 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3 {};
 
 struct IMovementState {
   virtual ~IMovementState();
-  virtual void v1();
-  virtual void v2();
+  virtual void DoGetNumericID();
+  virtual void DoGetPathingLocation();
   virtual void DoGetLocation(NiPoint3 &arLocation) const;
   virtual void DoGetRotation(NiPoint3 &arRotation) const;
 };
@@ -143,10 +143,10 @@ public:
   virtual bool SelectIdle(const IdleSelectionMovementData &arData,
                           MovementSelectIdleUtils::SelectClosestIdleToPath &arFilter,
                           IdleResultMovementData &arOut);
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
+  virtual void RetrieveIdleData();
+  virtual void PlayIdle();
+  virtual void StopIdle();
+  virtual void FlushIdle();
 };
 
 namespace MovementSelectIdleUtils {
@@ -173,7 +173,7 @@ bool PickPathStartIdle(const IMovementState &arState,
       bResult = !abShouldApplyMotionCorrection ||
                 selector.BuildCorrectionData(arOutIdleData, arOutCorrection);
       if (!bResult)
-        arSelectIdleInterface.v5();
+        arSelectIdleInterface.FlushIdle();
     }
   }
   return bResult;
@@ -785,19 +785,19 @@ static inline __m128 Length3(__m128 v) {
 class IMovementQueryPathFollowing {
 public:
   virtual void vf00();
-  virtual void vf08();
-  virtual void vf10();
-  virtual void vf18();
-  virtual void vf20();
-  virtual void vf28();
-  virtual void vf30();
-  virtual void vf38();
-  virtual void vf40();
-  virtual void vf48();
-  virtual void vf50();
-  virtual void vf58();
-  virtual void vf60();
-  virtual void vf68();
+  virtual void QLastGoalReached();
+  virtual void QLastPathInterrupted();
+  virtual void QCurrentPathParameter();
+  virtual void IsPathing();
+  virtual void IsMoving();
+  virtual void GetCurrentRequest();
+  virtual void GetCurrentPath();
+  virtual void GetCurrentGoalAndRadius();
+  virtual void GetDistanceToCurrentGoal();
+  virtual void HasCurrentGoalAngle();
+  virtual void CalculateAnticipatedLocation();
+  virtual void CalculateAnticipatedLocationAndDirection();
+  virtual void CalculateMaximumSpeedToFollowPath();
   virtual bool GetPathPointAtDistance(float afDistance, NiPoint3 &arPoint,
                                       NiPoint3 &arTangent,
                                       const float &afStartHeading) const;

@@ -133,9 +133,9 @@ public:
 
 class IMovementMotionDrivenControl : public IMovementInterface {
 public:
-  virtual void Slot1();
-  virtual void Slot2();
-  virtual void Slot3();
+  virtual void SetAnimationDriven();
+  virtual void SetMotionDriven();
+  virtual void SetAnimationDrivenAllowRotation();
   virtual void GetMotionDriven();
   virtual bool IsNonMotionDriven() const;
   virtual bool IsAllowingRotation() const;
@@ -143,7 +143,7 @@ public:
 class MovementControllerNPC {
 public:
   virtual ~MovementControllerNPC();
-  virtual void Slot1();
+  virtual void RegisterInterface();
   virtual void Slot2();
   virtual IMovementMotionDrivenControl *GetInterfaceByName(const BSFixedString &arName);
 };

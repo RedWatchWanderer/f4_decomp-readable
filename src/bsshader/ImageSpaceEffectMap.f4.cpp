@@ -51,15 +51,15 @@ public:
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t pfVertexConstantGroup;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pfPixelConstantGroup;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t pInputTextures_m_pBase;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t pInputFilterModes_m_pBase;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
@@ -88,18 +88,18 @@ public:
 
     uint64_t unk8;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pEffectList_m_pBase;
     uint64_t unk20;
     NiTPrimitiveArray<ImageSpaceEffectParam*> EffectParamList;              // +0x28
     NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*> > Textures; // +0x40
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pVSTextures_m_pBase;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t pEffectInputs_m_pBase;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t pEffectOutput_m_pBase;
     uint64_t unk98;
     uint64_t unka0;
     uint64_t unka8;
@@ -116,14 +116,14 @@ public:
 class BSImagespaceShader : public BSShader, public ImageSpaceEffect
 {
 public:
-    uint64_t unk1c8;
-    uint64_t unk1d0;
+    uint64_t pTechniqueName;
+    uint64_t pFXFilename;
     uint64_t unk1d8;
-    uint64_t unk1e0;
+    uint64_t VertexConstantNamesA_pBuffer;
     uint64_t unk1e8;
     int32_t iVertexConstantCount; // +0x1f0
     uint32_t unk1f4;
-    uint64_t unk1f8;
+    uint64_t PixelConstantNamesA_pBuffer;
     uint64_t unk200;
     int32_t iPixelConstantCount;  // +0x208
 };

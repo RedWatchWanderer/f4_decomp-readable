@@ -104,13 +104,13 @@ struct BSDFPrePassShader {
     void* vtable;
     uint64_t unk08;
     void* vtableReload;
-    uint32_t unk18;
+    uint32_t iShaderType;
 };
 
 extern "C" BSDFPrePassShader* BSDFPrePassShader_ctor(BSDFPrePassShader* self)
 {
     BSShader_ctor(self, "DFPrepass");
-    self->unk18 = 4;
+    self->iShaderType = 4;
     self->vtable = &BSDFPrePassShader_vftable_NiRefObject;
     self->vtableReload = &BSDFPrePassShader_vftable_BSReloadShaderI;
     BSDFPrePassShader_pInstance = self;

@@ -54,24 +54,24 @@ public:
 };
 class TESNPC : public TESForm {
 public:
-  virtual void slot74();
-  virtual void slot75();
-  virtual void slot76();
-  virtual void slot77();
+  virtual void IsBoundAnimObject();
+  virtual void GetWaterType();
+  virtual void IsAutoCalc();
+  virtual void SetAutoCalc();
   virtual void slot78();
-  virtual void slot79();
-  virtual void slot80();
-  virtual void slot81();
+  virtual void UnClone3D();
+  virtual void IsMarker();
+  virtual void IsOcclusionMarker();
   virtual void slot82();
-  virtual void slot83();
-  virtual void slot84();
-  virtual void slot85();
-  virtual void slot86();
-  virtual void slot87();
-  virtual void slot88();
-  virtual void slot89();
-  virtual void slot90();
-  virtual void slot91();
+  virtual void IncRef();
+  virtual void DecRef();
+  virtual void LoadGraphics();
+  virtual void CreateInstanceData();
+  virtual void GetBaseInstanceData();
+  virtual void GetAttachedMarkersVisible();
+  virtual void SetAttachedMarkersVisible();
+  virtual void QSupportsCountPerInstance();
+  virtual void SetObjectVoiceType();
   virtual BGSVoiceType *GetVoiceType() const;
 };
 class TESTopicInfo : public TESForm {

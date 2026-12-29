@@ -116,10 +116,10 @@ public:
     unsigned __int64 unkB8;
     float fHeadingOffset;
     float fLookingAngle;
-    unsigned __int64 unkC8;
-    unsigned __int64 unkD0;
-    unsigned __int64 unkD8;
-    unsigned __int64 unkE0;
+    unsigned __int64 AnimatedBoneName_pData;
+    unsigned __int64 p3rdPersonCameraObj;
+    unsigned __int64 p3rdPersonFOVControl;
+    unsigned __int64 spAnimatedBone_m_pObject;
     unsigned __int64 unkE8;
     unsigned __int64 unkF0;
     unsigned __int64 unkF8;

@@ -61,7 +61,7 @@ class CombatGroup
 {
 public:
     uint8_t unknown000[0x30];
-    uint32_t unknown030;
+    uint32_t MemberArray_iSize;
 };
 
 class CombatController
@@ -103,7 +103,7 @@ class BGSAttractionRule
 {
 public:
     uint8_t unknown000[0x2d];
-    uint8_t unknown02d;
+    uint8_t Data_bCombatTarget;
 };
 
 class BGSKeyword
@@ -148,7 +148,7 @@ class DestructibleObjectData
 {
 public:
     uint8_t unknown000[5];
-    uint8_t unknown005;
+    uint8_t cFlags;
 };
 
 class BGSDestructibleObjectForm
@@ -216,7 +216,7 @@ float CombatTacticalUtilities::CalculateAlternateTargetDPS(Actor& arActor, Actor
     if (fDistanceSquared >= arRange.fMinRange * arRange.fMinRange && fDistanceSquared <= arRange.fMaxRange * arRange.fMaxRange)
     {
         BGSDestructibleObjectForm* pDestructionForm = BGSDestructibleObjectForm::GetDestructionForm(arAlternateTarget.data.pObjectReference);
-        if (pDestructionForm->pData != 0 && (pDestructionForm->pData->unknown005 & 0x80) > 0)
+        if (pDestructionForm->pData != 0 && (pDestructionForm->pData->cFlags & 0x80) > 0)
         {
             float fTargetDistanceSquared = CombatUtilities::CalculateDistanceSquared(&arTarget, arAlternateTarget.data.Location);
             if (fTargetDistanceSquared < fCombatAlternateTargetSearchDistance.Float() * fCombatAlternateTargetSearchDistance.Float())
@@ -266,7 +266,7 @@ float CombatTacticalUtilities::CalculateAlternateTargetDPS(Actor& arActor, Actor
     if (bActorInGameFlag && bAlternateInGameFlag &&
         fDistanceSquared < fCombatAlternateTargetAttractionMaximumRange.Float() * fCombatAlternateTargetAttractionMaximumRange.Float() &&
         arActor.pCombatController != 0 &&
-        arActor.pCombatController->pCombatGroup->unknown030 >= static_cast<uint32_t>(iCombatAlternateTargetAttractionMinGroupCount.uValue.i) &&
+        arActor.pCombatController->pCombatGroup->MemberArray_iSize >= static_cast<uint32_t>(iCombatAlternateTargetAttractionMinGroupCount.uValue.i) &&
         fDistanceSquared >= arRange.fMinRange * arRange.fMinRange &&
         fDistanceSquared <= arRange.fMaxRange * arRange.fMaxRange &&
         arActor.CanAimAtPoint(arAlternateTarget.data.Location, DEG_45_CombatTacticalUtilities))
@@ -275,7 +275,7 @@ float CombatTacticalUtilities::CalculateAlternateTargetDPS(Actor& arActor, Actor
         if (pKeyword != 0)
         {
             BGSAttractionRule* pRule = BGSKeyword::GetAttractionRuleForKeyword(pKeyword);
-            if (pRule != 0 && pRule->unknown02d != 0 && arAlternateTarget.IsAnOwner(&arTarget, true, true))
+            if (pRule != 0 && pRule->Data_bCombatTarget != 0 && arAlternateTarget.IsAnOwner(&arTarget, true, true))
                 fResult = 1.0f - fDistanceSquared / (fCombatAlternateTargetAttractionMaximumRange.Float() * fCombatAlternateTargetAttractionMaximumRange.Float());
         }
     }

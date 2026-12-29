@@ -345,16 +345,16 @@ class CombatBehaviorTreeNode
 {
 public:
     virtual ~CombatBehaviorTreeNode();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
+    virtual void GetName();
+    virtual void Enter();
+    virtual void Exit();
+    virtual void Update();
+    virtual void Abort();
+    virtual void SaveGame();
     // src: reasoned name (slot 7, loads the node's state for the thread)
     virtual void LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer) const;
-    virtual void vf08();
-    virtual void vf09();
+    virtual void Validate();
+    virtual void GetType();
     // src: reasoned name (slot 10, updates the context object the node keeps on the thread's stack)
     virtual void UpdateContext(CombatBehaviorThread* thread, void* context) const;
 
@@ -987,12 +987,12 @@ class CombatBehaviorTreeNode
 {
 public:
     virtual ~CombatBehaviorTreeNode();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
+    virtual void GetName();
+    virtual void Enter();
+    virtual void Exit();
+    virtual void Update();
+    virtual void Abort();
+    virtual void SaveGame();
     // src: reasoned name (slot 7, loads the node's state for the thread)
     virtual void LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer) const;
 
@@ -1181,12 +1181,12 @@ class CombatBehaviorTreeNode
 {
 public:
     virtual ~CombatBehaviorTreeNode();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
+    virtual void GetName();
+    virtual void Enter();
+    virtual void Exit();
+    virtual void Update();
+    virtual void Abort();
+    virtual void SaveGame();
     // src: reasoned name (slot 7, loads the node's state for the thread)
     virtual void LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer) const;
 
@@ -1545,11 +1545,11 @@ class CombatBehaviorTreeNode
 {
 public:
     virtual ~CombatBehaviorTreeNode();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
+    virtual void GetName();
+    virtual void Enter();
+    virtual void Exit();
+    virtual void Update();
+    virtual void Abort();
     // src: reasoned name (slot 6, saves the node's state for the thread)
     virtual void SaveGame(CombatBehaviorThread* thread, BGSSaveFormBuffer* buffer) const;
 
@@ -1696,12 +1696,12 @@ class CombatBehaviorTreeNode
 {
 public:
     virtual ~CombatBehaviorTreeNode();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
+    virtual void GetName();
+    virtual void Enter();
+    virtual void Exit();
+    virtual void Update();
+    virtual void Abort();
+    virtual void SaveGame();
     // src: reasoned name (slot 7, loads the node's state for the thread)
     virtual void LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer) const;
 

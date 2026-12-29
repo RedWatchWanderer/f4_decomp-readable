@@ -61,6 +61,7 @@ public:
     virtual ExtendedInterface* getExtendedInterface() { return 0; }                           // 58
 };
 
+class hkMemoryAllocator;
 class hkLifoAllocator : public hkMemoryAllocator
 {
 public:
@@ -83,6 +84,14 @@ protected:
     hkMemoryAllocator* m_slabAllocator;        // 38
     hkMemoryAllocator* m_largeAllocator;       // 40
     hkMemoryAllocator* m_internalAllocator;    // 48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void quit(hkMemoryAllocator **);
+    void *fastBlockAlloc(int);
+    void fastBlockFree(void *, int);
+    void *allocateFromNewSlab(int);
+    void slowBlockFree(void *, int);
 };
 
 class hkMemoryRouter
@@ -108,6 +117,13 @@ protected:
     Allocator* m_solver;           // 68
     void* m_userData;              // 70
     hkUint32 m_refObjLocalStore;   // 78
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void *alignedAlloc(hkMemoryAllocator &, int, int);
+    static void alignedFree(hkMemoryAllocator &, void *);
+    static void *easyAlloc(hkMemoryAllocator &, int);
+    static void easyFree(hkMemoryAllocator &, void *);
 };
 
 // The container heap allocator. Its static instance (s_alloc in the SDK) is not in the symbol map; units declare it by
@@ -124,6 +140,10 @@ struct hkContainerHeapAllocator
         virtual void getMemoryStatistics(MemoryStatistics& u) const;
         virtual int getAllocatedSize(const void* obj, int nbytes) const;
     };
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    hkMemoryAllocator &get(const void *);
 };
 
 inline hkMemoryRouter& __cdecl hkMemoryRouter::getInstance()
@@ -144,6 +164,10 @@ public:
 
 protected:
     __forceinline hkBaseObject() {}
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };
 
 class hkReferencedObject : public hkBaseObject
@@ -183,6 +207,12 @@ protected:
 
 private:
     hkUint32 m_memSizeAndRefCount;   // 08: reference count in the low 16 bits, memory size and flags in the high 16
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
+    void setMemorySizeAndFlags(int);
+    static void removeReferences(const hkReferencedObject **, int, int);
 };
 
 // Atomically increments the reference count (objects with a memory size of 0 are not reference counted).

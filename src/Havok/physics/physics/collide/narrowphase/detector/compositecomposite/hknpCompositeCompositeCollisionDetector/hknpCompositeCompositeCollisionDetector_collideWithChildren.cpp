@@ -394,12 +394,12 @@ class hknpModifier
     virtual void getEnabledFunctions() = 0;
     virtual void manifoldCreatedCallback() = 0;
     virtual void manifoldProcessCallback() = 0;
-    virtual void unknown20() = 0;
-    virtual void unknown28() = 0;
-    virtual void unknown30() = 0;
-    virtual void unknown38() = 0;
-    virtual void unknown40() = 0;
-    virtual void unknown48() = 0;
+    virtual void manifoldDestroyedCallback() = 0;
+    virtual void postContactJacobianSetup() = 0;
+    virtual void postContactJacobianReused() = 0;
+    virtual void postContactSolve() = 0;
+    virtual void postContactImpulseClipped() = 0;
+    virtual void postConstraintExport() = 0;
     virtual int postCompositeQueryAabb(const hknpSimulationThreadContext& tl, const hknpModifierSharedData& sharedData,
                                        const hknpAabbQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
                                        const hknpShapeQueryInfo& targetShapeInfo, unsigned int* keys, int numKeys,
@@ -410,8 +410,8 @@ class hknpModifier
 class hknpConstraintSolver : public hkReferencedObject
 {
   public:
-    virtual void unknown20() = 0;
-    virtual void unknown28() = 0;
+    virtual void allocateTemps() = 0;
+    virtual void solveJacobians() = 0;
     virtual void unknown30() = 0;
     virtual void unknown38() = 0;
     virtual void unknown40() = 0;

@@ -36,7 +36,7 @@ class hkReferencedObject
 public:
 	virtual void Unknown00();
 	virtual void Unknown01();
-	virtual void Unknown02();
+	virtual void getClassType();
 	virtual void DeleteThis() const;
 
 	union
@@ -501,7 +501,7 @@ class hkReferencedObject
 public:
 	virtual void Unknown00();
 	virtual void Unknown01();
-	virtual void Unknown02();
+	virtual void getClassType();
 	virtual void DeleteThis() const;
 
 	union

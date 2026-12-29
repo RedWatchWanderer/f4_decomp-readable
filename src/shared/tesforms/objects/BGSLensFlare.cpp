@@ -24,9 +24,9 @@ public:
     TESForm() { TESForm_ctor(this); }
     virtual void Unk00();
 
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
-    uint16_t unk18;
+    uint16_t sInGameFormFlags;
     uint8_t formType;
     uint8_t unk1b;
 };
@@ -60,14 +60,14 @@ class BSLensFlareRenderData {
 public:
     BSLensFlareRenderData()
     {
-        unk48 = 0;
+        uiRefCount = 0;
     }
 
     float fadeDistRadiusScale;
     float colorInfluence;
     BSLensFlareSpriteArray sprites;
     LensFlarePair unk40;
-    uint32_t unk48;
+    uint32_t uiRefCount;
 };
 
 // src: PC_PDB_2019 0x1402ef740

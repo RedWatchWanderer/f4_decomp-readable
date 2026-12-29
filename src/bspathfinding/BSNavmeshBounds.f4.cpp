@@ -119,7 +119,7 @@ private:
     // src: PC_PDB_2019 0x142513240
     EditorNavMeshBoundsTriangle* AddNewTri(EditorNavMeshBoundsVertex* a, EditorNavMeshBoundsVertex* b, EditorNavMeshBoundsVertex* c);
 
-    uint64_t unk00;
+    uint64_t Vertices_pScrapHeap;
     BSTArray<EditorNavMeshBoundsVertex*, BSTArrayHeapAllocator> vertices;
 };
 

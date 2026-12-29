@@ -212,15 +212,15 @@ class hkbnpPhysicsInterface {
 public:
     virtual void f00();
     virtual void f08();
-    virtual void f10();
-    virtual void f18();
-    virtual void f20();
-    virtual void f28();
-    virtual void f30();
-    virtual void f38();
-    virtual void f40();
-    virtual void f48();
-    virtual void f50();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void createRagdollInterface();
+    virtual void createCharacterController();
+    virtual void createRagdollController();
+    virtual void isRigidBodyInWorld();
+    virtual void isCollisionEnabled();
+    virtual void getGravity();
+    virtual void step();
     virtual void PostStep();  // +0x58
 };
 

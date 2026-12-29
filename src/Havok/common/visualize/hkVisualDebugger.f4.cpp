@@ -492,16 +492,16 @@ class hkSocket {
 public:
     virtual void slot0() = 0;
     virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
-    virtual void slot4() = 0;
-    virtual void slot5() = 0;
-    virtual void slot6() = 0;
-    virtual void slot7() = 0;
-    virtual void slot8() = 0;
-    virtual void slot9() = 0;
-    virtual void slot10() = 0;
-    virtual void slot11() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
+    virtual void isOk() = 0;
+    virtual void close() = 0;
+    virtual void read() = 0;
+    virtual void write() = 0;
+    virtual void connect() = 0;
+    virtual void listen() = 0;
+    virtual void asyncSelect() = 0;
+    virtual void canRead() = 0;
     virtual hkSocket* accept() = 0;      // vtable +0x60
 
     hkStreamReader* getReader() { return &m_reader; }

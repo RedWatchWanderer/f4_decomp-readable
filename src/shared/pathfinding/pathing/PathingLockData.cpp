@@ -123,13 +123,13 @@ public:
     virtual void Dummy0();
 
     uint32_t pad0c;
-    uint32_t field10;               // 0x10
+    uint32_t hActor_iBits;               // 0x10
     uint32_t pad14;
     uint8_t fields18[0x28];         // 0x18
     bool locked;                    // 0x40
 };
 
-PathingLockData::PathingLockData(const uint32_t* id, bool lockedFlag) throw() : field10(*id)
+PathingLockData::PathingLockData(const uint32_t* id, bool lockedFlag) throw() : hActor_iBits(*id)
 {
     InitializeFields0And8And10And18And20(fields18);
     locked = lockedFlag;

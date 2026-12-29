@@ -119363,7 +119363,7 @@
 },
 {
 "address":"0x14028d100",
-"symbol":"?Blend@TESRegionDataLandscape@ns_TESRegionDataLandscape_Blend@@QEAAPEAVTESRegionData@2@PEAV32@@Z",
+"symbol":"?Blend@TESRegionDataLandscape@ns_TESRegionDataLandscape_Blend@@UEAAPEAVTESRegionData@2@PEAV32@@Z",
 "size":55
 },
 {
@@ -188083,7 +188083,7 @@
 },
 {
 "address":"0x1405a8c90",
-"symbol":"?InitItemImpl@TESIdleForm@ns_TESIdleForm_InitItemImpl@@QEAAXXZ",
+"symbol":"?InitItemImpl@TESIdleForm@ns_TESIdleForm_InitItemImpl@@UEAAXXZ",
 "size":324
 },
 {

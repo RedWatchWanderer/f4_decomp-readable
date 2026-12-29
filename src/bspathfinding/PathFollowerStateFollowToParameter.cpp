@@ -261,12 +261,12 @@ public:
     virtual bool ReadBool(bool& arValue);
     virtual bool Unknown58();
     virtual bool Unknown60();
-    virtual bool Unknown68();
-    virtual bool Unknown70();
-    virtual bool Unknown78();
+    virtual bool DoReadPathingRequest();
+    virtual bool DoReadPathingSolution();
+    virtual bool DoReadPlayIdleResult();
     virtual bool Unknown80();
-    virtual bool Unknown88();
-    virtual bool Unknown90();
+    virtual bool GetType();
+    virtual bool GetStaticDataVersionNumber();
     virtual uint32_t GetDynamicDataVersionNumber() const;
 };
 
@@ -276,8 +276,8 @@ struct ICheckEndReachedFunctor;
 // Turns end-reached functors into ids for save games and back.  src: RTTI (ICheckEndReachedFunctorMapper)
 struct ICheckEndReachedFunctorMapper {
     virtual ~ICheckEndReachedFunctorMapper();
-    virtual uint32_t Unknown08(const ICheckEndReachedFunctor* apFunctor) const;
-    virtual const ICheckEndReachedFunctor* Unknown10(uint32_t auiID) const;
+    virtual uint32_t GetCheckEndReachedFunctorIndex(const ICheckEndReachedFunctor* apFunctor) const;
+    virtual const ICheckEndReachedFunctor* GetCheckEndReachedFunctorFromIndex(uint32_t auiID) const;
 };
 
 // A 16-byte aligned point.  src: PC_PDB_2019 NiPoint3A
@@ -365,7 +365,7 @@ void PathFollowerStateFollowPathToParameter::LoadGame(BSPathingStreamRead& arStr
     arStream.ReadFloat(fNextNodeParameter);
     uint32_t uifunctorIndex = 0xffffffff;
     arStream.ReadUInt32(uifunctorIndex);
-    pEndReachedFunctor = arFunctorMapper.Unknown10(uifunctorIndex);
+    pEndReachedFunctor = arFunctorMapper.GetCheckEndReachedFunctorFromIndex(uifunctorIndex);
     arStream.ReadBool(bActorVectorToPathContributing);
     arStream.ReadBool(bPassedParameterIsGoal);
     BSPathingStream::Trait<NiPoint3A>::Read(arStream, GoalPosition);

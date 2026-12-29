@@ -174,7 +174,7 @@ class BSTreeNode : public BSLeafAnimNode
 public:
     virtual void LoadBinary(NiStream& stream);
 
-    uint32_t field1e8;
+    uint32_t uiNumBranchesToAnimate;
     BSTreeNodeArray<uint64_t, BSTArrayHeapAllocator> childArray;  // +0x1f0
     BSTreeNodeArray<uint64_t, BSTArrayHeapAllocator> extraArray;  // +0x208
 };
@@ -196,7 +196,7 @@ void BSTreeNode::LoadBinary(NiStream& stream)
     for (int i = 0; i < count; ++i)
         stream.ReadLinkID();
     extraArray.SetSize(count);
-    field1e8 = count;
+    uiNumBranchesToAnimate = count;
 }
 }   // namespace ns_BSTreeNode_LoadBinary
 
@@ -337,10 +337,10 @@ struct NiStream
     virtual void Slot4();
     virtual void Slot5();
     virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
+    virtual void RegisterFixedString();
+    virtual void RegisterSaveObject();
+    virtual void ChangeObject();
+    virtual void GetLinkIDFromObject();
     virtual void SaveLinkID(NiAVObject* object);  // slot 11
 
     uint8_t pad08[0x3a0 - 0x08];

@@ -294,10 +294,10 @@ public:
 private:
     void* vtablePtr;
     void* base;
-    void* unk10;
+    void* pName;
     uint64_t extent;
     uint64_t cur;
-    uint32_t unk28;
+    uint32_t iAllocations;
     BSSpinLock lock;
 };
 

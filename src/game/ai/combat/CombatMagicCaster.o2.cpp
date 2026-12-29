@@ -106,7 +106,7 @@ public:
 
     void* unk08;
     void* source;                    // 10
-    void* unk18;
+    void* pMagic;
     CombatReanimateTarget* target;   // 20
     uint32_t value;                  // 28
 };
@@ -241,32 +241,32 @@ class MagicItem;
 // An inventory item of the combat AI.  src: PC_PDB_2019 (CombatInventoryItem)
 class CombatInventoryItem : public CombatFormObject {
 public:
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
+    virtual void CheckShouldEquip();
+    virtual void GetResource();
+    virtual void Equip();
+    virtual void Unequip();
+    virtual void IsValid();
+    virtual void GetDescription();
+    virtual void GetType();
+    virtual void GetEquipType();
+    virtual void GetCategory();
     virtual void Unk_15();
 };
 
 // A spell, staff or potion as a combat inventory item.  src: PC_PDB_2019 (CombatInventoryItemMagic)
 class CombatInventoryItemMagic : public CombatInventoryItem {
 public:
-    virtual MagicItem* Unk_16() const;
+    virtual MagicItem* GetMagic() const;
 };
 
 // Casts the magic of an inventory item.  src: PC_PDB_2019 CombatMagicCaster
@@ -276,7 +276,7 @@ public:
     {
         CombatObjectT_LoadGame_CombatFormObject(apLoadGameBuffer);
         spMagicItem = static_cast<CombatInventoryItemMagic*>(CombatObjectT<CombatFormObject, CombatObjectSaveLoadManager, BGSSaveFormBuffer, BGSLoadFormBuffer>::Load(apLoadGameBuffer));
-        pMagic = spMagicItem->Unk_16();
+        pMagic = spMagicItem->GetMagic();
     }
 
     NiPointer<CombatInventoryItemMagic> spMagicItem;
@@ -1347,10 +1347,10 @@ namespace ns_CombatMagicCaster_lambda_4500b518_operator_call {
 struct TESForm
 {
     uint64_t vtable;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint16_t unk18;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
     uint8_t formType;
 };
 
@@ -19166,9 +19166,9 @@ struct MagicItem {
     uint64_t unk28;
     uint32_t unk30;
     uint32_t unk34;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
-    uint32_t unk48;
+    uint32_t ObjectTemplate_ItemA_iSize;
     uint32_t unk4c;
     uint32_t unk50;
 };
@@ -19660,9 +19660,9 @@ struct MagicItem {
     uint64_t unk28;
     uint32_t unk30;
     uint32_t unk34;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
-    uint32_t unk48;
+    uint32_t ObjectTemplate_ItemA_iSize;
     uint32_t unk4c;
     uint32_t unk50;
 };

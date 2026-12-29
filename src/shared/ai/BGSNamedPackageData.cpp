@@ -513,17 +513,17 @@ public:
 class IPackageData {
 public:
     virtual ~IPackageData();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
+    virtual void InitItem();
+    virtual void Load();
+    virtual void Copy();
     // Whether this data differs from the baseline data of the same type.
-    virtual bool vf04(const IPackageData* apBaseline) const;
-    virtual void vf05();
-    virtual void vf06();
+    virtual bool Compare(const IPackageData* apBaseline) const;
+    virtual void Validate();
+    virtual void RemapInterruptData();
     virtual void SaveGame(BGSSaveGameBuffer* apBuffer) const;
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf10();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void GetDescription();
     virtual const BSFixedString& GetTypeName() const;
 };
 
@@ -559,7 +559,7 @@ void BGSPackageDataList::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, const BGS
         uint8_t uID = pUIDsA[i];
         const BSFixedString& rTypeName = pData->GetTypeName();
         IPackageData* pBaseline = apBaselineData->GetByUID(uID);
-        if (!(pBaseline->GetTypeName() == rTypeName) || pData->vf04(pBaseline)) {
+        if (!(pBaseline->GetTypeName() == rTypeName) || pData->Compare(pBaseline)) {
             ++uiSaved;
             apSaveGameBuffer->SaveData(uID);
             apSaveGameBuffer->SaveString(rTypeName.QString(), 0);
@@ -637,15 +637,15 @@ class IPackageData
 public:
     virtual ~IPackageData();
     virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
+    virtual void Load();
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Validate();
+    virtual void RemapInterruptData();
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void GetDescription();
     virtual const BSFixedString& QType() const = 0;
 };
 

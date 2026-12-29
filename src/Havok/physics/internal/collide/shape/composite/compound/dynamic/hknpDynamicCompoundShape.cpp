@@ -397,10 +397,10 @@ class hknpShape
 public:
     virtual ~hknpShape();
     virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
-    virtual void vf28();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
     virtual void calcAabb(const hkTransformf& transform, hkAabb& aabbOut) const;
 };
 
@@ -2127,9 +2127,9 @@ struct QueryTarget {
 struct hknpShapeTagCodec {
     virtual void vf00();
     virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void overrideInitialFilterData();
     virtual void decode(uint16_t shapeTag, int context, const void* body, const hknpShape* rootShape,
         const hknpShape* parentShape, uint32_t shapeKey, const hknpShape* shape, hknpQueryFilterData* filterData);
 };
@@ -3429,9 +3429,9 @@ namespace ns_hkArrayUtil_destruct_DynamicStorage16_SAHBin {
 class hkMemoryAllocator {
 public:
     virtual ~hkMemoryAllocator();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void bufFree(void* pointer, int32_t bytes);
 };
 
@@ -22972,9 +22972,9 @@ namespace ns_hkArray_dtor_DynamicStorage16_SAHTask {
 class hkMemoryAllocator {
 public:
     virtual void f0() throw();
-    virtual void f1() throw();
-    virtual void f2() throw();
-    virtual void f3() throw();
+    virtual void blockAlloc() throw();
+    virtual void blockFree() throw();
+    virtual void bufAlloc() throw();
     virtual void bufFree(void* p, int32_t numBytes) throw();
 };
 struct hkContainerHeapAllocator;

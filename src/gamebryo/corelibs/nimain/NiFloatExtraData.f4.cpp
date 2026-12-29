@@ -128,10 +128,10 @@ public:
 // src: RTTI
 class NiFloatExtraData : public NiExtraData {
 public:
-    NiFloatExtraData() : field018(0.0f) {}
+    NiFloatExtraData() : m_fValue(0.0f) {}
     static NiObject* CreateObject();
 
-    float field018;  // src: reasoned (+0x18)
+    float m_fValue;  // src: reasoned (+0x18)
     uint32_t unk01c;  // src: reasoned (not set by the constructor)
 };
 

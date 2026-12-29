@@ -1462,9 +1462,9 @@ enum ErrorCode {
 class BSStorage {
 public:
     virtual ~BSStorage();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual BSStorageDefs::ErrorCode Read(uint64_t auiNumBytes, void* apBuffer) const;
     virtual BSStorageDefs::ErrorCode Write(uint64_t auiNumBytes, const void* apBuffer);
 };

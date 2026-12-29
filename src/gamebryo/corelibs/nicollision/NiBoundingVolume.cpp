@@ -123,7 +123,7 @@ class NiBoundingVolume
 {
 public:
     virtual ~NiBoundingVolume();
-    virtual void vf01();
+    virtual void SaveBinary();
     virtual void vf02();
     virtual int Type() const; // slot 3
     static bool TestIntersect(float fTime, const NiBoundingVolume& kBV0, const NiPoint3& kVel0, const NiBoundingVolume& kBV1, const NiPoint3& kVel1);
@@ -180,7 +180,7 @@ namespace ns_NiBoundingVolume_TestTriIntersect {
 class NiBoundingVolume
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02();
+    virtual void LoadBinary(); virtual void SaveBinary(); virtual void v02();
     virtual int Type() const;
 
     static bool TestTriIntersect(float fTime, const NiBoundingVolume& kBV0, const NiPoint3& kVel0, const NiPoint3& kVert0, const NiPoint3& kVert1, const NiPoint3& kVert2, const NiPoint3& kVel1);
@@ -203,7 +203,7 @@ namespace ns_NiBoundingVolume_FindTriIntersect {
 class NiBoundingVolume {
 public:
     virtual ~NiBoundingVolume();
-    virtual void Slot1() = 0;
+    virtual void SaveBinary() = 0;
     virtual void Slot2() = 0;
     virtual int GetType() const = 0;
     static bool FindTriIntersect(float time, const NiBoundingVolume& volume, const NiPoint3& velocity, const NiPoint3& first, const NiPoint3& second, const NiPoint3& third, const NiPoint3& triangleVelocity, float& hitTime, NiPoint3& point, bool calcNormals, NiPoint3& normal, NiPoint3& triangleNormal);

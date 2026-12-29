@@ -316,8 +316,8 @@ extern "C" void TESObjectREFR_AddMasterParticleAddonNodes(NiNode* apNode, bool a
 // NiAVObject vtable: IsNode_2 is the fifth virtual (src: reasoned).
 struct NiAVObject {
     virtual void slot0() {}
-    virtual void slot1() {}
-    virtual void slot2() {}
+    virtual void DeleteThis() {}
+    virtual void GetRTTI() {}
     virtual void slot3() {}
     virtual NiNode* IsNode_2() { return nullptr; }
 };
@@ -2029,7 +2029,7 @@ extern NiRTTI BSPSysArrayEmitter_ms_RTTI;
 struct NiAVObject
 {
     virtual void v0();
-    virtual void v1();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI() const;
     char unk08[0x168];
     struct Node { Node* next; void* unk08; NiAVObject* obj; };
@@ -3449,13 +3449,13 @@ class NiNode;
 class NiObjectNET {
 public:
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
     NiExtraData* GetExtraData(const BSFixedString& arName) const;
 };
 
 class NiAVObject : public NiObjectNET {
 public:
-    virtual void unk10();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual NiNode* GetNiNode();   // +0x20
 };
@@ -3468,9 +3468,9 @@ public:
 class NiNode : public NiAVObject {
 public:
     void* unk008;
-    void* unk010;
-    void* unk018;
-    void* unk020;
+    void* m_kName_pData;
+    void* m_spControllers_m_pObject;
+    void* pExtra;
     NiNode* parent;      // +0x28
     void* unk030;
     void* unk038;
@@ -3498,9 +3498,9 @@ public:
     void* unk0e8;
     void* unk0f0;
     void* unk0f8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
+    void* m_spCollisionObject_m_pObject;
+    void* m_uFlags_Flags;
+    void* uiUserData;
     void* unk118;
     void* unk120;
     NiAVObject** children;   // +0x128
@@ -3510,7 +3510,7 @@ public:
 
 struct RefAttachTechniqueInput {
     void* unk00;             // +0x00
-    void* unk08;             // +0x08
+    void* spRoot_m_pObject;             // +0x08
     NiAVObject* object;      // +0x10
     uint32_t attach;         // +0x18
     uint32_t unk1c;          // +0x1c
@@ -3628,63 +3628,63 @@ bool BGSMultiTechniqueAttach_AttachPolicy_Process(void* ctx, void** out, SourceT
 namespace ns_BGSNamedNodeAttach_AttachPolicy_Process {
 struct NiAVObject {  // src: RTTI
     virtual void v00() = 0;
-    virtual void v01() = 0;
-    virtual void v02() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void GetRTTI() = 0;
     virtual void v03() = 0;
     virtual NiAVObject* IsNode() = 0;
-    virtual void v05() = 0;
-    virtual void v06() = 0;
-    virtual void v07() = 0;
-    virtual void v08() = 0;
-    virtual void v09() = 0;
-    virtual void v10() = 0;
-    virtual void v11() = 0;
-    virtual void v12() = 0;
-    virtual void v13() = 0;
-    virtual void v14() = 0;
-    virtual void v15() = 0;
-    virtual void v16() = 0;
-    virtual void v17() = 0;
-    virtual void v18() = 0;
-    virtual void v19() = 0;
-    virtual void v20() = 0;
-    virtual void v21() = 0;
-    virtual void v22() = 0;
-    virtual void v23() = 0;
-    virtual void v24() = 0;
-    virtual void v25() = 0;
-    virtual void v26() = 0;
-    virtual void v27() = 0;
-    virtual void v28() = 0;
-    virtual void v29() = 0;
-    virtual void v30() = 0;
-    virtual void v31() = 0;
-    virtual void v32() = 0;
-    virtual void v33() = 0;
-    virtual void v34() = 0;
-    virtual void v35() = 0;
-    virtual void v36() = 0;
-    virtual void v37() = 0;
-    virtual void v38() = 0;
-    virtual void v39() = 0;
-    virtual void v40() = 0;
-    virtual void v41() = 0;
-    virtual void v42() = 0;
-    virtual void v43() = 0;
-    virtual void v44() = 0;
-    virtual void v45() = 0;
-    virtual void v46() = 0;
-    virtual void v47() = 0;
-    virtual void v48() = 0;
-    virtual void v49() = 0;
-    virtual void v50() = 0;
-    virtual void v51() = 0;
-    virtual void v52() = 0;
-    virtual void v53() = 0;
-    virtual void v54() = 0;
-    virtual void v55() = 0;
-    virtual void v56() = 0;
-    virtual void v57() = 0;
+    virtual void IsSwitchNode() = 0;
+    virtual void IsFadeNode() = 0;
+    virtual void IsMultiBoundNode() = 0;
+    virtual void IsGeometry() = 0;
+    virtual void IsTriStrips() = 0;
+    virtual void IsTriShape() = 0;
+    virtual void IsDynamicTriShape() = 0;
+    virtual void IsSegmentedTriShape() = 0;
+    virtual void IsSubIndexTriShape() = 0;
+    virtual void IsNiGeometry() = 0;
+    virtual void IsNiTriBasedGeom() = 0;
+    virtual void IsNiTriShape() = 0;
+    virtual void IsParticlesGeom() = 0;
+    virtual void IsParticleSystem() = 0;
+    virtual void IsLinesGeom() = 0;
+    virtual void IsLight() = 0;
+    virtual void IsBhkNiCollisionObject() = 0;
+    virtual void IsBhkBlendCollisionObject() = 0;
+    virtual void IsBhkRigidBody() = 0;
+    virtual void IsBhkLimitedHingeConstraint() = 0;
+    virtual void IsbhkNPCollisionObject() = 0;
+    virtual void CreateClone() = 0;
+    virtual void LoadBinary() = 0;
+    virtual void LinkObject() = 0;
+    virtual void RegisterStreamables() = 0;
+    virtual void SaveBinary() = 0;
+    virtual void IsEqual() = 0;
+    virtual void ProcessClone() = 0;
+    virtual void PostLinkObject() = 0;
+    virtual void StreamCanSkip() = 0;
+    virtual void GetStreamableRTTI() = 0;
+    virtual void GetBlockAllocationSize() = 0;
+    virtual void GetGroup() = 0;
+    virtual void SetGroup() = 0;
+    virtual void IsNiControllerManager() = 0;
+    virtual void UpdateControllers() = 0;
+    virtual void PerformOp() = 0;
+    virtual void AttachProperty() = 0;
+    virtual void SetMaterialNeedsUpdate() = 0;
+    virtual void SetDefaultMaterialNeedsUpdateFlag() = 0;
+    virtual void SetAppCulled() = 0;
+    virtual void GetObjectByName() = 0;
+    virtual void SetSelectiveUpdateFlags() = 0;
+    virtual void UpdateDownwardPass() = 0;
+    virtual void UpdateSelectedDownwardPass() = 0;
+    virtual void UpdateRigidDownwardPass() = 0;
+    virtual void UpdateWorldBound() = 0;
+    virtual void UpdateWorldData() = 0;
+    virtual void UpdateTransformAndBounds() = 0;
+    virtual void UpdateTransforms() = 0;
+    virtual void PreAttachUpdate() = 0;
+    virtual void PostAttachUpdate() = 0;
+    virtual void OnVisible() = 0;
     virtual void AttachChild(NiAVObject* child, bool firstAvail) = 0;
 };
 
@@ -3811,8 +3811,8 @@ class NiAVObject
 {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v03();
     virtual NiNode* GetAsNiNode();
 };

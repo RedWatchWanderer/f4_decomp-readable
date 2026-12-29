@@ -796,14 +796,14 @@ struct hknpBody
     unsigned int broadPhaseId;
     unsigned short materialId;
     unsigned char qualityId;
-    unsigned char unk73;
+    unsigned char m_timAngle;
     unsigned int unk74;
-    unsigned int unk78;
-    unsigned short unk7c;
+    unsigned int m_indexIntoActiveListOrDeactivatedIslandId;
+    unsigned short m_radiusOfComCenteredBoundingSphere_m_value;
     unsigned char spuFlags;
-    unsigned char unk7f;
-    uint64_t unk80;
-    uint64_t unk88;
+    unsigned char m_shapeSizeDiv16;
+    uint64_t m_motionToBodyRotation_m_vec;
+    uint64_t m_userData;
 };
 
 struct hknpBodyCinfo

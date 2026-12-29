@@ -107,33 +107,33 @@ public:
 class hkDataArrayImpl : public hkDataRefCounted
 {
 public:
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
+    virtual void getType() = 0;
+    virtual void clear() = 0;
+    virtual void reserve() = 0;
     virtual void setSize(int size) = 0;
 };
 
 class hkDataClassImpl : public hkDataRefCounted
 {
 public:
-    virtual void unk08() = 0;
+    virtual void getWorld() = 0;
     virtual const char* getName() const = 0;
 };
 
 class hkDataObjectImpl : public hkDataRefCounted
 {
 public:
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
+    virtual void getHandle() = 0;
+    virtual void getClass() = 0;
+    virtual void accessByName() = 0;
+    virtual void hasMember() = 0;
+    virtual void getMemberIterator() = 0;
     virtual void isValid() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
+    virtual void getNextMember() = 0;
+    virtual void getMemberName() = 0;
+    virtual void getMemberValue() = 0;
     virtual hkDataArrayImpl* asArray(const _hkDataObject_MemberHandle* handle) = 0;
-    virtual void unk58() = 0;
+    virtual void asString() = 0;
     virtual void asInt() = 0;
     virtual void asObject() = 0;
     virtual void asVec() = 0;
@@ -222,17 +222,17 @@ class hkDataWorld
 public:
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
+    virtual void newClass() = 0;
+    virtual void newObject() = 0;
     virtual hkDataArrayImpl* newArray(hkDataObject& obj, const _hkDataObject_MemberHandle* handle,
                                       const hkDataClass_MemberInfo& minfo) = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
+    virtual void getType() = 0;
+    virtual void getContents() = 0;
+    virtual void findAllClasses() = 0;
     virtual hkDataClassImpl* findClass(const char* name) = 0;
-    virtual void unk58() = 0;
+    virtual void findObject() = 0;
     virtual hkTypeManager& getTypeManager() = 0;
 };
 

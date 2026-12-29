@@ -884,9 +884,9 @@ namespace ns_hkpBallSocketConstraintAtom_addToConstraintInfo {
 struct hkpConstraintInfo
 {
     uint8_t unknown000[0x4];
-    uint32_t unknown004;
-    uint32_t unknown008;
-    uint32_t unknown00c;
+    uint32_t m_sizeOfSchemas;
+    uint32_t m_numSolverResults;
+    uint32_t m_numSolverElemTemps;
 };
 
 struct hkpBallSocketConstraintAtom
@@ -896,9 +896,9 @@ struct hkpBallSocketConstraintAtom
 
 void hkpBallSocketConstraintAtom_addToConstraintInfo(const hkpBallSocketConstraintAtom* object, hkpConstraintInfo& infoOut)
 {
-    infoOut.unknown004 += 0x90;
-    infoOut.unknown008 += 3;
-    infoOut.unknown00c += 3;
+    infoOut.m_sizeOfSchemas += 0x90;
+    infoOut.m_numSolverResults += 3;
+    infoOut.m_numSolverElemTemps += 3;
 }
 }   // namespace ns_hkpBallSocketConstraintAtom_addToConstraintInfo
 
@@ -1046,9 +1046,9 @@ namespace ns_hkpRagdollMotorConstraintAtom_addToConstraintInfo {
 struct hkpConstraintInfo
 {
     uint8_t unknown000[0x4];
-    uint32_t unknown004;
-    uint32_t unknown008;
-    uint32_t unknown00c;
+    uint32_t m_sizeOfSchemas;
+    uint32_t m_numSolverResults;
+    uint32_t m_numSolverElemTemps;
 };
 
 struct hkpRagdollMotorConstraintAtom
@@ -1058,9 +1058,9 @@ struct hkpRagdollMotorConstraintAtom
 
 void hkpRagdollMotorConstraintAtom_addToConstraintInfo(const hkpRagdollMotorConstraintAtom* object, hkpConstraintInfo& info)
 {
-    info.unknown004 += 0xc0;
-    info.unknown008 += 6;
-    info.unknown00c += 6;
+    info.m_sizeOfSchemas += 0xc0;
+    info.m_numSolverResults += 6;
+    info.m_numSolverElemTemps += 6;
 }
 }   // namespace ns_hkpRagdollMotorConstraintAtom_addToConstraintInfo
 

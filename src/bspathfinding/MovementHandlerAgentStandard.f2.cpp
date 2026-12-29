@@ -37,7 +37,7 @@ class IMovementControllerRegisterInterface
 {
 public:
     virtual void Unk00();
-    virtual void Unk08();
+    virtual void RegisterInterface();
     virtual void Unk10();
     virtual IMovementControllerState* QueryState(const void* apType);
 };
@@ -324,21 +324,21 @@ void DampenFacingVelocity_float(float afCurrentVelocity, float afAngleToTarget, 
 // src: PC_PDB_2019 (0xe0 bytes; the obstacle arenas, translation and goal data are not touched here)
 struct MovementHandlerUpdateDataSmallDelta
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t MovingSphereObstacles_pScrapHeap;
+    uint64_t MovingSphereObstacles_pHead;
+    uint64_t MovingSphereObstacles_ppTail;
+    uint64_t MovingSphereObstacles_pCurr;
+    uint64_t MovingSphereObstacles_pAvail;
+    uint64_t MovingSphereObstacles_pCurrAddPos;
+    uint64_t MovingSphereObstacles_pCurrHeadPos;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t PolygonObstacles_pScrapHeap;
+    uint64_t PolygonObstacles_pHead;
+    uint64_t PolygonObstacles_ppTail;
+    uint64_t PolygonObstacles_pCurr;
+    uint64_t PolygonObstacles_pAvail;
+    uint64_t PolygonObstacles_pCurrAddPos;
+    uint64_t PolygonObstacles_pCurrHeadPos;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
@@ -348,7 +348,7 @@ struct MovementHandlerUpdateDataSmallDelta
     uint64_t unkA8;
     uint64_t unkB0;
     uint64_t unkB8;
-    uint32_t unkC0;
+    uint32_t fRequestedSpeedAtAction;
     float fTimeDelta;          // 0xc4
     float fMaxAcceleration;    // 0xc8
     float fMaxDeceleration;    // 0xcc
@@ -382,7 +382,7 @@ class IMovementControllerRegisterInterface
 {
 public:
     virtual ~IMovementControllerRegisterInterface();
-    virtual void Slot08();
+    virtual void RegisterInterface();
     virtual void Slot10();
     virtual RegisteredInterfaceStandIn* Slot18(const unsigned int& arType);
 };

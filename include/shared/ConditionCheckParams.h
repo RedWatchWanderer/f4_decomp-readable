@@ -4,6 +4,7 @@
 class TESObjectREFR;
 
 // What a condition function is evaluated against; the constructor fills in the subject and clears the rest.
+class TESForm;
 struct ConditionCheckParams {
     TESObjectREFR* subject;  // 00
     void* unk08;
@@ -21,4 +22,9 @@ struct ConditionCheckParams {
     bool unk64;
 
     ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subjectRef);  // ConditionCheckParams constructor
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void InitFromForm(const TESForm *);
+    void ClearExtraForms();
 };

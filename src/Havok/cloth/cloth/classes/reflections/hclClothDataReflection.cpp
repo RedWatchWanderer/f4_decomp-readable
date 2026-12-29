@@ -378,7 +378,7 @@ struct MemoryHeap
     virtual ~MemoryHeap();
     virtual void* Allocate(size_t size, uint32_t alignment);
     virtual void* Reallocate(void* block, size_t size, uint32_t alignment);
-    virtual void Unknown18();
+    virtual void ContainsBlockImpl();
     virtual void Deallocate(void* block, uint32_t size);
 };
 

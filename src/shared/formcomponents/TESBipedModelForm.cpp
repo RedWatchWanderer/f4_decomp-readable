@@ -556,20 +556,20 @@ namespace ns_TESBipedModelForm_GetWorldModel_SEX {
 class TESModel {
 public:
     virtual ~TESModel();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk28();
     virtual void Copy(TESModel* source);
     virtual const char* GetName();
 
     BSFixedString name;  // +0x08
-    uint64_t unk10;      // +0x10
-    uint64_t unk18;      // +0x18
-    uint64_t unk20;      // +0x20
+    uint64_t pTexturesA;      // +0x10
+    uint64_t pMaterialsA;      // +0x18
+    uint64_t pAddonsA;      // +0x20
     uint32_t unk28;      // +0x28
-    uint8_t unk2c;       // +0x2c
+    uint8_t cFlags;       // +0x2c
     uint8_t pad2d[3];
 };
 

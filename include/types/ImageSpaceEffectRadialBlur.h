@@ -1,0 +1,15 @@
+// ImageSpaceEffectRadialBlur: class
+// src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
+#pragma once
+#include "f4_common.h"
+#include "shared/ImageSpaceEffect.h"
+
+class ImageSpaceEffectParam;
+class ImageSpaceManager;
+
+class ImageSpaceEffectRadialBlur : public ImageSpaceEffect
+{
+public:
+    virtual ~ImageSpaceEffectRadialBlur();
+    virtual void Setup(ImageSpaceManager *, ImageSpaceEffectParam *);
+};   // 0xb0

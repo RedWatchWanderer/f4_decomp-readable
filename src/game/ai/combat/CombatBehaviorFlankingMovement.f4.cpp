@@ -791,9 +791,9 @@ public:
 		PATH_STATE_FAILED = 6
 	};
 
-	virtual void vf02();
-	virtual void vf03();
-	virtual void vf04();
+	virtual void GetObjectType();
+	virtual void SaveGame();
+	virtual void LoadGame();
 	virtual void Update();
 
 	void Stop();
@@ -801,7 +801,7 @@ public:
 	template <class T> T* GetPathController() const { return static_cast<T*>(GetPathController(T::GetClassType())); }
 	bool IsActive() const { return eState >= 1 && eState <= 4; }
 
-	uint32_t unk10;
+	uint32_t hActor_iBits;
 	PATH_STATE eState;
 	uint32_t eRequestState;
 };
@@ -1576,25 +1576,25 @@ public:
 
 class CombatPath : public NiRefObject {
 public:
-  virtual void vf2();
-  virtual void vf3();
-  virtual void vf4();
-  virtual void vf5();
-  virtual void vf6();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
+  virtual void Update();
+  virtual void Queue();
   virtual void Start();
   virtual void vf8();
   virtual void vf9();
-  virtual void vf10();
-  virtual void vf11();
-  virtual void vf12();
+  virtual void GetPathDistance();
+  virtual void CheckFinalPathSegment();
+  virtual void CalculatePathLocation();
   virtual void vf13();
   virtual void vf14();
-  virtual void vf15();
-  virtual void vf16();
-  virtual void vf17();
-  virtual void vf18();
-  virtual void vf19();
-  virtual void vf20();
+  virtual void SetAccelerationDecelerationMult();
+  virtual void GetPathRequest();
+  virtual void GetRequest();
+  virtual void GetPathingRequest();
+  virtual void GetPathType();
+  virtual void GetRequestType();
   virtual void Initialize(CombatFlagsT<__int64> parameters);
 };
 class CombatPathingSearchPolicyStandard {
@@ -1783,17 +1783,17 @@ struct CommandOptions {
 class CombatDisableAimController : public NiRefObject {
 public:
   enum PRIORITY { FlankPriority = 5 };
-  virtual void vf2();
-  virtual void vf3();
-  virtual void vf4();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
   virtual void vf5();
   virtual void vf6();
   virtual void vf7();
   virtual void vf8();
   virtual void vf9();
   virtual void vf10();
-  virtual void vf11();
-  virtual void vf12();
+  virtual void CheckExactAim();
+  virtual void GetTargetLocation();
   virtual void Update();
   char command[0x24];
   unsigned Flags;
@@ -1994,11 +1994,11 @@ public:
 };
 class CombatPath : public NiRefObject {
 public:
-  virtual void vf2();
-  virtual void vf3();
-  virtual void vf4();
-  virtual void vf5();
-  virtual void vf6();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
+  virtual void Update();
+  virtual void Queue();
   virtual void Start();
   void AddAvoidNode(const BSPathingAvoidNode &);
 };
@@ -2151,17 +2151,17 @@ public:
 };
 class CombatAimController : public NiRefObject {
 public:
-  virtual void vf2();
-  virtual void vf3();
-  virtual void vf4();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
   virtual void vf5();
   virtual void vf6();
   virtual void vf7();
   virtual void vf8();
   virtual void vf9();
   virtual void vf10();
-  virtual void vf11();
-  virtual void vf12();
+  virtual void CheckExactAim();
+  virtual void GetTargetLocation();
   virtual void Update();
 
   enum PRIORITY { kDistract = 2 };
@@ -3438,7 +3438,7 @@ public:
 class Pathing {
 public:
     virtual void VFunc00() = 0;
-    virtual void VFunc08() = 0;
+    virtual void GetPotentialNavMeshInfoForLocation() = 0;
     virtual void VFunc10() = 0;
     virtual void VFunc18() = 0;
     virtual void VFunc20() = 0;
@@ -3501,9 +3501,9 @@ public:
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t Start_Location_pNavMesh;
+    uint64_t Start_Location_pNavMeshes;
+    uint64_t Start_Location_spCell_pPtr;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
@@ -3511,17 +3511,17 @@ public:
     BSPathingLocation StartLocation;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t Restrictions_spAvoidNodeArray_m_pObject;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint16_t unkB8;
+    uint16_t SearchParameters_uiRetryCount;
     uint16_t uiSearchFlags;
     uint32_t unkBC;
     float fActorRadius;
-    uint32_t unkC4;
+    uint32_t ActorAttributes_fHeight;
     uint64_t unkC8;
-    uint64_t unkD0;
+    uint64_t ActorAttributes_spLockData_pPtr;
     struct ActorAttributes {
         uint32_t unk00;
         uint8_t ucTraversalFlags;
@@ -3532,11 +3532,11 @@ public:
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t spDefaultParameters_pPtr;
     uint64_t unk108;
     uint64_t unk110;
     uint64_t unk118;
-    uint64_t unk120;
+    uint64_t OptionalStartArray_pBuffer;
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;
@@ -3550,17 +3550,17 @@ class CombatNavmeshSearch {
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t NodeHeap_Arena_pHead;
+    uint64_t NodeHeap_Arena_ppTail;
+    uint64_t NodeHeap_Arena_pCurr;
+    uint64_t NodeHeap_Arena_pAvail;
+    uint64_t NodeHeap_Arena_pCurrAddPos;
+    uint64_t NodeHeap_Arena_pCurrHeadPos;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t AStarNodeMap_pRoot;
+    uint64_t AStarNodeMap_pAvailNodes;
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;
@@ -3582,18 +3582,18 @@ public:
     uint64_t unkF8;
     uint64_t unk100;
     uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
+    uint64_t pBestNodeSoFar;
+    uint64_t pLastSearchedNode;
+    uint64_t pStartAStarNode;
+    uint64_t SearchTimer_iStartTime;
+    uint64_t SearchTimer_iTargetTime;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
     uint64_t unk158;
     uint64_t unk160;
-    uint64_t unk168;
+    uint64_t pBuilder;
     CombatPathingRequest* pRequest;
 };
 
@@ -3612,14 +3612,14 @@ public:
     CombatNavmeshSearch* pSearch;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t spSearchData_m_pObject;
+    uint64_t spTargetLocationSearch_m_pObject;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t NodeMap_pTerminator;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t NodeMap_pTable;
 };
 
 template<class TBase>
@@ -3774,7 +3774,7 @@ struct BSNavmeshTriangle
 {
     unsigned short Vertices[3];      // 00
     unsigned short Triangles[3];     // 06
-    unsigned int unknown0c;          // 0c
+    unsigned int fHeight;          // 0c
     bool IsFound() const { return ((uiFlags >> 6) & 1) != 0; }
     bool IsWater() const { return (ucTraversalFlags & 1) != 0; }
     bool IsDoor() const { return ((ucTraversalFlags >> 2) & 1) != 0; }
@@ -3889,7 +3889,7 @@ class Pathing
 {
 public:
     virtual void unknown00();
-    virtual void unknown01();
+    virtual void GetPotentialNavMeshInfoForLocation();
     virtual void unknown02();
     virtual void unknown03();
     virtual void unknown04();
@@ -4075,14 +4075,14 @@ public:
     CombatPathingSearch* pSearch;   // 00
     unsigned __int64 unknown08;
     unsigned __int64 unknown10;
-    unsigned __int64 unknown18;
-    unsigned __int64 unknown20;
+    unsigned __int64 spSearchData_m_pObject;
+    unsigned __int64 spTargetLocationSearch_m_pObject;
     unsigned __int64 unknown28;
     unsigned __int64 unknown30;
     unsigned __int64 unknown38;
-    unsigned __int64 unknown40;
+    unsigned __int64 NodeMap_pTerminator;
     unsigned __int64 unknown48;
-    unsigned __int64 unknown50;
+    unsigned __int64 NodeMap_pTable;
 };
 
 template <class TPolicy>
@@ -4653,7 +4653,7 @@ public:
   virtual void Slot10();
   virtual void Slot11();
   virtual void Slot12();
-  virtual void Slot13();
+  virtual void DoReadPathingRequest();
   virtual void ReadPathingSolution(BSTSmartPointer<BSPathingSolution> &arSolution);
 };
 
@@ -4676,22 +4676,22 @@ extern CombatObject *CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager
 
 class CombatCoveredPath : public CombatPath {
 public:
-  virtual void v2();
-  virtual void v3();
+  virtual void GetObjectType();
+  virtual void SaveGame();
   virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
+  virtual void Update();
+  virtual void Queue();
+  virtual void Start();
   virtual void v8();
   virtual void v9();
-  virtual void v10();
-  virtual void v11();
-  virtual void v12();
+  virtual void GetPathDistance();
+  virtual void CheckFinalPathSegment();
+  virtual void CalculatePathLocation();
   virtual void v13();
   virtual void v14();
-  virtual void v15();
-  virtual void v16();
-  virtual void v17();
+  virtual void SetAccelerationDecelerationMult();
+  virtual void GetPathRequest();
+  virtual void GetRequest();
   virtual BSPathingRequest *GetPathingRequest();
   virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
   char pad[0x78 - 0x10];
@@ -4824,7 +4824,7 @@ public:
     virtual ~BSPathingStreamRead();
     virtual void v08(); virtual void v10(); virtual void v18(); virtual void v20(); virtual void v28();
     virtual void v30(); virtual void v38(); virtual void v40(); virtual void v48(); virtual void v50();
-    virtual void v58(); virtual void v60(); virtual void v68();
+    virtual void v58(); virtual void v60(); virtual void DoReadPathingRequest();
     virtual void ReadSolution(BSTSmartPointerSolution* aspSolution);
 };
 
@@ -4968,7 +4968,7 @@ public:
   virtual void Slot10();
   virtual void Slot11();
   virtual void Slot12();
-  virtual void Slot13();
+  virtual void DoReadPathingRequest();
   virtual void ReadPathingSolution(BSTSmartPointer<BSPathingSolution> &arSolution);
 };
 
@@ -4996,22 +4996,22 @@ public:
 
 class CombatPath : public CombatObject {
 public:
-  virtual void Slot2();
-  virtual void Slot3();
-  virtual void Slot4();
-  virtual void Slot5();
-  virtual void Slot6();
-  virtual void Slot7();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
+  virtual void Update();
+  virtual void Queue();
+  virtual void Start();
   virtual void Slot8();
   virtual void Slot9();
-  virtual void Slot10();
-  virtual void Slot11();
-  virtual void Slot12();
+  virtual void GetPathDistance();
+  virtual void CheckFinalPathSegment();
+  virtual void CalculatePathLocation();
   virtual void Slot13();
   virtual void Slot14();
-  virtual void Slot15();
-  virtual void Slot16();
-  virtual void Slot17();
+  virtual void SetAccelerationDecelerationMult();
+  virtual void GetPathRequest();
+  virtual void GetRequest();
   virtual BSPathingRequest *GetPathingRequest() const;
   char cPathData[0x40 - 0x10];
   int eState;
@@ -5175,7 +5175,7 @@ public:
   virtual void Slot10();
   virtual void Slot11();
   virtual void Slot12();
-  virtual void Slot13();
+  virtual void DoReadPathingRequest();
   virtual void ReadPathingSolution(BSTSmartPointer<BSPathingSolution> &arSolution);
 };
 
@@ -5198,22 +5198,22 @@ extern CombatObject *CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager
 
 class CombatPath : public CombatObject {
 public:
-  virtual void v2();
-  virtual void v3();
+  virtual void GetObjectType();
+  virtual void SaveGame();
   virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
+  virtual void Update();
+  virtual void Queue();
+  virtual void Start();
   virtual void v8();
   virtual void v9();
-  virtual void v10();
-  virtual void v11();
-  virtual void v12();
+  virtual void GetPathDistance();
+  virtual void CheckFinalPathSegment();
+  virtual void CalculatePathLocation();
   virtual void v13();
   virtual void v14();
-  virtual void v15();
-  virtual void v16();
-  virtual void v17();
+  virtual void SetAccelerationDecelerationMult();
+  virtual void GetPathRequest();
+  virtual void GetRequest();
   virtual BSPathingRequest *GetPathingRequest();
   virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
   unsigned int uiPathFlags;

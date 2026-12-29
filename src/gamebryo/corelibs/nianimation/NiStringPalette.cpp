@@ -15,7 +15,7 @@ struct NiStringPalette;
 struct NiStream
 {
     uint8_t unknown000[0x398];
-    Entry* unknown398;
+    Entry* m_pkIstr;
 };
 
 struct Entry
@@ -35,7 +35,7 @@ struct NiStringPalette
     void LoadBinary(NiStream*);
 
     uint8_t unknown000[0x10];
-    void* unknown010;
+    void* m_pcBuffer;
     uint32_t m_uiAllocatedSize;
     uint8_t unknown01c[0x8];
 };
@@ -51,18 +51,18 @@ void NiStringPalette::LoadBinary(NiStream* stream)
     void* object;
 
     NiObject_LoadBinary(this, stream);
-    entry = stream->unknown398;
+    entry = stream->m_pkIstr;
     value = entry->unknown028(&this->m_uiAllocatedSize, 4);
     entry->unknown008 = entry->unknown008 + value;
     if (this->m_uiAllocatedSize != 0)
     {
         object = NiMalloc_uint64((uint64_t)this->m_uiAllocatedSize);
-        this->unknown010 = object;
-        entry = stream->unknown398;
+        this->m_pcBuffer = object;
+        entry = stream->m_pkIstr;
         value = entry->unknown028(object, this->m_uiAllocatedSize);
         entry->unknown008 = entry->unknown008 + value;
     }
-    entry = stream->unknown398;
+    entry = stream->m_pkIstr;
     value = entry->unknown028(this->unknown01c, 4);
     entry->unknown008 = entry->unknown008 + value;
 }

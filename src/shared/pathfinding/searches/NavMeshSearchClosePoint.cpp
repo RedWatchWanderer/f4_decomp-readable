@@ -2179,14 +2179,14 @@ extern "C" void* MemoryManager_Instance_cbuffer;
 struct NavMeshSearchClosePoint {
     void* vtable;
     uint8_t unk08[0x160];
-    void* unk168;
+    void* spCurrentRequest_pPtr;
 };
 
 extern "C" NavMeshSearchClosePoint* NavMeshSearchClosePoint_scalar_deleting_dtor(NavMeshSearchClosePoint* self, uint32_t flags)
 {
     self->vtable = &NavMeshSearchClosePoint_vftable;
     uint32_t f = flags;
-    void* ref = self->unk168;
+    void* ref = self->spCurrentRequest_pPtr;
     if (ref != nullptr) {
         long* count = reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8);
         if (_InterlockedDecrement(count) == 0) {

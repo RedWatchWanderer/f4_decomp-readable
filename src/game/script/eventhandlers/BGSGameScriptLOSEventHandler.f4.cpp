@@ -384,10 +384,10 @@ struct StreamBuffer {
 class BSStorage {
 public:
     virtual ~BSStorage();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual BSStorageDefs::ErrorCode Write(unsigned __int64 auiNumBytes, const char* apBytes) = 0;
 
     template <class T>
@@ -418,8 +418,8 @@ namespace Internal {
 class LOSEventData {
 public:
     virtual ~LOSEventData();
-    virtual void Unk01() = 0;
-    virtual void Unk02() = 0;
+    virtual void GetSize() = 0;
+    virtual void GetPosition() = 0;
     virtual void PreSave(BSScript::IVMSaveLoadInterface&) const = 0;
     virtual bool SaveGame(BSStorage& arStorage, const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSScript::IHandleReaderWriter& aHandleReaderWriter) const = 0;
 };
@@ -517,9 +517,9 @@ struct StreamBuffer;
 class BSStorage {
 public:
     virtual ~BSStorage();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual BSStorageDefs::ErrorCode Read(unsigned __int64 auiNumBytes, char* apBytes) const = 0;
 
     template <class T>
@@ -1660,9 +1660,9 @@ public:
 class BSStorage {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual uint32_t Read(uint32_t a_numBytes, void* a_buf) const;
 };
 
@@ -1682,9 +1682,9 @@ namespace BSScript {
     class IVMSaveLoadInterface {
     public:
         virtual void v0();
-        virtual void v1();
-        virtual void v2();
-        virtual void v3();
+        virtual void GetSize();
+        virtual void GetPosition();
+        virtual void Seek();
         virtual void v4();
         virtual void v5();
         virtual void v6();
@@ -1697,8 +1697,8 @@ namespace BSScript {
 
     struct IHandleReaderWriter {
         virtual void v0();
-        virtual void v1();
-        virtual void v2();
+        virtual void GetSize();
+        virtual void GetPosition();
         virtual bool ParseHandle(const BSStorage& a_storage, uint64_t& a_outHandle) const;
     };
 

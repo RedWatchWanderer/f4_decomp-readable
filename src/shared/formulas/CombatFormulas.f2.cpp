@@ -557,24 +557,24 @@ public:
 struct PART_DATA
 {
     unsigned __int64 unk0;              // 00
-    unsigned __int64 unk8;              // 08
-    unsigned __int64 unk10;             // 10
+    unsigned __int64 pExplosionGenericDebris;              // 08
+    unsigned __int64 pExplosion;             // 10
     unsigned __int64 unk18;             // 18
-    unsigned __int64 unk20;             // 20
-    unsigned __int64 unk28;             // 28
+    unsigned __int64 pDismemberGenericDebris;             // 20
+    unsigned __int64 pDismemberExplosion;             // 28
     unsigned __int64 unk30;             // 30
-    unsigned __int64 unk38;             // 38
-    unsigned __int64 unk40;             // 40
+    unsigned __int64 pOnCrippleGenericDebris;             // 38
+    unsigned __int64 pOnCrippleExplosion;             // 40
     unsigned __int64 unk48;             // 48
     unsigned __int64 unk50;             // 50
     unsigned __int64 unk58;             // 58
     unsigned __int64 unk60;             // 60
-    unsigned __int64 unk68;             // 68
-    unsigned __int64 unk70;             // 70
-    unsigned __int64 unk78;             // 78
+    unsigned __int64 pDismemberImpactDataSet;             // 68
+    unsigned __int64 pExplosionImpactDataSet;             // 70
+    unsigned __int64 pOnCrippleImpactDataSet;             // 78
     ActorValueInfo* pActorValue;        // 80
-    unsigned __int64 unk88;             // 88
-    unsigned int unk90;                 // 90
+    unsigned __int64 pArtObject;             // 88
+    unsigned int fExplosionSpecialDebrisScale;                 // 90
     unsigned short unk94;               // 94
     unsigned char ucDamageMult;         // 96
 };
@@ -584,21 +584,21 @@ struct PART_DATA
 class BGSBodyPart
 {
 public:
-    unsigned __int64 unk0;              // 00  NodeName
-    unsigned __int64 unk8;              // 08  TargetName
-    unsigned __int64 unk10;             // 10  HitReactionVariablePrefix
-    unsigned __int64 unk18;             // 18  RuntimeHitReactionData
-    unsigned __int64 unk20;             // 20
-    unsigned __int64 unk28;             // 28
-    unsigned __int64 unk30;             // 30
-    unsigned __int64 unk38;             // 38
-    unsigned __int64 unk40;             // 40  PartName
-    unsigned __int64 unk48;             // 48  GoreObjectName
+    unsigned __int64 NodeName_pData;              // 00  NodeName
+    unsigned __int64 TargetName_pData;              // 08  TargetName
+    unsigned __int64 HitReactionVariablePrefix_pData;             // 10  HitReactionVariablePrefix
+    unsigned __int64 RuntimeHitReactionData_ChainStart_pData;             // 18  RuntimeHitReactionData
+    unsigned __int64 RuntimeHitReactionData_ChainEnd_pData;             // 20
+    unsigned __int64 RuntimeHitReactionData_VariableX_pData;             // 28
+    unsigned __int64 RuntimeHitReactionData_VariableY_pData;             // 30
+    unsigned __int64 RuntimeHitReactionData_VariableZ_pData;             // 38
+    unsigned __int64 PartName_StringData_pData;             // 40  PartName
+    unsigned __int64 GoreObjectName_pData;             // 48  GoreObjectName
     unsigned __int64 unk50;             // 50  ExplosionSpecialDebris
-    unsigned __int64 unk58;             // 58
-    unsigned __int64 unk60;             // 60
-    unsigned __int64 unk68;             // 68
-    unsigned __int64 unk70;             // 70
+    unsigned __int64 ExplosionSpecialDebris_cModel_pData;             // 58
+    unsigned __int64 ExplosionSpecialDebris_pTexturesA;             // 60
+    unsigned __int64 ExplosionSpecialDebris_pMaterialsA;             // 68
+    unsigned __int64 ExplosionSpecialDebris_pAddonsA;             // 70
     unsigned __int64 unk78;             // 78
     PART_DATA Data;                     // 80
 };
@@ -638,33 +638,33 @@ public:
 class ActorValue
 {
 public:
-    unsigned __int64 unk0;              // 00
-    unsigned __int64 unk8;              // 08
-    unsigned __int64 unk10;             // 10
-    unsigned __int64 unk18;             // 18
-    unsigned __int64 unk20;             // 20
-    unsigned __int64 unk28;             // 28
-    unsigned __int64 unk30;             // 30
-    unsigned __int64 unk38;             // 38
-    unsigned __int64 unk40;             // 40
-    unsigned __int64 unk48;             // 48
-    unsigned __int64 unk50;             // 50
-    unsigned __int64 unk58;             // 58
-    unsigned __int64 unk60;             // 60
-    unsigned __int64 unk68;             // 68
-    unsigned __int64 unk70;             // 70
-    unsigned __int64 unk78;             // 78
-    unsigned __int64 unk80;             // 80
-    unsigned __int64 unk88;             // 88
-    unsigned __int64 unk90;             // 90
-    unsigned __int64 unk98;             // 98
-    unsigned __int64 unka0;             // a0
+    unsigned __int64 pABSORB_CHANCE;              // 00
+    unsigned __int64 pACTION_POINTS;              // 08
+    unsigned __int64 pAGGRESSION;             // 10
+    unsigned __int64 pAGILITY;             // 18
+    unsigned __int64 pAIM_STABILITY;             // 20
+    unsigned __int64 pALCHEMY;             // 28
+    unsigned __int64 pANIMATION_MULT;             // 30
+    unsigned __int64 pARMOR_PERKS;             // 38
+    unsigned __int64 pASSISTANCE;             // 40
+    unsigned __int64 pATTACK_DAMAGE_MULT;             // 48
+    unsigned __int64 pBLINDNESS;             // 50
+    unsigned __int64 pBLOCK;             // 58
+    unsigned __int64 pBLOODY_MESS;             // 60
+    unsigned __int64 pBOW_SPEED_BONUS;             // 68
+    unsigned __int64 pBOW_STAGGER_BONUS;             // 70
+    unsigned __int64 pBRAIN_CONDITION;             // 78
+    unsigned __int64 pCARRY_WEIGHT;             // 80
+    unsigned __int64 pCHARISMA;             // 88
+    unsigned __int64 pCOMBAT_HEALTH_REGEN_MULT;             // 90
+    unsigned __int64 pCONFIDENCE;             // 98
+    unsigned __int64 pCRITICAL_CHANCE;             // a0
     ActorValueInfo* pDamageResist;      // a8
-    unsigned __int64 unkb0;             // b0
-    unsigned __int64 unkb8;             // b8
-    unsigned __int64 unkc0;             // c0
-    unsigned __int64 unkc8;             // c8
-    unsigned __int64 unkd0;             // d0
+    unsigned __int64 pDEAFNESS;             // b0
+    unsigned __int64 pENCHANTING;             // b8
+    unsigned __int64 pENDURANCE;             // c0
+    unsigned __int64 pENDURANCE_CONDITION;             // c8
+    unsigned __int64 pEXPERIENCE;             // d0
     ActorValueInfo* pEnduranceCondition;    // d8
 };
 

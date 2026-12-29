@@ -33,8 +33,8 @@ namespace ns_hkMemoryAllocator_bufAlloc_hkAabb16 {
 class hkMemoryAllocator {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* bufAlloc(int& reqNumBytesInOut);   // src: reasoned (slot 3)
 
     template <class T> T* _bufAlloc(int& numElemsInOut);
@@ -1698,8 +1698,8 @@ namespace ns_hkArray_hkAabb16_hkContainerHeapAllocator_ctor {
 class hkMemoryAllocator {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* bufAlloc(int& reqNumBytesInOut);
 };
 
@@ -1746,8 +1746,8 @@ namespace ns_hkArray_hkAabb24_16_24_WithKey_hkContainerHeapAllocator_ctor {
 class hkMemoryAllocator {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* bufAlloc(int& reqNumBytesInOut);
 };
 
@@ -1826,7 +1826,7 @@ namespace ns_hkArray_hkAabb24_16_24_WithKey_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1864,7 +1864,7 @@ namespace ns_hkArrayBase_hkRadixSort_SortData16_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1899,7 +1899,7 @@ namespace ns_hkArrayBase_hkAabb24_16_24_WithKey_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1949,7 +1949,7 @@ namespace ns_hkArray_clearAndDeallocate_hkAabb24_16_24_WithKey {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

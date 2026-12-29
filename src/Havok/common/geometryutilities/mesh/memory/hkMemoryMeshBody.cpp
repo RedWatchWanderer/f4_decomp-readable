@@ -93,7 +93,7 @@ namespace ns_hkArray_hkMeshVertexBuffer_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -215,16 +215,16 @@ public:
     static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
     hkMemoryAllocator& heap() { return *m_heap; }
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_stack_m_impl;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_stack_m_cur;
+    uint64_t m_stack_m_end;
+    uint64_t m_stack_m_firstNonLifoEnd;
+    uint64_t m_stack_m_cachedEmptySlab;
+    uint64_t m_stack_m_slabAllocator;
+    uint64_t m_stack_m_largeAllocator;
+    uint64_t m_stack_m_internalAllocator;
+    uint64_t m_temp;
     hkMemoryAllocator* m_heap;   // 58
 };
 
@@ -631,7 +631,7 @@ namespace ns_hkArray_hkMeshVertexBuffer_hkContainerHeapAllocator_clearAndDealloc
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

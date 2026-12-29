@@ -797,8 +797,8 @@ class hkbSceneModifier
 public:
     virtual ~hkbSceneModifier();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void modify(hkbSceneCharacters& sceneCharacters, float timestep);
 };
 
@@ -930,8 +930,8 @@ class hkbSceneModifier
 public:
     virtual ~hkbSceneModifier();
     virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void modify(hkbSceneCharacters& sceneCharacters, float timestep) = 0;
 };
 
@@ -964,7 +964,7 @@ struct hkbSceneCharacters;
 class hkbSceneModifier {
 public:
     virtual ~hkbSceneModifier();
-    virtual void v08(); virtual void v10(); virtual void v18();
+    virtual void v08(); virtual void getClassType(); virtual void deleteThisReferencedObject();
     virtual void modify(hkbSceneCharacters& sceneCharacters, float timestep);
 };
 class hkbSceneModifierUtils {

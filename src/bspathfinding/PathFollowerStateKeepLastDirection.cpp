@@ -138,8 +138,8 @@ struct ICheckEndReachedFunctor;
 // Turns end-reached functors into ids for save games and back.  src: RTTI (ICheckEndReachedFunctorMapper)
 struct ICheckEndReachedFunctorMapper {
     virtual ~ICheckEndReachedFunctorMapper();
-    virtual uint32_t Unknown08(const ICheckEndReachedFunctor* apFunctor) const;
-    virtual const ICheckEndReachedFunctor* Unknown10(uint32_t auiID) const;
+    virtual uint32_t GetCheckEndReachedFunctorIndex(const ICheckEndReachedFunctor* apFunctor) const;
+    virtual const ICheckEndReachedFunctor* GetCheckEndReachedFunctorFromIndex(uint32_t auiID) const;
 };
 
 // A 16-byte aligned point.  src: PC_PDB_2019 NiPoint3A
@@ -185,7 +185,7 @@ void PathFollowerStateKeepLastDirection::LoadGame(BSPathingStreamRead& arStream,
     arStream.ReadFloat(fLastSpeed);
     uint32_t uiFunctorID = 0xffffffff;
     arStream.ReadUInt32(uiFunctorID);
-    pCheckEndReachedFunctor = arFunctorMapper.Unknown10(uiFunctorID);
+    pCheckEndReachedFunctor = arFunctorMapper.GetCheckEndReachedFunctorFromIndex(uiFunctorID);
 }
 }   // namespace ns_PathFollowerStateKeepLastDirection_LoadGame
 

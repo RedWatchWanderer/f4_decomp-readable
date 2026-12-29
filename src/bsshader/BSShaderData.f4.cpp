@@ -47,9 +47,9 @@ public:
     virtual ~NiObjectNET();
 
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
 
 protected:
     // src: PC_PDB_2019 0x141b97f10
@@ -147,47 +147,47 @@ public:
 class NiAVObject {
 public:
     virtual ~NiAVObject();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
     virtual void AttachProperty(NiAlphaProperty* property);
 };
 
@@ -257,10 +257,10 @@ public:
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t rootMaterialPath_pData;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t materialPath_pData;
     bool alphaBlending;
     NiAlphaProperty::AlphaFunction srcBlendMode;
     NiAlphaProperty::AlphaFunction destBlendMode;
@@ -272,42 +272,42 @@ public:
     uint32_t unk90;
     uint32_t unk94;
     uint32_t unk98;
-    bool unk9C;
-    uint8_t unk9D;
+    bool bUniqueAlphaProperty;
+    uint8_t bEffectLightingEnabled;
     uint16_t unk9E;
     uint32_t unkA0;
     uint32_t unkA4;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint8_t unkB8;
-    uint8_t unkB9;
-    uint8_t unkBA;
-    bool unkBB;
-    uint32_t unkBC;
+    uint8_t bAnisoLighting;
+    uint8_t bZBufferWrite;
+    uint8_t bZBufferTest;
+    bool bRefraction;
+    uint32_t fRefractionPower;
     uint64_t unkC0;
-    uint64_t unkC8;
+    uint64_t pLightingFloatControllerA_pBuffer;
     uint64_t unkD0;
     uint64_t unkD8;
-    uint64_t unkE0;
+    uint64_t pLightingUShortControllerA_pBuffer;
     uint64_t unkE8;
     uint64_t unkF0;
-    uint64_t unkF8;
+    uint64_t pLightingColorControllerA_pBuffer;
     uint64_t unk100;
     uint64_t unk108;
-    uint64_t unk110;
+    uint64_t pEffectFloatControllerA_pBuffer;
     uint64_t unk118;
     uint64_t unk120;
-    uint64_t unk128;
+    uint64_t pEffectColorControllerA_pBuffer;
     uint64_t unk130;
     uint64_t unk138;
-    BSShaderDataTarget* unk140;
+    BSShaderDataTarget* pAlphaRefTestController;
 };
 
 // src: PC_PDB_2019 0x1427bdcc0
 void BSShaderData::AddAlphaProperty(NiAVObject* object)
 {
     AllocatorContext context(0x1C);
-    if ((alphaBlending || alphaTesting) && !unkBB) {
+    if ((alphaBlending || alphaTesting) && !bRefraction) {
         NiAlphaProperty* alpha = new (MemoryManager::Instance().Allocate(sizeof(NiAlphaProperty), 0, false)) NiAlphaProperty;
         alpha->SetAlphaBlending(alphaBlending);
         alpha->SetSrcBlendMode(srcBlendMode);
@@ -315,12 +315,12 @@ void BSShaderData::AddAlphaProperty(NiAVObject* object)
         alpha->SetAlphaTesting(alphaTesting);
         alpha->SetTestRef(alphaTestRef);
         alpha->SetTestMode(testMode);
-        if (unk9C) {
+        if (bUniqueAlphaProperty) {
             alpha->flags.SetBit(true, 0x4000);
         }
         alpha->SetNoSorter(noSorter);
-        if (unk140) {
-            unk140->SetAlphaProperty(alpha);
+        if (pAlphaRefTestController) {
+            pAlphaRefTestController->SetAlphaProperty(alpha);
         }
         object->AttachProperty(alpha);
     }
@@ -378,16 +378,16 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t ulFlags;
+    uint64_t kRenderPassList_pPassList;
+    uint64_t kDebugRenderPassList_pPassList;
+    uint64_t pFadeNode;
+    uint64_t pEffectData;
+    uint64_t pMaterial;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
@@ -397,10 +397,10 @@ public:
     uint64_t unk90;
     uint64_t unk98;
     uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
+    uint64_t pDepthRenderPass;
+    uint64_t kForwardPassList_pPassList;
+    uint64_t pEmitColor;
+    uint64_t rootName_pData;
     uint64_t unkC8;
     uint64_t unkD0;
     uint64_t unkD8;
@@ -415,26 +415,26 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t ulFlags;
+    uint64_t kRenderPassList_pPassList;
+    uint64_t kDebugRenderPassList_pPassList;
+    uint64_t pFadeNode;
+    uint64_t pEffectData;
+    uint64_t pMaterial;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
+    uint64_t kSimpleRenderPassArray_pPassList;
+    uint64_t kRainOcclusionMapRenderPassList_pPassList;
     uint64_t unk98;
     uint64_t unkA0;
-    uint64_t unkA8;
+    uint64_t kLightData_lLightList_pBuffer;
     uint64_t unkB0;
     uint64_t unkB8;
 };
@@ -447,20 +447,20 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t ulFlags;
+    uint64_t kRenderPassList_pPassList;
+    uint64_t kDebugRenderPassList_pPassList;
+    uint64_t pFadeNode;
+    uint64_t pEffectData;
+    uint64_t pMaterial;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
+    uint64_t pEnvCubeEmitter;
+    uint64_t pExternalEmitColor;
     uint64_t unk80;
 };
 
@@ -472,16 +472,16 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t ulFlags;
+    uint64_t kRenderPassList_pPassList;
+    uint64_t kDebugRenderPassList_pPassList;
+    uint64_t pFadeNode;
+    uint64_t pEffectData;
+    uint64_t pMaterial;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
@@ -489,7 +489,7 @@ public:
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t TextureFilename_pData;
     uint64_t unkA0;
     uint64_t unkA8;
 };
@@ -502,16 +502,16 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t ulFlags;
+    uint64_t kRenderPassList_pPassList;
+    uint64_t kDebugRenderPassList_pPassList;
+    uint64_t pFadeNode;
+    uint64_t pEffectData;
+    uint64_t pMaterial;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
@@ -522,23 +522,23 @@ public:
     uint64_t unk98;
     uint64_t unkA0;
     uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
+    uint64_t kForwardPassList_pPassList;
+    uint64_t pEmitColor;
+    uint64_t rootName_pData;
     uint64_t unkC8;
     uint64_t unkD0;
     uint64_t unkD8;
     uint64_t unkE0;
-    uint64_t unkE8;
+    uint64_t TextureFilename_pData;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t pDepthRenderPass;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t kLightData_lLightList_pBuffer;
     uint64_t unk120;
     uint64_t unk128;
-    uint64_t unk130;
+    uint64_t kDepthRenderPassList_pPassList;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -547,7 +547,7 @@ public:
     // src: PC_PDB_2019 0x1427bdea0
     BSShaderProperty* GetShaderProperty();
 
-    uint32_t unk00;
+    uint32_t uiRefCount;
     uint32_t shaderType;  // src: reasoned name
 };
 
@@ -625,14 +625,14 @@ public:
 class BSTextureSet {
 public:
     virtual ~BSTextureSet();
-    virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04(); virtual void Unk05();
-    virtual void Unk06(); virtual void Unk07(); virtual void Unk08(); virtual void Unk09(); virtual void Unk0A();
-    virtual void Unk0B(); virtual void Unk0C(); virtual void Unk0D(); virtual void Unk0E(); virtual void Unk0F();
-    virtual void Unk10(); virtual void Unk11(); virtual void Unk12(); virtual void Unk13(); virtual void Unk14();
-    virtual void Unk15(); virtual void Unk16(); virtual void Unk17(); virtual void Unk18(); virtual void Unk19();
-    virtual void Unk1A(); virtual void Unk1B(); virtual void Unk1C(); virtual void Unk1D(); virtual void Unk1E();
-    virtual void Unk1F(); virtual void Unk20(); virtual void Unk21(); virtual void Unk22(); virtual void Unk23();
-    virtual void Unk24(); virtual void Unk25(); virtual void Unk26(); virtual void Unk27(); virtual void Unk28();
+    virtual void DeleteThis(); virtual void GetRTTI(); virtual void Unk03(); virtual void Unk04(); virtual void IsSwitchNode();
+    virtual void IsFadeNode(); virtual void IsMultiBoundNode(); virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape();
+    virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight();
+    virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary();
+    virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void GetTextureFilenameFS();
     virtual const char* GetTexturePath(unsigned int auiIndex);
 };
 

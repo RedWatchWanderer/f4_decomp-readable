@@ -373,12 +373,12 @@ public:
 class ActorState {
 public:
   virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
+  virtual void DoGetNumericID();
+  virtual void DoGetPathingLocation();
+  virtual void DoGetLocation();
+  virtual void DoGetEulerAngles();
+  virtual void DoGetMovementSpeed();
+  virtual void DoGetAnimationSpeed();
   virtual float GetSpeed();
   unsigned flags;
   unsigned GetKnockState() const { return flags & 0xe000000; }

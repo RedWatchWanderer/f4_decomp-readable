@@ -781,9 +781,9 @@ public:
 struct CombatPath {
   virtual ~CombatPath();
   virtual void DeleteThis();
-  virtual void Slot2();
-  virtual void Slot3();
-  virtual void Slot4();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
   virtual void Update();
   virtual void Start();
   virtual void Resume();
@@ -954,7 +954,7 @@ public:
     virtual void Slot08();
     virtual void Slot09();
     virtual void Slot10();
-    virtual void Slot11();
+    virtual void DoWriteNumericID();
     virtual void WriteSmartPointer(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& arPointer) throw();   // slot 12
 };
 
@@ -1624,20 +1624,20 @@ public:
 class CombatThreat : public CombatObjectBase
 {
 public:
-    unsigned int unk10;
-    unsigned int unk14;
-    float unk18;
-    float unk1C;
-    float unk20;
-    float unk24;
-    float unk28;
-    float unk2C;
-    float unk30;
-    float unk34;
-    float unk38;
-    float unk3C;
-    float unk40;
-    float unk44;
+    unsigned int iThreatID;
+    unsigned int hThreatRef_iBits;
+    float ThreatLocation_x;
+    float ThreatLocation_y;
+    float ThreatLocation_z;
+    float ThreatAngle_x;
+    float ThreatAngle_y;
+    float ThreatAngle_z;
+    float fRadius;
+    float fDamage;
+    float fLength;
+    float fHeight;
+    float fAngle;
+    float fGravity;
     AITimeStamp kStartTimeStamp;
 
     AITimeStamp GetStartTime() const { return kStartTimeStamp; }

@@ -143,14 +143,14 @@ class TESForm
 public:
     virtual ~TESForm();                                   // slot 0 (+0x0)
     virtual void unknownVirtual008(void);               // slot 1 (+0x8)
-    virtual void unknown010(void);                        // slot 2 (+0x10)
+    virtual void InitializeDataComponent(void);                        // slot 2 (+0x10)
     virtual void ClearDataComponent(void);                        // slot 3 (+0x18)
-    virtual void unknown020(void);                        // slot 4 (+0x20)
+    virtual void InitComponent(void);                        // slot 4 (+0x20)
     virtual void unknown028(void);                        // slot 5 (+0x28)
     virtual void unknown030(void);                        // slot 6 (+0x30)
-    virtual void unknown038(void);                        // slot 7 (+0x38)
+    virtual void InitializeData(void);                        // slot 7 (+0x38)
     virtual void ClearData(void);                        // slot 8 (+0x40)
-    virtual void unknown048(void);                        // slot 9 (+0x48)
+    virtual void Load(void);                        // slot 9 (+0x48)
     virtual void LoadPartial(void);                        // slot 10 (+0x50)
     virtual void LoadEdit(void);                        // slot 11 (+0x58)
     virtual void CreateDuplicateForm(void);                        // slot 12 (+0x60)
@@ -158,7 +158,7 @@ public:
     virtual void RemoveChange(void);                        // slot 14 (+0x70)
     virtual void FindInFileFast(void);                        // slot 15 (+0x78)
     virtual void CheckSaveGame(void);                        // slot 16 (+0x80)
-    virtual void unknown088(void);                        // slot 17 (+0x88)
+    virtual void SaveGame(void);                        // slot 17 (+0x88)
     virtual void LoadGame(void);                        // slot 18 (+0x90)
     virtual void InitLoadGame(void);                        // slot 19 (+0x98)
     virtual void FinishLoadGame(void);                        // slot 20 (+0xa0)
@@ -179,7 +179,7 @@ public:
     virtual void QIsLODLandObject(void);                        // slot 35 (+0x118)
     virtual void GetOnLocalMap(void);                        // slot 36 (+0x120)
     virtual void GetMustUpdate(void);                        // slot 37 (+0x128)
-    virtual void unknown130(void);                        // slot 38 (+0x130)
+    virtual void SetOnLocalMap(void);                        // slot 38 (+0x130)
     virtual void GetIgnoredBySandbox(void);                        // slot 39 (+0x138)
     virtual void SetDelete(void);                        // slot 40 (+0x140)
     virtual void SetAltered(void);                        // slot 41 (+0x148)
@@ -252,7 +252,7 @@ public:
 class TESFullName : public BaseFormComponent
 {
 public:
-    uint8_t unknown008[0x8];
+    uint8_t Load[0x8];
 };
 
 // src: PDB 1.10.155 (class TESCondition: the member)
@@ -285,9 +285,9 @@ public:
     bool QEnabled() const { return ((data.usFlags >> 0) & 1) != 0; }
     bool QWantDormant() const { return ((data.usFlags >> 14) & 1) != 0; }
 
-    uint8_t unknown038[0x38];
+    uint8_t InitializeData[0x38];
     BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator> pAliasesA;   // 70
-    uint8_t unknown088[0x50];
+    uint8_t SaveGame[0x50];
     BGSLocation* pNonDormantLocation;                            // d8
     TESGlobal* pQuestCompleteXPGlobal;                            // e0
     uint8_t unknown0E8[0x8];
@@ -296,7 +296,7 @@ public:
     uint8_t unknown0FC[0x4];
     BSTArray<class TESQuestStage*, BSTArrayHeapAllocator> m_listStages;        // 100
     BSTArray<BGSQuestObjective*, BSTArrayHeapAllocator> m_listObjectives;      // 118
-    uint8_t unknown130[0x60];
+    uint8_t SetOnLocalMap[0x60];
     TESCondition objConditions;                                   // 190
     TESCondition StoryManagerConditions;                          // 198
     uint8_t unknown1A0[0x108];
@@ -308,14 +308,14 @@ public:
 class BGSLocation : public TESForm
 {
 public:
-    uint8_t unknown020[0x120];
+    uint8_t InitComponent[0x120];
 };
 
 // src: PDB 1.10.155 (base, the members; the size, 0x38)
 class TESGlobal : public TESForm
 {
 public:
-    uint8_t unknown020[0x18];
+    uint8_t InitComponent[0x18];
 };
 
 // src: PDB 1.10.155 (the virtual functions and the member; the size, 0x28)
@@ -323,7 +323,7 @@ class BGSBaseAlias
 {
 public:
     virtual ~BGSBaseAlias();
-    virtual void unknown008(void);
+    virtual void Load(void);
     virtual void InitItem(TESForm* apForm) = 0;
 
     uint8_t unknown008data[0x20];
@@ -345,7 +345,7 @@ public:
 
     TESCondition objConditions;                    // 0
     TESQuest* m_pNextQuest;                        // 8
-    uint8_t unknown010[0x4];                       // 10
+    uint8_t InitializeDataComponent[0x4];                       // 10
     unsigned char m_Data;                          // 14
     unsigned char ucIndex;                         // 15
     bool m_bHasLogEntry;                           // 16

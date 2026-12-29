@@ -83,19 +83,19 @@ extern "C" void* PipboyCommand_vftable;
 struct PipboyCommand {
     void* vtable;
     uint64_t unk08;
-    void* unk10;
-    void* unk18;
+    void* pValidationResult;
+    void* pExecutionResult;
 };
 
 extern "C" void PipboyCommand_dtor(PipboyCommand* self)
 {
     self->vtable = &PipboyCommand_vftable;
-    void* p10 = self->unk10;
+    void* p10 = self->pValidationResult;
     if (p10 != nullptr) {
         void** vt = *reinterpret_cast<void***>(p10);
         reinterpret_cast<void(__fastcall*)(void*, int)>(vt[0])(p10, 1);
     }
-    void* p18 = self->unk18;
+    void* p18 = self->pExecutionResult;
     if (p18 != nullptr) {
         void** vt = *reinterpret_cast<void***>(p18);
         reinterpret_cast<void(__fastcall*)(void*, int)>(vt[0])(p18, 1);

@@ -88,7 +88,7 @@ class hkReferencedObject : public hkBaseObject
 {
 public:
     virtual void Slot1();
-    virtual void Slot2();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject();   // 0x18
 
     void removeReference()

@@ -307,22 +307,22 @@ struct Object7;
 struct BGSSceneActionPackage
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int iActorID; // +0x8
     uint8_t padc[0x4];
-    unsigned int m10; // +0x10
+    unsigned int iFlags; // +0x10
     unsigned char m14; // +0x14
     uint8_t pad15[0xb];
     unsigned int iCurrentPackIndex; // +0x20
     uint8_t pad24[0x4];
-    void* m28; // +0x28
+    void* PackagesA_pBuffer; // +0x28
     uint8_t pad30[0x8];
-    int m38; // +0x38
+    int PackagesA_iSize; // +0x38
 };
 
 struct BGSScene
 {
     uint8_t pad0[0xa8];
-    void* ma8; // +0xa8
+    void* pParentQuest; // +0xa8
 };
 
 struct Object3
@@ -369,13 +369,13 @@ void BGSSceneActionPackage_CleanUpActionActor(BGSSceneActionPackage* apThis, BGS
     char tmp;
     Object3* tmp2;
     apThis->m14 &= -2;
-    void* result = TESQuest_GetAliasedRef(apParentScene->ma8, &tmp, apThis->m8);
+    void* result = TESQuest_GetAliasedRef(apParentScene->pParentQuest, &tmp, apThis->iActorID);
     tmp2 = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(result, &tmp2);
     void* value3 = 0;
-    if (apThis->m38 != 0)
+    if (apThis->PackagesA_iSize != 0)
     {
-        value3 = ((void**)apThis->m28)[(unsigned int)apThis->iCurrentPackIndex];
+        value3 = ((void**)apThis->PackagesA_pBuffer)[(unsigned int)apThis->iCurrentPackIndex];
     }
     Object4* value18 = 0;
     void* value19 = tmp2;
@@ -400,7 +400,7 @@ void BGSSceneActionPackage_CleanUpActionActor(BGSSceneActionPackage* apThis, BGS
                     if (result3 == 0)
                     {
                         sub->m43c &= -2;
-                        if ((((uint8_t)(apThis->m10 >> 7) & 1)) == 0)
+                        if ((((uint8_t)(apThis->iFlags >> 7) & 1)) == 0)
                         {
                             AIProcess_CheckforNewPackage(value6, sub, 1);
                         }
@@ -443,7 +443,7 @@ struct BGSSceneActionPackage {
     uint64_t unk18;
     uint32_t index;
     uint32_t unk24;
-    uint64_t unk28;
+    uint64_t PackagesA_pBuffer;
     uint64_t unk30;
     uint32_t count;
 };
@@ -522,12 +522,12 @@ public:
     void Revert();
 
     unsigned char unknown008[0x18];
-    uint32_t unknown020;   // 020
+    uint32_t iCurrentPackIndex;   // 020
 };
 
 void BGSSceneActionPackage::Revert()
 {
-    unknown020 = 0;
+    iCurrentPackIndex = 0;
     BGSSceneAction::Revert();
 }
 }   // namespace ns_BGSSceneActionPackage_Revert

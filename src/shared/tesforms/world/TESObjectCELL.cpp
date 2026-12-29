@@ -18999,6 +18999,7 @@ extern "C" int TESObjectCELL_lambda_756b4062_operator_call(void* self, Cls* obj)
 
 // @f4 0x1403c9cf0
 namespace ns_TESObjectCELL_lambda_acd994bc_operator_call {
+struct NiAVObject;
 // addr: 0x1403c9cf0
 // src: reasoned
 

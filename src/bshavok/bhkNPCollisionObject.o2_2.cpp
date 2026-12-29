@@ -593,8 +593,8 @@ class NiAVObject
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Slot03();
     virtual NiNode* AsNode();
 
@@ -731,7 +731,7 @@ public:
     bhkNPCollisionObject();
 
     uint8_t base00[0x18];   // NiCollisionObject (constructor 0x142971eb0)
-    uint16_t unk18;   // 18
+    uint16_t m_uFlags_Flags;   // 18
     uint8_t pad1A[0x6];
     struct { uint64_t unk00; } spSystem;   // 20 NiPointer<bhkPhysicsSystem>
     unsigned int uiSystemBodyIdx;   // 28
@@ -740,7 +740,7 @@ public:
 bhkNPCollisionObject::bhkNPCollisionObject()
 {
     NiCollisionObject_ctor(this);
-    unk18 = 0;
+    m_uFlags_Flags = 0;
     ((void**)this)[0] = (void*)bhkNPCollisionObject_vftable;
     spSystem.unk00 = 0;
     uiSystemBodyIdx = (unsigned int)0xffffffff;

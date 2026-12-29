@@ -305,27 +305,27 @@ class CombatInventoryItemMagic
 {
 public:
     virtual ~CombatInventoryItemMagic();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
-    virtual void Unknown38();
-    virtual void Unknown40();
-    virtual void Unknown48();
-    virtual void Unknown50();
-    virtual void Unknown58();
-    virtual void Unknown60();
-    virtual void Unknown68();
-    virtual void Unknown70();
-    virtual void Unknown78();
-    virtual void Unknown80();
-    virtual void Unknown88();
-    virtual void Unknown90();
-    virtual void Unknown98();
-    virtual void UnknownA0();
-    virtual void UnknownA8();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
+    virtual void CheckShouldEquip();
+    virtual void GetResource();
+    virtual void Equip();
+    virtual void Unequip();
+    virtual void IsValid();
+    virtual void GetDescription();
+    virtual void GetType();
+    virtual void GetEquipType();
+    virtual void GetCategory();
+    virtual void CreateCaster();
     virtual MagicItem* GetMagicItem() const;   // slot 22
 
     char cData08[0x28 - 0x08];
@@ -1410,110 +1410,110 @@ enum CastingType {
 class MagicItem : public TESForm {
 public:
     // vtable slots 0x008-0x340 are not used here
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk028();
     virtual void Unk030();
-    virtual void Unk038();
-    virtual void Unk040();
-    virtual void Unk048();
-    virtual void Unk050();
-    virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068();
-    virtual void Unk070();
-    virtual void Unk078();
-    virtual void Unk080();
-    virtual void Unk088();
-    virtual void Unk090();
-    virtual void Unk098();
-    virtual void Unk0a0();
-    virtual void Unk0a8();
-    virtual void Unk0b0();
-    virtual void Unk0b8();
-    virtual void Unk0c0();
-    virtual void Unk0c8();
-    virtual void Unk0d0();
-    virtual void Unk0d8();
-    virtual void Unk0e0();
-    virtual void Unk0e8();
-    virtual void Unk0f0();
-    virtual void Unk0f8();
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
-    virtual void Unk128();
-    virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
-    virtual void Unk168();
-    virtual void Unk170();
-    virtual void Unk178();
-    virtual void Unk180();
-    virtual void Unk188();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Unk190();
     virtual void Unk198();
-    virtual void Unk1a0();
-    virtual void Unk1a8();
-    virtual void Unk1b0();
-    virtual void Unk1b8();
-    virtual void Unk1c0();
-    virtual void Unk1c8();
-    virtual void Unk1d0();
-    virtual void Unk1d8();
-    virtual void Unk1e0();
-    virtual void Unk1e8();
-    virtual void Unk1f0();
-    virtual void Unk1f8();
-    virtual void Unk200();
-    virtual void Unk208();
-    virtual void Unk210();
-    virtual void Unk218();
-    virtual void Unk220();
-    virtual void Unk228();
-    virtual void Unk230();
-    virtual void Unk238();
-    virtual void Unk240();
-    virtual void Unk248();
-    virtual void Unk250();
-    virtual void Unk258();
-    virtual void Unk260();
-    virtual void Unk268();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void IsBoundAnimObject();
+    virtual void GetWaterType();
+    virtual void IsAutoCalc();
+    virtual void SetAutoCalc();
     virtual void Unk270();
-    virtual void Unk278();
-    virtual void Unk280();
-    virtual void Unk288();
+    virtual void UnClone3D();
+    virtual void IsMarker();
+    virtual void IsOcclusionMarker();
     virtual void Unk290();
-    virtual void Unk298();
-    virtual void Unk2a0();
-    virtual void Unk2a8();
-    virtual void Unk2b0();
-    virtual void Unk2b8();
-    virtual void Unk2c0();
-    virtual void Unk2c8();
-    virtual void Unk2d0();
-    virtual void Unk2d8();
-    virtual void Unk2e0();
-    virtual void Unk2e8();
+    virtual void IncRef();
+    virtual void DecRef();
+    virtual void LoadGraphics();
+    virtual void CreateInstanceData();
+    virtual void GetBaseInstanceData();
+    virtual void GetAttachedMarkersVisible();
+    virtual void SetAttachedMarkersVisible();
+    virtual void QSupportsCountPerInstance();
+    virtual void SetObjectVoiceType();
+    virtual void GetObjectVoiceType();
+    virtual void GetSoundForTag();
     virtual void Unk2f0();
     virtual void Unk2f8();
-    virtual void Unk300();
-    virtual void Unk308();
-    virtual void Unk310();
-    virtual void Unk318();
-    virtual void Unk320();
-    virtual void Unk328();
-    virtual void Unk330();
-    virtual void Unk338();
-    virtual void Unk340();
+    virtual void GetActivateText();
+    virtual void CalculateDoFavor();
+    virtual void HandleRemoveItemFromContainer();
+    virtual void OnRemove3D();
+    virtual void OnCheckModels();
+    virtual void OnCopyReference();
+    virtual void OnFinishScale();
+    virtual void GetSpellType();
+    virtual void SetCastingType();
     // src: PC_PDB_2019 0x14007e7f0 (SpellItem::GetCastingType, vtable slot 0x348)
     virtual MagicSystem::CastingType GetCastingType() const = 0;
 };
@@ -2396,39 +2396,39 @@ enum Delivery
 class MagicItem : public TESForm
 {
 public:
-    virtual void Unk_4A();
-    virtual void Unk_4B();
+    virtual void IsBoundAnimObject();
+    virtual void GetWaterType();
     virtual bool IsAutoCalc() const;   // slot 76 (+0x260)
-    virtual void Unk_4D();
+    virtual void SetAutoCalc();
     virtual void Unk_4E();
-    virtual void Unk_4F();
-    virtual void Unk_50();
-    virtual void Unk_51();
+    virtual void UnClone3D();
+    virtual void IsMarker();
+    virtual void IsOcclusionMarker();
     virtual void Unk_52();
-    virtual void Unk_53();
-    virtual void Unk_54();
-    virtual void Unk_55();
-    virtual void Unk_56();
-    virtual void Unk_57();
-    virtual void Unk_58();
-    virtual void Unk_59();
-    virtual void Unk_5A();
-    virtual void Unk_5B();
-    virtual void Unk_5C();
-    virtual void Unk_5D();
+    virtual void IncRef();
+    virtual void DecRef();
+    virtual void LoadGraphics();
+    virtual void CreateInstanceData();
+    virtual void GetBaseInstanceData();
+    virtual void GetAttachedMarkersVisible();
+    virtual void SetAttachedMarkersVisible();
+    virtual void QSupportsCountPerInstance();
+    virtual void SetObjectVoiceType();
+    virtual void GetObjectVoiceType();
+    virtual void GetSoundForTag();
     virtual void Unk_5E();
     virtual void Unk_5F();
-    virtual void Unk_60();
-    virtual void Unk_61();
-    virtual void Unk_62();
-    virtual void Unk_63();
-    virtual void Unk_64();
-    virtual void Unk_65();
-    virtual void Unk_66();
-    virtual void Unk_67();
-    virtual void Unk_68();
-    virtual void Unk_69();
-    virtual void Unk_6A();
+    virtual void GetActivateText();
+    virtual void CalculateDoFavor();
+    virtual void HandleRemoveItemFromContainer();
+    virtual void OnRemove3D();
+    virtual void OnCheckModels();
+    virtual void OnCopyReference();
+    virtual void OnFinishScale();
+    virtual void GetSpellType();
+    virtual void SetCastingType();
+    virtual void GetCastingType();
+    virtual void SetDelivery();
     virtual MagicSystem::Delivery GetDelivery() const = 0;   // slot 107 (+0x358)
 };
 
@@ -2452,27 +2452,27 @@ class CombatInventoryItemMagic
 {
 public:
     virtual ~CombatInventoryItemMagic();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
+    virtual void CheckShouldEquip();
+    virtual void GetResource();
+    virtual void Equip();
+    virtual void Unequip();
+    virtual void IsValid();
+    virtual void GetDescription();
+    virtual void GetType();
+    virtual void GetEquipType();
+    virtual void GetCategory();
+    virtual void CreateCaster();
     virtual MagicItem* GetMagicItem() const;   // slot 22 (+0xb0)
 
     char cItemData[0x38 - 0x8];
@@ -2660,14 +2660,14 @@ public:
     uint64_t unk00;                     // 00
     uint64_t unk08;                     // 08
     uint64_t unk10;                     // 10
-    uint64_t unk18;                     // 18
+    uint64_t Map_pTerminator;                     // 18
     uint64_t unk20;                     // 20
-    uint64_t unk28;                     // 28
+    uint64_t Map_pTable;                     // 28
     uint64_t unk30;                     // 30
     uint64_t unk38;                     // 38
-    uint64_t unk40;                     // 40
-    uint64_t unk48;                     // 48
-    uint64_t unk50;                     // 50
+    uint64_t pCombatGroup;                     // 40
+    uint64_t pCombatState;                     // 48
+    uint64_t pCombatInventory;                     // 50
     CombatBlackboard* pCombatBlackboard;    // 58
 };
 
@@ -2688,10 +2688,10 @@ class CombatInventoryItemMagic
 public:
     uint64_t unk00;                     // 00
     uint64_t unk08;                     // 08
-    uint64_t unk10;                     // 10
-    uint64_t unk18;                     // 18
+    uint64_t Item_pObject;                     // 10
+    uint64_t Item_spInstanceData_pPtr;                     // 18
     uint64_t unk20;                     // 20
-    uint64_t unk28;                     // 28
+    uint64_t Slot_pEquipSlot;                     // 28
     uint64_t unk30;                     // 30
     EffectItem* pEffect;                // 38
     float fDuration;                    // 40
@@ -2703,15 +2703,15 @@ class CombatMagicCaster
 {
 public:
     virtual ~CombatMagicCaster();                                       // 00
-    virtual void Unk01();                                               // 08
-    virtual void Unk02();                                               // 10
-    virtual void Unk03();                                               // 18
-    virtual void Unk04();                                               // 20
-    virtual void Unk05();                                               // 28
-    virtual void Unk06();                                               // 30
+    virtual void DeleteThis();                                               // 08
+    virtual void GetObjectType();                                               // 10
+    virtual void SaveGame();                                               // 18
+    virtual void LoadGame();                                               // 20
+    virtual void GetCategory();                                               // 28
+    virtual void CheckStartCast();                                               // 30
     virtual bool CheckStopCast(const CombatController* apCombatController);    // 38
-    virtual void Unk08();                                               // 40
-    virtual void Unk09();                                               // 48
+    virtual void CalcCastMagicChance();                                               // 40
+    virtual void CalcMagicHoldTime();                                               // 48
     // src: reasoned name (the actor the caster aims its spell at)
     virtual CombatHandlePtr<Actor> GetTarget(const CombatController* apCombatController);  // 50
 
@@ -3841,7 +3841,7 @@ protected:
 public:
     uint64_t unk08;
     CombatMagicItemData* pItemData;
-    uint64_t unk18;
+    uint64_t pMagic;
 };
 
 class CombatMagicCasterCloak : public CombatMagicCaster {
@@ -3997,50 +3997,50 @@ public:
     uint64_t unk0;                      // 0
     uint64_t unk8;                      // 8
     uint64_t unk10;                     // 10
-    uint64_t unk18;                     // 18
+    uint64_t Map_pTerminator;                     // 18
     uint64_t unk20;                     // 20
-    uint64_t unk28;                     // 28
+    uint64_t Map_pTable;                     // 28
     uint64_t unk30;                     // 30
     uint64_t unk38;                     // 38
     class CombatGroup* pCombatGroup;                     // 40
-    uint64_t unk48;                     // 48
-    uint64_t unk50;                     // 50
-    uint64_t unk58;                     // 58
-    uint64_t unk60;                     // 60
+    uint64_t pCombatState;                     // 48
+    uint64_t pCombatInventory;                     // 50
+    uint64_t pCombatBlackboard;                     // 58
+    uint64_t pBehaviorController;                     // 60
     BSPointerHandle<Actor> hAttacker;   // 68
     BSPointerHandle<Actor> hTarget;                     // 6c
     uint64_t unk70;                     // 70
     uint64_t unk78;                     // 78
-    uint64_t unk80;                     // 80
+    uint64_t pCurrentCombatStyle;                     // 80
     uint64_t unk88;                     // 88
     uint64_t unk90;                     // 90
-    uint64_t unk98;                     // 98
+    uint64_t AimControllerArray_pBuffer;                     // 98
     uint64_t unka0;                     // a0
     uint64_t unka8;                     // a8
-    uint64_t unkb0;                     // b0
-    uint64_t unkb8;                     // b8
-    uint64_t unkc0;                     // c0
+    uint64_t pActiveAimController;                     // b0
+    uint64_t pCurrentAimController;                     // b8
+    uint64_t ViewControllerArray_pBuffer;                     // c0
     uint64_t unkc8;                     // c8
     uint64_t unkd0;                     // d0
-    uint64_t unkd8;                     // d8
-    uint64_t unke0;                     // e0
+    uint64_t pActiveViewController;                     // d8
+    uint64_t CombatAreaArray_pBuffer;                     // e0
     uint64_t unke8;                     // e8
     uint64_t unkf0;                     // f0
-    uint64_t unkf8;                     // f8
-    uint64_t unk100;                    // 100
+    uint64_t pActiveCombatArea;                     // f8
+    uint64_t TargetSelectorArray_pBuffer;                    // 100
     uint64_t unk108;                    // 108
     uint64_t unk110;                    // 110
-    uint64_t unk118;                    // 118
-    uint64_t unk120;                    // 120
-    uint64_t unk128;                    // 128
+    uint64_t spDefaultTargetSelector_m_pObject;                    // 118
+    uint64_t pActiveTargetSelector;                    // 120
+    uint64_t CombatObjectArray_pBuffer;                    // 128
     uint64_t unk130;                    // 130
     uint64_t unk138;                    // 138
     uint64_t unk140;                    // 140
     uint64_t unk148;                    // 148
     uint64_t unk150;                    // 150
-    uint64_t unk158;                    // 158
+    uint64_t BehaviorTreeMap_pTerminator;                    // 158
     uint64_t unk160;                    // 160
-    uint64_t unk168;                    // 168
+    uint64_t BehaviorTreeMap_pTable;                    // 168
     uint64_t unk170;                    // 170
     Actor* pAttacker;                   // 178
 };
@@ -4051,27 +4051,27 @@ class CombatInventoryItemMagic
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0a();
-    virtual void Unk0b();
-    virtual void Unk0c();
-    virtual void Unk0d();
-    virtual void Unk0e();
-    virtual void Unk0f();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
+    virtual void CheckShouldEquip();
+    virtual void GetResource();
+    virtual void Equip();
+    virtual void Unequip();
+    virtual void IsValid();
+    virtual void GetDescription();
+    virtual void GetType();
+    virtual void GetEquipType();
+    virtual void GetCategory();
+    virtual void CreateCaster();
     // src: reasoned name (the spell this inventory item stands for)
     virtual MagicItem* GetMagicItem() const;
 };
@@ -5081,139 +5081,139 @@ public:
 class MagicItem {
 public:
     virtual void Slot000();
-    virtual void Slot001();
-    virtual void Slot002();
-    virtual void Slot003();
-    virtual void Slot004();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot005();
     virtual void Slot006();
-    virtual void Slot007();
-    virtual void Slot008();
-    virtual void Slot009();
-    virtual void Slot010();
-    virtual void Slot011();
-    virtual void Slot012();
-    virtual void Slot013();
-    virtual void Slot014();
-    virtual void Slot015();
-    virtual void Slot016();
-    virtual void Slot017();
-    virtual void Slot018();
-    virtual void Slot019();
-    virtual void Slot020();
-    virtual void Slot021();
-    virtual void Slot022();
-    virtual void Slot023();
-    virtual void Slot024();
-    virtual void Slot025();
-    virtual void Slot026();
-    virtual void Slot027();
-    virtual void Slot028();
-    virtual void Slot029();
-    virtual void Slot030();
-    virtual void Slot031();
-    virtual void Slot032();
-    virtual void Slot033();
-    virtual void Slot034();
-    virtual void Slot035();
-    virtual void Slot036();
-    virtual void Slot037();
-    virtual void Slot038();
-    virtual void Slot039();
-    virtual void Slot040();
-    virtual void Slot041();
-    virtual void Slot042();
-    virtual void Slot043();
-    virtual void Slot044();
-    virtual void Slot045();
-    virtual void Slot046();
-    virtual void Slot047();
-    virtual void Slot048();
-    virtual void Slot049();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Slot050();
     virtual void Slot051();
-    virtual void Slot052();
-    virtual void Slot053();
-    virtual void Slot054();
-    virtual void Slot055();
-    virtual void Slot056();
-    virtual void Slot057();
-    virtual void Slot058();
-    virtual void Slot059();
-    virtual void Slot060();
-    virtual void Slot061();
-    virtual void Slot062();
-    virtual void Slot063();
-    virtual void Slot064();
-    virtual void Slot065();
-    virtual void Slot066();
-    virtual void Slot067();
-    virtual void Slot068();
-    virtual void Slot069();
-    virtual void Slot070();
-    virtual void Slot071();
-    virtual void Slot072();
-    virtual void Slot073();
-    virtual void Slot074();
-    virtual void Slot075();
-    virtual void Slot076();
-    virtual void Slot077();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void IsBoundAnimObject();
+    virtual void GetWaterType();
+    virtual void IsAutoCalc();
+    virtual void SetAutoCalc();
     virtual void Slot078();
-    virtual void Slot079();
-    virtual void Slot080();
-    virtual void Slot081();
+    virtual void UnClone3D();
+    virtual void IsMarker();
+    virtual void IsOcclusionMarker();
     virtual void Slot082();
-    virtual void Slot083();
-    virtual void Slot084();
-    virtual void Slot085();
-    virtual void Slot086();
-    virtual void Slot087();
-    virtual void Slot088();
-    virtual void Slot089();
-    virtual void Slot090();
-    virtual void Slot091();
-    virtual void Slot092();
-    virtual void Slot093();
+    virtual void IncRef();
+    virtual void DecRef();
+    virtual void LoadGraphics();
+    virtual void CreateInstanceData();
+    virtual void GetBaseInstanceData();
+    virtual void GetAttachedMarkersVisible();
+    virtual void SetAttachedMarkersVisible();
+    virtual void QSupportsCountPerInstance();
+    virtual void SetObjectVoiceType();
+    virtual void GetObjectVoiceType();
+    virtual void GetSoundForTag();
     virtual void Slot094();
     virtual void Slot095();
-    virtual void Slot096();
-    virtual void Slot097();
-    virtual void Slot098();
-    virtual void Slot099();
-    virtual void Slot100();
-    virtual void Slot101();
-    virtual void Slot102();
-    virtual void Slot103();
-    virtual void Slot104();
-    virtual void Slot105();
-    virtual void Slot106();
+    virtual void GetActivateText();
+    virtual void CalculateDoFavor();
+    virtual void HandleRemoveItemFromContainer();
+    virtual void OnRemove3D();
+    virtual void OnCheckModels();
+    virtual void OnCopyReference();
+    virtual void OnFinishScale();
+    virtual void GetSpellType();
+    virtual void SetCastingType();
+    virtual void GetCastingType();
+    virtual void SetDelivery();
     virtual int GetDelivery() const;
 };
 
 class CombatInventoryItemMagic {
 public:
     virtual void Slot000();
-    virtual void Slot001();
-    virtual void Slot002();
-    virtual void Slot003();
-    virtual void Slot004();
-    virtual void Slot005();
-    virtual void Slot006();
-    virtual void Slot007();
-    virtual void Slot008();
-    virtual void Slot009();
-    virtual void Slot010();
-    virtual void Slot011();
-    virtual void Slot012();
-    virtual void Slot013();
-    virtual void Slot014();
-    virtual void Slot015();
-    virtual void Slot016();
-    virtual void Slot017();
-    virtual void Slot018();
-    virtual void Slot019();
-    virtual void Slot020();
-    virtual void Slot021();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
+    virtual void CheckShouldEquip();
+    virtual void GetResource();
+    virtual void Equip();
+    virtual void Unequip();
+    virtual void IsValid();
+    virtual void GetDescription();
+    virtual void GetType();
+    virtual void GetEquipType();
+    virtual void GetCategory();
+    virtual void CreateCaster();
     virtual MagicItem* GetMagicItem() const;
 };
 
@@ -9809,26 +9809,26 @@ public:
 class CombatInventoryItemMagic : public NiRefObject
 {
 public:
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
+    virtual void CheckShouldEquip();
+    virtual void GetResource();
+    virtual void Equip();
+    virtual void Unequip();
+    virtual void IsValid();
+    virtual void GetDescription();
+    virtual void GetType();
+    virtual void GetEquipType();
+    virtual void GetCategory();
+    virtual void CreateCaster();
     virtual MagicItem* GetMagicItem();
 };
 
@@ -9905,26 +9905,26 @@ public:
 class CombatInventoryItemMagic : public NiRefObject
 {
 public:
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
+    virtual void CheckShouldEquip();
+    virtual void GetResource();
+    virtual void Equip();
+    virtual void Unequip();
+    virtual void IsValid();
+    virtual void GetDescription();
+    virtual void GetType();
+    virtual void GetEquipType();
+    virtual void GetCategory();
+    virtual void CreateCaster();
     virtual MagicItem* GetMagicItem();
 };
 
@@ -10001,26 +10001,26 @@ public:
 class CombatInventoryItemMagic : public NiRefObject
 {
 public:
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
+    virtual void CheckShouldEquip();
+    virtual void GetResource();
+    virtual void Equip();
+    virtual void Unequip();
+    virtual void IsValid();
+    virtual void GetDescription();
+    virtual void GetType();
+    virtual void GetEquipType();
+    virtual void GetCategory();
+    virtual void CreateCaster();
     virtual MagicItem* GetMagicItem();
 };
 
@@ -10097,26 +10097,26 @@ public:
 class CombatInventoryItemMagic : public NiRefObject
 {
 public:
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
+    virtual void CheckShouldEquip();
+    virtual void GetResource();
+    virtual void Equip();
+    virtual void Unequip();
+    virtual void IsValid();
+    virtual void GetDescription();
+    virtual void GetType();
+    virtual void GetEquipType();
+    virtual void GetCategory();
+    virtual void CreateCaster();
     virtual MagicItem* GetMagicItem();
 };
 
@@ -10193,26 +10193,26 @@ public:
 class CombatInventoryItemMagic : public NiRefObject
 {
 public:
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
+    virtual void CheckShouldEquip();
+    virtual void GetResource();
+    virtual void Equip();
+    virtual void Unequip();
+    virtual void IsValid();
+    virtual void GetDescription();
+    virtual void GetType();
+    virtual void GetEquipType();
+    virtual void GetCategory();
+    virtual void CreateCaster();
     virtual MagicItem* GetMagicItem();
 };
 
@@ -10289,26 +10289,26 @@ public:
 class CombatInventoryItemMagic : public NiRefObject
 {
 public:
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
+    virtual void CheckShouldEquip();
+    virtual void GetResource();
+    virtual void Equip();
+    virtual void Unequip();
+    virtual void IsValid();
+    virtual void GetDescription();
+    virtual void GetType();
+    virtual void GetEquipType();
+    virtual void GetCategory();
+    virtual void CreateCaster();
     virtual MagicItem* GetMagicItem();
 };
 
@@ -10385,26 +10385,26 @@ public:
 class CombatInventoryItemMagic : public NiRefObject
 {
 public:
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
+    virtual void CheckShouldEquip();
+    virtual void GetResource();
+    virtual void Equip();
+    virtual void Unequip();
+    virtual void IsValid();
+    virtual void GetDescription();
+    virtual void GetType();
+    virtual void GetEquipType();
+    virtual void GetCategory();
+    virtual void CreateCaster();
     virtual MagicItem* GetMagicItem();
 };
 
@@ -10481,26 +10481,26 @@ public:
 class CombatInventoryItemMagic : public NiRefObject
 {
 public:
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
+    virtual void CheckShouldEquip();
+    virtual void GetResource();
+    virtual void Equip();
+    virtual void Unequip();
+    virtual void IsValid();
+    virtual void GetDescription();
+    virtual void GetType();
+    virtual void GetEquipType();
+    virtual void GetCategory();
+    virtual void CreateCaster();
     virtual MagicItem* GetMagicItem();
 };
 
@@ -10577,26 +10577,26 @@ public:
 class CombatInventoryItemMagic : public NiRefObject
 {
 public:
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
+    virtual void CheckShouldEquip();
+    virtual void GetResource();
+    virtual void Equip();
+    virtual void Unequip();
+    virtual void IsValid();
+    virtual void GetDescription();
+    virtual void GetType();
+    virtual void GetEquipType();
+    virtual void GetCategory();
+    virtual void CreateCaster();
     virtual MagicItem* GetMagicItem();
 };
 
@@ -10673,26 +10673,26 @@ public:
 class CombatInventoryItemMagic : public NiRefObject
 {
 public:
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
+    virtual void CheckShouldEquip();
+    virtual void GetResource();
+    virtual void Equip();
+    virtual void Unequip();
+    virtual void IsValid();
+    virtual void GetDescription();
+    virtual void GetType();
+    virtual void GetEquipType();
+    virtual void GetCategory();
+    virtual void CreateCaster();
     virtual MagicItem* GetMagicItem();
 };
 
@@ -10769,26 +10769,26 @@ public:
 class CombatInventoryItemMagic : public NiRefObject
 {
 public:
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
+    virtual void CalculateScore();
+    virtual void Clone();
+    virtual void CheckBusy();
+    virtual void CheckShouldEquip();
+    virtual void GetResource();
+    virtual void Equip();
+    virtual void Unequip();
+    virtual void IsValid();
+    virtual void GetDescription();
+    virtual void GetType();
+    virtual void GetEquipType();
+    virtual void GetCategory();
+    virtual void CreateCaster();
     virtual MagicItem* GetMagicItem();
 };
 

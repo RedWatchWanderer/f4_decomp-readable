@@ -689,8 +689,8 @@ public:
     void SetCameraFOV(float afFOV);
 
     void* unk00;                                 // 0x00  BSTSingletonSDM<UI3DSceneManager, BSTSingletonSDMOpStaticBuffer>
-    void* unk08;                                 // 0x08  BSCullingProcess* p3dInterfaceCullingProcess
-    void* unk10;                                 // 0x10  NiPointer<BSShaderAccumulator> sp3dInterfaceAccum
+    void* p3dInterfaceCullingProcess;                                 // 0x08  BSCullingProcess* p3dInterfaceCullingProcess
+    void* sp3dInterfaceAccum_m_pObject;                                 // 0x10  NiPointer<BSShaderAccumulator> sp3dInterfaceAccum
     NiPointer<NiCamera> spUICamera;              // 0x18
 };
 
@@ -992,11 +992,11 @@ class UI3DSceneManager
 {
 public:
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t p3dInterfaceCullingProcess;
+    uint64_t sp3dInterfaceAccum_m_pObject;
+    uint64_t spUICamera_m_pObject;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pShadowNode;
     uint64_t pSchemeParentNodesA[8];
     MenuLightArray LightingSchemes;
 

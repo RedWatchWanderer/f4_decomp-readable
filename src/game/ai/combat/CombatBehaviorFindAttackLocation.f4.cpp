@@ -378,9 +378,9 @@ public:
 class CombatAimController : public NiRefObject
 {
 public:
-    virtual void Unk02();
+    virtual void GetObjectType();
     virtual void SaveGame(BGSSaveGameBuffer* apBuffer) const;
-    virtual void Unk04();
+    virtual void LoadGame();
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
@@ -596,21 +596,21 @@ public:
 class IMovementState {
 public:
   virtual ~IMovementState();
-  virtual void vf1();
-  virtual void vf2();
-  virtual void vf3();
-  virtual void vf4();
-  virtual void vf5();
-  virtual void vf6();
-  virtual void vf7();
-  virtual void vf8();
-  virtual void vf9();
-  virtual void vf10();
-  virtual void vf11();
-  virtual void vf12();
-  virtual void vf13();
-  virtual void vf14();
-  virtual void vf15();
+  virtual void DoGetNumericID();
+  virtual void DoGetPathingLocation();
+  virtual void DoGetLocation();
+  virtual void DoGetEulerAngles();
+  virtual void DoGetMovementSpeed();
+  virtual void DoGetAnimationSpeed();
+  virtual void DoGetCurrentSpeed();
+  virtual void DoGetRotationSpeed();
+  virtual void DoGetMovementRotation();
+  virtual void DoGetCurrentMaxSpeeds();
+  virtual void DoGetMovementRadius();
+  virtual void DoGetMovementWidth();
+  virtual void DoGetMovementLength();
+  virtual void DoGetMovementHeight();
+  virtual void DoGetMovementPitch();
   virtual float DoGetLookingHeight() const;
 };
 class Actor : public TESObjectREFR, public IMovementState {
@@ -680,17 +680,17 @@ public:
   enum PRIORITY { kPriority0, kPriority1, kPriority2 };
   CombatAimController(CombatController *apCombatController, PRIORITY aePriority,
                       const NiPoint3 &arAimLocation);
-  virtual void vf2();
-  virtual void vf3();
-  virtual void vf4();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
   virtual void vf5();
   virtual void vf6();
   virtual void vf7();
   virtual void vf8();
   virtual void vf9();
   virtual void vf10();
-  virtual void vf11();
-  virtual void vf12();
+  virtual void CheckExactAim();
+  virtual void GetTargetLocation();
   virtual void Update();
   void *operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
   unsigned char IsFlagClear(unsigned int auiBit) const { return ~(unsigned char)(Flags >> auiBit) & 1; }
@@ -745,9 +745,9 @@ inline CombatController *CurrentController() { return CombatBehaviorController_p
 
 class CombatPath : public NiRefObject {
 public:
-  virtual void vf2();
-  virtual void vf3();
-  virtual void vf4();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
   virtual void Update();
   virtual void Queue();
   virtual void Start();
@@ -1103,10 +1103,10 @@ public:
 	};
 
 	virtual ~CombatPath();
-	virtual void vf01();
-	virtual void vf02();
-	virtual void vf03();
-	virtual void vf04();
+	virtual void DeleteThis();
+	virtual void GetObjectType();
+	virtual void SaveGame();
+	virtual void LoadGame();
 	virtual void Update();
 
 	void Stop();
@@ -1128,7 +1128,7 @@ public:
 	void Update();
 
 	NiPointer<CombatPath> spPath;
-	uint64_t unk08;
+	uint64_t spAimController_m_pObject;
 	AITimer Timer;
 };
 
@@ -2642,7 +2642,7 @@ public:
 	virtual void Unk08();
 	virtual void Unk09();
 	virtual void Unk0A();
-	virtual void Unk0B();
+	virtual void DoWriteNumericID();
 	virtual void Visit(const BSTSmartPointer<RefCountedBase>& a_object);  // 60
 
 	SaveBuffer* buffer;  // 08

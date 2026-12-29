@@ -78,7 +78,7 @@ extern float NiInterpController_INVALID_TIME;
 
 struct NiPSysModifierActiveCtlr {
     void* vtable;          // 0x00
-    uint32_t unk08;        // 0x08
+    uint32_t m_uiRefCount;        // 0x08
     uint32_t unk0C;        // 0x0c
     uint16_t flags;        // 0x10
     uint8_t pad12[0x1e];   // 0x12..0x2f

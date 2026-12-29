@@ -502,8 +502,8 @@ public:
     FileBlock64 Chunk9;
     uint64_t Field280;
     uint64_t Field288;
-    uint64_t Field290;
-    uint32_t Field298;
+    uint64_t m_pCurrCell;
+    uint32_t m_currRefOffset;
     FORM m_currentform;
 };
 
@@ -1255,12 +1255,12 @@ struct TESWeather;
 // Their contents are not touched by this unit, so only their sizes are modelled.
 struct TESFullName {
     void* unk00;
-    void* unk08;
+    void* strFullName_StringData_pData;
 };
 
 struct TESTexture {
     void* unk00;
-    void* unk08;
+    void* TextureName_pData;
 };
 
 
@@ -4178,25 +4178,25 @@ struct LOADED_CELL_DATA;
 class TESObjectCELL : public TESForm {
 public:
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t spExtraList_pPtr;
+    uint64_t pCellDataInterior;
+    uint64_t pCellLand;
     uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t pNavMeshes;
+    uint64_t ReferencesA_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t spAutoWater_pPtr;
     uint64_t unk90;
     uint64_t unk98;
     uint64_t unkA0;
-    uint64_t unkA8;
+    uint64_t WaterSet_pTerminator;
     uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t WaterSet_pTable;
     uint64_t unkC0;
     uint64_t unkC8;
     LOADED_CELL_DATA* pCellLoaded;
@@ -4208,35 +4208,35 @@ public:
     bool GetFlightMaxHeightAtPoint(const NiPoint3& aPoint, float afRadius, float& afOutMaxHeight) const;
 
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t TextureName_pData;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t CellMap_pTerminator;
     uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
+    uint64_t CellMap_pTable;
+    uint64_t pPersistentCell;
+    uint64_t pTerrainManager;
+    uint64_t pClimate;
     uint64_t unk88;
     uint64_t unk90;
     uint64_t unk98;
     uint64_t unkA0;
     uint64_t unkA8;
-    uint64_t unkB0;
+    uint64_t FixedPersistentRefMap_pTerminator;
     uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
+    uint64_t FixedPersistentRefMap_pTable;
+    uint64_t MobilePersistentRefs_pBuffer;
     uint64_t unkD0;
     uint64_t unkD8;
     uint64_t unkE0;
     uint64_t unkE8;
     uint64_t unkF0;
-    uint64_t unkF8;
+    uint64_t OverlappedMultiboundMap_pTerminator;
     uint64_t unk100;
-    uint64_t unk108;
+    uint64_t OverlappedMultiboundMap_pTable;
     TESObjectCELL* pSkyCell;
 };
 
@@ -5458,12 +5458,12 @@ public:
     void Process(int32_t formType, Ctx* ctx);
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pSinksA_pBuffer;
     BSTFormArray unk10;
     BSTFormArray unk28;
     BSTFormArray unk40;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pObjectList;
     BSTFormArray formArrays[159];
 };
 
@@ -5527,12 +5527,12 @@ public:
     void ForEachFormOfType(int32_t formType, Ctx* ctx);
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pSinksA_pBuffer;
     BSTFormArray unk10;
     BSTFormArray unk28;
     BSTFormArray unk40;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pObjectList;
     BSTFormArray formArrays[159];
 };
 

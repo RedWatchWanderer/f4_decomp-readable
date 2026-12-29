@@ -173,7 +173,7 @@ public:
     NiExtraData();
     virtual ~NiExtraData();
 
-    uint32_t unk08;
+    uint32_t m_uiRefCount;
     void* m_kName;
 };
 

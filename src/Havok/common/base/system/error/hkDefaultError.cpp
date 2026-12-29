@@ -215,12 +215,12 @@ public:
 
     virtual ~hkError();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual int message(Message msg, int id, const char* description, const char* file, int line) = 0;
-    virtual void v5();
+    virtual void setEnabled();
     virtual hkBool isEnabled(int id) = 0;
-    virtual void v7();
+    virtual void setMinimumMessageLevel();
     virtual Message getMinimumMessageLevel() = 0;
 
     char reserved[8];
@@ -232,9 +232,9 @@ public:
     virtual int message(Message msg, int id, const char* description, const char* file, int line);
     virtual hkBool isEnabled(int id);
     virtual Message getMinimumMessageLevel();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
+    virtual void enableAll();
+    virtual void sectionBegin();
+    virtual void sectionEnd();
     virtual void showMessage(const char* what, int id, const char* description, const char* file, int line, hkBool stackTrace);
 
     char m_disabledAssertIds[16];       // 0x10

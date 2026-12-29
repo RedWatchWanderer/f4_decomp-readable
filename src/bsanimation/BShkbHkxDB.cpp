@@ -4405,16 +4405,16 @@ void QueuedFile_dtor(void* object) throw();
 struct QueuedFile {
     ~QueuedFile() throw() { QueuedFile_dtor(this); }
     void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t spParent_m_pObject;
+    uint64_t pChildren;
     uint64_t unk58;
 };
 
@@ -5143,7 +5143,7 @@ class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject();
 
     void addReference()

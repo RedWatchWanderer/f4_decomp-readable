@@ -310,8 +310,8 @@ protected:
     void CheckIsGood();
 
 public:
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t m_uiBufferAllocSize;
     uint64_t bufferAllocSize;  // src: modding community
     uint64_t bufferReadSize;   // src: modding community
     uint64_t bufferOffset;     // src: modding community
@@ -322,9 +322,9 @@ public:
     uint8_t unk4D;
     uint16_t unk4E;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t m_pAuxBuffer;
     uint64_t unk60;
-    uint32_t unk68;
+    uint32_t iAuxBufferMaxIndex;
     char fileName[260];        // src: modding community
 };
 
@@ -390,10 +390,10 @@ public:
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
+    virtual void DoWrite();
     virtual void v7();
     virtual unsigned __int64 GetDefaultBufferSize();
     unsigned __int64 DiskRead(void* apBuffer, unsigned __int64 auiBytes);

@@ -622,7 +622,7 @@ public:
     uint8_t unk00[0x18];                // not used here
     uint32_t* pDoorNavmeshIDs;          // src: reasoned
     BSTArray<uint32_t> ConnectedNavmeshIDs;   // src: reasoned
-    uint16_t unk38;
+    uint16_t usConnectedDoorCount;
     uint16_t sDoorCount;                // src: reasoned
 };
 
@@ -632,7 +632,7 @@ public:
     virtual ~BSNavmeshInfoMap();
     virtual BSNavmeshInfo* GetNavMeshInfoFixID(uint32_t auiNavMeshID);
     virtual BSNavmeshInfo* GetNavMeshInfo(uint32_t auiNavMeshID);      // src: reasoned
-    virtual void Unknown18();
+    virtual void GetAllNavMeshInfo();
     virtual void GetConnectedNavmeshInfos(BSNavmeshInfo* apInfo, BSTArray<BSNavmeshInfo*>& arInfos);   // src: reasoned
 };
 

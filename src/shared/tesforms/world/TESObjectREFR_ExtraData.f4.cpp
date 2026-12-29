@@ -378,18 +378,18 @@ class TESObjectREFR
 {
 public:
     virtual ~TESObjectREFR();
-    virtual void Slot008();
-    virtual void Slot010();
-    virtual void Slot018();
-    virtual void Slot020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot028();
     virtual void Slot030();
-    virtual void Slot038();
-    virtual void Slot040();
-    virtual void Slot048();
-    virtual void Slot050();
-    virtual void Slot058();
-    virtual void Slot060();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
     virtual void AddChange(unsigned int auiChangeFlags);
 
     bool SetMarkerUsed(unsigned int aiMarkerIndex, Actor& arActor, bool abVal, bool abIgnoreReservations);
@@ -638,18 +638,18 @@ class TESObjectREFR
 {
 public:
     virtual ~TESObjectREFR();
-    virtual void Slot008();
-    virtual void Slot010();
-    virtual void Slot018();
-    virtual void Slot020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot028();
     virtual void Slot030();
-    virtual void Slot038();
-    virtual void Slot040();
-    virtual void Slot048();
-    virtual void Slot050();
-    virtual void Slot058();
-    virtual void Slot060();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
     virtual void AddChange(unsigned int auiChangeFlags);
 
     bool SetMarkerReserved(unsigned int aiMarkerIndex, Actor* apActor, bool abVal, bool abAllowOverwriting);
@@ -3976,13 +3976,13 @@ public:
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
@@ -4170,13 +4170,13 @@ public:
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
@@ -4408,13 +4408,13 @@ public:
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
@@ -4451,7 +4451,7 @@ public:
     // src: PC_PDB_2019 (base sub-objects: MagicTarget at 110, ActorState at 128, six event sinks from 138,
     // IPostAnimationChannelUpdateFunctor at 168 and four event sources of 0x58 bytes each from 170)
     void* magicTarget;                      // 110  MagicTarget (its virtual table pointer)
-    uint64_t unk118;                        // 118
+    uint64_t pPostUpdateDispelList;                        // 118
     uint64_t unk120;                        // 120
     void* actorState;                       // 128  ActorState (its virtual table pointer)
     // src: modding-community layout (the two flag words of ActorState)
@@ -4472,7 +4472,7 @@ public:
     uint64_t unk190;                        // 190
     uint64_t unk198;                        // 198
     uint64_t unk1a0;                        // 1a0
-    uint64_t unk1a8;                        // 1a8
+    uint64_t pPendingUnregistersA_pBuffer;                        // 1a8
     uint64_t unk1b0;                        // 1b0
     uint64_t unk1b8;                        // 1b8
     uint64_t unk1c0;                        // 1c0
@@ -4490,7 +4490,7 @@ public:
     uint64_t unk218;                        // 218
     // BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent>, 220 to 278
     uint64_t unk220;                        // 220
-    uint64_t unk228;                        // 228
+    uint64_t pSinksA_pBuffer;                        // 228
     uint64_t unk230;                        // 230
     uint64_t unk238;                        // 238
     uint64_t unk240;                        // 240
@@ -4505,7 +4505,7 @@ public:
     uint64_t unk280;                        // 280
     uint64_t unk288;                        // 288
     uint64_t unk290;                        // 290
-    uint64_t unk298;                        // 298
+    uint64_t pPendingRegistersA_pBuffer;                        // 298
     uint64_t unk2a0;                        // 2a0
     uint64_t unk2a8;                        // 2a8
     uint64_t unk2b0;                        // 2b0

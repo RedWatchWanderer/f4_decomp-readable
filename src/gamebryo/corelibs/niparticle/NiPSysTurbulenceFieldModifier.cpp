@@ -90,9 +90,9 @@ struct NiBinaryStream
 {
     virtual void v00();
     virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual size_t DoRead(void* buffer, size_t bytes);
     size_t absolutePos;
 };
@@ -213,17 +213,17 @@ struct NiPSysTurbulenceFieldModifier
 {
     const void* const* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName_pData;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_pkTarget;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_pkFieldObj;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint32_t unk50;
-    float unk54;
-    float unk58;
+    uint32_t m_fFrequency;
+    float m_fFrequencyUpdateTime;
+    float m_fLastUpdateTime;
     uint32_t unk5C;
 
     NiPSysTurbulenceFieldModifier* NiPSysFieldModifier_ctor();
@@ -241,10 +241,10 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier_CreateObject()
     if (object)
     {
         object->NiPSysFieldModifier_ctor();
-        object->unk50 = 0;
+        object->m_fFrequency = 0;
         object->vtable = NiPSysTurbulenceFieldModifier_vftable;
-        object->unk58 = -FLT_MAX;
-        object->unk54 = 10000.0f;
+        object->m_fLastUpdateTime = -FLT_MAX;
+        object->m_fFrequencyUpdateTime = 10000.0f;
     }
     etMemContextS = saved.value;
     return object;

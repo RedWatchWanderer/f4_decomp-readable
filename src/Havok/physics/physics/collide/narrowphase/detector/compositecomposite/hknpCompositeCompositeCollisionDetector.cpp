@@ -24,10 +24,10 @@ namespace ns_hkAllocateStack_hknpManifold {
 struct hkLifoAllocator
 {
     uint8_t unknown000[0x10];
-    int32_t unknown010;
+    int32_t m_slabSize;
     uint8_t unknown014[4];
-    uint64_t unknown018;
-    uint64_t unknown020;
+    uint64_t m_cur;
+    uint64_t m_end;
 
 protected:
     void* allocateFromNewSlab(int size);
@@ -42,11 +42,11 @@ hknpManifold* hkAllocateStack_hknpManifold(int count, char const* name)
     hkLifoAllocator* allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int size = count * 0x100;
     size = (size + 0x7f) & 0xffffff80;
-    uint64_t oldPointer = allocator->unknown018;
+    uint64_t oldPointer = allocator->m_cur;
     uint64_t newPointer = oldPointer + size;
-    if ((size > allocator->unknown010) || (newPointer > allocator->unknown020))
+    if ((size > allocator->m_slabSize) || (newPointer > allocator->m_end))
         return (hknpManifold*)allocator->allocateFromNewSlab(size);
-    allocator->unknown018 = newPointer;
+    allocator->m_cur = newPointer;
     return (hknpManifold*)oldPointer;
 }
 }   // namespace ns_hkAllocateStack_hknpManifold
@@ -99,7 +99,7 @@ namespace ns_hkInplaceArray_unsigned_int_1024_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -124,10 +124,10 @@ enum Enum { A, B, C };
 struct hknpJacobianConsumer
 {
     uint8_t pad00[8];
-    uint32_t m08;
+    uint32_t m_debugOffset;
     uint8_t pad0C[0xC];
-    uint64_t m18;
-    uint32_t m20;
+    uint64_t m_currentBlock;
+    uint32_t m_numElementsToFreeInCurrentBlock;
 };
 
 struct hknpGskCollisionCache
@@ -154,11 +154,11 @@ void hknpGskCollisionCache::_destructCollisionCacheImpl(const hknpSimulationThre
         if (val != 0)
         {
             uint32_t key = m30;
-            uint64_t current = jacConsumer->m18;
+            uint64_t current = jacConsumer->m_currentBlock;
             if (val == current)
             {
-                jacConsumer->m20++;
-                jacConsumer->m08 = key;
+                jacConsumer->m_numElementsToFreeInCurrentBlock++;
+                jacConsumer->m_debugOffset = key;
             }
             else
             {
@@ -166,9 +166,9 @@ void hknpGskCollisionCache::_destructCollisionCacheImpl(const hknpSimulationThre
                 {
                     hkBlockStreamBase_RandomAccessConsumer_consumeCurrentBlock(jacConsumer);
                 }
-                jacConsumer->m18 = val;
-                jacConsumer->m20 = 1;
-                jacConsumer->m08 = key;
+                jacConsumer->m_currentBlock = val;
+                jacConsumer->m_numElementsToFreeInCurrentBlock = 1;
+                jacConsumer->m_debugOffset = key;
             }
         }
     }
@@ -208,8 +208,8 @@ class hkReferencedObject {
 public:
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void Slot4();
 };
 
@@ -243,8 +243,8 @@ class hkReferencedObject {
 public:
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void Slot4();
 };
 

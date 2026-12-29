@@ -3805,7 +3805,7 @@ class CombatBehaviorStack
 {
 public:
     void* memory;      // 0x00
-    uint32_t unk08;    // 0x08
+    uint32_t uiBufferSize;    // 0x08
     uint32_t offset;   // 0x0C
 
     template <class T>
@@ -12573,8 +12573,8 @@ public:
         bounds[1] = -3.402823466e+38f;
         bounds[2] = -3.402823466e+38f;
         bounds[3] = -3.402823466e+38f;
-        field30 = 0;
-        field38 = 0;
+        spPathController_m_pObject = 0;
+        Flags_Flags = 0;
         field40 = 0;
         field48 = 0;
         field50 = NiPoint3_ZERO;
@@ -12587,8 +12587,8 @@ public:
     struct Field10 { uint32_t value; Field10() : value(0) {} } field10;
     uint32_t pad14[3];
     float bounds[4];
-    void* field30;
-    uint32_t field38;
+    void* spPathController_m_pObject;
+    uint32_t Flags_Flags;
     uint32_t pad3c;
     void* field40;
     void* field48;

@@ -47,7 +47,7 @@ extern "C" void* memset_2(void* dest, int value, size_t count);
 struct BGSDefaultObjectManager {
     void* vtable;
     uint8_t unk08[0x12];
-    uint8_t unk1a;
+    uint8_t cFormType;
     uint8_t unk1b[0x5];
     uint8_t unk20[0xc50];
     uint8_t unkc70[0x18a];
@@ -57,7 +57,7 @@ extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(BGSDefaultObjec
 {
     TESForm_ctor(self);
     self->vtable = &BGSDefaultObjectManager_vftable;
-    self->unk1a = 0x6e;
+    self->cFormType = 0x6e;
     TESForm_SetFormID(self, 0x31, 1);
     memset_2(self->unk20, 0, 0xc50);
     memset_2(self->unkc70, 0, 0x18a);
@@ -124,13 +124,13 @@ class TESForm
 {
 public:
     virtual ~TESForm();
-    virtual void vf001();
-    virtual void vf002();
-    virtual void vf003();
-    virtual void vf004();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf005();
     virtual void vf006();
-    virtual void vf007();
+    virtual void InitializeData();
     virtual void ClearData();                                     // slot 8
     virtual bool Load(TESFile* file);                             // slot 9
 

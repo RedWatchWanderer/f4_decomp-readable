@@ -242,12 +242,12 @@ struct ActiveEffectList {
 class MagicTarget {
 public:
     virtual void vf0() = 0;
-    virtual void vf1() = 0;
-    virtual void vf2() = 0;
-    virtual void vf3() = 0;
-    virtual void vf4() = 0;
-    virtual void vf5() = 0;
-    virtual void vf6() = 0;
+    virtual void AddTarget() = 0;
+    virtual void GetTargetStatsObject() = 0;
+    virtual void MagicTargetIsActor() = 0;
+    virtual void IsInvulnerable() = 0;
+    virtual void InvalidateCommandedActorEffect() = 0;
+    virtual void CanAddActiveEffect() = 0;
     virtual ActiveEffectList* GetActiveEffects() = 0;
     Actor* GetTargetAsActor();
 };
@@ -516,7 +516,7 @@ public:
     float ActiveEffect_GetMagnitude() const;   // the effect's magnitude
 
     unsigned char unknown008[0x78];
-    float unknown080;   // 080
+    float fMagnitude;   // 080
 };
 
 // src: RTTI (ValueModifierEffect)
@@ -533,12 +533,12 @@ public:
     void ModifyOnFinish(Actor* caster, Actor* target, float value);
 
     unsigned char unknown088[0x20];
-    float unknown0A8;   // 0A8
+    float fAccumulatedMagnitude;   // 0A8
 };
 
 void AccumulatingValueModifierEffect::ModifyOnFinish(Actor* caster, Actor* target, float value)
 {
-    unknown080 = unknown0A8;
+    fMagnitude = fAccumulatedMagnitude;
     ValueModifierEffect::ModifyOnFinish(caster, target, ActiveEffect_GetMagnitude());
 }
 }   // namespace ns_AccumulatingValueModifierEffect_ModifyOnFinish

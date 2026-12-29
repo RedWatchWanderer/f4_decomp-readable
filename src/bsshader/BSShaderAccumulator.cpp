@@ -121,23 +121,23 @@ public:
 class NiAVObject {
 public:
     virtual void* VFunc0();
-    virtual void* VFunc1();
+    virtual void* DeleteThis();
     virtual const void* GetRTTI();
     virtual void* VFunc3();
     virtual void* VFunc4();
-    virtual void* VFunc5();
-    virtual void* VFunc6();
-    virtual void* VFunc7();
-    virtual void* VFunc8();
-    virtual void* VFunc9();
-    virtual void* VFunc10();
-    virtual void* VFunc11();
-    virtual void* VFunc12();
-    virtual void* VFunc13();
-    virtual void* VFunc14();
-    virtual void* VFunc15();
-    virtual void* VFunc16();
-    virtual void* VFunc17();
+    virtual void* IsSwitchNode();
+    virtual void* IsFadeNode();
+    virtual void* IsMultiBoundNode();
+    virtual void* IsGeometry();
+    virtual void* IsTriStrips();
+    virtual void* IsTriShape();
+    virtual void* IsDynamicTriShape();
+    virtual void* IsSegmentedTriShape();
+    virtual void* IsSubIndexTriShape();
+    virtual void* IsNiGeometry();
+    virtual void* IsNiTriBasedGeom();
+    virtual void* IsNiTriShape();
+    virtual void* IsParticlesGeom();
 
     uint8_t pad[0x100];
     uint64_t uiFlags;
@@ -193,7 +193,7 @@ bool BSShaderAccumulator::RegisterObject(BSGeometry* apGeometry) {
     if (prop) {
         if (apGeometry->pRendererData != nullptr ||
             apGeometry->spSkinInstance != nullptr ||
-            apGeometry->VFunc17() != nullptr ||
+            apGeometry->IsParticlesGeom() != nullptr ||
             apGeometry->GetRTTI() == &BSInstanceGroup_ms_RTTI ||
             apGeometry->GetRTTI() == &NVFlex_DebrisInstanceGroup_ms_RTTI)
         {
@@ -909,7 +909,7 @@ class NiRTTI;
 class NiObject {
 public:
     virtual ~NiObject();
-    virtual void Unk01();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI() const;
 };
 
@@ -1081,48 +1081,48 @@ public:
 	};
 
 	virtual void vfunc00();
-	virtual void vfunc01();
-	virtual void vfunc02();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void vfunc03();
 	virtual void vfunc04();
-	virtual void vfunc05();
-	virtual void vfunc06();
-	virtual void vfunc07();
-	virtual void vfunc08();
-	virtual void vfunc09();
-	virtual void vfunc0A();
-	virtual void vfunc0B();
-	virtual void vfunc0C();
-	virtual void vfunc0D();
-	virtual void vfunc0E();
-	virtual void vfunc0F();
-	virtual void vfunc10();
-	virtual void vfunc11();
-	virtual void vfunc12();
-	virtual void vfunc13();
-	virtual void vfunc14();
-	virtual void vfunc15();
-	virtual void vfunc16();
-	virtual void vfunc17();
-	virtual void vfunc18();
-	virtual void vfunc19();
-	virtual void vfunc1A();
-	virtual void vfunc1B();
-	virtual void vfunc1C();
-	virtual void vfunc1D();
-	virtual void vfunc1E();
-	virtual void vfunc1F();
-	virtual void vfunc20();
-	virtual void vfunc21();
-	virtual void vfunc22();
-	virtual void vfunc23();
-	virtual void vfunc24();
-	virtual void vfunc25();
-	virtual void vfunc26();
-	virtual void vfunc27();
-	virtual void vfunc28();
-	virtual void vfunc29();
-	virtual void vfunc2A();
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables();
+	virtual void SaveBinary();
+	virtual void IsEqual();
+	virtual void ProcessClone();
+	virtual void PostLinkObject();
+	virtual void StreamCanSkip();
+	virtual void GetStreamableRTTI();
+	virtual void GetBlockAllocationSize();
+	virtual void GetGroup();
+	virtual void SetGroup();
+	virtual void IsNiControllerManager();
+	virtual void Type();
+	virtual void Update();
+	virtual void SetupGeometry();
 	virtual RenderPassArray* GetRenderPassArray(BSGeometry* apGeometry, uint32_t auiGroup, BSShaderAccumulator* apAccumulator);
 };
 
@@ -1305,7 +1305,7 @@ struct BSShaderAccumulator {
 
 struct BSGeometry {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     virtual const unsigned char* GetType();
 };
 
@@ -1911,14 +1911,14 @@ struct BSShaderAccumulator {
     void RenderGeometryGroup(unsigned int group, bool flag);
 
     unsigned char pad00[0x10];
-    void* unk_10;
+    void* m_pkCamera;
     unsigned char pad18[0xB0];
     BSBatchRenderer renderer;
 };
 
 void BSShaderAccumulator_FinishAccumulating_ShadowMapOrMask(BSShaderAccumulator* self)
 {
-    if (!self->unk_10)
+    if (!self->m_pkCamera)
         return;
 
     BSShaderManager_SetCurrentAccumulator(self);

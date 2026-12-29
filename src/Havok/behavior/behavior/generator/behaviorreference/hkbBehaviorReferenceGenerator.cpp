@@ -478,7 +478,7 @@ public:
     void setBehavior(hkbBehaviorGraph* behavior);
 
     uint8_t unknown000[0x30];
-    uint64_t unknown030;
+    uint64_t m_userData;
     uint8_t unknown038[0x58];
     hkbBehaviorGraph* behaviorReference;
 };
@@ -486,7 +486,7 @@ public:
 void hkbBehaviorReferenceGenerator::setBehavior(hkbBehaviorGraph* behavior)
 {
     behaviorReference = behavior;
-    if (behavior != 0 && unknown030 == 0 && ((behavior->referenceCount >> 16) & 0xFFFF) != 0)
+    if (behavior != 0 && m_userData == 0 && ((behavior->referenceCount >> 16) & 0xFFFF) != 0)
     {
         uint32_t current;
         uint32_t updated;

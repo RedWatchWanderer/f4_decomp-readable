@@ -586,15 +586,15 @@ class IMemoryHeap
 {
 public:
 	virtual void Unk00() throw();
-	virtual void Unk01() throw();
-	virtual void Unk02() throw();
-	virtual void Unk03() throw();
-	virtual void Unk04() throw();
-	virtual void Unk05() throw();
-	virtual void Unk06() throw();
-	virtual void Unk07() throw();
+	virtual void Size() throw();
+	virtual void GetMemoryStats() throw();
+	virtual void ContainsBlockImpl() throw();
+	virtual void AllocateAlignImpl() throw();
+	virtual void DeallocateAlignImpl() throw();
+	virtual void TryAllocateImpl() throw();
+	virtual void GetName() throw();
 	virtual void Unk08() throw();
-	virtual void Unk09() throw();
+	virtual void Deallocate() throw();
 	virtual void* Allocate(uint64_t a_size, uint32_t a_alignment) throw();  // 50
 };
 

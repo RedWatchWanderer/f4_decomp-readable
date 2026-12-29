@@ -472,6 +472,7 @@ void* CombatController_Disarmed(ForwardOwner48* owner)
 
 // @f4 0x14089db30
 namespace ns_CombatController_FiredProjectile {
+class Projectile;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 extern ActorHandle BSUntypedPointerHandle_21_5_hNull;
 

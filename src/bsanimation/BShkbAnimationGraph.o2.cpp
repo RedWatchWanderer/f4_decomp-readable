@@ -1158,9 +1158,9 @@ namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_dtor {
 class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void*, int) throw();
 };
 
@@ -4385,7 +4385,7 @@ public:
 
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void Sync();
     virtual void Init(char* apParams, NiAVObject* apRoot);
 
     unsigned int uiSource;              // 0x08
@@ -5078,7 +5078,7 @@ void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
 
 struct BSFixedString {
     ~BSFixedString();
-    void* unk00;
+    void* pData;
 };
 
 struct Array {
@@ -9840,7 +9840,7 @@ namespace ns_BSTScatterTableKernel_ConstructEntry_float_BSTScatterTableScrapAllo
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct BSFixedString {
-    void* unk00;
+    void* pData;
     uint32_t unk08;
     uint32_t pad0c;
     void* unk10;

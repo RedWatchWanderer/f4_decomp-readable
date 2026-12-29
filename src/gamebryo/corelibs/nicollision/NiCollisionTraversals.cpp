@@ -182,8 +182,8 @@ class NiAVObject
 {
 public:
     virtual void V0();
-    virtual void V1();
-    virtual void V2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void V3();
     virtual NiNode* IsNode();
     char pad08[0xf8];
@@ -466,7 +466,7 @@ public:
 
 	unsigned char unk_0108[0x128 - 0x108];
 	NiAVObject** m_pChildren;             // 0x128
-	unsigned short unk_0130;
+	unsigned short m_kChildren_m_usMaxSize;
 	unsigned short m_uiChildrenCount;     // 0x132
 };
 
@@ -2127,16 +2127,16 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_pkSceneObject;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t m_pkModelABV;
+    uint64_t m_pkWorldABV;
+    uint64_t m_pkOBBRoot;
+    uint64_t m_pfnCollideCallback;
+    uint64_t m_pvCollideCallbackData;
     void* m_pkWorldVertex;
 };
 
@@ -2214,16 +2214,16 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_pkSceneObject;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t m_pkModelABV;
+    uint64_t m_pkWorldABV;
+    uint64_t m_pkOBBRoot;
+    uint64_t m_pfnCollideCallback;
+    uint64_t m_pvCollideCallbackData;
     void* m_pkWorldVertex;
 };
 
@@ -2402,7 +2402,7 @@ struct Item;
 struct NiAVObject
 {
     uint8_t unknown000[0x100];
-    Node* unknown100;
+    Node* m_spCollisionObject_m_pObject;
 };
 
 struct Entry
@@ -2438,7 +2438,7 @@ int NiCollisionTraversals::Find_TRIvsTRI(float deltaTime, NiAVObject* obj1, Entr
     Item* item;
     int value;
 
-    node = obj1->unknown100;
+    node = obj1->m_spCollisionObject_m_pObject;
     item = obj2->unknown100;
     if (node->unknown060 == 0)
     {
@@ -2785,7 +2785,7 @@ struct Item;
 struct NiAVObject
 {
     uint8_t unknown000[0x100];
-    Entry* unknown100;
+    Entry* m_spCollisionObject_m_pObject;
 };
 
 struct Entry
@@ -2823,7 +2823,7 @@ int NiCollisionTraversals::Test_ABVvsABV(float deltaTime, NiAVObject* obj1, Node
     if (flag)
     {
         *collision = 1;
-        value = NiCollisionData_TestCollisionProcessing(obj1->unknown100, obj1->unknown100->unknown030, obj2->unknown100->unknown030);
+        value = NiCollisionData_TestCollisionProcessing(obj1->m_spCollisionObject_m_pObject, obj1->m_spCollisionObject_m_pObject->unknown030, obj2->unknown100->unknown030);
         if (value == 1)
         {
             return 1;

@@ -478,10 +478,10 @@ typedef BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimatio
 class BGSPreloadable {
 public:
     virtual ~BGSPreloadable();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unknown05();
     virtual void Unknown06();
     virtual void QueueFiles(ModelAndAnimCollection& arCollection, IO_TASK_PRIORITY aePriority, QueuedFile* apParent, void* apExtra);

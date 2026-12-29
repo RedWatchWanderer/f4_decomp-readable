@@ -12598,7 +12598,7 @@ struct Root {
 };
 
 struct Movie {
-    virtual void v00(); virtual void v08(); virtual void v10(); virtual void v18();
+    virtual void v00(); virtual void ProcessEvent(); virtual void v10(); virtual void v18();
     virtual void v20(); virtual void v28(); virtual void v30(); virtual void v38();
     virtual void v40(); virtual void v48(); virtual void v50(); virtual void v58();
     virtual void v60(); virtual void v68(); virtual void v70(); virtual void v78();
@@ -12718,7 +12718,7 @@ struct Root {
 };
 
 struct Movie {
-    virtual void v00(); virtual void v08(); virtual void v10(); virtual void v18();
+    virtual void v00(); virtual void ProcessEvent(); virtual void v10(); virtual void v18();
     virtual void v20(); virtual void v28(); virtual void v30(); virtual void v38();
     virtual void v40(); virtual void v48(); virtual void v50(); virtual void v58();
     virtual void v60(); virtual void v68(); virtual void v70(); virtual void v78();

@@ -75,7 +75,7 @@ template <class T, class R> class BSTSmartPointer;
 class TESCameraState {
 public:
   virtual ~TESCameraState();
-  virtual void Slot01();
+  virtual void ShouldHandleEvent();
   virtual void Slot02();
   virtual void Slot03();
   virtual void Slot04();

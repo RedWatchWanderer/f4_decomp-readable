@@ -225,7 +225,7 @@ class BSQueuedResourceCollectionBase
 public:
     BSQueuedResourceCollectionBase(IO_TASK_PRIORITY priority, QueuedFile* file, bool b);
     void* m68;
-    void* m70;
+    void* pNext;
     void* m78;
     void* m80;
 };
@@ -253,19 +253,19 @@ class BGSArtObjectCloneTask
     : public BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, true> {
 public:
     BGSArtObjectCloneTask(void* param);
-    int mB0;
-    void* mB8;
+    int BusyList;
+    void* pArtObject;
     unsigned long long mC0;
-    unsigned int mC8;
+    unsigned int uiFlags;
 };
 
 BGSArtObjectCloneTask::BGSArtObjectCloneTask(void* param)
     : BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, true>(
           IO_TASK_PRIORITY_DEFAULT, 0, true),
-      mB0(-1),
-      mB8(param),
+      BusyList(-1),
+      pArtObject(param),
       mC0(0),
-      mC8(0)
+      uiFlags(0)
 {
 }
 }   // namespace ns_BGSArtObjectCloneTask_ctor

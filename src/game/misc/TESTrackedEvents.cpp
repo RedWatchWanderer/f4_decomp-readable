@@ -587,10 +587,10 @@ struct ActorKillToMiscStatHandler {
 class BGSKeywordForm {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot5();
     virtual void Slot6();
     virtual BGSKeyword* GetDefaultKeyword() const throw();

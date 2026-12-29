@@ -174,10 +174,10 @@ struct Job {
 class hkbBehaviorGraph {
 public:
     unsigned char m_f00[0x138];
-    void* m_f138;
-    int m_f140;
+    void* m_nodePartitionInfo;
+    int m_numIntermediateOutputs;
     unsigned char m_f144[0xc];
-    int m_f150;
+    int m_intermediateOutputSizes_m_size;
     unsigned char m_f154[4];
     Job** m_jobs_data;
     int m_jobs_size;
@@ -195,10 +195,10 @@ void hkbBehaviorGraph::clearAllJobs() {
         hkMemoryRouter_easyFree(tm->m_pool, m_other_data[i]);
     }
     m_other_size = 0;
-    hkMemoryRouter_easyFree(tm->m_pool, m_f138);
-    m_f138 = 0;
-    m_f150 = 0;
-    m_f140 = 0;
+    hkMemoryRouter_easyFree(tm->m_pool, m_nodePartitionInfo);
+    m_nodePartitionInfo = 0;
+    m_intermediateOutputSizes_m_size = 0;
+    m_numIntermediateOutputs = 0;
     for (int i = 0; i < m_jobs_size; ++i) {
         hkMemoryRouter_easyFree(tm->m_pool, m_jobs_data[i]->m_f20);
         hkMemoryRouter_easyFree(tm->m_pool, m_jobs_data[i]->m_f38);
@@ -2564,7 +2564,7 @@ namespace ns_hkArrayBase_hkRefVariant_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -2596,9 +2596,9 @@ struct hkRefPtr {
 
 struct hkMemoryAllocator {
     virtual void f00() = 0;
-    virtual void f08() = 0;
-    virtual void f10() = 0;
-    virtual void f18() = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual void bufAlloc() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
 
@@ -2632,7 +2632,7 @@ namespace ns_hkArrayBase_hkbVariableValue_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -3331,7 +3331,7 @@ class hkReferencedObject
 public:
 	virtual void Unknown00();
 	virtual void Unknown01();
-	virtual void Unknown02();
+	virtual void getClassType();
 	virtual void DeleteThis() const;
 
 	union
@@ -3646,26 +3646,26 @@ class hkbSequence : public hkReferencedObject
 public:
     void setEventIdMap(hkbSymbolIdMap* eventIdMap);
 
-    uint64_t unk010;
-    uint64_t unk018;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t m_nodeInfo;
     uint64_t unk050;
-    uint64_t unk058;
+    uint64_t m_eventSequencedData_m_data;
     uint64_t unk060;
-    uint64_t unk068;
+    uint64_t m_realVariableSequencedData_m_data;
     uint64_t unk070;
-    uint64_t unk078;
+    uint64_t m_boolVariableSequencedData_m_data;
     uint64_t unk080;
-    uint64_t unk088;
+    uint64_t m_intVariableSequencedData_m_data;
     uint64_t unk090;
     uint64_t unk098;
-    uint64_t unk0A0;
-    uint64_t unk0A8;
+    uint64_t m_stringData_m_pntr;
+    uint64_t m_variableIdMap_m_pntr;
     hkRefPtr<hkbSymbolIdMap> m_eventIdMap;
 };
 
@@ -3759,25 +3759,25 @@ class hkbSequence : public hkReferencedObject
 public:
     void setVariableIdMap(hkbSymbolIdMap* variableIdMap);
 
-    uint64_t unk010;
-    uint64_t unk018;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t m_nodeInfo;
     uint64_t unk050;
-    uint64_t unk058;
+    uint64_t m_eventSequencedData_m_data;
     uint64_t unk060;
-    uint64_t unk068;
+    uint64_t m_realVariableSequencedData_m_data;
     uint64_t unk070;
-    uint64_t unk078;
+    uint64_t m_boolVariableSequencedData_m_data;
     uint64_t unk080;
-    uint64_t unk088;
+    uint64_t m_intVariableSequencedData_m_data;
     uint64_t unk090;
     uint64_t unk098;
-    uint64_t unk0A0;
+    uint64_t m_stringData_m_pntr;
     hkRefPtr<hkbSymbolIdMap> m_variableIdMap;
 };
 
@@ -3979,8 +3979,8 @@ public:
 };
 class hkbContext {
 public:
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_character;
+    uint64_t m_rootBehavior;
     mutable void* m_behavior;   // 10
 };
 class hkbNode : public hkReferencedObject {
@@ -4008,64 +4008,64 @@ private:
     void removeRootNodeReference(const hkbContext& context, hkbNode* rootNode);
     void deleteOnDeactivate();
 public:
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
     void* m_activeListener;                       // 30
-    uint64_t unk38;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_syncInfo;
     uint64_t unk80;
     signed char m_variableMode;                   // 88
     uint8_t unk89;
     uint16_t unk8a;
     uint32_t unk8c;
-    uint64_t unk90;
+    uint64_t m_uniqueIdPool_m_data;
     uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
+    uint64_t m_idToStateMachineTemplateMap;
+    uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unkb0;
-    uint64_t unkb8;
+    uint64_t m_pseudoRandomGenerator;
     hkRefPtr<hkbGenerator> m_rootGenerator;       // c0
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
+    uint64_t m_data_m_pntr;
+    uint64_t m_template_m_pntr;
+    uint64_t m_rootGeneratorClone;
+    uint64_t m_activeNodes;
+    uint64_t m_globalTransitionData_m_pntr;
+    uint64_t m_eventIdMap_m_pntr;
+    uint64_t m_attributeIdMap_m_pntr;
+    uint64_t m_variableIdMap_m_pntr;
+    uint64_t m_characterPropertyIdMap_m_pntr;
     hkRefPtr<hkbVariableValueSet> m_variableValueSet;   // 110
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
+    uint64_t m_nodeTemplateToCloneMap;
+    uint64_t m_stateListenerTemplateToCloneMap;
+    uint64_t m_recentlyCreatedClones_m_data;
     uint64_t unk130;
-    uint64_t unk138;
+    uint64_t m_nodePartitionInfo;
     uint64_t unk140;
-    uint64_t unk148;
+    uint64_t m_intermediateOutputSizes_m_data;
     uint64_t unk150;
-    uint64_t unk158;
+    uint64_t m_jobs_m_data;
     uint64_t unk160;
-    uint64_t unk168;
+    uint64_t m_allPartitionMemory_m_data;
     uint64_t unk170;
-    uint64_t unk178;
+    uint64_t m_internalToRootVariableIdMap_m_data;
     int m_numActive180;                           // 180
-    int unk184;
-    uint64_t unk188;
+    int m_internalToRootVariableIdMap_m_capacityAndFlags;
+    uint64_t m_internalToCharacterCharacterPropertyIdMap_m_data;
     int m_numActive190;                           // 190
-    int unk194;
-    uint64_t unk198;
+    int m_internalToCharacterCharacterPropertyIdMap_m_capacityAndFlags;
+    uint64_t m_internalToRootAttributeIdMap_m_data;
     int m_numActive1a0;                           // 1a0
-    int unk1a4;
-    uint16_t unk1a8;
+    int m_internalToRootAttributeIdMap_m_capacityAndFlags;
+    uint16_t m_nextUniqueId;
     bool m_isActive;                              // 1aa
 };
 
@@ -4252,9 +4252,9 @@ struct hkbBehaviorGraph
 {
     void updateSync(Object* context);
     uint8_t pad0[0x78];
-    Object7* m78; // +0x78
+    Object7* m_syncInfo; // +0x78
     uint8_t pad80[0x40];
-    void* mc0; // +0xc0
+    void* m_rootGenerator_m_pntr; // +0xc0
 };
 
 struct Object4
@@ -4295,9 +4295,9 @@ void hkbBehaviorGraph::updateSync(Object* context)
     {
         value = context->m0->m80;
     }
-    Object4* result = (Object4*)(hkbBehaviorGraph_getNodeClone(value, this->mc0));
+    Object4* result = (Object4*)(hkbBehaviorGraph_getNodeClone(value, this->m_rootGenerator_m_pntr));
     void* value8 = result->m78;
-    if (this->m78 == 0)
+    if (this->m_syncInfo == 0)
     {
         void* value3 = result->m78;
         Object5* result2 = (Object5*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -4308,11 +4308,11 @@ void hkbBehaviorGraph::updateSync(Object* context)
             void* result4 = hkbGeneratorSyncInfo_ctor(result3);
             value7 = result4;
         }
-        this->m78 = (Object7*)value7;
+        this->m_syncInfo = (Object7*)value7;
         value8 = value3;
     }
-    Object7* value9 = this->m78;
-    hkString_memCpy(this->m78, value8, 0xa8);
+    Object7* value9 = this->m_syncInfo;
+    hkString_memCpy(this->m_syncInfo, value8, 0xa8);
     value9->m8e = 0;
 }
 }   // namespace ns_hkbBehaviorGraph_updateSync

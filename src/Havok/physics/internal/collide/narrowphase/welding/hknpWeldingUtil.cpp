@@ -43,23 +43,23 @@ public:
 	};
 
 	// Slots between hkReferencedObject and getLeafShapes are unused here.
-	virtual void vf20();
-	virtual void vf28();
-	virtual void vf30();
-	virtual void vf38();
-	virtual void vf40();
-	virtual void vf48();
-	virtual void vf50();
-	virtual void vf58();
-	virtual void vf60();
-	virtual void vf68();
-	virtual void vf70();
-	virtual void vf78();
-	virtual void vf80();
-	virtual void vf88();
-	virtual void vf90();
-	virtual void vf98();
-	virtual void vfA0();
+	virtual void getType();
+	virtual void calcSize();
+	virtual void calcAabb();
+	virtual void getMutationSignals();
+	virtual void getNumberOfSupportVertices();
+	virtual void getSupportVertices();
+	virtual void getSupportingVertex();
+	virtual void convertVertexIdsToVertices();
+	virtual void getNumberOfFaces();
+	virtual void getFaceInfo();
+	virtual void getFaceVertices();
+	virtual void getSupportingFace();
+	virtual void calcMinAngleBetweenFaces();
+	virtual void getSignedDistances();
+	virtual void getSignedDistanceContacts();
+	virtual void createShapeKeyMask();
+	virtual void getShapeKeys();
 	virtual void getLeafShapes( hknpShapeKey* keys, int numKeys, hknpShapeCollector* collector ) const;
 
 	const hknpConvexShape* asConvexShape() const { return ( m_flags & IS_CONVEX_SHAPE ) ? reinterpret_cast<const hknpConvexShape*>( this ) : nullptr; }

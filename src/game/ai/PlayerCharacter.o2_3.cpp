@@ -3813,9 +3813,9 @@ namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_RemoveAt {
 // An element of the array; its fields are not identified yet.  src: PC_PDB_2019 (class name)
 struct BGSBehaviorRootData
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t IdleManagerRootToUse_pData;
+    uint64_t BehaviorRootFilename_pData;
+    uint64_t Identifier_ulIdentifier;
     uint64_t unk18;
 };
 
@@ -3862,7 +3862,7 @@ namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_RemoveAt 
 // An element of the array; its fields are not identified yet.  src: PC_PDB_2019 (class name)
 class BGSInstancedQuestObjective
 {
-    uint64_t unk00;
+    uint64_t pObjective;
     uint64_t unk08;
 };
 

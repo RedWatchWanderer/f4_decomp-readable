@@ -98,9 +98,9 @@ struct NiBinaryStream
 {
 	virtual void v00();
 	virtual void v01();
-	virtual void v02();
-	virtual void v03();
-	virtual void v04();
+	virtual void Seek();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
 	size_t absolutePos;
 };
@@ -255,7 +255,7 @@ class NiPSysBoundUpdateModifier : public NiPSysModifier_ctor_
 {
 public:
     NiPSysBoundUpdateModifier() throw() : m_sUpdateSkip(0), m_usUpdateCount(0), m_pkSkipBounds(0) {}
-    virtual void Slot0();
+    virtual void Update();
 
     static NiObject* CreateObject();
 
@@ -371,7 +371,7 @@ class NiParticleSystem : public NiObject
 {
 public:
     unsigned char unknown010[0x18D];
-    bool unknown19D;   // 19D
+    bool m_bDynamicBounds;   // 19D
 };
 
 // src: RTTI (NiPSysModifier); the field as the NIF format names it (src: nif.xml (NifTools), Target).
@@ -394,9 +394,9 @@ public:
 void NiPSysBoundUpdateModifier::SetSystemPointer(NiParticleSystem* system)
 {
     if (target)
-        target->unknown19D = false;
+        target->m_bDynamicBounds = false;
     if (system)
-        system->unknown19D = true;
+        system->m_bDynamicBounds = true;
     NiPSysModifier::SetSystemPointer(system);
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_SetSystemPointer
@@ -469,7 +469,7 @@ public:
     uint32_t unk28;         // 0x28
     uint32_t unk2C;         // 0x2c
     uint16_t boundCount;    // 0x30
-    uint16_t unk32;         // 0x32
+    uint16_t m_usUpdateCount;         // 0x32
     uint32_t unk34;         // 0x34
     NiBound* bounds;        // 0x38
 };

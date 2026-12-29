@@ -205,27 +205,27 @@ public:
     };
 
     virtual ~MagicCaster();
-    virtual void vf_1();
-    virtual void vf_2();
-    virtual void vf_3();
-    virtual void vf_4();
-    virtual void vf_5();
-    virtual void vf_6();
-    virtual void vf_7();
-    virtual void vf_8();
-    virtual void vf_9();
-    virtual void vf_10();
-    virtual void vf_11();
-    virtual void vf_12();
+    virtual void Update();
+    virtual void CastSpellImmediate();
+    virtual void FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual void StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl();
+    virtual void SpellCast();
+    virtual void CheckCast();
+    virtual void GetCasterStatsObject();
     virtual Actor* GetCasterAsActor();        // slot 13 (+0x68)
-    virtual void vf_14();
-    virtual void vf_15();
-    virtual void vf_16();
-    virtual void vf_17();
-    virtual void vf_18();
-    virtual void vf_19();
-    virtual void vf_20();
-    virtual void vf_21();
+    virtual void GetCasterObjectReference();
+    virtual void GetMagicNode();
+    virtual void ClearMagicNode();
+    virtual void SetCurrentSpellImpl();
+    virtual void SelectSpellImpl();
+    virtual void DeselectSpellImpl();
+    virtual void SetSkipCheckCast();
+    virtual void SetCastingTimerForCharge();
     virtual unsigned int GetCastingSource();  // slot 22 (+0xb0)
     virtual bool GetIsDualCasting();          // slot 23 (+0xb8)
 

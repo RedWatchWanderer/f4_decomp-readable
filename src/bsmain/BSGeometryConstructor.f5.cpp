@@ -37,13 +37,13 @@ public:
 class BSCylinderConstructor : public BSShapeConstructor {
 public:
     BSCylinderConstructor(float afRadius1, float afRadius2, float afHeight, unsigned int auiSegments = 36)
-        : fRadius1(afRadius1), fRadius2(afRadius2), fHeight(afHeight), uiSegments(auiSegments), unk18(0) {}
+        : fRadius1(afRadius1), fRadius2(afRadius2), fHeight(afHeight), uiSegments(auiSegments), bTube(0) {}
 
     float fRadius1;         // +0x08
     float fRadius2;         // +0x0c
     float fHeight;          // +0x10
     unsigned int uiSegments;// +0x14
-    uint8_t unk18;          // +0x18
+    uint8_t bTube;          // +0x18
 };
 
 class BSGeometryConstructor {
@@ -94,13 +94,13 @@ public:
 class BSCylinderConstructor : public BSShapeConstructor {
 public:
     BSCylinderConstructor(float afRadius1, float afRadius2, float afHeight, unsigned int auiSegments = 36)
-        : fRadius1(afRadius1), fRadius2(afRadius2), fHeight(afHeight), uiSegments(auiSegments), unk18(0) {}
+        : fRadius1(afRadius1), fRadius2(afRadius2), fHeight(afHeight), uiSegments(auiSegments), bTube(0) {}
 
     float fRadius1;         // +0x08
     float fRadius2;         // +0x0c
     float fHeight;          // +0x10
     unsigned int uiSegments;// +0x14
-    uint8_t unk18;          // +0x18
+    uint8_t bTube;          // +0x18
 };
 
 class BSGeometryConstructor {

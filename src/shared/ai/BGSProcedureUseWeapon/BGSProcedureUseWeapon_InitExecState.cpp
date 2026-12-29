@@ -171,7 +171,7 @@ struct PackageTarget {
 class IAITarget {
 public:
     virtual ~IAITarget();
-    virtual void slot1();
+    virtual void AllocateLocation();
     virtual void GetAsPackageLocation();
     virtual void IsRefAtLocation();
     virtual ObjectHandle GetTargetHandle(AITargetContext &) const;

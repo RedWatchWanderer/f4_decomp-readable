@@ -128,23 +128,23 @@ template <> inline NiPointer<TESObjectREFR>::NiPointer(const ObjectHandle &handl
 class IAIWorldLocation {
 public:
   virtual ~IAIWorldLocation();
-  virtual void Slot1();
-  virtual void Slot2();
-  virtual void Slot3();
-  virtual void Slot4();
-  virtual void Slot5();
+  virtual void Clone();
+  virtual void RecycleChildren();
+  virtual void IsInSameSpaceAs();
+  virtual void GetRefDistanceSqFrom();
+  virtual void IsRefAt();
   virtual float GetAngle() const;
   virtual const NiPoint3 &GetPosition() const;
   virtual TESObjectCELL *GetCell() const;
   virtual TESWorldSpace *GetWorldSpace() const;
-  virtual void Slot10();
-  virtual void Slot11();
-  virtual void Slot12();
+  virtual void GetOuterBoundRadius();
+  virtual void GetRadius();
+  virtual void IsMobile();
   virtual bool HasAngle() const;
-  virtual void Slot14();
-  virtual void Slot15();
-  virtual void Slot16();
-  virtual void Slot17();
+  virtual void GetPreferSoftPathing();
+  virtual void GetPathingOrientAtEndTolerance();
+  virtual void GetWorldLocation();
+  virtual void IsSpherical();
   virtual ObjectHandle GetRef() const;
 };
 class BSPathingRequest {
@@ -416,20 +416,20 @@ class IAIWorldLocation {
 public:
     virtual ~IAIWorldLocation();
     VF1(1) VF1(2) VF1(3)
-    virtual float vf20(class Actor *) const;
-    virtual bool vf28(class Actor *) const;
-    virtual float vf30() const;
-    virtual const NiPoint3 &vf38() const;
-    virtual TESObjectCELL *vf40() const;
-    virtual TESWorldSpace *vf48() const;
+    virtual float GetRefDistanceSqFrom(class Actor *) const;
+    virtual bool IsRefAt(class Actor *) const;
+    virtual float GetOrientation() const;
+    virtual const NiPoint3 &GetLocationCoord() const;
+    virtual TESObjectCELL *GetParentCell() const;
+    virtual TESWorldSpace *GetWorldSpace() const;
     VF1(10)
-    virtual float vf58() const;
+    virtual float GetRadius() const;
     VF1(12)
-    virtual bool vf68() const;
+    virtual bool GetPathingShouldOrientAtEnd() const;
     VF1(14) VF1(15) VF1(16) VF1(17)
-    virtual ObjectHandle vf90() const;
+    virtual ObjectHandle GetAsRef() const;
     VF1(19)
-    virtual bool vfa0() const;
+    virtual bool IsAirborne() const;
 };
 
 class Actor : public TESObjectREFR {
@@ -529,12 +529,12 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(BGSProcessContext &arContext
             spRequest.Reset();
         if (BGSProcedureBase::MountOrDismountHorse(arContext, abRideHorse))
             return;
-        float fRadius = pDestination->vf58();
+        float fRadius = pDestination->GetRadius();
         bool bPathFailed = false;
         bool bPathComplete = true;
         if (abRideHorse && pActor->IsPassengerOnMount())
             return;
-        if (bAtDestination && pDestination->vf28(pActor)) {
+        if (bAtDestination && pDestination->IsRefAt(pActor)) {
             spRequest.Reset();
         } else {
             bAtDestination = false;
@@ -555,8 +555,8 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(BGSProcessContext &arContext
             if (!pActor->IsImmobile()) {
                 ScopedMemoryTag tag;
                 spRequest = new PathingRequest;
-                pActor->BuildRequest(spRequest, pDestination->vf38(), pDestination->vf40(), pDestination->vf48(), fRadius, 0, false);
-                if (pActor->vf2d0() && pDestination->vfa0())
+                pActor->BuildRequest(spRequest, pDestination->GetLocationCoord(), pDestination->GetParentCell(), pDestination->GetWorldSpace(), fRadius, 0, false);
+                if (pActor->vf2d0() && pDestination->IsAirborne())
                     spRequest.ptr->flags83 |= 0x10;
                 PathingRequest *r = spRequest.ptr; bool soft = GetUseSoftRadius(); r->flags83 &= 0xfc; r->flags83 |= soft ? 1 : 2;
                 if (!pActor->SetPathfindingGoal(spRequest))
@@ -570,13 +570,13 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(BGSProcessContext &arContext
                 pActor->vf7c8();
                 return;
             }
-            SmartPtr spdestRef(pDestination->vf90().Raw());
+            SmartPtr spdestRef(pDestination->GetAsRef().Raw());
             Actor *pTargetActor = 0;
             if (spdestRef.p)
                 pTargetActor = spdestRef.p->formType == 0x41 ? static_cast<Actor *>(spdestRef.p) : 0;
             bool bTargetIsActor;
             if (pTargetActor) bTargetIsActor = true; else bTargetIsActor = false;
-            const NiPoint3 &loc = pDestination->vf38();
+            const NiPoint3 &loc = pDestination->GetLocationCoord();
             const NiPoint3 *last = process->GetLastSeenLocation();
             float distSq;
             if (last) {
@@ -589,21 +589,21 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(BGSProcessContext &arContext
             }
             float thresh = bTargetIsActor ? fAIMoveDistanceToRecalcTravelToActor_uValue_str : fAIMoveDistanceToRecalcTravelPath_uValue_str;
             if (distSq > thresh * thresh ||
-                (pDestination->vf20(pActor) > fRadius * fRadius && bPathComplete)) {
+                (pDestination->GetRefDistanceSqFrom(pActor) > fRadius * fRadius && bPathComplete)) {
                 if (!BGSProcedureBase::MountOrDismountHorse(arContext, abRideHorse)) {
                     ScopedMemoryTag tag;
                     spRequest = new PathingRequest;
-                    pActor->BuildRequest(spRequest, pDestination->vf38(), pDestination->vf40(), pDestination->vf48(), fRadius, 0, false);
+                    pActor->BuildRequest(spRequest, pDestination->GetLocationCoord(), pDestination->GetParentCell(), pDestination->GetWorldSpace(), fRadius, 0, false);
                     process->SetLastSeenLocation(loc);
-                    if (pActor->vf2d0() && pDestination->vfa0())
+                    if (pActor->vf2d0() && pDestination->IsAirborne())
                         spRequest.ptr->flags83 |= 0x10;
                     PathingRequest *r = spRequest.ptr; bool soft = GetUseSoftRadius(); r->flags83 &= 0xfc; r->flags83 |= soft ? 1 : 2;
                     pActor->SetPathfindingGoal(spRequest);
                 }
             }
         } else {
-            if (pDestination->vf68() && !bIgnoreHeading)
-                pActor->SetHeading(pDestination->vf30());
+            if (pDestination->GetPathingShouldOrientAtEnd() && !bIgnoreHeading)
+                pActor->SetHeading(pDestination->GetOrientation());
             pActor->StopMoving(real_3f800000);
             if (bAtDestination) {
                 arContext.SetNodeSucceeded();
@@ -1122,12 +1122,12 @@ public:
     }
     void operator delete(void* memory);
 
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     UnkList unk08;
-    uint32_t unk28;
-    uint64_t unk30;
+    uint32_t uiFlags;
+    uint64_t pFlagOverrides;
 };
 
 class BGSProcedureTravel : public BGSProcedureBase

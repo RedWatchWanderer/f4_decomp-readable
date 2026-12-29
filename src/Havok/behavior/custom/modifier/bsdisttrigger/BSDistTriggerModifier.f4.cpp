@@ -12,7 +12,7 @@ class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void getClassType();
     virtual void DeleteThisReferencedObject();
     union {
         uint32_t memSizeAndRefCount;  // +0x08

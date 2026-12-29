@@ -132,9 +132,9 @@ public:
 class hkDataClassImpl : public hkDataRefCounted
 {
 public:
-    virtual void v1();
+    virtual void getWorld();
     virtual const char* getName() const;
-    virtual void v3();
+    virtual void getVersion();
     virtual hkDataClassImpl* getParent() const;
 };
 

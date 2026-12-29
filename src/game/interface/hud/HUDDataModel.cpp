@@ -83,9 +83,9 @@ struct GameUIModel
     uint8_t pad31[0x27];
     void* m58; // +0x58
     uint8_t pad60[0x10];
-    unsigned char m70; // +0x70
+    unsigned char FaderDisplayState_EventDataStruct_OptionalValue_hasValue; // +0x70
     uint8_t pad71[0x13];
-    unsigned char m84; // +0x84
+    unsigned char eSaveLoadMessageType_hasValue; // +0x84
 };
 
 struct Object2
@@ -191,18 +191,18 @@ GameUIModel::~GameUIModel()
         BSTSingletonSDMBase_pinstanceS_HUDDataModel->vf1(0);
         BSTSingletonSDMBase_pinstanceS_HUDDataModel = 0;
     }
-    if (this->m84 != 0)
+    if (this->eSaveLoadMessageType_hasValue != 0)
     {
-        this->m84 = 0;
+        this->eSaveLoadMessageType_hasValue = 0;
     }
     this->m58 = BSTValueEventSink_FaderMenuDisplayState_vftable;
     if (BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState != 0)
     {
         BSTEventSource_FaderMenuDisplayState_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_FaderMenuDisplayState->m10, &this->m58);
     }
-    if (this->m70 != 0)
+    if (this->FaderDisplayState_EventDataStruct_OptionalValue_hasValue != 0)
     {
-        this->m70 = 0;
+        this->FaderDisplayState_EventDataStruct_OptionalValue_hasValue = 0;
     }
     this->m58 = BSTEventSink_FaderMenuDisplayState_vftable;
     BSTValueEventSource_SaveLoadMessageStringEvent_dtor(&this->m30);

@@ -390,15 +390,15 @@ namespace ns_hkMemoryAllocator_bufAlloc_bool {
 
 struct hkMemoryAllocator {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual signed char* unknown018(int& count);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual signed char* bufAlloc(int& count);
 };
 
 signed char* hkMemoryAllocator_bufAlloc_bool(hkMemoryAllocator* object, int& size)
 {
     int count = size;
-    signed char* result = object->unknown018(count);
+    signed char* result = object->bufAlloc(count);
     size = count;
     return result;
 }
@@ -990,7 +990,7 @@ namespace ns_hkArray_hkbCustomIdSelector_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1885,7 +1885,7 @@ class hkbModifier {
 public:
     virtual void slot0() = 0;
     virtual void slot1() = 0;
-    virtual void slot2() = 0;
+    virtual void getClassType() = 0;
     virtual void releaseObject() = 0;
     hkRefCountBits m_refCount;
 };
@@ -2798,9 +2798,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -2843,7 +2843,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkbCustomIdSelector_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -2875,9 +2875,9 @@ struct hkRefPtr {
 
 struct hkMemoryAllocator {
     virtual void f00() = 0;
-    virtual void f08() = 0;
-    virtual void f10() = 0;
-    virtual void f18() = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual void bufAlloc() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
 
@@ -2909,7 +2909,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkbModifier_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -2941,9 +2941,9 @@ struct hkRefPtr {
 
 struct hkMemoryAllocator {
     virtual void f00() = 0;
-    virtual void f08() = 0;
-    virtual void f10() = 0;
-    virtual void f18() = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual void bufAlloc() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
 
@@ -3116,7 +3116,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkbCustomIdSelector_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -3169,7 +3169,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkbModifier_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -3224,7 +3224,7 @@ namespace ns_hkArray_hkbCustomIdSelector_hkContainerHeapAllocator_clearAndDeallo
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -3666,7 +3666,7 @@ namespace ns_hkArrayBase_hkbBindable_copyFromArray {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
     virtual void* bufAlloc(int32_t& reqNumBytesInOut);
     virtual void blockFree(void* p, int32_t numBytes);
@@ -3706,7 +3706,7 @@ namespace ns_hkArrayBase_hkbCustomIdSelector_copyFromArray {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
     virtual void* bufAlloc(int32_t& reqNumBytesInOut);
     virtual void blockFree(void* p, int32_t numBytes);
@@ -3746,7 +3746,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkbCustomIdSelector_copyFromArray {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -3867,7 +3867,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkbModifier_copyFromArray {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;

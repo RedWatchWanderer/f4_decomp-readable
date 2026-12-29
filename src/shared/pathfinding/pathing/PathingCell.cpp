@@ -101,8 +101,8 @@ namespace ns_PathingCell_Write {
 struct PathingCell {
     void* vtable_0;
     uint64_t field_8;
-    int field_10;
-    int field_14;
+    int Info_WorldSpaceID;
+    int Info_CellID;
 };
 
 // Stand-in for the visitor passed in: only the two virtual slots this function calls, in order.
@@ -122,11 +122,11 @@ struct CellVisitor {
 };
 
 void PathingCell_Write(PathingCell* cell, CellVisitor* visitor) {
-    visitor->VirtualSlot11(cell->field_10);
-    if (cell->field_10 != 0) {
-        return visitor->VirtualSlot5(cell->field_14);
+    visitor->VirtualSlot11(cell->Info_WorldSpaceID);
+    if (cell->Info_WorldSpaceID != 0) {
+        return visitor->VirtualSlot5(cell->Info_CellID);
     }
-    return visitor->VirtualSlot11(cell->field_14);
+    return visitor->VirtualSlot11(cell->Info_CellID);
 }
 }   // namespace ns_PathingCell_Write
 
@@ -415,7 +415,7 @@ public:
     virtual void cellSlot0() = 0;
     virtual uint32_t GetType() const = 0;
 
-    int unk08;
+    int uiRefCount;
     int unk0C;
     int gridX;
     int gridY;

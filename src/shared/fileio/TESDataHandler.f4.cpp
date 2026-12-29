@@ -68,7 +68,7 @@ struct TESDataHandler
     uint8_t pad39[0xf];
     unsigned char m48; // +0x48
     uint8_t pad49[0x7];
-    unsigned char m50; // +0x50
+    unsigned char cNotifying; // +0x50
     uint8_t pad51[0x7];
     unsigned char m58; // +0x58
     uint8_t pad59[0xf];
@@ -76,22 +76,22 @@ struct TESDataHandler
     uint8_t pad69[0xee7];
     void* pRegionList; // +0xf50
     void* mf58; // +0xf58
-    void* mf60; // +0xf60
+    void* arrayInteriorCells_m_pBase; // +0xf60
     int mf68; // +0xf68
     int mf6c; // +0xf6c
     void* mf70; // +0xf70
-    void* mf78; // +0xf78
+    void* arrayAddonNodes_m_pBase; // +0xf78
     int mf80; // +0xf80
     int mf84; // +0xf84
-    void* mf88; // +0xf88
-    void* mf90; // +0xf90
-    int mf98; // +0xf98
+    void* listBadForms_m_pkHead; // +0xf88
+    void* listBadForms_m_pkTail; // +0xf90
+    int listBadForms_m_kAllocator_m_uiCount; // +0xf98
     uint8_t padf9c[0x4];
     unsigned int iNextID; // +0xfa0
     uint8_t padfa4[0x4];
     void* pActiveFile; // +0xfa8
-    void* mfb0; // +0xfb0
-    void* mfb8; // +0xfb8
+    void* listFiles_m_item; // +0xfb0
+    void* listFiles_m_pkNext; // +0xfb8
     unsigned char mfc0; // +0xfc0
     uint8_t padfc1[0xf];
     unsigned char mfd0; // +0xfd0
@@ -102,17 +102,17 @@ struct TESDataHandler
     uint8_t padfe9[0x7];
     unsigned char mff0; // +0xff0
     uint8_t padff1[0x17];
-    unsigned char m1008; // +0x1008
-    unsigned char m1009; // +0x1009
-    unsigned char m100a; // +0x100a
-    unsigned char m100b; // +0x100b
-    unsigned char m100c; // +0x100c
-    unsigned char m100d; // +0x100d
-    unsigned char m100e; // +0x100e
-    unsigned char m100f; // +0x100f
-    unsigned char m1010; // +0x1010
-    unsigned char m1011; // +0x1011
-    unsigned char m1012; // +0x1012
+    unsigned char bMasterSave; // +0x1008
+    unsigned char bBlockSave; // +0x1009
+    unsigned char bSaveLoadGame; // +0x100a
+    unsigned char bAutoSaving; // +0x100b
+    unsigned char bExportingPlugin; // +0x100c
+    unsigned char bClearingData; // +0x100d
+    unsigned char bHasDesiredFiles; // +0x100e
+    unsigned char bCheckingModels; // +0x100f
+    unsigned char bLoadingFiles; // +0x1010
+    unsigned char bDontRemoveIDs; // +0x1011
+    unsigned char ucGameSettingsLoadState; // +0x1012
     uint8_t pad1013[0x5];
     void* pRegionDataManager; // +0x1018
     TESDataHandler();
@@ -179,7 +179,7 @@ TESDataHandler::TESDataHandler()
     BSTArrayHeapAllocator_ctor(&this->m38);
     BSTArrayBase_ctor(&this->m48);
     unsigned char* singletonPtr = &this->m58;
-    (&this->m50)[0] = 0;
+    (&this->cNotifying)[0] = 0;
     if (singletonPtr != 0)
     {
         (&BSTSingletonSDMBase_pinstanceS_TESDataHandler)[0] = (void*)((uint8_t*)singletonPtr - 0x58);
@@ -199,11 +199,11 @@ TESDataHandler::TESDataHandler()
     } while ((cur2) >= 0);
     StoreGroup0((uint8_t*)this + 0xf58, NiTPrimitiveArray_TESObjectCELL_vftable);
     StoreGroup0((uint8_t*)this + 0xf70, NiTPrimitiveArray_BGSAddonNode_vftable);
-    this->mf98 = 0;
-    this->mf88 = 0;
-    this->mf90 = 0;
-    this->mfb0 = 0;
-    this->mfb8 = 0;
+    this->listBadForms_m_kAllocator_m_uiCount = 0;
+    this->listBadForms_m_pkHead = 0;
+    this->listBadForms_m_pkTail = 0;
+    this->listFiles_m_item = 0;
+    this->listFiles_m_pkNext = 0;
     BSTArrayHeapAllocator_ctor(&this->mfc0);
     BSTArrayBase_ctor(&this->mfd0);
     BSTArrayHeapAllocator_ctor(&this->mfd8);
@@ -214,15 +214,15 @@ TESDataHandler::TESDataHandler()
     TLSContextScope0 value19(0x56);
     this->iNextID = 0x800;
     this->pActiveFile = 0;
-    this->m1008 = 0;
-    this->m1009 = 0;
-    this->m100a = 0;
-    this->m100b = 0;
-    this->m100c = 0;
-    this->m100d = 0;
-    this->m100e = 1;
-    this->m1011 = 0;
-    this->m1012 = 0;
+    this->bMasterSave = 0;
+    this->bBlockSave = 0;
+    this->bSaveLoadGame = 0;
+    this->bAutoSaving = 0;
+    this->bExportingPlugin = 0;
+    this->bClearingData = 0;
+    this->bHasDesiredFiles = 1;
+    this->bDontRemoveIDs = 0;
+    this->ucGameSettingsLoadState = 0;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -270,7 +270,7 @@ TESDataHandler::TESDataHandler()
     {
         pCameraPathManager = 0;
     }
-    this->m100f = 0;
+    this->bCheckingModels = 0;
     int value32 = sub->m8;
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     tmp.m8 = sub;
@@ -650,64 +650,64 @@ class TESObjectCELL
 {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v05();
     virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
     virtual void SetAltered(bool abAltered);          // +0x148
-    virtual void v42();
-    virtual void v43();
-    virtual void v44();
-    virtual void v45();
-    virtual void v46();
-    virtual void v47();
-    virtual void v48();
-    virtual void v49();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void v50();
     virtual void v51();
-    virtual void v52();
-    virtual void v53();
-    virtual void v54();
-    virtual void v55();
-    virtual void v56();
-    virtual void v57();
-    virtual void v58();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
     virtual void SetEditorID(const char* apName);     // +0x1D8
 
     TESObjectCELL();
@@ -715,11 +715,11 @@ public:
     void SetInterior(bool abInterior);
     void CreateCellData();
 
-    uint64_t unk08;                    // +0x08
+    uint64_t SourceFiles_pArray;                    // +0x08
     uint64_t unk10;                    // +0x10
     uint64_t unk18;                    // +0x18
     uint64_t unk20;                    // +0x20
-    uint64_t unk28;                    // +0x28
+    uint64_t strFullName_StringData_pData;                    // +0x28
     BSSpinLock GrassCreateLock;        // +0x30
     BSSpinLock GrassTaskLock;          // +0x38
     unsigned short sCellFlags;         // +0x40
@@ -728,20 +728,20 @@ public:
     bool bAutoWaterLoaded;             // +0x45
     bool bCellDetached;                // +0x46
     unsigned char unk47;               // +0x47
-    uint64_t unk48;                    // +0x48
-    uint64_t unk50;                    // +0x50
-    uint64_t unk58;                    // +0x58
+    uint64_t spExtraList_pPtr;                    // +0x48
+    uint64_t pCellDataInterior;                    // +0x50
+    uint64_t pCellLand;                    // +0x58
     float fWaterHeight;                // +0x60
     unsigned int unk64;                // +0x64
-    uint64_t unk68;                    // +0x68
+    uint64_t pNavMeshes;                    // +0x68
     CellReferenceArray ReferencesA;    // +0x70
-    uint64_t unk88;                    // +0x88
+    uint64_t spAutoWater_pPtr;                    // +0x88
     WaterUpdateSet WaterSet;           // +0x90
     BSSpinLock kSpinLock;              // +0xC0
     uint64_t unkC8;                    // +0xC8
-    uint64_t unkD0;                    // +0xD0
-    uint64_t unkD8;                    // +0xD8
-    uint64_t unkE0;                    // +0xE0
+    uint64_t pLoadedData;                    // +0xD0
+    uint64_t pLightingTemplate;                    // +0xD8
+    uint64_t hVisibilityData_pEntry;                    // +0xE0
     unsigned int RootVisibilityCellID; // +0xE8
     unsigned short usVisCalcDate;      // +0xEC
     unsigned short usPreCombineDate;   // +0xEE
@@ -751,13 +751,13 @@ class TESDataHandler
 {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
@@ -3402,25 +3402,25 @@ public:
 class NavMeshObstacleCoverManager {
 public:
   virtual void V0();
-  virtual void V1();
-  virtual void V2();
-  virtual void V3();
-  virtual void V4();
+  virtual void GetFormComponentType();
+  virtual void InitializeDataComponent();
+  virtual void ClearDataComponent();
+  virtual void InitComponent();
   virtual void V5();
   virtual void V6();
-  virtual void V7();
+  virtual void InitializeData();
   virtual void ClearData();
 };
 class BGSObjectVisibilityManager {
 public:
   virtual void V0();
-  virtual void V1();
-  virtual void V2();
-  virtual void V3();
-  virtual void V4();
+  virtual void GetFormComponentType();
+  virtual void InitializeDataComponent();
+  virtual void ClearDataComponent();
+  virtual void InitComponent();
   virtual void V5();
   virtual void V6();
-  virtual void V7();
+  virtual void InitializeData();
   virtual void ClearData();
 };
 
@@ -4036,79 +4036,79 @@ class TESForm
 {
 public:
     virtual void Unk000();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk028();
     virtual void Unk030();
-    virtual void Unk038();
-    virtual void Unk040();
-    virtual void Unk048();
-    virtual void Unk050();
-    virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068();
-    virtual void Unk070();
-    virtual void Unk078();
-    virtual void Unk080();
-    virtual void Unk088();
-    virtual void Unk090();
-    virtual void Unk098();
-    virtual void Unk0a0();
-    virtual void Unk0a8();
-    virtual void Unk0b0();
-    virtual void Unk0b8();
-    virtual void Unk0c0();
-    virtual void Unk0c8();
-    virtual void Unk0d0();
-    virtual void Unk0d8();
-    virtual void Unk0e0();
-    virtual void Unk0e8();
-    virtual void Unk0f0();
-    virtual void Unk0f8();
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
-    virtual void Unk128();
-    virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
-    virtual void Unk168();
-    virtual void Unk170();
-    virtual void Unk178();
-    virtual void Unk180();
-    virtual void Unk188();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Unk190();
     virtual void Unk198();
-    virtual void Unk1a0();
-    virtual void Unk1a8();
-    virtual void Unk1b0();
-    virtual void Unk1b8();
-    virtual void Unk1c0();
-    virtual void Unk1c8();
-    virtual void Unk1d0();
-    virtual void Unk1d8();
-    virtual void Unk1e0();
-    virtual void Unk1e8();
-    virtual void Unk1f0();
-    virtual void Unk1f8();
-    virtual void Unk200();
-    virtual void Unk208();
-    virtual void Unk210();
-    virtual void Unk218();
-    virtual void Unk220();
-    virtual void Unk228();
-    virtual void Unk230();
-    virtual void Unk238();
-    virtual void Unk240();
-    virtual void Unk248();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
     virtual void Unk250();
     virtual void Unk258();
     virtual void Unk260();
@@ -6865,7 +6865,7 @@ struct PtrArray {
 class BSLensFlareSpriteRenderData {
 public:
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void DeleteThis();
     virtual void LoadTexture();    // +0x10
 };
 

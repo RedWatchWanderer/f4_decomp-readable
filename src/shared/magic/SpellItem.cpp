@@ -1072,6 +1072,7 @@ void ApplyScrollPropertyAdjustment(void *scroll, float *value, void *actor) {
 
 // @f4 0x14007d890
 namespace ns_SpellItem_GetSkillUsageData {
+struct EffectSetting;
 namespace MagicSystem
 {
 enum SpellType

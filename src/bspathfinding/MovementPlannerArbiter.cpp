@@ -63,16 +63,16 @@ class MovementPlannerArbiter
 {
 public:
     const void* const* vtable;
-    uint32_t unk08;
-    void* unk10;
+    uint32_t uiRefCount;
+    void* pMovementState;
     const void* const* arbitrationVtable;
     ArbitrationState state;
-    uint32_t unk28;
+    uint32_t MyID;
     PlannerArray planners;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
+    void* spTranslationArbitrationScheme_pPtr;
+    void* spAngleArbitrationScheme_pPtr;
+    void* spParametersArbitrationScheme_pPtr;
+    void* pRegisterInterface;
     MovementPlannerManager* manager;
 
     MovementPlannerArbiter* MovementPlannerArbiter_ctor();
@@ -86,12 +86,12 @@ MovementPlannerArbiter* MovementPlannerArbiter::MovementPlannerArbiter_ctor()
     vtable = MovementPlannerArbiter_vftable_MovementArbiter;
     arbitrationVtable = MovementPlannerArbiter_vftable_IMovementPlannerSetArbitration;
     state.Init();
-    unk28 = 0;
+    MyID = 0;
     planners.Construct();
-    unk48 = 0;
-    unk50 = 0;
-    unk58 = 0;
-    unk60 = 0;
+    spTranslationArbitrationScheme_pPtr = 0;
+    spAngleArbitrationScheme_pPtr = 0;
+    spParametersArbitrationScheme_pPtr = 0;
+    pRegisterInterface = 0;
     manager = BSTSingletonImplicit_QInstance_IMovementPlannerAgent();
     return this;
 }
@@ -438,14 +438,14 @@ class MovementPlannerArbiter
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void GetPipelineStage();
+    virtual void GetArbiterType();
+    virtual void GetArbiterSaveType();
+    virtual void RegisterWithController();
+    virtual void GetDebugRenderingInterface();
+    virtual void Activate();
+    virtual void Init();
+    virtual void UpdateSmallDelta();
     virtual void MovementPlannerArbiter_UpdateLargeDelta(Input* input);     // slot 9
 
     char pad08[0x30 - 0x08];
@@ -507,8 +507,8 @@ public:
 class MovementAgent {
 public:
     virtual ~MovementAgent();
-    virtual void Unk_01();
-    virtual void Unk_02();
+    virtual void GetAgentType();
+    virtual void GetAgentSaveType();
     virtual IMovementPlannerAgent* QueryArbiterInterface(const BSFixedString& arArbiterType);   // vtable +0x18
 };
 
@@ -670,7 +670,7 @@ class MovementPlannerArbiter
 {
 public:
     virtual void Unk00();
-    virtual void Unk08();
+    virtual void GetPipelineStage();
     virtual void SetAngleArbitration(RefCounted* const& object);
 
     char pad08[0x38 - 0x08];
@@ -1007,10 +1007,10 @@ class IMovementParameters
 {
 public:
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual float unk10() const = 0;
-    virtual float unk18() const = 0;
-    virtual float unk20() const = 0;
+    virtual void GetMaxSpeed() = 0;
+    virtual float GetAcceleration() const = 0;
+    virtual float GetDeceleration() const = 0;
+    virtual float GetAngleAcceleration() const = 0;
 };
 
 namespace MovementUtils
@@ -1035,13 +1035,13 @@ void ComputeAccelerationDeceleration(IMovementState const& arState, IMovementPar
     float result;
     if (currentRotationSpeed > maxSpeeds.fSpeed[10])
     {
-        arfOutAcceleration = arParameters.unk10() * currentRotationSpeed;
-        result = arParameters.unk18() * currentRotationSpeed;
+        arfOutAcceleration = arParameters.GetAcceleration() * currentRotationSpeed;
+        result = arParameters.GetDeceleration() * currentRotationSpeed;
     }
     else
     {
-        arfOutAcceleration = arState.DenormalizeAcceleration(arParameters.unk10());
-        result = arState.DenormalizeAcceleration(arParameters.unk18());
+        arfOutAcceleration = arState.DenormalizeAcceleration(arParameters.GetAcceleration());
+        result = arState.DenormalizeAcceleration(arParameters.GetDeceleration());
     }
     arfOutDeceleration = result;
 
@@ -1051,7 +1051,7 @@ void ComputeAccelerationDeceleration(IMovementState const& arState, IMovementPar
     arState.unk40(rotationData);
 
     float magnitude = _mm_cvtss_f32(_mm_and_ps(_mm_load_ss(&rotationData.fMagnitude), xmm_7fffffff7fffffff7fffffff7fffffff));
-    float angleScale = arParameters.unk20();
+    float angleScale = arParameters.GetAngleAcceleration();
     arfOutAngleAcceleration = (magnitude > maxRotationSpeed) ? angleScale * magnitude : angleScale * maxRotationSpeed;
 }
 }
@@ -1084,25 +1084,25 @@ namespace Movement {
 
 struct IMovementState {
     virtual ~IMovementState();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
     virtual bool GetMaxSpeeds(Movement::MaxSpeeds& arOutMaxSpeeds) const;
 };
 
 class IMovementParameters {
 public:
     virtual ~IMovementParameters();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void GetMaxSpeed();
+    virtual void GetAcceleration();
+    virtual void GetDeceleration();
+    virtual void GetAngleAcceleration();
     virtual void GetMaxRotationSpeedMult(NiPoint3& arOutMult) const;
 };
 

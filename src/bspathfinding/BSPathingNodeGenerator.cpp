@@ -277,11 +277,11 @@ extern "C" void* GroundPathPathingNodeGenerator_vftable;
 
 struct GroundPathPathingNodeGenerator {
     void* vtable;
-    void* unk08;
-    void* unk10;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint8_t unk20;
+    void* rOutNodes;
+    void* rArcParameters;
+    uint32_t fActorRadius;
+    uint32_t fActorHeight;
+    uint8_t bCanFloat;
 };
 
 struct Source {
@@ -294,12 +294,12 @@ struct Source {
 
 extern "C" GroundPathPathingNodeGenerator* GroundPathPathingNodeGenerator_ctor(GroundPathPathingNodeGenerator* self, Source* src, void* arArcParameters, void* arOutNodes)
 {
-    self->unk08 = arOutNodes;
-    self->unk10 = arArcParameters;
+    self->rOutNodes = arOutNodes;
+    self->rArcParameters = arArcParameters;
     self->vtable = &GroundPathPathingNodeGenerator_vftable;
-    self->unk18 = src->unkC0;
-    self->unk1c = src->unkC4;
-    self->unk20 = static_cast<uint8_t>((src->unkDC >> 3) & 1);
+    self->fActorRadius = src->unkC0;
+    self->fActorHeight = src->unkC4;
+    self->bCanFloat = static_cast<uint8_t>((src->unkDC >> 3) & 1);
     return self;
 }
 }   // namespace ns_GroundPathPathingNodeGenerator_ctor

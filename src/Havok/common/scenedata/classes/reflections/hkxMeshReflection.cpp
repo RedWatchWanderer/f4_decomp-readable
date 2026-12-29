@@ -527,9 +527,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -606,8 +606,8 @@ struct hkxAttributeGroup
 {
     ~hkxAttributeGroup();
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_attributes_m_data;
     uint64_t unk10;
 };
 
@@ -801,8 +801,8 @@ struct hkxAttributeGroup
 public:
     ~hkxAttributeGroup();
 
-    void* unk00;
-    void* unk08;
+    void* m_name_m_stringAndFlag;
+    void* m_attributes_m_data;
     void* unk10;
 };
 

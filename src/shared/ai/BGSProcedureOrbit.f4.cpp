@@ -84,13 +84,13 @@ class IAIWorldLocation
 {
 public:
     virtual ~IAIWorldLocation();
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
-    virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12();
-    virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();
-    virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20();
-    virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
-    virtual void v25();
+    virtual void Clone(); virtual void RecycleChildren(); virtual void IsInSameSpaceAs(); virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt(); virtual void GetOrientation(); virtual void GetLocationCoord(); virtual void GetParentCell();
+    virtual void GetWorldSpace(); virtual void GetOuterBoundRadius(); virtual void GetRadius(); virtual void IsMobile();
+    virtual void GetPathingShouldOrientAtEnd(); virtual void GetPreferSoftPathing(); virtual void GetPathingOrientAtEndTolerance(); virtual void GetWorldLocation();
+    virtual void IsSpherical(); virtual void GetAsRef(); virtual void IsValid(); virtual void IsAirborne();
+    virtual void GetHeight(); virtual void SetRadius(); virtual void QType(); virtual void SaveGame();
+    virtual void LoadGame();
     virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer) const;  // slot 26
 };
 
@@ -162,12 +162,12 @@ public:
     }
     void operator delete(void* memory);
 
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     UnkList unk08;
-    uint32_t unk28;
-    uint64_t unk30;
+    uint32_t uiFlags;
+    uint64_t pFlagOverrides;
 };
 
 class BGSProcedureOrbit : public BGSProcedureBase

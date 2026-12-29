@@ -609,22 +609,22 @@ public:
 
 template <class TKey, class TValue, class TTable = BSTDefaultScatterTable>
 struct BSTHashMap {
-    uint64_t unk00;
+    uint64_t iHighPrecisionInitTime;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t uiLastTime;
+    uint64_t uiFirstTime;
+    uint64_t uiDisabledLastTime;
 };
 
 struct BSTimer {
-    uint64_t unk00;
+    uint64_t iHighPrecisionInitTime;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t uiLastTime;
+    uint64_t uiFirstTime;
+    uint64_t uiDisabledLastTime;
+    uint64_t uiDisabledFirstTime;
     uint64_t unk38;
 };
 

@@ -94,11 +94,11 @@ public:
 
 class hkbCharacterController : public hkReferencedObject {
 public:
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
+  virtual void applyVelocityModifiers();
+  virtual void integrate();
+  virtual void isIntegratedWithPhysics();
   virtual void getPosition(hkVector4f &positionOut) const;
-  virtual void v8();
+  virtual void setPosition();
   virtual void getLinearVelocity(hkVector4f &linearVelocityOut) const;
   virtual bool checkSupport(const hkVector4f &down, float timestep, hkVector4f &supportingNormalOut);
 };
@@ -204,11 +204,11 @@ struct hkbCharacterController
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual bool unknown030();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void applyVelocityModifiers();
+    virtual void integrate();
+    virtual bool isIntegratedWithPhysics();
 };
 
 struct hkbCharacterControllerDriver
@@ -220,7 +220,7 @@ struct hkbCharacterControllerDriver
 bool hkbCharacterControllerDriver_isIntegratedWithPhysics(const hkbCharacterControllerDriver* object)
 {
     hkbCharacterController* controller = object->controller;
-    if (controller != NULL && controller->unknown030())
+    if (controller != NULL && controller->isIntegratedWithPhysics())
         return true;
     return false;
 }
@@ -234,7 +234,7 @@ namespace ns_hkbCharacterControllerDriver_getLinearVelocity {
 struct hkbCharacterControllerDriver
 {
     uint8_t unknown000[0x10];
-    void* unknown010;
+    void* m_controller_m_pntr;
     uint8_t unknown018[0x58];
     hkVector4f unknown070;
 };
@@ -243,7 +243,7 @@ extern hkVector4f g_vectorfConstants_2_m128_f32_0;
 
 hkVector4f const& hkbCharacterControllerDriver_getLinearVelocity(hkbCharacterControllerDriver const* object)
 {
-    if (object->unknown010 != nullptr)
+    if (object->m_controller_m_pntr != nullptr)
         return object->unknown070;
     return g_vectorfConstants_2_m128_f32_0;
 }
@@ -356,7 +356,7 @@ struct hkbCharacterControllerInstanceSetup {
 class hkbCharacterController : public hkReferencedObject {};
 class hkbPhysicsInterface {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v0(); virtual void v1(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void createRagdollInterface();
     virtual hkbCharacterController *createCharacterController(const hkbCharacterControllerSetup &setup, const hkbCharacterControllerInstanceSetup &instanceSetup) const;
 };
 struct hkbCharacterDataX { char pad[0x10]; hkbCharacterControllerSetup m_controllerSetup; };

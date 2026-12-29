@@ -42,7 +42,7 @@ struct BSThread {
 
 // src: RTTI (BSTaskThread vtable, base BSThread)
 struct BSTaskThread : BSThread {
-    void* unk80;                // 0x80
+    void* PauseResumeRequest_Value;                // 0x80
     void* event;                // 0x88
     bool stopRequested;         // 0x90
 
@@ -52,7 +52,7 @@ struct BSTaskThread : BSThread {
 BSTaskThread::BSTaskThread()
 {
     vtable = BSTaskThread_vftable;
-    void** pending = &unk80;
+    void** pending = &PauseResumeRequest_Value;
     *pending = 0;
     event = CreateEventA(0, 0, 0, 0);
     bool* stop = &stopRequested;

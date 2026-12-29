@@ -275,15 +275,15 @@ class ActiveEffect
 public:
     virtual ~ActiveEffect();
     virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
+    virtual void OnAdd();
+    virtual void OnRemove();
+    virtual void GetVisualsTarget();
+    virtual void Update();
+    virtual void EvaluateConditions();
+    virtual void EvaluateActiveStatus();
+    virtual void IsCausingHealthDamage();
+    virtual void IsCausingRadDamage();
+    virtual void SetLocation();
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 

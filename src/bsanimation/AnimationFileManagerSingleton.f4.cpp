@@ -597,9 +597,9 @@ struct RHandleTypeDummy {
 struct LoadedIdleAnimData {
     BSFixedString filename;
     BSResource::RHandleTypeDummy handle;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t spBindingWithTriggers_m_pntr;
+    uint64_t uiTemplate;
+    uint64_t uiAnimationGraph;
 };
 
 struct LoadedIdleArray : public BSTArrayHeapAllocator, public BSTArrayBase {

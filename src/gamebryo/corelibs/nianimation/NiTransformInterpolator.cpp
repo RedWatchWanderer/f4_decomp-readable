@@ -166,14 +166,14 @@ class NiTransformInterpolator : public NiKeyBasedInterpolator
 public:
     void CopyMembers(NiTransformInterpolator*, NiCloningProcess&);
 
-    uint32_t unknown018;
-    uint32_t unknown01c;
-    uint32_t unknown020;
-    uint32_t unknown024;
-    uint32_t unknown028;
-    uint32_t unknown02c;
-    uint32_t unknown030;
-    uint32_t unknown034;
+    uint32_t m_kTransformValue_m_kTranslate_x;
+    uint32_t m_kTransformValue_m_kTranslate_y;
+    uint32_t m_kTransformValue_m_kTranslate_z;
+    uint32_t m_kTransformValue_m_kRotate_m_fW;
+    uint32_t m_kTransformValue_m_kRotate_m_fX;
+    uint32_t m_kTransformValue_m_kRotate_m_fY;
+    uint32_t m_kTransformValue_m_kRotate_m_fZ;
+    uint32_t m_kTransformValue_m_fScale;
     NiPointer<NiTransformData> m_spData;
     uint16_t m_usLastTransIdx;
     uint16_t m_usLastRotIdx;
@@ -190,14 +190,14 @@ void NiTransformInterpolator::CopyMembers(NiTransformInterpolator* dest, NiCloni
 {
     // 0x141c2c970 is NiKeyBasedInterpolator::CopyMembers (PDB 1.10.155); the shared map names this address NiKeyBasedInterpolator::LinkObject
     NiKeyBasedInterpolator::NiKeyBasedInterpolator_CopyMembers(dest, cloning);
-    dest->unknown018 = this->unknown018;
-    dest->unknown01c = this->unknown01c;
-    dest->unknown020 = this->unknown020;
-    dest->unknown024 = this->unknown024;
-    dest->unknown028 = this->unknown028;
-    dest->unknown02c = this->unknown02c;
-    dest->unknown030 = this->unknown030;
-    dest->unknown034 = this->unknown034;
+    dest->m_kTransformValue_m_kTranslate_x = this->m_kTransformValue_m_kTranslate_x;
+    dest->m_kTransformValue_m_kTranslate_y = this->m_kTransformValue_m_kTranslate_y;
+    dest->m_kTransformValue_m_kTranslate_z = this->m_kTransformValue_m_kTranslate_z;
+    dest->m_kTransformValue_m_kRotate_m_fW = this->m_kTransformValue_m_kRotate_m_fW;
+    dest->m_kTransformValue_m_kRotate_m_fX = this->m_kTransformValue_m_kRotate_m_fX;
+    dest->m_kTransformValue_m_kRotate_m_fY = this->m_kTransformValue_m_kRotate_m_fY;
+    dest->m_kTransformValue_m_kRotate_m_fZ = this->m_kTransformValue_m_kRotate_m_fZ;
+    dest->m_kTransformValue_m_fScale = this->m_kTransformValue_m_fScale;
     dest->m_spData = this->m_spData;
     dest->m_usLastTransIdx = this->m_usLastTransIdx;
     dest->m_usLastRotIdx = this->m_usLastRotIdx;
@@ -542,13 +542,13 @@ class NiTransformInterpolator : public NiObjectBase_NiKeyBasedInterpolator_ctor
 {
 public:
     NiTransformInterpolator(NiRefData* d) throw();
-    virtual void Unk08();
+    virtual void DeleteThis();
 
     NiQuatTransform value;   // 0x18
     NiRefData* data;         // 0x38
     uint32_t f40;
-    uint16_t f44;
-    uint8_t f46;
+    uint16_t m_usLastScaleIdx;
+    uint8_t bPose;
 };
 
 NiTransformInterpolator::NiTransformInterpolator(NiRefData* d) throw()
@@ -559,8 +559,8 @@ NiTransformInterpolator::NiTransformInterpolator(NiRefData* d) throw()
     value.tx = -3.402823466e+38f;
     *(float*)&value.qx = -3.402823466e+38f;
     f40 = 0;
-    f44 = 0;
-    f46 = 0;
+    m_usLastScaleIdx = 0;
+    bPose = 0;
     value.scale = -3.402823466e+38f;
 }
 }   // namespace ns_NiTransformInterpolator_ctor_NiTransformData

@@ -72,7 +72,7 @@ public:
 	bool BGSSceneActionRadio_Load(TESFile* file);
 
 	void* vtable;
-	unsigned int unk08;
+	unsigned int iActorID;
 	unsigned int unk0C;
 	unsigned long long unk10;
 	unsigned long long unk18;

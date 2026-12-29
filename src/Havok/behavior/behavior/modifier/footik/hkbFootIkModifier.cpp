@@ -211,9 +211,9 @@ public:
 class hkbModifier : public hkbNode
 {
 public:
-    hkbModifier(hkbNodeType c0) : hkbNode(c0), unk50((uint8_t)0x1) {}
+    hkbModifier(hkbNodeType c0) : hkbNode(c0), m_enable_m_bool((uint8_t)0x1) {}
 
-    uint8_t unk50;   // 50
+    uint8_t m_enable_m_bool;   // 50
     uint8_t pad51[0x7];
 };
 
@@ -460,8 +460,8 @@ struct hkbFootIkLeg
 class hkbModifier
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v00(); virtual void v01(); virtual void getClassType(); virtual void deleteThisReferencedObject();
+    virtual void collectBindables(); virtual void copyVariablesToMembers(); virtual void copyVariableToEnable(); virtual void activate();
     virtual void update(const hkbContext& context, float timestep);
     char pad08[0x88 - 0x08];
 };
@@ -1064,7 +1064,7 @@ namespace ns_hkArray_hkbFootIkModifier_InternalLegData_hkContainerHeapAllocator_
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1362,7 +1362,7 @@ namespace ns_hkArrayBase_hkbFootIkModifier_InternalLegData_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1822,7 +1822,7 @@ namespace ns_hkArray_clearAndDeallocate_hkbFootIkModifier_InternalLegData {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

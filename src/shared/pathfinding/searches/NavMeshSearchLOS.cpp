@@ -87,13 +87,13 @@ public:
     virtual ~NavMeshSearchLOS();
 
     NullPtr unk168;
-    void* unk170;
+    void* StartNode_pNavMesh;
     void* unk178;
     void* unk180;
     void* unk188;
     NullPtr unk190;
-    bool unk198;
-    void* unk1A0;
+    bool bHasGoalNode;
+    void* GoalNode_pNavMesh;
     void* unk1A8;
     void* unk1B0;
     void* unk1B8;
@@ -101,7 +101,7 @@ public:
 };
 
 NavMeshSearchLOS::NavMeshSearchLOS()
-    : unk198(false)
+    : bHasGoalNode(false)
 {
 }
 }   // namespace ns_NavMeshSearchLOS_ctor

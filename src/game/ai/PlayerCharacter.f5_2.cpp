@@ -1358,6 +1358,7 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
 
 // @f4 0x140e9c730
 namespace ns_PlayerCharacter_CanFastTravel {
+class TESWorldSpace;
 
 
 template <int I, int J> class BSUntypedPointerHandle {

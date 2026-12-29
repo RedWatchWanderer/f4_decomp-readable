@@ -1385,7 +1385,7 @@ public:
     virtual void V08();
     virtual void V09();
     virtual void V10();
-    virtual void V11();
+    virtual void DoWriteNumericID();
     virtual void WriteObject(void* object);
 };
 
@@ -1460,43 +1460,43 @@ public:
 	uint64_t unk008;  // 008
 	uint64_t unk010;  // 010
 	uint64_t unk018;  // 018
-	uint64_t unk020;  // 020
-	uint64_t unk028;  // 028
-	uint64_t unk030;  // 030
+	uint64_t Start_Location_pNavMesh;  // 020
+	uint64_t Start_Location_pNavMeshes;  // 028
+	uint64_t Start_Location_spCell_pPtr;  // 030
 	uint64_t unk038;  // 038
 	uint64_t unk040;  // 040
 	uint64_t unk048;  // 048
 	uint64_t unk050;  // 050
 	uint64_t unk058;  // 058
 	uint64_t unk060;  // 060
-	uint64_t unk068;  // 068
-	uint64_t unk070;  // 070
-	uint64_t unk078;  // 078
+	uint64_t Goal_Location_pNavMesh;  // 068
+	uint64_t Goal_Location_pNavMeshes;  // 070
+	uint64_t Goal_Location_spCell_pPtr;  // 078
 	uint64_t unk080;  // 080
 	uint64_t unk088;  // 088
 	uint64_t unk090;  // 090
-	uint64_t unk098;  // 098
+	uint64_t Restrictions_spAvoidNodeArray_m_pObject;  // 098
 	uint64_t unk0A0;  // 0A0
 	uint64_t unk0A8;  // 0A8
 	uint64_t unk0B0;  // 0B0
 	uint64_t unk0B8;  // 0B8
 	uint64_t unk0C0;  // 0C0
 	uint64_t unk0C8;  // 0C8
-	uint64_t unk0D0;  // 0D0
+	uint64_t ActorAttributes_spLockData_pPtr;  // 0D0
 	uint64_t unk0D8;  // 0D8
 	uint64_t unk0E0;  // 0E0
 	uint64_t unk0E8;  // 0E8
 	uint64_t unk0F0;  // 0F0
 	uint64_t unk0F8;  // 0F8
-	uint64_t unk100;  // 100
+	uint64_t spDefaultParameters_pPtr;  // 100
 	uint64_t unk108;  // 108
 	uint64_t unk110;  // 110
 	uint64_t unk118;  // 118
-	uint64_t unk120;  // 120
+	uint64_t OptionalStartArray_pBuffer;  // 120
 	uint64_t unk128;  // 128
 	uint64_t unk130;  // 130
 	uint64_t unk138;  // 138
-	uint32_t unk140;   // 140
+	uint32_t hActor_iBits;   // 140
 	uint32_t flags;    // 144
 };
 
@@ -4204,13 +4204,13 @@ class CombatPathingRequest
 {
 public:
     virtual ~CombatPathingRequest();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
     virtual bool CheckSearch(CombatNavmeshSearch* apSearch);   // 08 (reasoned name)
 
     char m_unk08[0x8];
@@ -7241,7 +7241,7 @@ struct BSFastNavmeshTriLocation {
 };
 
 struct BSFastNavmeshEdgeHandle {
-    uint64_t unk00;
+    uint64_t pNavMesh;
 };
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
@@ -7487,7 +7487,7 @@ struct BSFastNavmeshTriLocation {
 };
 
 struct BSFastNavmeshEdgeHandle {
-    uint64_t unk00;
+    uint64_t pNavMesh;
 };
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {

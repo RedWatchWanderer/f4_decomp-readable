@@ -112,18 +112,18 @@ public:
 
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t HitEffectController_pEffect;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t spSourceNode_m_pObject;
+    uint64_t pSpell;
+    uint64_t pEffect;
+    uint64_t pTarget;
+    uint64_t pSource;
+    uint64_t pHitEffects;
+    uint64_t pDisplacementSpell;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
@@ -134,7 +134,7 @@ public:
 class CureEffect : public ActiveEffect {
 public:
     CureEffect(Actor* target, MagicItem* item, EffectItem* effect, uint32_t cureType)
-        : ActiveEffect(target, item, effect), unk98(0), cureType(cureType) {}
+        : ActiveEffect(target, item, effect), eSpellType(0), cureType(cureType) {}
 
     // src: PC_PDB_2019 0x140c59080
     static ActiveEffect* InstantiateCureDisease(Actor* target, MagicItem* item, EffectItem* effect);
@@ -143,7 +143,7 @@ public:
     // src: PC_PDB_2019 0x140c59320
     static ActiveEffect* InstantiateCurePoison(Actor* target, MagicItem* item, EffectItem* effect);
 
-    uint32_t unk98;
+    uint32_t eSpellType;
     uint32_t cureType;  // src: reasoned name
 };
 
@@ -207,18 +207,18 @@ public:
 
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t HitEffectController_pEffect;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t spSourceNode_m_pObject;
+    uint64_t pSpell;
+    uint64_t pEffect;
+    uint64_t pTarget;
+    uint64_t pSource;
+    uint64_t pHitEffects;
+    uint64_t pDisplacementSpell;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
@@ -229,7 +229,7 @@ public:
 class CureEffect : public ActiveEffect {
 public:
     CureEffect(Actor* target, MagicItem* item, EffectItem* effect, uint32_t value98, uint32_t cureType)
-        : ActiveEffect(target, item, effect), unk98(value98), cureType(cureType) {}
+        : ActiveEffect(target, item, effect), eSpellType(value98), cureType(cureType) {}
 
     // src: PC_PDB_2019 0x140c59080
     static ActiveEffect* InstantiateCureDisease(Actor* target, MagicItem* item, EffectItem* effect);
@@ -238,7 +238,7 @@ public:
     // src: PC_PDB_2019 0x140c59320
     static ActiveEffect* InstantiateCurePoison(Actor* target, MagicItem* item, EffectItem* effect);
 
-    uint32_t unk98;
+    uint32_t eSpellType;
     uint32_t cureType;  // src: reasoned name
 };
 

@@ -75,7 +75,7 @@ public:
     uint64_t absolutePosition;
     StreamPointer stream;
     void* buffer;
-    uint64_t unk20;
+    uint64_t uiStreamPos;
     uint32_t lastError;
 
     BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_char(const char* fileName, bool writable, BSResource::Location* location, bool fullReadHint);
@@ -89,7 +89,7 @@ BSResourceNiBinaryStream* BSResourceNiBinaryStream::BSResourceNiBinaryStream_cto
     StreamPointer* slot = &stream;
     slot->object = 0;
     buffer = 0;
-    unk20 = 0;
+    uiStreamPos = 0;
     lastError = 0;
     lastError = BSResource_GetOrCreateStream(fileName, stream, writable, location);
     BSResource::Stream* opened = stream.object;
@@ -115,7 +115,7 @@ public:
     bool IsValid();
 
     void* vtable;
-    void* unk08;
+    void* m_uiAbsoluteCurrentPos;
     void* stream;
 };
 
@@ -164,7 +164,7 @@ public:
     void Seek(int64_t delta);
 
     void* vtable;
-    uint64_t unk08;
+    uint64_t m_uiAbsoluteCurrentPos;
     Stream* stream;
     void* buffer;
     uint64_t streamPos;
@@ -235,8 +235,8 @@ class BSResourceNiBinaryStream
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void Seek();
+    virtual void GetPosition();
     virtual void BSResourceNiBinaryStream_GetBufferInfo(BufferInfo& aInfo);
 
     char pad08[8];

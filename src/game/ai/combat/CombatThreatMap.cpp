@@ -765,11 +765,11 @@ public:
 
 struct CombatThreatExplosion {
     uint8_t pad0[0x18]; // +0x0
-    float m18; // +0x18
-    float m1c; // +0x1c
-    float m20; // +0x20
+    float ThreatLocation_x; // +0x18
+    float ThreatLocation_y; // +0x1c
+    float ThreatLocation_z; // +0x20
     uint8_t pad24[0x24]; // +0x24
-    float m48; // +0x48
+    float fStartTimeStamp_fTimeStamp; // +0x48
 };
 
 bool CombatThreat_CheckDetection(CombatThreatExplosion* self, const NiPoint3& actorLoc, float heading);
@@ -785,8 +785,8 @@ static inline NiPoint3 SubPoints(const NiPoint3& a, const NiPoint3& b)
 
 bool CombatThreatExplosion_CheckDetection(CombatThreatExplosion* self, const NiPoint3& arActorLocation, float afActorHeading)
 {
-    if (AITimer_fTimer - self->m48 >= 0.0f) {
-        NiPoint3 center = { self->m18, self->m1c, self->m20 };
+    if (AITimer_fTimer - self->fStartTimeStamp_fTimeStamp >= 0.0f) {
+        NiPoint3 center = { self->ThreatLocation_x, self->ThreatLocation_y, self->ThreatLocation_z };
         NiPoint3 d = SubPoints(center, arActorLocation);
         float sum = d.x * d.x + d.y * d.y;
         float threshold = fCombatThreatExplosionDetectionDistance_uValue_str * fCombatThreatExplosionDetectionDistance_uValue_str;
@@ -983,14 +983,14 @@ float Actor_GetAimLooking(Ref* a);
 class CombatThreatLOF {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Initialize();
+    virtual void CheckValid();
+    virtual void CheckExpired();
+    virtual void CheckDetection();
     virtual void CalculateLocationData(Ref* obj);
 
     char pad08[0x10];
@@ -7341,7 +7341,7 @@ struct LowestPair {
 class CombatThreat : public NiRefObject {
 public:
     CombatThreat()
-        : unknown014(0), unknown050(0), unknown058(0)
+        : hThreatRef_iBits(0), unknown050(0), hTarget_iBits(0)
     {
     }
     virtual ~CombatThreat();
@@ -7353,12 +7353,12 @@ public:
         return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
     }
 
-    uint32_t unknown010;
-    uint32_t unknown014;
+    uint32_t iThreatID;
+    uint32_t hThreatRef_iBits;
     char unknown018[0x30];
     LowestPair unknown048;
     void* unknown050;
-    uint32_t unknown058;
+    uint32_t hTarget_iBits;
     char unknown05c[0xc];
     LowestPair unknown068;
 };
@@ -7412,7 +7412,7 @@ struct LowestPair {
 class CombatThreat : public NiRefObject {
 public:
     CombatThreat()
-        : unknown014(0), unknown050(0), unknown058(0)
+        : hThreatRef_iBits(0), unknown050(0), hTarget_iBits(0)
     {
     }
     virtual ~CombatThreat();
@@ -7424,12 +7424,12 @@ public:
         return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
     }
 
-    uint32_t unknown010;
-    uint32_t unknown014;
+    uint32_t iThreatID;
+    uint32_t hThreatRef_iBits;
     char unknown018[0x30];
     LowestPair unknown048;
     void* unknown050;
-    uint32_t unknown058;
+    uint32_t hTarget_iBits;
     char unknown05c[0xc];
     LowestPair unknown068;
 };
@@ -7483,7 +7483,7 @@ struct LowestPair {
 class CombatThreat : public NiRefObject {
 public:
     CombatThreat()
-        : unknown014(0), unknown050(0), unknown058(0)
+        : hThreatRef_iBits(0), unknown050(0), hTarget_iBits(0)
     {
     }
     virtual ~CombatThreat();
@@ -7495,12 +7495,12 @@ public:
         return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
     }
 
-    uint32_t unknown010;
-    uint32_t unknown014;
+    uint32_t iThreatID;
+    uint32_t hThreatRef_iBits;
     char unknown018[0x30];
     LowestPair unknown048;
     void* unknown050;
-    uint32_t unknown058;
+    uint32_t hTarget_iBits;
     char unknown05c[0xc];
     LowestPair unknown068;
 };
@@ -7554,7 +7554,7 @@ struct LowestPair {
 class CombatThreat : public NiRefObject {
 public:
     CombatThreat()
-        : unknown014(0), unknown050(0), unknown058(0)
+        : hThreatRef_iBits(0), unknown050(0), hTarget_iBits(0)
     {
     }
     virtual ~CombatThreat();
@@ -7566,12 +7566,12 @@ public:
         return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
     }
 
-    uint32_t unknown010;
-    uint32_t unknown014;
+    uint32_t iThreatID;
+    uint32_t hThreatRef_iBits;
     char unknown018[0x30];
     LowestPair unknown048;
     void* unknown050;
-    uint32_t unknown058;
+    uint32_t hTarget_iBits;
     char unknown05c[0xc];
     LowestPair unknown068;
 };

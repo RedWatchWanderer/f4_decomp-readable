@@ -798,9 +798,9 @@ public:
     };
     virtual ~hknpCollisionFilter();
     virtual void unknown08();
-    virtual void unknown10();
-    virtual void unknown18();
-    virtual void unknown20();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void filterBodyPairs();
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, bool targetShapeIsB,
                                     const FilterInput& shapeInputA, const FilterInput& shapeInputB) const;
 };
@@ -840,7 +840,7 @@ class hknpCollisionQueryCollector
 public:
     virtual ~hknpCollisionQueryCollector();
     virtual void unknown08();
-    virtual void unknown10();
+    virtual void reset();
     virtual void addHit(const hknpCollisionResult& hit);
 };
 
@@ -1064,8 +1064,8 @@ public:
 
     int64_t unk08;
     int64_t unk10;
-    int64_t unk18;
-    int64_t unk20;
+    int64_t m_userData;
+    int64_t m_properties;
     int64_t unk28;
     hknpConvexShape* m_childShape;
     int64_t unk38;
@@ -1735,8 +1735,8 @@ struct hknpShape
     unsigned short m_flags;
     unsigned short field12;
     float m_convexRadius;
-    unsigned __int64 field18;
-    unsigned __int64 field20;
+    unsigned __int64 m_userData;
+    unsigned __int64 m_properties;
     unsigned __int64 field28;
 };
 

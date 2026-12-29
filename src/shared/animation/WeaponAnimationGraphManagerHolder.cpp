@@ -19,10 +19,10 @@ struct WeaponAnimationGraphManagerHolder
 {
     void* m0; // +0x0
     void* m8; // +0x8
-    int m10; // +0x10
+    int uiRefCount; // +0x10
     uint8_t pad14[4];
     void* __restrict m18; // +0x18
-    int m20; // +0x20
+    int hOwner_iBits; // +0x20
 };
 
 extern uint8_t WeaponAnimationGraphManagerHolder_vftable_IAnimationGraphManagerHolder[];
@@ -32,11 +32,11 @@ void IAnimationGraphManagerHolder_ctor(void*);
 void* WeaponAnimationGraphManagerHolder_ctor(WeaponAnimationGraphManagerHolder* apThis)
 {
     IAnimationGraphManagerHolder_ctor(apThis);
-    apThis->m10 = 0;
+    apThis->uiRefCount = 0;
     (&apThis->m0)[0] = WeaponAnimationGraphManagerHolder_vftable_IAnimationGraphManagerHolder;
     apThis->m8 = WeaponAnimationGraphManagerHolder_vftable_BSTEventSink;
     (&apThis->m18)[0] = 0;
-    (&apThis->m20)[0] = 0;
+    (&apThis->hOwner_iBits)[0] = 0;
     return apThis;
 }
 }   // namespace ns_WeaponAnimationGraphManagerHolder_ctor

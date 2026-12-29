@@ -289,7 +289,7 @@ class MovementControllerNPC
 {
 public:
     virtual ~MovementControllerNPC();
-    virtual void unknown008();
+    virtual void RegisterInterface();
     virtual void unknown010();
     virtual IMovementInterface* GetInterface(const BSFixedString& kInterfaceName);   // slot 3 (+0x18)
 };
@@ -569,7 +569,7 @@ class BGSProcessParams
 public:
     Actor* pActor;   // 0x0
     uint8_t unknown008[0x20];
-    float unknown028;   // 0x28
+    float fSeconds;   // 0x28
 };
 
 class BGSProcessContext
@@ -582,7 +582,7 @@ public:
     bool bSuccessCompletesPackage;
 
     Actor& QActor() const { return *rParams.pActor; }
-    float QSeconds() const { return rParams.unknown028; }
+    float QSeconds() const { return rParams.fSeconds; }
     void SetNodeSucceeded();
 };
 

@@ -21,7 +21,7 @@ extern const char str_TogglePOV[];
 struct IDEvent
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
+    virtual void HasIDCode() = 0;
     virtual uint64_t* GetName() = 0;
 };
 

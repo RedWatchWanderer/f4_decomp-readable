@@ -166,10 +166,10 @@ struct hknpPendingEvent : public hkCommand {
 };
 
 struct hknpEventHandlerInput {
-    void* m_a;
-    void* m_b;
-    void* m_c;
-    void* m_d;
+    void* m_world;
+    void* m_solverData;
+    void* m_commandWriter;
+    void* m_simulationThreadContext;
     int m_bodyIndex;
 };
 
@@ -194,10 +194,10 @@ struct hknpEventMergeAndDispatcher {
     virtual void flushRemainingEvents();
 
     void* m_memSizeAndFlags;
-    void* m_a;
-    void* m_b;
-    void* m_c;
-    void* m_d;
+    void* m_world;
+    void* m_solverData;
+    void* m_commandWriter;
+    void* m_simulationThreadContext;
     void* m_reserved30;
     Entry* m_entries;
     unsigned int m_entriesSize;
@@ -216,10 +216,10 @@ void hknpEventMergeAndDispatcher::flushRemainingEvents() {
         cmd.m_state = (c < 0) ? 1 : ((c == 0) ? 2 : 0);
 
         hknpEventHandlerInput input;
-        input.m_a = m_a;
-        input.m_b = m_b;
-        input.m_c = m_c;
-        input.m_d = m_d;
+        input.m_world = m_world;
+        input.m_solverData = m_solverData;
+        input.m_commandWriter = m_commandWriter;
+        input.m_simulationThreadContext = m_simulationThreadContext;
         input.m_bodyIndex = 0;
 
         const hkCommand& command = m_pendingEventsData[i];
@@ -274,7 +274,7 @@ namespace ns_hkArray_dtor_hknpEventMergeAndDispatcher {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -375,7 +375,7 @@ namespace ns_hkArrayBase_clearAndDeallocate_hknpEventMergeAndDispatcher {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -447,7 +447,7 @@ namespace ns_hkArray_clearAndDeallocate_hknpEventMergeAndDispatcher {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

@@ -19,7 +19,7 @@ public:
 class TESForm : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint8_t unk18;
     uint8_t unk19;
@@ -38,12 +38,12 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
 };
 
 class TESFullName : public BaseFormComponent
@@ -56,7 +56,7 @@ public:
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {
 public:
-    uint64_t unk10;
+    uint64_t pKeywordsA;
     uint64_t unk18;
     uint64_t unk20;
 };
@@ -71,9 +71,9 @@ public:
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t pAVEffectSetting;
     uint64_t unkC0;
-    uint64_t unkC8;
+    uint64_t spPreloadedItem_pPtr;
 };
 
 class BGSEquipType : public BaseFormComponent
@@ -81,13 +81,13 @@ class BGSEquipType : public BaseFormComponent
 public:
     BGSEquipType();
 
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v28();
     virtual void v30();
-    virtual void v38();
+    virtual void GetEquipSlot();
     virtual void SetEquipSlot(BGSEquipSlot* apSlot);
 
     BGSEquipSlot* pEquipSlot;

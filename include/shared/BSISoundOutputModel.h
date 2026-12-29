@@ -4,4 +4,9 @@
 class BSISoundOutputModel {
 public:
     virtual ~BSISoundOutputModel();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GetUseDoppler() const;
+    unsigned short GetStaticAttenuation() const;
 };

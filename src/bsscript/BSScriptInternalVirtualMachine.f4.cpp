@@ -13030,9 +13030,9 @@ class BSStorage
 {
 public:
     virtual ~BSStorage();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual BSStorageDefs::ErrorCode Read(unsigned __int64 auiSize, void* apBuffer) const;    // 0x04
 
     // reads one value; the value is left alone when the read fails
@@ -13140,9 +13140,9 @@ namespace BSScript
     {
     public:
         virtual ~IVirtualMachine();
-        virtual void Unk01();
-        virtual void Unk02();
-        virtual void Unk03();
+        virtual void GetSize();
+        virtual void GetPosition();
+        virtual void Seek();
         virtual void Unk04();
         virtual void Unk05();
         virtual void Unk06();
@@ -13288,10 +13288,10 @@ struct StreamBuffer {
 class BSStorage {
 public:
     virtual ~BSStorage();
-    virtual void VFunc1();
-    virtual void VFunc2();
-    virtual void VFunc3();
-    virtual void VFunc4();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual BSStorageDefs::ErrorCode Write(size_t auiSize, const void* apData); // +0x28
 
     BSIntrusiveRefCounted kRefCount;             // 0x08
@@ -13867,9 +13867,9 @@ class BSStorage
 {
 public:
     virtual ~BSStorage();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual BSStorageDefs::ErrorCode Read(unsigned __int64 auiSize, void* apBuffer) const;    // 0x04
 
     // reads one value; the value is left alone when the read fails
@@ -14048,9 +14048,9 @@ namespace BSScript
     {
     public:
         virtual ~IVirtualMachine();
-        virtual void Unk01();
-        virtual void Unk02();
-        virtual void Unk03();
+        virtual void GetSize();
+        virtual void GetPosition();
+        virtual void Seek();
         virtual void Unk04();
         virtual void Unk05();
         virtual void Unk06();
@@ -15718,9 +15718,9 @@ public:
 class BSStorage {
 public:
     virtual ~BSStorage();
-    virtual void V08();
-    virtual void V10();
-    virtual void V18();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual int Read(uint64_t auiNumBytes, void* apBuffer) const;
 };
 

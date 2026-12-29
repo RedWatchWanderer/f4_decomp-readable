@@ -394,10 +394,10 @@ class CombatInventory
 {
 public:
     unsigned char pad00[0x1bc];
-    float f1bc;
+    float fActorExtents;
     unsigned char pad1c0[0x10];
-    float f1d0;
-    float f1d4;
+    float fMaximumOptimalOffensiveRange;
+    float fMinimumRange;
 };
 
 class CombatController
@@ -460,7 +460,7 @@ bool CombatState::CheckShouldHide() const
     else
     {
         CombatInventory* pInv = pCombatController->pCombatInventory;
-        if (pInv->f1d0 + pInv->f1bc <= pInv->f1d4 + 0.0001f)
+        if (pInv->fMaximumOptimalOffensiveRange + pInv->fActorExtents <= pInv->fMinimumRange + 0.0001f)
         {
             if (AITimer_fTimer - fLastAttackedTimeStamp < fCombatHideAttackedTimeThreshold.uValue.f)
             {

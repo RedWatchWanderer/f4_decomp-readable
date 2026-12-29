@@ -623,12 +623,12 @@ public:
 class MagicTarget {
 public:
 	virtual void Unk_00();
-	virtual void Unk_01();
-	virtual void Unk_02();
-	virtual void Unk_03();
-	virtual void Unk_04();
-	virtual void Unk_05();
-	virtual void Unk_06();
+	virtual void AddTarget();
+	virtual void GetTargetStatsObject();
+	virtual void MagicTargetIsActor();
+	virtual void IsInvulnerable();
+	virtual void InvalidateCommandedActorEffect();
+	virtual void CanAddActiveEffect();
 	virtual ActiveEffectList* GetActiveEffectList();
 
 	void Dispel(TESBoundObject* apEnchantmentSource, bool abNow);
@@ -765,12 +765,12 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 class MagicTarget {
 public:
   virtual void Slot0();
-  virtual void Slot1();
-  virtual void Slot2();
-  virtual void Slot3();
-  virtual void Slot4();
-  virtual void Slot5();
-  virtual void Slot6();
+  virtual void AddTarget();
+  virtual void GetTargetStatsObject();
+  virtual void MagicTargetIsActor();
+  virtual void IsInvulnerable();
+  virtual void InvalidateCommandedActorEffect();
+  virtual void CanAddActiveEffect();
   virtual ActiveEffectList *GetActiveEffectList();
   template <class Visitor> void ForEachActiveEffect(Visitor &visit) {
     ActiveEffectList *list = GetActiveEffectList();
@@ -902,12 +902,12 @@ public:
 class MagicTarget {
 public:
 	virtual void Unk_00();
-	virtual void Unk_01();
-	virtual void Unk_02();
-	virtual void Unk_03();
-	virtual void Unk_04();
-	virtual void Unk_05();
-	virtual void Unk_06();
+	virtual void AddTarget();
+	virtual void GetTargetStatsObject();
+	virtual void MagicTargetIsActor();
+	virtual void IsInvulnerable();
+	virtual void InvalidateCommandedActorEffect();
+	virtual void CanAddActiveEffect();
 	virtual ActiveEffectList* GetActiveEffectList();
 
 	bool Dispel(const MagicItem* apSpell, ActorHandle ahCaster, ActiveEffect* apActiveEffect);
@@ -1332,12 +1332,12 @@ class MagicTarget
 {
 public:
     virtual ~MagicTarget();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual ActiveEffectList* GetActiveEffectList();
 
     void Dispel(const EffectSetting* apSetting, MagicItem* apSpellException);
@@ -1364,7 +1364,7 @@ public:
     MagicItem* pSpell;
     uint64_t unknown50, unknown58, unknown60, unknown68, unknown70;
     uint64_t unknown78;
-    uint32_t unknown80;
+    uint32_t fMagnitude;
     uint32_t uiFlags;
 };
 
@@ -1482,12 +1482,12 @@ public:
 class MagicTarget {
 public:
 	virtual void Unk_00();
-	virtual void Unk_01();
-	virtual void Unk_02();
-	virtual void Unk_03();
-	virtual void Unk_04();
-	virtual void Unk_05();
-	virtual void Unk_06();
+	virtual void AddTarget();
+	virtual void GetTargetStatsObject();
+	virtual void MagicTargetIsActor();
+	virtual void IsInvulnerable();
+	virtual void InvalidateCommandedActorEffect();
+	virtual void CanAddActiveEffect();
 	virtual ActiveEffectList* GetActiveEffectList();
 
 	void Dispel(bool abDeleting);
@@ -1715,12 +1715,12 @@ public:
 class MagicTarget {
 public:
 	virtual void Unk_00();
-	virtual void Unk_01();
-	virtual void Unk_02();
-	virtual void Unk_03();
-	virtual void Unk_04();
-	virtual void Unk_05();
-	virtual void Unk_06();
+	virtual void AddTarget();
+	virtual void GetTargetStatsObject();
+	virtual void MagicTargetIsActor();
+	virtual void IsInvulnerable();
+	virtual void InvalidateCommandedActorEffect();
+	virtual void CanAddActiveEffect();
 	virtual ActiveEffectList* GetActiveEffectList();
 
 	bool IsSpellTarget(MagicItem* apSpell);
@@ -2076,12 +2076,12 @@ class MagicTarget
 {
 public:
     virtual ~MagicTarget();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual ActiveEffectList* GetActiveEffectList();
 
     bool HasEffect(const EffectSetting* apSetting);
@@ -2166,12 +2166,12 @@ class MagicTarget
 {
 public:
     virtual ~MagicTarget();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual ActiveEffectList* GetActiveEffectList();
 
     bool IsTakingHealthDamageFromActiveEffect();
@@ -2181,19 +2181,19 @@ class ActiveEffect
 {
 public:
     virtual ~ActiveEffect();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
+    virtual void AdjustForPerks();
+    virtual void OnAdd();
+    virtual void OnRemove();
+    virtual void GetVisualsTarget();
+    virtual void Update();
+    virtual void EvaluateConditions();
+    virtual void EvaluateActiveStatus();
     virtual bool IsTakingHealthDamage();
 
     uint64_t unknown08, unknown10, unknown18, unknown20, unknown28;
     uint64_t unknown30, unknown38, unknown40, unknown48, unknown50;
     uint64_t unknown58, unknown60, unknown68, unknown70, unknown78;
-    uint32_t unknown80;
+    uint32_t fMagnitude;
     uint32_t flags;
 
     bool IsActive() const
@@ -2249,12 +2249,12 @@ class MagicTarget
 {
 public:
     virtual ~MagicTarget();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual ActiveEffectList* GetActiveEffectList();
 
     bool IsTakingRadDamageFromActiveEffect();
@@ -2264,20 +2264,20 @@ class ActiveEffect
 {
 public:
     virtual ~ActiveEffect();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
+    virtual void AdjustForPerks();
+    virtual void OnAdd();
+    virtual void OnRemove();
+    virtual void GetVisualsTarget();
+    virtual void Update();
+    virtual void EvaluateConditions();
+    virtual void EvaluateActiveStatus();
+    virtual void IsCausingHealthDamage();
     virtual bool IsTakingRadDamage();
 
     uint64_t unknown08, unknown10, unknown18, unknown20, unknown28;
     uint64_t unknown30, unknown38, unknown40, unknown48, unknown50;
     uint64_t unknown58, unknown60, unknown68, unknown70, unknown78;
-    uint32_t unknown80;
+    uint32_t fMagnitude;
     uint32_t flags;
 
     bool IsActive() const
@@ -2345,12 +2345,12 @@ class MagicTarget
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual ActiveEffectList* GetActiveEffectList();
 
     float GetEffectMagnitude(const EffectSetting* apSetting);
@@ -2459,7 +2459,7 @@ struct LocalMagicTarget;
 
 struct ActiveEffect {
     virtual void V00();
-    virtual void V01();
+    virtual void AdjustForPerks();
     virtual void SetTarget(LocalMagicTarget* apTarget);
 };
 
@@ -2849,7 +2849,7 @@ public:
     const ActorValueInfo* GetResistanceVariable() const;
 
     unsigned char unk_000[0x1A8];
-    void* unk_1A8;
+    void* Conditions_pHead;
 };
 
 class TESObjectREFR
@@ -2929,7 +2929,7 @@ bool MagicTarget::AddTargetData::CheckAddEffect(ActiveEffectFactory::CheckTarget
             args.target->flags &= 0xBFFFFFFF;
     }
 
-    bool conditionsMet = !this->effect->effectSetting->unk_1A8
+    bool conditionsMet = !this->effect->effectSetting->Conditions_pHead
         || this->effect->effectSetting->CheckConditions(caster, args.target);
 
     if (args.target)
@@ -3369,121 +3369,121 @@ public:
     float fMagnitude;
     bool bCustom;
   };
-  virtual void Unk001();
-  virtual void Unk002();
-  virtual void Unk003();
-  virtual void Unk004();
+  virtual void GetFormComponentType();
+  virtual void InitializeDataComponent();
+  virtual void ClearDataComponent();
+  virtual void InitComponent();
   virtual void Unk005();
   virtual void Unk006();
-  virtual void Unk007();
-  virtual void Unk008();
-  virtual void Unk009();
-  virtual void Unk00a();
-  virtual void Unk00b();
-  virtual void Unk00c();
-  virtual void Unk00d();
-  virtual void Unk00e();
-  virtual void Unk00f();
-  virtual void Unk010();
-  virtual void Unk011();
-  virtual void Unk012();
-  virtual void Unk013();
-  virtual void Unk014();
-  virtual void Unk015();
-  virtual void Unk016();
-  virtual void Unk017();
-  virtual void Unk018();
-  virtual void Unk019();
-  virtual void Unk01a();
-  virtual void Unk01b();
-  virtual void Unk01c();
-  virtual void Unk01d();
-  virtual void Unk01e();
-  virtual void Unk01f();
-  virtual void Unk020();
-  virtual void Unk021();
-  virtual void Unk022();
-  virtual void Unk023();
-  virtual void Unk024();
-  virtual void Unk025();
-  virtual void Unk026();
-  virtual void Unk027();
-  virtual void Unk028();
-  virtual void Unk029();
-  virtual void Unk02a();
-  virtual void Unk02b();
-  virtual void Unk02c();
-  virtual void Unk02d();
-  virtual void Unk02e();
-  virtual void Unk02f();
-  virtual void Unk030();
-  virtual void Unk031();
+  virtual void InitializeData();
+  virtual void ClearData();
+  virtual void Load();
+  virtual void LoadPartial();
+  virtual void LoadEdit();
+  virtual void CreateDuplicateForm();
+  virtual void AddChange();
+  virtual void RemoveChange();
+  virtual void FindInFileFast();
+  virtual void CheckSaveGame();
+  virtual void SaveGame();
+  virtual void LoadGame();
+  virtual void InitLoadGame();
+  virtual void FinishLoadGame();
+  virtual void Revert();
+  virtual void InitItemImpl();
+  virtual void GetRevertFile();
+  virtual void GetDescriptionOwnerFile();
+  virtual void GetSavedFormType();
+  virtual void GetFormDetailedString();
+  virtual void GetKnown();
+  virtual void GetRandomAnim();
+  virtual void GetPlayable();
+  virtual void IsHeadingMarker();
+  virtual void IsHeadtrackMarker();
+  virtual void GetDangerous();
+  virtual void QHasCurrents();
+  virtual void GetObstacle();
+  virtual void QIsLODLandObject();
+  virtual void GetOnLocalMap();
+  virtual void GetMustUpdate();
+  virtual void SetOnLocalMap();
+  virtual void GetIgnoredBySandbox();
+  virtual void SetDelete();
+  virtual void SetAltered();
+  virtual void SaveObjectBound();
+  virtual void LoadObjectBound();
+  virtual void SavePreviewTransform();
+  virtual void LoadPreviewTransform();
+  virtual void IsBoundObject();
+  virtual void IsObject();
+  virtual void IsMagicItem();
+  virtual void IsWater();
   virtual void Unk032();
   virtual void Unk033();
-  virtual void Unk034();
-  virtual void Unk035();
-  virtual void Unk036();
-  virtual void Unk037();
-  virtual void Unk038();
-  virtual void Unk039();
-  virtual void Unk03a();
-  virtual void Unk03b();
-  virtual void Unk03c();
-  virtual void Unk03d();
-  virtual void Unk03e();
-  virtual void Unk03f();
-  virtual void Unk040();
-  virtual void Unk041();
-  virtual void Unk042();
-  virtual void Unk043();
-  virtual void Unk044();
-  virtual void Unk045();
-  virtual void Unk046();
-  virtual void Unk047();
-  virtual void Unk048();
-  virtual void Unk049();
-  virtual void Unk04a();
-  virtual void Unk04b();
-  virtual void Unk04c();
-  virtual void Unk04d();
+  virtual void GetRefCount();
+  virtual void GetTextForParsedSubTag();
+  virtual void Copy();
+  virtual void BelongsInGroup();
+  virtual void CreateGroupData();
+  virtual void GetFormEditorIDLength();
+  virtual void GetFormEditorID();
+  virtual void SetFormEditorID();
+  virtual void IsParentForm();
+  virtual void IsParentFormTree();
+  virtual void IsFormTypeChild();
+  virtual void LoopingActivate();
+  virtual void Activate();
+  virtual void SetFormID();
+  virtual void GetObjectTypeName();
+  virtual void QAvailableInGame();
+  virtual void GetObjectTemplate();
+  virtual void GetPreviewTransform();
+  virtual void GetSoundTagComponent();
+  virtual void GetFilledSlots();
+  virtual void GetFilledSlotsImpl();
+  virtual void GetDesirability();
+  virtual void IsBoundAnimObject();
+  virtual void GetWaterType();
+  virtual void IsAutoCalc();
+  virtual void SetAutoCalc();
   virtual void Unk04e();
-  virtual void Unk04f();
-  virtual void Unk050();
-  virtual void Unk051();
+  virtual void UnClone3D();
+  virtual void IsMarker();
+  virtual void IsOcclusionMarker();
   virtual void Unk052();
-  virtual void Unk053();
-  virtual void Unk054();
-  virtual void Unk055();
-  virtual void Unk056();
-  virtual void Unk057();
-  virtual void Unk058();
-  virtual void Unk059();
-  virtual void Unk05a();
-  virtual void Unk05b();
-  virtual void Unk05c();
-  virtual void Unk05d();
+  virtual void IncRef();
+  virtual void DecRef();
+  virtual void LoadGraphics();
+  virtual void CreateInstanceData();
+  virtual void GetBaseInstanceData();
+  virtual void GetAttachedMarkersVisible();
+  virtual void SetAttachedMarkersVisible();
+  virtual void QSupportsCountPerInstance();
+  virtual void SetObjectVoiceType();
+  virtual void GetObjectVoiceType();
+  virtual void GetSoundForTag();
   virtual void Unk05e();
   virtual void Unk05f();
-  virtual void Unk060();
-  virtual void Unk061();
-  virtual void Unk062();
-  virtual void Unk063();
-  virtual void Unk064();
-  virtual void Unk065();
-  virtual void Unk066();
-  virtual void Unk067();
-  virtual void Unk068();
+  virtual void GetActivateText();
+  virtual void CalculateDoFavor();
+  virtual void HandleRemoveItemFromContainer();
+  virtual void OnRemove3D();
+  virtual void OnCheckModels();
+  virtual void OnCopyReference();
+  virtual void OnFinishScale();
+  virtual void GetSpellType();
+  virtual void SetCastingType();
   virtual MagicSystem::CastingType GetCastingType() const;
-  virtual void Unk06a();
-  virtual void Unk06b();
-  virtual void Unk06c();
-  virtual void Unk06d();
-  virtual void Unk06e();
+  virtual void SetDelivery();
+  virtual void GetDelivery();
+  virtual void IsValidDelivery();
+  virtual void GetFixedCastDuration();
+  virtual void GetRange();
   virtual bool IgnoreResistance() const;
-  virtual void Unk070();
-  virtual void Unk071();
+  virtual void IgnoreLOS();
+  virtual void IsFood();
   virtual bool GetNoAbsorb() const;
-  virtual void Unk073();
+  virtual void GetNoDualCastModifications();
   virtual bool GetSkillUsageData(SkillUsageData &arData) const;
 };
 namespace TESObjectREFR_Events {
@@ -3647,12 +3647,12 @@ class ActiveEffect
 {
 public:
     virtual ~ActiveEffect();
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
+    virtual void AdjustForPerks();
+    virtual void OnAdd();
+    virtual void OnRemove();
+    virtual void GetVisualsTarget();
+    virtual void Update();
+    virtual void EvaluateConditions();
     virtual void SetElapsedTime(float afTime, bool abForce);
 
     char pad08[0x48 - 0x08];
@@ -3687,12 +3687,12 @@ class MagicTarget
 {
 public:
     virtual ~MagicTarget();
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual ActiveEffectList* GetActiveEffectList();
 
     void SetDisplacementSpell(MagicItem* apDisplacementSpell, MagicItem* apDisplacedSpell);
@@ -3772,12 +3772,12 @@ class MagicTarget
 {
 public:
     virtual ~MagicTarget();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual ActiveEffectList* GetActiveEffectList();
 
     bool IsAddicted(AlchemyItem* apAddictedToPotion);
@@ -3873,12 +3873,12 @@ class MagicTarget
 {
 public:
     virtual ~MagicTarget();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual ActiveEffectList* GetActiveEffectList();
 
     ActiveEffect* FindEffect(MagicItem* apSpell, EffectItem* apEffectItem);
@@ -4840,12 +4840,12 @@ class MagicTarget
 {
 public:
     virtual ~MagicTarget();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual ActiveEffectList* GetActiveEffectList();
 };
 
@@ -5059,7 +5059,7 @@ class BGSDefaultObjectManager : public BSTSingletonImplicit<BGSDefaultObjectMana
 {
 public:
     void* unk00;   // 0x00
-    void* unk08;   // 0x08
+    void* SourceFiles_pArray;   // 0x08
     void* unk10;   // 0x10
     void* unk18;   // 0x18
     void* unk20;   // 0x20
@@ -5212,60 +5212,60 @@ public:
 class AlchemyItem : public MagicItem
 {
 public:
-    void* unk08;   // 0x08
+    void* SourceFiles_pArray;   // 0x08
     void* unk10;   // 0x10
     void* unk18;   // 0x18
     void* unk20;   // 0x20
     void* unk28;   // 0x28
     void* unk30;   // 0x30
-    void* unk38;   // 0x38
+    void* ObjectTemplate_ItemA_pBuffer;   // 0x38
     void* unk40;   // 0x40
     void* unk48;   // 0x48
     void* unk50;   // 0x50
-    void* unk58;   // 0x58
-    void* unk60;   // 0x60
+    void* PreviewTransform_pTransform;   // 0x58
+    void* SoundTagComponent;   // 0x60
     void* unk68;   // 0x68
-    void* unk70;   // 0x70
+    void* strFullName_StringData_pData;   // 0x70
     void* unk78;   // 0x78
     void* unk80;   // 0x80
-    void* unk88;   // 0x88
+    void* pKeywordsA;   // 0x88
     void* unk90;   // 0x90
-    void* unk98;   // 0x98
+    void* listOfEffects_pBuffer;   // 0x98
     void* unkA0;   // 0xa0
     void* unkA8;   // 0xa8
     void* unkB0;   // 0xb0
-    void* unkB8;   // 0xb8
+    void* pAVEffectSetting;   // 0xb8
     void* unkC0;   // 0xc0
-    void* unkC8;   // 0xc8
+    void* spPreloadedItem_pPtr;   // 0xc8
     void* unkD0;   // 0xd0
-    void* unkD8;   // 0xd8
-    void* unkE0;   // 0xe0
-    void* unkE8;   // 0xe8
-    void* unkF0;   // 0xf0
+    void* cModel_pData;   // 0xd8
+    void* pTexturesA;   // 0xe0
+    void* pMaterialsA;   // 0xe8
+    void* pAddonsA;   // 0xf0
     void* unkF8;   // 0xf8
-    void* unk100;   // 0x100
+    void* pSwapForm;   // 0x100
     void* unk108;   // 0x108
     void* unk110;   // 0x110
-    void* unk118;   // 0x118
+    void* TextureName_pData;   // 0x118
     void* unk120;   // 0x120
     void* unk128;   // 0x128
-    void* unk130;   // 0x130
+    void* Icon_TextureName_pData;   // 0x130
     void* unk138;   // 0x138
     void* unk140;   // 0x140
     void* unk148;   // 0x148
-    void* unk150;   // 0x150
+    void* pEquipSlot;   // 0x150
     void* unk158;   // 0x158
-    void* unk160;   // 0x160
+    void* pData;   // 0x160
     void* unk168;   // 0x168
-    void* unk170;   // 0x170
-    void* unk178;   // 0x178
+    void* pPickupSound;   // 0x170
+    void* pPutdownSound;   // 0x178
     void* unk180;   // 0x180
-    void* unk188;   // 0x188
+    void* pCraftingUseSound;   // 0x188
     void* unk190;   // 0x190
     void* unk198;   // 0x198
     void* unk1A0;   // 0x1a0
     void* unk1A8;   // 0x1a8
-    void* unk1B0;   // 0x1b0
+    void* data_pAddictionItem;   // 0x1b0
 };
 
 class ActiveEffect;
@@ -5328,21 +5328,21 @@ public:
     void* unk00;   // 0x00
     void* unk08;   // 0x08
     void* unk10;   // 0x10
-    void* unk18;   // 0x18
+    void* HitEffectController_pEffect;   // 0x18
     void* unk20;   // 0x20
     void* unk28;   // 0x28
     void* unk30;   // 0x30
     void* unk38;   // 0x38
-    void* unk40;   // 0x40
-    MagicItem* unk48;   // 0x48: the item the effect comes from
-    void* unk50;   // 0x50
-    MagicTarget* unk58;   // 0x58: the target of the effect
-    void* unk60;   // 0x60
-    void* unk68;   // 0x68
-    void* unk70;   // 0x70
+    void* spSourceNode_m_pObject;   // 0x40
+    MagicItem* pSpell;   // 0x48: the item the effect comes from
+    void* pEffect;   // 0x50
+    MagicTarget* pTarget;   // 0x58: the target of the effect
+    void* pSource;   // 0x60
+    void* pHitEffects;   // 0x68
+    void* pDisplacementSpell;   // 0x70
     void* unk78;   // 0x78
-    unsigned int unk80;   // 0x80
-    unsigned int unk84;   // 0x84: flags
+    unsigned int fMagnitude;   // 0x80
+    unsigned int uiFlags;   // 0x84: flags
 
 protected:
     void UpdateEffect(float afDeltaTime);
@@ -5376,21 +5376,21 @@ ForEachResult MagicTarget_lambda_52cab948_operator_call(Visitor* apVisitor, cons
     ActiveEffect* pEffect = apEffect->get();
     if (pEffect)
     {
-        const bool bFlag31 = (bool)((pEffect->unk84 >> 0x1f) & 1);
+        const bool bFlag31 = (bool)((pEffect->uiFlags >> 0x1f) & 1);
         if (pEffect->ShouldUpdate())
         {
             pEffect->UpdateEffect(*apVisitor->unk00);
         }
-        if (!bFlag31 && (bool)((pEffect->unk84 >> 0x12) & 1))
+        if (!bFlag31 && (bool)((pEffect->uiFlags >> 0x12) & 1))
         {
-            AlchemyItem* pDrug = (AlchemyItem*)pEffect->unk48;
-            MagicTarget* pTarget = pEffect->unk58;
-            pEffect->unk84 |= 0x80000000;
+            AlchemyItem* pDrug = (AlchemyItem*)pEffect->pSpell;
+            MagicTarget* pTarget = pEffect->pTarget;
+            pEffect->uiFlags |= 0x80000000;
             if (pTarget == (MagicTarget*)pPlayer_2 && pDrug->unresolved_vfunc_103() == 7 && pTarget->IsLastEffect(pDrug, pEffect))
             {
                 if (!(pDrug->unresolved_vfunc_103() == 7 && pTarget->IsAddicted(pDrug)))
                 {
-                    if (pDrug->unk1B0)
+                    if (pDrug->data_pAddictionItem)
                     {
                         TESImageSpaceModifier* pModifier = dynamic_cast<TESImageSpaceModifier*>(BGSDefaultObjectManager::QInstance().unkC0);
                         if (pModifier)
@@ -5401,7 +5401,7 @@ ForEachResult MagicTarget_lambda_52cab948_operator_call(Visitor* apVisitor, cons
                 }
             }
         }
-        if ((bool)((pEffect->unk84 >> 0x1f) & 1) && !(bool)((pEffect->unk84 >> 0x1e) & 1))
+        if ((bool)((pEffect->uiFlags >> 0x1f) & 1) && !(bool)((pEffect->uiFlags >> 0x1e) & 1))
         {
             apVisitor->unk08->Add(pEffect);
         }
@@ -5441,13 +5441,13 @@ public:
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hCaster;
     uint32_t unk3C;
-    uint64_t unk40;
+    uint64_t spSourceNode_m_pObject;
     MagicItem* pSpell;
     EffectItem* pEffect;
-    uint64_t unk58;
+    uint64_t pTarget;
     void* pSource;
     uint64_t unk68, unk70, unk78;
-    uint32_t unk80;
+    uint32_t fMagnitude;
     uint32_t uiFlags;
 };
 
@@ -5691,26 +5691,26 @@ class ActiveEffect
 public:
     void Dispel(bool abForce);
 
-    MagicEffect* GetMagicEffect() const { return unk48; }
+    MagicEffect* GetMagicEffect() const { return pSpell; }
 
     void* unk00;   // 0x00
     void* unk08;   // 0x08
     void* unk10;   // 0x10
-    void* unk18;   // 0x18
+    void* HitEffectController_pEffect;   // 0x18
     void* unk20;   // 0x20
     void* unk28;   // 0x28
     void* unk30;   // 0x30
     void* unk38;   // 0x38
-    void* unk40;   // 0x40
-    MagicEffect* unk48;   // 0x48: the magic effect this active effect was made from
-    void* unk50;   // 0x50
-    void* unk58;   // 0x58
-    void* unk60;   // 0x60
-    void* unk68;   // 0x68
-    void* unk70;   // 0x70
+    void* spSourceNode_m_pObject;   // 0x40
+    MagicEffect* pSpell;   // 0x48: the magic effect this active effect was made from
+    void* pEffect;   // 0x50
+    void* pTarget;   // 0x58
+    void* pSource;   // 0x60
+    void* pHitEffects;   // 0x68
+    void* pDisplacementSpell;   // 0x70
     void* unk78;   // 0x78
-    unsigned int unk80;   // 0x80
-    unsigned int unk84;   // 0x84: flags, bit 0x12 keeps an effect from being dispelled
+    unsigned int fMagnitude;   // 0x80
+    unsigned int uiFlags;   // 0x84: flags, bit 0x12 keeps an effect from being dispelled
 };
 
 template <class T>
@@ -5741,7 +5741,7 @@ public:
 ForEachResult MagicTarget_lambda_603a3462_operator_call(Visitor* apVisitor, const BSTSmartPointer<ActiveEffect>* apEffect)
 {
     ActiveEffect* pEffect = apEffect->get();
-    if (pEffect && !((bool)((pEffect->unk84 >> 0x12) & 1)))
+    if (pEffect && !((bool)((pEffect->uiFlags >> 0x12) & 1)))
     {
         MagicEffect* pArchetype = pEffect->GetMagicEffect();
         MagicEffect* pMatch = (pArchetype->unresolved_vfunc_103() == 7) ? pEffect->GetMagicEffect() : 0;
@@ -5949,110 +5949,110 @@ class MagicItem
 public:
     bool IsPermanent() const;
     virtual void V0();
-    virtual void V1();
-    virtual void V2();
-    virtual void V3();
-    virtual void V4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void V5();
     virtual void V6();
-    virtual void V7();
-    virtual void V8();
-    virtual void V9();
-    virtual void V10();
-    virtual void V11();
-    virtual void V12();
-    virtual void V13();
-    virtual void V14();
-    virtual void V15();
-    virtual void V16();
-    virtual void V17();
-    virtual void V18();
-    virtual void V19();
-    virtual void V20();
-    virtual void V21();
-    virtual void V22();
-    virtual void V23();
-    virtual void V24();
-    virtual void V25();
-    virtual void V26();
-    virtual void V27();
-    virtual void V28();
-    virtual void V29();
-    virtual void V30();
-    virtual void V31();
-    virtual void V32();
-    virtual void V33();
-    virtual void V34();
-    virtual void V35();
-    virtual void V36();
-    virtual void V37();
-    virtual void V38();
-    virtual void V39();
-    virtual void V40();
-    virtual void V41();
-    virtual void V42();
-    virtual void V43();
-    virtual void V44();
-    virtual void V45();
-    virtual void V46();
-    virtual void V47();
-    virtual void V48();
-    virtual void V49();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void V50();
     virtual void V51();
-    virtual void V52();
-    virtual void V53();
-    virtual void V54();
-    virtual void V55();
-    virtual void V56();
-    virtual void V57();
-    virtual void V58();
-    virtual void V59();
-    virtual void V60();
-    virtual void V61();
-    virtual void V62();
-    virtual void V63();
-    virtual void V64();
-    virtual void V65();
-    virtual void V66();
-    virtual void V67();
-    virtual void V68();
-    virtual void V69();
-    virtual void V70();
-    virtual void V71();
-    virtual void V72();
-    virtual void V73();
-    virtual void V74();
-    virtual void V75();
-    virtual void V76();
-    virtual void V77();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void IsBoundAnimObject();
+    virtual void GetWaterType();
+    virtual void IsAutoCalc();
+    virtual void SetAutoCalc();
     virtual void V78();
-    virtual void V79();
-    virtual void V80();
-    virtual void V81();
+    virtual void UnClone3D();
+    virtual void IsMarker();
+    virtual void IsOcclusionMarker();
     virtual void V82();
-    virtual void V83();
-    virtual void V84();
-    virtual void V85();
-    virtual void V86();
-    virtual void V87();
-    virtual void V88();
-    virtual void V89();
-    virtual void V90();
-    virtual void V91();
-    virtual void V92();
-    virtual void V93();
+    virtual void IncRef();
+    virtual void DecRef();
+    virtual void LoadGraphics();
+    virtual void CreateInstanceData();
+    virtual void GetBaseInstanceData();
+    virtual void GetAttachedMarkersVisible();
+    virtual void SetAttachedMarkersVisible();
+    virtual void QSupportsCountPerInstance();
+    virtual void SetObjectVoiceType();
+    virtual void GetObjectVoiceType();
+    virtual void GetSoundForTag();
     virtual void V94();
     virtual void V95();
-    virtual void V96();
-    virtual void V97();
-    virtual void V98();
-    virtual void V99();
-    virtual void V100();
-    virtual void V101();
-    virtual void V102();
+    virtual void GetActivateText();
+    virtual void CalculateDoFavor();
+    virtual void HandleRemoveItemFromContainer();
+    virtual void OnRemove3D();
+    virtual void OnCheckModels();
+    virtual void OnCopyReference();
+    virtual void OnFinishScale();
     virtual int GetEffectType() const;
-    virtual void V104();
+    virtual void SetCastingType();
     virtual int GetDispelFlag() const;
 };
 
@@ -8116,12 +8116,12 @@ class ActiveEffect
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void AdjustForPerks();
+    virtual void OnAdd();
+    virtual void OnRemove();
+    virtual void GetVisualsTarget();
     virtual void v5();
-    virtual void v6();
+    virtual void EvaluateConditions();
     virtual void Update(float afDelta, bool abFlag);
 };
 
@@ -8418,14 +8418,14 @@ namespace ns_BSTArray_ForEach_lambda_b810f9f5 {
 
 struct ActiveEffect {
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual bool v08();
+    virtual void AdjustForPerks();
+    virtual void OnAdd();
+    virtual void OnRemove();
+    virtual void GetVisualsTarget();
+    virtual void Update();
+    virtual void EvaluateConditions();
+    virtual void EvaluateActiveStatus();
+    virtual bool IsCausingHealthDamage();
     uint8_t pad[0x7c];
     uint32_t flags;
 };
@@ -8448,7 +8448,7 @@ int BSTArray_ForEach_lambda_b810f9f5(Array* arr, const Lambda* fn)
     int r = 1;
     for (; it != e; ++it) {
         ActiveEffect* fx = *it;
-        *fn->pResult = fx && ((uint8_t)~(uint8_t)(fx->flags >> 15) & 1 ? fx->v08() : false);
+        *fn->pResult = fx && ((uint8_t)~(uint8_t)(fx->flags >> 15) & 1 ? fx->IsCausingHealthDamage() : false);
         r = *fn->pResult == false;
         if (r != 1) break;
     }
@@ -8565,9 +8565,9 @@ class ActiveEffect
 public:
     void** vtable;
     char pad0[0x40];
-    void* unk48;
+    void* pSpell;
     char pad1[0x20];
-    void* unk70;
+    void* pDisplacementSpell;
 };
 
 template <class T, class RefCountPolicy>
@@ -8621,11 +8621,11 @@ struct ApplyActiveEffectFunctor
         ActiveEffect* effect = item.ptr;
         if (effect)
         {
-            if (effect->unk48 != *match)
+            if (effect->pSpell != *match)
                 return BSContainer::kContinue;
 
             void* value = *this->value;
-            effect->unk70 = value;
+            effect->pDisplacementSpell = value;
             ActiveEffectVFunc* vtable = *reinterpret_cast<ActiveEffectVFunc**>(effect);
             vtable[0x38 / 8](effect, 0.0f, true);
         }
@@ -9659,108 +9659,108 @@ namespace MagicSystem {
 class MagicItem {
 public:
     virtual ~MagicItem();
-    virtual void V001();
-    virtual void V002();
-    virtual void V003();
-    virtual void V004();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void V005();
     virtual void V006();
-    virtual void V007();
-    virtual void V008();
-    virtual void V009();
-    virtual void V010();
-    virtual void V011();
-    virtual void V012();
-    virtual void V013();
-    virtual void V014();
-    virtual void V015();
-    virtual void V016();
-    virtual void V017();
-    virtual void V018();
-    virtual void V019();
-    virtual void V020();
-    virtual void V021();
-    virtual void V022();
-    virtual void V023();
-    virtual void V024();
-    virtual void V025();
-    virtual void V026();
-    virtual void V027();
-    virtual void V028();
-    virtual void V029();
-    virtual void V030();
-    virtual void V031();
-    virtual void V032();
-    virtual void V033();
-    virtual void V034();
-    virtual void V035();
-    virtual void V036();
-    virtual void V037();
-    virtual void V038();
-    virtual void V039();
-    virtual void V040();
-    virtual void V041();
-    virtual void V042();
-    virtual void V043();
-    virtual void V044();
-    virtual void V045();
-    virtual void V046();
-    virtual void V047();
-    virtual void V048();
-    virtual void V049();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void V050();
     virtual void V051();
-    virtual void V052();
-    virtual void V053();
-    virtual void V054();
-    virtual void V055();
-    virtual void V056();
-    virtual void V057();
-    virtual void V058();
-    virtual void V059();
-    virtual void V060();
-    virtual void V061();
-    virtual void V062();
-    virtual void V063();
-    virtual void V064();
-    virtual void V065();
-    virtual void V066();
-    virtual void V067();
-    virtual void V068();
-    virtual void V069();
-    virtual void V070();
-    virtual void V071();
-    virtual void V072();
-    virtual void V073();
-    virtual void V074();
-    virtual void V075();
-    virtual void V076();
-    virtual void V077();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void IsBoundAnimObject();
+    virtual void GetWaterType();
+    virtual void IsAutoCalc();
+    virtual void SetAutoCalc();
     virtual void V078();
-    virtual void V079();
-    virtual void V080();
-    virtual void V081();
+    virtual void UnClone3D();
+    virtual void IsMarker();
+    virtual void IsOcclusionMarker();
     virtual void V082();
-    virtual void V083();
-    virtual void V084();
-    virtual void V085();
-    virtual void V086();
-    virtual void V087();
-    virtual void V088();
-    virtual void V089();
-    virtual void V090();
-    virtual void V091();
-    virtual void V092();
-    virtual void V093();
+    virtual void IncRef();
+    virtual void DecRef();
+    virtual void LoadGraphics();
+    virtual void CreateInstanceData();
+    virtual void GetBaseInstanceData();
+    virtual void GetAttachedMarkersVisible();
+    virtual void SetAttachedMarkersVisible();
+    virtual void QSupportsCountPerInstance();
+    virtual void SetObjectVoiceType();
+    virtual void GetObjectVoiceType();
+    virtual void GetSoundForTag();
     virtual void V094();
     virtual void V095();
-    virtual void V096();
-    virtual void V097();
-    virtual void V098();
-    virtual void V099();
-    virtual void V100();
-    virtual void V101();
-    virtual void V102();
+    virtual void GetActivateText();
+    virtual void CalculateDoFavor();
+    virtual void HandleRemoveItemFromContainer();
+    virtual void OnRemove3D();
+    virtual void OnCheckModels();
+    virtual void OnCopyReference();
+    virtual void OnFinishScale();
     virtual MagicSystem::SpellType GetSpellType() const;
 };
 
@@ -11432,9 +11432,9 @@ namespace ns_BSScrapArray_ActiveEffect_ctor {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
 class BSScrapArrayAllocator {
 public:
-    void* field_00;
-    void* field_08;
-    uint32_t field_10;
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 struct ScrapArray {
@@ -11448,9 +11448,9 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 // Constructs an empty scratch array and reserves room for the requested number of eight byte items.
 ScrapArray* BSScrapArray_ActiveEffect_ctor(ScrapArray* array, uint32_t capacity)
 {
-    array->allocator.field_00 = 0;
-    array->allocator.field_08 = 0;
-    array->allocator.field_10 = 0;
+    array->allocator.pScrapHeap = 0;
+    array->allocator.pBuffer = 0;
+    array->allocator.uiAllocSize = 0;
     BSTArrayBase_ctor(&array->base);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
     BSTArrayBase_InitialReserve(&array->base, functor, capacity, 8);
@@ -11926,108 +11926,108 @@ class MagicItem
 {
 public:
     virtual ~MagicItem();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk_05();
     virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
-    virtual void Unk_16();
-    virtual void Unk_17();
-    virtual void Unk_18();
-    virtual void Unk_19();
-    virtual void Unk_1A();
-    virtual void Unk_1B();
-    virtual void Unk_1C();
-    virtual void Unk_1D();
-    virtual void Unk_1E();
-    virtual void Unk_1F();
-    virtual void Unk_20();
-    virtual void Unk_21();
-    virtual void Unk_22();
-    virtual void Unk_23();
-    virtual void Unk_24();
-    virtual void Unk_25();
-    virtual void Unk_26();
-    virtual void Unk_27();
-    virtual void Unk_28();
-    virtual void Unk_29();
-    virtual void Unk_2A();
-    virtual void Unk_2B();
-    virtual void Unk_2C();
-    virtual void Unk_2D();
-    virtual void Unk_2E();
-    virtual void Unk_2F();
-    virtual void Unk_30();
-    virtual void Unk_31();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Unk_32();
     virtual void Unk_33();
-    virtual void Unk_34();
-    virtual void Unk_35();
-    virtual void Unk_36();
-    virtual void Unk_37();
-    virtual void Unk_38();
-    virtual void Unk_39();
-    virtual void Unk_3A();
-    virtual void Unk_3B();
-    virtual void Unk_3C();
-    virtual void Unk_3D();
-    virtual void Unk_3E();
-    virtual void Unk_3F();
-    virtual void Unk_40();
-    virtual void Unk_41();
-    virtual void Unk_42();
-    virtual void Unk_43();
-    virtual void Unk_44();
-    virtual void Unk_45();
-    virtual void Unk_46();
-    virtual void Unk_47();
-    virtual void Unk_48();
-    virtual void Unk_49();
-    virtual void Unk_4A();
-    virtual void Unk_4B();
-    virtual void Unk_4C();
-    virtual void Unk_4D();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void IsBoundAnimObject();
+    virtual void GetWaterType();
+    virtual void IsAutoCalc();
+    virtual void SetAutoCalc();
     virtual void Unk_4E();
-    virtual void Unk_4F();
-    virtual void Unk_50();
-    virtual void Unk_51();
+    virtual void UnClone3D();
+    virtual void IsMarker();
+    virtual void IsOcclusionMarker();
     virtual void Unk_52();
-    virtual void Unk_53();
-    virtual void Unk_54();
-    virtual void Unk_55();
-    virtual void Unk_56();
-    virtual void Unk_57();
-    virtual void Unk_58();
-    virtual void Unk_59();
-    virtual void Unk_5A();
-    virtual void Unk_5B();
-    virtual void Unk_5C();
-    virtual void Unk_5D();
+    virtual void IncRef();
+    virtual void DecRef();
+    virtual void LoadGraphics();
+    virtual void CreateInstanceData();
+    virtual void GetBaseInstanceData();
+    virtual void GetAttachedMarkersVisible();
+    virtual void SetAttachedMarkersVisible();
+    virtual void QSupportsCountPerInstance();
+    virtual void SetObjectVoiceType();
+    virtual void GetObjectVoiceType();
+    virtual void GetSoundForTag();
     virtual void Unk_5E();
     virtual void Unk_5F();
-    virtual void Unk_60();
-    virtual void Unk_61();
-    virtual void Unk_62();
-    virtual void Unk_63();
-    virtual void Unk_64();
-    virtual void Unk_65();
-    virtual void Unk_66();
+    virtual void GetActivateText();
+    virtual void CalculateDoFavor();
+    virtual void HandleRemoveItemFromContainer();
+    virtual void OnRemove3D();
+    virtual void OnCheckModels();
+    virtual void OnCopyReference();
+    virtual void OnFinishScale();
     // vtable slot 103 (+0x338)
     virtual MagicSystem::SpellType GetSpellType() const;
 };
@@ -12160,11 +12160,11 @@ struct MagicTarget
 class ActiveEffect
 {
 public:
-    virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3();
-    virtual void Slot4(); virtual void Slot5(); virtual void Slot6(); virtual void Slot7();
-    virtual void Slot8(); virtual void Slot9(); virtual void Slot10(); virtual void Slot11();
-    virtual void Slot12(); virtual void Slot13(); virtual void Slot14(); virtual void Slot15();
-    virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19();
+    virtual void Slot0(); virtual void AdjustForPerks(); virtual void OnAdd(); virtual void OnRemove();
+    virtual void GetVisualsTarget(); virtual void Update(); virtual void EvaluateConditions(); virtual void EvaluateActiveStatus();
+    virtual void IsCausingHealthDamage(); virtual void IsCausingRadDamage(); virtual void SetLocation(); virtual void SaveGame();
+    virtual void LoadGame(); virtual void FinishLoadGame(); virtual void Revert(); virtual void Compare();
+    virtual void HandleEvent(); virtual void SwitchAttachedRoot(); virtual void HandleQueuedStart(); virtual void ShouldDispelOnDeath();
     virtual bool CheckSlot20();         // 0xa0
 
     bool IsCaster(const Actor* caster) const;
@@ -12173,19 +12173,19 @@ public:
     template <class T>
     void ResetMagnitude(float afMagnitude, Actor* apActor, T* apMod);
 
-    uint64_t GetSpell() const { return field48; }
+    uint64_t GetSpell() const { return pSpell; }
     EffectItem* GetEffect() const { return pItem; }
     bool IsFlag18() const { return (flags >> 18) & 1; }
 
     char pad08[0x40];
-    uint64_t field48;                   // 0x48
+    uint64_t pSpell;                   // 0x48
     EffectItem* pItem;                  // 0x50
     char pad58[8];
-    uint64_t field60;                   // 0x60
+    uint64_t pSource;                   // 0x60
     char pad68[0x84 - 0x68];
     uint32_t flags;                     // 0x84
     char pad88[8];
-    uint32_t field90;                   // 0x90
+    uint32_t eCastingSource;                   // 0x90
 };
 
 struct ResetContext
@@ -12222,11 +12222,11 @@ struct ResetElapsedTimeMatchingEffects
 int ResetElapsedTimeMatchingEffects::ResetElapsedTimeMatchingEffects_operator_call(const BSTSmartPointer<ActiveEffect>& arspEffect)
 {
     ActiveEffect* effect = arspEffect.get();
-    if (effect && !effect->IsFlag18() && effect->field48 == pContext->field08)
+    if (effect && !effect->IsFlag18() && effect->pSpell == pContext->field08)
     {
         if (arspEffect->CheckSlot20())
         {
-            if (pContext->field40 != arspEffect->field90 || pContext->field18 != arspEffect->field60)
+            if (pContext->field40 != arspEffect->eCastingSource || pContext->field18 != arspEffect->pSource)
                 return 1;
         }
         if (pContext->pCaster && !arspEffect->IsCaster(pContext->pCaster))

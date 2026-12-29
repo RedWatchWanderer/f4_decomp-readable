@@ -100,7 +100,7 @@ class BSValueNode : public BSNiNode
 public:
     void CopyMembers(BSValueNode*, NiCloningProcess&);
 
-    uint8_t unknown140;
+    uint8_t m_uFlags_Flags;
     uint8_t unknown141[0x3];
     uint32_t iValue;
     NiPointer<NiObject> spReservedObject;
@@ -112,7 +112,7 @@ void BSValueNode::CopyMembers(BSValueNode* dest, NiCloningProcess& cloneData)
 {
     BSNiNode::CopyMembers(dest, cloneData);
     dest->iValue = this->iValue;
-    dest->unknown140 = this->unknown140;
+    dest->m_uFlags_Flags = this->m_uFlags_Flags;
     dest->spReservedObject = this->spReservedObject;
 }
 }   // namespace ns_BSValueNode_CopyMembers

@@ -1060,10 +1060,10 @@ struct ArgsType {
 
 struct TESModel {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v5();
     virtual void v6();
     virtual const char *GetModel();
@@ -1233,38 +1233,38 @@ class MagicCaster
 {
 public:
     virtual ~MagicCaster();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
+    virtual void Update();
+    virtual void CastSpellImmediate();
+    virtual void FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual void StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl();
+    virtual void SpellCast();
+    virtual void CheckCast();
+    virtual void GetCasterStatsObject();
+    virtual void GetCasterAsActor();
+    virtual void GetCasterObjectReference();
+    virtual void GetMagicNode();
+    virtual void ClearMagicNode();
+    virtual void SetCurrentSpellImpl();
+    virtual void SelectSpellImpl();
+    virtual void DeselectSpellImpl();
+    virtual void SetSkipCheckCast();
+    virtual void SetCastingTimerForCharge();
+    virtual void GetCastingSource();
+    virtual void GetIsDualCasting();
+    virtual void SetDualCasting();
+    virtual void SaveGame();
     virtual void LoadGame(BGSLoadGameBuffer* buffer);
 
-    uint64_t unk08;
+    uint64_t hSounds_pBuffer;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pCurrentSpell;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -3261,14 +3261,14 @@ struct hknpCollisionQueryContext
     {
         if (m_flag == 0)
         {
-            m_a->removeReference();
-            m_b->removeReference();
+            m_queryTriangle->removeReference();
+            m_targetTriangle->removeReference();
         }
     }
     const hknpCollisionQueryDispatcherBase *m_dispatcher;
     void *m_pad8;
-    hkReferencedObject *m_a;
-    hkReferencedObject *m_b;
+    hkReferencedObject *m_queryTriangle;
+    hkReferencedObject *m_targetTriangle;
     int m_flag;
 };
 
@@ -3286,8 +3286,8 @@ struct FilterSource
 struct NiAVObject
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v3();
     virtual NiNode *GetAsNiNode();
 };

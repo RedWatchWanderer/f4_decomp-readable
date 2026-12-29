@@ -164,7 +164,7 @@ public:
 private:
     void* vtable;                      // 0x00
     uint64_t unk08;                    // 0x08
-    uint64_t unk10;                    // 0x10
+    uint64_t pMusicType;                    // 0x10
     TESRegionSoundArray regionSounds;  // 0x18
 };
 
@@ -181,9 +181,9 @@ bool TESRegionDataSound::LoadRegionDataSound(TESFile* apFile)
             {
                 uint32_t value = 0;
                 apFile->GetChunkData(&value, 4);
-                if (value != this->unk10)
+                if (value != this->pMusicType)
                 {
-                    this->unk10 = value;
+                    this->pMusicType = value;
                     return true;
                 }
             }

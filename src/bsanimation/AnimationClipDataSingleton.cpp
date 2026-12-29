@@ -4260,18 +4260,18 @@ void BSTArrayBase_InitialReserve(void* array, BSTArrayBase::IAllocatorFunctor& a
 // Stand-in for the object laid out as: 20 bytes of allocator state, then a BSTArray.
 class BSScrapArrayAllocator {
 public:
-    void* unk00;
-    void* unk08;
-    uint32_t unk10;
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unk14;
     BSTArrayBase array;
 };
 
 BSScrapArrayAllocator* BSScrapArray_BSTTuple_float_NiPoint3_ctor_uint(BSScrapArrayAllocator* self, uint32_t count)
 {
-    self->unk00 = nullptr;
-    self->unk08 = nullptr;
-    self->unk10 = 0;
+    self->pScrapHeap = nullptr;
+    self->pBuffer = nullptr;
+    self->uiAllocSize = 0;
     BSTArrayBase_ctor(&self->array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(self);
     BSTArrayBase_InitialReserve(&self->array, functor, count, 0x10);
@@ -7199,13 +7199,13 @@ void* BSTScatterTableHeapAllocator_Allocate_AnimationClipDataSingleton(ArrayAllo
 namespace ns_BSTArray_BSTTuple_float_BSFixedString_BSScrapArrayAllocator_Clear {
 struct BSFixedString
 {
-    uint64_t unknown000;
+    uint64_t pData;
     ~BSFixedString();
 };
 
 struct Object
 {
-    uint8_t unknown000[0x8];
+    uint8_t pData[0x8];
     BSFixedString* entries;
     uint8_t unknown010[0x8];
     uint32_t count;

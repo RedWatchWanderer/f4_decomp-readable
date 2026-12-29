@@ -652,7 +652,7 @@ public:
     uint32_t GetRefCount() const { return refCountAndFlags & 0x3ff; }
 
     void* vtable;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     void* handleVtable;

@@ -142,8 +142,8 @@ struct BSFixedString
 struct ButtonEvent
 {
     virtual ~ButtonEvent();
-    virtual void vf08();
-    virtual const BSFixedString* vf10() const;
+    virtual void HasIDCode();
+    virtual const BSFixedString* QUserEvent() const;
     uint8_t pad18[0x30];
     float fValue;
     float fHeldDownSecs;
@@ -163,7 +163,7 @@ struct BSTSmartPointer
 struct BSInputEventUser
 {
     virtual ~BSInputEventUser();
-    virtual void vf08();
+    virtual void ShouldHandleEvent();
     virtual void vf10();
     virtual void vf18();
     virtual void vf20();
@@ -207,11 +207,11 @@ void CameraZoomHandler::HandleEvent(const ButtonEvent* apEvent)
             atexit_atonexit((void (*)())&atexit_UserEvents_QZoomIn_ZoomInStr);
         }
 
-        const BSFixedString* name = apEvent->vf10();
+        const BSFixedString* name = apEvent->QUserEvent();
         if (name->text != UserEvents_QZoomIn_ZoomInStr.text)
         {
             const BSFixedString& zoomOut = UserEvents_QZoomOut();
-            name = apEvent->vf10();
+            name = apEvent->QUserEvent();
             if (name->text != zoomOut.text)
                 return;
         }

@@ -360,13 +360,13 @@ public:
 struct FindTriangleForLocationFilter
 {
     virtual ~FindTriangleForLocationFilter() {}
-    virtual bool Unk08();
+    virtual bool IsValidTri();
 };
 
 struct FindTriangleForLocationTraversableFilter : public FindTriangleForLocationFilter
 {
     FindTriangleForLocationTraversableFilter(uint8_t aucTraversalType, float afMinZ, float afMaxZ);
-    virtual bool Unk08();
+    virtual bool IsValidTri();
 
     uint64_t unk08[2];
 };
@@ -483,7 +483,7 @@ class Pathing
 {
 public:
     virtual ~Pathing();
-    virtual void Unk08();
+    virtual void GetPotentialNavMeshInfoForLocation();
     virtual void Unk10();
     virtual bool GetLoadedNavmeshInfos(BSScrapArray<const BSNavmeshInfo*>& arNavmeshes);
 };
@@ -601,9 +601,9 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pNavMesh;
+    uint64_t pNavMeshes;
+    uint64_t spCell_pPtr;
     uint64_t unk28;
 };
 

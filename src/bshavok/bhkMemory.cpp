@@ -172,7 +172,7 @@ class hkThreadMemory
 {
 public:
 	uint64_t unk000;
-	uint64_t unk008;
+	uint64_t m_memory;
 	uint64_t unk010;
 	uint64_t unk018;
 	uint64_t unk020;
@@ -242,9 +242,9 @@ public:
 	static hkMemorySystem& getInstance();
 
 	virtual ~hkMemorySystem();
-	virtual void V01();
-	virtual void V02();
-	virtual void V03();
+	virtual void mainInit();
+	virtual void mainQuit();
+	virtual void threadInit();
 	virtual void threadQuit(hkMemoryRouter& arRouter, hkFlags<FlagBits, int> aFlags);
 };
 

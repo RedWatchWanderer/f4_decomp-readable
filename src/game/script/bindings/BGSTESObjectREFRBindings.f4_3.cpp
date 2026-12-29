@@ -34,13 +34,13 @@ public:
 class BaseExtraList {
 public:
     bool HasExtra(unsigned char type) const;
-    void* unk00;
-    void* unk08;
+    void* pHead;
+    void* ppTail;
 };
 
 class ExtraDataList {
 public:
-    char unk00[0x08];
+    char pHead[0x08];
     BaseExtraList list;
     char unk18[0x08];
     BSReadWriteLock lock;
@@ -52,19 +52,19 @@ public:
 class TESForm {
 public:
     virtual void vf0();
-    virtual void vf8();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf28();
     virtual void vf30();
-    virtual void vf38();
-    virtual void vf40();
-    virtual void vf48();
-    virtual void vf50();
-    virtual void vf58();
-    virtual void vf60();
-    virtual void vf68(int arg);
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange(int arg);
 #define VF_PAD(n) virtual void p##n()
 #define VF_PAD10(p) VF_PAD(p##0); VF_PAD(p##1); VF_PAD(p##2); VF_PAD(p##3); VF_PAD(p##4); VF_PAD(p##5); VF_PAD(p##6); VF_PAD(p##7); VF_PAD(p##8); VF_PAD(p##9)
     VF_PAD10(a); VF_PAD10(b); VF_PAD10(c); VF_PAD10(d); VF_PAD10(e); VF_PAD10(f);
@@ -78,7 +78,7 @@ public:
 
 class TESObjectREFR : public TESForm {
 public:
-    char unk08[0xf8];
+    char ppTail[0xf8];
     ExtraDataList* extraList;
 
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle();
@@ -94,7 +94,7 @@ void AttachRefHelper(TESObjectREFR* parent, TESObjectREFR* child) {
         return;
     }
 
-    child->vf68(0x40000000);
+    child->AddChange(0x40000000);
     ExtraDataList* childExtra = child->extraList;
     childExtra->SetAttachRef(parent->GetHandle());
     child->SetInGameFormFlags(4, true);

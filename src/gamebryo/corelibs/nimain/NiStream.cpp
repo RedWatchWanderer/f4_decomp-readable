@@ -174,13 +174,13 @@ public:
     virtual void Unk04();
     virtual void Unk05();
     virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
+    virtual void RegisterFixedString();
+    virtual void RegisterSaveObject();
+    virtual void ChangeObject();
+    virtual void GetLinkIDFromObject();
+    virtual void SaveLinkID();
+    virtual void LoadHeader();
+    virtual void SaveHeader();
     virtual bool LoadStream();                      // 0x70
 
     BSStreamHeader      m_BSStreamHeader;               // 0x008
@@ -866,7 +866,7 @@ namespace ns_NiStream_SetNumberOfLinkIDs {
 // lives at +0x08, the count in the shared BSTArrayBase tail.
 class BSScrapArrayAllocator {
 public:
-    void* unk00;        // +0x00
+    void* pScrapHeap;        // +0x00
     void* data;         // +0x08
     uint32_t capacity;  // +0x10
     uint32_t unk14;     // +0x14
@@ -2148,9 +2148,9 @@ struct NiBinaryStream
 {
     virtual void v00();
     virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual size_t DoRead(void* buffer, size_t bytes);
     size_t absolutePos;
 };
@@ -2260,8 +2260,8 @@ extern "C" void DAT_189bbb929(void* stream, NiAVObject* object);
 struct NiAVObject
 {
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v03();
     virtual NiNode* v04();
     char pad[0x108 - 8];

@@ -413,7 +413,7 @@ public:
 class BSPathingDoor : public BSIntrusiveRefCounted {
 public:
     virtual ~BSPathingDoor() {}
-    virtual void unk08() = 0;
+    virtual void GetType() = 0;
     virtual unsigned int GetDoorID() const = 0;
 };
 
@@ -441,7 +441,7 @@ struct BSNavmeshClosedDoorInfo {
 struct BSNavmeshTriangle {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t TriangleFlags;
     uint8_t flags;
     uint8_t unk15;
     uint16_t unk16;
@@ -472,7 +472,7 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Vertices_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
     BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;

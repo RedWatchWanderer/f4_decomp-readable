@@ -1187,7 +1187,7 @@ public:
     virtual void* GetHandle();
     virtual void* GetParent();
     virtual void Free(void* memory);
-    virtual void* Slot68();
+    virtual void* ShouldTrySmallBlockPools();
     virtual HashTable* AllocAutoHeap(void* owner, size_t size, HeapAllocInfo* info);
 };
 
@@ -2706,7 +2706,7 @@ public:
     virtual void* GetHandle();
     virtual void* GetParent();
     virtual void Free(void* memory);
-    virtual void* Slot68();
+    virtual void* ShouldTrySmallBlockPools();
     virtual HashTable* AllocAutoHeap(void* owner, size_t size, HeapAllocInfo* info);
 };
 
@@ -3182,7 +3182,7 @@ public:
     virtual void* GetHandle();
     virtual void* GetParent();
     virtual void Free(void* memory);
-    virtual void* Slot68();
+    virtual void* ShouldTrySmallBlockPools();
     virtual HashTable* AllocAutoHeap(void* owner, size_t size, HeapAllocInfo* info);
 };
 
@@ -3294,7 +3294,7 @@ public:
     virtual void* GetHandle();
     virtual void* GetParent();
     virtual void Free(void* memory);
-    virtual void* Slot68();
+    virtual void* ShouldTrySmallBlockPools();
     virtual HashTable* AllocAutoHeap(void* owner, size_t size, HeapAllocInfo* info);
 };
 

@@ -27,9 +27,9 @@ extern "C" void BSCompanionThread_ctor(void* self);
 struct BSCompanionAutodiscover {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Socket_Socket;
     uint64_t unk18[12];
-    uint8_t unk78;
+    uint8_t bShouldRun;
 };
 
 extern "C" BSCompanionAutodiscover* BSCompanionAutodiscover_ctor(BSCompanionAutodiscover* self)
@@ -43,7 +43,7 @@ extern "C" BSCompanionAutodiscover* BSCompanionAutodiscover_ctor(BSCompanionAuto
     self->vtable = &BSCompanionAutodiscover_vftable;
     BSUDPSocket_ctor(reinterpret_cast<uint8_t*>(self) + 0x10);
     BSCompanionThread_ctor(reinterpret_cast<uint8_t*>(self) + 0x18);
-    self->unk78 = 0;
+    self->bShouldRun = 0;
     return self;
 }
 }   // namespace ns_BSCompanionAutodiscover_ctor

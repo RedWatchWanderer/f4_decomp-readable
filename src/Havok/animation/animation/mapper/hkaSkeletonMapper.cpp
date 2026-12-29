@@ -655,15 +655,15 @@ struct ChainMapping
 struct hkMemoryAllocator
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int& size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int& size);
 };
 
 ChainMapping* hkMemoryAllocator_bufAlloc_hkaSkeletonMapperData_ChainMapping(hkMemoryAllocator* object, int& size)
 {
     int bytes = size * 0x70;
-    void* memory = object->unknown018(bytes);
+    void* memory = object->bufAlloc(bytes);
     size = bytes / 0x70;
     return static_cast<ChainMapping*>(memory);
 }
@@ -699,23 +699,23 @@ struct hkaSkeletonMapperData {
 
 struct hkMemoryAllocator {
     virtual void* unknown000(unsigned int);
-    virtual void* unknown008(int);
-    virtual void unknown010(void*, int);
-    virtual void* unknown018(int&);
-    virtual void unknown020(void*, int);
-    virtual void* unknown028(void*, int, int&);
-    virtual void unknown030(void**, int, int);
-    virtual void unknown038(void**, int, int);
-    virtual void unknown040(void*);
-    virtual int unknown048(const void*, int);
-    virtual void unknown050();
-    virtual void* unknown058();
+    virtual void* blockAlloc(int);
+    virtual void blockFree(void*, int);
+    virtual void* bufAlloc(int&);
+    virtual void bufFree(void*, int);
+    virtual void* bufRealloc(void*, int, int&);
+    virtual void blockAllocBatch(void**, int, int);
+    virtual void blockFreeBatch(void**, int, int);
+    virtual void getMemoryStatistics(void*);
+    virtual int getAllocatedSize(const void*, int);
+    virtual void resetPeakMemoryStatistics();
+    virtual void* getExtendedInterface();
 };
 
 hkaSkeletonMapperData::SimpleMapping* hkMemoryAllocator_bufAlloc_hkaSkeletonMapperData_SimpleMapping(hkMemoryAllocator* object, int& reqNumInOut)
 {
     int n = reqNumInOut * 64;
-    void* memory = object->unknown018(n);
+    void* memory = object->bufAlloc(n);
     reqNumInOut = n / 64;
     return (hkaSkeletonMapperData::SimpleMapping*)memory;
 }

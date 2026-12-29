@@ -128,12 +128,12 @@ class MagicTarget
 {
 public:
     virtual ~MagicTarget();
-    virtual void Vf08();
-    virtual void Vf10();
-    virtual void Vf18();
-    virtual void Vf20();
-    virtual void Vf28();
-    virtual void Vf30();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual ActiveEffectList* GetActiveEffects();
 };
 
@@ -454,16 +454,16 @@ class MagicTarget
 {
 public:
     virtual ~MagicTarget();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
+    virtual void GetActiveEffectList();
+    virtual void CheckResistance();
+    virtual void EffectAdded();
+    virtual void EffectRemoved();
     virtual void EffectActiveStatusChanged(ActiveEffect* apEffect);
 };
 
@@ -471,11 +471,11 @@ class ActiveEffect
 {
 public:
     virtual ~ActiveEffect();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
+    virtual void AdjustForPerks();
+    virtual void OnAdd();
+    virtual void OnRemove();
+    virtual void GetVisualsTarget();
+    virtual void Update();
     virtual void EvaluateConditions(float afTimeDelta, bool abForceUpdate);
 
     enum

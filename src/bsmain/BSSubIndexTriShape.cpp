@@ -754,7 +754,7 @@ public:
     virtual ~NiExtraData();
 
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName_pData;
 };
 
 // Extra data that keeps a mesh's segment data alive.  src: RTTI

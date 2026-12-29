@@ -48,9 +48,9 @@ struct hkReferencedObject
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8;
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    unsigned int m_memSizeAndRefCount;
 };
 
 extern "C" void* hknpPhysicsSystemData_staticClass(void);
@@ -59,9 +59,9 @@ extern "C" unsigned int bhkStream_LoadBinary(NiStream& arStream, void*& psystemD
 static inline void HkRemoveReference(void* p)
 {
     hkReferencedObject* o = (hkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
+    if (((o->m_memSizeAndRefCount >> 16) & 0xffff) != 0)
     {
-        long* word = (long*)&o->m8;
+        long* word = (long*)&o->m_memSizeAndRefCount;
         long oldVal, newVal;
         do
         {
@@ -70,7 +70,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }
@@ -208,46 +208,46 @@ class bhkWorld;
 class bhkPhysicsSystem : public NiRefObject
 {
 public:
-    virtual void VFunc01();
+    virtual void GetRTTI();
     virtual void VFunc02();
     virtual void VFunc03();
-    virtual void VFunc04();
-    virtual void VFunc05();
-    virtual void VFunc06();
-    virtual void VFunc07();
-    virtual void VFunc08();
-    virtual void VFunc09();
-    virtual void VFunc10();
-    virtual void VFunc11();
-    virtual void VFunc12();
-    virtual void VFunc13();
-    virtual void VFunc14();
-    virtual void VFunc15();
-    virtual void VFunc16();
-    virtual void VFunc17();
-    virtual void VFunc18();
-    virtual void VFunc19();
-    virtual void VFunc20();
-    virtual void VFunc21();
-    virtual void VFunc22();
-    virtual void VFunc23();
-    virtual void VFunc24();
-    virtual void VFunc25();
-    virtual void VFunc26();
-    virtual void VFunc27();
-    virtual void VFunc28();
-    virtual void VFunc29();
-    virtual void VFunc30();
-    virtual void VFunc31();
-    virtual void VFunc32();
-    virtual void VFunc33();
-    virtual void VFunc34();
-    virtual void VFunc35();
-    virtual void VFunc36();
-    virtual void VFunc37();
-    virtual void VFunc38();
-    virtual void VFunc39();
-    virtual void VFunc40();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void CreateUniqueSystem();
+    virtual void RemoveSubSystemFromWorld();
     virtual hknpPhysicsSystem* CreateSystemInstance(bhkWorld& arWorld, const hkTransformf& arInitialTransf);
 
     bool CreateInstance(bhkWorld& arWorld, const hkTransformf& arInitialTransf);
@@ -1774,7 +1774,7 @@ class hkReferencedObject
 public:
     virtual void unk00();
     virtual void unk01();
-    virtual void unk02();
+    virtual void getClassType();
     virtual void DeleteThisReferencedObject(); // slot 3
 
     // Drops a reference: the count is the low 16 bits, decremented atomically; objects with no memory size are not counted.

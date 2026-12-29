@@ -68,7 +68,7 @@ public:
     Flags flags;
     unsigned short field1a;
     unsigned field1c;
-    void* field20;
+    void* m_pkLookAt;
     String name;
     Transform transform;
     Ptr refs[3];
@@ -82,7 +82,7 @@ void NiLookAtInterpolator::CopyMembers(NiLookAtInterpolator* dest, NiCloningProc
     dest->flags.w = flags.w;
     dest->flags.SetBit((flags.w & 1) != 0, 1);
     dest->flags.f.mid = flags.f.mid;
-    dest->field20 = field20;
+    dest->m_pkLookAt = m_pkLookAt;
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_QEmptyString_empty.BSFixedString_ctor_char(str_empty);
@@ -561,13 +561,13 @@ public:
     virtual void unknown158();
     virtual void unknown160();
     virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1A0();   // collapses the interpolator
+    virtual void IsBoolValueSupported();
+    virtual void IsFloatValueSupported();
+    virtual void IsQuaternionValueSupported();
+    virtual void IsPoint3ValueSupported();
+    virtual void IsColorAValueSupported();
+    virtual void IsTransformValueSupported();
+    virtual void Collapse();   // collapses the interpolator
 };
 
 // src: RTTI (NiLookAtInterpolator); the three child interpolators named in our own words.
@@ -585,7 +585,7 @@ void NiLookAtInterpolator::Collapse()
     for (int i = 0; i < 3; ++i)
     {
         if (interpolators[i])
-            interpolators[i]->unknown1A0();
+            interpolators[i]->Collapse();
     }
 }
 }   // namespace ns_NiLookAtInterpolator_Collapse
@@ -775,14 +775,14 @@ public:
     virtual void unknown158();
     virtual void unknown160();
     virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1A0();
-    virtual void unknown1A8(float start, float end);
+    virtual void IsBoolValueSupported();
+    virtual void IsFloatValueSupported();
+    virtual void IsQuaternionValueSupported();
+    virtual void IsPoint3ValueSupported();
+    virtual void IsColorAValueSupported();
+    virtual void IsTransformValueSupported();
+    virtual void Collapse();
+    virtual void GuaranteeTimeRange(float start, float end);
 };
 
 // src: RTTI (NiLookAtInterpolator); its three child interpolators (nif.xml (NifTools): Interpolator: Translation,
@@ -801,7 +801,7 @@ void NiLookAtInterpolator::GuaranteeTimeRange(float start, float end)
     for (int32_t i = 0; i < 3; ++i)
     {
         if (interpolators[i])
-            interpolators[i]->unknown1A8(start, end);
+            interpolators[i]->GuaranteeTimeRange(start, end);
     }
 }
 }   // namespace ns_NiLookAtInterpolator_GuaranteeTimeRange

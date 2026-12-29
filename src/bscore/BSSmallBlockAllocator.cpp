@@ -518,14 +518,14 @@ public:
     void* unk08;
     void* unk10;
     SmallBlockPool pools[64];   // 18
-    void* unk1218;
-    void* unk1220;
-    void* unk1228;
+    void* Lock_CriticalSection_OwningThread;
+    void* Lock_CriticalSection_LockSemaphore;
+    void* Lock_CriticalSection_SpinCount;
     uint32_t reservedSize;      // 1230
     uint32_t unk1234;
     uint32_t committedEnd;      // 1238
     uint32_t unk123C;
-    void* unk1240;
+    void* pBlockPageCommitMin;
     uint32_t committedStart;    // 1248
 };
 
@@ -1474,13 +1474,13 @@ struct BSSmallBlockAllocator {
     uint8_t unk08[0x1200];
     uint8_t critSection[0x20];
     uint8_t unk1228[0x10];
-    void* unk1238;
+    void* pAllocBase;
 };
 
 extern "C" void BSSmallBlockAllocator_dtor(BSSmallBlockAllocator* self)
 {
     self->vtable = &BSSmallBlockAllocator_vftable;
-    void* block = self->unk1238;
+    void* block = self->pAllocBase;
     if (block != nullptr) {
         reinterpret_cast<void(__stdcall*)(void*, uint32_t, uint32_t)>(imp_VirtualFree)(block, 0, 0x8000);
     }

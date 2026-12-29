@@ -1370,19 +1370,19 @@ class BGSScene : public TESForm
 public:
     uint64_t unk20;             // 20
     uint64_t unk28;             // 28
-    uint64_t unk30;             // 30
+    uint64_t PhasesA_pBuffer;             // 30
     uint64_t unk38;             // 38
     uint64_t unk40;             // 40
-    uint64_t unk48;             // 48
+    uint64_t ActorsA_pBuffer;             // 48
     uint64_t unk50;             // 50
     uint64_t unk58;             // 58
-    uint64_t unk60;             // 60
+    uint64_t ActorFlagsA_pBuffer;             // 60
     uint64_t unk68;             // 68
     uint64_t unk70;             // 70
-    uint64_t unk78;             // 78
+    uint64_t ActorProgressionFlagsA_pBuffer;             // 78
     uint64_t unk80;             // 80
     uint64_t unk88;             // 88
-    uint64_t unk90;             // 90
+    uint64_t ActionsA_pBuffer;             // 90
     uint64_t unk98;             // 98
     uint64_t unka0;             // a0
     TESQuest* pParentQuest;     // a8
@@ -1569,19 +1569,19 @@ class BGSScene : public TESForm
 public:
     uint64_t unk20;             // 20
     uint64_t unk28;             // 28
-    uint64_t unk30;             // 30
+    uint64_t PhasesA_pBuffer;             // 30
     uint64_t unk38;             // 38
     uint64_t unk40;             // 40
-    uint64_t unk48;             // 48
+    uint64_t ActorsA_pBuffer;             // 48
     uint64_t unk50;             // 50
     uint64_t unk58;             // 58
-    uint64_t unk60;             // 60
+    uint64_t ActorFlagsA_pBuffer;             // 60
     uint64_t unk68;             // 68
     uint64_t unk70;             // 70
-    uint64_t unk78;             // 78
+    uint64_t ActorProgressionFlagsA_pBuffer;             // 78
     uint64_t unk80;             // 80
     uint64_t unk88;             // 88
-    uint64_t unk90;             // 90
+    uint64_t ActionsA_pBuffer;             // 90
     uint64_t unk98;             // 98
     uint64_t unka0;             // a0
     TESQuest* pParentQuest;     // a8
@@ -1736,7 +1736,7 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
-    uint64_t unk30[(0x100 - 0x30) / 8];
+    uint64_t PhasesA_pBuffer[(0x100 - 0x30) / 8];
     ExtraDataList* pExtraList;  // 100
 };
 
@@ -1820,19 +1820,19 @@ class BGSScene : public TESForm
 public:
     uint64_t unk20;             // 20
     uint64_t unk28;             // 28
-    uint64_t unk30;             // 30
+    uint64_t PhasesA_pBuffer;             // 30
     uint64_t unk38;             // 38
     uint64_t unk40;             // 40
-    uint64_t unk48;             // 48
+    uint64_t ActorsA_pBuffer;             // 48
     uint64_t unk50;             // 50
     uint64_t unk58;             // 58
-    uint64_t unk60;             // 60
+    uint64_t ActorFlagsA_pBuffer;             // 60
     uint64_t unk68;             // 68
     uint64_t unk70;             // 70
-    uint64_t unk78;             // 78
+    uint64_t ActorProgressionFlagsA_pBuffer;             // 78
     uint64_t unk80;             // 80
     uint64_t unk88;             // 88
-    uint64_t unk90;             // 90
+    uint64_t ActionsA_pBuffer;             // 90
     uint64_t unk98;             // 98
     uint64_t unka0;             // a0
     TESQuest* pParentQuest;     // a8

@@ -233,8 +233,8 @@ struct TESFile
 {
     uint64_t unk000[86];
     uint16_t version;            // +0x2b0
-    uint16_t unk2b2;
-    uint32_t unk2b4;
+    uint16_t m_currentform_sVCVersion;
+    uint32_t m_currentchunkID;
     uint32_t chunkSize;          // +0x2b8
 };
 
@@ -346,7 +346,7 @@ public:
     uint64_t openSound;          // +0x150
     uint64_t lockSound;          // +0x158
     uint64_t takeAllSound;       // +0x160
-    uint64_t unk168;             // +0x168
+    uint64_t pContainsOnlyList;             // +0x168
 };
 
 uint8_t TESFile_GetTESForm(TESFile* file);
@@ -463,7 +463,7 @@ bool TESObjectCONT::Load(TESFile* file)
             TESFullName_LoadFullNameChunk(static_cast<ContFullName*>(this), file);
             break;
         case 'MANO':
-            TESFile_GetChunkFormID_BGSListForm(file, &unk168);
+            TESFile_GetChunkFormID_BGSListForm(file, &pContainsOnlyList);
             break;
         case 'MANQ':
             {
@@ -873,7 +873,7 @@ class TESBoundObject : public TESForm
 {
 public:
     uint64_t unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60;
+    uint64_t SoundTagComponent;
 };
 
 class TESContainer : public BaseFormComponent
@@ -885,7 +885,7 @@ public:
 class TESFullName : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t strFullName_StringData_pData;
 };
 
 class BGSModelMaterialSwap : public BaseFormComponent
@@ -903,7 +903,7 @@ public:
 class BGSDestructibleObjectForm : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t pData;
 };
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
@@ -915,19 +915,19 @@ public:
 class BGSForcedLocRefType : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t pForcedType;
 };
 
 class BGSPropertySheet : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t pProperties;
 };
 
 class BGSNativeTerminalForm : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t pTerminal;
 };
 
 // The first part of the class: up to the components this function returns.

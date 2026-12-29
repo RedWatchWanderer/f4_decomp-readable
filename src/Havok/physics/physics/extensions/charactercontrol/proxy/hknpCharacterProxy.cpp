@@ -1509,7 +1509,7 @@ class hknpCharacterProxy {
 public:
     uint8_t unk00[0x30];
     hknpBodyId bodyId;          // 0x30
-    uint32_t unk34;
+    uint32_t m_collisionFilterInfo;
     hknpWorld* world;           // 0x38
     hkTransformf transform;     // 0x40
     uint8_t unk80[304 - 0x80];

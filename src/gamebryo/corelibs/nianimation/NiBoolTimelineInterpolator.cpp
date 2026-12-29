@@ -64,10 +64,10 @@ struct NiBoolTimelineInterpolator {
     uint64_t f08;
     uint64_t f10;
     uint64_t f18;
-    uint64_t f20;
+    uint64_t m_spBoolData_m_pObject;
     uint64_t f28;
-    uint32_t m30;
-    uint8_t m34;
+    uint32_t m_uiPreviousIdx;
+    uint8_t m_bPreviousValue;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -95,8 +95,8 @@ NiBoolTimelineInterpolator* NiBoolTimelineInterpolator_CreateObject()
     {
         NiBoolInterpolator_ctor_NiBoolData(obj, 0);
         ((void**)obj)[0] = (void*)NiBoolTimelineInterpolator_vftable;
-        obj->m30 = 0;
-        obj->m34 = 0;
+        obj->m_uiPreviousIdx = 0;
+        obj->m_bPreviousValue = 0;
         return obj;
     }
     return obj;

@@ -278,7 +278,7 @@ class SkyObject
 {
 public:
     const void* const* vtable;
-    RefCountedHandle* unk08;
+    RefCountedHandle* spRoot_m_pObject;
 
     void* SkyObject_scalar_deleting_dtor(uint32_t flags);
 };
@@ -287,15 +287,15 @@ void* SkyObject::SkyObject_scalar_deleting_dtor(uint32_t flags)
 {
     vtable = SkyObject_vftable;
 
-    RefCountedHandle* old = unk08;
+    RefCountedHandle* old = spRoot_m_pObject;
     if (old) {
-        unk08 = 0;
+        spRoot_m_pObject = 0;
         long count0 = _InterlockedDecrement(&old->refCount);
         if (count0 == 0)
             old->unk08();
     }
 
-    RefCountedHandle* current = unk08;
+    RefCountedHandle* current = spRoot_m_pObject;
     if (current) {
         if (_InterlockedDecrement(&current->refCount) == 0)
             current->unk08();

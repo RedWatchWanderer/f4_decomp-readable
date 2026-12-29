@@ -424,7 +424,7 @@ extern "C" void* BGSZoneTargetListener_vftable;
 
 struct BGSZoneTargetListener {
     void* vtable;
-    void* unk08;
+    void* pZones;
 };
 
 struct Node {
@@ -436,7 +436,7 @@ struct Node {
 extern "C" void BGSZoneTargetListener_dtor(BGSZoneTargetListener* self)
 {
     self->vtable = &BGSZoneTargetListener_vftable;
-    Node* node = static_cast<Node*>(self->unk08);
+    Node* node = static_cast<Node*>(self->pZones);
     if (node != nullptr) {
         do {
             void** vtbl = *reinterpret_cast<void***>(node);
@@ -445,7 +445,7 @@ extern "C" void BGSZoneTargetListener_dtor(BGSZoneTargetListener* self)
             node = next;
         } while (node != nullptr);
     }
-    self->unk08 = nullptr;
+    self->pZones = nullptr;
 }
 }   // namespace ns_BGSZoneTargetListener_dtor
 
@@ -1231,7 +1231,7 @@ class BGSZoneTargetListener
 {
 public:
 	virtual void v0();
-	virtual void v1();
+	virtual void CreateZoneEntry();
 	virtual TargetEntry* CreateTargetEntry(REFRHandle ahZone, hknpBodyId aBodyId);
 	void* pZones;
 };
@@ -1356,7 +1356,7 @@ struct TargetEntry
 {
     uint64_t unk00, unk08;
     TargetEntry* next;
-    uint32_t unk18;
+    uint32_t BodyId_m_value;
     uint32_t handle;
 };
 

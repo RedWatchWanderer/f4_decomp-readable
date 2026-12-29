@@ -1000,7 +1000,7 @@ public:
     NiBound m_kWorldBound;
     void* m_spCollisionObject;
     uint64_t m_uFlags;
-    void* unk110;
+    void* uiUserData;
     void* unk118;
 };
 
@@ -1053,7 +1053,7 @@ public:
     void* unk0F8;
     void* unk100;
     void* unk108;
-    void* unk110;
+    void* uiUserData;
     void* unk118;
     void* unk120;
     void* unk128;
@@ -2234,15 +2234,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
     uint64_t unk28;
     uint64_t ulFlags;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t kRenderPassList_pPassList;
+    uint64_t kDebugRenderPassList_pPassList;
+    uint64_t pFadeNode;
+    uint64_t pEffectData;
     BSShaderMaterial* pMaterial;
 };
 
@@ -2251,50 +2251,50 @@ class BSGeometry {
 public:
     virtual ~BSGeometry();
     virtual void DeleteThis();
-    virtual void Unk10();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual void Unk40();
-    virtual void Unk48();
-    virtual void Unk50();
-    virtual void Unk58();
-    virtual void Unk60();
-    virtual void Unk68();
-    virtual void Unk70();
-    virtual void Unk78();
-    virtual void Unk80();
-    virtual void Unk88();
-    virtual void Unk90();
-    virtual void Unk98();
-    virtual void UnkA0();
-    virtual void UnkA8();
-    virtual void UnkB0();
-    virtual void UnkB8();
-    virtual void UnkC0();
-    virtual void UnkC8();
-    virtual void UnkD0();
-    virtual void UnkD8();
-    virtual void UnkE0();
-    virtual void UnkE8();
-    virtual void UnkF0();
-    virtual void UnkF8();
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
-    virtual void Unk128();
-    virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
-    virtual void Unk168(bool abValue);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled(bool abValue);
 
     void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
     void DecRefCount()
@@ -2306,10 +2306,10 @@ public:
     }
 
     uint32_t m_uiRefCount;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -2336,9 +2336,9 @@ public:
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t m_uFlags_Flags;
+    uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
     uint64_t unk128;
@@ -2454,7 +2454,7 @@ void Renderer::SetupDisplay(BSGeometry* apDisplay)
         pShader->SetFlag(60, false);
         pShader->SetFlag(55, true);
     }
-    apDisplay->Unk168(false);
+    apDisplay->SetAppCulled(false);
     pShader->ClearRenderPasses();
 }
 

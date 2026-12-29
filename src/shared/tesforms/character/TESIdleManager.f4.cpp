@@ -233,8 +233,8 @@ public:
     TESForm** pFormData;		// 0x8
     uint32_t uiAllocSize;		// 0x10
     uint32_t uiSize;			// 0x14
-    uint32_t unknown018;		// 0x18
-    uint32_t unknown01c;		// 0x1c
+    uint32_t m_uiESize;		// 0x18
+    uint32_t m_uiGrowBy;		// 0x1c
 };
 
 class IDLE_ANIM_ROOT

@@ -19,4 +19,13 @@ public:
 	void* m_object;   // 48
 	void* m_buffer;   // 50
 	void* m_unk58;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int GetChildCount() const;
+    bool GetAllChildrenFinished() const;
+    bool QQueueing() const;
+    void QueueMe();
+    void CheckFinished();
+    void AddChild(QueuedFile *);
 };

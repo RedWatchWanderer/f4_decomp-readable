@@ -30,7 +30,7 @@ public:
     hkbCharacterControllerModifier();
 
     uint8_t base00[0x50];   // hkbNode (constructor 0x1418bb520)
-    uint8_t unk50;   // 50
+    uint8_t m_enable_m_bool;   // 50
     uint8_t pad51[0x7];
     struct { uint32_t unk00; uint32_t unk04; uint32_t unk08; uint32_t unk0C; uint8_t pad10[0x8]; } m_controlData;   // 58 hkbCharacterControllerModifierControlData
     struct { __m128 unk00; } m_initialVelocity;   // 70 hkVector4f
@@ -47,7 +47,7 @@ public:
 hkbCharacterControllerModifier::hkbCharacterControllerModifier()
 {
     hkbNode_ctor_hkbNodeType(this, (hkbNodeType)0x42);
-    unk50 = (uint8_t)0x1;
+    m_enable_m_bool = (uint8_t)0x1;
     ((void**)this)[0] = (void*)hkbCharacterControllerModifier_vftable;
     m_controlData.unk00 = (uint32_t)0x3f800000;
     (&m_controlData.unk04)[0] = (uint32_t)0x3f800000;
@@ -92,15 +92,15 @@ struct hkbCharacterControllerModifierControlData
 {
     hkbCharacterControllerModifierControlData() throw()
     {
-        m_a = 1.0f;
-        m_b = 1.0f;
-        m_c = 0.0f;
-        m_d = 0.0f;
+        m_verticalGain = 1.0f;
+        m_horizontalCatchUpGain = 1.0f;
+        m_maxVerticalSeparation = 0.0f;
+        m_maxHorizontalSeparation = 0.0f;
     }
-    float m_a;
-    float m_b;
-    float m_c;
-    float m_d;
+    float m_verticalGain;
+    float m_horizontalCatchUpGain;
+    float m_maxVerticalSeparation;
+    float m_maxHorizontalSeparation;
     char pad[8];
 };
 
@@ -221,9 +221,9 @@ struct hkMonitorStream
         unsigned int ticks;
         unsigned int pad0c;
     };
-    void* unk00;
+    void* m_start_m_storage;
     char* current; // +0x08
-    void* unk10;
+    void* m_capacity_m_storage;
     char* end;     // +0x18
 
     void Marker(const char* name)

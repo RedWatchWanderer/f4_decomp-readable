@@ -5,6 +5,7 @@
 
 // @f4 0x140dbb280
 namespace ns_Actor_UpdateSceneGraph {
+class Actor;
 // The thread's current memory context id.
 extern __declspec(thread) uint32_t etMemContextS;
 

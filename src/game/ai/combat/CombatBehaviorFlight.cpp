@@ -950,7 +950,7 @@ public:
     uint16_t inGameFormFlags;
     uint8_t formType;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t Map_pTable;
     uint64_t unk030;
     uint64_t unk038;
     CombatGroup* pCombatGroup;                       // +0x040
@@ -9289,7 +9289,7 @@ public:
 class CombatBehaviorTreeNode {
 public:
     virtual ~CombatBehaviorTreeNode();
-    virtual void Slot1();
+    virtual void GetName();
 };
 
 template <class Node>
@@ -11888,7 +11888,7 @@ class TESObjectREFR
 {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     BSHandleRefObject handleRefObject;  // 20
@@ -11915,18 +11915,18 @@ class CombatPath
 {
 public:
     virtual ~CombatPath();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Update();
+    virtual void Queue();
+    virtual void Start();
     virtual void Unk08();
     virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void Unk13();
     virtual void SetState(uint32_t state);
 
@@ -11941,7 +11941,7 @@ public:
     virtual ~DiveBombPathController();
 
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t spNextController_m_pObject;
     uint32_t targetHandle;  // 18
 
     virtual void Update(CombatPath* path);

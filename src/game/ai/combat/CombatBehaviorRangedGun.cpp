@@ -7696,8 +7696,8 @@ class CombatBehaviorTreeCreateContextNodeBase
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void GetName();
+    virtual void Enter();
     char pad08[0x28 - 0x8];
 };
 
@@ -7879,8 +7879,8 @@ extern __declspec(thread) CombatBehaviorThreadContext* CombatBehaviorController_
 // Stack of the running tree; each frame is 16 bytes.
 struct CombatBehaviorStack
 {
-    uint64_t unk00;
-    uint32_t unk08;
+    uint64_t pBuffer;
+    uint32_t uiBufferSize;
     int32_t top;
 };
 

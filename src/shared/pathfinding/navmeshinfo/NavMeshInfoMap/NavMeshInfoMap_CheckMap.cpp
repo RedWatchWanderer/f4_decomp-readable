@@ -77,11 +77,11 @@ class BSPathingDoor : public BSIntrusiveRefCounted
 {
 public:
     virtual ~BSPathingDoor();
-    virtual void unknown008();
+    virtual void GetType();
     virtual void GetNumericID();
     virtual void Write();
-    virtual void unknown020();
-    virtual void unknown028();
+    virtual void Read();
+    virtual void FixupNumericID();
     virtual void IsOpen();
     virtual void IsClosed();
     virtual void IsOpening();
@@ -113,7 +113,7 @@ public:
 class PathingCellInfo
 {
 public:
-    uint32_t unknown000;
+    uint32_t WorldSpaceID;
     uint32_t cellCoords;
 };
 
@@ -130,7 +130,7 @@ class DoorTeleportData
 public:
     uint32_t unknown000;
     uint32_t unknown004;
-    uint32_t unknown008;
+    uint32_t hLinkedDoor_iBits;
 };
 
 extern DoorTeleportData* TESObjectREFR_GetTeleport(const TESObjectREFR*);
@@ -147,7 +147,7 @@ struct BSNavmeshTriangleEdgePortal
 
 struct BSNavmeshEdgeExtraInfo
 {
-    uint32_t unknown000;
+    uint32_t eType;
     BSNavmeshTriangleEdgePortal portal;
 };
 
@@ -174,10 +174,10 @@ public:
     virtual ~BSNavmesh();
     virtual unsigned int QNavmeshID() const;
     uint32_t unk0c;
-    uint64_t unk10;
+    uint64_t Vertices_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t Triangles_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
     BSTArray<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator> ExtraEdgeInfo;
@@ -390,8 +390,8 @@ public:
     virtual unsigned int GetNavMeshInfoFixID(unsigned int id);
     virtual BSNavmeshInfo* GetNavmeshInfo(unsigned int id);
     virtual void GetAllNavMeshInfo(void* infos);
-    virtual void unknown020();
-    virtual void unknown028();
+    virtual void BuildListOfConnectedInfos();
+    virtual void ForEach();
     uint64_t unk08;
 };
 
@@ -404,7 +404,7 @@ public:
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t InfoToIndexMap_pTerminator;
     uint64_t unk38;
     uint64_t InfoToIndexMap_pTable;
 };
@@ -619,7 +619,7 @@ void NavMeshInfoMap::CheckMap()
                     else
                     {
                         DoorTeleportData* pTeleport = TESObjectREFR_GetTeleport(spdoor);
-                        if (!pTeleport || pTeleport->unknown008 == 0)
+                        if (!pTeleport || pTeleport->hLinkedDoor_iBits == 0)
                         {
                             bFixNavMesh = true;
                         }

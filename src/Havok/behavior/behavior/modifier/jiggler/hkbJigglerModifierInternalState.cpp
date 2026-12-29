@@ -105,8 +105,8 @@ extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
 class hkMemoryAllocator {
 public:
     virtual ~hkMemoryAllocator();
-    virtual void v1();
-    virtual void v2();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* bufAlloc(int& reqNumBytesInOut);
     virtual void bufFree(void* p, int numBytes);
 };
@@ -177,8 +177,8 @@ extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
 class hkMemoryAllocator {
 public:
     virtual ~hkMemoryAllocator();
-    virtual void v1();
-    virtual void v2();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* bufAlloc(int& reqNumBytesInOut);
     virtual void bufFree(void* p, int numBytes);
 };
@@ -226,8 +226,8 @@ class hkbJigglerModifierInternalState : public hkReferencedObject {
 public:
     hkArray<hkVector4f> m_f10;
     hkArray<hkVector4f> m_f20;
-    int m_f30;
-    unsigned char m_f34;
+    int m_timeStep;
+    unsigned char m_initNextModify_m_bool;
 };
 
 class hkbJigglerModifier {
@@ -238,16 +238,16 @@ public:
     unsigned char m_f08[0x68];
     hkArray<hkVector4f> m_f70;
     hkArray<hkVector4f> m_f80;
-    int m_f90;
-    unsigned char m_f94;
+    int m_timeStep;
+    unsigned char m_initNextModify_m_bool;
 };
 
 void hkbJigglerModifier::setInternalState(const hkReferencedObject& state) {
     const hkbJigglerModifierInternalState& s = (const hkbJigglerModifierInternalState&)state;
     m_f70.copy(s.m_f10);
     m_f80.copy(s.m_f20);
-    m_f90 = s.m_f30;
-    m_f94 = s.m_f34;
+    m_timeStep = s.m_timeStep;
+    m_initNextModify_m_bool = s.m_initNextModify_m_bool;
 }
 }   // namespace ns_hkbJigglerModifier_setInternalState
 

@@ -314,7 +314,7 @@ public:
     BSTArray<BSIMusicTrack*> unknown018[3];   // 018
     int32_t unknown060[3];                    // 060
     unsigned char unknown06C[0x14];
-    uint64_t unknown080;                      // 080
+    uint64_t uiPauseTime;                      // 080
 };
 
 void BGSMusicPaletteTrack::DoPause()
@@ -324,7 +324,7 @@ void BGSMusicPaletteTrack::DoPause()
         if (unknown060[i] >= 0)
             unknown018[i][unknown060[i]]->DoPause();
     }
-    unknown080 = GetTickCount64();
+    uiPauseTime = GetTickCount64();
     trackStatus = 2;
 }
 }   // namespace ns_BGSMusicPaletteTrack_DoPause
@@ -384,7 +384,7 @@ public:
     BSTArray<BSIMusicTrack*> unknown018[3];   // 018
     int32_t unknown060[3];                    // 060
     unsigned char unknown06C[0x14];
-    uint64_t unknown080;                      // 080
+    uint64_t uiPauseTime;                      // 080
 };
 
 void BGSMusicPaletteTrack::DoFinish(bool immediate, float fadeTime)

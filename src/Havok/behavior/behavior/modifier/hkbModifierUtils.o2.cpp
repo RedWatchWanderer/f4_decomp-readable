@@ -17,10 +17,10 @@ class hkbContext;
 
 class hkbNode {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06();
+    virtual void v00(); virtual void v01(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void collectBindables();
+    virtual void copyVariablesToMembers(); virtual void copyVariableToEnable();
     virtual void unrefNodeA(const hkbContext& context);      // 0x38
-    virtual void v08(); virtual void v09();
+    virtual void update(); virtual void handleEvent();
     virtual void unrefNodeB(const hkbContext& context);      // 0x50
     char pad08[0x40];
     hkbNodeInfo* m_nodeInfo;     // 0x48

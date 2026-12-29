@@ -291,15 +291,15 @@ extern const void* HUDCRC32_HDT_SET_FORCE_SHOW_METER;
 
 struct HUDCriticalMeter {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
+    virtual void AppendShaderFXInfos();
+    virtual void ProcessHUDMessage();
+    virtual void Reinitialize();
+    virtual void UpdateDisplayObject();
+    virtual void UpdateHUDMode();
+    virtual void SetColor();
+    virtual void CanBeVisible();
+    virtual void IsValidHUDMode();
+    virtual void SetPercent();
     virtual void SetState(unsigned char state);
 
     char unknown[0x320];

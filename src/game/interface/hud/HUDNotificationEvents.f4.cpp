@@ -126,7 +126,7 @@ public:
 class TESQuest : public BGSStoryManagerTreeForm, public TESFullName
 {
 public:
-    uint64_t unk38;
+    uint64_t InstanceDataA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint32_t uiCurrentInstanceID;  // src: reasoned name

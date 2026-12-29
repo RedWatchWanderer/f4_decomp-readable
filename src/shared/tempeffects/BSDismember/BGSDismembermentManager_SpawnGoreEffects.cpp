@@ -55,15 +55,15 @@ namespace BGSBodyPartDefs
 class NiAVObject : public NiRefObject
 {
 public:
-    virtual void unknown010();
+    virtual void GetRTTI();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
     virtual void IsGeometry();
     virtual void IsTriStrips();
-    virtual void unknown050();
+    virtual void IsTriShape();
     virtual void IsDynamicTriShape();
     virtual void IsSegmentedTriShape();
     virtual void IsSubIndexTriShape();
@@ -87,7 +87,7 @@ public:
     virtual void IsEqual();
     virtual void ProcessClone();
     virtual void PostLinkObject();
-    virtual void unknown110();
+    virtual void StreamCanSkip();
     virtual void GetStreamableRTTI();
     virtual void GetBlockAllocationSize();
     virtual void GetGroup();
@@ -147,9 +147,9 @@ class TESModel
 public:
     virtual ~TESModel();
     virtual void GetFormComponentType();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unknown028();
     virtual void unknown030();
     virtual const char* GetModel();
@@ -162,7 +162,7 @@ public:
 class BGSImpactData : public TESForm, public TESModel
 {
 public:
-    uint8_t unknown050[0x18];
+    uint8_t IsTriShape[0x18];
     BSShaderTextureSet* pDecalTextureSet;  // 68
 };
 
@@ -343,7 +343,7 @@ public:
     void ExplodeLimb(BGSBodyPartDefs::LIMB_ENUM aeLimb, NiAVObject* apNode, const NiTransform& arTransform);
     void SpawnExplosionSpecialDebris3D(BGSBodyPartDefs::LIMB_ENUM aeLimb, NiAVObject* apNode, NiPointer<NiNode>& arspLimb);
 
-    uint8_t unknown110[0x1f0];
+    uint8_t StreamCanSkip[0x1f0];
     AIProcess* pCurrentProcess;  // 300
     uint8_t unknown308[0x70];
     int eCriticalStage;  // 378

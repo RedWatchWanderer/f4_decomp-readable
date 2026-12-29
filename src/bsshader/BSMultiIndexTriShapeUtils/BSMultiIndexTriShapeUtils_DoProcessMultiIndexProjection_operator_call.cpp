@@ -117,8 +117,8 @@ public:
     virtual void GetGroup();
     virtual void SetGroup();
     virtual void IsNiControllerManager();
-    virtual void Unk_28();
-    virtual void Unk_29();
+    virtual void Type();
+    virtual void Update();
     virtual void UnknownVirtual150(BSGeometry* apGeom);
     void SetFlag(unsigned int aeFlag, bool abSet);
 };
@@ -164,8 +164,8 @@ public:
     virtual void GetGroup();
     virtual void SetGroup();
     virtual void IsNiControllerManager();
-    virtual void Unk_28();
-    virtual void Unk_29();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
     virtual void AttachProperty();
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();

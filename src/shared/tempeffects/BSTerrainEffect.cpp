@@ -1547,9 +1547,9 @@ public:
     NiAVObjectBlock block90;
     NiAVObjectBlock blockD0;
     NiAVObjectBlock block110;
-    uint64_t field150;
+    uint64_t uiVertexDesc;
     uint64_t field158;
-    uint64_t field160;
+    uint64_t m_spModelData_m_pObject;
     uint64_t field168;
     NiTPointerList<NiPSysModifier*> m_kModifierList;
 };
@@ -1559,18 +1559,18 @@ class BSGeometry : public NiObject
 public:
     virtual void VFunc03();
     virtual void VFunc04();
-    virtual void VFunc05();
-    virtual void VFunc06();
-    virtual void VFunc07();
-    virtual void VFunc08();
-    virtual void VFunc09();
-    virtual void VFunc0A();
-    virtual void VFunc0B();
-    virtual void VFunc0C();
-    virtual void VFunc0D();
-    virtual void VFunc0E();
-    virtual void VFunc0F();
-    virtual void VFunc10();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
     virtual NiParticleSystem* IsParticleSystem();
 };
 

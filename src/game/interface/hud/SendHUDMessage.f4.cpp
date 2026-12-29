@@ -326,11 +326,11 @@ public:
     HUDData();
     virtual ~HUDData();
 
-    uint64_t f08;
+    uint64_t Menu_pData;
     uint64_t f10;
     BSFixedString Type;        // +0x18
     uint64_t f20[3];           // +0x20..+0x37
-    uint32_t f38;              // +0x38
+    uint32_t hPickRefFar_iBits;              // +0x38
     bool bFlag;                // +0x3c
     unsigned int uiValue;      // +0x40
     unsigned int uiValue2;     // +0x44

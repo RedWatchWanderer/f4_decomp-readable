@@ -351,7 +351,7 @@ class BSInputDevice
 {
 public:
     BSInputDevice() {}
-    virtual void unknown000();
+    virtual void Initialize();
     uint8_t unknown008[0x10];
     uint8_t unknown018;
     uint8_t unknown019[0x2f];

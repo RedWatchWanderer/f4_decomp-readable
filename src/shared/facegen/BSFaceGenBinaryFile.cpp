@@ -208,15 +208,15 @@ class BSResourceFaceGenBinaryFile
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
+    virtual void openForRead();
+    virtual void openForOverwrite();
+    virtual void openForUpdate();
+    virtual void openForAppend();
+    virtual void writeHeader();
     virtual bool readHeader(void* buffer, uint32_t a, uint32_t b);
-    virtual void v7();
+    virtual void write();
     virtual bool Read(void* buffer, uint32_t flag, uint32_t size);
-    virtual void v9();
+    virtual void seek();
     virtual void Fail();
 
     char fileName[0x50 - 0x8];   // 0x08
@@ -724,13 +724,13 @@ struct BSResourceFaceGenBinaryFile {
     virtual void vfn0();
     void* unk08;
     void* unk10;
-    void* unk18;
-    void* unk20;
+    void* m_fname__Mysize;
+    void* m_fname__Myres;
     void* unk28;
     void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
+    void* fileId__Mysize;
+    void* fileId__Myres;
+    void* fptr;
     ReleasedResource* resource;
 
     BSResourceFaceGenBinaryFile(int flags);

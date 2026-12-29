@@ -3875,9 +3875,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -4911,9 +4911,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown08();
-	virtual void Unknown10();
-	virtual void Unknown18();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, uint32_t numBytes);     // 0x20
 };
 
@@ -5668,7 +5668,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 class hkMemoryAllocator {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
+    virtual void blockAlloc();
     virtual void BlockFree(void* memory, int bytes);
 };
 

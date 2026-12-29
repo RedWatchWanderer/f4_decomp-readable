@@ -141,7 +141,7 @@ struct hkbGeneratorSyncInfo
 {
     bool computeActiveIntervalFromCommonPoints(void* syncPointIds, int numSyncPointIds);
     uint8_t pad0[0x84];
-    float m84; // +0x84
+    float m_localTime; // +0x84
     uint8_t pad88[0x8];
     unsigned char m90; // +0x90
     uint8_t pad91[0x3];
@@ -149,7 +149,7 @@ struct hkbGeneratorSyncInfo
     unsigned char m98; // +0x98
     uint8_t pad99[0x3];
     float m9c; // +0x9c
-    float ma0; // +0xa0
+    float m_activeInterval_m_fraction; // +0xa0
 };
 
 float hkbGeneratorSyncInfo_computeActiveIntervalFraction(hkbGeneratorSyncInfo*, float, float, float);
@@ -159,9 +159,9 @@ void hkbGeneratorSyncInfo_findPreviousSyncPoint(hkbGeneratorSyncInfo*, float, vo
 // src: PC_PDB_2019 0x1418bbbb0
 bool hkbGeneratorSyncInfo::computeActiveIntervalFromCommonPoints(void* syncPointIds, int numSyncPointIds)
 {
-    hkbGeneratorSyncInfo_findPreviousSyncPoint(this, this->m84, syncPointIds, numSyncPointIds, &this->m90);
+    hkbGeneratorSyncInfo_findPreviousSyncPoint(this, this->m_localTime, syncPointIds, numSyncPointIds, &this->m90);
     hkbGeneratorSyncInfo_findNextSyncPoint(this, this->m94, syncPointIds, numSyncPointIds, &this->m98);
-    this->ma0 = hkbGeneratorSyncInfo_computeActiveIntervalFraction(this, this->m84, this->m9c, this->m94);
+    this->m_activeInterval_m_fraction = hkbGeneratorSyncInfo_computeActiveIntervalFraction(this, this->m_localTime, this->m9c, this->m94);
     return true;
 }
 }   // namespace ns_hkbGeneratorSyncInfo_computeActiveIntervalFromCommonPoints

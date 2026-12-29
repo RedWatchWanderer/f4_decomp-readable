@@ -333,7 +333,7 @@ extern const NiRTTI NiFloatInterpolator_ms_RTTI;
 class NiObject {
 public:
     virtual ~NiObject();
-    virtual void v01();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI() const;
 };
 

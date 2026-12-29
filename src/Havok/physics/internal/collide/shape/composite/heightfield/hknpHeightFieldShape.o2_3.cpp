@@ -146,9 +146,9 @@ class hknpCompositeShape : public hknpShape
 {
 public:
 	unsigned __int64 unk30;
-	unsigned __int64 unk38;
+	unsigned __int64 m_edgeWeldingMap_m_primaryKeyToIndex_m_data;
 	unsigned __int64 unk40;
-	unsigned __int64 unk48;
+	unsigned __int64 m_edgeWeldingMap_m_valueAndSecondaryKeys_m_data;
 	unsigned __int64 unk50;
 	unsigned int m_shapeTagCodecInfo;
 };

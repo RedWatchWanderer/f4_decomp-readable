@@ -201,12 +201,12 @@ public:
 class WorkshopMenu : public MenuBase_IMenu_PassesRenderConditionText
 {
 public:
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
     virtual bool PassesRenderConditionText(int message, void** arg);
 };
 
@@ -2527,52 +2527,52 @@ namespace ns_WorkshopMenu_lambda_bce7471d_operator_call {
 struct TESForm
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unk28();
     virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual bool unk170();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual bool IsBoundObject();
     uint64_t data08;
     uint64_t data10;
     uint16_t data18;
@@ -2605,7 +2605,7 @@ uint32_t WorkshopMenu_lambda_bce7471d_operator_call(Lambda* self, TESForm* apFor
 {
     uint32_t count = 0;
     if (*self->ppRef) {
-        if (apForm->unk170())
+        if (apForm->IsBoundObject())
         {
             TESObjectREFR* ref = *self->ppRef;
             count = ref->TESObjectREFR_GetInventoryObjectCount(apForm);
@@ -4342,7 +4342,7 @@ struct BaseLoadedInventoryModel {
 };
 
 struct DisplayItemModel : BaseLoadedInventoryModel {
-    float m_f40;
+    float fItemRotation;
     unsigned int m_u44;
     unsigned short m_u48;
     unsigned short m_u4a;
@@ -4407,7 +4407,7 @@ struct BaseLoadedInventoryModel {
 };
 
 struct DisplayItemModel : BaseLoadedInventoryModel {
-    float m_f40;
+    float fItemRotation;
     unsigned int m_u44;
     unsigned short m_u48;
     unsigned short m_u4a;

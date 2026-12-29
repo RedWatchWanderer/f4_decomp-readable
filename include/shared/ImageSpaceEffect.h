@@ -5,6 +5,7 @@
 
 class ImageSpaceTexture;
 
+class ImageSpaceEffectParam;
 class ImageSpaceEffect {
 public:
     virtual ~ImageSpaceEffect();
@@ -14,4 +15,24 @@ public:
     uint8_t unk170[0x50];
     uint8_t unk1c0;
     uint8_t unk1c1[0x07];
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void AcquireRenderTargets();
+    void ReleaseRenderTargets();
+    void SetActive(bool);
+    void SetDynamicResolution(bool);
+    void ApplyEffectTextures(int);
+    void SetEffectCount(int);
+    void SetEffect(int, ImageSpaceEffect *, ImageSpaceEffectParam *, int, int, int, int);
+    void SetEffect(int, ImageSpaceEffect *, ImageSpaceEffectParam *, int, int, int);
+    void SetEffect(int, ImageSpaceEffect *, ImageSpaceEffectParam *, int, int);
+    void SetEffect(int, ImageSpaceEffect *, ImageSpaceEffectParam *, int);
+    void SetEffectInputs(int, int, int, int, int, int, int, int, int, int, int, int, int);
+    void SetEffectInputs(int, int, int, int, int, int, int, int, int, int, int);
+    void SetEffectInputs(int, int, int, int, int, int, int, int, int);
+    void SetEffectInputs(int, int, int, int, int, int, int);
+    void SetEffectInputs(int, int, int, int, int);
+    void SetEffectInputs(int, int, int);
+    void SetTexture(int, ImageSpaceTexture *, int);
 };

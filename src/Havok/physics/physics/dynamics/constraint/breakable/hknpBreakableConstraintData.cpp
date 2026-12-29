@@ -163,7 +163,7 @@ class __declspec(novtable) hkReferencedObject : public hkBaseObject
 {
 public:
     virtual void Slot1();
-    virtual void Slot2();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject();   // 0x18
 
     void removeReference()
@@ -196,7 +196,7 @@ public:
 class __declspec(novtable) hkpConstraintData : public hkReferencedObject
 {
 public:
-    virtual void Slot4();
+    virtual void getType();
     char pad10[8];                      // 0x10
 };
 

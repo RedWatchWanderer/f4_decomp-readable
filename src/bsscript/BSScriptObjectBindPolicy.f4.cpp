@@ -2419,8 +2419,8 @@ public:
     virtual ~BSStorage();
     virtual uint64_t GetSize() const;
     virtual uint64_t GetPosition() const;
-    virtual void v3();
-    virtual void v4();
+    virtual void Seek();
+    virtual void Read();
     virtual BSStorageDefs::ErrorCode Write(uint64_t auiNumBytes, const char* apBytes);
 
     template <class T>

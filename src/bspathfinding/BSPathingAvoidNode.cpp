@@ -149,9 +149,9 @@ class BSPathingAvoidNode
 public:
     AvoidNodePoint kPointA;
     AvoidNodePoint kPointB;
-    float unk18;
-    float unk1C;
-    uint32_t unk20;
+    float fRadius;
+    float fCost;
+    uint32_t eType;
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>

@@ -591,13 +591,13 @@ struct FloatArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 struct BGSMusicTrack {
     virtual ~BGSMusicTrack();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void DoUpdate();
+    virtual void DoPlay();
+    virtual void DoPause();
     virtual void DoFinish(bool abImmediate, float afFadeTime);
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void GetDurationImpl();
+    virtual void GetType();
+    virtual void TestCanPlay();
     virtual int GetStatus();
     unsigned int state;
     unsigned int reserved;

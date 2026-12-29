@@ -604,7 +604,7 @@ struct ClimateWeatherList {
 
 struct TESClimate {
     Block64 unk00;
-    uint64_t unk40;
+    uint64_t mNightSky_pAddonsA;
     uint64_t unk48;
     ClimateWeatherList weatherList;
 };
@@ -621,7 +621,7 @@ struct TESWeather {
     uint64_t unkA50;
     uint64_t unkA58;
     uint64_t unkA60;
-    uint32_t unkA68;
+    uint32_t uiCloudLayerDisabledBits;
     uint8_t unkA6C;
     uint8_t unkA6D;
     uint8_t unkA6E;
@@ -734,12 +734,12 @@ struct Sky {
     TESWeather* defaultWeather;
     TESWeather* overrideWeather;
     TESRegion* currentRegion;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
+    uint64_t pAtmosphere;
+    uint64_t pStars;
+    uint64_t pSun;
     void* clouds;
-    uint64_t unk090;
-    uint64_t unk098;
+    uint64_t pMasser;
+    uint64_t pSecunda;
     void* precipitation;
     Block512 unk0A8;
     Block64 unk2A8;
@@ -753,12 +753,12 @@ struct Sky {
     float currentGameHour;
     float lastWeatherUpdate;
     float currentWeatherPct;
-    uint32_t unk364;
-    uint32_t unk368;
+    uint32_t fLastWindDirection;
+    uint32_t fLastWindDirectionRange;
     uint32_t mode;
-    uint64_t unk370;
+    uint64_t pSkySoundList;
     uint64_t unk378;
-    uint64_t unk380;
+    uint64_t uiFlashTime;
     uint64_t unk388;
     float weatherPctSave;
     union {
@@ -1014,7 +1014,7 @@ public:
 class Main {
 public:
   virtual void Unk00();
-  virtual void Unk01();
+  virtual void ProcessEvent();
   virtual void Unk02();
   virtual void Unk03();
   virtual void Unk04();
@@ -1677,64 +1677,64 @@ class NiAVObject : public NiObject {
 
 class NiNode : public NiAVObject {
 public:
-    virtual void Unk_02();
+    virtual void GetRTTI();
     virtual void Unk_03();
     virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0a();
-    virtual void Unk_0b();
-    virtual void Unk_0c();
-    virtual void Unk_0d();
-    virtual void Unk_0e();
-    virtual void Unk_0f();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
-    virtual void Unk_16();
-    virtual void Unk_17();
-    virtual void Unk_18();
-    virtual void Unk_19();
-    virtual void Unk_1a();
-    virtual void Unk_1b();
-    virtual void Unk_1c();
-    virtual void Unk_1d();
-    virtual void Unk_1e();
-    virtual void Unk_1f();
-    virtual void Unk_20();
-    virtual void Unk_21();
-    virtual void Unk_22();
-    virtual void Unk_23();
-    virtual void Unk_24();
-    virtual void Unk_25();
-    virtual void Unk_26();
-    virtual void Unk_27();
-    virtual void Unk_28();
-    virtual void Unk_29();
-    virtual void Unk_2a();
-    virtual void Unk_2b();
-    virtual void Unk_2c();
-    virtual void Unk_2d();
-    virtual void Unk_2e();
-    virtual void Unk_2f();
-    virtual void Unk_30();
-    virtual void Unk_31();
-    virtual void Unk_32();
-    virtual void Unk_33();
-    virtual void Unk_34();
-    virtual void Unk_35();
-    virtual void Unk_36();
-    virtual void Unk_37();
-    virtual void Unk_38();
-    virtual void Unk_39();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
     virtual void AttachChild(NiAVObject* apChild, bool abFirstAvail);   // +0x1d0
-    virtual void Unk_3b();
+    virtual void InsertChildAt();
     virtual void Unk_3c();
     virtual void DetachChild(NiAVObject* apChild);                     // +0x1e8
 };
@@ -1782,10 +1782,10 @@ public:
 class TESModel {
 public:
     virtual ~TESModel();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk_05();
     virtual void Unk_06();
     virtual const char* GetModel();
@@ -2842,7 +2842,7 @@ class TESWeather
 {
 public:
     uint8_t unk00[0xFB0];  // 0x00
-    float unkFB0;          // 0xFB0
+    float fVolatilityMult;          // 0xFB0
 };
 
 extern const float fWeatherDurationMax_uValue_str;  // 23.0f
@@ -2854,7 +2854,7 @@ float Sky::GetCurrentWeatherDuration() const
     float fResult = 0.1f;
     if (pCurrentClimate && pCurrentWeather)
     {
-        float fWeatherPct = (float)pCurrentClimate->unk84 * pCurrentWeather->unkFB0;
+        float fWeatherPct = (float)pCurrentClimate->unk84 * pCurrentWeather->fVolatilityMult;
         if (fWeatherPct > 255.0f)
             fWeatherPct = 255.0f;
         else if (fWeatherPct < 0.0f)

@@ -520,16 +520,16 @@ class hkbProjectAssetManager : public hkReferencedObject
 public:
     void setAssetLoader(hkbAssetLoader* assetLoader);
 
-    uint64_t unk010;
+    uint64_t m_projectDatas_m_map_m_elem;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t m_behaviorGraphs_m_map_m_elem;
     uint64_t unk030;
     uint64_t unk038;
-    uint64_t unk040;
+    uint64_t m_characterInfos_m_map_m_elem;
     uint64_t unk048;
     uint64_t unk050;
-    uint64_t unk058;
+    uint64_t m_animationBindingSetInfos_m_map_m_elem;
     uint64_t unk060;
     hkRefPtr<hkbAssetLoader> m_behaviorAssetLoader;
 };
@@ -574,23 +574,23 @@ class hkbProjectAssetManager : public hkReferencedObject
 public:
     void setScriptAssetLoader(hkbScriptAssetLoader* scriptAssetLoader);
 
-    uint64_t unk010;
+    uint64_t m_projectDatas_m_map_m_elem;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t m_behaviorGraphs_m_map_m_elem;
     uint64_t unk030;
     uint64_t unk038;
-    uint64_t unk040;
+    uint64_t m_characterInfos_m_map_m_elem;
     uint64_t unk048;
     uint64_t unk050;
-    uint64_t unk058;
+    uint64_t m_animationBindingSetInfos_m_map_m_elem;
     uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
+    uint64_t m_behaviorAssetLoader_m_pntr;
+    uint64_t m_physicsInterface_m_pntr;
+    uint64_t m_animationAssetsToLoadCountMap_m_map_m_elem;
     uint64_t unk080;
     uint64_t unk088;
-    uint64_t unk090;
+    uint64_t m_projectDependencies_m_map_m_elem;
     uint64_t unk098;
     uint64_t unk0A0;
     hkRefPtr<hkbScriptAssetLoader> m_scriptLoader;
@@ -935,18 +935,18 @@ class hkbProjectAssetManager : public hkReferencedObject
 public:
     void setPhysicsInterface(hkbPhysicsInterface* physicsInterface);
 
-    uint64_t unk010;
+    uint64_t m_projectDatas_m_map_m_elem;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t m_behaviorGraphs_m_map_m_elem;
     uint64_t unk030;
     uint64_t unk038;
-    uint64_t unk040;
+    uint64_t m_characterInfos_m_map_m_elem;
     uint64_t unk048;
     uint64_t unk050;
-    uint64_t unk058;
+    uint64_t m_animationBindingSetInfos_m_map_m_elem;
     uint64_t unk060;
-    uint64_t unk068;
+    uint64_t m_behaviorAssetLoader_m_pntr;
     hkRefPtr<hkbPhysicsInterface> m_physicsInterface;
 };
 
@@ -990,11 +990,11 @@ struct hkbProjectAssetManager
 {
     void init(void* assetLoader, void* physicsInterface, unsigned char assetManagementMode);
     uint8_t pad0[0x68];
-    void* m68; // +0x68
+    void* m_behaviorAssetLoader_m_pntr; // +0x68
     uint8_t pad70[0x18];
-    unsigned char m88; // +0x88
+    unsigned char m_managementMode_m_storage; // +0x88
     uint8_t pad89[0x1f];
-    void* ma8; // +0xa8
+    void* m_scriptLoader_m_pntr; // +0xa8
 };
 
 struct Object2
@@ -1051,16 +1051,16 @@ static inline void HkRemoveReference(void* p)
 // src: PC_PDB_2019 0x141992a30
 void hkbProjectAssetManager::init(void* assetLoader, void* physicsInterface, unsigned char assetManagementMode)
 {
-    this->m88 = assetManagementMode;
+    this->m_managementMode_m_storage = assetManagementMode;
     if (assetLoader != 0)
     {
         HkAddReference(assetLoader);
     }
-    if (this->m68 != 0)
+    if (this->m_behaviorAssetLoader_m_pntr != 0)
     {
-        HkRemoveReference(this->m68);
+        HkRemoveReference(this->m_behaviorAssetLoader_m_pntr);
     }
-    this->m68 = assetLoader;
+    this->m_behaviorAssetLoader_m_pntr = assetLoader;
     hkbProjectAssetManager_setPhysicsInterface(this, physicsInterface);
     Object2* result2 = (Object2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result3 = result2->m58->vf1(0x30);
@@ -1074,11 +1074,11 @@ void hkbProjectAssetManager::init(void* assetLoader, void* physicsInterface, uns
     {
         value6 = 0;
     }
-    if (this->ma8 != 0 && (void*)this->ma8 != (void*)value6)
+    if (this->m_scriptLoader_m_pntr != 0 && (void*)this->m_scriptLoader_m_pntr != (void*)value6)
     {
-        HkRemoveReference(this->ma8);
+        HkRemoveReference(this->m_scriptLoader_m_pntr);
     }
-    this->ma8 = value6;
+    this->m_scriptLoader_m_pntr = value6;
 }
 }   // namespace ns_hkbProjectAssetManager_init
 

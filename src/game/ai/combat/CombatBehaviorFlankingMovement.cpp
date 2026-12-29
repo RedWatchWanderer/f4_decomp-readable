@@ -4411,14 +4411,14 @@ class CombatNavmeshSearch
 {
 public:
 	virtual ~CombatNavmeshSearch();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08();
+	virtual void GetNodeConnections();
+	virtual void IsGoalNode();
+	virtual void AddStartNode();
+	virtual void AddStartNodes();
+	virtual void AddNode();
+	virtual void AddGoalNode();
+	virtual void Search();
+	virtual void GetGoalPolicy();
 	virtual CombatPathingSearchPolicy* GetSearchPolicyByType(unsigned type);
 
 	template <class T>
@@ -8173,13 +8173,13 @@ public:
     // Slot 8 is SetupSearch: the CombatPathingRequestGeneric vtables hold their SetupSearch overrides there.
     // Slots 0-7 are placeholders.
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
     virtual bool SetupSearch(CombatNavmeshSearch* apSearch);
 };
 
@@ -8195,10 +8195,10 @@ public:
     CombatNavmeshSearch(CombatPathBuilder* apBuilder,
                         const BSTSmartPointer<CombatPathingRequest>& arspRequest);
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void GetNodeConnections();
+    virtual void IsGoalNode();
+    virtual void AddStartNode();
+    virtual void AddStartNodes();
 
     unsigned __int64 uiUnknown08, uiUnknown10, uiUnknown18, uiUnknown20, uiUnknown28, uiUnknown30;
     unsigned __int64 uiUnknown38, uiUnknown40, uiUnknown48, uiUnknown50, uiUnknown58, uiUnknown60;
@@ -8393,7 +8393,7 @@ public:
 
 struct BSPathingSolution {
     uint8_t pad0[0xad];
-    bool fieldAD;
+    bool bRequestGoalUnused;
 };
 
 class CombatNavmeshSearch;
@@ -8457,20 +8457,20 @@ public:
         CombatPathingRequest* req = search->spRequest.pPtr;
         pos1 = req->pos1;
         pos2 = req->pos2;
-        search->pBuilder->spSolution->fieldAD = true;
+        search->pBuilder->spSolution->bRequestGoalUnused = true;
     }
 };
 
 class CombatPathingSearchPolicyStandard {
 public:
     CombatNavmeshSearch* pSearch;
-    void* field8;
+    void* pRequest;
     uint32_t field10;
-    bool field14;
+    bool bCanFloat;
     uint8_t pad15[3];
 
     CombatPathingSearchPolicyStandard()
-        : pSearch(0), field8(0), field10(0x10000), field14(false) {}
+        : pSearch(0), pRequest(0), field10(0x10000), bCanFloat(false) {}
 
     void Setup(CombatNavmeshSearch* search);
 };
@@ -8538,12 +8538,12 @@ public:
     // Slot names from the vtable symbols (CopyTo, UpdateRequest, and the CombatPathingRequestGeneric
     // SetupSearch overrides in slot 8). Slots 1, 3-6 are placeholders.
     virtual ~CombatPathingRequest();
-    virtual void Slot1();
+    virtual void GetType();
     virtual void CopyTo(BSPathingRequest* apRequest) const;
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
     virtual bool UpdateRequest();
     virtual bool SetupSearch(CombatNavmeshSearch* apSearch);
 
@@ -8580,10 +8580,10 @@ public:
     CombatNavmeshSearch(CombatPathBuilder* apBuilder,
                         const BSTSmartPointer<CombatPathingRequest>& arspRequest);
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void GetNodeConnections();
+    virtual void IsGoalNode();
+    virtual void AddStartNode();
+    virtual void AddStartNodes();
 
     unsigned __int64 uiUnknown08, uiUnknown10, uiUnknown18, uiUnknown20, uiUnknown28, uiUnknown30;
     unsigned __int64 uiUnknown38, uiUnknown40, uiUnknown48, uiUnknown50, uiUnknown58, uiUnknown60;
@@ -9606,14 +9606,14 @@ public:
 extern "C" char BSTScatterTableKernel_deadbeef_BSTTuple_uchar[];
 class CombatPathingGoalPolicyDistract {
 public:
-    CombatPathingGoalPolicyDistract() : m0(0), m8(0), m1c(0), m20(0), m24(0), m28(BSTScatterTableKernel_deadbeef_BSTTuple_uchar), m38(0) {}
-    void* m0;
-    void* m8;
+    CombatPathingGoalPolicyDistract() : pSearch(0), Goal_pNavMesh(0), Goal_Location_y(0), Goal_Location_z(0), m24(0), spSearchData_m_pObject(BSTScatterTableKernel_deadbeef_BSTTuple_uchar), m38(0) {}
+    void* pSearch;
+    void* Goal_pNavMesh;
     char pad10[0xc];
-    uint32_t m1c;
-    uint32_t m20;
+    uint32_t Goal_Location_y;
+    uint32_t Goal_Location_z;
     uint32_t m24;
-    const char* m28;
+    const char* spSearchData_m_pObject;
     char pad30[8];
     void* m38;
 };
@@ -9644,17 +9644,17 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
-    CombatPathDestinationActor() : unk78(0) {}
+    CombatPathDestinationActor() : fHeight(0) {}
     virtual ~CombatPathDestinationActor();
-    int unk78;
+    int fHeight;
 };
 
 template <class Base, class Request, class Destination>
@@ -9795,14 +9795,14 @@ public:
 extern "C" char BSTScatterTableKernel_deadbeef_BSTTuple_uchar[];
 class CombatPathingGoalPolicyFlank {
 public:
-    CombatPathingGoalPolicyFlank() : m0(0), m8(0), m1c(0), m20(0), m24(0), m28(BSTScatterTableKernel_deadbeef_BSTTuple_uchar), m38(0) {}
-    void* m0;
-    void* m8;
+    CombatPathingGoalPolicyFlank() : pSearch(0), Goal_pNavMesh(0), Goal_Location_y(0), Goal_Location_z(0), m24(0), spTargetLocationSearch_m_pObject(BSTScatterTableKernel_deadbeef_BSTTuple_uchar), m38(0) {}
+    void* pSearch;
+    void* Goal_pNavMesh;
     char pad10[0xc];
-    uint32_t m1c;
-    uint32_t m20;
+    uint32_t Goal_Location_y;
+    uint32_t Goal_Location_z;
     uint32_t m24;
-    const char* m28;
+    const char* spTargetLocationSearch_m_pObject;
     char pad30[8];
     void* m38;
 };
@@ -9833,17 +9833,17 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
-    CombatPathDestinationActor() : unk78(0) {}
+    CombatPathDestinationActor() : fHeight(0) {}
     virtual ~CombatPathDestinationActor();
-    int unk78;
+    int fHeight;
 };
 
 template <class Base, class Request, class Destination>
@@ -10964,10 +10964,10 @@ struct Object2 {
 // src: RTTI
 class CombatPathDestinationLocation {
 public:
-    CombatPathDestinationLocation() : unk18((*reinterpret_cast<const float*>(&CombatPath_DEFAULT_RADIUS))) {}
+    CombatPathDestinationLocation() : fRadius((*reinterpret_cast<const float*>(&CombatPath_DEFAULT_RADIUS))) {}
 
     Object2 Destination;
-    float unk18;
+    float fRadius;
 };
 
 // src: PC_PDB_2019 CombatPathT<CombatCoveredPath,CombatPathRequestGeneric<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>,CombatPathDestinationLocation>
@@ -11220,14 +11220,14 @@ public:
 extern "C" char BSTScatterTableKernel_deadbeef_BSTTuple_uchar[];
 class CombatPathingGoalPolicyDistract {
 public:
-    CombatPathingGoalPolicyDistract() : m0(0), m8(0), m1c(0), m20(0), m24(0), m28(BSTScatterTableKernel_deadbeef_BSTTuple_uchar), m38(0) {}
-    void* m0;
-    void* m8;
+    CombatPathingGoalPolicyDistract() : pSearch(0), Goal_pNavMesh(0), Goal_Location_y(0), Goal_Location_z(0), m24(0), spSearchData_m_pObject(BSTScatterTableKernel_deadbeef_BSTTuple_uchar), m38(0) {}
+    void* pSearch;
+    void* Goal_pNavMesh;
     char pad10[0xc];
-    uint32_t m1c;
-    uint32_t m20;
+    uint32_t Goal_Location_y;
+    uint32_t Goal_Location_z;
     uint32_t m24;
-    const char* m28;
+    const char* spSearchData_m_pObject;
     char pad30[8];
     void* m38;
 };
@@ -11258,17 +11258,17 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
-    CombatPathDestinationActor() : unk78(0) {}
+    CombatPathDestinationActor() : fHeight(0) {}
     virtual ~CombatPathDestinationActor();
-    int unk78;
+    int fHeight;
 };
 
 template <class Base, class Request, class Destination>
@@ -11528,42 +11528,42 @@ struct NiRefObject {
 };
 
 struct CombatPath : NiRefObject {
-    uint32_t f10;
-    uint32_t f14;
-    uint32_t f18;
-    uint32_t f1c;
-    uint32_t f20;
-    uint32_t f24;
-    uint32_t f28;
-    uint32_t f2c;
-    uint64_t f30;
-    uint32_t f38;
+    uint32_t hActor_iBits;
+    uint32_t eState;
+    uint32_t eLastState;
+    uint32_t eSpeed;
+    uint32_t RetryTimer_fStartTime;
+    uint32_t RetryTimer_fTargetTime;
+    uint32_t WaitTimer_fStartTime;
+    uint32_t WaitTimer_fTargetTime;
+    uint64_t spPathController_m_pObject;
+    uint32_t Flags_Flags;
     uint32_t f3c;
     CombatPath() {
-        f10 = 0;
-        f20 = 0xff7fffffu;
-        f24 = 0xff7fffffu;
-        f30 = 0;
-        f28 = 0xff7fffffu;
-        f2c = 0xff7fffffu;
-        f38 = 0;
+        hActor_iBits = 0;
+        RetryTimer_fStartTime = 0xff7fffffu;
+        RetryTimer_fTargetTime = 0xff7fffffu;
+        spPathController_m_pObject = 0;
+        WaitTimer_fStartTime = 0xff7fffffu;
+        WaitTimer_fTargetTime = 0xff7fffffu;
+        Flags_Flags = 0;
     }
 };
 
 struct CombatPathDestinationActor {
     void* vfptr;    // 0x00 in the base, 0x40 in the derived object
-    float f48;
-    float f4c;
-    float f50;
+    float Destination_Point_x;
+    float Destination_Point_y;
+    float Destination_Point_z;
     uint32_t f54;
-    uint64_t f58;
-    float f60;
+    uint64_t Destination_pSpace;
+    float fRadius;
     uint32_t f64;
-    uint32_t f68;
-    uint32_t f6c;
-    uint32_t f70;
+    uint32_t hRef_iBits;
+    uint32_t UpdateRefTimer_fStartTime;
+    uint32_t UpdateRefTimer_fTargetTime;
     uint32_t f74;
-    uint32_t f78;
+    uint32_t fHeight;
     uint32_t f7c;
 };
 
@@ -11611,16 +11611,16 @@ struct CombatPathRequestGeneric {
 };
 
 inline void initDestinationFields(CombatPathDestinationActor* self) {
-    self->f48 = NiPoint3_ZERO;
-    self->f4c = NiPoint3_ZERO_y;
-    self->f50 = NiPoint3_ZERO_z;
-    self->f58 = 0;
-    float* pf = &self->f60;
+    self->Destination_Point_x = NiPoint3_ZERO;
+    self->Destination_Point_y = NiPoint3_ZERO_y;
+    self->Destination_Point_z = NiPoint3_ZERO_z;
+    self->Destination_pSpace = 0;
+    float* pf = &self->fRadius;
     *pf = CombatPath_DEFAULT_RADIUS;
-    self->f68 = 0;
-    self->f6c = 0xff7fffffu;
-    self->f70 = 0xff7fffffu;
-    self->f78 = 0;
+    self->hRef_iBits = 0;
+    self->UpdateRefTimer_fStartTime = 0xff7fffffu;
+    self->UpdateRefTimer_fTargetTime = 0xff7fffffu;
+    self->fHeight = 0;
 }
 
 struct CombatPathT : CombatPath, CombatPathDestinationActor, CombatPathRequestGeneric {
@@ -14241,13 +14241,13 @@ public:
     // src: PC_PDB_2019 0x141125de0
     CombatPathingGoalPolicyFlank& operator=(const CombatPathingGoalPolicyFlank&);
 
-    uint64_t unknown000;
-    uint64_t unknown008;
-    uint16_t unknown010;
+    uint64_t pSearch;
+    uint64_t Goal_pNavMesh;
+    uint16_t Goal_usTriangle;
     uint8_t unknown012[0x6];
-    uint32_t unknown018;
-    uint32_t unknown01c;
-    uint32_t unknown020;
+    uint32_t Goal_Location_x;
+    uint32_t Goal_Location_y;
+    uint32_t Goal_Location_z;
     uint8_t unknown024[0x4];
     NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;
     NiPointer<CombatFlankingSearchData> spSearchData;
@@ -14265,12 +14265,12 @@ struct CombatFlankingSearchData : NiRefObject
 // src: PDB 1.10.155 (class names, member names, member types)
 CombatPathingGoalPolicyFlank& CombatPathingGoalPolicyFlank::operator=(const CombatPathingGoalPolicyFlank& rhs)
 {
-    this->unknown000 = rhs.unknown000;
-    this->unknown008 = rhs.unknown008;
-    this->unknown010 = rhs.unknown010;
-    this->unknown018 = rhs.unknown018;
-    this->unknown01c = rhs.unknown01c;
-    this->unknown020 = rhs.unknown020;
+    this->pSearch = rhs.pSearch;
+    this->Goal_pNavMesh = rhs.Goal_pNavMesh;
+    this->Goal_usTriangle = rhs.Goal_usTriangle;
+    this->Goal_Location_x = rhs.Goal_Location_x;
+    this->Goal_Location_y = rhs.Goal_Location_y;
+    this->Goal_Location_z = rhs.Goal_Location_z;
     this->spTargetLocationSearch = rhs.spTargetLocationSearch;
     this->spSearchData = rhs.spSearchData;
     return *this;

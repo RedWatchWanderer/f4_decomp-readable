@@ -10,11 +10,11 @@ namespace ns_BGSFeaturedItemMessage_ctor {
 class BGSFeaturedItemMessage {
 public:
     virtual ~BGSFeaturedItemMessage() {}
-    uint64_t unk08;
+    uint64_t pFeaturedItemMessage;
     BGSFeaturedItemMessage();
 };
 
-BGSFeaturedItemMessage::BGSFeaturedItemMessage() : unk08(0) {}
+BGSFeaturedItemMessage::BGSFeaturedItemMessage() : pFeaturedItemMessage(0) {}
 
 BGSFeaturedItemMessage* BGSFeaturedItemMessage_ctor(BGSFeaturedItemMessage* self)
 {

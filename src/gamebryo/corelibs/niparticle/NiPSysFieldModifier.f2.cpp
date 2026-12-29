@@ -11,23 +11,23 @@ namespace ns_NiPSysFieldModifier_IsEqual {
 struct NiPSysFieldModifier
 {
 	char pad00[0x30];
-	NiObject* field30;  // +0x30
-	float field38;  // +0x38
-	float field3C;  // +0x3C
-	bool field40;  // +0x40
+	NiObject* m_pkFieldObj;  // +0x30
+	float m_fMagnitude;  // +0x38
+	float m_fAttenuation;  // +0x3C
+	bool m_bUseMaxDistance;  // +0x40
 	char pad41[0x3];
-	float field44;  // +0x44
+	float m_fMaxDistance;  // +0x44
 };
 
 bool NiPSysModifier_IsEqual(NiPSysFieldModifier* self, NiPSysFieldModifier* other);
 
 bool NiPSysFieldModifier_IsEqual(NiPSysFieldModifier* self, NiPSysFieldModifier* other)
 {
-	return NiPSysModifier_IsEqual(self, other) && !(self->field30 && !other->field30 || !self->field30 && other->field30) && (!self->field30 || !other->field30 || self->field30->IsEqual(other->field30))
-		&& other->field38 == self->field38
-		&& other->field3C == self->field3C
-		&& other->field40 == self->field40
-		&& other->field44 == self->field44;
+	return NiPSysModifier_IsEqual(self, other) && !(self->m_pkFieldObj && !other->m_pkFieldObj || !self->m_pkFieldObj && other->m_pkFieldObj) && (!self->m_pkFieldObj || !other->m_pkFieldObj || self->m_pkFieldObj->IsEqual(other->m_pkFieldObj))
+		&& other->m_fMagnitude == self->m_fMagnitude
+		&& other->m_fAttenuation == self->m_fAttenuation
+		&& other->m_bUseMaxDistance == self->m_bUseMaxDistance
+		&& other->m_fMaxDistance == self->m_fMaxDistance;
 }
 }   // namespace ns_NiPSysFieldModifier_IsEqual
 

@@ -32,9 +32,9 @@ public:
 class hkbModifier : public hkbNode
 {
 public:
-    hkbModifier(hkbNodeType c0) : hkbNode(c0), unk50((uint8_t)0x1) {}
+    hkbModifier(hkbNodeType c0) : hkbNode(c0), m_enable_m_bool((uint8_t)0x1) {}
 
-    uint8_t unk50;   // 50
+    uint8_t m_enable_m_bool;   // 50
     uint8_t pad51[0x7];
 };
 
@@ -319,17 +319,17 @@ class hkbStateDependentModifier : public hkReferencedObject
 public:
     void setModifier(hkbModifier* modifier);
 
-    uint64_t unk010;
-    uint64_t unk018;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t m_nodeInfo;
     uint64_t unk050;
     uint64_t unk058;
-    uint64_t unk060;
+    uint64_t m_stateIds_m_data;
     uint64_t unk068;
     hkRefPtr<hkbModifier> m_modifier;
 };

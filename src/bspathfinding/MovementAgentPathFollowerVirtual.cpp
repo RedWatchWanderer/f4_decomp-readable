@@ -49,18 +49,18 @@ public:
 
 private:
     BSSpinLock_BSReadWriteLock_ctor lock;
-    uint32_t field40;
-    void* field48;
-    void* field50;
-    void* field58;
+    uint32_t eState;
+    void* spRequest_pPtr;
+    void* spPath_pPtr;
+    void* pRegisterInterface;
 };
 
 MovementAgentPathFollowerVirtual::MovementAgentPathFollowerVirtual() throw()
 {
-    field40 = 0;
-    field48 = 0;
-    field50 = 0;
-    field58 = 0;
+    eState = 0;
+    spRequest_pPtr = 0;
+    spPath_pPtr = 0;
+    pRegisterInterface = 0;
 }
 }   // namespace ns_MovementAgentPathFollowerVirtual_ctor
 

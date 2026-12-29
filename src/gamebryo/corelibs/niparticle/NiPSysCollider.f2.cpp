@@ -11,26 +11,26 @@ namespace ns_NiPSysCollider_IsEqual {
 struct NiPSysCollider
 {
 	char pad00[0x10];
-	float field10;  // +0x10
-	bool field14;  // +0x14
-	bool field15;  // +0x15
+	float m_fBounce;  // +0x10
+	bool m_bSpawnOnCollide;  // +0x14
+	bool m_bDieOnCollide;  // +0x15
 	char pad16[0x2];
-	NiObject* field18;  // +0x18
+	NiObject* m_pkSpawnModifier;  // +0x18
 	char pad20[0x10];
-	NiObject* field30;  // +0x30
-	NiObject* field38;  // +0x38
+	NiObject* m_pkManager;  // +0x30
+	NiObject* m_spNext_m_pObject;  // +0x38
 };
 
 bool NiObject_IsEqual(NiPSysCollider* self, NiPSysCollider* other);
 
 bool NiPSysCollider_IsEqual(NiPSysCollider* self, NiPSysCollider* other)
 {
-	return NiObject_IsEqual(self, other) && self->field10 == other->field10
-		&& self->field14 == other->field14
-		&& self->field15 == other->field15
-		&& !(self->field18 && !other->field18 || !self->field18 && other->field18) && (!self->field18 || !other->field18 || self->field18->IsEqual(other->field18))
-		&& !(self->field30 && !other->field30 || !self->field30 && other->field30)
-		&& !(self->field38 && !other->field38 || !self->field38 && other->field38) && (!self->field38 || !other->field38 || self->field38->IsEqual(other->field38));
+	return NiObject_IsEqual(self, other) && self->m_fBounce == other->m_fBounce
+		&& self->m_bSpawnOnCollide == other->m_bSpawnOnCollide
+		&& self->m_bDieOnCollide == other->m_bDieOnCollide
+		&& !(self->m_pkSpawnModifier && !other->m_pkSpawnModifier || !self->m_pkSpawnModifier && other->m_pkSpawnModifier) && (!self->m_pkSpawnModifier || !other->m_pkSpawnModifier || self->m_pkSpawnModifier->IsEqual(other->m_pkSpawnModifier))
+		&& !(self->m_pkManager && !other->m_pkManager || !self->m_pkManager && other->m_pkManager)
+		&& !(self->m_spNext_m_pObject && !other->m_spNext_m_pObject || !self->m_spNext_m_pObject && other->m_spNext_m_pObject) && (!self->m_spNext_m_pObject || !other->m_spNext_m_pObject || self->m_spNext_m_pObject->IsEqual(other->m_spNext_m_pObject));
 }
 }   // namespace ns_NiPSysCollider_IsEqual
 

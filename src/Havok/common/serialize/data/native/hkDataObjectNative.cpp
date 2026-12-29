@@ -946,8 +946,8 @@ struct hkDataWorldNative;
 
 struct hkDataObjectImpl {
     const void* vtable;
-    uint32_t field08;
-    uint32_t field0c;
+    uint32_t m_memSizeAndExternalCount;
+    uint32_t m_count;
 };
 
 struct hkDataObjectNative_7d9540 : hkDataObjectImpl {
@@ -963,8 +963,8 @@ void hkClassAccessor_ctor_hkVariant(hkClassAccessor_7d9540* accessor, const hkVa
 // src: PC_PDB_2019 0x1417d9540
 hkDataObjectNative_7d9540::hkDataObjectNative_7d9540(hkVariant const& v, hkDataWorldNative* world, hkBool_7d9540 hasOwnedRef)
 {
-    this->field08 = 0xffff0000;
-    this->field0c = 0;
+    this->m_memSizeAndExternalCount = 0xffff0000;
+    this->m_count = 0;
     this->vtable = &hkDataObjectNative_vftable;
     hkClassAccessor_ctor_hkVariant(&this->m_object, &v);
     this->m_world = world;
@@ -1972,10 +1972,10 @@ class hkDataArrayImpl
 {
 public:
     virtual ~hkDataArrayImpl();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
     virtual int getSize() const;
     virtual hkResult asStridedBasicArray(hkStridedBasicArray& arrOut);
     int m_count;
@@ -2577,14 +2577,14 @@ class hkDataWorldNative
 public:
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void newClass();
+    virtual void newObject();
+    virtual void newArray();
+    virtual void getType();
+    virtual void getContents();
+    virtual void findAllClasses();
     virtual hkDataClassImpl* findClass(const char* name);
 };
 
@@ -3391,9 +3391,9 @@ class hkDataArrayImpl
 {
 public:
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
     virtual void setSize(int n);
 
     void* m_owner;

@@ -49,12 +49,12 @@ protected:
 // src: RTTI
 class NiTriShapeData : public NiTriBasedGeomData {
 public:
-    NiTriShapeData() : field080(0), field088(0) {}
+    NiTriShapeData() : m_uiTriListLength(0), m_pusTriList(0) {}
     static NiObject* CreateObject();
 
-    uint32_t field080;  // src: reasoned (+0x80)
+    uint32_t m_uiTriListLength;  // src: reasoned (+0x80)
     uint32_t unk084;  // src: reasoned (not set by the constructor)
-    void* field088;  // src: reasoned (+0x88)
+    void* m_pusTriList;  // src: reasoned (+0x88)
 };
 
 // Makes an empty object for the stream loader.  src: PC_PDB_2019 0x141bd5e70

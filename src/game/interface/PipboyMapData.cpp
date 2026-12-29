@@ -5781,10 +5781,10 @@ class PipboyValue
 {
 public:
     virtual ~PipboyValue();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     virtual void SetDirty() throw();   // slot 5: marks the value changed for the next Pipboy update
 
     PipboyValue* pParent;      // 08

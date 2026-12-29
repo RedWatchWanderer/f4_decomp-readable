@@ -1330,11 +1330,11 @@ class hknpBodyManager
 public:
     void setBodyName(hknpBodyId bodyId, const char* name);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_world;
+    uint64_t m_motionManager;
     hkArray<hknpBody> m_bodies;            // +0x10
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_previousAabbs_m_data;
     uint64_t unk30;
     hkArray<hkStringPtr> m_bodyNames;      // +0x38
 };

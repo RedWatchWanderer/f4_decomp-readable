@@ -86,7 +86,7 @@ class IMovementAvoidanceManager
 {
 public:
     virtual void VFunc00() = 0;
-    virtual void VFunc08() = 0;
+    virtual void GetNClosestActorsWithinRangeOfPoint() = 0;
     virtual void VFunc10() = 0;
     virtual void GetActorPriority(uint32_t aiActorID, ActorPriority& arOut) = 0;
     virtual bool CanAvoidActor(uint32_t aiThisActorID, uint32_t aiOtherActorID) = 0;

@@ -317,7 +317,7 @@ public:
 class CombatCoverLocation : public NiRefObject {
 public:
 
-    uint64_t unk10;
+    uint64_t CoverEdge_hEdge_pNavMeshInfo;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -329,8 +329,8 @@ public:
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
+    uint64_t CoverEdgeSegment_fOffsetArray;
+    uint64_t CoverEdgeSegment_fLOSOffsetArray;
     NiPoint3 location;      // src: reasoned name
     NiPoint3 coverLocation; // src: reasoned name
     uint64_t unk98;
@@ -365,41 +365,41 @@ public:
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
-    uint64_t unk068;
+    uint64_t SearchData_SecondaryThreatArray_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
+    uint64_t SearchData_spAimController_m_pObject;
+    uint64_t CoverEdgeArray_pBuffer;
     uint64_t unk090;
     uint64_t unk098;
-    uint64_t unk0A0;
+    uint64_t CoverEdgeSegmentArray_pBuffer;
     uint64_t unk0A8;
     uint64_t unk0B0;
-    uint64_t unk0B8;
+    uint64_t CoverEdgeLocationArray_pBuffer;
     uint64_t unk0C0;
     uint64_t unk0C8;
     uint64_t unk0D0;
     uint64_t unk0D8;
     uint64_t unk0E0;
-    uint64_t unk0E8;
+    uint64_t CoverKeySet_pTerminator;
     uint64_t unk0F0;
-    uint64_t unk0F8;
+    uint64_t CoverKeySet_pTable;
     uint64_t unk100;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t CoverLocationKeySet_pTerminator;
     uint64_t unk120;
-    uint64_t unk128;
+    uint64_t CoverLocationKeySet_pTable;
     CombatCoverSearchRequest* request;  // src: reasoned name
-    uint64_t unk138;
-    uint64_t unk140;
+    uint64_t pRequest;
+    uint64_t spSearchArea_m_pObject;
     uint32_t state;         // src: reasoned name
     NiPoint3 location;      // src: reasoned name
-    uint32_t unk158;
-    uint32_t unk15C;
-    uint32_t unk160;
-    uint32_t unk164;
-    uint32_t unk168;
+    uint32_t CurrentLocation_x;
+    uint32_t CurrentLocation_y;
+    uint32_t CurrentLocation_z;
+    uint32_t fCurrentDistance;
+    uint32_t fCurrentCoverOffset;
     BSSpinLock lock;
 };
 
@@ -1547,14 +1547,14 @@ class CombatNavmeshSearch;
 class CombatPathingRequest {
 public:
     virtual ~CombatPathingRequest();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual bool Unk08(CombatNavmeshSearch* apSearch);
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual bool SetupSearch(CombatNavmeshSearch* apSearch);
 };
 
 class CombatTunnelPathController {
@@ -1596,13 +1596,13 @@ public:
 class CombatPathingSearchPolicyStandard {
 public:
     CombatNavmeshSearch* pSearch;
-    void* unk08;
+    void* pRequest;
     uint16_t unk10;
-    bool unk12;
-    bool unk13;
-    bool unk14;
+    bool bCanWalk;
+    bool bCanSwim;
+    bool bCanFloat;
 
-    CombatPathingSearchPolicyStandard() : pSearch(0), unk08(0), unk10(0), unk12(true), unk13(false), unk14(false) {}
+    CombatPathingSearchPolicyStandard() : pSearch(0), pRequest(0), unk10(0), bCanWalk(true), bCanSwim(false), bCanFloat(false) {}
 
     void Setup(CombatNavmeshSearch* apSearch);
 };
@@ -1635,7 +1635,7 @@ template <>
 CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::CombatNavmeshSearchT(CombatPathBuilder* apBuilder, const BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount>& arspRequest)
     : CombatNavmeshSearch(apBuilder, arspRequest)
 {
-    if (!spRequest->Unk08(this))
+    if (!spRequest->SetupSearch(this))
         eState = 2;
     CombatPathingGoalPolicyFindCover::Setup(this);
     CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>::Setup(this);
@@ -1653,8 +1653,8 @@ class CombatPathingRequest
 {
 public:
     virtual ~CombatPathingRequest();
-    virtual void V1(); virtual void V2(); virtual void V3(); virtual void V4();
-    virtual void V5(); virtual void V6(); virtual void V7();
+    virtual void GetType(); virtual void CopyTo(); virtual void Write(); virtual void Read();
+    virtual void CheckValid(); virtual void PrintDebugText(); virtual void UpdateRequest();
     virtual bool InitSearch(CombatNavmeshSearch* apSearch); // slot 8 (+0x40)
 };
 
@@ -2322,7 +2322,7 @@ public:
   virtual void Slot10();
   virtual void Slot11();
   virtual void Slot12();
-  virtual void Slot13();
+  virtual void DoReadPathingRequest();
   virtual void ReadPathingSolution(BSTSmartPointer<BSPathingSolution> &arSolution);
 };
 
@@ -2350,22 +2350,22 @@ public:
 
 class CombatPath : public CombatObject {
 public:
-  virtual void Slot2();
-  virtual void Slot3();
-  virtual void Slot4();
-  virtual void Slot5();
-  virtual void Slot6();
-  virtual void Slot7();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
+  virtual void Update();
+  virtual void Queue();
+  virtual void Start();
   virtual void Slot8();
   virtual void Slot9();
-  virtual void Slot10();
-  virtual void Slot11();
-  virtual void Slot12();
+  virtual void GetPathDistance();
+  virtual void CheckFinalPathSegment();
+  virtual void CalculatePathLocation();
   virtual void Slot13();
   virtual void Slot14();
-  virtual void Slot15();
-  virtual void Slot16();
-  virtual void Slot17();
+  virtual void SetAccelerationDecelerationMult();
+  virtual void GetPathRequest();
+  virtual void GetRequest();
   virtual BSPathingRequest *GetPathingRequest() const;
   char pad10[0xb8 - 0x10];
   int eState;
@@ -2510,7 +2510,7 @@ public:
   virtual void Slot10();
   virtual void Slot11();
   virtual void Slot12();
-  virtual void Slot13();
+  virtual void DoReadPathingRequest();
   virtual void ReadPathingSolution(BSTSmartPointer<BSPathingSolution> &arSolution);
 };
 
@@ -2538,22 +2538,22 @@ public:
 
 class CombatPath : public CombatObject {
 public:
-  virtual void Slot2();
-  virtual void Slot3();
-  virtual void Slot4();
-  virtual void Slot5();
-  virtual void Slot6();
-  virtual void Slot7();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
+  virtual void Update();
+  virtual void Queue();
+  virtual void Start();
   virtual void Slot8();
   virtual void Slot9();
-  virtual void Slot10();
-  virtual void Slot11();
-  virtual void Slot12();
+  virtual void GetPathDistance();
+  virtual void CheckFinalPathSegment();
+  virtual void CalculatePathLocation();
   virtual void Slot13();
   virtual void Slot14();
-  virtual void Slot15();
-  virtual void Slot16();
-  virtual void Slot17();
+  virtual void SetAccelerationDecelerationMult();
+  virtual void GetPathRequest();
+  virtual void GetRequest();
   virtual BSPathingRequest *GetPathingRequest() const;
   char pad10[0x80 - 0x10];
   int eState;
@@ -2692,7 +2692,7 @@ public:
   virtual void Slot10();
   virtual void Slot11();
   virtual void Slot12();
-  virtual void Slot13();
+  virtual void DoReadPathingRequest();
   virtual void ReadPathingSolution(BSTSmartPointer<BSPathingSolution> &arSolution);
 };
 
@@ -2720,22 +2720,22 @@ public:
 
 class CombatPath : public CombatObject {
 public:
-  virtual void Slot2();
-  virtual void Slot3();
-  virtual void Slot4();
-  virtual void Slot5();
-  virtual void Slot6();
-  virtual void Slot7();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
+  virtual void Update();
+  virtual void Queue();
+  virtual void Start();
   virtual void Slot8();
   virtual void Slot9();
-  virtual void Slot10();
-  virtual void Slot11();
-  virtual void Slot12();
+  virtual void GetPathDistance();
+  virtual void CheckFinalPathSegment();
+  virtual void CalculatePathLocation();
   virtual void Slot13();
   virtual void Slot14();
-  virtual void Slot15();
-  virtual void Slot16();
-  virtual void Slot17();
+  virtual void SetAccelerationDecelerationMult();
+  virtual void GetPathRequest();
+  virtual void GetRequest();
   virtual BSPathingRequest *GetPathingRequest() const;
   char pad10[0x40 - 0x10];
   int eState;
@@ -2877,7 +2877,7 @@ public:
   virtual void Slot10();
   virtual void Slot11();
   virtual void Slot12();
-  virtual void Slot13();
+  virtual void DoReadPathingRequest();
   virtual void ReadPathingSolution(BSTSmartPointer<BSPathingSolution> &arSolution);
 };
 
@@ -2905,22 +2905,22 @@ public:
 
 class CombatPath : public CombatObject {
 public:
-  virtual void Slot2();
-  virtual void Slot3();
+  virtual void GetObjectType();
+  virtual void SaveGame();
   virtual void Slot4();
-  virtual void Slot5();
-  virtual void Slot6();
-  virtual void Slot7();
+  virtual void Update();
+  virtual void Queue();
+  virtual void Start();
   virtual void Slot8();
   virtual void Slot9();
-  virtual void Slot10();
-  virtual void Slot11();
-  virtual void Slot12();
+  virtual void GetPathDistance();
+  virtual void CheckFinalPathSegment();
+  virtual void CalculatePathLocation();
   virtual void Slot13();
   virtual void Slot14();
-  virtual void Slot15();
-  virtual void Slot16();
-  virtual void Slot17();
+  virtual void SetAccelerationDecelerationMult();
+  virtual void GetPathRequest();
+  virtual void GetRequest();
   virtual BSPathingRequest *GetPathingRequest() const;
   virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) throw();
   char pad10[0x14 - 0x10];
@@ -3473,16 +3473,16 @@ public:
 class CombatCoverEdge
 {
 public:
-    uint64_t unk00;
+    uint64_t hEdge_pNavMeshInfo;
     uint64_t unk08;
     uint64_t unk10;
     NiPoint3 StartPos;
     uint32_t unk24;
     uint32_t unk28;
     uint32_t unk2c;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint32_t unk38;
+    uint32_t Normal_x;
+    uint32_t Normal_y;
+    uint32_t Normal_z;
     NiPoint3 Direction;
 
     bool GetCoverHeight(float afMinOffset, float afMaxOffset, unsigned char& aucMinHeight, unsigned char& aucMaxHeight) const;
@@ -3502,14 +3502,14 @@ public:
     uint64_t unk60;
     int eType;
     uint32_t unk6c;
-    uint64_t unk70;
-    uint64_t unk78;
+    uint64_t CoverEdgeSegment_fOffsetArray;
+    uint64_t CoverEdgeSegment_fLOSOffsetArray;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
     uint64_t unk98;
     uint64_t unka0;
-    uint32_t unka8;
+    uint32_t eActorStance;
     uint8_t uiFlags;
 
     inline bool IsLowCover() const
@@ -3600,19 +3600,19 @@ public:
 class CombatController
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
+    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, Normal_x, unk38, unk40, unk48, unk50;
     CombatBlackboard* pBlackboard;
     uint64_t unk60, unk68;
-    uint32_t unk70;
+    uint32_t hLastTarget_iBits;
     uint32_t eState;
 };
 
 class TESObjectREFR
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, Normal_x, unk38;
     uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8;
+    uint64_t unk80, unk88, unk90, unk98, unka0, eActorStance, unkb0, unkb8;
     uint64_t unkc0, unkc8;
     NiPoint3A Location;
 };
@@ -3659,7 +3659,7 @@ public:
         ANIM_MANTLE = 0x1c
     };
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, Normal_x, unk38;
     uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
     uint64_t unk80, unk88;
 

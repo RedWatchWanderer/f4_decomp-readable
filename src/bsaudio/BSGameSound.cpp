@@ -175,17 +175,17 @@ struct Source {
 
 struct Actor {
   virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
+  virtual void GetFormComponentType();
+  virtual void InitializeDataComponent();
+  virtual void ClearDataComponent();
   virtual float GetDefault();
   virtual void v5();
   virtual void v6();
-  virtual void v7();
-  virtual void v8();
-  virtual void v9();
-  virtual void v10();
-  virtual void v11();
+  virtual void InitializeData();
+  virtual void ClearData();
+  virtual void Load();
+  virtual void LoadPartial();
+  virtual void LoadEdit();
   virtual float GetMin();
   virtual bool IsLocked();
 };
@@ -1444,14 +1444,14 @@ public:
 class BSISoundOutputModel {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void DoGetUsesHRTF();
+    virtual void DoGetHasSpeakerBias();
+    virtual void DoGetSpeakerBias();
     virtual bool HasAttenuation() const;    // 0x20
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
+    virtual void DoGetUseDoppler();
+    virtual void DoGetUseSoSDelay();
+    virtual void DoGetAudibility();
+    virtual void DoGetSupportedInputChannels();
     virtual SoundCurve* GetCurve() const; // 0x48
 };
 
@@ -1688,7 +1688,7 @@ public:
 private:
     // src: reasoned from the virtual dispatch in GetStaticAttenuation
     virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
+    virtual void DoGetUsesHRTF() = 0;
     virtual unsigned short DoGetStaticAttenuation() const = 0;
 };
 

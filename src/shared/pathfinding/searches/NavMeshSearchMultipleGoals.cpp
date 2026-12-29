@@ -32,17 +32,17 @@ class NavMeshSearchMultipleGoals : public NavMeshSearchBase_BSNavmeshSearch_ctor
 public:
     NavMeshSearchMultipleGoals() throw();
 
-    void* field1b8;                 // 0x1b8
-    void* field1c0;                 // 0x1c0
-    uint32_t field1c8;              // 0x1c8
+    void* GoalNodeKeys_pScrapHeap;                 // 0x1b8
+    void* GoalNodeKeys_pBuffer;                 // 0x1c0
+    uint32_t GoalNodeKeys_uiAllocSize;              // 0x1c8
     GoalSet_BSTArrayBase_ctor goals;    // 0x1d0
-    int32_t field1d8;               // 0x1d8
+    int32_t iFirstGoalNodeFound;               // 0x1d8
 };
 
 NavMeshSearchMultipleGoals::NavMeshSearchMultipleGoals() throw()
-    : field1b8(0), field1c0(0), field1c8(0)
+    : GoalNodeKeys_pScrapHeap(0), GoalNodeKeys_pBuffer(0), GoalNodeKeys_uiAllocSize(0)
 {
-    field1d8 = -1;
+    iFirstGoalNodeFound = -1;
 }
 }   // namespace ns_NavMeshSearchMultipleGoals_ctor
 

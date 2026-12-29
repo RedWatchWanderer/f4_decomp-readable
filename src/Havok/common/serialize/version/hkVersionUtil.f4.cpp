@@ -12,8 +12,8 @@ class hkStreamWriter
 public:
     enum SeekWhence { STREAM_SET = 0, STREAM_CUR, STREAM_END };
     virtual ~hkStreamWriter();
-    virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4();
-    virtual void Slot5(); virtual void Slot6(); virtual void Slot7();
+    virtual void Slot1(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void isOk();
+    virtual void write(); virtual void flush(); virtual void seekTellSupported();
     virtual hkResult seek(int offset, SeekWhence whence);
     char pad08[0x28];
 };

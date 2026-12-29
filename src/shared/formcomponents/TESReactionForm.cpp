@@ -234,7 +234,7 @@ struct GROUP_REACTION
 {
     TESForm* form;
     int reaction;
-    int unk0C;
+    int iFightReaction;
 };
 
 
@@ -464,7 +464,7 @@ struct GROUP_REACTION
 {
     TESForm* form;
     int reaction;
-    int unk0C;
+    int iFightReaction;
 };
 
 

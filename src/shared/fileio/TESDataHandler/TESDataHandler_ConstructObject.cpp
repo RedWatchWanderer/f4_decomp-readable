@@ -555,15 +555,15 @@ public:
 class TESObject : public TESForm
 {
 public:
-    virtual void VF74();
-    virtual void VF75();
-    virtual void VF76();
-    virtual void VF77();
-    virtual void VF78();
-    virtual void VF79();
-    virtual void VF80();
-    virtual void VF81();
-    virtual void VF82();
+    virtual void IsBoundAnimObject();
+    virtual void GetWaterType();
+    virtual void IsAutoCalc();
+    virtual void SetAutoCalc();
+    virtual void Clone3D();
+    virtual void UnClone3D();
+    virtual void IsMarker();
+    virtual void IsOcclusionMarker();
+    virtual void ReplaceModel();
     virtual unsigned int IncRef(); // slot 83 (+0x298)
     virtual unsigned int DecRef(); // slot 84 (+0x2a0)
 };

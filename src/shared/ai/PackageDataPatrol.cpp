@@ -62,8 +62,8 @@ class TESPatrolPackageData : public TESPackageData
 public:
     void Copy(TESPackageData* source, TESForm* owner);
 
-    bool unknown008;   // 008
-    bool unknown009;   // 009
+    bool bRepeatable;   // 008
+    bool bStartAtNearestPoint;   // 009
 };
 
 void TESPatrolPackageData::Copy(TESPackageData* source, TESForm* owner)
@@ -71,8 +71,8 @@ void TESPatrolPackageData::Copy(TESPackageData* source, TESForm* owner)
     TESPatrolPackageData* patrol = dynamic_cast<TESPatrolPackageData*>(source);
     if (patrol)
     {
-        unknown008 = patrol->unknown008;
-        unknown009 = patrol->unknown009;
+        bRepeatable = patrol->bRepeatable;
+        bStartAtNearestPoint = patrol->bStartAtNearestPoint;
     }
 }
 }   // namespace ns_TESPatrolPackageData_Copy

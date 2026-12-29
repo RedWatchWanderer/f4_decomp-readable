@@ -919,8 +919,8 @@ public:
     // +0x0000
     unsigned char aucUnknown0000[0x328];
     float fileVersion;           // +0x0328
-    unsigned int unk032C;        // +0x032C
-    unsigned int unk0330;        // +0x0330
+    unsigned int fileHeaderInfo_iFormCount;        // +0x032C
+    unsigned int fileHeaderInfo_iNextFormID;        // +0x0330
     unsigned int m_Flags;        // +0x0334
     BSSimpleList<char*> listMasters;                    // +0x0338
     BSSimpleList<unsigned long long*> listMastersData;  // +0x0348
@@ -1797,10 +1797,10 @@ struct NiFile
     virtual void v00();
     virtual void v01();
     virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
+    virtual void DoWrite();
     virtual void Seek(int32_t offset, int32_t whence);
 };
 
@@ -2128,10 +2128,10 @@ public:
     virtual ~NiFile();
     virtual void unknown008();
     virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
+    virtual void DoWrite();
     virtual void Seek(int64_t offset, int origin);
 };
 
@@ -2260,10 +2260,10 @@ public:
     virtual void vf0() = 0;
     virtual void vf1() = 0;
     virtual void vf2() = 0;
-    virtual void vf3() = 0;
-    virtual void vf4() = 0;
-    virtual void vf5() = 0;
-    virtual void vf6() = 0;
+    virtual void GetPosition() = 0;
+    virtual void GetBufferInfo() = 0;
+    virtual void DoRead() = 0;
+    virtual void DoWrite() = 0;
     virtual void Seek(unsigned long long offset, unsigned int origin) = 0;
 
     unsigned char pad0[0x58];
@@ -2376,10 +2376,10 @@ public:
     virtual ~BSFile();
     virtual void v1();
     virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual unsigned __int64 DoRead(void* apBuffer, unsigned int auiBytes);   // 28
-    virtual void v6();
+    virtual void DoWrite();
     virtual void DoSeek(unsigned __int64 aiOffset, int aiWhence);              // 38
     unsigned __int64 Read(void* apBuffer, unsigned int auiBytes) {
         unsigned __int64 uiRead = DoRead(apBuffer, auiBytes);
@@ -2393,7 +2393,7 @@ struct FORM {
     uint32_t length;     // 04
     uint32_t flags;      // 08
     uint32_t formID;     // 0c
-    uint32_t vc1;        // 10
+    uint32_t iVersionControl;        // 10
     uint32_t vc2;        // 14
 };
 class TESFile {
@@ -2403,19 +2403,19 @@ protected:
     bool ReadFormHeader();
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pThreadSafeParent;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t ThreadSafeFileMap_pTerminator;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t ThreadSafeFileMap_pTable;
+    uint64_t spPageCache_pPtr;
+    uint64_t m_pLockedFile;
     BSFile* m_pFile;           // 50
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pFormUserDataBitArray;
+    uint64_t pFormVersionBitArray;
+    uint64_t pFormIDBitArray;
     uint64_t unk70;
     uint64_t unk78;
     uint64_t unk80;
@@ -2481,10 +2481,10 @@ public:
     uint64_t unk260;
     uint64_t unk268;
     uint64_t unk270;
-    uint64_t unk278;
+    uint64_t m_pBuffer;
     uint64_t unk280;
     uint64_t unk288;
-    uint64_t unk290;
+    uint64_t m_pCurrCell;
     unsigned int m_currRefOffset;   // 298
     FORM m_currentform;        // 29c
     uint32_t m_currentchunkID; // 2b4
@@ -2561,10 +2561,10 @@ public:
     virtual ~NiFile();
     virtual void unknown008();
     virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
+    virtual void DoWrite();
     virtual void Seek(int64_t offset, int origin);
 };
 
@@ -2934,9 +2934,9 @@ public:
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
+    virtual void GetPosition() = 0;
+    virtual void GetBufferInfo() = 0;
+    virtual void DoRead() = 0;
     virtual uint64_t DoWrite(const void* apBuffer, uint64_t auiBytes) = 0;
     virtual void Seek(int64_t aiOffset, uint32_t aeOrigin) = 0;
 
@@ -2958,7 +2958,7 @@ public:
     uint64_t uiBytesWritten;
     uint8_t pad10[0x50];
     int32_t iFilePos;
-    uint32_t unk64;
+    uint32_t iAuxBufferMinIndex;
     uint8_t pad68[0x118];
     int64_t iFilePos64;
 };
@@ -3037,76 +3037,76 @@ void TESForm_SetFile(TESForm* form, TESFile* file);
 
 struct TESForm {  // src: RTTI
     virtual void vfunc00() = 0;
-    virtual void vfunc01() = 0;
-    virtual void vfunc02() = 0;
-    virtual void vfunc03() = 0;
-    virtual void vfunc04() = 0;
+    virtual void GetFormComponentType() = 0;
+    virtual void InitializeDataComponent() = 0;
+    virtual void ClearDataComponent() = 0;
+    virtual void InitComponent() = 0;
     virtual void vfunc05() = 0;
     virtual void vfunc06() = 0;
-    virtual void vfunc07() = 0;
-    virtual void vfunc08() = 0;
-    virtual void vfunc09() = 0;
-    virtual void vfunc10() = 0;
-    virtual void vfunc11() = 0;
-    virtual void vfunc12() = 0;
-    virtual void vfunc13() = 0;
-    virtual void vfunc14() = 0;
-    virtual void vfunc15() = 0;
-    virtual void vfunc16() = 0;
-    virtual void vfunc17() = 0;
-    virtual void vfunc18() = 0;
-    virtual void vfunc19() = 0;
-    virtual void vfunc20() = 0;
-    virtual void vfunc21() = 0;
-    virtual void vfunc22() = 0;
-    virtual void vfunc23() = 0;
-    virtual void vfunc24() = 0;
-    virtual void vfunc25() = 0;
-    virtual void vfunc26() = 0;
-    virtual void vfunc27() = 0;
-    virtual void vfunc28() = 0;
-    virtual void vfunc29() = 0;
-    virtual void vfunc30() = 0;
-    virtual void vfunc31() = 0;
-    virtual void vfunc32() = 0;
-    virtual void vfunc33() = 0;
-    virtual void vfunc34() = 0;
-    virtual void vfunc35() = 0;
-    virtual void vfunc36() = 0;
-    virtual void vfunc37() = 0;
-    virtual void vfunc38() = 0;
-    virtual void vfunc39() = 0;
-    virtual void vfunc40() = 0;
-    virtual void vfunc41() = 0;
-    virtual void vfunc42() = 0;
-    virtual void vfunc43() = 0;
-    virtual void vfunc44() = 0;
-    virtual void vfunc45() = 0;
-    virtual void vfunc46() = 0;
-    virtual void vfunc47() = 0;
-    virtual void vfunc48() = 0;
-    virtual void vfunc49() = 0;
+    virtual void InitializeData() = 0;
+    virtual void ClearData() = 0;
+    virtual void Load() = 0;
+    virtual void LoadPartial() = 0;
+    virtual void LoadEdit() = 0;
+    virtual void CreateDuplicateForm() = 0;
+    virtual void AddChange() = 0;
+    virtual void RemoveChange() = 0;
+    virtual void FindInFileFast() = 0;
+    virtual void CheckSaveGame() = 0;
+    virtual void SaveGame() = 0;
+    virtual void LoadGame() = 0;
+    virtual void InitLoadGame() = 0;
+    virtual void FinishLoadGame() = 0;
+    virtual void Revert() = 0;
+    virtual void InitItemImpl() = 0;
+    virtual void GetRevertFile() = 0;
+    virtual void GetDescriptionOwnerFile() = 0;
+    virtual void GetSavedFormType() = 0;
+    virtual void GetFormDetailedString() = 0;
+    virtual void GetKnown() = 0;
+    virtual void GetRandomAnim() = 0;
+    virtual void GetPlayable() = 0;
+    virtual void IsHeadingMarker() = 0;
+    virtual void IsHeadtrackMarker() = 0;
+    virtual void GetDangerous() = 0;
+    virtual void QHasCurrents() = 0;
+    virtual void GetObstacle() = 0;
+    virtual void QIsLODLandObject() = 0;
+    virtual void GetOnLocalMap() = 0;
+    virtual void GetMustUpdate() = 0;
+    virtual void SetOnLocalMap() = 0;
+    virtual void GetIgnoredBySandbox() = 0;
+    virtual void SetDelete() = 0;
+    virtual void SetAltered() = 0;
+    virtual void SaveObjectBound() = 0;
+    virtual void LoadObjectBound() = 0;
+    virtual void SavePreviewTransform() = 0;
+    virtual void LoadPreviewTransform() = 0;
+    virtual void IsBoundObject() = 0;
+    virtual void IsObject() = 0;
+    virtual void IsMagicItem() = 0;
+    virtual void IsWater() = 0;
     virtual void vfunc50() = 0;
     virtual void vfunc51() = 0;
-    virtual void vfunc52() = 0;
-    virtual void vfunc53() = 0;
-    virtual void vfunc54() = 0;
-    virtual void vfunc55() = 0;
-    virtual void vfunc56() = 0;
-    virtual void vfunc57() = 0;
-    virtual void vfunc58() = 0;
-    virtual void vfunc59() = 0;
-    virtual void vfunc60() = 0;
-    virtual void vfunc61() = 0;
-    virtual void vfunc62() = 0;
-    virtual void vfunc63() = 0;
-    virtual void vfunc64() = 0;
+    virtual void GetRefCount() = 0;
+    virtual void GetTextForParsedSubTag() = 0;
+    virtual void Copy() = 0;
+    virtual void BelongsInGroup() = 0;
+    virtual void CreateGroupData() = 0;
+    virtual void GetFormEditorIDLength() = 0;
+    virtual void GetFormEditorID() = 0;
+    virtual void SetFormEditorID() = 0;
+    virtual void IsParentForm() = 0;
+    virtual void IsParentFormTree() = 0;
+    virtual void IsFormTypeChild() = 0;
+    virtual void LoopingActivate() = 0;
+    virtual void Activate() = 0;
     virtual void SetFormID(uint32_t formID, bool generateID) = 0;
 
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t formFlags;
     uint32_t formID;
-    uint16_t unk18;
+    uint16_t sInGameFormFlags;
     uint8_t formType;
 };
 
@@ -3127,24 +3127,24 @@ struct TESFile {  // src: reasoned
     Block64 blk240;
     uint64_t unk280;
     uint64_t unk288;
-    uint64_t unk290;
-    uint32_t unk298;
+    uint64_t m_pCurrCell;
+    uint32_t m_currRefOffset;
     uint32_t headerFormType;
     uint32_t headerDataSize;
     uint32_t headerFlags;
     uint32_t headerFormID;
-    uint32_t unk2ac;
+    uint32_t m_currentform_iVersionControl;
     uint32_t unk2b0;
-    uint32_t unk2b4;
-    uint32_t unk2b8;
+    uint32_t m_currentchunkID;
+    uint32_t m_actualChunkSize;
 
     uint32_t GetNextType() {
         if (headerFormType == 0) {
             if (!TESFile_ReadFormHeader(this)) {
                 return 0;
             }
-            unk2b4 = 0;
-            unk2b8 = 0;
+            m_currentchunkID = 0;
+            m_actualChunkSize = 0;
             TESFile_ReadChunkHeader(this);
         }
         return TESForm_GetFormTypeFromFormString(headerFormType);

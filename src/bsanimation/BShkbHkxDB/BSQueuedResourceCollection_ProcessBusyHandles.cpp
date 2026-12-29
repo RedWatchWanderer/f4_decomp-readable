@@ -198,7 +198,7 @@ struct HandleArray {
 // src: PC_PDB_2019 0x1414a88d0
 struct BSQueuedResourceCollectionBase {
     uint64_t unknown00;
-    uint64_t unknown08;
+    uint64_t iKey;
     uint64_t pLeft;
     uint64_t pRight;
     uint64_t ppRoot;

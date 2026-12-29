@@ -242,7 +242,7 @@ public:
     uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118;
     uint64_t unk120, unk128, unk130, unk138;
     unsigned int uiNumBones;
-    unsigned int unk144;
+    unsigned int iExpandedBoneCount;
     BSFlattenedBone* pBones;
 };
 
@@ -501,7 +501,7 @@ public:
     uint64_t unkc60, unkc68, unkc70, unkc78, unkc80, unkc88, unkc90, unkc98, unkca0, unkca8, unkcb0, unkcb8;
     uint64_t unkcc0, unkcc8, unkcd0, unkcd8, unkce0, unkce8, unkcf0, unkcf8;
     BGSCharacterTint::Entries* pTintingData;
-    uint64_t unkd08;
+    uint64_t pComplexion;
     TESRace* pCharGenRace;
 };
 
@@ -539,7 +539,7 @@ public:
     uint64_t unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160;
     uint64_t unk168, unk170, unk178, unk180, unk188, unk190, unk198;
     unsigned int uiRaceFlags;
-    unsigned int unk1a4;
+    unsigned int Data_fAccelerate;
     uint64_t unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200;
     uint64_t unk208, unk210, unk218, unk220, unk228, unk230, unk238, unk240, unk248, unk250, unk258, unk260;
     uint64_t unk268, unk270, unk278, unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0, unk2b8, unk2c0;

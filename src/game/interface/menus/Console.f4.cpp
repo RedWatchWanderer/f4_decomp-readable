@@ -474,29 +474,29 @@ public:
     void* unk008;                   // 0x008
     void* unk010;                   // 0x010
     void* unk018;                   // 0x018
-    void* unk020;                   // 0x020
+    void* MenuObj_pObjectInterface;                   // 0x020
     void* unk028;                   // 0x028
-    void* unk030;                   // 0x030
-    void* unk038;                   // 0x038
-    void* unk040;                   // 0x040
-    void* unk048;                   // 0x048
-    void* unk050;                   // 0x050
+    void* MenuObj_mValue;                   // 0x030
+    void* MenuObj_DataAux;                   // 0x038
+    void* pUIMovie_pObject;                   // 0x040
+    void* CustomRendererName_pData;                   // 0x048
+    void* MenuName_pData;                   // 0x050
     void* unk058;                   // 0x058
     void* unk060;                   // 0x060
     void* unk068;                   // 0x068
-    void* unk070;                   // 0x070
+    void* ShaderFXObjectsA_pBuffer;                   // 0x070
     void* unk078;                   // 0x078
     void* unk080;                   // 0x080
-    void* unk088;                   // 0x088
-    void* unk090;                   // 0x090
-    void* unk098;                   // 0x098
+    void* pFilterHolder__Myptr;                   // 0x088
+    void* pButtonHintBar_mc__Myptr;                   // 0x090
+    void* CachedColorFXInfosA_pBuffer;                   // 0x098
     void* unk0A0;                   // 0x0A0
     void* unk0A8;                   // 0x0A8
-    void* unk0B0;                   // 0x0B0
+    void* CachedBackgroundFXInfosA_pBuffer;                   // 0x0B0
     void* unk0B8;                   // 0x0B8
     void* unk0C0;                   // 0x0C0
     void* unk0C8;                   // 0x0C8
-    void* unk0D0;                   // 0x0D0
+    void* MenuHUDMode_AlignedBuffer;                   // 0x0D0
     void* unk0D8;                   // 0x0D8
     void* pRumbleLock;              // 0x0E0  Rumble::AutoRumblePause*
     bool bMinimized;                // 0x0E8
@@ -2725,7 +2725,7 @@ public:
     void SetTemporary();
 
     void* vtable;
-    void* unk08;
+    void* SourceFiles_pArray;
     uint32_t iFormFlags;
     uint32_t iFormID;
     void* unk18;
@@ -2739,15 +2739,15 @@ public:
     void* unk20;
     void* unk28;
     void* unk30;
-    void* unk38;
-    void* unk40;
+    void* m_text;
+    void* m_data;
     void* unk48;
     void* unk50;
-    Unknown_Value* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
-    void* unk78;
+    Unknown_Value* pParentQuest;
+    void* listRefObjects_m_item;
+    void* listRefObjects_m_pkNext;
+    void* listVariables_m_item;
+    void* listVariables_m_pkNext;
 };
 
 // A command typed into the console and the command run for each selected reference.  src: PC_PDB_2019 ConsoleCommand
@@ -2781,8 +2781,8 @@ uint32_t Unknown_Array::BSTArray_ConsoleCommand_BSTArrayHeapAllocator_Add()
             new (pCommand) ConsoleCommand;
             pCommand->Command.SetTemporary();
             pCommand->ForEachCommand.SetTemporary();
-            pCommand->Command.unk58 = Console_pScopeQuest;
-            pCommand->ForEachCommand.unk58 = Console_pScopeQuest;
+            pCommand->Command.pParentQuest = Console_pScopeQuest;
+            pCommand->ForEachCommand.pParentQuest = Console_pScopeQuest;
         }
     }
     return index;

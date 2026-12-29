@@ -292,9 +292,9 @@ struct Segment
 {
     uint32_t start;   // 00
     uint32_t size;    // 04
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
+    uint32_t Start_z;
+    uint32_t End_x;
+    uint32_t End_y;
 };
 
 struct Block

@@ -1325,6 +1325,7 @@ void ActorEquipManager::Unequip<SpellItem*, MagicEquipParams>(Actor* apEquipper,
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ActorEquipManager_Unequip {
+class BGSEquipSlot;
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 

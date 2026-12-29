@@ -1032,7 +1032,7 @@ void NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll(void* map);
 struct Actor
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -1044,10 +1044,10 @@ struct Actor
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
     void* templateForm;
@@ -1306,18 +1306,18 @@ namespace ns_TESActorBaseData_SetFlagBit {
 class TESForm {
 public:
     virtual ~TESForm();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void V05();
     virtual void V06();
-    virtual void V07();
-    virtual void V08();
-    virtual void V09();
-    virtual void V0a();
-    virtual void V0b();
-    virtual void V0c();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
     virtual void MarkChanged(uint32_t flags);       // +0x68
     virtual void MarkChangedForSave(uint32_t flags);  // +0x70
     uint8_t unk08[0x60];
@@ -1391,7 +1391,7 @@ struct TESActorBaseData
 {
     void* vtable;                             // 0x00
     uint32_t flags;                           // 0x08
-    uint16_t unk0C;                           // 0x0c
+    uint16_t actorData_sXPValueOffset;                           // 0x0c
     uint16_t level;                           // 0x0e
     uint16_t calcMinLevel;                    // 0x10
     uint16_t calcMaxLevel;                    // 0x12

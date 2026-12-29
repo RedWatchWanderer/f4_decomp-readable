@@ -173,7 +173,7 @@ namespace BSRandom { float Float(float afMin, float afMax); }
 class BGSObjectInstance
 {
 public:
-    void* unknown000;
+    void* pObject;
     BGSObjectInstance& operator=(const BGSObjectInstance& arOther);
 };
 
@@ -254,7 +254,7 @@ public:
 class ActorValue : public BSTSingletonImplicit<ActorValue>
 {
 public:
-    unsigned char unknown000[0xd8];
+    unsigned char pObject[0xd8];
     ActorValueInfo* pHEALTH;
 };
 
@@ -316,20 +316,20 @@ public:
 class NiNode : public NiAVObject
 {
 public:
-    unsigned char unknown0b0[0x58];
-    unsigned __int64 unknown108;
-    unsigned __int64& QFlags() { return unknown108; }
-    bool GetFlag(unsigned int auiBit) const { return ((unknown108 >> auiBit) & 1) != 0; }
+    unsigned char InitItemImpl[0x58];
+    unsigned __int64 m_uFlags_Flags;
+    unsigned __int64& QFlags() { return m_uFlags_Flags; }
+    bool GetFlag(unsigned int auiBit) const { return ((m_uFlags_Flags >> auiBit) & 1) != 0; }
 };
 
 class BSFadeNode : public NiNode
 {
 public:
-    void ResetFade() { fPreviousMaxA = 1.0f; fCurrentDecalFade = 1.0f; unknown1a0 = 1.0f; QFlags() |= 0x2000000000ui64; }
-    unsigned char unknown110[0x90];
-    float unknown1a0;
+    void ResetFade() { fPreviousMaxA = 1.0f; fCurrentDecalFade = 1.0f; fCurrentFade = 1.0f; QFlags() |= 0x2000000000ui64; }
+    unsigned char GetObstacle[0x90];
+    float fCurrentFade;
     float fCurrentDecalFade;
-    unsigned char unknown1a8[0xc];
+    unsigned char GetTextForParsedSubTag[0xc];
     float fPreviousMaxA;
 };
 
@@ -344,8 +344,8 @@ class NiControllerManager
 public:
     static NiControllerManager* GetNiControllerManager(const NiObjectNET* apObject);
     NiControllerSequence* GetSequenceByName(const BSFixedString& arName);
-    unsigned char unknown000[0x10];
-    unsigned short unknown010;
+    unsigned char pObject[0x10];
+    unsigned short m_uFlags_Flags;
 };
 
 class ExtraDataList
@@ -409,9 +409,9 @@ struct DestructibleObjectData
     unsigned char unknown005[3];
     DestructibleObjectStage** pStages;
     unsigned char unknown010[8];
-    unsigned int unknown018;
+    unsigned int iReplacementModelRefCount;
     unsigned int unknown01c;
-    void* unknown020;
+    void* spPreloadedReplacementModels_m_pObject;
 };
 
 class MagicItem;
@@ -441,9 +441,9 @@ class TESForm
 public:
     virtual ~TESForm();
     virtual void unknownVirtual008(); // +0x8
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unknown028();
     virtual void unknown030();
     virtual void InitializeData();
@@ -453,7 +453,7 @@ public:
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
     virtual bool AddChange(int aiChangeFlags); // +0x68
-    virtual void unknown070();
+    virtual void RemoveChange();
     virtual void FindInFileFast();
     virtual void CheckSaveGame();
     virtual void SaveGame();
@@ -461,7 +461,7 @@ public:
     virtual void InitLoadGame();
     virtual void FinishLoadGame();
     virtual void Revert();
-    virtual void unknown0b0();
+    virtual void InitItemImpl();
     virtual void GetRevertFile();
     virtual void GetDescriptionOwnerFile();
     virtual void GetSavedFormType();
@@ -472,8 +472,8 @@ public:
     virtual void IsHeadingMarker();
     virtual void IsHeadtrackMarker();
     virtual void GetDangerous();
-    virtual void unknown108();
-    virtual void unknown110();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
     virtual void QIsLODLandObject();
     virtual void GetOnLocalMap();
     virtual void GetMustUpdate();
@@ -491,8 +491,8 @@ public:
     virtual void IsWater();
     virtual void unknown190();
     virtual void unknown198();
-    virtual void unknown1a0();
-    virtual void unknown1a8();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
     virtual void Copy();
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
@@ -503,14 +503,14 @@ public:
     virtual void IsParentFormTree();
     virtual void IsFormTypeChild();
     virtual void LoopingActivate();
-    virtual void unknown200();
+    virtual void Activate();
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
     virtual void GetObjectTemplate();
     virtual void GetPreviewTransform();
     virtual void GetSoundTagComponent();
-    virtual void unknown238();
+    virtual void GetFilledSlots();
     virtual void GetFilledSlotsImpl();
     virtual void GetDesirability();
     void SetDestroyed(bool abDestroyed);
@@ -679,7 +679,7 @@ class Projectile : public TESObjectREFR
 public:
     void Kill();
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> GetShooter() const { return hShooter; }
-    unsigned char unknown110[0x98];
+    unsigned char GetObstacle[0x98];
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> hShooter;
     unsigned char unknown1ac[0x8c];
     BGSObjectInstance unknown238;
@@ -689,7 +689,7 @@ class Explosion : public TESObjectREFR
 {
 public:
     static Explosion* SpawnExplosion(SpawnExplosionData& arData);
-    unsigned char unknown110[0x4a0];
+    unsigned char GetObstacle[0x4a0];
     BGSObjectInstance WeaponSource;
 };
 
@@ -720,7 +720,7 @@ class bhkWorld
 public:
     static bool Activate(NiAVObject* apObject, bool abValue1, bool abValue2, bool abValue3);
     static bool SetMotion(NiAVObject* apObject, hknpMotionPropertiesId::Preset aePreset, bool abValue1, bool abValue2, bool abValue3);
-    unsigned char unknown000[0x60];
+    unsigned char pObject[0x60];
     hkRefPtr<hknpBSWorld> spWorldNP;
 };
 
@@ -955,9 +955,9 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
             FindModelSwapNodes(apRef->Get3D(), oldModelSwapNodes);
             if (!oldModelSwapNodes.QEmpty()) oldModelSwapNodeTransform = oldModelSwapNodes[0]->GetWorldTransform();
             bool bHasReplacement = false;
-            if (pData->unknown020)
+            if (pData->spPreloadedReplacementModels_m_pObject)
             {
-                _InterlockedIncrement(reinterpret_cast<long*>(&pData->unknown018));
+                _InterlockedIncrement(reinterpret_cast<long*>(&pData->iReplacementModelRefCount));
                 bHasReplacement = true;
             }
             bool bUnderwater = apRef->QUnderwater();
@@ -1084,7 +1084,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
                     data.Origin.z = loc.z;
                     data.Rotation = rot;
                     Explosion* pSpawnedExplosion = Explosion::SpawnExplosion(data);
-                    if (pSpawnedExplosion && pProjectile->unknown238.unknown000) pSpawnedExplosion->WeaponSource = pProjectile->unknown238;
+                    if (pSpawnedExplosion && pProjectile->unknown238.pObject) pSpawnedExplosion->WeaponSource = pProjectile->unknown238;
                 }
                 else
                 {
@@ -1117,7 +1117,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
                             NiControllerSequence* pSequence = pManager->GetSequenceByName(pStage->kAnimationEvent);
                             if (pSequence)
                             {
-                                pManager->unknown010 |= 8;
+                                pManager->m_uFlags_Flags |= 8;
                                 pSequence->Activate(0, true, 1.0f, 0.0f, 0, false);
                             }
                         }

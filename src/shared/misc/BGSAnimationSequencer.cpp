@@ -160,9 +160,9 @@ class BGSActionData
 {
 public:
     virtual ~BGSActionData();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void GetActorState();
+    virtual void GetActionQueue();
+    virtual void GetAnimationSequencer();
     virtual BGSActionData* CreateCopy() const;
 
     TESObjectREFR* pSource;

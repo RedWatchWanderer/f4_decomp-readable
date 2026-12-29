@@ -478,10 +478,10 @@ public:
     virtual bool AddTarget(MagicTarget::AddTargetData&);
     virtual TESObjectREFR* GetTargetStatsObject();
     virtual bool MagicTargetIsActor();
-    virtual void unknown020();
+    virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect(ActiveEffect*);
-    virtual void unknown030();
-    virtual void unknown038();
+    virtual void CanAddActiveEffect();
+    virtual void GetActiveEffectList();
     virtual float CheckResistance(const MagicItem*, EffectItem*, TESBoundObject*) const;
 
 protected:
@@ -1161,7 +1161,7 @@ extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 class BGSKeyword : public TESForm
 {
 public:
-    unsigned char unknown020[0x8];
+    unsigned char IsInvulnerable[0x8];
 };
 
 // src: PDB 1.10.155 (class BGSAction, base, member uiIndex, the size, 0x30)
@@ -1646,8 +1646,8 @@ class RefrInteraction
 {
 public:
     virtual ~RefrInteraction();
-    virtual void Unk01();
-    virtual BSPointerHandle<Actor> Unk02() const;   // slot 2: the interaction's actor handle (name unknown)
+    virtual void QueuedSync();
+    virtual BSPointerHandle<Actor> GetTargetActorHandle() const;   // slot 2: the interaction's actor handle (name unknown)
 
     volatile long uiRefCount;   // 0x08
 };
@@ -1699,7 +1699,7 @@ BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > Actor::GetMountHandle() c
     BSPointerHandle<Actor> hMount;
     BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> spinteraction;
     if (!TestFlag1() && spExtraList->HasType(0xa9) && GetInteraction(spinteraction))
-        hMount = spinteraction->Unk02();
+        hMount = spinteraction->GetTargetActorHandle();
     return hMount;
 }
 }   // namespace ns_Actor_GetMountHandle

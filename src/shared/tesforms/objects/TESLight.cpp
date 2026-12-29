@@ -735,7 +735,7 @@ class TESBoundObject : public TESForm
 {
 public:
     uint64_t unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60;
+    uint64_t SoundTagComponent;
 };
 
 class BGSModelMaterialSwap : public BaseFormComponent
@@ -747,7 +747,7 @@ public:
 class TESIcon : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t TextureName_pData;
 };
 
 class BGSMessageIcon : public BaseFormComponent
@@ -771,19 +771,19 @@ public:
 class BGSDestructibleObjectForm : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t pData;
 };
 
 class BGSEquipType : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t pEquipSlot;
 };
 
 class BGSPropertySheet : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t pProperties;
 };
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase

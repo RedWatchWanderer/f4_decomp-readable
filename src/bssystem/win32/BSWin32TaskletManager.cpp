@@ -14532,11 +14532,11 @@ class BSTaskletManager
 {
 public:
     virtual ~BSTaskletManager();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
+    virtual void SetTaskletThreadPriority();
+    virtual void ShutdownAllTasks();
+    virtual void IsTaskletThread();
+    virtual void CreateTaskGroupData();
+    virtual void OpenTaskGroupData();
     virtual bool AttachTaskData(BSTaskletGroupData* apGroupData, BSTaskletData* apTaskData, bool abLastTask);
 };
 
@@ -14692,17 +14692,17 @@ class BSWin32TaskletData
 {
 public:
     virtual void unk00();
-    virtual bool unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual bool OnStartup();
+    virtual void Process();
+    virtual void OnComplete();
 
-    uint8_t m08;
+    uint8_t bYielding;
     uint8_t pad09[7];
-    BSTaskletGroupData* m10;
-    uint8_t m18;
+    BSTaskletGroupData* pGroupData;
+    uint8_t bRunOnStartup;
     uint8_t pad19[3];
-    int32_t m1c;
-    BSWin32TaskletData* m20;
+    int32_t TaskDataLock_uiLock;
+    BSWin32TaskletData* pLink;
 };
 
 // src: PC_PDB_2019 0x141b6c1d0
@@ -14733,8 +14733,8 @@ void BSWin32TaskletManager::ProcessQueue()
                 node = *slot;
                 if (node)
                 {
-                    *slot = node->m20;
-                    group = node->m10;
+                    *slot = node->pLink;
+                    group = node->pGroupData;
                     break;
                 }
             }
@@ -14745,19 +14745,19 @@ void BSWin32TaskletManager::ProcessQueue()
             {
                 if (group->flag42 == zero)
                 {
-                    if (node->m18 == zero || node->unk08())
+                    if (node->bRunOnStartup == zero || node->OnStartup())
                     {
-                        node->m18 = zero;
-                        node->unk10();
+                        node->bRunOnStartup = zero;
+                        node->Process();
                     }
                 }
 
-                if (node->m08 == zero || group->flag42 != zero)
+                if (node->bYielding == zero || group->flag42 != zero)
                 {
-                    node->unk18();
-                    node->m10 = 0;
+                    node->OnComplete();
+                    node->pGroupData = 0;
                     _mm_mfence();
-                    _InterlockedExchange((long*)&node->m1c, (long)zero);
+                    _InterlockedExchange((long*)&node->TaskDataLock_uiLock, (long)zero);
                     EnterCriticalSection((CRITICAL_SECTION*)&group->lock);
                     ++group->count4c;
                     uint32_t count = group->count4c;
@@ -14885,8 +14885,8 @@ public:
     bool bSignaled;
     uint8_t pada[0x6];
     void* InstanceSema;
-    int32_t unk_18;
-    int32_t unk_1c;
+    int32_t InstanceSema_iCount;
+    int32_t InstanceSema_iMaxCount;
 };
 
 extern unsigned char BSTaskletManager_vftable[];
@@ -14897,9 +14897,9 @@ BSTaskletManager* BSTaskletManager_ctor(BSTaskletManager* apThis)
     apThis->bAvailable = false;
     apThis->bSignaled = false;
     void* sema = CreateSemaphoreA(nullptr, 0, 1, nullptr);
-    apThis->unk_1c = 1;
+    apThis->InstanceSema_iMaxCount = 1;
     apThis->InstanceSema = sema;
-    (&apThis->unk_18)[0] = 0;
+    (&apThis->InstanceSema_iCount)[0] = 0;
     return apThis;
 }
 }   // namespace ns_BSTaskletManager_ctor

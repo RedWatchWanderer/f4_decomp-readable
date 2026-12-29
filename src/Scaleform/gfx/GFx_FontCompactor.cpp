@@ -1694,17 +1694,17 @@ class MemoryHeap
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
+	virtual void Size();
+	virtual void GetMemoryStats();
+	virtual void ContainsBlockImpl();
+	virtual void AllocateAlignImpl();
+	virtual void DeallocateAlignImpl();
+	virtual void TryAllocateImpl();
+	virtual void GetName();
+	virtual void Allocate();
 	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
+	virtual void PointerInHeap();
+	virtual void TotalSize();
 	virtual void Deallocate(void* apMemory);
 };
 
@@ -5030,19 +5030,19 @@ namespace ns_Scaleform_HashSetBase_setRawCapacity_ushort_AllocatorGH {
 class MemoryHeap {
 public:
     virtual void v00() = 0;
-    virtual void v08() = 0;
-    virtual void v10() = 0;
-    virtual void v18() = 0;
-    virtual void v20() = 0;
-    virtual void v28() = 0;
-    virtual void v30() = 0;
-    virtual void v38() = 0;
-    virtual void v40() = 0;
-    virtual void v48() = 0;
+    virtual void Size() = 0;
+    virtual void GetMemoryStats() = 0;
+    virtual void ContainsBlockImpl() = 0;
+    virtual void AllocateAlignImpl() = 0;
+    virtual void DeallocateAlignImpl() = 0;
+    virtual void TryAllocateImpl() = 0;
+    virtual void GetName() = 0;
+    virtual void Allocate() = 0;
+    virtual void Deallocate() = 0;
     virtual void* Alloc(size_t size, const AllocInfo* info) = 0; // +0x50
-    virtual void v58() = 0;
+    virtual void TotalSize() = 0;
     virtual void Free(void* ptr) = 0; // +0x60
-    virtual void v68() = 0;
+    virtual void ShouldTrySmallBlockPools() = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, size_t size, const AllocInfo* info) = 0; // +0x70
 };
 
@@ -5258,19 +5258,19 @@ namespace ns_Scaleform_HashSetBase_setRawCapacity_FontCompactor_ContourKeyType {
 class MemoryHeap {
 public:
     virtual void v00() = 0;
-    virtual void v08() = 0;
-    virtual void v10() = 0;
-    virtual void v18() = 0;
-    virtual void v20() = 0;
-    virtual void v28() = 0;
-    virtual void v30() = 0;
-    virtual void v38() = 0;
-    virtual void v40() = 0;
-    virtual void v48() = 0;
+    virtual void Size() = 0;
+    virtual void GetMemoryStats() = 0;
+    virtual void ContainsBlockImpl() = 0;
+    virtual void AllocateAlignImpl() = 0;
+    virtual void DeallocateAlignImpl() = 0;
+    virtual void TryAllocateImpl() = 0;
+    virtual void GetName() = 0;
+    virtual void Allocate() = 0;
+    virtual void Deallocate() = 0;
     virtual void* Alloc(size_t size, const AllocInfo* info) = 0; // +0x50
-    virtual void v58() = 0;
+    virtual void TotalSize() = 0;
     virtual void Free(void* ptr) = 0; // +0x60
-    virtual void v68() = 0;
+    virtual void ShouldTrySmallBlockPools() = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, size_t size, const AllocInfo* info) = 0; // +0x70
 };
 
@@ -5503,11 +5503,11 @@ struct AllocInfo
 class MemoryHeap
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09();
+    virtual void v00(); virtual void Size(); virtual void GetMemoryStats(); virtual void ContainsBlockImpl();
+    virtual void AllocateAlignImpl(); virtual void DeallocateAlignImpl(); virtual void TryAllocateImpl(); virtual void GetName();
+    virtual void Allocate(); virtual void Deallocate();
     virtual void* Alloc(uint64_t size, const AllocInfo* info);    // +0x50
-    virtual void v0b();
+    virtual void TotalSize();
     virtual void Free(void* p);                                            // +0x60
 };
 

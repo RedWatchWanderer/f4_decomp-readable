@@ -61,7 +61,7 @@ extern "C" void* TESLevSpell_vftable_TESLeveledList;
 struct TESLevSpell {
     void* vtable;
     uint8_t unk08[0x12];
-    uint8_t unk1a;
+    uint8_t cFormType;
     uint8_t unk1b[0x4d];
     void* vtable68;
 };
@@ -72,7 +72,7 @@ extern "C" TESLevSpell* TESLevSpell_ctor(TESLevSpell* self)
     TESLeveledList_ctor(&self->vtable68);
     self->vtable = &TESLevSpell_vftable_TESBoundObject;
     self->vtable68 = &TESLevSpell_vftable_TESLeveledList;
-    self->unk1a = 0x55;
+    self->cFormType = 0x55;
     TESForm_SetInitialized(self, true);
     return self;
 }

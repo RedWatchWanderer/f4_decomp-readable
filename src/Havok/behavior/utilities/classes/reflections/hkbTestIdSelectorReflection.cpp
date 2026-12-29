@@ -69,10 +69,10 @@ struct hkStringPtr
 struct hkbTestIdSelector
 {
     virtual void dummy() {}
-    int unk08;
+    int m_memSizeAndRefCount;
     int unk0c;
-    int unk10;
-    int unk14;
+    int m_int;
+    int m_real;
     hkStringPtr str;
 
     hkbTestIdSelector(hkFinishLoadedObjectFlag f) : str(f) {}

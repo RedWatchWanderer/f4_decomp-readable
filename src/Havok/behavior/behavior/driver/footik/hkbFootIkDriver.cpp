@@ -886,10 +886,10 @@ public:
 class hkLifoAllocator {
 public:
     void* vtbl;
-    void* unk08;
+    void* m_impl;
     int m_maxSize;
     void* m_lastFreedBlock;
-    void* unk20;
+    void* m_end;
     void* m_lastAllocedBlock;
 };
 

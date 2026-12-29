@@ -441,9 +441,9 @@ public:
 
 class hkLocalFrame : public hkReferencedObject {
 public:
-  virtual void v0();
-  virtual void v1();
-  virtual void v2();
+  virtual void getLocalTransform();
+  virtual void setLocalTransform();
+  virtual void getLocalPosition();
   virtual void getNearbyFrames(const hkVector4f &target, float maxDistance, hkLocalFrameCollector &collector) const;
   __forceinline void getNearby(const hkVector4f &target, float maxDistance, hkLocalFrameCollector &collector) const throw() {
     getNearbyFrames(target, maxDistance, collector);
@@ -514,28 +514,28 @@ public:
 class hkbPhysicsInterface : public hkReferencedObject {
 public:
   hkbPhysicsLock m_lock;
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
-  virtual void v8();
-  virtual void v9();
-  virtual void v10();
-  virtual void v11();
-  virtual void v12();
-  virtual void v13();
+  virtual void createRagdollInterface();
+  virtual void createCharacterController();
+  virtual void createRagdollController();
+  virtual void isRigidBodyInWorld();
+  virtual void isCollisionEnabled();
+  virtual void getGravity();
+  virtual void step();
+  virtual void endFrame();
+  virtual void getRigidBodyCenterOfMassImpl();
+  virtual void setRigidBodyTransformImpl();
   virtual void getRigidBodyTransform(hkReferencedObject *rigidBody, hkQsTransformf &transformOut) const;
-  virtual void v15();
+  virtual void getRigidBodyFutureTransformImpl();
   virtual const hkLocalFrame *getRigidBodyLocalFrame(hkReferencedObject *rigidBody) const;
-  virtual void v17();
-  virtual void v18();
-  virtual void v19();
-  virtual void v20();
-  virtual void v21();
-  virtual void v22();
-  virtual void v23();
-  virtual void v24();
-  virtual void v25();
+  virtual void setRigidBodyLinearVelocityImpl();
+  virtual void getRigidBodyLinearVelocityImpl();
+  virtual void setRigidBodyAngularVelocityImpl();
+  virtual void getRigidBodyAngularVelocityImpl();
+  virtual void getRigidBodyTypeImpl();
+  virtual void setRigidBodyTypeImpl();
+  virtual void getRigidBodyCollisionFilterInfoImpl();
+  virtual void setRigidBodyCollisionFilterInfoImpl();
+  virtual void disableRigidBodyCollisionImpl();
   virtual void getCharacterOfRigidBody(hkbCharacter *&out, hkReferencedObject *rigidBody, int attribute);
   __forceinline void getTransform(hkReferencedObject *rigidBody, hkQsTransformf &transformOut) const throw() { getRigidBodyTransform(rigidBody, transformOut); }
   __forceinline const hkLocalFrame *getFrame(hkReferencedObject *rigidBody) const throw() { return getRigidBodyLocalFrame(rigidBody); }
@@ -806,15 +806,15 @@ public:
 
 class hkLocalFrame : public hkReferencedObject {
 public:
-  virtual void v0();
-  virtual void v1();
-  virtual void v2();
+  virtual void getLocalTransform();
+  virtual void setLocalTransform();
+  virtual void getLocalPosition();
   virtual void getNearbyFrames(const hkVector4f &target, float maxDistance, hkLocalFrameCollector &collector) const;
   virtual const char *getName() const;
-  virtual void v9();
-  virtual void v10();
-  virtual void v11();
-  virtual void v12();
+  virtual void getParentFrame();
+  virtual void setParentFrame();
+  virtual void getNumChildFrames();
+  virtual void getChildFrame();
   virtual const hkLocalFrameGroup *getGroup() const;
 };
 
@@ -861,14 +861,14 @@ class hkbRagdollInterface {
 public:
   virtual void v0();
   virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
+  virtual void getClassType();
+  virtual void deleteThisReferencedObject();
+  virtual void isInWorld();
+  virtual void clone();
+  virtual void scaleBy();
   virtual hkReferencedObject *getRigidBodyOfBone(int index) const;
-  virtual void v8();
-  virtual void v9();
+  virtual void getConstraintOfBone();
+  virtual void updateConstraints();
   virtual const hkaSkeleton *getSkeleton() const;
 };
 
@@ -882,20 +882,20 @@ class hkbPhysicsInterface {
 public:
   virtual void v0();
   virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
-  virtual void v8();
-  virtual void v9();
-  virtual void v10();
-  virtual void v11();
-  virtual void v12();
-  virtual void v13();
+  virtual void getClassType();
+  virtual void deleteThisReferencedObject();
+  virtual void createRagdollInterface();
+  virtual void createCharacterController();
+  virtual void createRagdollController();
+  virtual void isRigidBodyInWorld();
+  virtual void isCollisionEnabled();
+  virtual void getGravity();
+  virtual void step();
+  virtual void endFrame();
+  virtual void getRigidBodyCenterOfMassImpl();
+  virtual void setRigidBodyTransformImpl();
   virtual void getRigidBodyTransform(hkReferencedObject *rigidBody, hkQsTransformf &transformOut) const;
-  virtual void v15();
+  virtual void getRigidBodyFutureTransformImpl();
   virtual const hkLocalFrame *getRigidBodyLocalFrame(hkReferencedObject *rigidBody) const;
 };
 

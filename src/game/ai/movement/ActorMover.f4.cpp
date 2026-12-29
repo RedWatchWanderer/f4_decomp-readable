@@ -168,7 +168,7 @@ public:
 class MovementControllerNPC : public BSIntrusiveRefCounted
 {
 public:
-    virtual void Unk01();
+    virtual void RegisterInterface();
     virtual void Unk02();
     virtual IMovementPlannerAgent* QueryInterface(const void* apInterfaceID);
 };
@@ -457,7 +457,7 @@ class MovementControllerNPC : public BSIntrusiveRefCounted {
 public:
     // Slot 0, the deleting destructor; called with 1 to destroy and free.  src: reasoned name
     virtual void DeleteThis(uint32_t flags);
-    virtual void Unk08();
+    virtual void RegisterInterface();
     virtual void Unk10();
     // Returns the controller's interface registered under the given id, or null.  src: reasoned name
     virtual UnkPathingInterface* QueryInterface(const UnkInterfaceID& id);
@@ -827,7 +827,7 @@ class MovementControllerNPC
 {
 public:
     virtual void DeleteThis(unsigned int);
-    virtual void Slot08();
+    virtual void RegisterInterface();
     virtual void Slot10();
     virtual IMovementQueryPathingRequest* QueryInterface(void* apType);
     volatile long uiRefCount;
@@ -1037,7 +1037,7 @@ public:
 class MovementMessage {
 public:
     virtual ~MovementMessage();
-    virtual void Unk08();
+    virtual void GetMessageType();
     virtual uint32_t GetType() const;
 
     volatile long refCount;
@@ -1087,7 +1087,7 @@ public:
 class MovementControllerNPC {
 public:
     virtual ~MovementControllerNPC();
-    virtual void Unk08();
+    virtual void RegisterInterface();
     virtual void Unk10();
     virtual IMovementPlayActionInterface* FindInterface(const char* apInterfaceName);
 

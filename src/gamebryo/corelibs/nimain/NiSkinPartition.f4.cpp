@@ -201,13 +201,13 @@ protected:
 // src: RTTI
 class NiSkinPartition : public NiObject {
 public:
-    NiSkinPartition() { field018 = 0; field010 = 0; field020 = 0; }
+    NiSkinPartition() { m_pkPartitions = 0; m_uiPartitions = 0; pPositions = 0; }
     static NiObject* CreateObject();
 
-    uint32_t field010;  // src: reasoned (+0x10)
+    uint32_t m_uiPartitions;  // src: reasoned (+0x10)
     uint32_t unk014;  // src: reasoned (not set by the constructor)
-    void* field018;  // src: reasoned (+0x18)
-    void* field020;  // src: reasoned (+0x20)
+    void* m_pkPartitions;  // src: reasoned (+0x18)
+    void* pPositions;  // src: reasoned (+0x20)
     uint64_t unk028;  // src: reasoned (not set by the constructor)
 };
 

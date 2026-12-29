@@ -90,8 +90,8 @@ public:
     virtual ~BSXAudio2DataSrc();
 
     void* unk08;
-    void* unk10;
-    void* unk18;
+    void* spAsyncStream_pPtr;
+    void* pExtPayload;
     AudioFormat format;           // 20
     uint32_t unk3C;
     uint32_t unk40;
@@ -104,26 +104,26 @@ public:
     uint32_t unk5C;
     uint32_t unk60;
     uint32_t unk64;
-    uint32_t unk68;
+    uint32_t RiffData_CuePointsA_iAllocSize;
     uint32_t unk6C;
-    uint32_t unk70;
+    uint32_t RiffData_CuePointsA_iSize;
     uint32_t unk74;
-    uint32_t unk78;
+    uint32_t RiffData_uiDataIndex;
     uint32_t dataSize;            // 7C
-    uint32_t unk80;
+    uint32_t RiffData_uiDPDSIndex;
     uint32_t packetCount;         // 84
-    uint32_t unk88;
-    uint32_t unk8C;
-    uint32_t unk90;
+    uint32_t RiffData_uiPCMLoopBegin;
+    uint32_t RiffData_uiPCMLoopEnd;
+    uint32_t RiffData_uiFlags;
     uint32_t unk94;
     uint32_t unk98;
     uint32_t unk9C;
-    uint32_t unkA0;
+    uint32_t AsyncBuffer_uiBufferSize;
     uint32_t unkA4;
     uint32_t unkA8;
     uint32_t unkAC;
-    uint32_t unkB0;
-    uint32_t unkB4;
+    uint32_t AsyncBuffer_uiDataRequestSize;
+    uint32_t AsyncBuffer_uiDataSize;
     uint32_t unkB8;
     uint32_t unkBC;
     uint32_t* packetCumulativeBytes;  // C0
@@ -170,11 +170,11 @@ struct BSXAudio2DataSrc
     int f48;
     int f4c;
     char pad50[0x2c];
-    int f7c;
+    int RiffData_uiDataSize;
     char pad80[4];
-    int f84;
+    int RiffData_uiDPDSPackets;
     char pad88[4];
-    int f8c;
+    int RiffData_uiPCMLoopEnd;
     int flags;
     char pad94[0x2c];
     int* table;
@@ -190,7 +190,7 @@ extern "C" unsigned int BSXAudio2DataSrc_GetDecayMS(BSXAudio2DataSrc* self)
     {
         unsigned char low = (unsigned char)((unsigned int)self->flags >> 3);
         if ((low & 1) != 0)
-            total = self->f8c;
+            total = self->RiffData_uiPCMLoopEnd;
         else
             total = (int)BSXAudio2DataSrc_GetTotalSamples(self);
         break;
@@ -205,11 +205,11 @@ extern "C" unsigned int BSXAudio2DataSrc_GetDecayMS(BSXAudio2DataSrc* self)
         switch (t)
         {
         case 1:
-            result = (unsigned int)self->f7c / self->f2c;
+            result = (unsigned int)self->RiffData_uiDataSize / self->f2c;
             break;
         case 0x161:
         {
-            unsigned int idx = (unsigned int)self->f84 - 1;
+            unsigned int idx = (unsigned int)self->RiffData_uiDPDSPackets - 1;
             unsigned int* arr = (unsigned int*)self->table;
             unsigned int f2e2 = self->f2e;
             unsigned int v = arr[idx] << 3;

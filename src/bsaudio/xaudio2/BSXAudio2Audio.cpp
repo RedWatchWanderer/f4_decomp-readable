@@ -73,19 +73,19 @@ extern "C" void BSAudio_dtor(void* self);
 
 struct BSXAudio2Audio {
     void* vtable;
-    void* unk08;
+    void* pListener;
 };
 
 extern "C" void BSXAudio2Audio_dtor(BSXAudio2Audio* self)
 {
     self->vtable = &BSXAudio2Audio_vftable;
-    void* p = self->unk08;
+    void* p = self->pListener;
     if (p != nullptr) {
         void** vt = *reinterpret_cast<void***>(p);
         typedef void (*Fn)(void*, int);
         reinterpret_cast<Fn>(vt[0])(p, 1);
     }
-    self->unk08 = nullptr;
+    self->pListener = nullptr;
     BSXAudio2GameSound_ClearDefaultOutputMatrices();
     BSAudio_dtor(self);
 }

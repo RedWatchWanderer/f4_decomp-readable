@@ -1057,29 +1057,29 @@ namespace ns_BarterMenu_GetInventoryItemByListIndex {
 struct BarterMenu
 {
     uint8_t pad0[0x200];
-    void* m200;
+    void* PlayerInv_StackedEntriesA_pBuffer;
     uint8_t pad208[0x8];
-    unsigned int m210;
+    unsigned int PlayerInv_StackedEntriesA_iSize;
     uint8_t pad214[0x4];
-    unsigned char m218;
+    unsigned char PlayerInv_bEntriesInvalid;
     uint8_t pad219[0x67];
-    void* m280;
+    void* ContainerInv_StackedEntriesA_pBuffer;
     uint8_t pad288[0x8];
-    unsigned int m290;
+    unsigned int ContainerInv_StackedEntriesA_iSize;
     uint8_t pad294[0x4];
-    unsigned char m298;
+    unsigned char ContainerInv_bEntriesInvalid;
     uint8_t pad299[0x23f];
-    void* m4d8;
+    void* PlayerTentativeInv_StackedEntriesA_pBuffer;
     uint8_t pad4e0[0x8];
-    unsigned int m4e8;
+    unsigned int PlayerTentativeInv_StackedEntriesA_iSize;
     uint8_t pad4ec[0x4];
-    unsigned char m4f0;
+    unsigned char PlayerTentativeInv_bEntriesInvalid;
     uint8_t pad4f1[0x67];
-    void* m558;
+    void* ContainerTentativeInv_StackedEntriesA_pBuffer;
     uint8_t pad560[0x8];
-    unsigned int m568;
+    unsigned int ContainerTentativeInv_StackedEntriesA_iSize;
     uint8_t pad56c[0x4];
-    unsigned char m570;
+    unsigned char ContainerTentativeInv_bEntriesInvalid;
 };
 
 extern uint8_t InventoryUserUIInterface_INVALID_ENTRY;
@@ -1089,36 +1089,36 @@ void* BarterMenu_GetInventoryItemByListIndex(BarterMenu* apThis, unsigned char a
     int value;
     if (aInContainer != 0)
     {
-        value = apThis->m568;
+        value = apThis->ContainerTentativeInv_StackedEntriesA_iSize;
     }
     else
     {
-        value = apThis->m4e8;
+        value = apThis->PlayerTentativeInv_StackedEntriesA_iSize;
     }
     if ((unsigned int)aIndex < (unsigned int)value)
     {
         if (aInContainer != 0)
         {
-            if (apThis->m570 == 0)
+            if (apThis->ContainerTentativeInv_bEntriesInvalid == 0)
             {
                 if (aIndex >= 0)
                 {
-                    if ((unsigned int)aIndex < apThis->m568)
+                    if ((unsigned int)aIndex < apThis->ContainerTentativeInv_StackedEntriesA_iSize)
                     {
-                        return (uint8_t*)apThis->m558 + (((unsigned __int64)(unsigned int)aIndex) << 5);
+                        return (uint8_t*)apThis->ContainerTentativeInv_StackedEntriesA_pBuffer + (((unsigned __int64)(unsigned int)aIndex) << 5);
                     }
                 }
             }
         }
         else
         {
-            if (apThis->m4f0 == 0)
+            if (apThis->PlayerTentativeInv_bEntriesInvalid == 0)
             {
                 if (aIndex >= 0)
                 {
-                    if ((unsigned int)aIndex < apThis->m4e8)
+                    if ((unsigned int)aIndex < apThis->PlayerTentativeInv_StackedEntriesA_iSize)
                     {
-                        return (uint8_t*)apThis->m4d8 + (((unsigned __int64)(unsigned int)aIndex) << 5);
+                        return (uint8_t*)apThis->PlayerTentativeInv_StackedEntriesA_pBuffer + (((unsigned __int64)(unsigned int)aIndex) << 5);
                     }
                 }
             }
@@ -1129,26 +1129,26 @@ void* BarterMenu_GetInventoryItemByListIndex(BarterMenu* apThis, unsigned char a
         aIndex -= value;
         if (aInContainer != 0)
         {
-            if (apThis->m298 == 0)
+            if (apThis->ContainerInv_bEntriesInvalid == 0)
             {
                 if (aIndex >= 0)
                 {
-                    if ((unsigned int)aIndex < apThis->m290)
+                    if ((unsigned int)aIndex < apThis->ContainerInv_StackedEntriesA_iSize)
                     {
-                        return (uint8_t*)apThis->m280 + (((unsigned __int64)(unsigned int)aIndex) << 5);
+                        return (uint8_t*)apThis->ContainerInv_StackedEntriesA_pBuffer + (((unsigned __int64)(unsigned int)aIndex) << 5);
                     }
                 }
             }
         }
         else
         {
-            if (apThis->m218 == 0)
+            if (apThis->PlayerInv_bEntriesInvalid == 0)
             {
                 if (aIndex >= 0)
                 {
-                    if ((unsigned int)aIndex < apThis->m210)
+                    if ((unsigned int)aIndex < apThis->PlayerInv_StackedEntriesA_iSize)
                     {
-                        return (uint8_t*)apThis->m200 + (((unsigned __int64)(unsigned int)aIndex) << 5);
+                        return (uint8_t*)apThis->PlayerInv_StackedEntriesA_pBuffer + (((unsigned __int64)(unsigned int)aIndex) << 5);
                     }
                 }
             }
@@ -1447,37 +1447,37 @@ public:
     };
 
     virtual ~ContainerMenuBase();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
+    virtual void PassesRenderConditionText();
+    virtual void SetIsTopButtonBar();
+    virtual void OnMenuStackChanged();
+    virtual void OnMenuDisplayStateChanged();
+    virtual void OnAddedToMenuStack();
+    virtual void OnRemovedFromMenuStack();
+    virtual void CanAdvanceMovie();
+    virtual void CanHandleWhenDisabled();
+    virtual void OnButtonEventRelease();
+    virtual void CacheShaderFXQuadsForRenderer_Impl();
+    virtual void TransferCachedShaderFXQuadsForRenderer();
+    virtual void SetViewportRect();
+    virtual void AppendShaderFXInfos();
+    virtual void ConfirmInvestment();
+    virtual void DoItemTransfer();
+    virtual void GetDisplayBarterValues();
+    virtual void GetCanEquipItem();
+    virtual void GetIsItemEquipped();
+    virtual void ToggleItemEquipped();
+    virtual void GetItemValue();
+    virtual void GetInventoryItemByListIndex();
+    virtual void PopulateMenuObj();
+    virtual void SetMenuSuppressed();
     virtual void UpdateEncumbranceAndCaps(bool abInContainer, int aiCapsDelta) throw();
-    virtual void Slot31();
+    virtual void UpdateItemPickpocketInfo();
     virtual void UpdateList(bool abInContainer);
 
 protected:

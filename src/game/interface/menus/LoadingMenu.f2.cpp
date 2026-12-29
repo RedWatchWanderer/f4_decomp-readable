@@ -484,15 +484,15 @@ class BSDynamicTriShape;
 class BSGeometry {
 public:
   virtual void v00();
-  virtual void v01();
-  virtual void v02();
+  virtual void DeleteThis();
+  virtual void GetRTTI();
   virtual void v03();
   virtual void v04();
-  virtual void v05();
-  virtual void v06();
-  virtual void v07();
-  virtual void v08();
-  virtual void v09();
+  virtual void IsSwitchNode();
+  virtual void IsFadeNode();
+  virtual void IsMultiBoundNode();
+  virtual void IsGeometry();
+  virtual void IsTriStrips();
   virtual BSDynamicTriShape *IsDynamicTriShape();
   char pad08[0x68];
   NiTransform kWorld;

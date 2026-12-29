@@ -243,7 +243,7 @@ struct hkClass
 	                   const hkClassMember* a_declaredMembers, int32_t a_numDeclaredMembers, const void* a_defaults,
 	                   const hkCustomAttributes* a_attributes, uint32_t a_flags, uint32_t a_describedVersion);
 
-	uint64_t unk00;  // 00
+	uint64_t m_name;  // 00
 };
 
 extern hkClass hclBoneSpaceDeformerLocalBlockPNClass;

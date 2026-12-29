@@ -98,8 +98,8 @@ class BGSLoadGameBuffer
 {
 public:
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Buffer_pBuffer;
+    uint64_t Buffer_pScrapHeap;
     uint64_t unk18;
     uint64_t unk20;
 };
@@ -126,12 +126,12 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
 };
 
 class TESBoundAnimObject : public TESBoundObject
@@ -145,13 +145,13 @@ public:
     unsigned int unk0c;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t pDeathItem;
+    uint64_t pVoiceType;
+    uint64_t pBaseTemplateForm;
+    uint64_t ppTemplateFormA;
+    uint64_t pLegendChance;
+    uint64_t pLegendTemplate;
+    uint64_t FactionsA_pBuffer;
     uint64_t unk58;
     uint64_t unk60;
 };
@@ -159,14 +159,14 @@ public:
 class TESContainer : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t pContainerObjectsA;
     uint64_t unk10;
 };
 
 class TESSpellList : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t pSpellData;
 };
 
 class TESAIForm : public BaseFormComponent
@@ -174,14 +174,14 @@ class TESAIForm : public BaseFormComponent
 public:
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t AIPackList_listPackages_m_item;
+    uint64_t AIPackList_listPackages_m_pkNext;
 };
 
 class TESFullName : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t strFullName_StringData_pData;
 };
 
 // Q14: the health read is an inline member of the actor value owner part, so the call adjusts the
@@ -1239,9 +1239,9 @@ class BaseExtraList
 public:
     bool RemoveExtra(unsigned char aeType);
 
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pHead;
+    uint64_t ppTail;
+    uint64_t pFlags;
 };
 
 class ExtraDataList : public BSIntrusiveRefCounted
@@ -1315,7 +1315,7 @@ class BGSDefaultObjectManager
 {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;

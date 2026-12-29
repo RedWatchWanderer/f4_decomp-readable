@@ -323,9 +323,9 @@ struct ActionOutput {
 class BGSActionData : public ActionInput_ctor_, public ActionOutput {
 public:
     BGSActionData(int type, Actor* actor, void* action, void* target = 0, ActionDataVal h = 0.0f)
-        : ActionInput_ctor_(type, actor, action, target, h), f58(0) {}
+        : ActionInput_ctor_(type, actor, action, target, h), uiFlags(0) {}
     virtual ~BGSActionData() { }
-    uint32_t f58;
+    uint32_t uiFlags;
 };
 class TESActionData : public BGSActionData {
 public:

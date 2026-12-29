@@ -163,7 +163,7 @@ class TESDescription : public BaseFormComponent
 public:
     uint32_t uiFileOffset;
     uint32_t uiChunkOffset;
-    uint32_t unk10;
+    uint32_t DescriptionText_uiID;
     uint32_t unk14;
 };
 

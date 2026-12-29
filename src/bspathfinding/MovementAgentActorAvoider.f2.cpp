@@ -59,7 +59,7 @@ public:
 class IMovementControllerRegisterInterface {
 public:
     virtual void v0();
-    virtual void v1();
+    virtual void RegisterInterface();
     virtual void v2();
     virtual IMovementPathManager* QueryInterface(const void* apID) const;
 };
@@ -68,19 +68,19 @@ extern char IMovementQueryPathFollowing_TypeString[];
 class IMovementState {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
+    virtual void DoGetCurrentMaxSpeeds();
+    virtual void DoGetMovementRadius();
     virtual float GetWidth() const;
-    virtual void v13();
+    virtual void DoGetMovementLength();
     virtual float GetHeight() const;
 };
 

@@ -120,13 +120,13 @@ public:
     static void operator delete(void* memory) {
         MemoryManager::Instance().Deallocate(memory, false);
     }
-    Movie() : hBink(0), unk10(0), unk18(0), unk20(1), unk24(1.0f),
+    Movie() : hBink(0), pTextureSet(0), unk18(0), unk20(1), fScale(1.0f),
               unk28(0), unk2c(0), unk30(0), unk34(0) {}
     void* hBink;
-    void* unk10;
+    void* pTextureSet;
     void* unk18;
     unsigned int unk20;
-    float unk24;
+    float fScale;
     unsigned int unk28, unk2c, unk30;
     unsigned short unk34;
 };

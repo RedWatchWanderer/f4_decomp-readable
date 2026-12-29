@@ -72,7 +72,7 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    unsigned char unknown008[0x12];
+    unsigned char spRef_m_pObject[0x12];
     uint8_t formType;   // 1A (ENUM_FORM_ID: 0x41 is kACHR)
 };
 
@@ -97,12 +97,12 @@ public:
     virtual ~TESActionData();
     ActorState* GetActorState() const;
 
-    TESObjectREFR* unknown008;   // 008
+    TESObjectREFR* spRef_m_pObject;   // 008
 };
 
 ActorState* TESActionData::GetActorState() const
 {
-    TESObjectREFR* reference = unknown008;
+    TESObjectREFR* reference = spRef_m_pObject;
     Actor* actor = NULL;
     if (reference)
         actor = reference->formType == 0x41 ? static_cast<Actor*>(reference) : NULL;

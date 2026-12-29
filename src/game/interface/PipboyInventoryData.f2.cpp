@@ -751,10 +751,10 @@ class PipboyValue
 {
 public:
     virtual ~PipboyValue();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     virtual void SetDirty();
 };
 
@@ -981,10 +981,10 @@ class PipboyValue
 {
 public:
     virtual ~PipboyValue();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     virtual void SetDirty();   // slot 5: marks the value changed for the next Pipboy update
 
     char unk08[0x18 - 0x08];

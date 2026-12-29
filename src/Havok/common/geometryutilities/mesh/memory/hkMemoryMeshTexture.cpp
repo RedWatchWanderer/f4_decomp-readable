@@ -135,7 +135,7 @@ template <typename T> struct hkArrayBase {
 class hkMeshTexture {
 public:
     enum Format { F0, F1, F2, F3, F4, F5 };
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v0(); virtual void v1(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void getData();
     virtual void setData(unsigned char* data, int size, Format format) = 0;
     uint64_t pad8;
 };

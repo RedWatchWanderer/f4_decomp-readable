@@ -99,14 +99,14 @@ struct BINKTEXTURESET {
 class MoviePlayer {
 public:
   virtual void Unk00();
-  virtual void Unk01();
-  virtual void Unk02();
-  virtual void Unk03();
-  virtual void Unk04();
-  virtual void Unk05();
-  virtual void Unk06();
-  virtual void Unk07();
-  virtual void Unk08();
+  virtual void MuteAudio();
+  virtual void UnmuteAudio();
+  virtual void PauseMusic();
+  virtual void UnPauseMusic();
+  virtual void SuspendAudioThread();
+  virtual void ResumeAudioThread();
+  virtual void LockRenderer();
+  virtual void UnlockRenderer();
   virtual unsigned int GetScreenWidth();
   virtual unsigned int GetScreenHeight();
 };

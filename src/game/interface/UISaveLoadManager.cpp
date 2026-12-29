@@ -68,8 +68,8 @@ public:
     void DeleteSaveGameList();
 
     uint8_t unk00[0x140];
-    void* field140;                     // 0x140
-    void* field148;                     // 0x148
+    void* pSysUtilSaveCompleteCallback;                     // 0x140
+    void* pSysUtilLoadCompleteCallback;                     // 0x148
 };
 
 extern BGSSaveLoadManager* pSaveLoadManager;
@@ -104,8 +104,8 @@ void UISaveLoadManager::Shutdown()
     uiCurrIndex = 0;
     uiLastBatchUpdateTime = 0;
     bLoadingSaves = false;
-    pSaveLoadManager->field140 = 0;
-    pSaveLoadManager->field148 = 0;
+    pSaveLoadManager->pSysUtilSaveCompleteCallback = 0;
+    pSaveLoadManager->pSysUtilLoadCompleteCallback = 0;
 }
 }   // namespace ns_UISaveLoadManager_Shutdown
 

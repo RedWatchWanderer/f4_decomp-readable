@@ -12381,7 +12381,7 @@ extern void* HeadTrackingOnHandler_vftable;                   // ??_7HeadTrackin
 // The handler is a 16-byte object: vtable pointer at +0x00, one dword at +0x08.
 struct HeadTrackingOnHandler {
     void* vtable;                             // +0x00
-    uint32_t field08;                         // +0x08
+    uint32_t uiRefCount;                         // +0x08
 };
 
 void* BSTDerivedCreator_Create_HeadTrackingOnHandler()
@@ -12393,7 +12393,7 @@ void* BSTDerivedCreator_Create_HeadTrackingOnHandler()
     if (object) {
         HeadTrackingOnHandler* p = (HeadTrackingOnHandler*)object;
         p->vtable = &HeadTrackingOnHandler_vftable;
-        p->field08 = 0;
+        p->uiRefCount = 0;
         return object;
     }
     return nullptr;

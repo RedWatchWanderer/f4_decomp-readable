@@ -1057,12 +1057,12 @@ public:
         float m_density;
     };
 
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
-    virtual void v25(); virtual void v26();
+    virtual void v00(); virtual void v01(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void getType();
+    virtual void calcSize(); virtual void calcAabb(); virtual void getMutationSignals(); virtual void getNumberOfSupportVertices(); virtual void getSupportVertices();
+    virtual void getSupportingVertex(); virtual void convertVertexIdsToVertices(); virtual void getNumberOfFaces(); virtual void getFaceInfo(); virtual void getFaceVertices();
+    virtual void getSupportingFace(); virtual void calcMinAngleBetweenFaces(); virtual void getSignedDistances(); virtual void getSignedDistanceContacts(); virtual void createShapeKeyMask();
+    virtual void getShapeKeys(); virtual void getLeafShapes(); virtual void castRayImpl(); virtual void queryPointImpl(); virtual void v24();
+    virtual void v25(); virtual void selectLevelOfDetail();
     virtual void buildMassProperties(const MassConfig& massConfig, hkDiagonalizedMassProperties& massProperties) const;
 
     char m_pad8[0x18];
@@ -1624,12 +1624,12 @@ public:
         float m_density;
     };
 
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
-    virtual void v25(); virtual void v26();
+    virtual void v00(); virtual void v01(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void getType();
+    virtual void calcSize(); virtual void calcAabb(); virtual void getMutationSignals(); virtual void getNumberOfSupportVertices(); virtual void getSupportVertices();
+    virtual void getSupportingVertex(); virtual void convertVertexIdsToVertices(); virtual void getNumberOfFaces(); virtual void getFaceInfo(); virtual void getFaceVertices();
+    virtual void getSupportingFace(); virtual void calcMinAngleBetweenFaces(); virtual void getSignedDistances(); virtual void getSignedDistanceContacts(); virtual void createShapeKeyMask();
+    virtual void getShapeKeys(); virtual void getLeafShapes(); virtual void castRayImpl(); virtual void queryPointImpl(); virtual void v24();
+    virtual void v25(); virtual void selectLevelOfDetail();
     virtual void buildMassProperties(const MassConfig& massConfig, hkDiagonalizedMassProperties& massProperties) const;
 
     char m_pad8[0x18];

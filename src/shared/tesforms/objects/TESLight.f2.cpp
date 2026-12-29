@@ -21,8 +21,8 @@ struct TESFile
 {
     uint64_t unk000[86];
     uint16_t version;            // +0x2b0
-    uint16_t unk2b2;
-    uint32_t unk2b4;
+    uint16_t m_currentform_sVCVersion;
+    uint32_t m_currentchunkID;
     uint32_t chunkSize;          // +0x2b8
 };
 
@@ -48,25 +48,25 @@ struct FullNameText
 class TESObjectLIGH
 {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual bool Load(TESFile* file);
-    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14();
-    virtual void V15(); virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23(); virtual void V24();
-    virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29();
-    virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33(); virtual void V34();
-    virtual void V35(); virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
-    virtual void V40(); virtual void V41(); virtual void V42(); virtual void LoadBounds(TESFile* file); virtual void V44();
-    virtual void LoadPattern(TESFile* file); virtual void V46(); virtual void V47(); virtual void V48(); virtual void V49();
-    virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54();
-    virtual void V55(); virtual void V56(); virtual void V57(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
-    virtual void V60(); virtual void V61(); virtual void V62(); virtual void V63(); virtual void V64();
-    virtual void V65(); virtual void V66(); virtual void V67(); virtual void* GetObjectTemplate();
+    virtual void V00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent();
+    virtual void V05(); virtual void V06(); virtual void InitializeData(); virtual void ClearData(); virtual bool Load(TESFile* file);
+    virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange();
+    virtual void FindInFileFast(); virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
+    virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
+    virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle();
+    virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadBounds(TESFile* file); virtual void SavePreviewTransform();
+    virtual void LoadPattern(TESFile* file); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
+    virtual void V50(); virtual void V51(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy();
+    virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
+    virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate();
+    virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void* GetObjectTemplate();
 
     uint64_t unk008[12];
     uint8_t  model[0x30];        // +0x068
-    uint64_t unk098;             // +0x098
-    float    unk0a0;             // +0x0a0
+    uint64_t pSwapForm;             // +0x098
+    float    fColorRemappingIndex;             // +0x0a0
     uint32_t unk0a4;
     uint8_t  texture0a8[0x10];   // +0x0a8
     uint8_t  icon[0x38];         // +0x0b8
@@ -77,17 +77,17 @@ public:
     union {
         uint64_t data158;        // +0x158
         struct {
-            float fade;          // +0x158
+            float data_fFallOffExponent;          // +0x158
             float fov;           // +0x15c
         };
     };
-    uint32_t unk160;
+    uint32_t data_fNearDistance;
     float    nearClip;           // +0x164
     uint32_t unk168[2];
-    float    unk170;             // +0x170
-    float    unk174;             // +0x174
-    float    unk178;             // +0x178
-    uint32_t unk17c;
+    float    data_fAttenConstant;             // +0x170
+    float    data_fAttenScalar;             // +0x174
+    float    data_fAttenExponent;             // +0x178
+    uint32_t data_GodrayNearClipDistance;
     uint32_t fnam;               // +0x180
     uint32_t unk184;
     uint64_t snam;               // +0x188
@@ -126,7 +126,7 @@ bool TESObjectLIGH::Load(TESFile* file)
     TESForm_LoadForm(this, file);
     TESForm_SetInitialized(this, 0);
     data158 = 0;
-    unk178 = -1.0f;
+    data_fAttenExponent = -1.0f;
     int32_t chunk = TESFile_GetTESChunk(file);
     while (chunk) {
         switch (chunk) {
@@ -134,7 +134,7 @@ bool TESObjectLIGH::Load(TESFile* file)
             {
                 float value = 0;
                 TESFile_GetChunkData_uint(file, &value, 4);
-                unk0a0 = value;
+                fColorRemappingIndex = value;
             }
             break;
         case 0x41544144:
@@ -228,7 +228,7 @@ bool TESObjectLIGH::Load(TESFile* file)
             {
                 uint32_t value = 0;
                 TESFile_GetChunkData_uint(file, &value, 4);
-                unk098 = value;
+                pSwapForm = value;
             }
             break;
         case 0x5a49534b:
@@ -243,12 +243,12 @@ bool TESObjectLIGH::Load(TESFile* file)
         if (chunk == 0x41544144) {
             if (fov == 0.0f)
                 fov = 90.0f;
-            if (fade == 0.0f)
-                fade = 1.0f;
-            if (unk178 == -1.0f) {
-                unk170 = 0.0f;
-                unk174 = 1.0f;
-                unk178 = 2.0f;
+            if (data_fFallOffExponent == 0.0f)
+                data_fFallOffExponent = 1.0f;
+            if (data_fAttenExponent == -1.0f) {
+                data_fAttenConstant = 0.0f;
+                data_fAttenScalar = 1.0f;
+                data_fAttenExponent = 2.0f;
             }
             if (nearClip > 1.0f)
                 nearClip = 1.0f;
@@ -542,13 +542,13 @@ class BSGeometry;
 class NiAVObject {
 public:
   virtual ~NiAVObject();
-  virtual void V01();
-  virtual void V02();
+  virtual void DeleteThis();
+  virtual void GetRTTI();
   virtual void V03();
   virtual NiNode *IsNode();
-  virtual void V05();
-  virtual void V06();
-  virtual void V07();
+  virtual void IsSwitchNode();
+  virtual void IsFadeNode();
+  virtual void IsMultiBoundNode();
   virtual BSGeometry *IsGeometry();
   char objectData[0xb0 - 8];
   NiPoint3 worldBoundCenter;

@@ -53,16 +53,16 @@ public:
     virtual void virtualFunction60();
     virtual bool isValid(const hkbCharacter* character, hkStringPtr& errorString) const;
 
-    void* unk30;
+    void* m_userData;
     void* m_name_m_stringAndFlag;
     void* unk40;
-    void* unk48;
+    void* m_nodeInfo;
     void* unk50;
     void* unk58;
     void* unk60;
     void* unk68;
     void* unk70;
-    void* unk78;
+    void* m_syncInfo;
     void* unk80;
 };
 
@@ -83,7 +83,7 @@ public:
     void* unk88;
     void* m_uniqueIdPool_m_data;
     void* unk98;
-    void* unka0;
+    void* m_idToStateMachineTemplateMap;
     void* m_mirroredExternalIdMap_m_data;
     void* unkb0;
     void* m_pseudoRandomGenerator;
@@ -129,16 +129,16 @@ public:
     void* unk18;
     void* m_userData;
     void* unk28;
-    void* unk30;
+    void* m_generatorOutput;
     void* m_name_m_stringAndFlag;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
-    void* unk78;
+    void* m_ragdollDriver_m_pntr;
+    void* m_ragdollInterface_m_pntr;
+    void* m_characterControllerDriver_m_pntr;
+    void* m_footIkDriver_m_pntr;
+    void* m_handIkDriver_m_pntr;
+    void* m_dockingDriver_m_pntr;
+    void* m_aiControlDriver_m_pntr;
+    void* m_setup_m_pntr;
     hkRefPtr<hkbBehaviorGraph> m_behaviorGraph;
 
     hkbBehaviorGraph* getBehavior() const { return m_behaviorGraph.val(); }

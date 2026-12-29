@@ -633,10 +633,10 @@ public:
 class CombatProjectileAimController {
 public:
   virtual ~CombatProjectileAimController() throw();
-  virtual void Slot01() throw();
-  virtual void Slot02() throw();
-  virtual void Slot03() throw();
-  virtual void Slot04() throw();
+  virtual void DeleteThis() throw();
+  virtual void GetObjectType() throw();
+  virtual void SaveGame() throw();
+  virtual void LoadGame() throw();
   virtual void Slot05() throw();
   virtual void Slot06() throw();
   virtual void Slot07() throw();
@@ -946,8 +946,8 @@ struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
 	BSFixedString m_name;         // 08
-	void* unk10;                  // 10
-	void* unk18;                  // 18
+	void* pParent;                  // 10
+	void* pChildArray;                  // 18
 	void* unk20;                  // 20
 };
 

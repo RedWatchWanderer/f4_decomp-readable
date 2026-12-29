@@ -14,7 +14,7 @@ public:
 struct hkMemoryRouter
 {
 	uint64_t unk00;              // 00
-	uint64_t unk08;              // 08
+	uint64_t m_stack_m_impl;              // 08
 	uint64_t unk10;              // 10
 	uint64_t m_stack_m_cur;              // 18
 	uint64_t m_stack_m_end;              // 20

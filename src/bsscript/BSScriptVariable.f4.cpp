@@ -332,10 +332,10 @@ struct StreamBuffer {
 class BSStorage {
 public:
     virtual ~BSStorage();
-    virtual void Vf08();
-    virtual void Vf10();
-    virtual void Vf18();
-    virtual void Vf20();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual BSStorageDefs::ErrorCode Write(unsigned __int64 auiSize, const char* apData);
 
     template <class T>
@@ -661,9 +661,9 @@ public:
 class BSStorage {
 public:
     virtual ~BSStorage();
-    virtual void Unk_08() const;
-    virtual void Unk_10() const;
-    virtual void Unk_18() const;
+    virtual void GetSize() const;
+    virtual void GetPosition() const;
+    virtual void Seek() const;
     virtual int Read(uint64_t auiBytes, void* apBuffer) const;
 };
 
@@ -775,11 +775,11 @@ public:
     virtual ~IVMSaveLoadInterface();
     virtual void Unk_01() const; virtual void Unk_02() const; virtual void Unk_03() const;
     virtual void Unk_04() const; virtual void Unk_05() const; virtual void Unk_06() const;
-    virtual void Unk_07() const; virtual void Unk_08() const; virtual void Unk_09() const;
+    virtual void Unk_07() const; virtual void GetSize() const; virtual void Unk_09() const;
     virtual bool GetObject(uint64_t auiHandle, const TypeInfo& aType, BSTSmartPointer<Object>& arObject) const;
     virtual void Unk_0B() const; virtual void Unk_0C() const; virtual void Unk_0D() const;
     virtual bool GetStruct(uint64_t auiHandle, BSTSmartPointer<Struct>& arStruct) const;
-    virtual void Unk_0F() const; virtual void Unk_10() const;
+    virtual void Unk_0F() const; virtual void GetPosition() const;
     virtual bool GetArray(uint64_t auiHandle, BSTSmartPointer<Array>& arArray) const;
     virtual void Unk_12() const; virtual void Unk_13() const; virtual void Unk_14() const;
     virtual const Internal::ReadableStringTable& GetReadableStringTable() const;
@@ -792,11 +792,11 @@ public:
     virtual void Unk_05(); virtual void Unk_06(); virtual void Unk_07();
     virtual bool GetScriptObjectType(const BSFixedString& asName, BSTSmartPointer<ObjectTypeInfo>& arType);
     virtual void Unk_09(); virtual void Unk_0A(); virtual void Unk_0B(); virtual void Unk_0C();
-    virtual void Unk_0D(); virtual void Unk_0E(); virtual void Unk_0F(); virtual void Unk_10();
+    virtual void Unk_0D(); virtual void Unk_0E(); virtual void Unk_0F(); virtual void GetPosition();
     virtual void Unk_11(); virtual void Unk_12();
     virtual bool GetScriptStructType(const BSFixedString& asName, BSTSmartPointer<StructTypeInfo>& arType);
     virtual void Unk_14(); virtual void Unk_15(); virtual void Unk_16(); virtual void Unk_17();
-    virtual void Unk_18(); virtual void Unk_19(); virtual void Unk_1A(); virtual void Unk_1B();
+    virtual void Seek(); virtual void Unk_19(); virtual void Unk_1A(); virtual void Unk_1B();
     virtual void Unk_1C(); virtual void Unk_1D(); virtual void Unk_1E(); virtual void Unk_1F();
     virtual void Unk_20(); virtual void Unk_21(); virtual void Unk_22(); virtual void Unk_23();
     virtual void Unk_24(); virtual void Unk_25(); virtual void Unk_26(); virtual void Unk_27();

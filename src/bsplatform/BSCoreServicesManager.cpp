@@ -1605,12 +1605,12 @@ public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_CMS();
 
     void* vtable;
-    void* unk08;
+    void* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_CMS()
 {
-    return vtable != unk08;
+    return vtable != SourceFiles_pArray;
 }
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_CMS
 
@@ -1621,12 +1621,12 @@ public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_Status();
 
     void* vtable;
-    void* unk08;
+    void* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_Status()
 {
-    return vtable != unk08;
+    return vtable != SourceFiles_pArray;
 }
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_Status
 

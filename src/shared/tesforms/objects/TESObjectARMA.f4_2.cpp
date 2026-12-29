@@ -12,7 +12,7 @@ namespace ns_TESObjectARMA_dtor {
 class BaseFormComponent {
 public:
     virtual ~BaseFormComponent() {}
-    virtual void Unk01();
+    virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
 };

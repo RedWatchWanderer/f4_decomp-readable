@@ -66,7 +66,7 @@ class hkReferencedObject : public hkBaseObject
 public:
     virtual ~hkReferencedObject() {}
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject() const throw();   // slot 3
 
     void removeReference() const
@@ -378,7 +378,7 @@ class hkReferencedObject
 public:
 	virtual void Unknown00();
 	virtual void Unknown01();
-	virtual void Unknown02();
+	virtual void getClassType();
 	virtual void DeleteThis() const;
 
 	union

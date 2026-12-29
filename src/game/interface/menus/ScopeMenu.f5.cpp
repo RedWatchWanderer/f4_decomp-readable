@@ -24,16 +24,16 @@ class IDEvent
 {
 public:
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void HasIDCode();
     virtual const BSFixedString* GetUserEvent() const;
 
     unsigned int device;            // 0x08
-    unsigned int unk0C;             // 0x0C
+    unsigned int _DeviceID;             // 0x0C
     void* unk10;                    // 0x10
-    void* unk18;                    // 0x18
-    unsigned int unk20;             // 0x20
-    unsigned int unk24;             // 0x24
-    void* unk28;                    // 0x28
+    void* pNext;                    // 0x18
+    unsigned int uiTimeCode;             // 0x20
+    unsigned int eHandled;             // 0x24
+    void* strUserEvent_pData;                    // 0x28
     unsigned int id;                // 0x30
     unsigned int unk34;             // 0x34
 };
@@ -54,106 +54,106 @@ class Actor
 {
 public:
     virtual void Slot000();
-    virtual void Slot001();
-    virtual void Slot002();
-    virtual void Slot003();
-    virtual void Slot004();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot005();
     virtual void Slot006();
-    virtual void Slot007();
-    virtual void Slot008();
-    virtual void Slot009();
-    virtual void Slot00A();
-    virtual void Slot00B();
-    virtual void Slot00C();
-    virtual void Slot00D();
-    virtual void Slot00E();
-    virtual void Slot00F();
-    virtual void Slot010();
-    virtual void Slot011();
-    virtual void Slot012();
-    virtual void Slot013();
-    virtual void Slot014();
-    virtual void Slot015();
-    virtual void Slot016();
-    virtual void Slot017();
-    virtual void Slot018();
-    virtual void Slot019();
-    virtual void Slot01A();
-    virtual void Slot01B();
-    virtual void Slot01C();
-    virtual void Slot01D();
-    virtual void Slot01E();
-    virtual void Slot01F();
-    virtual void Slot020();
-    virtual void Slot021();
-    virtual void Slot022();
-    virtual void Slot023();
-    virtual void Slot024();
-    virtual void Slot025();
-    virtual void Slot026();
-    virtual void Slot027();
-    virtual void Slot028();
-    virtual void Slot029();
-    virtual void Slot02A();
-    virtual void Slot02B();
-    virtual void Slot02C();
-    virtual void Slot02D();
-    virtual void Slot02E();
-    virtual void Slot02F();
-    virtual void Slot030();
-    virtual void Slot031();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Slot032();
     virtual void Slot033();
-    virtual void Slot034();
-    virtual void Slot035();
-    virtual void Slot036();
-    virtual void Slot037();
-    virtual void Slot038();
-    virtual void Slot039();
-    virtual void Slot03A();
-    virtual void Slot03B();
-    virtual void Slot03C();
-    virtual void Slot03D();
-    virtual void Slot03E();
-    virtual void Slot03F();
-    virtual void Slot040();
-    virtual void Slot041();
-    virtual void Slot042();
-    virtual void Slot043();
-    virtual void Slot044();
-    virtual void Slot045();
-    virtual void Slot046();
-    virtual void Slot047();
-    virtual void Slot048();
-    virtual void Slot049();
-    virtual void Slot04A();
-    virtual void Slot04B();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void Slot04C();
     virtual void Slot04D();
-    virtual void Slot04E();
-    virtual void Slot04F();
-    virtual void Slot050();
-    virtual void Slot051();
-    virtual void Slot052();
-    virtual void Slot053();
-    virtual void Slot054();
-    virtual void Slot055();
-    virtual void Slot056();
-    virtual void Slot057();
-    virtual void Slot058();
-    virtual void Slot059();
-    virtual void Slot05A();
-    virtual void Slot05B();
-    virtual void Slot05C();
-    virtual void Slot05D();
-    virtual void Slot05E();
-    virtual void Slot05F();
-    virtual void Slot060();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene();
+    virtual void SetCurrentScene();
+    virtual void UpdateInDialogue();
+    virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch();
     virtual void StopCurrentDialogue(bool abX);
     void HeavyBreath(DIALOGUE_SUBTYPE a_type, bool abX);
 
-    void* unk008;                 // 0x008
+    void* SourceFiles_pArray;                 // 0x008
     void* unk010;                 // 0x010
     void* unk018;                 // 0x018
     void* unk020;                 // 0x020
@@ -175,19 +175,19 @@ public:
     void* unk0A0;                 // 0x0A0
     void* unk0A8;                 // 0x0A8
     void* unk0B0;                 // 0x0B0
-    void* unk0B8;                 // 0x0B8
+    void* pParentCell;                 // 0x0B8
     void* unk0C0;                 // 0x0C0
     void* unk0C8;                 // 0x0C8
     void* unk0D0;                 // 0x0D0
     void* unk0D8;                 // 0x0D8
-    void* unk0E0;                 // 0x0E0
+    void* data_pObjectReference;                 // 0x0E0
     void* unk0E8;                 // 0x0E8
-    void* unk0F0;                 // 0x0F0
-    void* unk0F8;                 // 0x0F8
-    void* unk100;                 // 0x100
+    void* pLoadedData;                 // 0x0F0
+    void* pInventoryList;                 // 0x0F8
+    void* spExtraList_pPtr;                 // 0x100
     void* unk108;                 // 0x108
     void* unk110;                 // 0x110
-    void* unk118;                 // 0x118
+    void* pPostUpdateDispelList;                 // 0x118
     void* unk120;                 // 0x120
     void* unk128;                 // 0x128
     void* unk130;                 // 0x130
@@ -199,13 +199,13 @@ public:
     void* unk160;                 // 0x160
     void* unk168;                 // 0x168
     void* unk170;                 // 0x170
-    void* unk178;                 // 0x178
+    void* pSinksA_pBuffer;                 // 0x178
     void* unk180;                 // 0x180
     void* unk188;                 // 0x188
     void* unk190;                 // 0x190
     void* unk198;                 // 0x198
     void* unk1A0;                 // 0x1A0
-    void* unk1A8;                 // 0x1A8
+    void* pPendingUnregistersA_pBuffer;                 // 0x1A8
     void* unk1B0;                 // 0x1B0
     void* unk1B8;                 // 0x1B8
     void* unk1C0;                 // 0x1C0
@@ -235,7 +235,7 @@ public:
     void* unk280;                 // 0x280
     void* unk288;                 // 0x288
     void* unk290;                 // 0x290
-    void* unk298;                 // 0x298
+    void* pPendingRegistersA_pBuffer;                 // 0x298
     void* unk2A0;                 // 0x2A0
     void* unk2A8;                 // 0x2A8
     void* unk2B0;                 // 0x2B0
@@ -246,23 +246,23 @@ public:
     void* unk2D8;                 // 0x2D8
     void* unk2E0;                 // 0x2E0
     void* unk2E8;                 // 0x2E8
-    void* unk2F0;                 // 0x2F0
-    void* unk2F8;                 // 0x2F8
-    void* unk300;                 // 0x300
-    void* unk308;                 // 0x308
-    void* unk310;                 // 0x310
-    void* unk318;                 // 0x318
-    void* unk320;                 // 0x320
-    void* unk328;                 // 0x328
-    void* unk330;                 // 0x330
-    void* unk338;                 // 0x338
+    void* pEditorLocForm;                 // 0x2F0
+    void* pEditorLocation;                 // 0x2F8
+    void* pCurrentProcess;                 // 0x300
+    void* pActorMover;                 // 0x308
+    void* pSpeakingAnimArchType;                 // 0x310
+    void* spMovementController_pPtr;                 // 0x318
+    void* pInitialPackage;                 // 0x320
+    void* pCombatController;                 // 0x328
+    void* pVendorFaction;                 // 0x330
+    void* AVStorage_BaseValuesA_pBuffer;                 // 0x338
     void* unk340;                 // 0x340
     void* unk348;                 // 0x348
-    void* unk350;                 // 0x350
+    void* AVStorage_ModifiersA_pBuffer;                 // 0x350
     void* unk358;                 // 0x358
     void* unk360;                 // 0x360
     void* unk368;                 // 0x368
-    void* unk370;                 // 0x370
+    void* pExclusiveBranch;                 // 0x370
     void* unk378;                 // 0x378
     void* unk380;                 // 0x380
     void* unk388;                 // 0x388
@@ -281,11 +281,11 @@ public:
     void* unk3F0;                 // 0x3F0
     void* unk3F8;                 // 0x3F8
     void* unk400;                 // 0x400
-    void* unk408;                 // 0x408
-    void* unk410;                 // 0x410
-    void* unk418;                 // 0x418
-    void* unk420;                 // 0x420
-    void* unk428;                 // 0x428
+    void* pCastPowerItems;                 // 0x408
+    void* pSelectedPower;                 // 0x410
+    void* pRace;                 // 0x418
+    void* pPerks;                 // 0x420
+    void* spBiped_pPtr;                 // 0x428
     void* unk430;                 // 0x430
     void* unk438;                 // 0x438
     void* unk440;                 // 0x440
@@ -632,13 +632,13 @@ class GameMenuBase
 {
 public:
     virtual void Slot000();
-    virtual void Slot001();
-    virtual void Slot002();
-    virtual void Slot003();
-    virtual void Slot004();
-    virtual void Slot005();
-    virtual void Slot006();
-    virtual void Slot007();
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
+    virtual void PassesRenderConditionText();
 };
 
 // The menu of a weapon's scope.
@@ -677,7 +677,7 @@ void ScopeMenu::HandleEvent(const ButtonEvent* apEvent)
         }
         int iSteady = (apEvent->fValue != 0.0f && apEvent->fHeldDownSecs == 0.0f) ? 1 : 0;
         pPlayer_2->unkE01 = (pPlayer_2->unkE01 & ~8) | ((iSteady << 3) & 8);
-        const_cast<ButtonEvent*>(apEvent)->unk24 = 2;
+        const_cast<ButtonEvent*>(apEvent)->eHandled = 2;
     }
 }
 }   // namespace ns_ScopeMenu_HandleEvent

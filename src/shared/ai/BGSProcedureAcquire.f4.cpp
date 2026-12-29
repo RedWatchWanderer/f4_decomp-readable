@@ -80,13 +80,13 @@ class IAITarget
 {
 public:
     virtual ~IAITarget();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
+    virtual void AllocateLocation();
+    virtual void GetAsPackageLocation();
+    virtual void IsRefAtLocation();
+    virtual void GetRefOrContainer();
+    virtual void GetObjectA();
+    virtual void GetAcquireType();
+    virtual void IsValidTarget();
     virtual bool HasNextTarget();
     virtual void NextTarget();
 };
@@ -306,7 +306,7 @@ class BGSProcessParams
 {
 public:
     Actor* pActor;
-    uint64_t unk08;
+    uint64_t pQuest;
     void* pPackageData;
 
     void* GetPackageData() const { return pPackageData; }
@@ -315,7 +315,7 @@ public:
 class BGSProcedureAcquireExecState : public IProcedureTreeExecState
 {
 public:
-    uint32_t unk08;
+    uint32_t uiAcquireCount;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
     uint32_t eAcquireType;
     uint32_t unk14;
@@ -750,12 +750,12 @@ public:
     }
     void operator delete(void* memory);
 
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     UnkList unk08;
-    uint32_t unk28;
-    uint64_t unk30;
+    uint32_t uiFlags;
+    uint64_t pFlagOverrides;
 };
 
 class BGSProcedureAcquire : public BGSProcedureBase

@@ -9,4 +9,9 @@ public:
     virtual bool Unknown10();
     virtual bool Unknown18();
     virtual bool ReadUInt32(uint32_t& arValue);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool ReadNumericID(unsigned int &, bool &);
+    bool ReadNumericID(unsigned int &);
 };

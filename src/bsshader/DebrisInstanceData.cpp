@@ -350,7 +350,7 @@ struct BSGeometry : NiRefObject { // src: RTTI
     void* collision;
     uint64_t flags;
     uint64_t userData;
-    float fade;
+    float fFadeAmount;
     uint32_t updateState;
     Bound modelBound;
     void* properties[2];

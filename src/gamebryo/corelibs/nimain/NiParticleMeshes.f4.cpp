@@ -54,11 +54,11 @@ protected:
 // src: RTTI
 class NiParticleMeshes : public NiParticles {
 public:
-    NiParticleMeshes() : field174(1) { field170 = 0.0f; }
+    NiParticleMeshes() : m_bUpdateControllers(1) { m_fTime = 0.0f; }
     static NiObject* CreateObject();
 
-    float field170;  // src: reasoned (+0x170)
-    uint8_t field174;  // src: reasoned (+0x174)
+    float m_fTime;  // src: reasoned (+0x170)
+    uint8_t m_bUpdateControllers;  // src: reasoned (+0x174)
     uint8_t unk175;  // src: reasoned (not set by the constructor)
     uint8_t unk176;  // src: reasoned (not set by the constructor)
     uint8_t unk177;  // src: reasoned (not set by the constructor)

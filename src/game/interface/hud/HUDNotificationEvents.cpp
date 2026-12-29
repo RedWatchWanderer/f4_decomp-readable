@@ -48,9 +48,9 @@ struct Object
 
 struct ExperienceModelData
 {
-    uint32_t m0; // +0x0
-    uint32_t m4; // +0x4
-    int m8; // +0x8
+    uint32_t ChangeData_PlayerLevel; // +0x0
+    uint32_t ChangeData_InitialExperiencePoints; // +0x4
+    int ChangeData_ExperiencePointsAdded; // +0x8
     int mc; // +0xc
     float FinalExperiencePoints; // +0x10
     float CurrentLevelThreshhold; // +0x14
@@ -63,19 +63,19 @@ struct ExperienceModelData
 float GamePlayFormulas_GetRequiredExperiencePoints(int) throw();
 void* ExperienceModelData_ctor(ExperienceModelData* apThis, Object* arData)
 {
-    apThis->m0 = arData->m0;
-    apThis->m4 = arData->m4;
-    apThis->m8 = arData->m8;
+    apThis->ChangeData_PlayerLevel = arData->m0;
+    apThis->ChangeData_InitialExperiencePoints = arData->m4;
+    apThis->ChangeData_ExperiencePointsAdded = arData->m8;
     (&apThis->mc)[0] = arData->mc;
-    apThis->FinalExperiencePoints = (*(float*)&apThis->m8) + (*(float*)&apThis->m4);
+    apThis->FinalExperiencePoints = (*(float*)&apThis->ChangeData_ExperiencePointsAdded) + (*(float*)&apThis->ChangeData_InitialExperiencePoints);
     float result;
-    result = GamePlayFormulas_GetRequiredExperiencePoints(apThis->m0);
+    result = GamePlayFormulas_GetRequiredExperiencePoints(apThis->ChangeData_PlayerLevel);
     apThis->CurrentLevelThreshhold = result;
-    float result2 = GamePlayFormulas_GetRequiredExperiencePoints((apThis->m0 + 1));
+    float result2 = GamePlayFormulas_GetRequiredExperiencePoints((apThis->ChangeData_PlayerLevel + 1));
     float currentLevelThreshhold = apThis->CurrentLevelThreshhold;
     apThis->NextLevelThresshold = result2;
     apThis->PointsInThisLevel = result2 - currentLevelThreshhold;
-    apThis->InitialLevelProgress = (((*(float*)&apThis->m4) - currentLevelThreshhold) * (1.0f / (result2 - currentLevelThreshhold)));
+    apThis->InitialLevelProgress = (((*(float*)&apThis->ChangeData_InitialExperiencePoints) - currentLevelThreshhold) * (1.0f / (result2 - currentLevelThreshhold)));
     apThis->FinalLevelProgress = (1.0f / (result2 - currentLevelThreshhold)) * ((apThis->FinalExperiencePoints) - currentLevelThreshhold);
     return apThis;
 }
@@ -117,9 +117,9 @@ struct HUDNotificationEvent
     void* pObjective;
     void* pMarkerData;
     uint8_t pad28[0x10];
-    bool m38;
+    bool XPChange_hasValue;
     uint8_t pad39[0x3];
-    bool m3c;
+    bool SuppressNotification;
 };
 
 struct Object2
@@ -178,8 +178,8 @@ void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(HUDNotificationEvent* apT
     apThis->pQuest = (Object5*)arQuest;
     apThis->pObjective = 0;
     apThis->pMarkerData = 0;
-    (&apThis->m38)[0] = 0;
-    apThis->m3c = 0;
+    (&apThis->XPChange_hasValue)[0] = 0;
+    apThis->SuppressNotification = 0;
     Object3* sub = (Object3*)&arQuest->m28;
     void* result3 = sub->vf8();
     tmp.m0 = 0;
@@ -189,7 +189,7 @@ void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(HUDNotificationEvent* apT
     {
         bSuppress = 1;
     }
-    *(char*)&apThis->m3c = (char)bSuppress;
+    *(char*)&apThis->SuppressNotification = (char)bSuppress;
     if ((char)bSuppress == 0)
     {
         BGSQuestInstanceText_ParseString(&tmp, apThis->pQuest, apThis->pQuest->m50);

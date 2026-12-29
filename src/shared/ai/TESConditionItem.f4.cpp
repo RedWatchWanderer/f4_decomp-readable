@@ -92,7 +92,7 @@ public:
 class BGSStoryEvent
 {
 public:
-    unsigned int unk000;
+    unsigned int uiID;
     unsigned int uiIndex;
     uint64_t pad008[6];
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QRef(unsigned int index) const;
@@ -102,16 +102,16 @@ class IPackageData
 {
 public:
     virtual ~IPackageData();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
+    virtual void InitItem();
+    virtual void Load();
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Validate();
+    virtual void RemapInterruptData();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void GetDescription();
     virtual const BSFixedString& QType() const;
 };
 
@@ -119,9 +119,9 @@ class IPackageDataAIWorldLocationHandle
 {
 public:
     virtual ~IPackageDataAIWorldLocationHandle();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
+    virtual void AllocateLocation();
+    virtual void GetAsPackageLocation();
+    virtual void IsRefAtLocation();
     virtual BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetRef(AITargetContext& targContext) const;
 };
 
@@ -132,14 +132,14 @@ class IAITarget : public IPackageDataAIWorldLocationHandle, public IPackageData
 class BGSPackageDataInt : public IPackageData
 {
 public:
-    uint64_t unk008;
+    uint64_t NameAndFlags;
     int iValue;
 };
 
 class BGSPackageDataFloat : public IPackageData
 {
 public:
-    uint64_t unk008;
+    uint64_t NameAndFlags;
     float fValue;
 };
 
@@ -263,14 +263,14 @@ typedef bool (*ConditionEvalFunction)(ConditionCheckParams& paramData, void* par
 
 struct SCRIPT_FUNCTION
 {
-    uint64_t unk000[4];
-    unsigned char unknown020;
+    uint64_t uiID[4];
+    unsigned char bReferenceFunction;
     unsigned char unk021;
-    unsigned short unk022;
+    unsigned short sParamCount;
     unsigned int unk024;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
+    uint64_t pParameters;
+    uint64_t pExecuteFunction;
+    uint64_t pCompileFunction;
     ConditionEvalFunction evalFunction;
     uint64_t unk048;
 };
@@ -583,7 +583,7 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
         ConditionCheckParams useParams(aParamData);
         useParams.pActionRef = pSubjectRef;
         useParams.pTargetRef = pTargetRef;
-        if (!scriptFunctions_2[usFunc].unknown020 || pSubjectRef)
+        if (!scriptFunctions_2[usFunc].bReferenceFunction || pSubjectRef)
         {
             if (pEval(useParams, pParam0, pParam1, fval))
             {

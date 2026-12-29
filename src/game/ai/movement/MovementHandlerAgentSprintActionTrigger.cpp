@@ -112,12 +112,12 @@ extern "C" void* MovementHandlerAgentSprintActionTrigger_vftable;
 struct MovementHandlerAgentSprintActionTrigger {
     void* vtable0;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
     void* vtable18;
     void* vtable20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint32_t unk38;
+    uint64_t pRegisterInterface;
+    uint32_t eState;
     uint16_t unk3c;
     uint16_t unk3e;
 };
@@ -129,8 +129,8 @@ extern "C" MovementHandlerAgentSprintActionTrigger* MovementHandlerAgentSprintAc
     self->vtable18 = &MovementHandlerAgentSprintActionTrigger_vftable_IMovementHandlerAgent;
     self->vtable20 = &MovementHandlerAgentSprintActionTrigger_vftable;
     self->unk28 = 0;
-    self->unk30 = 0;
-    self->unk38 = 0;
+    self->pRegisterInterface = 0;
+    self->eState = 0;
     self->unk3c = 0;
     return self;
 }
@@ -592,10 +592,10 @@ public:
     void DoSprintAction(bool abSprint);
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
     uint64_t unk18;
     uint64_t unk20;
-    uint32_t unk28;
+    uint32_t MyID;
     uint32_t hActor;
 };
 
@@ -1217,8 +1217,8 @@ struct MovementHandlerAgentSprintActionTrigger {
     const void* const* vtableIMovementHandlerAgent;
     const void* const* vtableIMovementSetSprinting;
     uint64_t field28;
-    uint64_t field30;
-    uint32_t field38;
+    uint64_t pRegisterInterface;
+    uint32_t eState;
     uint16_t field3c;
     char unknown3e[0x02];
 };
@@ -1238,8 +1238,8 @@ MovementHandlerAgentSprintActionTrigger* CreateMovementHandlerAgentSprintActionT
         object->vtableIMovementHandlerAgent = MovementHandlerAgentSprintActionTrigger_vftable_IMovementHandlerAgent;
         object->vtableIMovementSetSprinting = MovementHandlerAgentSprintActionTrigger_vftable;
         object->field28 = 0;
-        object->field30 = 0;
-        object->field38 = 0;
+        object->pRegisterInterface = 0;
+        object->eState = 0;
         object->field3c = 0;
         return object;
     }

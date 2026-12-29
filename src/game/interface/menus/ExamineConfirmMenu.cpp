@@ -204,10 +204,10 @@ struct ExamineConfirmMenu {
     uint64_t unk08;
     void* vtable10;
     uint8_t unk18[0xc8];
-    void* unkE0;
-    uint32_t unkE8;
+    void* ConfirmObj_pObjectInterface;
+    uint32_t ConfirmObj_Type;
     uint32_t unkEC;
-    void* unkF0;
+    void* ConfirmObj_mValue;
 };
 
 extern "C" void ExamineConfirmMenu_dtor(ExamineConfirmMenu* self)

@@ -480,13 +480,13 @@ public:
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
@@ -517,10 +517,10 @@ class MiddleHighProcessData
 {
 public:
     uint64_t unk00;                         // 00
-    uint64_t unk08;                         // 08
+    uint64_t InventoryEventSource_pSinksA_pBuffer;                         // 08
     uint64_t unk10;                         // 10
     uint64_t unk18;                         // 18
-    uint64_t unk20;                         // 20
+    uint64_t InventoryEventSource_pPendingRegistersA_pBuffer;                         // 20
     uint32_t uiFlags28;                     // 28
     uint32_t uiFlags2c;                     // 2c
 };
@@ -529,12 +529,12 @@ public:
 class AIProcess
 {
 public:
-    uint64_t unk00;                         // 00
-    uint64_t unk08;                         // 08
-    uint64_t unk10;                         // 10
+    uint64_t pMiddleLow;                         // 00
+    uint64_t pMiddleHigh;                         // 08
+    uint64_t pHigh;                         // 10
     uint64_t unk18;                         // 18
-    uint64_t unk20;                         // 20
-    uint64_t unk28;                         // 28
+    uint64_t CurrentPackage_pPackage;                         // 20
+    uint64_t CurrentPackage_pData;                         // 28
     uint64_t unk30;                         // 30
     uint64_t unk38;                         // 38
     uint64_t unk40;                         // 40
@@ -553,7 +553,7 @@ public:
     // src: PC_PDB_2019 (base sub-objects: MagicTarget at 110, ActorState at 128, six event sinks from 138,
     // IPostAnimationChannelUpdateFunctor at 168 and four event sources of 0x58 bytes each from 170)
     void* magicTarget;                      // 110  MagicTarget (its virtual table pointer)
-    uint64_t unk118;                        // 118
+    uint64_t pPostUpdateDispelList;                        // 118
     uint64_t unk120;                        // 120
     void* actorState;                       // 128  ActorState (its virtual table pointer)
     uint64_t unk130;                        // 130
@@ -566,7 +566,7 @@ public:
     void* postAnimationChannelUpdateFunctor;   // 168  IPostAnimationChannelUpdateFunctor
     // BSTEventSource<MovementMessageUpdateRequestImmediate>, 170 to 1c8
     uint64_t unk170;                        // 170
-    uint64_t unk178;                        // 178
+    uint64_t pSinksA_pBuffer;                        // 178
     uint64_t unk180;                        // 180
     uint64_t unk188;                        // 188
     uint64_t unk190;                        // 190
@@ -584,7 +584,7 @@ public:
     uint64_t unk1e8;                        // 1e8
     uint64_t unk1f0;                        // 1f0
     uint64_t unk1f8;                        // 1f8
-    uint64_t unk200;                        // 200
+    uint64_t pPendingUnregistersA_pBuffer;                        // 200
     uint64_t unk208;                        // 208
     uint64_t unk210;                        // 210
     uint64_t unk218;                        // 218
@@ -605,7 +605,7 @@ public:
     uint64_t unk280;                        // 280
     uint64_t unk288;                        // 288
     uint64_t unk290;                        // 290
-    uint64_t unk298;                        // 298
+    uint64_t pPendingRegistersA_pBuffer;                        // 298
     uint64_t unk2a0;                        // 2a0
     uint64_t unk2a8;                        // 2a8
     uint64_t unk2b0;                        // 2b0
@@ -754,27 +754,27 @@ class CombatTarget
 {
 public:
     BSPointerHandle<Actor> hTarget;         // 00
-    uint32_t unk04;                         // 04
+    uint32_t fWeightedDPS;                         // 04
     uint64_t unk08;                         // 08
     uint64_t unk10;                         // 10
     uint64_t unk18;                         // 18
     uint64_t unk20;                         // 20
-    uint64_t unk28;                         // 28
+    uint64_t LastKnownLocation_pSpace;                         // 28
     uint64_t unk30;                         // 30
     uint64_t unk38;                         // 38
-    uint64_t unk40;                         // 40
+    uint64_t LastDetectedLocation_pSpace;                         // 40
     uint64_t unk48;                         // 48
     uint64_t unk50;                         // 50
-    uint64_t unk58;                         // 58
+    uint64_t LastSeenLocation_pSpace;                         // 58
     uint64_t unk60;                         // 60
     uint64_t unk68;                         // 68
-    uint64_t unk70;                         // 70
+    uint64_t LastVisibleLocation_pSpace;                         // 70
     uint64_t unk78;                         // 78
     uint64_t unk80;                         // 80
-    uint64_t unk88;                         // 88
+    uint64_t LastAttackLocation_pSpace;                         // 88
     uint64_t unk90;                         // 90
     uint64_t unk98;                         // 98
-    uint64_t unka0;                         // a0
+    uint64_t LastDetectedEventLocation_pSpace;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
     uint64_t unkb8;                         // b8
@@ -1162,79 +1162,79 @@ class TESForm
 {
 public:
     virtual void Unk_000();
-    virtual void Unk_001();
-    virtual void Unk_002();
-    virtual void Unk_003();
-    virtual void Unk_004();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk_005();
     virtual void Unk_006();
-    virtual void Unk_007();
-    virtual void Unk_008();
-    virtual void Unk_009();
-    virtual void Unk_00a();
-    virtual void Unk_00b();
-    virtual void Unk_00c();
-    virtual void Unk_00d();
-    virtual void Unk_00e();
-    virtual void Unk_00f();
-    virtual void Unk_010();
-    virtual void Unk_011();
-    virtual void Unk_012();
-    virtual void Unk_013();
-    virtual void Unk_014();
-    virtual void Unk_015();
-    virtual void Unk_016();
-    virtual void Unk_017();
-    virtual void Unk_018();
-    virtual void Unk_019();
-    virtual void Unk_01a();
-    virtual void Unk_01b();
-    virtual void Unk_01c();
-    virtual void Unk_01d();
-    virtual void Unk_01e();
-    virtual void Unk_01f();
-    virtual void Unk_020();
-    virtual void Unk_021();
-    virtual void Unk_022();
-    virtual void Unk_023();
-    virtual void Unk_024();
-    virtual void Unk_025();
-    virtual void Unk_026();
-    virtual void Unk_027();
-    virtual void Unk_028();
-    virtual void Unk_029();
-    virtual void Unk_02a();
-    virtual void Unk_02b();
-    virtual void Unk_02c();
-    virtual void Unk_02d();
-    virtual void Unk_02e();
-    virtual void Unk_02f();
-    virtual void Unk_030();
-    virtual void Unk_031();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Unk_032();
     virtual void Unk_033();
-    virtual void Unk_034();
-    virtual void Unk_035();
-    virtual void Unk_036();
-    virtual void Unk_037();
-    virtual void Unk_038();
-    virtual void Unk_039();
-    virtual void Unk_03a();
-    virtual void Unk_03b();
-    virtual void Unk_03c();
-    virtual void Unk_03d();
-    virtual void Unk_03e();
-    virtual void Unk_03f();
-    virtual void Unk_040();
-    virtual void Unk_041();
-    virtual void Unk_042();
-    virtual void Unk_043();
-    virtual void Unk_044();
-    virtual void Unk_045();
-    virtual void Unk_046();
-    virtual void Unk_047();
-    virtual void Unk_048();
-    virtual void Unk_049();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
     virtual void Unk_04a();
     virtual void Unk_04b();
     virtual void Unk_04c();

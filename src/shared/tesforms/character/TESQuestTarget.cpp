@@ -298,7 +298,7 @@ class TESObjectREFR
 {
 public:
     uint64_t vtable;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t formFlags;
     uint32_t formID;
     uint64_t unk18;
@@ -310,25 +310,25 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t pParentCell;
     uint64_t unkC0;
     uint64_t unkC8;
     uint64_t unkD0;
     uint64_t unkD8;
-    uint64_t unkE0;
+    uint64_t data_pObjectReference;
     uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
     ExtraDataList* extraList;
 
     bool IsDeleted() const
@@ -453,7 +453,7 @@ struct TeleportDoor {
 };
 
 struct TeleportPath {
-    uint64_t unk00;
+    uint64_t Spaces_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
     BSTArrayHeapAllocator doorsAlloc;

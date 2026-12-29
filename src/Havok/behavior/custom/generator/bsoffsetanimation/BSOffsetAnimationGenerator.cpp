@@ -40,11 +40,11 @@ struct Member
 class hkbGenerator : public hkbNode
 {
 public:
-    hkbGenerator(int nodeType) : hkbNode(nodeType), unk78(0) { flags |= 1; }
+    hkbGenerator(int nodeType) : hkbNode(nodeType), m_syncInfo(0) { flags |= 1; }
     virtual ~hkbGenerator();
 
     Member unk50;          // 50
-    void* unk78;                    // 78
+    void* m_syncInfo;                    // 78
 };
 
 // The offset data part of the generator: the animation generator, the offset clip and the playback rate.
@@ -560,14 +560,14 @@ protected:
 
 public:
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
     void* m_userData;
-    uint64_t unk38;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
 };
 
 class hkbGenerator : public hkbNode {

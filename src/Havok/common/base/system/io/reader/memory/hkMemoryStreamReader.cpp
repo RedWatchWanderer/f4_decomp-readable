@@ -156,7 +156,7 @@ public:
 	const char* m_buf;  // 10
 	int m_current;      // 18
 	int m_bufSize;      // 1C
-	int unk20;          // 20
+	int m_memType;          // 20
 	hkBool m_isEof;     // 24
 };
 

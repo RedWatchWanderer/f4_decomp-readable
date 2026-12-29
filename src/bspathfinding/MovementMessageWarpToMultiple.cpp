@@ -139,8 +139,8 @@ class MovementMessage
 {
 public:
     virtual ~MovementMessage();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void GetMessageType();
+    virtual void GetType();
     virtual void Write(MessageStream& stream);
 
     void* unk08;   // 08

@@ -127,11 +127,11 @@ protected:
 class NiTexture : public NiObject
 {
 public:
-    uint64_t unk10;
+    uint64_t m_kName_pData;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_pkPrev;
+    uint64_t m_pkNext;
+    uint64_t spStream_pPtr;
     BSGraphics::Texture* pRendererTexture;   // 0x38
 };
 
@@ -191,7 +191,7 @@ public:
     uint64_t unk80;
     uint32_t uiParam88;
     uint32_t uiParam8c;
-    uint32_t unk90;
+    uint32_t fFresnelPower;
     float fParam94;
     float fParam98;
     float fParam9c;
@@ -199,7 +199,7 @@ public:
     float fParamA4;
     float fParamA8;
     uint32_t uiParamAc;
-    uint32_t unkb0;
+    uint32_t fRimLightPower;
     uint32_t uiParamB4;
     uint32_t uiParamB8;
     uint32_t LoadTextureSetLock_uiLock;
@@ -260,15 +260,15 @@ public:
     virtual void Virtual53();
     virtual unsigned int GetType() const;   // slot 54
 
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
     uint64_t unk28;
     uint64_t Flags;                                  // 0x30
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t kRenderPassList_pPassList;
+    uint64_t kDebugRenderPassList_pPassList;
+    uint64_t pFadeNode;
+    uint64_t pEffectData;
     BSLightingShaderMaterialBase* pMaterial;         // 0x58
 };
 
@@ -287,10 +287,10 @@ public:
     uint64_t unk90;
     uint64_t unk98;
     uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t pDepthRenderPass;
+    uint64_t kForwardPassList_pPassList;
     NiColor* pEmitColor;       // 0xb8
-    uint64_t unkc0;
+    uint64_t rootName_pData;
     float fEmitColorScale;     // 0xc8
     uint32_t fForcedDarkness;
     uint64_t unkd0;
@@ -304,9 +304,9 @@ class NiAlphaProperty : public NiObject
 public:
     bool GetAlphaTesting() const { return ((m_usFlags >> 9) & 1) != 0; }
 
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
     unsigned short m_usFlags;         // 0x28
     unsigned char m_ucAlphaTestRef;   // 0x2a
 };
@@ -351,9 +351,9 @@ public:
     virtual void Virtual50();
     virtual void UpdateBound();   // slot 51
 
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
     NiNode* m_pkParent;            // 0x28
     NiTransform m_kLocal;          // 0x30
     NiTransform m_kWorld;          // 0x70
@@ -480,7 +480,7 @@ struct CombinedGeomData
 struct CombinedSubGeomData
 {
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8, unkc0, unkc8;
+    uint64_t unk80, unk88, unk90, unk98, unka0, pDepthRenderPass, unkb0, unkb8, rootName_pData, unkc8;
     NiBound kBound;      // 0xd0
     NiNode* pParent;     // 0xe0
     uint64_t unke8;
@@ -507,8 +507,8 @@ public:
             char* pBuffer;
             unsigned int uiCount;
             char* pNames;
-            uint64_t unk18;
-            uint64_t unk20;
+            uint64_t m_spControllers_m_pObject;
+            uint64_t pExtra;
         };
 
         void Initialize(unsigned int auiCount);

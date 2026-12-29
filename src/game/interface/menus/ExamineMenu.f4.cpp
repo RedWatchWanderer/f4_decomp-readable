@@ -525,8 +525,8 @@ public:
     void ShutdownMenu();
 
     uint8_t padE0[0x211];
-    bool unknown2F1;                             // +2F1
-    bool unknown2F2;                             // +2F2
+    bool bQueueHide;                             // +2F1
+    bool bHiding;                             // +2F2
     uint8_t pad2F3[0x4d];
 };
 
@@ -568,10 +568,10 @@ void ExamineMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
         UpdateModSlotList();
         menuObj.Invoke("ExecuteQueuedActions");
     }
-    if (unknown2F1 && pPlayer_2->DoGetSitSleepState() == kSitSleep_IsSitting) {
+    if (bQueueHide && pPlayer_2->DoGetSitSleepState() == kSitSleep_IsSitting) {
         ShutdownMenu();
-        unknown2F1 = false;
-        unknown2F2 = true;
+        bQueueHide = false;
+        bHiding = true;
         BSFixedString menuName(GetMenuName());
         BSTSingletonSDMBase_pinstanceS_UIMessageQueue->AddMessage(menuName, kMessage_Hide);
     }
@@ -938,7 +938,7 @@ public:
 class TESBoundObject : public TESForm
 {
 public:
-    uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058; uint64_t unk060;
+    uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t Conditions_pHead; uint64_t unk060;
 };
 
 // src: PDB 1.10.155 (the form components before the keyword form in TESObjectMISC: bases and sizes)
@@ -990,7 +990,7 @@ class BGSFeaturedItemMessage : public BaseFormComponent
 public:
     static BGSMessage* GetFeaturedItemMessage(TESForm* apForm);
 
-    uint64_t unk008;
+    uint64_t pFeaturedItemMessage;
 };
 
 // src: PDB 1.10.155 (bases, members up to the keyword form)
@@ -999,7 +999,7 @@ class TESObjectMISC : public TESBoundObject, public TESFullName, public BGSModel
                       public BGSPickupPutdownSounds, public BGSKeywordForm, public BGSFeaturedItemMessage
 {
 public:
-    uint64_t unk158; uint64_t unk160;
+    uint64_t pComponentDataA; uint64_t unk160;
 };
 
 // src: PDB 1.10.155 (bases, member)
@@ -1007,7 +1007,7 @@ class BGSMessage : public TESForm, public TESFullName, public TESDescription
 {
 public:
     BSFixedStringCS SWFFile;  // 68
-    uint64_t unk070; uint64_t unk078;
+    uint64_t ShortName_StringData_pData; uint64_t unk078;
 };
 
 // src: PDB 1.10.155 (base)
@@ -1037,7 +1037,7 @@ public:
     const char* GetDisplayFullName(unsigned int auiStackID) const;
 
     TESBoundObject* pObject;
-    uint64_t unk008;
+    uint64_t spStackData_pPtr;
 };
 
 // src: PC_PDB_2019 (the shared map's names for the three settings)
@@ -1066,13 +1066,13 @@ public:
     void StoreModelPosition();
     void Zoom(float afZoom);
 
-    uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058; uint64_t unk060; uint64_t unk068; uint64_t unk070; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t unk090; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t unk0B0; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t unk0E0; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118;
+    uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t Conditions_pHead; uint64_t unk060; uint64_t unk068; uint64_t ShortName_StringData_pData; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t pButtonHintBar_mc__Myptr; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t CachedBackgroundFXInfosA_pBuffer; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t spSharedContainerRef_m_pObject; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118;
     float fStoredXRotation;  // 120
     float fZoomDirection;    // 124
     float fZoomProgress;     // 128
     float MinZoomModifier;   // 12c
     float MaxZoomModifier;   // 130
-    uint32_t unk134; uint64_t unk138;
+    uint32_t uiHightlightedPart; uint64_t unk138;
 };
 
 class InventoryInterface
@@ -1147,7 +1147,7 @@ public:
         }
     }
 
-    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t unk048; uint64_t unk050;
+    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050;
     BSPointerHandle<TESObjectREFR> hInventoryRef;  // 58
     BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator> StackedEntriesA;  // 60
     bool bEntriesInvalid;  // 78
@@ -1197,7 +1197,7 @@ public:
 
     Scaleform::GFx::Value MenuObj;  // 20
     Scaleform::Ptr<Scaleform::GFx::Movie> pUIMovie;  // 40
-    uint64_t unk048; uint64_t unk050; uint64_t unk058; uint64_t unk060; uint64_t unk068;
+    uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t Conditions_pHead; uint64_t unk060; uint64_t unk068;
 };
 
 struct UIShaderFXInfo;
@@ -1220,7 +1220,7 @@ protected:
 public:
     BSTArray<BSGFxShaderFXTarget*, BSTArrayHeapAllocator> ShaderFXObjectsA;  // 70
     std::unique_ptr<BSGFxShaderFXTarget> pFilterHolder;  // 88
-    uint64_t unk090; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t unk0B0; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8;
+    uint64_t pButtonHintBar_mc__Myptr; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t CachedBackgroundFXInfosA_pBuffer; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8;
 };
 
 // src: PDB 1.10.155 (class template BSTTuple and its members)
@@ -1272,16 +1272,16 @@ class TBO_InstanceData;
 class BGSInventoryList
 {
 public:
-    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058; uint64_t unk060; uint64_t unk068; uint64_t unk070; uint64_t unk078;
+    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t Conditions_pHead; uint64_t unk060; uint64_t unk068; uint64_t ShortName_StringData_pData; uint64_t unk078;
 };
 
 // src: PDB 1.10.155 (base, the required-item array member)
 class BGSConstructibleObject : public TESForm
 {
 public:
-    uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t unk048;
+    uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData;
     BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>* pRequiredItemA;  // 50
-    uint64_t unk058; uint64_t unk060; uint64_t unk068; uint64_t unk070; uint64_t unk078; uint64_t unk080;
+    uint64_t Conditions_pHead; uint64_t unk060; uint64_t unk068; uint64_t ShortName_StringData_pData; uint64_t unk078; uint64_t unk080;
 };
 
 // src: PC_PDB_2019 (RequestInventoryItem); src: PDB 1.10.155 (the method)
@@ -1290,7 +1290,7 @@ class BGSInventoryInterface
 public:
     const BGSInventoryItem* RequestInventoryItem(const unsigned int& auiID) const;
 
-    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058; uint64_t unk060; uint64_t unk068; uint64_t unk070; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t unk090; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t unk0B0; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8;
+    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t Conditions_pHead; uint64_t unk060; uint64_t unk068; uint64_t ShortName_StringData_pData; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t pButtonHintBar_mc__Myptr; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t CachedBackgroundFXInfosA_pBuffer; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8;
 };
 
 // src: PC_PDB_2019 0x140bebe50 (GetInventoryFilterFlag); src: PDB 1.10.155 (base, members, virtual slots 20 to 27)
@@ -1335,7 +1335,7 @@ public:
                             const BGSInventoryList& arInventory,
                             BSScrapArray<BSTTuple<TESBoundObject*, unsigned int> >& arRequiredItems);
 
-    uint64_t unk0E0; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108;
+    uint64_t spSharedContainerRef_m_pObject; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108;
     Inventory3DManager _3DModelManager;  // 110
     BGSInventoryList OptimizedAutoBuildInv;  // 250
     BSTArray<ModChoiceData, BSTArrayHeapAllocator> ModChoiceArray;  // 2D0
@@ -1347,8 +1347,8 @@ public:
     bool VATSWasEnabled;                // 2F3
     uint32_t unk2F4;
     NiPointer<TESObjectREFR> spWorkbenchRef;  // 2F8
-    uint64_t unk300; uint64_t unk308; uint64_t unk310; uint64_t unk318; uint64_t unk320; uint64_t unk328;
-    uint32_t unk330; uint8_t unk334;
+    uint64_t spRecipeExtraDataList_pPtr; uint64_t unk308; uint64_t unk310; uint64_t unk318; uint64_t unk320; uint64_t unk328;
+    uint32_t eHighlightMode; uint8_t unk334;
     bool bInitialized;                  // 335
     bool bSoundsQueued;                 // 336
     uint8_t unk337; uint64_t unk338;
@@ -1408,7 +1408,7 @@ public:
     void CreateOKMessage(const char* apMessage, const char* apTitle, IMessageBoxCallback* apCallback, WARNING_TYPES aeWarning,
                          bool abShowCancel);
 
-    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t unk048;
+    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData;
 };
 
 // src: PDB 1.10.155 (the virtual slots)
@@ -1425,7 +1425,7 @@ class ControlMap
 public:
     void SetTextEntryMode(bool abEnabled);
 
-    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058; uint64_t unk060; uint64_t unk068; uint64_t unk070; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t unk090; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t unk0B0; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t unk0E0; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118; uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t unk138; uint64_t unk140;
+    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t Conditions_pHead; uint64_t unk060; uint64_t unk068; uint64_t ShortName_StringData_pData; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t pButtonHintBar_mc__Myptr; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t CachedBackgroundFXInfosA_pBuffer; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t spSharedContainerRef_m_pObject; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118; uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t unk138; uint64_t unk140;
 };
 
 // src: PC_PDB_2019 0x14204cb90 (AddMessage); src: PDB 1.10.155 (the method)
@@ -1434,7 +1434,7 @@ class UIMessageQueue
 public:
     void AddMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType);
 
-    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058; uint64_t unk060; uint64_t unk068; uint64_t unk070; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t unk090; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t unk0B0; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t unk0E0; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118; uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t unk138; uint64_t unk140; uint64_t unk148; uint64_t unk150; uint64_t unk158; uint64_t unk160; uint64_t unk168; uint64_t unk170; uint64_t unk178; uint64_t unk180; uint64_t unk188; uint64_t unk190; uint64_t unk198; uint64_t unk1A0; uint64_t unk1A8; uint64_t unk1B0; uint64_t unk1B8; uint64_t unk1C0; uint64_t unk1C8; uint64_t unk1D0; uint64_t unk1D8; uint64_t unk1E0; uint64_t unk1E8; uint64_t unk1F0; uint64_t unk1F8; uint64_t unk200; uint64_t unk208; uint64_t unk210; uint64_t unk218;
+    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t Conditions_pHead; uint64_t unk060; uint64_t unk068; uint64_t ShortName_StringData_pData; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t pButtonHintBar_mc__Myptr; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t CachedBackgroundFXInfosA_pBuffer; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t spSharedContainerRef_m_pObject; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118; uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t unk138; uint64_t unk140; uint64_t unk148; uint64_t unk150; uint64_t pComponentDataA; uint64_t unk160; uint64_t unk168; uint64_t unk170; uint64_t unk178; uint64_t unk180; uint64_t unk188; uint64_t unk190; uint64_t unk198; uint64_t unk1A0; uint64_t unk1A8; uint64_t unk1B0; uint64_t unk1B8; uint64_t unk1C0; uint64_t unk1C8; uint64_t unk1D0; uint64_t unk1D8; uint64_t unk1E0; uint64_t unk1E8; uint64_t unk1F0; uint64_t unk1F8; uint64_t unk200; uint64_t unk208; uint64_t unk210; uint64_t unk218;
 };
 
 class BSInputDeviceManager;
@@ -1446,7 +1446,7 @@ class BSInputDeviceManager
 public:
     BSVirtualKeyboardDevice* QVkeyboard();
 
-    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058; uint64_t unk060; uint64_t unk068; uint64_t unk070; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t unk090; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t unk0B0; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t unk0E0; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8;
+    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t Conditions_pHead; uint64_t unk060; uint64_t unk068; uint64_t ShortName_StringData_pData; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t pButtonHintBar_mc__Myptr; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t CachedBackgroundFXInfosA_pBuffer; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t spSharedContainerRef_m_pObject; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8;
 };
 
 // src: PDB 1.10.155 (the kbInfo struct, the members; the virtual slots the code uses)
@@ -1554,7 +1554,7 @@ public:
 
         void ShowFeaturedItemVaultBoy(const BSFixedStringCS& arSWFFile);
 
-        uint64_t unk0B0; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t unk0E0; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118; uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t unk138; uint64_t unk140; uint64_t unk148; uint64_t unk150; uint64_t unk158; uint64_t unk160; uint64_t unk168; uint64_t unk170; uint64_t unk178; uint64_t unk180; uint64_t unk188; uint64_t unk190; uint64_t unk198; uint64_t unk1A0; uint64_t unk1A8; uint64_t unk1B0; uint64_t unk1B8; uint64_t unk1C0; uint64_t unk1C8; uint64_t unk1D0; uint64_t unk1D8; uint64_t unk1E0; uint64_t unk1E8; uint64_t unk1F0; uint64_t unk1F8; uint64_t unk200; uint64_t unk208; uint64_t unk210; uint64_t unk218; uint64_t unk220; uint64_t unk228; uint64_t unk230; uint64_t unk238; uint64_t unk240; uint64_t unk248; uint64_t unk250; uint64_t unk258; uint64_t unk260; uint64_t unk268; uint64_t unk270; uint64_t unk278; uint64_t unk280; uint64_t unk288; uint64_t unk290; uint64_t unk298; uint64_t unk2A0; uint64_t unk2A8; uint64_t unk2B0; uint64_t unk2B8; uint64_t unk2C0; uint64_t unk2C8; uint64_t unk2D0; uint64_t unk2D8; uint64_t unk2E0; uint64_t unk2E8; uint64_t unk2F0; uint64_t unk2F8; uint64_t unk300; uint64_t unk308; uint64_t unk310; uint64_t unk318; uint64_t unk320; uint64_t unk328; uint64_t unk330; uint64_t unk338; uint64_t unk340; uint64_t unk348; uint64_t unk350; uint64_t unk358; uint64_t unk360; uint64_t unk368; uint64_t unk370; uint64_t unk378; uint64_t unk380; uint64_t unk388; uint64_t unk390; uint64_t unk398; uint64_t unk3A0; uint64_t unk3A8; uint64_t unk3B0; uint64_t unk3B8; uint64_t unk3C0; uint64_t unk3C8; uint64_t unk3D0; uint64_t unk3D8; uint64_t unk3E0; uint64_t unk3E8; uint64_t unk3F0; uint64_t unk3F8; uint64_t unk400; uint64_t unk408; uint64_t unk410; uint64_t unk418; uint64_t unk420; uint64_t unk428; uint64_t unk430; uint64_t unk438; uint64_t unk440; uint64_t unk448; uint64_t unk450; uint64_t unk458; uint64_t unk460; uint64_t unk468; uint64_t unk470; uint64_t unk478; uint64_t unk480; uint64_t unk488; uint64_t unk490; uint64_t unk498; uint64_t unk4A0; uint64_t unk4A8; uint64_t unk4B0; uint64_t unk4B8; uint64_t unk4C0; uint64_t unk4C8; uint64_t unk4D0; uint64_t unk4D8; uint64_t unk4E0; uint64_t unk4E8; uint64_t unk4F0; uint64_t unk4F8; uint64_t unk500; uint64_t unk508; uint64_t unk510; uint64_t unk518; uint64_t unk520; uint64_t unk528; uint64_t unk530; uint64_t unk538; uint64_t unk540; uint64_t unk548; uint64_t unk550; uint64_t unk558; uint64_t unk560; uint64_t unk568; uint64_t unk570; uint64_t unk578; uint64_t unk580; uint64_t unk588; uint64_t unk590; uint64_t unk598; uint64_t unk5A0; uint64_t unk5A8; uint64_t unk5B0; uint64_t unk5B8; uint64_t unk5C0; uint64_t unk5C8; uint64_t unk5D0; uint64_t unk5D8; uint64_t unk5E0; uint64_t unk5E8; uint64_t unk5F0; uint64_t unk5F8; uint64_t unk600; uint64_t unk608; uint64_t unk610; uint64_t unk618; uint64_t unk620; uint64_t unk628; uint64_t unk630; uint64_t unk638; uint64_t unk640; uint64_t unk648; uint64_t unk650; uint64_t unk658; uint64_t unk660; uint64_t unk668; uint64_t unk670; uint64_t unk678; uint64_t unk680; uint64_t unk688; uint64_t unk690; uint64_t unk698; uint64_t unk6A0; uint64_t unk6A8; uint64_t unk6B0; uint64_t unk6B8; uint64_t unk6C0; uint64_t unk6C8; uint64_t unk6D0; uint64_t unk6D8; uint64_t unk6E0; uint64_t unk6E8; uint64_t unk6F0; uint64_t unk6F8; uint64_t unk700; uint64_t unk708; uint64_t unk710; uint64_t unk718; uint64_t unk720; uint64_t unk728; uint64_t unk730; uint64_t unk738; uint64_t unk740; uint64_t unk748; uint64_t unk750; uint64_t unk758; uint64_t unk760; uint64_t unk768; uint64_t unk770; uint64_t unk778; uint64_t unk780; uint64_t unk788; uint64_t unk790; uint64_t unk798; uint64_t unk7A0; uint64_t unk7A8; uint64_t unk7B0; uint64_t unk7B8; uint64_t unk7C0; uint64_t unk7C8; uint64_t unk7D0; uint64_t unk7D8; uint64_t unk7E0; uint64_t unk7E8; uint64_t unk7F0; uint64_t unk7F8; uint64_t unk800; uint64_t unk808; uint64_t unk810; uint64_t unk818; uint64_t unk820; uint64_t unk828; uint64_t unk830; uint64_t unk838; uint64_t unk840; uint64_t unk848; uint64_t unk850; uint64_t unk858; uint64_t unk860; uint64_t unk868; uint64_t unk870; uint64_t unk878; uint64_t unk880; uint64_t unk888; uint64_t unk890; uint64_t unk898; uint64_t unk8A0; uint64_t unk8A8; uint64_t unk8B0; uint64_t unk8B8; uint64_t unk8C0; uint64_t unk8C8; uint64_t unk8D0; uint64_t unk8D8; uint64_t unk8E0; uint64_t unk8E8; uint64_t unk8F0; uint64_t unk8F8; uint64_t unk900; uint64_t unk908; uint64_t unk910; uint64_t unk918; uint64_t unk920; uint64_t unk928;
+        uint64_t CachedBackgroundFXInfosA_pBuffer; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t spSharedContainerRef_m_pObject; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118; uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t unk138; uint64_t unk140; uint64_t unk148; uint64_t unk150; uint64_t pComponentDataA; uint64_t unk160; uint64_t unk168; uint64_t unk170; uint64_t unk178; uint64_t unk180; uint64_t unk188; uint64_t unk190; uint64_t unk198; uint64_t unk1A0; uint64_t unk1A8; uint64_t unk1B0; uint64_t unk1B8; uint64_t unk1C0; uint64_t unk1C8; uint64_t unk1D0; uint64_t unk1D8; uint64_t unk1E0; uint64_t unk1E8; uint64_t unk1F0; uint64_t unk1F8; uint64_t unk200; uint64_t unk208; uint64_t unk210; uint64_t unk218; uint64_t unk220; uint64_t unk228; uint64_t unk230; uint64_t unk238; uint64_t unk240; uint64_t unk248; uint64_t unk250; uint64_t unk258; uint64_t unk260; uint64_t unk268; uint64_t unk270; uint64_t unk278; uint64_t unk280; uint64_t unk288; uint64_t unk290; uint64_t unk298; uint64_t unk2A0; uint64_t unk2A8; uint64_t unk2B0; uint64_t unk2B8; uint64_t unk2C0; uint64_t unk2C8; uint64_t unk2D0; uint64_t unk2D8; uint64_t unk2E0; uint64_t unk2E8; uint64_t unk2F0; uint64_t unk2F8; uint64_t spRecipeExtraDataList_pPtr; uint64_t unk308; uint64_t unk310; uint64_t unk318; uint64_t unk320; uint64_t unk328; uint64_t eHighlightMode; uint64_t unk338; uint64_t ComponentFunctor_Components_pBuffer; uint64_t unk348; uint64_t unk350; uint64_t unk358; uint64_t unk360; uint64_t unk368; uint64_t unk370; uint64_t unk378; uint64_t unk380; uint64_t unk388; uint64_t unk390; uint64_t unk398; uint64_t unk3A0; uint64_t unk3A8; uint64_t unk3B0; uint64_t unk3B8; uint64_t unk3C0; uint64_t unk3C8; uint64_t unk3D0; uint64_t unk3D8; uint64_t unk3E0; uint64_t unk3E8; uint64_t unk3F0; uint64_t unk3F8; uint64_t unk400; uint64_t unk408; uint64_t unk410; uint64_t unk418; uint64_t unk420; uint64_t unk428; uint64_t unk430; uint64_t unk438; uint64_t SlotObjects_pBuffer; uint64_t unk448; uint64_t unk450; uint64_t unk458; uint64_t unk460; uint64_t unk468; uint64_t unk470; uint64_t unk478; uint64_t unk480; uint64_t unk488; uint64_t unk490; uint64_t unk498; uint64_t unk4A0; uint64_t unk4A8; uint64_t unk4B0; uint64_t unk4B8; uint64_t unk4C0; uint64_t unk4C8; uint64_t unk4D0; uint64_t unk4D8; uint64_t unk4E0; uint64_t unk4E8; uint64_t unk4F0; uint64_t unk4F8; uint64_t unk500; uint64_t unk508; uint64_t unk510; uint64_t unk518; uint64_t unk520; uint64_t unk528; uint64_t unk530; uint64_t unk538; uint64_t unk540; uint64_t unk548; uint64_t unk550; uint64_t unk558; uint64_t unk560; uint64_t unk568; uint64_t unk570; uint64_t unk578; uint64_t unk580; uint64_t unk588; uint64_t unk590; uint64_t unk598; uint64_t unk5A0; uint64_t unk5A8; uint64_t unk5B0; uint64_t unk5B8; uint64_t unk5C0; uint64_t unk5C8; uint64_t unk5D0; uint64_t unk5D8; uint64_t unk5E0; uint64_t unk5E8; uint64_t unk5F0; uint64_t unk5F8; uint64_t unk600; uint64_t unk608; uint64_t unk610; uint64_t unk618; uint64_t unk620; uint64_t unk628; uint64_t unk630; uint64_t unk638; uint64_t unk640; uint64_t unk648; uint64_t unk650; uint64_t unk658; uint64_t unk660; uint64_t unk668; uint64_t unk670; uint64_t unk678; uint64_t unk680; uint64_t unk688; uint64_t unk690; uint64_t unk698; uint64_t unk6A0; uint64_t unk6A8; uint64_t unk6B0; uint64_t unk6B8; uint64_t unk6C0; uint64_t unk6C8; uint64_t unk6D0; uint64_t unk6D8; uint64_t unk6E0; uint64_t unk6E8; uint64_t unk6F0; uint64_t unk6F8; uint64_t unk700; uint64_t unk708; uint64_t unk710; uint64_t unk718; uint64_t unk720; uint64_t unk728; uint64_t unk730; uint64_t unk738; uint64_t unk740; uint64_t unk748; uint64_t unk750; uint64_t unk758; uint64_t unk760; uint64_t unk768; uint64_t unk770; uint64_t unk778; uint64_t unk780; uint64_t unk788; uint64_t unk790; uint64_t unk798; uint64_t unk7A0; uint64_t unk7A8; uint64_t unk7B0; uint64_t unk7B8; uint64_t unk7C0; uint64_t unk7C8; uint64_t unk7D0; uint64_t unk7D8; uint64_t unk7E0; uint64_t unk7E8; uint64_t unk7F0; uint64_t unk7F8; uint64_t unk800; uint64_t unk808; uint64_t unk810; uint64_t unk818; uint64_t unk820; uint64_t unk828; uint64_t unk830; uint64_t unk838; uint64_t unk840; uint64_t unk848; uint64_t unk850; uint64_t unk858; uint64_t unk860; uint64_t unk868; uint64_t unk870; uint64_t unk878; uint64_t unk880; uint64_t unk888; uint64_t unk890; uint64_t unk898; uint64_t unk8A0; uint64_t unk8A8; uint64_t unk8B0; uint64_t unk8B8; uint64_t unk8C0; uint64_t unk8C8; uint64_t unk8D0; uint64_t unk8D8; uint64_t unk8E0; uint64_t unk8E8; uint64_t unk8F0; uint64_t unk8F8; uint64_t unk900; uint64_t unk908; uint64_t unk910; uint64_t unk918; uint64_t unk920; uint64_t unk928;
     };
 
     virtual EQUIP_TYPE GetInventoryEntryEquipState(const InventoryUserUIInterfaceEntry& arEntry) const;
@@ -1612,7 +1612,7 @@ public:
     void UpdateRequiredPartsList();
     static void VirtualKeyboardDone(void* apData, const char* apText);
 
-    uint64_t unk340; uint64_t unk348; uint64_t unk350; uint64_t unk358; uint64_t unk360;
+    uint64_t ComponentFunctor_Components_pBuffer; uint64_t unk348; uint64_t unk350; uint64_t unk358; uint64_t unk360;
     INSPECT_MODE_STATE eInspectModeState;  // 368
     BSPointerHandle<TESObjectREFR> InventorySource;  // 36C
     InventoryUserUIInterface InvInterface;  // 370
@@ -1620,7 +1620,7 @@ public:
     unsigned int ModStack;  // 3F4
     uint64_t unk3F8; uint64_t unk400; uint64_t unk408; uint64_t unk410; uint64_t unk418; uint64_t unk420;
     BSTArray<BSTTuple<TESBoundObject*, unsigned int>, BSTArrayHeapAllocator> ScrappingArrayA;  // 428
-    uint64_t unk440; uint64_t unk448; uint64_t unk450; uint64_t unk458; uint64_t unk460;
+    uint64_t SlotObjects_pBuffer; uint64_t unk448; uint64_t unk450; uint64_t unk458; uint64_t unk460;
     Scaleform::GFx::Value ButtonAnimBase;  // 468
     Scaleform::GFx::Value ItemList;  // 488
     Scaleform::GFx::Value ItemNameTextField;  // 4A8
@@ -2416,8 +2416,8 @@ public:
     virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& arMessage);
 
     uint8_t padE0[0x211];
-    bool unknown2F1;                             // +2F1
-    bool unknown2F2;                             // +2F2
+    bool bQueueHide;                             // +2F1
+    bool bHiding;                             // +2F2
     uint8_t pad2F3[0x4d];
 };
 
@@ -2445,7 +2445,7 @@ UI_MESSAGE_RESULTS ExamineMenu::ProcessMessage(UIMessage& arMessage)
 {
     MemoryContextScope context(0x42);
     WorkbenchMenuBase::ProcessMessage(arMessage);
-    if (!unknown2F1 && !unknown2F2 && arMessage.eType == kMessage_Show) {
+    if (!bQueueHide && !bHiding && arMessage.eType == kMessage_Show) {
         IUIMessageData* messageData = arMessage.QData();
         ExamineMenuInitData* initData = messageData ? static_cast<ExamineMenuMessageData*>(messageData)->initData : 0;
         InventorySource = initData ? initData->inventorySource : pPlayer_2->GetHandle();
@@ -4574,8 +4574,8 @@ public:
   V(1E) V(1F) V(20) V(21) V(22) V(23) V(24)
   virtual const BSExtraData *GetModExtra();                // 0x128
   V(26) V(27) V(28) V(29)
-  virtual void Unk_2A();                                   // 0x150
-  virtual void Unk_2B();                                   // 0x158
+  virtual void CreateModdedInventoryItem();                                   // 0x150
+  virtual void RevertToInventoryItem();                                   // 0x158
 
 protected:
   virtual void AttachModToPreview(bool abStoreModelPosition);
@@ -4625,10 +4625,10 @@ void ExamineMenu::AttachModToPreview(bool abStoreModelPosition) {
     uiSelectedIndex = 0;
   if (count != 0) {
     if (pNullMod == 0 && GetCurrentModSelected()) {
-      Unk_2B();
+      RevertToInventoryItem();
     } else {
       BGSInventoryItem *element = pEntries[uiSelectedIndex].pItem;
-      Unk_2A();
+      CreateModdedInventoryItem();
       BGSObjectInstanceExtra *addMod =
           GetModExtra() ? BGSObjectInstanceExtra_MakeCopy(*GetModExtra()) : 0;
       BGSInventoryItem::CheckStackIDFunctor comparefunc(0);
@@ -4912,57 +4912,57 @@ public:
 class ExamineMenu {
 public:
     virtual void Unk000();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
-    virtual void Unk028();
-    virtual void Unk030();
-    virtual void Unk038();
-    virtual void Unk040();
-    virtual void Unk048();
-    virtual void Unk050();
-    virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068();
-    virtual void Unk070();
-    virtual void Unk078();
-    virtual void Unk080();
-    virtual void Unk088();
-    virtual void Unk090();
-    virtual void Unk098();
-    virtual void Unk0a0();
-    virtual void Unk0a8();
-    virtual void Unk0b0();
-    virtual void Unk0b8();
-    virtual void Unk0c0();
-    virtual void Unk0c8();
-    virtual void Unk0d0();
-    virtual void Unk0d8();
-    virtual void Unk0e0();
-    virtual void Unk0e8();
-    virtual void Unk0f0();
-    virtual void Unk0f8();
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
-    virtual void Unk128();
-    virtual void Unk130();
-    virtual void Unk138();
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
+    virtual void PassesRenderConditionText();
+    virtual void SetIsTopButtonBar();
+    virtual void OnMenuStackChanged();
+    virtual void OnMenuDisplayStateChanged();
+    virtual void OnAddedToMenuStack();
+    virtual void OnRemovedFromMenuStack();
+    virtual void CanAdvanceMovie();
+    virtual void CanHandleWhenDisabled();
+    virtual void OnButtonEventRelease();
+    virtual void CacheShaderFXQuadsForRenderer_Impl();
+    virtual void TransferCachedShaderFXQuadsForRenderer();
+    virtual void SetViewportRect();
+    virtual void AppendShaderFXInfos();
+    virtual void OnHideMenu();
+    virtual void UpdateMenu();
+    virtual void BuildCanceled();
+    virtual void BuildConfirmed();
+    virtual void GetWorkbenchHasInventory();
+    virtual void QCurrentModChoiceData();
+    virtual void ShowBuildFailureMessage();
+    virtual void TryCreate();
+    virtual void GetInventoryEntryEquipState();
+    virtual void ShowCurrent3D();
+    virtual void GetCurrentObj();
+    virtual void FindWeaponMods();
+    virtual void BuildPossibleModList();
+    virtual void SwitchMod();
+    virtual void NextItemPart();
+    virtual void PreviousItemPart();
+    virtual void AttachModToPreview();
+    virtual void GetInitialObjectInstanceExtra();
+    virtual void GetObjectInstanceExtra();
+    virtual void GetItemExtraDataList();
     virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
-    virtual void Unk168();
-    virtual void Unk170();
-    virtual void Unk178();
-    virtual void Unk180();
-    virtual void Unk188();
-    virtual void Unk190();
-    virtual NiAVObject* Unk198();
+    virtual void ResetHighlight();
+    virtual void CreateModdedInventoryItem();
+    virtual void RevertToInventoryItem();
+    virtual void GetCurrentName();
+    virtual void RenameCurrent();
+    virtual void UpdateItemCard();
+    virtual void UpdateItemList();
+    virtual void GetBuildConfirmButtonLabel();
+    virtual void GetBuildConfirmQuestion();
+    virtual void GetCanRepairSelectedItem();
+    virtual NiAVObject* GetCurrent3D();
 
 protected:
     virtual void HighlightWeaponPart();
@@ -4975,29 +4975,29 @@ public:
     uint64_t unk010;
     uint64_t unk018;
     Scaleform::GFx::Value MenuObj;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
+    uint64_t pUIMovie_pObject;
+    uint64_t CustomRendererName_pData;
+    uint64_t MenuName_pData;
     uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
-    uint64_t unk070;
+    uint64_t ShaderFXObjectsA_pBuffer;
     uint64_t unk078;
     uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
+    uint64_t pFilterHolder__Myptr;
+    uint64_t pButtonHintBar_mc__Myptr;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unk0a0;
     uint64_t unk0a8;
-    uint64_t unk0b0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unk0b8;
     uint64_t unk0c0;
     uint64_t unk0c8;
-    uint64_t unk0d0;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unk0d8;
-    uint64_t unk0e0;
-    uint64_t unk0e8;
-    uint64_t unk0f0;
+    uint64_t spSharedContainerRef_m_pObject;
+    uint64_t spWorkbenchContainerRef_m_pObject;
+    uint64_t SharedContainersA_pBuffer;
     uint64_t unk0f8;
     uint64_t unk100;
     uint64_t unk108;
@@ -5007,7 +5007,7 @@ public:
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;
-    uint64_t unk140;
+    uint64_t _3DModelManager_LoadedModelsA_pBuffer;
     uint64_t unk148;
     uint64_t unk150;
     uint64_t unk158;
@@ -5022,74 +5022,74 @@ public:
     uint64_t unk1a0;
     uint64_t unk1a8;
     uint64_t unk1b0;
-    uint64_t unk1b8;
-    uint64_t unk1c0;
-    uint64_t unk1c8;
-    uint64_t unk1d0;
-    uint64_t unk1d8;
-    uint64_t unk1e0;
+    uint64_t _3DModelManager_spLoadTask_m_pObject;
+    uint64_t _3DModelManager_pTempRef;
+    uint64_t _3DModelManager_spOriginalExtra_pPtr;
+    uint64_t _3DModelManager_str3DRendererName_pData;
+    uint64_t _3DModelManager_QueuedDisplayItem_pObject;
+    uint64_t _3DModelManager_QueuedDisplayItem_spStackData_pPtr;
     uint64_t unk1e8;
-    uint64_t unk1f0;
+    uint64_t _3DModelManager_pItemBase;
     uint64_t unk1f8;
     uint64_t unk200;
     uint64_t unk208;
     uint64_t unk210;
-    uint64_t unk218;
+    uint64_t _3DModelManager_DisableRendererUsers_pTerminator;
     uint64_t unk220;
-    uint64_t unk228;
+    uint64_t _3DModelManager_DisableRendererUsers_pTable;
     uint64_t unk230;
     uint64_t unk238;
     uint64_t unk240;
     uint64_t unk248;
     uint64_t unk250;
-    uint64_t unk258;
+    uint64_t OptimizedAutoBuildInv_pSinksA_pBuffer;
     uint64_t unk260;
     uint64_t unk268;
-    uint64_t unk270;
+    uint64_t OptimizedAutoBuildInv_pPendingRegistersA_pBuffer;
     uint64_t unk278;
     uint64_t unk280;
-    uint64_t unk288;
+    uint64_t OptimizedAutoBuildInv_pPendingUnregistersA_pBuffer;
     uint64_t unk290;
     uint64_t unk298;
     uint64_t unk2a0;
-    uint64_t unk2a8;
+    uint64_t OptimizedAutoBuildInv_DataA_pBuffer;
     uint64_t unk2b0;
     uint64_t unk2b8;
     uint64_t unk2c0;
     uint64_t unk2c8;
-    uint64_t unk2d0;
+    uint64_t ModChoiceArray_pBuffer;
     uint64_t unk2d8;
     uint64_t unk2e0;
     uint64_t unk2e8;
     uint64_t unk2f0;
     NiPointer<TESObjectREFR> spWorkbenchRef;
-    uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
+    uint64_t spRecipeExtraDataList_pPtr;
+    uint64_t spdbItem3DGeometry_m_pObject;
+    uint64_t QueuedCraftingComponentsA_pBuffer;
     uint64_t unk318;
     uint64_t unk320;
-    uint64_t unk328;
+    uint64_t uiSoundTimer;
     uint64_t unk330;
     uint64_t unk338;
-    uint64_t unk340;
+    uint64_t ComponentFunctor_Components_pBuffer;
     uint64_t unk348;
     uint64_t unk350;
-    uint64_t unk358;
+    uint64_t ComponentFunctor_pObject;
     uint64_t unk360;
     uint64_t unk368;
     uint64_t unk370;
-    uint64_t unk378;
+    uint64_t InvInterface_pSinksA_pBuffer;
     uint64_t unk380;
     uint64_t unk388;
-    uint64_t unk390;
+    uint64_t InvInterface_pPendingRegistersA_pBuffer;
     uint64_t unk398;
     uint64_t unk3a0;
-    uint64_t unk3a8;
+    uint64_t InvInterface_pPendingUnregistersA_pBuffer;
     uint64_t unk3b0;
     uint64_t unk3b8;
     uint64_t unk3c0;
     uint64_t unk3c8;
-    uint64_t unk3d0;
+    uint64_t InvInterface_StackedEntriesA_pBuffer;
     uint64_t unk3d8;
     uint64_t unk3e0;
     uint64_t unk3e8;
@@ -5097,10 +5097,10 @@ public:
     uint64_t unk3f8;
     uint64_t unk400;
     uint64_t unk408;
-    uint64_t unk410;
+    uint64_t ScrappableItemsMap_pTerminator;
     uint64_t unk418;
-    uint64_t unk420;
-    uint64_t unk428;
+    uint64_t ScrappableItemsMap_pTable;
+    uint64_t ScrappingArrayA_pBuffer;
     uint64_t unk430;
     uint64_t unk438;
     Unknown_SlotArray SlotObjects;
@@ -5115,7 +5115,7 @@ void ExamineMenu::HighlightWeaponPart()
     if (spWorkbenchRef.m_pObject) {
         Scaleform::GFx::Value shouldHighlight;
         if (MenuObj.GetMember("shouldHighlight", &shouldHighlight) && shouldHighlight.IsBool() && shouldHighlight.GetBool()) {
-            BSShaderProperty::SetFlagRecurse(Unk198(), BSShaderProperty::kVATSTargetDrawAll, true, true, BSShaderProperty::kVATSTarget);
+            BSShaderProperty::SetFlagRecurse(GetCurrent3D(), BSShaderProperty::kVATSTargetDrawAll, true, true, BSShaderProperty::kVATSTarget);
             VatsEffectControl::ClearTargets();
             VatsEffectControl::Disable(true);
             NiNode* pSelected;
@@ -5133,7 +5133,7 @@ void ExamineMenu::HighlightWeaponPart()
                     RecursiveWeaponTreeReparentedOnly(pNode, pSelected, false);
                 }
             }
-            RecursiveWeaponTreeReparentedOnly(Unk198()->IsNode(), pSelected, false);
+            RecursiveWeaponTreeReparentedOnly(GetCurrent3D()->IsNode(), pSelected, false);
         }
         _3DModelManager.CenterOnBoundCenter();
     }
@@ -5360,7 +5360,7 @@ public:
 // A scene graph node.  src: PC_PDB_2019 NiNode
 class NiNode : public NiAVObject {
 public:
-    uint64_t unk028;
+    uint64_t m_pkParent;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
@@ -5387,9 +5387,9 @@ public:
     uint64_t unk0e8;
     uint64_t unk0f0;
     uint64_t unk0f8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t m_uFlags_Flags;
+    uint64_t uiUserData;
     uint64_t unk118;
     Unknown_ChildArray m_kChildren;
 };
@@ -5442,16 +5442,16 @@ public:
     uint64_t unk038;
     uint64_t unk040;
     uint64_t unk048;
-    uint64_t unk050;
+    uint64_t Parts_SegmentDeltas_pTerminator;
     uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
+    uint64_t Parts_SegmentDeltas_pTable;
+    uint64_t Parts_BaseBoneName_pData;
+    uint64_t SavedSegmentStates_pBuffer;
     uint64_t unk078;
     uint64_t unk080;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t QueryResults;
     uint64_t unk0a0;
 };
 
@@ -7860,8 +7860,8 @@ class TESForm {
 public:
     virtual ~TESForm();
 
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
     uint32_t formID;
     uint64_t unk18;
 };
@@ -7869,13 +7869,13 @@ public:
 class TESFullName {
 public:
     virtual ~TESFullName();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unk28();
     virtual void unk30();
-    virtual void unk38();
+    virtual void GetFullNameLength();
     virtual const char* GetFullName() const;
 };
 
@@ -7903,10 +7903,10 @@ public:
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
     Scaleform::GFx::Movie* pMovie;
 };
 
@@ -8861,50 +8861,50 @@ class NiNode;
 class NiAVObject : public NiRefObject
 {
 public:
-	virtual void Unk10();
+	virtual void GetRTTI();
 	virtual void Unk18();
 	virtual NiNode* IsNode();   // 20
-	virtual void Unk28();
-	virtual void Unk30();
-	virtual void Unk38();
-	virtual void Unk40();
-	virtual void Unk48();
-	virtual void Unk50();
-	virtual void Unk58();
-	virtual void Unk60();
-	virtual void Unk68();
-	virtual void Unk70();
-	virtual void Unk78();
-	virtual void Unk80();
-	virtual void Unk88();
-	virtual void Unk90();
-	virtual void Unk98();
-	virtual void UnkA0();
-	virtual void UnkA8();
-	virtual void UnkB0();
-	virtual void UnkB8();
-	virtual void UnkC0();
-	virtual void UnkC8();
-	virtual void UnkD0();
-	virtual void UnkD8();
-	virtual void UnkE0();
-	virtual void UnkE8();
-	virtual void UnkF0();
-	virtual void UnkF8();
-	virtual void Unk100();
-	virtual void Unk108();
-	virtual void Unk110();
-	virtual void Unk118();
-	virtual void Unk120();
-	virtual void Unk128();
-	virtual void Unk130();
-	virtual void Unk138();
-	virtual void Unk140();
-	virtual void Unk148();
-	virtual void Unk150();
-	virtual void Unk158();
-	virtual void Unk160();
-	virtual void Unk168();
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables();
+	virtual void SaveBinary();
+	virtual void IsEqual();
+	virtual void ProcessClone();
+	virtual void PostLinkObject();
+	virtual void StreamCanSkip();
+	virtual void GetStreamableRTTI();
+	virtual void GetBlockAllocationSize();
+	virtual void GetGroup();
+	virtual void SetGroup();
+	virtual void IsNiControllerManager();
+	virtual void UpdateControllers();
+	virtual void PerformOp();
+	virtual void AttachProperty();
+	virtual void SetMaterialNeedsUpdate();
+	virtual void SetDefaultMaterialNeedsUpdateFlag();
+	virtual void SetAppCulled();
 	virtual NiAVObject* GetObjectByName(const BSFixedString& arName);   // 170
 
 	static void* operator new(size_t auiSize);
@@ -8927,63 +8927,63 @@ class BGSKeyword
 {
 public:
 	virtual ~BGSKeyword();
-	virtual void Unk08();
-	virtual void Unk10();
-	virtual void Unk18();
-	virtual void Unk20();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void Unk28();
 	virtual void Unk30();
-	virtual void Unk38();
-	virtual void Unk40();
-	virtual void Unk48();
-	virtual void Unk50();
-	virtual void Unk58();
-	virtual void Unk60();
-	virtual void Unk68();
-	virtual void Unk70();
-	virtual void Unk78();
-	virtual void Unk80();
-	virtual void Unk88();
-	virtual void Unk90();
-	virtual void Unk98();
-	virtual void UnkA0();
-	virtual void UnkA8();
-	virtual void UnkB0();
-	virtual void UnkB8();
-	virtual void UnkC0();
-	virtual void UnkC8();
-	virtual void UnkD0();
-	virtual void UnkD8();
-	virtual void UnkE0();
-	virtual void UnkE8();
-	virtual void UnkF0();
-	virtual void UnkF8();
-	virtual void Unk100();
-	virtual void Unk108();
-	virtual void Unk110();
-	virtual void Unk118();
-	virtual void Unk120();
-	virtual void Unk128();
-	virtual void Unk130();
-	virtual void Unk138();
-	virtual void Unk140();
-	virtual void Unk148();
-	virtual void Unk150();
-	virtual void Unk158();
-	virtual void Unk160();
-	virtual void Unk168();
-	virtual void Unk170();
-	virtual void Unk178();
-	virtual void Unk180();
-	virtual void Unk188();
+	virtual void InitializeData();
+	virtual void ClearData();
+	virtual void Load();
+	virtual void LoadPartial();
+	virtual void LoadEdit();
+	virtual void CreateDuplicateForm();
+	virtual void AddChange();
+	virtual void RemoveChange();
+	virtual void FindInFileFast();
+	virtual void CheckSaveGame();
+	virtual void SaveGame();
+	virtual void LoadGame();
+	virtual void InitLoadGame();
+	virtual void FinishLoadGame();
+	virtual void Revert();
+	virtual void InitItemImpl();
+	virtual void GetRevertFile();
+	virtual void GetDescriptionOwnerFile();
+	virtual void GetSavedFormType();
+	virtual void GetFormDetailedString();
+	virtual void GetKnown();
+	virtual void GetRandomAnim();
+	virtual void GetPlayable();
+	virtual void IsHeadingMarker();
+	virtual void IsHeadtrackMarker();
+	virtual void GetDangerous();
+	virtual void QHasCurrents();
+	virtual void GetObstacle();
+	virtual void QIsLODLandObject();
+	virtual void GetOnLocalMap();
+	virtual void GetMustUpdate();
+	virtual void SetOnLocalMap();
+	virtual void GetIgnoredBySandbox();
+	virtual void SetDelete();
+	virtual void SetAltered();
+	virtual void SaveObjectBound();
+	virtual void LoadObjectBound();
+	virtual void SavePreviewTransform();
+	virtual void LoadPreviewTransform();
+	virtual void IsBoundObject();
+	virtual void IsObject();
+	virtual void IsMagicItem();
+	virtual void IsWater();
 	virtual void Unk190();
 	virtual void Unk198();
-	virtual void Unk1A0();
-	virtual void Unk1A8();
-	virtual void Unk1B0();
-	virtual void Unk1B8();
-	virtual void Unk1C0();
-	virtual void Unk1C8();
+	virtual void GetRefCount();
+	virtual void GetTextForParsedSubTag();
+	virtual void Copy();
+	virtual void BelongsInGroup();
+	virtual void CreateGroupData();
+	virtual void GetFormEditorIDLength();
 	virtual const char* GetFormEditorID() const;   // 1D0
 	const char* GetDisplayName() const;
 };
@@ -9039,74 +9039,74 @@ class ExamineMenu
 {
 public:
 	virtual ~ExamineMenu();
-	virtual void Unk8();
-	virtual void Unk10();
-	virtual void Unk18();
-	virtual void Unk20();
-	virtual void Unk28();
-	virtual void Unk30();
-	virtual void Unk38();
-	virtual void Unk40();
-	virtual void Unk48();
-	virtual void Unk50();
-	virtual void Unk58();
-	virtual void Unk60();
-	virtual void Unk68();
-	virtual void Unk70();
-	virtual void Unk78();
-	virtual void Unk80();
-	virtual void Unk88();
-	virtual void Unk90();
-	virtual void Unk98();
-	virtual void UnkA0();
-	virtual void UnkA8();
-	virtual void UnkB0();
-	virtual void UnkB8();
-	virtual void UnkC0();
-	virtual void UnkC8();
-	virtual void UnkD0();
-	virtual void UnkD8();
-	virtual void UnkE0();
-	virtual void UnkE8();
-	virtual void UnkF0();
-	virtual void UnkF8();
-	virtual void Unk100();
-	virtual void Unk108();
-	virtual void Unk110();
-	virtual void Unk118();
-	virtual void Unk120();
-	virtual void Unk128();
-	virtual void Unk130();
-	virtual void Unk138();
-	virtual void Unk140();
-	virtual void Unk148();
-	virtual void Unk150();
-	virtual void Unk158();
-	virtual void Unk160();
-	virtual void Unk168();
-	virtual void Unk170();
-	virtual void Unk178();
-	virtual void Unk180();
-	virtual void Unk188();
-	virtual void Unk190();
+	virtual void Call();
+	virtual void MapCodeObjectFunctions();
+	virtual void ProcessMessage();
+	virtual void AdvanceMovie();
+	virtual void PreDisplay();
+	virtual void PostDisplay();
+	virtual void PassesRenderConditionText();
+	virtual void SetIsTopButtonBar();
+	virtual void OnMenuStackChanged();
+	virtual void OnMenuDisplayStateChanged();
+	virtual void OnAddedToMenuStack();
+	virtual void OnRemovedFromMenuStack();
+	virtual void CanAdvanceMovie();
+	virtual void CanHandleWhenDisabled();
+	virtual void OnButtonEventRelease();
+	virtual void CacheShaderFXQuadsForRenderer_Impl();
+	virtual void TransferCachedShaderFXQuadsForRenderer();
+	virtual void SetViewportRect();
+	virtual void AppendShaderFXInfos();
+	virtual void OnHideMenu();
+	virtual void UpdateMenu();
+	virtual void BuildCanceled();
+	virtual void BuildConfirmed();
+	virtual void GetWorkbenchHasInventory();
+	virtual void QCurrentModChoiceData();
+	virtual void ShowBuildFailureMessage();
+	virtual void TryCreate();
+	virtual void GetInventoryEntryEquipState();
+	virtual void ShowCurrent3D();
+	virtual void GetCurrentObj();
+	virtual void FindWeaponMods();
+	virtual void BuildPossibleModList();
+	virtual void SwitchMod();
+	virtual void NextItemPart();
+	virtual void PreviousItemPart();
+	virtual void AttachModToPreview();
+	virtual void GetInitialObjectInstanceExtra();
+	virtual void GetObjectInstanceExtra();
+	virtual void GetItemExtraDataList();
+	virtual void HighlightWeaponPart();
+	virtual void ResetHighlight();
+	virtual void CreateModdedInventoryItem();
+	virtual void RevertToInventoryItem();
+	virtual void GetCurrentName();
+	virtual void RenameCurrent();
+	virtual void UpdateItemCard();
+	virtual void UpdateItemList();
+	virtual void GetBuildConfirmButtonLabel();
+	virtual void GetBuildConfirmQuestion();
+	virtual void GetCanRepairSelectedItem();
 	virtual NiAVObject* GetPreviewRoot();   // 198
-	virtual void Unk1A0();
-	virtual void Unk1A8();
-	virtual void Unk1B0();
-	virtual void Unk1B8();
-	virtual void Unk1C0();
-	virtual void Unk1C8();
-	virtual void Unk1D0();
-	virtual void Unk1D8();
-	virtual void Unk1E0();
-	virtual void Unk1E8();
-	virtual void Unk1F0();
-	virtual void Unk1F8();
-	virtual void Unk200();
-	virtual void Unk208();
-	virtual void Unk210();
-	virtual void Unk218();
-	virtual void Unk220();
+	virtual void GetCurrent3DLoaded();
+	virtual void GetIsValidInventoryItem();
+	virtual void GetMenuName();
+	virtual void OnSwitchBaseItem();
+	virtual void PopulateInventoryItemObj();
+	virtual void RegisterMenuComponents();
+	virtual void RepairSelectedItem();
+	virtual void SetFilter();
+	virtual void SetMouseRotation();
+	virtual void ToggleItemEquipped();
+	virtual void UpdateModSlotList();
+	virtual void UpdateModChoiceList();
+	virtual void GetRankSuffix();
+	virtual void QIgnoreRank();
+	virtual void ShouldInitToFirstMod();
+	virtual void SetDataForConditionCheck();
+	virtual void AddLooseModToModChoiceArray();
 	virtual bool IsKeywordShown(const BGSKeyword* apKeyword);   // 228
 
 	char pad008[0x438];
@@ -10639,12 +10639,12 @@ struct BSAutoReadLockPolicy {
 class BaseExtraList {
 public:
     BSExtraData* GetExtraData(unsigned char type) const;
-    void* unk00;
-    void* unk08;
+    void* pHead;
+    void* ppTail;
 };
 
 struct ExtraDataList {
-    char unk00[0x08];
+    char pHead[0x08];
     BaseExtraList list;
     char unk18[0x08];
     BSReadWriteLock lock;
@@ -10659,13 +10659,13 @@ namespace InventoryInterface {
 }
 
 struct TargetObj {
-    char unk00[0x3f0];
+    char pHead[0x3f0];
     InventoryInterface::Handle handle;
     unsigned int unk3f4;
 };
 
 struct ArgObj {
-    char unk00[0x18];
+    char pHead[0x18];
     ExtraDataList* extraList;
 };
 
@@ -11423,13 +11423,13 @@ struct ContainerItemFunctor {
 class BGSInventoryList {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
@@ -11441,7 +11441,7 @@ public:
 class TESObjectREFR {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -11453,24 +11453,24 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t pParentCell;
     uint64_t unkC0;
     uint64_t unkC8;
     uint64_t unkD0;
     uint64_t unkD8;
-    uint64_t unkE0;
+    uint64_t data_pObjectReference;
     uint64_t unkE8;
-    uint64_t unkF0;
+    uint64_t pLoadedData;
     BGSInventoryList* pInventoryList;
 };
 
@@ -11494,33 +11494,33 @@ public:
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
     Scaleform::GFx::Movie* pMovie;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t CustomRendererName_pData;
+    uint64_t MenuName_pData;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t ShaderFXObjectsA_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pFilterHolder__Myptr;
+    uint64_t pButtonHintBar_mc__Myptr;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
-    uint64_t unkB0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkB8;
     uint64_t unkC0;
     uint64_t unkC8;
-    uint64_t unkD0;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkD8;
     TESObjectREFR* pContainerRef;
-    uint64_t unkE8;
-    uint64_t unkF0;
+    uint64_t spWorkbenchContainerRef_m_pObject;
+    uint64_t SharedContainersA_pBuffer;
     uint64_t unkF8;
     uint64_t unk100;
     uint64_t unk108;
@@ -11530,7 +11530,7 @@ public:
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;
-    uint64_t unk140;
+    uint64_t _3DModelManager_LoadedModelsA_pBuffer;
     uint64_t unk148;
     uint64_t unk150;
     uint64_t unk158;
@@ -11545,37 +11545,37 @@ public:
     uint64_t unk1A0;
     uint64_t unk1A8;
     uint64_t unk1B0;
-    uint64_t unk1B8;
-    uint64_t unk1C0;
-    uint64_t unk1C8;
-    uint64_t unk1D0;
-    uint64_t unk1D8;
-    uint64_t unk1E0;
+    uint64_t _3DModelManager_spLoadTask_m_pObject;
+    uint64_t _3DModelManager_pTempRef;
+    uint64_t _3DModelManager_spOriginalExtra_pPtr;
+    uint64_t _3DModelManager_str3DRendererName_pData;
+    uint64_t _3DModelManager_QueuedDisplayItem_pObject;
+    uint64_t _3DModelManager_QueuedDisplayItem_spStackData_pPtr;
     uint64_t unk1E8;
-    uint64_t unk1F0;
+    uint64_t _3DModelManager_pItemBase;
     uint64_t unk1F8;
     uint64_t unk200;
     uint64_t unk208;
     uint64_t unk210;
-    uint64_t unk218;
+    uint64_t _3DModelManager_DisableRendererUsers_pTerminator;
     uint64_t unk220;
-    uint64_t unk228;
+    uint64_t _3DModelManager_DisableRendererUsers_pTable;
     uint64_t unk230;
     uint64_t unk238;
     uint64_t unk240;
     uint64_t unk248;
     uint64_t unk250;
-    uint64_t unk258;
+    uint64_t OptimizedAutoBuildInv_pSinksA_pBuffer;
     uint64_t unk260;
     uint64_t unk268;
-    uint64_t unk270;
+    uint64_t OptimizedAutoBuildInv_pPendingRegistersA_pBuffer;
     uint64_t unk278;
     uint64_t unk280;
-    uint64_t unk288;
+    uint64_t OptimizedAutoBuildInv_pPendingUnregistersA_pBuffer;
     uint64_t unk290;
     uint64_t unk298;
     uint64_t unk2A0;
-    uint64_t unk2A8;
+    uint64_t OptimizedAutoBuildInv_DataA_pBuffer;
     uint64_t unk2B0;
     uint64_t unk2B8;
     uint64_t unk2C0;
@@ -11808,61 +11808,61 @@ struct InventoryEntry {
 class ExamineMenu {
 public:
   virtual void Unk_00();
-  virtual void Unk_01();
-  virtual void Unk_02();
-  virtual void Unk_03();
-  virtual void Unk_04();
-  virtual void Unk_05();
-  virtual void Unk_06();
-  virtual void Unk_07();
-  virtual void Unk_08();
-  virtual void Unk_09();
-  virtual void Unk_0A();
-  virtual void Unk_0B();
-  virtual void Unk_0C();
-  virtual void Unk_0D();
-  virtual void Unk_0E();
-  virtual void Unk_0F();
-  virtual void Unk_10();
-  virtual void Unk_11();
-  virtual void Unk_12();
-  virtual void Unk_13();
-  virtual void Unk_14();
-  virtual void Unk_15();
-  virtual void Unk_16();
-  virtual void Unk_17();
-  virtual void Unk_18();
-  virtual void Unk_19();
-  virtual void Unk_1A();
-  virtual void Unk_1B();
-  virtual void Unk_1C();
-  virtual void Unk_1D();
-  virtual void Unk_1E();
-  virtual void Unk_1F();
-  virtual void Unk_20();
-  virtual void Unk_21();
-  virtual void Unk_22();
-  virtual void Unk_23();
-  virtual void Unk_24();
-  virtual void Unk_25();
-  virtual void Unk_26();
-  virtual void Unk_27();
-  virtual void Unk_28();
-  virtual void Unk_29();
-  virtual void Unk_2A();
-  virtual void Unk_2B();
-  virtual void Unk_2C();
-  virtual void Unk_2D();
-  virtual void Unk_2E();
-  virtual void Unk_2F();
-  virtual void Unk_30();
-  virtual void Unk_31();
-  virtual void Unk_32();
-  virtual void Unk_33();
-  virtual void Unk_34();
-  virtual void Unk_35();
-  virtual void Unk_36();
-  virtual void Unk_37();
+  virtual void Call();
+  virtual void MapCodeObjectFunctions();
+  virtual void ProcessMessage();
+  virtual void AdvanceMovie();
+  virtual void PreDisplay();
+  virtual void PostDisplay();
+  virtual void PassesRenderConditionText();
+  virtual void SetIsTopButtonBar();
+  virtual void OnMenuStackChanged();
+  virtual void OnMenuDisplayStateChanged();
+  virtual void OnAddedToMenuStack();
+  virtual void OnRemovedFromMenuStack();
+  virtual void CanAdvanceMovie();
+  virtual void CanHandleWhenDisabled();
+  virtual void OnButtonEventRelease();
+  virtual void CacheShaderFXQuadsForRenderer_Impl();
+  virtual void TransferCachedShaderFXQuadsForRenderer();
+  virtual void SetViewportRect();
+  virtual void AppendShaderFXInfos();
+  virtual void OnHideMenu();
+  virtual void UpdateMenu();
+  virtual void BuildCanceled();
+  virtual void BuildConfirmed();
+  virtual void GetWorkbenchHasInventory();
+  virtual void QCurrentModChoiceData();
+  virtual void ShowBuildFailureMessage();
+  virtual void TryCreate();
+  virtual void GetInventoryEntryEquipState();
+  virtual void ShowCurrent3D();
+  virtual void GetCurrentObj();
+  virtual void FindWeaponMods();
+  virtual void BuildPossibleModList();
+  virtual void SwitchMod();
+  virtual void NextItemPart();
+  virtual void PreviousItemPart();
+  virtual void AttachModToPreview();
+  virtual void GetInitialObjectInstanceExtra();
+  virtual void GetObjectInstanceExtra();
+  virtual void GetItemExtraDataList();
+  virtual void HighlightWeaponPart();
+  virtual void ResetHighlight();
+  virtual void CreateModdedInventoryItem();
+  virtual void RevertToInventoryItem();
+  virtual void GetCurrentName();
+  virtual void RenameCurrent();
+  virtual void UpdateItemCard();
+  virtual void UpdateItemList();
+  virtual void GetBuildConfirmButtonLabel();
+  virtual void GetBuildConfirmQuestion();
+  virtual void GetCanRepairSelectedItem();
+  virtual void GetCurrent3D();
+  virtual void GetCurrent3DLoaded();
+  virtual void GetIsValidInventoryItem();
+  virtual void GetMenuName();
+  virtual void OnSwitchBaseItem();
   virtual void FillItemData(const uint32_t &index, const InventoryEntry &entry,
                             Value &out);
   uint8_t unk08[0x18];
@@ -13293,50 +13293,50 @@ class NiNode;
 class NiAVObject : public NiRefObject
 {
 public:
-	virtual void Unk10();
+	virtual void GetRTTI();
 	virtual void Unk18();
 	virtual NiNode* IsNode();   // 20
-	virtual void Unk28();
-	virtual void Unk30();
-	virtual void Unk38();
-	virtual void Unk40();
-	virtual void Unk48();
-	virtual void Unk50();
-	virtual void Unk58();
-	virtual void Unk60();
-	virtual void Unk68();
-	virtual void Unk70();
-	virtual void Unk78();
-	virtual void Unk80();
-	virtual void Unk88();
-	virtual void Unk90();
-	virtual void Unk98();
-	virtual void UnkA0();
-	virtual void UnkA8();
-	virtual void UnkB0();
-	virtual void UnkB8();
-	virtual void UnkC0();
-	virtual void UnkC8();
-	virtual void UnkD0();
-	virtual void UnkD8();
-	virtual void UnkE0();
-	virtual void UnkE8();
-	virtual void UnkF0();
-	virtual void UnkF8();
-	virtual void Unk100();
-	virtual void Unk108();
-	virtual void Unk110();
-	virtual void Unk118();
-	virtual void Unk120();
-	virtual void Unk128();
-	virtual void Unk130();
-	virtual void Unk138();
-	virtual void Unk140();
-	virtual void Unk148();
-	virtual void Unk150();
-	virtual void Unk158();
-	virtual void Unk160();
-	virtual void Unk168();
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables();
+	virtual void SaveBinary();
+	virtual void IsEqual();
+	virtual void ProcessClone();
+	virtual void PostLinkObject();
+	virtual void StreamCanSkip();
+	virtual void GetStreamableRTTI();
+	virtual void GetBlockAllocationSize();
+	virtual void GetGroup();
+	virtual void SetGroup();
+	virtual void IsNiControllerManager();
+	virtual void UpdateControllers();
+	virtual void PerformOp();
+	virtual void AttachProperty();
+	virtual void SetMaterialNeedsUpdate();
+	virtual void SetDefaultMaterialNeedsUpdateFlag();
+	virtual void SetAppCulled();
 	virtual NiAVObject* GetObjectByName(const BSFixedString& arName);   // 170
 
 	static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0x10, true); }
@@ -13359,63 +13359,63 @@ class BGSKeyword
 {
 public:
 	virtual ~BGSKeyword();
-	virtual void Unk08();
-	virtual void Unk10();
-	virtual void Unk18();
-	virtual void Unk20();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void Unk28();
 	virtual void Unk30();
-	virtual void Unk38();
-	virtual void Unk40();
-	virtual void Unk48();
-	virtual void Unk50();
-	virtual void Unk58();
-	virtual void Unk60();
-	virtual void Unk68();
-	virtual void Unk70();
-	virtual void Unk78();
-	virtual void Unk80();
-	virtual void Unk88();
-	virtual void Unk90();
-	virtual void Unk98();
-	virtual void UnkA0();
-	virtual void UnkA8();
-	virtual void UnkB0();
-	virtual void UnkB8();
-	virtual void UnkC0();
-	virtual void UnkC8();
-	virtual void UnkD0();
-	virtual void UnkD8();
-	virtual void UnkE0();
-	virtual void UnkE8();
-	virtual void UnkF0();
-	virtual void UnkF8();
-	virtual void Unk100();
-	virtual void Unk108();
-	virtual void Unk110();
-	virtual void Unk118();
-	virtual void Unk120();
-	virtual void Unk128();
-	virtual void Unk130();
-	virtual void Unk138();
-	virtual void Unk140();
-	virtual void Unk148();
-	virtual void Unk150();
-	virtual void Unk158();
-	virtual void Unk160();
-	virtual void Unk168();
-	virtual void Unk170();
-	virtual void Unk178();
-	virtual void Unk180();
-	virtual void Unk188();
+	virtual void InitializeData();
+	virtual void ClearData();
+	virtual void Load();
+	virtual void LoadPartial();
+	virtual void LoadEdit();
+	virtual void CreateDuplicateForm();
+	virtual void AddChange();
+	virtual void RemoveChange();
+	virtual void FindInFileFast();
+	virtual void CheckSaveGame();
+	virtual void SaveGame();
+	virtual void LoadGame();
+	virtual void InitLoadGame();
+	virtual void FinishLoadGame();
+	virtual void Revert();
+	virtual void InitItemImpl();
+	virtual void GetRevertFile();
+	virtual void GetDescriptionOwnerFile();
+	virtual void GetSavedFormType();
+	virtual void GetFormDetailedString();
+	virtual void GetKnown();
+	virtual void GetRandomAnim();
+	virtual void GetPlayable();
+	virtual void IsHeadingMarker();
+	virtual void IsHeadtrackMarker();
+	virtual void GetDangerous();
+	virtual void QHasCurrents();
+	virtual void GetObstacle();
+	virtual void QIsLODLandObject();
+	virtual void GetOnLocalMap();
+	virtual void GetMustUpdate();
+	virtual void SetOnLocalMap();
+	virtual void GetIgnoredBySandbox();
+	virtual void SetDelete();
+	virtual void SetAltered();
+	virtual void SaveObjectBound();
+	virtual void LoadObjectBound();
+	virtual void SavePreviewTransform();
+	virtual void LoadPreviewTransform();
+	virtual void IsBoundObject();
+	virtual void IsObject();
+	virtual void IsMagicItem();
+	virtual void IsWater();
 	virtual void Unk190();
 	virtual void Unk198();
-	virtual void Unk1A0();
-	virtual void Unk1A8();
-	virtual void Unk1B0();
-	virtual void Unk1B8();
-	virtual void Unk1C0();
-	virtual void Unk1C8();
+	virtual void GetRefCount();
+	virtual void GetTextForParsedSubTag();
+	virtual void Copy();
+	virtual void BelongsInGroup();
+	virtual void CreateGroupData();
+	virtual void GetFormEditorIDLength();
 	virtual const char* GetFormEditorID() const;   // 1D0
 	const char* GetDisplayName() const;
 };
@@ -13470,74 +13470,74 @@ class ExamineMenu
 {
 public:
 	virtual ~ExamineMenu();
-	virtual void Unk8();
-	virtual void Unk10();
-	virtual void Unk18();
-	virtual void Unk20();
-	virtual void Unk28();
-	virtual void Unk30();
-	virtual void Unk38();
-	virtual void Unk40();
-	virtual void Unk48();
-	virtual void Unk50();
-	virtual void Unk58();
-	virtual void Unk60();
-	virtual void Unk68();
-	virtual void Unk70();
-	virtual void Unk78();
-	virtual void Unk80();
-	virtual void Unk88();
-	virtual void Unk90();
-	virtual void Unk98();
-	virtual void UnkA0();
-	virtual void UnkA8();
-	virtual void UnkB0();
-	virtual void UnkB8();
-	virtual void UnkC0();
-	virtual void UnkC8();
-	virtual void UnkD0();
-	virtual void UnkD8();
-	virtual void UnkE0();
-	virtual void UnkE8();
-	virtual void UnkF0();
-	virtual void UnkF8();
-	virtual void Unk100();
-	virtual void Unk108();
-	virtual void Unk110();
-	virtual void Unk118();
-	virtual void Unk120();
-	virtual void Unk128();
-	virtual void Unk130();
-	virtual void Unk138();
-	virtual void Unk140();
-	virtual void Unk148();
-	virtual void Unk150();
-	virtual void Unk158();
-	virtual void Unk160();
-	virtual void Unk168();
-	virtual void Unk170();
-	virtual void Unk178();
-	virtual void Unk180();
-	virtual void Unk188();
-	virtual void Unk190();
+	virtual void Call();
+	virtual void MapCodeObjectFunctions();
+	virtual void ProcessMessage();
+	virtual void AdvanceMovie();
+	virtual void PreDisplay();
+	virtual void PostDisplay();
+	virtual void PassesRenderConditionText();
+	virtual void SetIsTopButtonBar();
+	virtual void OnMenuStackChanged();
+	virtual void OnMenuDisplayStateChanged();
+	virtual void OnAddedToMenuStack();
+	virtual void OnRemovedFromMenuStack();
+	virtual void CanAdvanceMovie();
+	virtual void CanHandleWhenDisabled();
+	virtual void OnButtonEventRelease();
+	virtual void CacheShaderFXQuadsForRenderer_Impl();
+	virtual void TransferCachedShaderFXQuadsForRenderer();
+	virtual void SetViewportRect();
+	virtual void AppendShaderFXInfos();
+	virtual void OnHideMenu();
+	virtual void UpdateMenu();
+	virtual void BuildCanceled();
+	virtual void BuildConfirmed();
+	virtual void GetWorkbenchHasInventory();
+	virtual void QCurrentModChoiceData();
+	virtual void ShowBuildFailureMessage();
+	virtual void TryCreate();
+	virtual void GetInventoryEntryEquipState();
+	virtual void ShowCurrent3D();
+	virtual void GetCurrentObj();
+	virtual void FindWeaponMods();
+	virtual void BuildPossibleModList();
+	virtual void SwitchMod();
+	virtual void NextItemPart();
+	virtual void PreviousItemPart();
+	virtual void AttachModToPreview();
+	virtual void GetInitialObjectInstanceExtra();
+	virtual void GetObjectInstanceExtra();
+	virtual void GetItemExtraDataList();
+	virtual void HighlightWeaponPart();
+	virtual void ResetHighlight();
+	virtual void CreateModdedInventoryItem();
+	virtual void RevertToInventoryItem();
+	virtual void GetCurrentName();
+	virtual void RenameCurrent();
+	virtual void UpdateItemCard();
+	virtual void UpdateItemList();
+	virtual void GetBuildConfirmButtonLabel();
+	virtual void GetBuildConfirmQuestion();
+	virtual void GetCanRepairSelectedItem();
 	virtual NiAVObject* GetPreviewRoot();   // 198
-	virtual void Unk1A0();
-	virtual void Unk1A8();
-	virtual void Unk1B0();
-	virtual void Unk1B8();
-	virtual void Unk1C0();
-	virtual void Unk1C8();
-	virtual void Unk1D0();
-	virtual void Unk1D8();
-	virtual void Unk1E0();
-	virtual void Unk1E8();
-	virtual void Unk1F0();
-	virtual void Unk1F8();
-	virtual void Unk200();
-	virtual void Unk208();
-	virtual void Unk210();
-	virtual void Unk218();
-	virtual void Unk220();
+	virtual void GetCurrent3DLoaded();
+	virtual void GetIsValidInventoryItem();
+	virtual void GetMenuName();
+	virtual void OnSwitchBaseItem();
+	virtual void PopulateInventoryItemObj();
+	virtual void RegisterMenuComponents();
+	virtual void RepairSelectedItem();
+	virtual void SetFilter();
+	virtual void SetMouseRotation();
+	virtual void ToggleItemEquipped();
+	virtual void UpdateModSlotList();
+	virtual void UpdateModChoiceList();
+	virtual void GetRankSuffix();
+	virtual void QIgnoreRank();
+	virtual void ShouldInitToFirstMod();
+	virtual void SetDataForConditionCheck();
+	virtual void AddLooseModToModChoiceArray();
 	virtual bool IsKeywordShown(const BGSKeyword* apKeyword);   // 228
 
 	char pad008[0x438];

@@ -67,11 +67,11 @@ protected:
 class InitActionI {
 public:
     virtual ~InitActionI();
-    virtual void v1() = 0;
-    virtual void v2() = 0;
+    virtual void OnInit() = 0;
+    virtual void OnDetach() = 0;
     virtual void InitActionI_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
-    virtual void v4();
-    virtual void v5();
+    virtual void LoadGame();
+    virtual void OnFinishLoadGame();
     virtual uint32_t GetType() const;
 };
 

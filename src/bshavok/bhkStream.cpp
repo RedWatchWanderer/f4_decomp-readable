@@ -238,10 +238,10 @@ class NiBinaryStream
 public:
     virtual void V00() throw();
     virtual void V01() throw();
-    virtual void V02() throw();
-    virtual void V03() throw();
-    virtual void V04() throw();
-    virtual void V05() throw();
+    virtual void Seek() throw();
+    virtual void GetPosition() throw();
+    virtual void GetBufferInfo() throw();
+    virtual void DoRead() throw();
     virtual unsigned __int64 Write(void const* buf, size_t numBytes) throw();
     unsigned __int64 m_uiStreamPos;
     void Save(const void* buf, unsigned int n) { m_uiStreamPos += Write(buf, n); }
@@ -321,19 +321,19 @@ public:
     bool m_bSourceIsLittleEndian;
     void* m_pkSearchPath;
     unsigned __int64 unk318;
-    unsigned __int64 unk320;
+    unsigned __int64 m_kObjects_m_pBase;
     unsigned __int64 unk328;
     unsigned __int64 unk330;
     unsigned __int64 unk338;
-    unsigned __int64 unk340;
+    unsigned __int64 m_kObjectSizes_m_pBase;
     unsigned __int64 unk348;
     unsigned __int64 unk350;
     unsigned __int64 unk358;
-    unsigned __int64 unk360;
+    unsigned __int64 m_kTopObjects_m_pBase;
     unsigned __int64 unk368;
     unsigned __int64 unk370;
     unsigned __int64 unk378;
-    unsigned __int64 unk380;
+    unsigned __int64 m_kFixedStrings_m_pBase;
     unsigned __int64 unk388;
     unsigned __int64 unk390;
     NiBinaryStream* m_pkIstr;

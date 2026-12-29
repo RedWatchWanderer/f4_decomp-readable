@@ -55,11 +55,11 @@ struct Member
 class hkbGenerator : public hkbNode
 {
 public:
-    hkbGenerator(int nodeType) : hkbNode(nodeType), unk78(0) { flags |= 1; }
+    hkbGenerator(int nodeType) : hkbNode(nodeType), m_syncInfo(0) { flags |= 1; }
     virtual ~hkbGenerator();
 
     Member unk50;          // 50
-    void* unk78;                    // 78
+    void* m_syncInfo;                    // 78
 };
 
 // src: RTTI (BSBehaviorGraphSwapGenerator)

@@ -181,8 +181,8 @@ inline MemoryManager& MemoryManager::GetSingleton() {
 class BGSTerrainManager {
 public:
     void* unk00;
-    void* unk08;
-    void* unk10;
+    void* pWorld;
+    void* pRootNode;
     uint32_t unk18;
     uint32_t uiMaxLOD;  // +0x1c
 };
@@ -220,10 +220,10 @@ class BGSQueuedTerrainUpdate {
 public:
     BGSQueuedTerrainUpdate() : bDone(false) {}
     virtual ~BGSQueuedTerrainUpdate();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void QReady();
+    virtual void Perform();
     virtual bool Start();
-    virtual void Unk20();
+    virtual void Cancel();
     virtual int GetState();
 
     BGSTerrainNode* pNode;

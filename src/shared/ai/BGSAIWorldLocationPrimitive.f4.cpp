@@ -568,8 +568,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 class BGSPrimitive {
 public:
     virtual ~BGSPrimitive();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void SetColor();
+    virtual void SetRadii();
     virtual bool IsInside(const NiPoint3 &arPoint) const;
 };
 
@@ -578,8 +578,8 @@ extern const NiPoint3 Elevation;
 class BGSAIWorldLocation {
 public:
     virtual ~BGSAIWorldLocation();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void Clone();
+    virtual void RecycleChildren();
     virtual bool IsRefInLocation(TESObjectREFR *apThatRef) const;
 };
 
@@ -1046,12 +1046,12 @@ class TESForm
 {
 public:
     virtual ~TESForm();                     // 00
-    virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04(); virtual void Unk05();
-    virtual void Unk06(); virtual void Unk07(); virtual void Unk08(); virtual void Unk09(); virtual void Unk0A();
-    virtual void Unk0B(); virtual void Unk0C(); virtual void Unk0D(); virtual void Unk0E(); virtual void Unk0F();
-    virtual void Unk10(); virtual void Unk11(); virtual void Unk12(); virtual void Unk13(); virtual void Unk14();
-    virtual void Unk15(); virtual void Unk16(); virtual void Unk17(); virtual void Unk18(); virtual void Unk19();
-    virtual void Unk1A(); virtual void Unk1B(); virtual void Unk1C(); virtual void Unk1D();
+    virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void Unk05();
+    virtual void Unk06(); virtual void InitializeData(); virtual void ClearData(); virtual void Load(); virtual void LoadPartial();
+    virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
+    virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame();
+    virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType();
+    virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
     virtual bool IsHeadingMarker() const;   // 1E
 
     // src: reasoned name (a heading marker or an idle marker, form type 0x31: an actor that ends its path at one
@@ -1080,13 +1080,13 @@ public:
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
@@ -1145,9 +1145,9 @@ class BGSAIWorldLocationPrimitive
 {
 public:
     virtual ~BGSAIWorldLocationPrimitive();     // 00
-    virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04(); virtual void Unk05();
-    virtual void Unk06(); virtual void Unk07(); virtual void Unk08(); virtual void Unk09(); virtual void Unk0A();
-    virtual void Unk0B(); virtual void Unk0C();
+    virtual void Clone(); virtual void RecycleChildren(); virtual void IsInSameSpaceAs(); virtual void GetRefDistanceSqFrom(); virtual void IsRefAt();
+    virtual void GetOrientation(); virtual void GetLocationCoord(); virtual void GetParentCell(); virtual void GetWorldSpace(); virtual void GetOuterBoundRadius();
+    virtual void GetRadius(); virtual void IsMobile();
     virtual bool GetPathingShouldOrientAtEnd() const;   // 0D
 
     BSPointerHandle<TESObjectREFR> hRef;    // 08

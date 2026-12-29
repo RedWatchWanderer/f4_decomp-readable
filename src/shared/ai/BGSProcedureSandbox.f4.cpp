@@ -527,49 +527,49 @@ public:
 class ActorState {
 public:
     virtual void Unk000();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
-    virtual void Unk028();
-    virtual void Unk030();
-    virtual void Unk038();
-    virtual void Unk040();
-    virtual void Unk048();
-    virtual void Unk050();
-    virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068();
-    virtual void Unk070();
-    virtual void Unk078();
-    virtual void Unk080();
-    virtual void Unk088();
-    virtual void Unk090();
-    virtual void Unk098();
-    virtual void Unk0A0();
-    virtual void Unk0A8();
-    virtual void Unk0B0();
-    virtual void Unk0B8();
-    virtual void Unk0C0();
-    virtual void Unk0C8();
-    virtual void Unk0D0();
-    virtual void Unk0D8();
-    virtual void Unk0E0();
-    virtual void Unk0E8();
-    virtual void Unk0F0();
-    virtual void Unk0F8();
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual int Unk120() const;
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
+    virtual void DoGetCurrentMaxSpeeds();
+    virtual void DoGetMovementRadius();
+    virtual void DoGetMovementWidth();
+    virtual void DoGetMovementLength();
+    virtual void DoGetMovementHeight();
+    virtual void DoGetMovementPitch();
+    virtual void DoGetLookingHeight();
+    virtual void DoGetPathingRadius();
+    virtual void DoMakeDefaultMovementParameters();
+    virtual void DoGetDefaultMovementParameters();
+    virtual void DoGetFlightAngleGain();
+    virtual void DoGetCharacterState();
+    virtual void DoGetUseVelocityObstacles();
+    virtual void DoGetCollisionFilter();
+    virtual void DoCanRotate();
+    virtual void DoUpdatePathingRequest();
+    virtual void DoGetFaceTargetSource();
+    virtual void DoGetFaceTargetAllowRoll();
+    virtual void DoShouldDecelerateToStop();
+    virtual void DoGetMaxAngles();
+    virtual void DoGetLookingLocation();
+    virtual void DoGetSprinting();
+    virtual void DoIsHovering();
+    virtual void SetWeaponMagicDrawn();
+    virtual void SetWeaponState();
+    virtual void DoSetSitSleepState();
+    virtual int DoGetSitSleepState() const;
 };
 
 // src: PC_PDB_2019 Actor (stand-in: only the state base is used here)
 class Actor : public TESObjectREFR {
 public:
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     ActorState state;  // +0x128
 };
@@ -677,25 +677,25 @@ class IAITarget;
 class IAIWorldLocation {
 public:
     virtual ~IAIWorldLocation();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
-    virtual void Unk028();
-    virtual void Unk030();
-    virtual void Unk038();
-    virtual void Unk040();
-    virtual void Unk048();
-    virtual void Unk050();
-    virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068();
-    virtual void Unk070();
-    virtual void Unk078();
-    virtual void Unk080();
-    virtual void Unk088();
-    virtual void Unk090();
-    virtual bool Unk098() const;
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
+    virtual void GetOrientation();
+    virtual void GetLocationCoord();
+    virtual void GetParentCell();
+    virtual void GetWorldSpace();
+    virtual void GetOuterBoundRadius();
+    virtual void GetRadius();
+    virtual void IsMobile();
+    virtual void GetPathingShouldOrientAtEnd();
+    virtual void GetPreferSoftPathing();
+    virtual void GetPathingOrientAtEndTolerance();
+    virtual void GetWorldLocation();
+    virtual void IsSpherical();
+    virtual void GetAsRef();
+    virtual bool IsValid() const;
 };
 
 // src: PC_PDB_2019 BGSProcessParams
@@ -725,23 +725,23 @@ class BGSProcedureSandboxExecState : public IProcedureTreeExecState {
 
 public:
     uint64_t unk8;
-    uint64_t unk10;
+    uint64_t PotentialTargets_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t PotentialFurnitures_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
     const IAIWorldLocation* pLocation;  // +0x40
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t pAllowedTargets;
+    uint64_t spPathRequest_pPtr;
+    uint64_t spPathToFurnitureQueue_pPtr;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t pProcedureExecState;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
+    uint64_t TargetWrapper_NameAndFlags;
+    uint64_t TargetWrapper_Pointer;
     uint64_t unk98;
     uint64_t unka0;
     uint64_t unka8;
@@ -753,10 +753,10 @@ public:
     uint64_t unkd0;
     uint64_t unkd8;
     uint32_t unke0;
-    bool unke4;  // +0xe4
-    bool unke5;
-    bool unke6;
-    bool unke7;  // +0xe7
+    bool bShouldPickNewProcedure;  // +0xe4
+    bool bChair;
+    bool bBed;
+    bool bWanderPreferred;  // +0xe7
 
 protected:
     // src: PC_PDB_2019 BGSProcedureSandboxExecState::PickProcedure
@@ -858,14 +858,14 @@ extern Unknown_Manager* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStati
 class BGSProcedureBase {
 public:
     virtual ~BGSProcedureBase();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual void Unk40();
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
     virtual void InitExecState(BGSProcessContext& arContext) const;
     virtual void InitActorLocation(BGSProcessContext& arContext, BGSVisitProceduresInitActorLocation& arVisitor) const;
 };
@@ -880,12 +880,12 @@ public:
 void BGSProcedureSandbox::InitActorLocation(BGSProcessContext& arContext, BGSVisitProceduresInitActorLocation& arVisitor) const
 {
     BGSProcedureSandboxExecState& rState = static_cast<BGSProcedureSandboxExecState&>(arContext.rExecState);
-    if (arContext.rParams.pActor->state.Unk120() != 0) {
+    if (arContext.rParams.pActor->state.DoGetSitSleepState() != 0) {
         return;
     }
-    if (!rState.pLocation || !rState.pLocation->Unk098()) {
+    if (!rState.pLocation || !rState.pLocation->IsValid()) {
         InitExecState(arContext);
-        if (!rState.pLocation || !rState.pLocation->Unk098()) {
+        if (!rState.pLocation || !rState.pLocation->IsValid()) {
             arContext.SetNodeFailed();
             return;
         }
@@ -893,7 +893,7 @@ void BGSProcedureSandbox::InitActorLocation(BGSProcessContext& arContext, BGSVis
 
     NiPointer<TESObjectREFR> sptarget;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rState.hTarget, sptarget);
-    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiCount > 0 && (rState.unke4 || !sptarget)) {
+    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiCount > 0 && (rState.bShouldPickNewProcedure || !sptarget)) {
         rState.PickProcedure(arContext, *arContext.rParams.pActor, true, 0xffffffff, false);
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rState.hTarget, sptarget);
     }
@@ -902,7 +902,7 @@ void BGSProcedureSandbox::InitActorLocation(BGSProcessContext& arContext, BGSVis
     } else {
         arVisitor.SetInitialLocation(rState.pLocation);
         arVisitor.bRandomizeLocationInInterior = true;
-        arVisitor.bPreferredTrisOnly = rState.unke7;
+        arVisitor.bPreferredTrisOnly = rState.bWanderPreferred;
     }
 }
 }   // namespace ns_BGSProcedureSandbox_InitActorLocation
@@ -1555,17 +1555,17 @@ extern TES *tes_2;
 class IAIWorldLocation {
 public:
   virtual void Slot0();
-  virtual void Slot1();
-  virtual void Slot2();
-  virtual void Slot3();
-  virtual void Slot4();
-  virtual void Slot5();
+  virtual void Clone();
+  virtual void RecycleChildren();
+  virtual void IsInSameSpaceAs();
+  virtual void GetRefDistanceSqFrom();
+  virtual void IsRefAt();
   virtual float GetOrientation() const;
   virtual const NiPoint3 &GetLocationCoord() const;
   virtual TESObjectCELL *GetParentCell() const;
   virtual TESWorldSpace *GetWorldSpace() const;
   virtual float GetOuterBoundRadius() const;
-  virtual void Slot11(); virtual void Slot12();
+  virtual void GetRadius(); virtual void IsMobile();
   virtual bool GetPathingShouldOrientAtEnd() const;
 };
 struct BSPathingGoal {
@@ -3497,12 +3497,12 @@ public:
     }
     void operator delete(void* memory);
 
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     UnkList unk08;
-    uint32_t unk28;
-    uint64_t unk30;
+    uint32_t uiFlags;
+    uint64_t pFlagOverrides;
 };
 
 class BGSProcedureSandbox : public BGSProcedureBase

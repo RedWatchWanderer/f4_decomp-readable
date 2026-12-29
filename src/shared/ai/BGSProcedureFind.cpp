@@ -197,18 +197,18 @@ class BGSProcedureBase
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09(Context* ctx);
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
+    virtual void InitExecState(Context* ctx);
     virtual void InitActorLocation(Context* ctx);
-    virtual void Slot11();
-    virtual void Slot12(Context* ctx);
+    virtual void InitActorAnimPose();
+    virtual void Process(Context* ctx);
 };
 
 // src: RTTI (class name)
@@ -222,11 +222,11 @@ void BGSProcedureFind::InitActorLocation(Context* ctx)
 {
     Result* result = ctx->result;
     bool empty = result->target == 0;
-    Slot09(ctx);
+    InitExecState(ctx);
     if (empty && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->count > 0 && !ctx->source->blocked)
     {
         result->found = 1;
-        Slot12(ctx);
+        Process(ctx);
     }
 }
 }   // namespace ns_BGSProcedureFind_InitActorLocation
@@ -580,30 +580,30 @@ class IAIWorldLocation
 {
 public:
     virtual ~IAIWorldLocation();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    virtual void vf0d();
-    virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
+    virtual void GetOrientation();
+    virtual void GetLocationCoord();
+    virtual void GetParentCell();
+    virtual void GetWorldSpace();
+    virtual void GetOuterBoundRadius();
+    virtual void GetRadius();
+    virtual void IsMobile();
+    virtual void GetPathingShouldOrientAtEnd();
+    virtual void GetPreferSoftPathing();
+    virtual void GetPathingOrientAtEndTolerance();
+    virtual void GetWorldLocation();
+    virtual void IsSpherical();
+    virtual void GetAsRef();
+    virtual void IsValid();
+    virtual void IsAirborne();
+    virtual void GetHeight();
+    virtual void SetRadius();
+    virtual void QType();
+    virtual void SaveGame();
     // src: reasoned name (slot 25, reads the location back)
     virtual void LoadGame(BGSLoadFormBuffer* buffer);
 };
@@ -1289,10 +1289,10 @@ class ValidateAndAddToObjectListFunctor {
 public:
     bool ValidateAndAddToObjectList(TESBoundObject* apObject, bool abFlag);
 
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t rActor;
+    uint64_t pCandidateRef;
+    uint64_t rPackTarget;
+    uint64_t rObjectList;
     uint8_t flag;
 };
 
@@ -1463,12 +1463,12 @@ struct ParamList {
 // The base of every AI procedure.  src: RTTI
 class BGSProcedureBase {
 public:
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     ParamList  params;  // 08
-    uint32_t             unk28;   // 28
-    uint64_t             unk30;   // 30
+    uint32_t             uiFlags;   // 28
+    uint64_t             pFlagOverrides;   // 30
 };
 
 // A procedure with a fixed table of parameter types.  src: RTTI
@@ -1519,13 +1519,13 @@ struct BGSProcedureBaseUnknown28
 class BGSProcedureBase
 {
 public:
-    BGSProcedureBase() : unknown20(false)
+    BGSProcedureBase() : Parameters_bPointerMode(false)
     {
     }
     virtual ~BGSProcedureBase();
 
     BGSProcedureBaseArray unknown08;
-    bool unknown20;
+    bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
 

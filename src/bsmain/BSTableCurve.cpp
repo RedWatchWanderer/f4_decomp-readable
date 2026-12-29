@@ -13,9 +13,9 @@ extern long NiRefObject_ms_uiObjects;
 struct NiRefObject
 {
     virtual void unknown000();
-    uint32_t unknown008;
+    uint32_t m_uiRefCount;
 
-    NiRefObject() : unknown008(0)
+    NiRefObject() : m_uiRefCount(0)
     {
         InterlockedIncrement(&NiRefObject_ms_uiObjects);
     }
@@ -23,10 +23,10 @@ struct NiRefObject
 
 struct BSTableCurve : NiRefObject
 {
-    void* unknown010;
-    uint32_t unknown018;
+    void* pfTableA;
+    uint32_t uiTableSize;
 
-    BSTableCurve() : unknown010(nullptr), unknown018(0)
+    BSTableCurve() : pfTableA(nullptr), uiTableSize(0)
     {
     }
 };
@@ -137,10 +137,10 @@ class NiBinaryStream
 public:
     virtual void Unk00();
     virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual unsigned __int64 Write(const void* pSrc, unsigned __int64 uiSize) = 0;
 
     unsigned __int64 m_pos;

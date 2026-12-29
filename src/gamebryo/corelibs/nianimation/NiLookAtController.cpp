@@ -405,8 +405,8 @@ public:
     void* unk20;
     void* unk28;
     void* unk30;
-    void* unk38;
-    void* unk40;
+    void* m_pkTarget;
+    void* m_spNext_m_pObject;
     void* unk48;
     NiLookAtTarget* lookAtTarget;  // 50
 };

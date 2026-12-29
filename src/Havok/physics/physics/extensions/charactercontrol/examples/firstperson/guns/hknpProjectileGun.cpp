@@ -412,16 +412,16 @@ class hknpProjectileGun
 public:
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058(float, hknpWorld*, hknpBodyId, const hkTransformf&, bool, bool);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void initGun();
+    virtual void fireGun();
+    virtual void stepGun();
+    virtual void quitGun();
+    virtual void getName();
+    virtual void reset();
+    virtual void onGunFired();
+    virtual void onUpdate(float, hknpWorld*, hknpBodyId, const hkTransformf&, bool, bool);
 
     struct Data
     {
@@ -435,7 +435,7 @@ void hknpProjectileGun_stepGun(hknpProjectileGun* object, float delta, hknpWorld
 {
     if (object->data.timeRemaining > 0.0f)
         object->data.timeRemaining -= delta;
-    object->unknown058(delta, world, body, transform, first, second);
+    object->onUpdate(delta, world, body, transform, first, second);
 }
 }   // namespace ns_hknpProjectileGun_stepGun
 
@@ -623,9 +623,9 @@ protected:
 public:
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_listeners_m_data;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;

@@ -133,14 +133,14 @@ protected:
 // src: RTTI
 class BSStripPSysData : public NiPSysData {
 public:
-    BSStripPSysData() : field0b0(0), field0b8(0), field0c0(0.0f), field0c4(0), field0c6(0) {}
+    BSStripPSysData() : pStripList(0), field0b8(0), fPointAge(0.0f), usMaxPointCount(0), bDoZPrePass(0) {}
     static NiObject* CreateObject();
 
-    void* field0b0;  // src: reasoned (+0xb0)
+    void* pStripList;  // src: reasoned (+0xb0)
     void* field0b8;  // src: reasoned (+0xb8)
-    float field0c0;  // src: reasoned (+0xc0)
-    uint16_t field0c4;  // src: reasoned (+0xc4)
-    uint8_t field0c6;  // src: reasoned (+0xc6)
+    float fPointAge;  // src: reasoned (+0xc0)
+    uint16_t usMaxPointCount;  // src: reasoned (+0xc4)
+    uint8_t bDoZPrePass;  // src: reasoned (+0xc6)
     uint8_t unk0c7;  // src: reasoned (not set by the constructor)
     uint64_t unk0c8;  // src: reasoned (not set by the constructor)
 };

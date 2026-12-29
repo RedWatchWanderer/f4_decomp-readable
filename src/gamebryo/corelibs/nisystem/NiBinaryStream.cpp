@@ -63,9 +63,9 @@ class NiBinaryStream {
 public:
     virtual ~NiBinaryStream();
     virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual size_t DoRead(void* pvBuffer, size_t uiBytes);
     virtual size_t DoWrite(const void* pvBuffer, size_t uiBytes);
 

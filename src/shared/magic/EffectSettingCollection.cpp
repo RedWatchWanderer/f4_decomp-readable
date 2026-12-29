@@ -109,7 +109,7 @@ public:
     virtual unsigned int GetFullNameLength() const;
     virtual const char* GetFullName() const;
 
-    void* unk08;
+    void* strFullName_StringData_pData;
 };
 
 class EffectSetting : public TESForm, public TESFullName {
@@ -223,21 +223,21 @@ namespace ns_EffectSettingCollection_GetEffectSetting {
 struct EffectSetting {
     virtual ~EffectSetting() {}
     // vtable +0x1d0 = slot 58 (0x1d0 / 8 = 58)
-    virtual const char* v01(); virtual const char* v02(); virtual const char* v03(); virtual const char* v04();
-    virtual const char* v05(); virtual const char* v06(); virtual const char* v07(); virtual const char* v08();
-    virtual const char* v09(); virtual const char* v10(); virtual const char* v11(); virtual const char* v12();
-    virtual const char* v13(); virtual const char* v14(); virtual const char* v15(); virtual const char* v16();
-    virtual const char* v17(); virtual const char* v18(); virtual const char* v19(); virtual const char* v20();
-    virtual const char* v21(); virtual const char* v22(); virtual const char* v23(); virtual const char* v24();
-    virtual const char* v25(); virtual const char* v26(); virtual const char* v27(); virtual const char* v28();
-    virtual const char* v29(); virtual const char* v30(); virtual const char* v31(); virtual const char* v32();
-    virtual const char* v33(); virtual const char* v34(); virtual const char* v35(); virtual const char* v36();
-    virtual const char* v37(); virtual const char* v38(); virtual const char* v39(); virtual const char* v40();
-    virtual const char* v41(); virtual const char* v42(); virtual const char* v43(); virtual const char* v44();
-    virtual const char* v45(); virtual const char* v46(); virtual const char* v47(); virtual const char* v48();
-    virtual const char* v49(); virtual const char* v50(); virtual const char* v51(); virtual const char* v52();
-    virtual const char* v53(); virtual const char* v54(); virtual const char* v55(); virtual const char* v56();
-    virtual const char* v57();
+    virtual const char* GetFormComponentType(); virtual const char* InitializeDataComponent(); virtual const char* ClearDataComponent(); virtual const char* InitComponent();
+    virtual const char* v05(); virtual const char* v06(); virtual const char* InitializeData(); virtual const char* ClearData();
+    virtual const char* Load(); virtual const char* LoadPartial(); virtual const char* LoadEdit(); virtual const char* CreateDuplicateForm();
+    virtual const char* AddChange(); virtual const char* RemoveChange(); virtual const char* FindInFileFast(); virtual const char* CheckSaveGame();
+    virtual const char* SaveGame(); virtual const char* LoadGame(); virtual const char* InitLoadGame(); virtual const char* FinishLoadGame();
+    virtual const char* Revert(); virtual const char* InitItemImpl(); virtual const char* GetRevertFile(); virtual const char* GetDescriptionOwnerFile();
+    virtual const char* GetSavedFormType(); virtual const char* GetFormDetailedString(); virtual const char* GetKnown(); virtual const char* GetRandomAnim();
+    virtual const char* GetPlayable(); virtual const char* IsHeadingMarker(); virtual const char* IsHeadtrackMarker(); virtual const char* GetDangerous();
+    virtual const char* QHasCurrents(); virtual const char* GetObstacle(); virtual const char* QIsLODLandObject(); virtual const char* GetOnLocalMap();
+    virtual const char* GetMustUpdate(); virtual const char* SetOnLocalMap(); virtual const char* GetIgnoredBySandbox(); virtual const char* SetDelete();
+    virtual const char* SetAltered(); virtual const char* SaveObjectBound(); virtual const char* LoadObjectBound(); virtual const char* SavePreviewTransform();
+    virtual const char* LoadPreviewTransform(); virtual const char* IsBoundObject(); virtual const char* IsObject(); virtual const char* IsMagicItem();
+    virtual const char* IsWater(); virtual const char* v50(); virtual const char* v51(); virtual const char* GetRefCount();
+    virtual const char* GetTextForParsedSubTag(); virtual const char* Copy(); virtual const char* BelongsInGroup(); virtual const char* CreateGroupData();
+    virtual const char* GetFormEditorIDLength();
     virtual const char* GetFormEditorID();
 };
 

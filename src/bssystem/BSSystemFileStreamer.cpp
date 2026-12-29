@@ -2937,7 +2937,7 @@ namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_uint {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct BSFixedString {
-    void* unk00;
+    void* pData;
     uint32_t unk08;
     uint32_t pad0c;
     void* unk10;

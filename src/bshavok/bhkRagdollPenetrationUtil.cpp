@@ -421,7 +421,7 @@ class NiObject
 {
 public:
     virtual ~NiObject();
-    virtual void Unk1();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI() const;
 };
 
@@ -2281,7 +2281,7 @@ struct BSTObjectArenaScrapAlloc
 {
     void Deallocate(void* memory) const;
 
-    void* unk00;
+    void* pScrapHeap;
 };
 
 namespace bhkRagdollPenetrationUtil
@@ -2378,7 +2378,7 @@ struct BSTObjectArenaScrapAlloc
 {
     void Deallocate(void* memory) const;
 
-    void* unk00;
+    void* pScrapHeap;
 };
 
 class bhkRagdollSystem;
@@ -2999,9 +2999,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

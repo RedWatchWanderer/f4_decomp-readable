@@ -199,17 +199,17 @@ public:
     uint64_t unk48;                     // 48
     uint64_t unk50;                     // 50
     uint64_t unk58;                     // 58
-    uint64_t unk60;                     // 60
+    uint64_t m_pkOwner;                     // 60
     uint64_t unk68;                     // 68
     uint64_t unk70;                     // 70
     uint64_t unk78;                     // 78
-    uint64_t unk80;                     // 80
+    uint64_t m_pkPartnerSequence;                     // 80
     BSFixedString accumRootName;        // 88
-    uint64_t unk90;                     // 90
-    uint64_t unk98;                     // 98
+    uint64_t m_pkAccumRoot;                     // 90
+    uint64_t m_spDeprecatedStringPalette_m_pObject;                     // 98
     uint64_t unkA0;                     // A0
-    NiObject** unkA8;                   // A8
-    uint16_t unkB0;                     // B0
+    NiObject** spAnimNotesA;                   // A8
+    uint16_t usNumNotes;                     // B0
 };
 
 // src: PC_PDB_2019 0x141c126b0
@@ -243,8 +243,8 @@ bool NiControllerSequence::RegisterStreamables(NiStream& a_stream)
     a_stream.RegisterFixedString(name);
     a_stream.RegisterFixedString(accumRootName);
 
-    for (uint16_t i = 0; i < unkB0; ++i) {
-        unkA8[i]->RegisterStreamables(a_stream);
+    for (uint16_t i = 0; i < usNumNotes; ++i) {
+        spAnimNotesA[i]->RegisterStreamables(a_stream);
     }
 
     return true;
@@ -1311,41 +1311,41 @@ public:
     virtual const NiRTTI* GetRTTI() const;
     virtual void v03();
     virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual BSGeometry* IsGeometry();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
     virtual NiGeometry* IsNiGeometry();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
 
     static NiObject* DynamicCast(const NiRTTI* pkRTTI, const NiObject* pkObject)
     {
@@ -1382,17 +1382,17 @@ class NiProperty : public NiObjectNET {
 
 class NiAVObject : public NiObjectNET {
 public:
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual void v44();
-    virtual void v45();
-    virtual void v46();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
     virtual void SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSelectiveUpdateTransforms, bool& bRigid);
 
     void* m_spExtra;
-    void* unk28;
+    void* m_pkParent;
     void* unk30;
     void* unk38;
     void* unk40;
@@ -1419,9 +1419,9 @@ public:
     void* unkE8;
     void* unkF0;
     void* unkF8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
+    void* m_spCollisionObject_m_pObject;
+    void* m_uFlags_Flags;
+    void* uiUserData;
     void* unk118;
 };
 
@@ -1450,15 +1450,15 @@ public:
     virtual void v43();
     virtual void v44();
     virtual void v45();
-    virtual void v46();
-    virtual void v47();
-    virtual void v48();
-    virtual void v49();
-    virtual void v50();
-    virtual void v51();
-    virtual void v52();
-    virtual void v53();
-    virtual void v54();
+    virtual void IsBoolValueSupported();
+    virtual void IsFloatValueSupported();
+    virtual void IsQuaternionValueSupported();
+    virtual void IsPoint3ValueSupported();
+    virtual void IsColorAValueSupported();
+    virtual void IsTransformValueSupported();
+    virtual void Collapse();
+    virtual void GuaranteeTimeRange();
+    virtual void GetSequenceInterpolator();
     virtual bool ResolveDependents(NiAVObjectPalette* pkPalette);
 };
 
@@ -1471,14 +1471,14 @@ extern const unsigned short NiInterpController_INVALID_INDEX;
 
 class NiTimeController : public NiObject {
 public:
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
+    virtual void Start();
+    virtual void Stop();
+    virtual void Update();
     virtual void SetTarget(NiObjectNET* pkTarget);
-    virtual void v44();
-    virtual void v45();
-    virtual void v46();
-    virtual void v47();
+    virtual void IsTransformController();
+    virtual void IsVertexController();
+    virtual void ComputeScaledTime();
+    virtual void OnPreDisplay();
 
     NiTimeController* GetNext() const { return m_spNext; }
     void SetNext(NiTimeController* pkNext) { m_spNext = pkNext; }
@@ -1498,18 +1498,18 @@ public:
 
 class NiInterpController : public NiTimeController {
 public:
-    virtual void v48();
-    virtual void v49();
-    virtual void v50();
-    virtual void v51();
+    virtual void IsStreamable();
+    virtual void TargetIsRequiredType();
+    virtual void GetInterpolatorCount();
+    virtual void GetInterpolatorID();
     virtual unsigned short GetInterpolatorIndex(const char* pcID) const;
-    virtual void v53();
+    virtual void GetInterpolatorIndexFx();
     virtual NiInterpolator* GetInterpolator(unsigned short usIndex) const;
     virtual void SetInterpolator(NiInterpolator* pkInterpolator, unsigned short usIndex);
-    virtual void v56();
+    virtual void ResetTimeExtrema();
     virtual const char* GetCtlrID();
-    virtual void v58();
-    virtual void v59();
+    virtual void CreatePoseInterpolator();
+    virtual void SynchronizePoseInterpolator();
     virtual NiBlendInterpolator* CreateBlendInterpolator(unsigned short usIndex, bool bManagerControlled, bool bAccumulateAnimations,
         float fWeightThreshold, unsigned char ucArraySize) const;
 
@@ -1525,19 +1525,19 @@ public:
 class NiControllerManager : public NiTimeController {
 public:
     void* unk48;
-    void* unk50;
+    void* m_kSequenceArray_m_pBase;
     void* unk58;
-    void* unk60;
+    void* m_kActiveSequences_m_pBase;
     void* unk68;
     void* unk70;
     void* unk78;
     void* unk80;
-    void* unk88;
+    void* m_kStringMap_pTerminator;
     void* unk90;
-    void* unk98;
-    void* unkA0;
+    void* m_kStringMap_pTable;
+    void* pListener;
     bool m_bCumulative;
-    void* unkB0;
+    void* m_kTempBlendSeqs_m_pBase;
     void* unkB8;
     NiPointer<NiAVObjectPalette> m_spObjectPalette;
 };
@@ -2103,11 +2103,11 @@ class NiCloningProcess;
 
 class NiObject : public NiRefObject {
 public:
-    virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b(); virtual void v0c(); virtual void v0d();
-    virtual void v0e(); virtual void v0f(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v1a(); virtual void v1b(); virtual void v1c(); virtual void v1d(); virtual void v1e(); virtual void v1f();
+    virtual void GetRTTI(); virtual void v03(); virtual void v04(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
+    virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
+    virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
     virtual void ProcessClone(NiCloningProcess& kCloning);
 };
 
@@ -2762,9 +2762,9 @@ class NiBinaryStream {
 public:
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual size_t Read(void* data, uint32_t size);
 
     size_t position;

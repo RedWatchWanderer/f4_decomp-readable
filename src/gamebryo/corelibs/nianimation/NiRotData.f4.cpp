@@ -50,14 +50,14 @@ protected:
 // src: RTTI
 class NiRotData : public NiObject {
 public:
-    NiRotData() : field010(0), field018(0), field020(0), field024(0) {}
+    NiRotData() : m_uiNumKeys(0), m_pkKeys(0), m_eType(0), m_ucKeySize(0) {}
     static NiObject* CreateObject();
 
-    uint32_t field010;  // src: reasoned (+0x10)
+    uint32_t m_uiNumKeys;  // src: reasoned (+0x10)
     uint32_t unk014;  // src: reasoned (not set by the constructor)
-    void* field018;  // src: reasoned (+0x18)
-    uint32_t field020;  // src: reasoned (+0x20)
-    uint8_t field024;  // src: reasoned (+0x24)
+    void* m_pkKeys;  // src: reasoned (+0x18)
+    uint32_t m_eType;  // src: reasoned (+0x20)
+    uint8_t m_ucKeySize;  // src: reasoned (+0x24)
     uint8_t unk025;  // src: reasoned (not set by the constructor)
     uint8_t unk026;  // src: reasoned (not set by the constructor)
     uint8_t unk027;  // src: reasoned (not set by the constructor)

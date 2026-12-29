@@ -259,7 +259,7 @@ public:
 class BGSSoundDescriptorForm {
 public:
     unsigned char unknown000[0x14];
-    unsigned int unknown014;
+    unsigned int iFormID;
 };
 
 class BSSoundHandle {
@@ -545,7 +545,7 @@ BSEventNotifyControl ProcessEvent(const BGSAnimSoundEvent& arEvtC)
                 if (TESObjectREFR_IsCellAttached(spownerRef.ptr))
                     PlayAnimSound(*spownerRef.ptr, arEvtC.soundName, nodeName, *node, *descriptor, spownerRef.ptr == TESObjectREFR_pPlayerRefr);
                 if (BGSSoundDescriptorForm_GetIsLoop(descriptor))
-                    spownerRef.ptr->AddAnimSound(arEvtC.soundName, nodeName, descriptor->unknown014);
+                    spownerRef.ptr->AddAnimSound(arEvtC.soundName, nodeName, descriptor->iFormID);
                 AnimSoundLock.Unlock();
             }
         }

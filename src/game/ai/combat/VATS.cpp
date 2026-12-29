@@ -331,7 +331,7 @@ struct NiPointer {
 extern "C" void HitData_ctor_2(void* dst, const void* src);
 
 struct SubObj20 {
-    uint8_t unk00[0xE0];
+    uint8_t uiRefCount[0xE0];
     SubObj20(const SubObj20& rhs) {
         HitData_ctor_2(this, &rhs);
     }
@@ -339,21 +339,21 @@ struct SubObj20 {
 
 class VATSCommand {
 public:
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0C;
+    uint32_t uiRefCount;
+    uint32_t eAction;
+    uint32_t hTarget_iBits;
+    uint32_t eLimb;
     NiPointer<RefObj_fdf8a0> unk10;
     uint64_t unk18;
     SubObj20 unk20;
-    uint64_t unk100;
-    uint32_t unk108;
-    uint32_t unk10C;
-    uint32_t unk110;
-    uint32_t unk114;
-    uint32_t unk118;
-    uint32_t unk11C;
-    uint8_t unk120;
+    uint64_t pMeleeImpactEffect;
+    uint32_t fActionPointCost;
+    uint32_t fMinActionTime;
+    uint32_t fActionExecuteDelay;
+    uint32_t fFakeShotFrequency;
+    uint32_t fDamageMult;
+    uint32_t uiLoadedAmmoCount;
+    uint8_t ucFireShots;
     uint8_t b0 : 1;
     uint8_t b1 : 1;
     uint8_t b2 : 1;
@@ -373,20 +373,20 @@ public:
 };
 
 VATSCommand::VATSCommand(const VATSCommand& rhs)
-    : unk00(0)
-    , unk04(rhs.unk04)
-    , unk08(rhs.unk08)
-    , unk0C(rhs.unk0C)
+    : uiRefCount(0)
+    , eAction(rhs.eAction)
+    , hTarget_iBits(rhs.hTarget_iBits)
+    , eLimb(rhs.eLimb)
     , unk10(rhs.unk10)
     , unk20(rhs.unk20)
-    , unk100(rhs.unk100)
-    , unk108(rhs.unk108)
-    , unk10C(rhs.unk10C)
-    , unk110(rhs.unk110)
-    , unk114(rhs.unk114)
-    , unk118(rhs.unk118)
-    , unk11C(rhs.unk11C)
-    , unk120(rhs.unk120)
+    , pMeleeImpactEffect(rhs.pMeleeImpactEffect)
+    , fActionPointCost(rhs.fActionPointCost)
+    , fMinActionTime(rhs.fMinActionTime)
+    , fActionExecuteDelay(rhs.fActionExecuteDelay)
+    , fFakeShotFrequency(rhs.fFakeShotFrequency)
+    , fDamageMult(rhs.fDamageMult)
+    , uiLoadedAmmoCount(rhs.uiLoadedAmmoCount)
+    , ucFireShots(rhs.ucFireShots)
     , b0(rhs.b0)
     , b1(rhs.b1)
     , b2(rhs.b2)
@@ -1112,32 +1112,32 @@ struct NiPointer
 
 struct VATSCommand
 {
-	unsigned int unk00;
+	unsigned int uiRefCount;
 	unsigned int type;  // 04
 	unsigned int target;  // 08
-	unsigned int unk0c;
+	unsigned int eLimb;
 	NiPointer aim;  // 10
 	unsigned int unk18;
 	unsigned int unk1c;
-	unsigned int unk20;
-	unsigned int unk24;
-	unsigned int unk28;
+	unsigned int hitData_ImpactData_kLocation_x;
+	unsigned int hitData_ImpactData_kLocation_y;
+	unsigned int hitData_ImpactData_kLocation_z;
 	unsigned int unk2c;
-	unsigned int unk30;
-	unsigned int unk34;
-	unsigned int unk38;
+	unsigned int hitData_ImpactData_kNormal_x;
+	unsigned int hitData_ImpactData_kNormal_y;
+	unsigned int hitData_ImpactData_kNormal_z;
 	unsigned int unk3c;
-	unsigned int unk40;
-	unsigned int unk44;
-	unsigned int unk48;
+	unsigned int hitData_ImpactData_kVelocity_x;
+	unsigned int hitData_ImpactData_kVelocity_y;
+	unsigned int hitData_ImpactData_kVelocity_z;
 	unsigned int unk4c;
 	unsigned int unk50;
 	unsigned int unk54;
 	unsigned int unk58;
 	unsigned int unk5c;
-	unsigned int unk60;
-	unsigned int unk64;
-	unsigned int unk68;
+	unsigned int hitData_hAggressor_iBits;
+	unsigned int hitData_hTarget_iBits;
+	unsigned int hitData_hSourceRef_iBits;
 	unsigned int unk6c;
 	unsigned int unk70;
 	unsigned int unk74;
@@ -1155,35 +1155,35 @@ struct VATSCommand
 	unsigned int unka4;
 	unsigned int unka8;
 	unsigned int unkac;
-	unsigned int unkb0;
-	unsigned int unkb4;
-	unsigned int unkb8;
-	unsigned int unkbc;
-	unsigned int unkc0;
-	unsigned int unkc4;
-	unsigned int unkc8;
-	unsigned int unkcc;
-	unsigned int unkd0;
-	unsigned int unkd4;
-	unsigned int unkd8;
-	unsigned int unkdc;
-	unsigned int unke0;
-	unsigned int unke4;
-	unsigned int unke8;
-	unsigned int unkec;
-	unsigned int unkf0;
+	unsigned int hitData_fHealthDamage;
+	unsigned int hitData_fTotalDamage;
+	unsigned int hitData_fPhysicalDamage;
+	unsigned int hitData_fTargetedLimbDamage;
+	unsigned int hitData_fPercentBlocked;
+	unsigned int hitData_fResistedPhysicalDamage;
+	unsigned int hitData_fResistedTypedDamage;
+	unsigned int hitData_eStagger;
+	unsigned int hitData_fSneakAttackBonus;
+	unsigned int hitData_fBonusHealthDamageMult;
+	unsigned int hitData_fPushBack;
+	unsigned int hitData_fReflectedDamage;
+	unsigned int hitData_fCriticalDamageMult;
+	unsigned int hitData_uiFlags;
+	unsigned int hitData_EquipIndex_uiIndex;
+	unsigned int hitData_uiMaterial;
+	unsigned int hitData_eDamageLimb;
 	unsigned int unkf4;
 	unsigned int unkf8;
 	unsigned int unkfc;
 	unsigned int unk100;
 	unsigned int unk104;
-	unsigned int unk108;
-	float unk10c;
-	unsigned int unk110;
-	unsigned int unk114;
-	unsigned int unk118;
-	unsigned int unk11c;
-	unsigned char unk120;
+	unsigned int fActionPointCost;
+	float fMinActionTime;
+	unsigned int fActionExecuteDelay;
+	unsigned int fFakeShotFrequency;
+	unsigned int fDamageMult;
+	unsigned int uiLoadedAmmoCount;
+	unsigned char ucFireShots;
 	unsigned char unk121;
 
 	void SetTarget(const BSPointerHandle& h) { target = h.handle.value; }
@@ -1234,9 +1234,9 @@ void VATS::VATS_SetupSightedCommand(const SmartPointerCommand& aspSightCommand, 
 	cmd->SetTarget(target);
 	unsigned char& flags = cmd->unk121;
 	flags &= 0xef;
-	cmd->unk120 = 1;
+	cmd->ucFireShots = 1;
 	aspSightCommand.object->unk121 |= 8;
-	aspSightCommand.object->unk10c = fVATSSightedEnterSec_uValue_str;
+	aspSightCommand.object->fMinActionTime = fVATSSightedEnterSec_uValue_str;
 	aspSightCommand.object->aim = aspAimObj;
 }
 }   // namespace ns_VATS_SetupSightedCommand
@@ -1404,7 +1404,7 @@ public:
     uint64_t unk00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
     uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38;
     uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58;
-    uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78;
+    uint64_t spLastProjectile_m_pObject; uint64_t unk68; uint64_t unk70; uint64_t unk78;
     uint64_t unk80; uint64_t unk88;
     NiPointer<TESObjectREFR> spVATSTarget;   // 0x90
     NiPointer<Actor> spVATSAttacker;         // 0x98
@@ -2938,8 +2938,8 @@ public:
     uint32_t flags;
     float reflectedDamage;
     VATSCommandPtr vatsCommand;
-    const void* unk80;
-    const void* unk88;
+    const void* pAmmo;
+    const void* pDamageTypesA;
     const void* unk90;
     const void* unk98;
     const void* unkA0;
@@ -2977,12 +2977,12 @@ public:
     NiPointer<NiRefObject> targetNode;
     const void* unk18;
     HitData hitData;
-    const void* unk100;
+    const void* pMeleeImpactEffect;
     float actionPointsCost;
-    float unk10C;
+    float fMinActionTime;
     const void* unk110;
     float damageMultiplier;
-    float unk11C;
+    float uiLoadedAmmoCount;
     uint8_t attackCount;
 };
 
@@ -7108,22 +7108,22 @@ struct HitData
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t ImpactData_spColObj_m_pObject;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t spAttackData_m_pObject;
+    uint64_t Weapon_pObject;
+    uint64_t Weapon_spInstanceData_pPtr;
+    uint64_t pCriticalEffect;
+    uint64_t pHitEffect;
 };
 
 class VATSCommand
 {
 public:
     long refCount;
-    uint32_t unk04;
+    uint32_t eAction;
     uint64_t unk08;
     RefCountedHandle* handle;
     uint64_t unk18;
@@ -8335,11 +8335,11 @@ public:
 
     void* unk00;
     void* unk08;
-    unsigned int unk10;
+    unsigned int fStrength;
     unsigned int unk14;
     unsigned int unk18;
     unsigned int unk1C;
-    unsigned int unk20;
+    unsigned int fAge;
     unsigned int flags;
 };
 
@@ -8348,14 +8348,14 @@ public:
     NiAVObject* GetImagespaceTarget() const;
 
     void* unk00;
-    void* unk08;
+    void* SourceFiles_pArray;
     void* unk10;
     void* unk18;
     void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
+    void* cModel_pData;
+    void* pTexturesA;
+    void* pMaterialsA;
+    void* pAddonsA;
     void* unk48;
     void* unk50;
     TESImageSpaceModifier* pImageSpaceMod;
@@ -8365,9 +8365,9 @@ class VATSCameraContext {
 public:
     void StartCameraImagespaceMod();
 
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    void* pForceCameraPath;
+    void* pCameraPath;
+    void* pCameraList;
     BGSCameraShot* pCameraShot;
     ImageSpaceModifierInstanceForm* pImageSpaceInstance;
 };

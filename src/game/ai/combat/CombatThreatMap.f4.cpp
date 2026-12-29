@@ -447,7 +447,7 @@ struct ThreatPtr {
 
 struct TESForm {
     uint64_t m00[2];
-    uint32_t m10;
+    uint32_t iFormFlags;
     uint32_t formID14;
 };
 

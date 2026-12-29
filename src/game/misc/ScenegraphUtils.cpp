@@ -83,8 +83,8 @@ class NiNode;
 class NiAVObject {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v3();
     virtual NiNode* AsNode();
 };
@@ -210,8 +210,8 @@ class NiNode;
 class NiAVObject {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v3();
     virtual NiNode* IsNode();
 };

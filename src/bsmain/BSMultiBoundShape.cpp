@@ -167,10 +167,10 @@ public:
 class NiCamera : public NiObject
 {
 public:
-    uint64_t unk10;            // 10
-    uint64_t unk18;            // 18
-    uint64_t unk20;            // 20
-    uint64_t unk28;            // 28
+    uint64_t m_kName_pData;            // 10
+    uint64_t m_spControllers_m_pObject;            // 18
+    uint64_t pExtra;            // 20
+    uint64_t m_pkParent;            // 28
     uint64_t unk30;            // 30
     uint64_t unk38;            // 38
     uint64_t unk40;            // 40
@@ -194,7 +194,7 @@ public:
     virtual ~NiCullingProcess();
 
     uint64_t unk08;               // 08
-    uint64_t unk10;               // 10
+    uint64_t m_pkVisibleSet;               // 10
     NiCamera* camera;             // 18
     uint64_t unk20;               // 20
     uint64_t unk28;               // 28
@@ -269,8 +269,8 @@ public:
 class BSMultiBoundShape : public NiObject
 {
 public:
-    virtual void Unk40() = 0;
-    virtual void Unk41() = 0;
+    virtual void QType() = 0;
+    virtual void QMultiBoundRadius() = 0;
     virtual void Unk42() = 0;
     virtual void Unk43() = 0;
     virtual bool WithinFrustum(const NiFrustumPlanes& planes) const = 0;

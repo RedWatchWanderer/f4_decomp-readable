@@ -137,10 +137,10 @@ class IMovementParameters
 {
 public:
     virtual ~IMovementParameters();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04(uint32_t& handle) const;
+    virtual void GetMaxSpeed();
+    virtual void GetAcceleration();
+    virtual void GetDeceleration();
+    virtual void GetAngleAcceleration(uint32_t& handle) const;
 };
 
 // MovementAgent base first; the avoided actor's handle is kept at +0x68.
@@ -149,14 +149,14 @@ class MovementAgentActorAvoider
 public:
     const void* const* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t pRegisterInterface;
+    uint64_t spRequest_pPtr;
+    uint64_t AvoidActorsA_pBuffer;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
@@ -169,7 +169,7 @@ public:
 void MovementAgentActorAvoider::Init(const IMovementParameters& source)
 {
     uint32_t handle;
-    source.Unk04(handle);
+    source.GetAngleAcceleration(handle);
     actorHandle = handle;
 }
 }   // namespace ns_MovementAgentActorAvoider_Init
@@ -424,7 +424,7 @@ public:
 class IMovementControllerRegisterInterface {
 public:
   virtual void v0();
-  virtual void v1();
+  virtual void RegisterInterface();
   virtual void v2();
   virtual void *QueryInterface(const void *apID) const;
 };
@@ -432,27 +432,27 @@ public:
 class IMovementState {
 public:
   virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
-  virtual void v8();
-  virtual void v9();
-  virtual void v10();
-  virtual void v11();
+  virtual void DoGetNumericID();
+  virtual void DoGetPathingLocation();
+  virtual void DoGetLocation();
+  virtual void DoGetEulerAngles();
+  virtual void DoGetMovementSpeed();
+  virtual void DoGetAnimationSpeed();
+  virtual void DoGetCurrentSpeed();
+  virtual void DoGetRotationSpeed();
+  virtual void DoGetMovementRotation();
+  virtual void DoGetCurrentMaxSpeeds();
+  virtual void DoGetMovementRadius();
   virtual float GetWidth() const;
   virtual float GetLength() const;
   virtual float GetHeight() const;
-  virtual void v15();
-  virtual void v16();
-  virtual void v17();
-  virtual void v18();
-  virtual void v19();
-  virtual void v20();
-  virtual void v21();
+  virtual void DoGetMovementPitch();
+  virtual void DoGetLookingHeight();
+  virtual void DoGetPathingRadius();
+  virtual void DoMakeDefaultMovementParameters();
+  virtual void DoGetDefaultMovementParameters();
+  virtual void DoGetFlightAngleGain();
+  virtual void DoGetCharacterState();
   virtual bool IsMoving() const;
 };
 

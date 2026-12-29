@@ -188,11 +188,11 @@ const char* BSFixedString_QString(const BSFixedString* name);
 struct CombatBlackboardMemberBase
 {
     virtual void v0() {}
-    virtual void v1() {}
+    virtual void GetObjectSize() {}
     virtual void v2() {}
     virtual void v3() {}
-    virtual void v4() {}
-    virtual void v5() {}
+    virtual void DestroyObject() {}
+    virtual void MergeObjects() {}
     virtual void SaveObject(BGSSaveGameBuffer* buffer, void* data) const {}
     BSFixedString name; // +8
 };
@@ -746,7 +746,7 @@ public:
     virtual unsigned int GetSize() const;                                       // 08
     virtual void CopyConstruct(void* apDest, const void* apSource) const;       // 10
     virtual void V18();
-    virtual void V20();
+    virtual void DestroyObject();
     virtual void Copy(void* apDest, const void* apSource) const;                // 28
 };
 

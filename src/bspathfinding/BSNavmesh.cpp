@@ -1527,7 +1527,7 @@ public:
 class BSNavmeshInfoMap {
 public:
     virtual ~BSNavmeshInfoMap();
-    virtual void Unk01();
+    virtual void GetNavMeshInfoFixID();
     virtual BSNavmeshInfo* GetNavMeshInfo(uint32_t aID);
 };
 
@@ -10197,7 +10197,7 @@ namespace ns_OrphanVertexArray_operator_call {
 namespace BSContainer { enum ForEachResult : uint32_t { kContinue = 1, kStop = 0, kOther = 1 }; }
 class BSScrapArrayAllocator {
 public:
-    void* unk00;
+    void* pScrapHeap;
     uint16_t* data;
     uint32_t capacity;
     uint32_t unk14;

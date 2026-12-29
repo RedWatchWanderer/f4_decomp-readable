@@ -69,13 +69,13 @@ public:
 class BSIMusicTrack {
 public:
     virtual ~BSIMusicTrack();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
-    virtual bool Unknown38();
+    virtual void DoUpdate();
+    virtual void DoPlay();
+    virtual void DoPause();
+    virtual void DoFinish();
+    virtual void GetDurationImpl();
+    virtual void GetType();
+    virtual bool TestCanPlay();
 
     int32_t eTrackStatus;
 };
@@ -90,7 +90,7 @@ bool BGSMusicUtil::QualifyTracks(const BSTArray<BSIMusicTrack*>& arSourceTracksA
     uint32_t uiIndex = 0;
     bool bResult = false;
     for (BSIMusicTrack* pTrack : arSourceTracksA) {
-        if ((!abExcludeIndex || uiIndex != auiExcludedIndex) && pTrack->Unknown38()) {
+        if ((!abExcludeIndex || uiIndex != auiExcludedIndex) && pTrack->TestCanPlay()) {
             arQualifiedIndexesA.Add(uiIndex);
             bResult = true;
         }

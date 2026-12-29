@@ -116,8 +116,8 @@ class hclAntiPinchConstraintSet
 public:
     virtual ~hclAntiPinchConstraintSet();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual hclAntiPinchConstraintSetInstance* hclAntiPinchConstraintSet_createInstanceData(void* context) const;
 };
 
@@ -164,11 +164,11 @@ class hclAntiPinchConstraintSet {
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void createInstanceData();
+    virtual void spuSupported();
+    virtual void spuElfsSupported();
     virtual void hclAntiPinchConstraintSet_getBufferUsage(void* target);
 
     char pad8[0x18];

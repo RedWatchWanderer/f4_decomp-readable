@@ -29,9 +29,9 @@ class BSShaderMaterial
 {
 public:
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
+    virtual void Create();
+    virtual void CopyMembers();
+    virtual void ComputeCRC32();
     char m_00[0x30];
     unsigned int m_38;
     unsigned int m_3c;

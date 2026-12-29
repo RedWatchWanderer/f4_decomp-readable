@@ -134,11 +134,11 @@ struct hkArrayBase_hkDataClass_MemberInfo {
 class hkDataClassImpl {
 public:
     virtual void slot0() = 0;
-    virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
-    virtual void slot4() = 0;
-    virtual void slot5() = 0;
+    virtual void getWorld() = 0;
+    virtual void getName() = 0;
+    virtual void getVersion() = 0;
+    virtual void getParent() = 0;
+    virtual void isSuperClass() = 0;
     virtual int getNumDeclaredMembers() const = 0;
     virtual void getDeclaredMemberInfo(int index, hkDataClass_MemberInfo* info) const = 0;
 };

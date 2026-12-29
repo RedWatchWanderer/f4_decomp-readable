@@ -1027,9 +1027,9 @@ struct InputEvent
 
 struct KinectEvent : InputEvent
 {
-    uint64_t unk28;
+    uint64_t strUserEvent_pData;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t strHeard_pData;
 };
 
 struct BSInputEventQueue

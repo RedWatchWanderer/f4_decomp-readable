@@ -226,7 +226,7 @@ public:
   virtual void Slot13();
   virtual void Slot14();
   virtual void SetAccelerationDecelerationMult(float, float);
-  virtual void Slot16();
+  virtual void GetPathRequest();
   virtual BSPathingRequest *GetPathingRequest() const;
   void AddPathController(CombatPathController *);
 };

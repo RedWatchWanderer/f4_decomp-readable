@@ -176,14 +176,14 @@ public:
         float m_inertiaFactor, m_massOrNegativeDensity;
         MassConfig() : m_quality(LOW) { m_massOrNegativeDensity=-1.0f; m_inertiaFactor=1.5f; }
     };
-    virtual void slot04(); virtual void slot05(); virtual void slot06();
-    virtual void slot07(); virtual void slot08(); virtual void slot09();
-    virtual void slot0A(); virtual void slot0B(); virtual void slot0C();
-    virtual void slot0D(); virtual void slot0E(); virtual void slot0F();
-    virtual void slot10(); virtual void slot11(); virtual void slot12();
-    virtual void slot13(); virtual void slot14(); virtual void slot15();
-    virtual void slot16(); virtual void slot17(); virtual void slot18();
-    virtual void slot19(); virtual void slot1A();
+    virtual void getType(); virtual void calcSize(); virtual void calcAabb();
+    virtual void getMutationSignals(); virtual void getNumberOfSupportVertices(); virtual void getSupportVertices();
+    virtual void getSupportingVertex(); virtual void convertVertexIdsToVertices(); virtual void getNumberOfFaces();
+    virtual void getFaceInfo(); virtual void getFaceVertices(); virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces(); virtual void getSignedDistances(); virtual void getSignedDistanceContacts();
+    virtual void createShapeKeyMask(); virtual void getShapeKeys(); virtual void getLeafShapes();
+    virtual void castRayImpl(); virtual void queryPointImpl(); virtual void slot18();
+    virtual void slot19(); virtual void selectLevelOfDetail();
     virtual void buildMassProperties(const MassConfig&, hkDiagonalizedMassProperties&) const;
     unsigned short m_flags;
     unsigned char m_numShapeKeyBits;
@@ -273,7 +273,7 @@ class hknpBroadPhase
 {
 public:
     virtual ~hknpBroadPhase();
-    virtual void slot01(); virtual void slot02();
+    virtual void addBodies(); virtual void removeBodies();
     virtual void markBodiesDirty(const hknpBodyId*, int);
 };
 class hknpWorld;

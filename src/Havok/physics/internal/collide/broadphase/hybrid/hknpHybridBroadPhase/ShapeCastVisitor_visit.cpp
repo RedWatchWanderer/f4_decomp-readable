@@ -246,7 +246,7 @@ class hknpShape
 public:
     uint8_t unknown000[0x14];
     float m_convexRadius;
-    uint8_t unknown018[0x18];
+    uint8_t deleteThisReferencedObject[0x18];
 };
 
 // src: PDB 1.10.155 (the body: its members at their offsets)
@@ -280,7 +280,7 @@ public:
     virtual ~hknpCollisionFilter();
     virtual void unknown008();
     virtual void getClassType();
-    virtual void unknown018();
+    virtual void deleteThisReferencedObject();
     virtual void filterBodyPairs();
     virtual void unknown028();
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, const hknpQueryFilterData& queryFilterData, const hknpBody& body) const;
@@ -294,7 +294,7 @@ public:
     virtual ~hknpShapeTagCodec();
     virtual void unknown008();
     virtual void getClassType();
-    virtual void unknown018();
+    virtual void deleteThisReferencedObject();
     virtual void overrideInitialFilterData(hknpCollisionQueryType::Enum queryType, const hknpBody* body, const hknpShape* targetShape, hknpQueryFilterData* targetShapeFilterData) const;
 };
 

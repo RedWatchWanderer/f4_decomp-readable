@@ -103,14 +103,14 @@ struct hclOperatorSequenceJob : Head, StateBase
     Flags flags;
     char pad8[8];
     void* m10;
-    void* m18;
-    void* m20;
-    void* m28;
+    void* m_executionData_m_world;
+    void* m_executionData_m_clothInstance;
+    void* m_executionData_m_runtimeBuffer;
     void* m30;
     char pad38[8];
-    int f40;
+    int m_currentOperator;
     char pad44[0xc];
-    void* m50;
+    void* m_clothNamePpu;
 
     hclOperatorSequenceJob(const hclOperatorExecutionData& src);
 };
@@ -120,16 +120,16 @@ hclOperatorSequenceJob::hclOperatorSequenceJob(const hclOperatorExecutionData& s
     flags.a = 0x60;
     flags.b = -1;
     m10 = *(void**)((char*)&src + 0x00);
-    m18 = *(void**)((char*)&src + 0x08);
-    m20 = *(void**)((char*)&src + 0x10);
-    m28 = *(void**)((char*)&src + 0x18);
+    m_executionData_m_world = *(void**)((char*)&src + 0x08);
+    m_executionData_m_clothInstance = *(void**)((char*)&src + 0x10);
+    m_executionData_m_runtimeBuffer = *(void**)((char*)&src + 0x18);
     m30 = *(void**)((char*)&src + 0x20);
-    f40 = -1;
+    m_currentOperator = -1;
     state = 2;
     void* p = *(void**)((char*)&src + 0x10);
     void* q = *(void**)((char*)p + 0x10);
     void* r = *(void**)((char*)q + 0x10);
-    m50 = (void*)((unsigned __int64)r & ~1ui64);
+    m_clothNamePpu = (void*)((unsigned __int64)r & ~1ui64);
 }
 }   // namespace ns_hclOperatorSequenceJob_ctor
 

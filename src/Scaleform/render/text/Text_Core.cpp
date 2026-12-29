@@ -3544,19 +3544,19 @@ namespace Scaleform
 namespace ns_Scaleform_HashSetBase_setRawCapacity_ParagraphFormat {
 struct MemoryHeap {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
+    virtual void Size();
+    virtual void GetMemoryStats();
+    virtual void ContainsBlockImpl();
+    virtual void AllocateAlignImpl();
+    virtual void DeallocateAlignImpl();
+    virtual void TryAllocateImpl();
+    virtual void GetName();
+    virtual void Allocate();
+    virtual void Deallocate();
     virtual void* Alloc(uintptr_t size, const AllocInfo* info);
-    virtual void v11();
+    virtual void TotalSize();
     virtual void Free(void* ptr);
-    virtual void v13();
+    virtual void ShouldTrySmallBlockPools();
     virtual void* AllocAutoHeap(const void* thisPtr, uintptr_t size, const AllocInfo* info);
 };
 
@@ -3630,19 +3630,19 @@ void HashSetBase::setRawCapacity(void* pmemAddr, uintptr_t newSize) {
 namespace ns_Scaleform_HashSetBase_setRawCapacity_TextFormat_74 {
 struct MemoryHeap {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
+    virtual void Size();
+    virtual void GetMemoryStats();
+    virtual void ContainsBlockImpl();
+    virtual void AllocateAlignImpl();
+    virtual void DeallocateAlignImpl();
+    virtual void TryAllocateImpl();
+    virtual void GetName();
+    virtual void Allocate();
+    virtual void Deallocate();
     virtual void* Alloc(uintptr_t size, const AllocInfo* info);
-    virtual void v11();
+    virtual void TotalSize();
     virtual void Free(void* ptr);
-    virtual void v13();
+    virtual void ShouldTrySmallBlockPools();
     virtual void* AllocAutoHeap(const void* thisPtr, uintptr_t size, const AllocInfo* info);
 };
 

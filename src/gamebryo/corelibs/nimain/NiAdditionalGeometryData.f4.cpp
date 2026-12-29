@@ -52,16 +52,16 @@ protected:
 // src: RTTI
 class NiAdditionalGeometryData : public NiObject {
 public:
-    NiAdditionalGeometryData() { field020 = 0; field028 = 0; field030 = 0; field032 = 0; field010 = 0; field018 = 0; }
+    NiAdditionalGeometryData() { DataBlock_m_uiDataBlockSize = 0; DataBlock_m_pucDataBlock = 0; field030 = 0; DataBlock_m_bIsTempData = 0; field010 = 0; m_pkDataStreamEntries = 0; }
     static NiObject* CreateObject();
 
     void* field010;  // src: reasoned (+0x10)
-    void* field018;  // src: reasoned (+0x18)
-    uint32_t field020;  // src: reasoned (+0x20)
+    void* m_pkDataStreamEntries;  // src: reasoned (+0x18)
+    uint32_t DataBlock_m_uiDataBlockSize;  // src: reasoned (+0x20)
     uint32_t unk024;  // src: reasoned (not set by the constructor)
-    void* field028;  // src: reasoned (+0x28)
+    void* DataBlock_m_pucDataBlock;  // src: reasoned (+0x28)
     uint16_t field030;  // src: reasoned (+0x30)
-    uint8_t field032;  // src: reasoned (+0x32)
+    uint8_t DataBlock_m_bIsTempData;  // src: reasoned (+0x32)
     uint8_t unk033;  // src: reasoned (not set by the constructor)
     uint32_t unk034;  // src: reasoned (not set by the constructor)
 };

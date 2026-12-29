@@ -514,9 +514,9 @@ namespace ns_hkArrayBase_hkFreeListArrayElement_hknpMaterial_clearAndDeallocate 
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
-    virtual void v3();
+    virtual void bufAlloc();
     virtual void blockFree(void* p, int32_t numBytes);
 };
 
@@ -853,7 +853,7 @@ struct hknpMaterial
     hkStringPtr m0;
     uint32_t m_nextFree;
     uint8_t pad0c[0x10];
-    float m1c;
+    float m_maxContactImpulse;
     uint8_t pad20[0x2c];
 };
 
@@ -889,7 +889,7 @@ void hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial_FreeListArray
     if (element != 0)
         hknpMaterial_ctor(element);
     element->m_nextFree = previous;
-    element->m1c = -1.0f;
+    element->m_maxContactImpulse = -1.0f;
     this->m_firstFree = index.m_value;
 }
 }   // namespace ns_hkFreeListArray_release_hknpMaterial

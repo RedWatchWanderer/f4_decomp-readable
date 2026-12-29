@@ -1438,8 +1438,8 @@ struct FORM
 struct FORM_GROUP
 {
     unsigned char unknown00[0x8];
-    uint32_t unknown08;   // 08
-    uint32_t unknown0C;   // 0C
+    uint32_t GroupData_flags;   // 08
+    uint32_t GroupData_iFormID;   // 0C
 };
 
 // One entry of the game's table of form types; the record code is named in our own words.
@@ -1485,7 +1485,7 @@ void BGSScene::CreateGroupData(FORM* header, FORM_GROUP* group)
         if (group)
         {
             TESQuest* owner = parentQuest;
-            if (owner && group->unknown0C == 0 && group->unknown08 == formEnumString_0_iFormString[0x50].recordCode)
+            if (owner && group->GroupData_iFormID == 0 && group->GroupData_flags == formEnumString_0_iFormString[0x50].recordCode)
             {
                 header->form = formEnumString_0_iFormString[2].recordCode;
                 header->formID = 10;
@@ -2727,15 +2727,15 @@ class BGSSceneAction
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy();
+    virtual void QIsLooping();
+    virtual void QFaceHeadTrackTarget();
+    virtual void GetActionType();
+    virtual void QActionCanEnd();
     virtual bool IsPackageActive(LocalBGSScene* apScene, TESPackage* apPackage, Actor* apActor);   // slot 10
 
     uint8_t pad08[0x0c];
@@ -2789,23 +2789,23 @@ struct Object2;
 struct BGSScene
 {
     uint8_t pad0[0x28];
-    unsigned int m28;
+    unsigned int m_uFlags_Flags;
     uint8_t pad2c[0x4];
-    void* m30;
+    void* PhasesA_pBuffer;
     uint8_t pad38[0x8];
-    unsigned int m40;
+    unsigned int PhasesA_iSize;
     uint8_t pad44[0x4c];
-    void* m90;
+    void* ActionsA_pBuffer;
     uint8_t pad98[0x8];
-    unsigned int ma0;
+    unsigned int ActionsA_iSize;
     uint8_t pada4[0x14];
     unsigned int uiFlags;
     uint8_t padbc[0xc];
     unsigned int iSpeakerID;
     unsigned int iCurrentActivePhase;
     uint8_t padd0[0xc];
-    int mdc;
-    unsigned char me0;
+    int hTargetRef_iBits;
+    unsigned char bShouldNotRotateToTrack;
 };
 
 struct Object2
@@ -2835,35 +2835,35 @@ void BGSScene_Revert(BGSScene* apThis, void* apLoadGameBuffer)
 {
     TESForm_Revert(apThis, apLoadGameBuffer);
     unsigned int i = 0;
-    apThis->m28 = 0;
+    apThis->m_uFlags_Flags = 0;
     (&apThis->uiFlags)[0] &= 0xffffff7f;
     apThis->iCurrentActivePhase = 0xffffffff;
     unsigned int actionIndex = 0;
-    if (apThis->ma0 > 0)
+    if (apThis->ActionsA_iSize > 0)
     {
         do
         {
-            Object2* action = (Object2*)(((void**)apThis->m90)[actionIndex]);
+            Object2* action = (Object2*)(((void**)apThis->ActionsA_pBuffer)[actionIndex]);
             action->vf13(apLoadGameBuffer);
             ++actionIndex;
-        } while (actionIndex < apThis->ma0);
+        } while (actionIndex < apThis->ActionsA_iSize);
     }
-    if (apThis->m40 > 0)
+    if (apThis->PhasesA_iSize > 0)
     {
         do
         {
-            BGSScenePhase_Revert(((void**)apThis->m30)[i], apLoadGameBuffer);
+            BGSScenePhase_Revert(((void**)apThis->PhasesA_pBuffer)[i], apLoadGameBuffer);
             ++i;
-        } while (i < apThis->m40);
+        } while (i < apThis->PhasesA_iSize);
     }
-    if (((unsigned int)((uint8_t)(apThis->m28 >> 5)) & 1) != 0)
+    if (((unsigned int)((uint8_t)(apThis->m_uFlags_Flags >> 5)) & 1) != 0)
     {
         fAnotherRandomSceneTimer = 0.0f;
     }
     apThis->iSpeakerID = 0xffffffff;
-    apThis->mdc = BSUntypedPointerHandle_21_5_hNull;
-    (&apThis->me0)[0] = 0;
-    apThis->m28 &= 0xfffffffb;
+    apThis->hTargetRef_iBits = BSUntypedPointerHandle_21_5_hNull;
+    (&apThis->bShouldNotRotateToTrack)[0] = 0;
+    apThis->m_uFlags_Flags &= 0xfffffffb;
 }
 }   // namespace ns_BGSScene_Revert
 
@@ -2955,13 +2955,13 @@ class BGSSceneAction
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy();
+    virtual void QIsLooping();
+    virtual void QFaceHeadTrackTarget();
     virtual uint32_t GetType();   // slot 8
 };
 
@@ -3065,11 +3065,11 @@ class BGSSceneAction
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy();
     virtual bool IsComplete();   // slot 6
 
     uint8_t pad08[6];
@@ -3355,13 +3355,13 @@ struct LocalTESQuest {
 
 struct BGSSceneAction {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy();
+    virtual void QIsLooping();
+    virtual void QFaceHeadTrackTarget();
     virtual uint32_t GetType();
 
     uint32_t uiAliasID;                         // 0x08
@@ -3678,13 +3678,13 @@ public:
 class BGSSceneAction {
 public:
     virtual void vf00();
-    virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
-    virtual void vf28();
-    virtual void vf30();
-    virtual void vf38();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy();
+    virtual void QIsLooping();
+    virtual void QFaceHeadTrackTarget();
     virtual uint32_t GetType();
 
     bool GetInPhaseRange(uint32_t auiPhase);
@@ -4654,8 +4654,8 @@ class TESObjectREFR
 {
 public:
     void* vtable;
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
     uint32_t formID;
     uint64_t unk18;
     BSHandleRefObject handleRefObject;
@@ -4679,41 +4679,41 @@ public:
 class BGSSceneAction {
 public:
     virtual ~BGSSceneAction();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual bool Unk07(BGSScene* scene);
+    virtual void Load();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy();
+    virtual void QIsLooping();
+    virtual bool QFaceHeadTrackTarget(BGSScene* scene);
 
     uint32_t aliasID;
     uint32_t unk0C;
-    uint32_t unk10;
+    uint32_t iFlags;
     uint32_t flags;
 };
 
 class BGSScene {
 public:
     void* vtable;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t PhasesA_pBuffer;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t ActorsA_pBuffer;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t ActorFlagsA_pBuffer;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t ActorProgressionFlagsA_pBuffer;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t ActionsA_pBuffer;
     uint64_t unk98;
     uint64_t unkA0;
     TESQuest* parentQuest;
@@ -4736,7 +4736,7 @@ BSContainer::ForEachResult BGSScene::AllowFaceTargetFunctor::operator()(BGSScene
         TESQuest* quest = scene->parentQuest;
         TESObjectREFR* refr = quest->GetAliasedRef(action->aliasID).Get<SmartPtr>().ptr;
         if (refr == target) {
-            result = action->Unk07(scene);
+            result = action->QFaceHeadTrackTarget(scene);
         }
         if (refr) {
             refr->handleRefObject.DecRefHandle();
@@ -4802,8 +4802,8 @@ public:
     enum { kFlagBit25 = 25 };
 
     virtual ~BGSSceneAction();
-    virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04(); virtual void V05();
-    virtual void V06(); virtual void V07();
+    virtual void Load(); virtual void InitItem(); virtual void OnDelete(); virtual void ClearData(); virtual void Copy();
+    virtual void QIsLooping(); virtual void QFaceHeadTrackTarget();
     virtual Type GetActionType() const;  // 40
 
     bool GetInPhaseRange(unsigned int auiPhase);
@@ -6309,11 +6309,11 @@ public:
     };
 
     virtual ~BGSSceneAction();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy();
     virtual bool IsComplete();
 
     uint32_t uiID;
@@ -6492,14 +6492,14 @@ public:
     };
 
     virtual ~BGSSceneAction();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy();
     virtual bool IsComplete();
-    virtual void Unk38();
-    virtual void Unk40();
+    virtual void QFaceHeadTrackTarget();
+    virtual void GetActionType();
     virtual bool IsIgnoredForPhase();
 
     uint32_t uiID;
@@ -6621,23 +6621,23 @@ public:
     };
 
     virtual ~BGSSceneAction();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy();
     virtual bool IsComplete();
-    virtual void Unk38();
+    virtual void QFaceHeadTrackTarget();
     virtual int GetType();
     virtual bool IsIgnoredForPhase();
     virtual bool IsPackageActive(BGSScene* apScene, TESPackage* apPackage, Actor* apActor);
-    virtual void Unk58();
-    virtual void Unk60();
-    virtual void Unk68();
-    virtual void Unk70();
-    virtual void Unk78();
-    virtual void Unk80();
-    virtual void Unk88();
+    virtual void LoadGame();
+    virtual void SaveGame();
+    virtual void Revert();
+    virtual void InitLoadGame();
+    virtual void ResetActionData();
+    virtual void SetInput();
+    virtual void GetActionPercentDone();
     virtual void StartAction(BGSScene* apScene);
 
     bool GetInPhaseRange(unsigned int auiPhase);
@@ -6828,23 +6828,23 @@ public:
     };
 
     virtual ~BGSSceneAction();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy();
     virtual bool IsComplete();
-    virtual void Unk38();
+    virtual void QFaceHeadTrackTarget();
     virtual int GetType();
     virtual bool IsIgnoredForPhase();
     virtual bool IsPackageActive(BGSScene* apScene, TESPackage* apPackage, Actor* apActor);
-    virtual void Unk58();
-    virtual void Unk60();
-    virtual void Unk68();
-    virtual void Unk70();
-    virtual void Unk78();
-    virtual void Unk80();
-    virtual void Unk88();
+    virtual void LoadGame();
+    virtual void SaveGame();
+    virtual void Revert();
+    virtual void InitLoadGame();
+    virtual void ResetActionData();
+    virtual void SetInput();
+    virtual void GetActionPercentDone();
     virtual void StartAction(BGSScene* apScene);
 
     bool GetInPhaseRange(unsigned int auiPhase);
@@ -6934,23 +6934,23 @@ public:
     };
 
     virtual ~BGSSceneAction();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy();
     virtual bool IsComplete();
-    virtual void Unk38();
+    virtual void QFaceHeadTrackTarget();
     virtual int GetType();
     virtual bool IsIgnoredForPhase();
     virtual bool IsPackageActive(BGSScene* apScene, TESPackage* apPackage, Actor* apActor);
-    virtual void Unk58();
-    virtual void Unk60();
-    virtual void Unk68();
-    virtual void Unk70();
-    virtual void Unk78();
-    virtual void Unk80();
-    virtual void Unk88();
+    virtual void LoadGame();
+    virtual void SaveGame();
+    virtual void Revert();
+    virtual void InitLoadGame();
+    virtual void ResetActionData();
+    virtual void SetInput();
+    virtual void GetActionPercentDone();
     virtual void StartAction(BGSScene* apScene);
 
     bool GetInPhaseRange(unsigned int auiPhase);
@@ -7136,23 +7136,23 @@ public:
     };
 
     virtual ~BGSSceneAction();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy();
     virtual bool IsComplete();
-    virtual void Unk38();
+    virtual void QFaceHeadTrackTarget();
     virtual int GetType();
     virtual bool IsIgnoredForPhase();
     virtual bool IsPackageActive(BGSScene* apScene, TESPackage* apPackage, Actor* apActor);
-    virtual void Unk58();
-    virtual void Unk60();
-    virtual void Unk68();
-    virtual void Unk70();
-    virtual void Unk78();
-    virtual void Unk80();
-    virtual void Unk88();
+    virtual void LoadGame();
+    virtual void SaveGame();
+    virtual void Revert();
+    virtual void InitLoadGame();
+    virtual void ResetActionData();
+    virtual void SetInput();
+    virtual void GetActionPercentDone();
     virtual void StartAction(BGSScene* apScene);
 
     bool GetInPhaseRange(unsigned int auiPhase);
@@ -7282,7 +7282,7 @@ public:
     void RemovePhase(BGSScenePhase* phase);
 
     uint8_t unknown000[0xb0];
-    BGSScenePhase* unknown0b0;
+    BGSScenePhase* pTemplateScene;
 };
 
 struct FormArray
@@ -7319,7 +7319,7 @@ void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID aeType, const RemovePhaseLam
         if (scene != 0)
         {
             BGSScenePhase* captured = arFunc.capturedPhase;
-            if (scene->unknown0b0 == captured)
+            if (scene->pTemplateScene == captured)
                 scene->RemovePhase(*arFunc.phaseArgument);
         }
     }
@@ -9568,7 +9568,7 @@ namespace ns_SceneResultsCallBack_Load {
 class BSStorage
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v00(); virtual void GetSize(); virtual void GetPosition(); virtual void Seek();
     virtual int Read(uint64_t auiSize, void* apBuffer) const;
 };
 

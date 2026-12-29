@@ -68,9 +68,9 @@ public:
 
     NiTObjectArray<NiPointer<NiTexture> > textures;                         // 0x50
     NiTPrimitiveArray<BSGraphics::TextureFilterMode> filters;               // 0x68
-    uint32_t field80;
-    uint32_t field84;
-    uint32_t field88;
+    uint32_t uiDispatchX;
+    uint32_t uiDispatchY;
+    uint32_t uiSlice;
 };
 
 ImageSpaceEffectParam::ImageSpaceEffectParam() throw()
@@ -80,7 +80,7 @@ ImageSpaceEffectParam::ImageSpaceEffectParam() throw()
 }
 
 ImageSpaceShaderParam::ImageSpaceShaderParam() throw()
-    : field80(0), field84(0), field88(0)
+    : uiDispatchX(0), uiDispatchY(0), uiSlice(0)
 {
     field10 = 0;
     field18 = 0;

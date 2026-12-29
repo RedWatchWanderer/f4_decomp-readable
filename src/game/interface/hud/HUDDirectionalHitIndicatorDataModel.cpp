@@ -429,7 +429,7 @@ struct HUDDirectionalHitIndicatorData
 
     uint64_t unk00;
     uint32_t unk08;
-    uint32_t unk0C;
+    uint32_t CalculatedAlpha;
     uint32_t unk10;
     uint8_t unk14;
 };

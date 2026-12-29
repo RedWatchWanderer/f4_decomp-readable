@@ -1147,7 +1147,7 @@ struct Object3
 struct RobotModMenu
 {
     uint8_t pad0[0x869];
-    unsigned char m869; // +0x869
+    unsigned char bBotInitialized; // +0x869
 };
 
 struct Object5
@@ -1187,7 +1187,7 @@ void RobotModMenu_UpdateMenu(RobotModMenu* apThis)
             if ((((uint8_t)(result4->m108 >> 37) & 1)) != 0)
             {
                 WorkbenchMenuBase_UpdateMenu(apThis);
-                if (apThis->m869 == 0)
+                if (apThis->bBotInitialized == 0)
                 {
                     Object3* result6 = (Object3*)value3->vf140();
                     result6->m118 = 0x3f800000;

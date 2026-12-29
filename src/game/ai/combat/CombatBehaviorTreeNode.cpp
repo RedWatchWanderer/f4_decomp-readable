@@ -657,9 +657,9 @@ public:
     virtual ~CombatBehaviorTreeNode();
 
     unsigned char unknown008[0x8];
-    CombatBehaviorTreeNode* unknown010;   // 010
+    CombatBehaviorTreeNode* pParent;   // 010
     unsigned char unknown018[0x8];
-    uint32_t unknown020;                  // 020
+    uint32_t uiChildCount;                  // 020
 };
 
 // src: RTTI (CombatBehaviorTreeRootNode)
@@ -671,7 +671,7 @@ public:
 
 bool CombatBehaviorTreeRootNode::Validate(const CombatBehaviorTreeNode* node)
 {
-    return node->unknown020 == 1 && !node->unknown010;
+    return node->uiChildCount == 1 && !node->pParent;
 }
 }   // namespace ns_CombatBehaviorTreeRootNode_Validate
 
@@ -784,13 +784,13 @@ class CombatBehaviorTreeLinkNode
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void GetName();
+    virtual void Enter();
+    virtual void Exit();
+    virtual void Update();
+    virtual void Abort();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual bool Validate(Argument* argument);   // slot 8
 
     char unk08[0x28 - 0x08];
@@ -967,7 +967,7 @@ struct DeletingMember
 class BSFixedString
 {
 public:
-    uint64_t unk00;
+    uint64_t pData;
     ~BSFixedString();
 };
 

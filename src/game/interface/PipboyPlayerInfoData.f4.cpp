@@ -535,23 +535,23 @@ public:
     void UnlockDataGroup();
 
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PipboyDataMutex_CriticalSection_DebugInfo;
     uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
+    uint64_t PipboyDataMutex_CriticalSection_OwningThread;
+    uint64_t PipboyDataMutex_CriticalSection_LockSemaphore;
+    uint64_t PipboyDataMutex_CriticalSection_SpinCount;
+    uint64_t rThrottleManager;
+    uint64_t rRootValue;
 };
 
 // The pip-boy's player info data.  src: PC_PDB_2019 (PipboyPlayerInfoData); only the sinks up to this one are modelled

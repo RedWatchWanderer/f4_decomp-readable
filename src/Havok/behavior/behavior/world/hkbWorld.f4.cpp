@@ -171,15 +171,15 @@ class hkbWorldListener
 {
   public:
     virtual ~hkbWorldListener();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
+    virtual void characterAddedCallback();
+    virtual void characterRemovedCallback();
+    virtual void characterBehaviorChangedCallback();
+    virtual void activeNodesChangedCallback();
+    virtual void characterActivatedCallback();
+    virtual void characterDeactivatedCallback();
+    virtual void eventRaisedCallback();
+    virtual void postGenerateCallback();
+    virtual void postLinkCallback();
     virtual void worldDeletedCallback(hkbWorld *);
 };
 class hkCriticalSection
@@ -530,15 +530,15 @@ class hkbWorldListener
 {
 public:
     virtual ~hkbWorldListener();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
+    virtual void characterAddedCallback();
+    virtual void characterRemovedCallback();
+    virtual void characterBehaviorChangedCallback();
+    virtual void activeNodesChangedCallback();
+    virtual void characterActivatedCallback();
+    virtual void characterDeactivatedCallback();
+    virtual void eventRaisedCallback();
+    virtual void postGenerateCallback();
+    virtual void postLinkCallback();
     virtual void worldDeletedCallback(hkbWorld*);
 };
 class hkCriticalSection
@@ -729,14 +729,14 @@ public:
 class hkbWorldListener {
 public:
     virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
-    virtual void v7() = 0;
-    virtual void v8() = 0;
+    virtual void characterAddedCallback() = 0;
+    virtual void characterRemovedCallback() = 0;
+    virtual void characterBehaviorChangedCallback() = 0;
+    virtual void activeNodesChangedCallback() = 0;
+    virtual void characterActivatedCallback() = 0;
+    virtual void characterDeactivatedCallback() = 0;
+    virtual void eventRaisedCallback() = 0;
+    virtual void postGenerateCallback() = 0;
     virtual void behaviorLinkedCallback(hkbCharacter* character, hkbBehaviorGraph* behavior) = 0;
 };
 
@@ -1387,12 +1387,12 @@ class hkbCharacter;
 
 struct hkbWorldListener {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
+    virtual void characterAddedCallback();
+    virtual void characterRemovedCallback();
+    virtual void characterBehaviorChangedCallback();
+    virtual void activeNodesChangedCallback();
+    virtual void characterActivatedCallback();
+    virtual void characterDeactivatedCallback();
     virtual void onEvent(hkbCharacter& character, const hkbEvent& event, bool isFromBehavior);
 };
 

@@ -817,13 +817,13 @@ class hkbNode {
 public:
 	virtual void slot0() = 0;
 	virtual void slot1() = 0;
-	virtual void slot2() = 0;
-	virtual void slot3() = 0;
-	virtual void slot4() = 0;
-	virtual void slot5() = 0;
-	virtual void slot6() = 0;
-	virtual void slot7() = 0;
-	virtual void slot8() = 0;
+	virtual void getClassType() = 0;
+	virtual void deleteThisReferencedObject() = 0;
+	virtual void collectBindables() = 0;
+	virtual void copyVariablesToMembers() = 0;
+	virtual void copyVariableToEnable() = 0;
+	virtual void activate() = 0;
+	virtual void update() = 0;
 	virtual void handleEvent(const hkbContext&, hkbEvent) = 0;
 };
 

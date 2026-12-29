@@ -2951,9 +2951,9 @@ struct BSGameDataSystemUtility
     uint64_t unk420;
     uint64_t unk428;
     uint64_t unk430;
-    uint64_t unk438;
+    uint64_t pcCacheDrivePartitionPrefixesA;
     uint64_t unk440;
-    uint32_t unk448;
+    uint32_t uiAttributes;
     char dataPath[0x104];
 };
 

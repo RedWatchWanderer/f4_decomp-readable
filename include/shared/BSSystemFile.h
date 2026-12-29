@@ -1,8 +1,38 @@
 #pragma once
 #include "f4_common.h"
 
+class BSSystemFileAsyncFunctor;
+struct _FILETIME;
 class BSSystemFile {
 public:
     unsigned int uiFlags;
     void* hFile;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static int GetErrorCode(unsigned int);
+    int Read(void *, unsigned __int64, unsigned __int64 &) const;
+    int ReadAt(void *, unsigned __int64, unsigned __int64, unsigned __int64 &) const;
+    int Write(const void *, unsigned __int64, unsigned __int64 &) const;
+    int Seek(__int64, int, unsigned __int64 &) const;
+    int GetSize(unsigned __int64 &) const;
+    int Flush() const;
+    int ReadAsync(void *, unsigned __int64, unsigned __int64, BSSystemFileAsyncFunctor &) const;
+    int WriteAsync(const void *, unsigned __int64, unsigned __int64, BSSystemFileAsyncFunctor &) const;
+    static int DeleteFileA(const char *);
+    static int RenameFile(const char *, const char *, bool);
+    static int SetTime(const char *, const _FILETIME *, const _FILETIME *, const _FILETIME *);
+    int DoOpen(const char *, int, int, unsigned __int64);
+    int DoRead(void *, unsigned __int64, unsigned __int64 &) const;
+    int DoReadAt(void *, unsigned __int64, unsigned __int64, unsigned __int64 &) const;
+    int DoWrite(const void *, unsigned __int64, unsigned __int64 &) const;
+    int DoWriteAt(const void *, unsigned __int64, unsigned __int64, unsigned __int64 &) const;
+    int DoSeek(__int64, int, unsigned __int64 &) const;
+    int DoSetEndOfFile() const;
+    int DoGetSize(unsigned __int64 &) const;
+    int DoFlush() const;
+    int DoReadAsync(void *, unsigned __int64, unsigned __int64, BSSystemFileAsyncFunctor &) const;
+    int DoWriteAsync(const void *, unsigned __int64, unsigned __int64, BSSystemFileAsyncFunctor &) const;
+    int DoTruncate(unsigned __int64) const;
+    void DoClose();
 };

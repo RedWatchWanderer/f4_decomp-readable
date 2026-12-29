@@ -146,20 +146,20 @@ public:
     BGSAttackData() throw();
     virtual ~BGSAttackData() throw() {}
     Member_BSFixedString_ctor member;
-    float f18;
-    float f1c;
+    float Data_fDamageMult;
+    float Data_fAttackChance;
     void* p20;
     void* p28;
-    float f30;
+    float Data_fStrikeAngle;
     uint32_t i34;
     void* p38;
     void* p40;
-    float f48;
+    float Data_fActionPointsMult;
     Pair2 tail;
 };
 
 BGSAttackData::BGSAttackData() throw()
-    : f18(1.0f), f1c(1.0f), p20(0), p28(0), f30(fCombatHitConeAngle_uValue_str), i34(0), p38(0), p40(0), f48(1.0f), tail()
+    : Data_fDamageMult(1.0f), Data_fAttackChance(1.0f), p20(0), p28(0), Data_fStrikeAngle(fCombatHitConeAngle_uValue_str), i34(0), p38(0), p40(0), Data_fActionPointsMult(1.0f), tail()
 {
 }
 }   // namespace ns_BGSAttackData_ctor
@@ -465,11 +465,11 @@ struct Object3;
 struct BGSAttackDataMap
 {
     bool pad0[0x1c];
-    unsigned int m1c;
-    int m20;
-    int m24;
+    unsigned int AttackDataMap_uiSize;
+    int AttackDataMap_uiFree;
+    int AttackDataMap_uiLastFree;
     uint8_t pad28[0x10];
-    void* m38;
+    void* AttackDataMap_pTable;
     void BGSAttackDataMap_Clear();
 };
 
@@ -495,14 +495,14 @@ void BGSAttackDataMap::BGSAttackDataMap_Clear()
     int cur2;
     Object2* __restrict cur;
     Object3* __restrict value6;
-    if ((&this->m38)[0])
+    if ((&this->AttackDataMap_pTable)[0])
     {
-        if (this->m1c == 0)
+        if (this->AttackDataMap_uiSize == 0)
         {
             goto L_73;
         }
-        cur = (Object2*)this->m38;
-        cur2 = this->m1c;
+        cur = (Object2*)this->AttackDataMap_pTable;
+        cur2 = this->AttackDataMap_uiSize;
         do
         {
             --cur2;
@@ -527,11 +527,11 @@ void BGSAttackDataMap::BGSAttackDataMap_Clear()
     }
     else
     {
-        this->m1c = 0;
+        this->AttackDataMap_uiSize = 0;
     }
     L_73: ;
-    this->m20 = (&this->m1c)[0];
-    this->m24 = this->m1c;
+    this->AttackDataMap_uiFree = (&this->AttackDataMap_uiSize)[0];
+    this->AttackDataMap_uiLastFree = this->AttackDataMap_uiSize;
 }
 }   // namespace ns_BGSAttackDataMap_Clear
 

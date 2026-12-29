@@ -141,23 +141,23 @@ extern "C" float fDefaultLeafFrequency_uValue_str;
 struct BSLeafAnimNode {
     void* vtable;
     uint8_t unk08[0x1b8];
-    uint32_t unk1c0;
-    float f1c4;
-    float f1c8;
-    float f1cc;
-    uint32_t unk1d0;
+    uint32_t fSqrDistanceToCamera;
+    float fLeafAmplitudeRefr;
+    float fLeafFrequency;
+    float fRunningTime;
+    uint32_t fPreviousTimer;
 };
 
 extern "C" BSLeafAnimNode* BSLeafAnimNode_ctor(BSLeafAnimNode* self)
 {
     BSFadeNode_ctor(self);
     self->vtable = &BSLeafAnimNode_vftable;
-    self->unk1c0 = 0;
-    self->f1c4 = fDefaultLeafAmplitudeRef_uValue_str;
-    self->f1c8 = fDefaultLeafFrequency_uValue_str;
-    self->unk1d0 = 0;
+    self->fSqrDistanceToCamera = 0;
+    self->fLeafAmplitudeRefr = fDefaultLeafAmplitudeRef_uValue_str;
+    self->fLeafFrequency = fDefaultLeafFrequency_uValue_str;
+    self->fPreviousTimer = 0;
     float f = BSRandom_FloatTwoPi();
-    self->f1cc = f;
+    self->fRunningTime = f;
     return self;
 }
 }   // namespace ns_BSLeafAnimNode_ctor
@@ -173,23 +173,23 @@ extern "C" float fDefaultLeafFrequency_uValue_str;
 struct BSLeafAnimNode {
     void* vtable;
     uint8_t unk08[0x1b8];
-    uint32_t unk1c0;
-    float f1c4;
-    float f1c8;
-    float f1cc;
-    uint32_t unk1d0;
+    uint32_t fSqrDistanceToCamera;
+    float fLeafAmplitudeRefr;
+    float fLeafFrequency;
+    float fRunningTime;
+    uint32_t fPreviousTimer;
 };
 
 extern "C" BSLeafAnimNode* BSLeafAnimNode_ctor_NiNode(BSLeafAnimNode* self)
 {
     BSFadeNode_ctor_NiNode(self);
     self->vtable = &BSLeafAnimNode_vftable;
-    self->unk1c0 = 0;
-    self->f1c4 = fDefaultLeafAmplitudeRef_uValue_str;
-    self->f1c8 = fDefaultLeafFrequency_uValue_str;
-    self->unk1d0 = 0;
+    self->fSqrDistanceToCamera = 0;
+    self->fLeafAmplitudeRefr = fDefaultLeafAmplitudeRef_uValue_str;
+    self->fLeafFrequency = fDefaultLeafFrequency_uValue_str;
+    self->fPreviousTimer = 0;
     float f = BSRandom_FloatTwoPi();
-    self->f1cc = f;
+    self->fRunningTime = f;
     return self;
 }
 }   // namespace ns_BSLeafAnimNode_ctor_NiNode

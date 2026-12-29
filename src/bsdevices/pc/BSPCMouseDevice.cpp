@@ -10,9 +10,9 @@ class BSPCMouseDevice
 {
 public:
     virtual void Initialize();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
+    virtual void Poll();
+    virtual void Shutdown();
+    virtual void IsConnected();
     virtual void Unk_04();
     virtual void Reset();  // src: reasoned from the device initialization call
 };

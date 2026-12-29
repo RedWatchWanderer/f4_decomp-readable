@@ -333,13 +333,13 @@ public:
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
@@ -350,11 +350,11 @@ public:
     NiPoint3 location;                      // d0
     float unkdc;                            // dc
     // src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes: the first base sub-object of Actor after it starts at 110)
-    uint64_t unke0;                         // e0
+    uint64_t data_pObjectReference;                         // e0
     uint64_t unke8;                         // e8
-    uint64_t unkf0;                         // f0
-    uint64_t unkf8;                         // f8
-    uint64_t unk100;                        // 100
+    uint64_t pLoadedData;                         // f0
+    uint64_t pInventoryList;                         // f8
+    uint64_t spExtraList_pPtr;                        // 100
     uint64_t unk108;                        // 108
 };
 
@@ -365,7 +365,7 @@ public:
     // src: PC_PDB_2019 (base sub-objects: MagicTarget at 110, ActorState at 128, six event sinks from 138,
     // IPostAnimationChannelUpdateFunctor at 168 and four event sources of 0x58 bytes each from 170)
     void* magicTarget;                      // 110  MagicTarget (its virtual table pointer)
-    uint64_t unk118;                        // 118
+    uint64_t pPostUpdateDispelList;                        // 118
     uint64_t unk120;                        // 120
     void* actorState;                       // 128  ActorState (its virtual table pointer)
     uint64_t unk130;                        // 130
@@ -378,7 +378,7 @@ public:
     void* postAnimationChannelUpdateFunctor;   // 168  IPostAnimationChannelUpdateFunctor
     // BSTEventSource<MovementMessageUpdateRequestImmediate>, 170 to 1c8
     uint64_t unk170;                        // 170
-    uint64_t unk178;                        // 178
+    uint64_t pSinksA_pBuffer;                        // 178
     uint64_t unk180;                        // 180
     uint64_t unk188;                        // 188
     uint64_t unk190;                        // 190
@@ -405,7 +405,7 @@ public:
     uint64_t unk228;                        // 228
     uint64_t unk230;                        // 230
     uint64_t unk238;                        // 238
-    uint64_t unk240;                        // 240
+    uint64_t pPendingRegistersA_pBuffer;                        // 240
     uint64_t unk248;                        // 248
     uint64_t unk250;                        // 250
     uint64_t unk258;                        // 258
@@ -420,7 +420,7 @@ public:
     uint64_t unk298;                        // 298
     uint64_t unk2a0;                        // 2a0
     uint64_t unk2a8;                        // 2a8
-    uint64_t unk2b0;                        // 2b0
+    uint64_t pPendingUnregistersA_pBuffer;                        // 2b0
     uint64_t unk2b8;                        // 2b8
     uint64_t unk2c0;                        // 2c0
     uint64_t unk2c8;                        // 2c8
@@ -647,7 +647,7 @@ class TESForm
 public:
 	virtual ~TESForm();
 
-	uint64_t unk08;
+	uint64_t SourceFiles_pArray;
 	uint64_t unk10;
 	uint64_t unk18;
 };
@@ -881,7 +881,7 @@ struct BIPOBJECT
 	void Clear();
 
 	TESForm* pParent;
-	uint8_t unk08[0x50];
+	uint8_t SourceFiles_pArray[0x50];
 };
 
 class NiNode;
@@ -1023,44 +1023,44 @@ class NiCloningProcess;
 class NiObject : public NiRefObject
 {
 public:
-    virtual void unknown010();
+    virtual void GetRTTI();
     virtual void unknown018();
     virtual NiNode* IsNode();   // slot 4 (+0x20)
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
     virtual void unknown140();
     virtual void unknown148();
     virtual void unknown150();
@@ -1203,14 +1203,14 @@ class TESModel
 {
 public:
     virtual ~TESModel();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unknown028();
     virtual void unknown030();
     virtual const char* GetModel() const;   // slot 7 (+0x38)
-    virtual void unknown040();
+    virtual void SetModel();
     virtual BGSModelMaterialSwap* GetAsModelMaterialSwap();   // slot 9 (+0x48)
 
     BSFixedString cModel;   // 0x8
@@ -1352,33 +1352,33 @@ class WeaponAnimationGraphManagerHolder
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual void GetAnimationGraphManagerImpl();
+    virtual void SetAnimationGraphManagerImpl();
+    virtual void PopulateGraphNodesToTarget();
+    virtual void ConstructAnimationGraph();
+    virtual void InitializeAnimationGraphVariables();
+    virtual void SetupAnimEventSinks();
+    virtual void DoFailedToLoadGraph();
+    virtual void CreateAnimationChannels();
+    virtual void PostCreateAnimationGraphManager();
+    virtual void PostChangeAnimationManager();
+    virtual void ShouldUpdateAnimation();
+    virtual void GetGraphVariableCacheSize();
     virtual void unknown080();
     virtual void unknown088();
     virtual void unknown090();
     virtual void unknown098();
     virtual void unknown0a0();
     virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8(IAnimationGraphManagerHolder& arHolder);   // slot 27 (+0xd8)
+    virtual void PreUpdateAnimationGraphManager();
+    virtual void PostUpdateAnimationGraphManager();
+    virtual void PreLoadAnimationGraphManager();
+    virtual void PostLoadAnimationGraphManager();
+    virtual void SetManagerAsDependent();
+    virtual void DetachWeaponManagerImpl(IAnimationGraphManagerHolder& arHolder);   // slot 27 (+0xd8)
 };
 
 struct WeaponGraphPointer
@@ -1420,7 +1420,7 @@ class TESObjectARMA : public TESForm
 {
 public:
     uint64_t unk020;   // 0x20
-    uint64_t unk028;   // 0x28
+    uint64_t pFormRace;   // 0x28
     uint64_t unk030;   // 0x30
     uint64_t unk038;   // 0x38
     uint64_t unk040;   // 0x40
@@ -1477,10 +1477,10 @@ public:
     uint64_t unk1d8;   // 0x1d8
     uint64_t unk1e0;   // 0x1e0
     uint64_t unk1e8;   // 0x1e8
-    uint64_t unk1f0;   // 0x1f0
+    uint64_t AdditionalRaces_pBuffer;   // 0x1f0
     uint64_t unk1f8;   // 0x1f8
     uint64_t unk200;   // 0x200
-    uint64_t unk208;   // 0x208
+    uint64_t pFootstepSet;   // 0x208
     BGSArtObject* pArtObject;   // 0x210
 };
 
@@ -1490,74 +1490,74 @@ public:
     uint64_t unk020;   // 0x20
     uint64_t unk028;   // 0x28
     uint64_t unk030;   // 0x30
-    uint64_t unk038;   // 0x38
+    uint64_t ObjectTemplate_ItemA_pBuffer;   // 0x38
     uint64_t unk040;   // 0x40
     uint64_t unk048;   // 0x48
     uint64_t unk050;   // 0x50
-    uint64_t unk058;   // 0x58
-    uint64_t unk060;   // 0x60
+    uint64_t PreviewTransform_pTransform;   // 0x58
+    uint64_t SoundTagComponent;   // 0x60
     uint64_t unk068;   // 0x68
-    uint64_t unk070;   // 0x70
+    uint64_t strFullName_StringData_pData;   // 0x70
     uint64_t unk078;   // 0x78
-    uint64_t unk080;   // 0x80
-    uint64_t unk088;   // 0x88
-    uint64_t unk090;   // 0x90
-    uint64_t unk098;   // 0x98
+    uint64_t cModel_pData;   // 0x80
+    uint64_t pTexturesA;   // 0x88
+    uint64_t pMaterialsA;   // 0x90
+    uint64_t pAddonsA;   // 0x98
     uint64_t unk0a0;   // 0xa0
-    uint64_t unk0a8;   // 0xa8
+    uint64_t pSwapForm;   // 0xa8
     uint64_t unk0b0;   // 0xb0
     uint64_t unk0b8;   // 0xb8
-    uint64_t unk0c0;   // 0xc0
+    uint64_t TextureName_pData;   // 0xc0
     uint64_t unk0c8;   // 0xc8
-    uint64_t unk0d0;   // 0xd0
+    uint64_t pFormEnchanting;   // 0xd0
     uint64_t unk0d8;   // 0xd8
     uint64_t unk0e0;   // 0xe0
-    uint64_t unk0e8;   // 0xe8
+    uint64_t pData;   // 0xe8
     uint64_t unk0f0;   // 0xf0
-    uint64_t unk0f8;   // 0xf8
+    uint64_t pEquipSlot;   // 0xf8
     uint64_t unk100;   // 0x100
     uint64_t unk108;   // 0x108
     uint64_t unk110;   // 0x110
-    uint64_t unk118;   // 0x118
+    uint64_t Icon_TextureName_pData;   // 0x118
     uint64_t unk120;   // 0x120
-    uint64_t unk128;   // 0x128
-    uint64_t unk130;   // 0x130
+    uint64_t pPickupSound;   // 0x128
+    uint64_t pPutdownSound;   // 0x130
     uint64_t unk138;   // 0x138
-    uint64_t unk140;   // 0x140
-    uint64_t unk148;   // 0x148
+    uint64_t pBlockBashImpactDataSet;   // 0x140
+    uint64_t pAltBlockMaterialType;   // 0x148
     uint64_t unk150;   // 0x150
     uint64_t unk158;   // 0x158
-    uint64_t unk160;   // 0x160
+    uint64_t pKeywordsA;   // 0x160
     uint64_t unk168;   // 0x168
     uint64_t unk170;   // 0x170
     uint64_t unk178;   // 0x178
     uint64_t unk180;   // 0x180
     uint64_t unk188;   // 0x188
-    uint64_t unk190;   // 0x190
+    uint64_t pInstanceNamingRules;   // 0x190
     uint64_t unk198;   // 0x198
     uint64_t unk1a0;   // 0x1a0
-    uint64_t unk1a8;   // 0x1a8
-    uint64_t unk1b0;   // 0x1b0
-    uint64_t unk1b8;   // 0x1b8
-    uint64_t unk1c0;   // 0x1c0
-    uint64_t unk1c8;   // 0x1c8
-    uint64_t unk1d0;   // 0x1d0
-    uint64_t unk1d8;   // 0x1d8
-    uint64_t unk1e0;   // 0x1e0
-    uint64_t unk1e8;   // 0x1e8
-    uint64_t unk1f0;   // 0x1f0
-    uint64_t unk1f8;   // 0x1f8
-    uint64_t unk200;   // 0x200
-    uint64_t unk208;   // 0x208
-    uint64_t unk210;   // 0x210
-    uint64_t unk218;   // 0x218
-    uint64_t unk220;   // 0x220
-    uint64_t unk228;   // 0x228
-    uint64_t unk230;   // 0x230
-    uint64_t unk238;   // 0x238
-    uint64_t unk240;   // 0x240
-    uint64_t unk248;   // 0x248
-    uint64_t unk250;   // 0x250
+    uint64_t WeaponData_pAttackSound;   // 0x1a8
+    uint64_t WeaponData_pAttackSound2D;   // 0x1b0
+    uint64_t WeaponData_pAttackLoop;   // 0x1b8
+    uint64_t WeaponData_pAttackFailSound;   // 0x1c0
+    uint64_t WeaponData_pIdleSound;   // 0x1c8
+    uint64_t WeaponData_pEquipSound;   // 0x1d0
+    uint64_t WeaponData_pUnEquipSound;   // 0x1d8
+    uint64_t WeaponData_pFastEquipSound;   // 0x1e0
+    uint64_t WeaponData_pBlockBashData;   // 0x1e8
+    uint64_t WeaponData_pImpactDataSet;   // 0x1f0
+    uint64_t WeaponData_pNPCAddAmmoList;   // 0x1f8
+    uint64_t WeaponData_pAmmo;   // 0x200
+    uint64_t WeaponData_pEquipSlot;   // 0x208
+    uint64_t WeaponData_pEffect;   // 0x210
+    uint64_t WeaponData_pKeywords;   // 0x218
+    uint64_t WeaponData_pAimModel;   // 0x220
+    uint64_t WeaponData_pZoomData;   // 0x228
+    uint64_t WeaponData_pRangedData;   // 0x230
+    uint64_t WeaponData_pEnchantments;   // 0x238
+    uint64_t WeaponData_pMaterialSwapA;   // 0x240
+    uint64_t WeaponData_pDamageTypesA;   // 0x248
+    uint64_t WeaponData_pActorValuesA;   // 0x250
     uint64_t unk258;   // 0x258
     uint64_t unk260;   // 0x260
     uint64_t unk268;   // 0x268
@@ -1570,15 +1570,15 @@ public:
     uint64_t unk2a0;   // 0x2a0
     uint64_t unk2a8;   // 0x2a8
     uint64_t unk2b0;   // 0x2b0
-    uint64_t unk2b8;   // 0x2b8
-    uint64_t unk2c0;   // 0x2c0
+    uint64_t WeaponData_pSkill;   // 0x2b8
+    uint64_t WeaponData_pResistance;   // 0x2c0
     unsigned char unk2c8;   // 0x2c8
     unsigned char unk2c9;   // 0x2c9
     unsigned char unk2ca;   // 0x2ca
     unsigned char unk2cb;   // 0x2cb
     unsigned char unk2cc;   // 0x2cc
     unsigned char unk2cd;   // 0x2cd
-    unsigned char unk2ce;   // 0x2ce
+    unsigned char WeaponData_cAccuracyBonus;   // 0x2ce
     unsigned char cWeaponType;   // 0x2cf
 };
 
@@ -1599,18 +1599,18 @@ class TESRace
 {
 public:
     uint64_t unk000;   // 0x0
-    uint64_t unk008;   // 0x8
+    uint64_t SourceFiles_pArray;   // 0x8
     uint64_t unk010;   // 0x10
     uint64_t unk018;   // 0x18
     uint64_t unk020;   // 0x20
-    uint64_t unk028;   // 0x28
+    uint64_t strFullName_StringData_pData;   // 0x28
     uint64_t unk030;   // 0x30
     uint64_t unk038;   // 0x38
     uint64_t unk040;   // 0x40
     uint64_t unk048;   // 0x48
-    uint64_t unk050;   // 0x50
+    uint64_t pSpellData;   // 0x50
     uint64_t unk058;   // 0x58
-    uint64_t unk060;   // 0x60
+    uint64_t pFormSkin;   // 0x60
     RaceBipedObjects kBipedObjects;   // 0x68
 };
 
@@ -1622,53 +1622,53 @@ public:
     uint64_t unk020;   // 0x20
     uint64_t unk028;   // 0x28
     uint64_t unk030;   // 0x30
-    uint64_t unk038;   // 0x38
+    uint64_t ObjectTemplate_ItemA_pBuffer;   // 0x38
     uint64_t unk040;   // 0x40
     uint64_t unk048;   // 0x48
     uint64_t unk050;   // 0x50
-    uint64_t unk058;   // 0x58
-    uint64_t unk060;   // 0x60
+    uint64_t PreviewTransform_pTransform;   // 0x58
+    uint64_t SoundTagComponent;   // 0x60
     uint64_t unk068;   // 0x68
     uint64_t unk070;   // 0x70
     uint64_t unk078;   // 0x78
     uint64_t unk080;   // 0x80
-    uint64_t unk088;   // 0x88
-    uint64_t unk090;   // 0x90
-    uint64_t unk098;   // 0x98
-    uint64_t unk0a0;   // 0xa0
-    uint64_t unk0a8;   // 0xa8
-    uint64_t unk0b0;   // 0xb0
-    uint64_t unk0b8;   // 0xb8
+    uint64_t pDeathItem;   // 0x88
+    uint64_t pVoiceType;   // 0x90
+    uint64_t pBaseTemplateForm;   // 0x98
+    uint64_t ppTemplateFormA;   // 0xa0
+    uint64_t pLegendChance;   // 0xa8
+    uint64_t pLegendTemplate;   // 0xb0
+    uint64_t FactionsA_pBuffer;   // 0xb8
     uint64_t unk0c0;   // 0xc0
     uint64_t unk0c8;   // 0xc8
     uint64_t unk0d0;   // 0xd0
-    uint64_t unk0d8;   // 0xd8
+    uint64_t pContainerObjectsA;   // 0xd8
     uint64_t unk0e0;   // 0xe0
     uint64_t unk0e8;   // 0xe8
-    uint64_t unk0f0;   // 0xf0
+    uint64_t pSpellData;   // 0xf0
     uint64_t unk0f8;   // 0xf8
     uint64_t unk100;   // 0x100
     uint64_t unk108;   // 0x108
-    uint64_t unk110;   // 0x110
-    uint64_t unk118;   // 0x118
+    uint64_t AIPackList_listPackages_m_item;   // 0x110
+    uint64_t AIPackList_listPackages_m_pkNext;   // 0x118
     uint64_t unk120;   // 0x120
-    uint64_t unk128;   // 0x128
+    uint64_t strFullName_StringData_pData;   // 0x128
     uint64_t unk130;   // 0x130
     uint64_t unk138;   // 0x138
-    uint64_t unk140;   // 0x140
+    uint64_t pData;   // 0x140
     uint64_t unk148;   // 0x148
-    uint64_t unk150;   // 0x150
+    uint64_t pFormSkin;   // 0x150
     uint64_t unk158;   // 0x158
     uint64_t unk160;   // 0x160
-    uint64_t unk168;   // 0x168
+    uint64_t pKeywordsA;   // 0x168
     uint64_t unk170;   // 0x170
     uint64_t unk178;   // 0x178
-    uint64_t unk180;   // 0x180
+    uint64_t spAttackDataMap_m_pObject;   // 0x180
     uint64_t unk188;   // 0x188
-    uint64_t unk190;   // 0x190
+    uint64_t pPerksA;   // 0x190
     uint64_t unk198;   // 0x198
     uint64_t unk1a0;   // 0x1a0
-    uint64_t unk1a8;   // 0x1a8
+    uint64_t pProperties;   // 0x1a8
     uint64_t unk1b0;   // 0x1b0
     TESRace* pFormRace;   // 0x1b8
 };
@@ -1808,26 +1808,26 @@ public:
     uint64_t unk050;   // 0x50
     uint64_t unk058;   // 0x58
     uint64_t unk060;   // 0x60
-    uint64_t unk068;   // 0x68
+    uint64_t pSinksA_pBuffer;   // 0x68
     uint64_t unk070;   // 0x70
     uint64_t unk078;   // 0x78
-    uint64_t unk080;   // 0x80
+    uint64_t pPendingRegistersA_pBuffer;   // 0x80
     uint64_t unk088;   // 0x88
     uint64_t unk090;   // 0x90
-    uint64_t unk098;   // 0x98
+    uint64_t pPendingUnregistersA_pBuffer;   // 0x98
     uint64_t unk0a0;   // 0xa0
     uint64_t unk0a8;   // 0xa8
     uint64_t unk0b0;   // 0xb0
-    uint64_t unk0b8;   // 0xb8
+    uint64_t pParentCell;   // 0xb8
     uint64_t unk0c0;   // 0xc0
     uint64_t unk0c8;   // 0xc8
     uint64_t unk0d0;   // 0xd0
     uint64_t unk0d8;   // 0xd8
     TESNPC* pObjectReference;   // 0xe0
     uint64_t unk0e8;   // 0xe8
-    uint64_t unk0f0;   // 0xf0
-    uint64_t unk0f8;   // 0xf8
-    uint64_t unk100;   // 0x100
+    uint64_t pLoadedData;   // 0xf0
+    uint64_t pInventoryList;   // 0xf8
+    uint64_t spExtraList_pPtr;   // 0x100
     uint64_t unk108;   // 0x108
     uint64_t unk110;   // 0x110
     uint64_t unk118;   // 0x118
@@ -1922,7 +1922,7 @@ public:
     uint64_t unk210;   // 0x210
     uint64_t unk218;   // 0x218
     uint64_t unk220;   // 0x220
-    uint64_t unk228;   // 0x228
+    uint64_t pSinksA_pBuffer;   // 0x228
     uint64_t unk230;   // 0x230
     uint64_t unk238;   // 0x238
     uint64_t unk240;   // 0x240
@@ -1936,10 +1936,10 @@ public:
     uint64_t unk280;   // 0x280
     uint64_t unk288;   // 0x288
     uint64_t unk290;   // 0x290
-    uint64_t unk298;   // 0x298
+    uint64_t pPendingRegistersA_pBuffer;   // 0x298
     uint64_t unk2a0;   // 0x2a0
     uint64_t unk2a8;   // 0x2a8
-    uint64_t unk2b0;   // 0x2b0
+    uint64_t pPendingUnregistersA_pBuffer;   // 0x2b0
     uint64_t unk2b8;   // 0x2b8
     uint64_t unk2c0;   // 0x2c0
     uint64_t unk2c8;   // 0x2c8
@@ -1947,23 +1947,23 @@ public:
     uint64_t unk2d8;   // 0x2d8
     uint64_t unk2e0;   // 0x2e0
     uint64_t unk2e8;   // 0x2e8
-    uint64_t unk2f0;   // 0x2f0
-    uint64_t unk2f8;   // 0x2f8
+    uint64_t pEditorLocForm;   // 0x2f0
+    uint64_t pEditorLocation;   // 0x2f8
     AIProcess* pCurrentProcess;   // 0x300
-    uint64_t unk308;   // 0x308
-    uint64_t unk310;   // 0x310
-    uint64_t unk318;   // 0x318
-    uint64_t unk320;   // 0x320
-    uint64_t unk328;   // 0x328
-    uint64_t unk330;   // 0x330
-    uint64_t unk338;   // 0x338
+    uint64_t pActorMover;   // 0x308
+    uint64_t pSpeakingAnimArchType;   // 0x310
+    uint64_t spMovementController_pPtr;   // 0x318
+    uint64_t pInitialPackage;   // 0x320
+    uint64_t pCombatController;   // 0x328
+    uint64_t pVendorFaction;   // 0x330
+    uint64_t AVStorage_BaseValuesA_pBuffer;   // 0x338
     uint64_t unk340;   // 0x340
     uint64_t unk348;   // 0x348
-    uint64_t unk350;   // 0x350
+    uint64_t AVStorage_ModifiersA_pBuffer;   // 0x350
     uint64_t unk358;   // 0x358
     uint64_t unk360;   // 0x360
     uint64_t unk368;   // 0x368
-    uint64_t unk370;   // 0x370
+    uint64_t pExclusiveBranch;   // 0x370
     uint64_t unk378;   // 0x378
     uint64_t unk380;   // 0x380
     uint64_t unk388;   // 0x388
@@ -1982,11 +1982,11 @@ public:
     uint64_t unk3f0;   // 0x3f0
     uint64_t unk3f8;   // 0x3f8
     uint64_t unk400;   // 0x400
-    uint64_t unk408;   // 0x408
-    uint64_t unk410;   // 0x410
-    uint64_t unk418;   // 0x418
-    uint64_t unk420;   // 0x420
-    uint64_t unk428;   // 0x428
+    uint64_t pCastPowerItems;   // 0x408
+    uint64_t pSelectedPower;   // 0x410
+    uint64_t pRace;   // 0x418
+    uint64_t pPerks;   // 0x420
+    uint64_t spBiped_pPtr;   // 0x428
     uint64_t unk430;   // 0x430
     uint64_t unk438;   // 0x438
     uint64_t unk440;   // 0x440
@@ -2727,7 +2727,7 @@ void BipedAnim::LoadBipedParts()
             else
             {
                 if (bufferedObjects[i].spGraphManager.pPtr)
-                    bufferedObjects[i].spGraphManager.pPtr->unknown0d8(spactorRef->kGraphHolder);
+                    bufferedObjects[i].spGraphManager.pPtr->DetachWeaponManagerImpl(spactorRef->kGraphHolder);
                 BIPOBJECT_Clear(&bufferedObjects[i]);
             }
 
@@ -3310,16 +3310,16 @@ enum BIPED_OBJECT
 
 struct BIPOBJECT
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t Parent_pObject;
+    uint64_t Parent_spInstanceData_pPtr;
+    uint64_t pModExtra;
+    uint64_t pArmorAddon;
+    uint64_t pPart;
+    uint64_t pSkinTexture;
+    uint64_t spPartClone_m_pObject;
+    uint64_t HandleList_pHead;
     void* pAnimGraphHolder;
-    uint64_t unk48;
+    uint64_t spHitEffect_m_pObject;
     uint64_t unk50;
 };
 
@@ -3432,12 +3432,12 @@ public:
     uint64_t unk20;                 // 20
     uint64_t unk28;                 // 28
     uint64_t unk30;                 // 30
-    uint64_t unk38;                 // 38
+    uint64_t ObjectTemplate_ItemA_pBuffer;                 // 38
     uint64_t unk40;                 // 40
     uint64_t unk48;                 // 48
     uint64_t unk50;                 // 50
-    uint64_t unk58;                 // 58
-    uint64_t unk60;                 // 60
+    uint64_t PreviewTransform_pTransform;                 // 58
+    uint64_t SoundTagComponent;                 // 60
 };
 
 // src: PC_PDB_2019 (TESFullName; 0x10 bytes)
@@ -3455,65 +3455,65 @@ class TESObjectWEAP : public TESBoundObject, public TESFullName, public TESModel
 {
 public:
     // src: PC_PDB_2019 (the rest of BGSModelMaterialSwap, the other base sub-objects and the weapon data, 80 to 2c8)
-    uint64_t unk80;                 // 80
-    uint64_t unk88;                 // 88
-    uint64_t unk90;                 // 90
-    uint64_t unk98;                 // 98
+    uint64_t cModel_pData;                 // 80
+    uint64_t pTexturesA;                 // 88
+    uint64_t pMaterialsA;                 // 90
+    uint64_t pAddonsA;                 // 98
     uint64_t unka0;                 // a0
-    uint64_t unka8;                 // a8
+    uint64_t pSwapForm;                 // a8
     uint64_t unkb0;                 // b0
     uint64_t unkb8;                 // b8
-    uint64_t unkc0;                 // c0
+    uint64_t TextureName_pData;                 // c0
     uint64_t unkc8;                 // c8
-    uint64_t unkd0;                 // d0
+    uint64_t pFormEnchanting;                 // d0
     uint64_t unkd8;                 // d8
     uint64_t unke0;                 // e0
-    uint64_t unke8;                 // e8
+    uint64_t pData;                 // e8
     uint64_t unkf0;                 // f0
-    uint64_t unkf8;                 // f8
+    uint64_t pEquipSlot;                 // f8
     uint64_t unk100;                // 100
     uint64_t unk108;                // 108
     uint64_t unk110;                // 110
-    uint64_t unk118;                // 118
+    uint64_t Icon_TextureName_pData;                // 118
     uint64_t unk120;                // 120
-    uint64_t unk128;                // 128
-    uint64_t unk130;                // 130
+    uint64_t pPickupSound;                // 128
+    uint64_t pPutdownSound;                // 130
     uint64_t unk138;                // 138
-    uint64_t unk140;                // 140
-    uint64_t unk148;                // 148
+    uint64_t pBlockBashImpactDataSet;                // 140
+    uint64_t pAltBlockMaterialType;                // 148
     uint64_t unk150;                // 150
     uint64_t unk158;                // 158
-    uint64_t unk160;                // 160
+    uint64_t pKeywordsA;                // 160
     uint64_t unk168;                // 168
     uint64_t unk170;                // 170
     uint64_t unk178;                // 178
     uint64_t unk180;                // 180
     uint64_t unk188;                // 188
-    uint64_t unk190;                // 190
+    uint64_t pInstanceNamingRules;                // 190
     uint64_t unk198;                // 198
     uint64_t unk1a0;                // 1a0
-    uint64_t unk1a8;                // 1a8
-    uint64_t unk1b0;                // 1b0
-    uint64_t unk1b8;                // 1b8
-    uint64_t unk1c0;                // 1c0
-    uint64_t unk1c8;                // 1c8
-    uint64_t unk1d0;                // 1d0
-    uint64_t unk1d8;                // 1d8
-    uint64_t unk1e0;                // 1e0
-    uint64_t unk1e8;                // 1e8
-    uint64_t unk1f0;                // 1f0
-    uint64_t unk1f8;                // 1f8
-    uint64_t unk200;                // 200
-    uint64_t unk208;                // 208
-    uint64_t unk210;                // 210
-    uint64_t unk218;                // 218
-    uint64_t unk220;                // 220
-    uint64_t unk228;                // 228
-    uint64_t unk230;                // 230
-    uint64_t unk238;                // 238
-    uint64_t unk240;                // 240
-    uint64_t unk248;                // 248
-    uint64_t unk250;                // 250
+    uint64_t WeaponData_pAttackSound;                // 1a8
+    uint64_t WeaponData_pAttackSound2D;                // 1b0
+    uint64_t WeaponData_pAttackLoop;                // 1b8
+    uint64_t WeaponData_pAttackFailSound;                // 1c0
+    uint64_t WeaponData_pIdleSound;                // 1c8
+    uint64_t WeaponData_pEquipSound;                // 1d0
+    uint64_t WeaponData_pUnEquipSound;                // 1d8
+    uint64_t WeaponData_pFastEquipSound;                // 1e0
+    uint64_t WeaponData_pBlockBashData;                // 1e8
+    uint64_t WeaponData_pImpactDataSet;                // 1f0
+    uint64_t WeaponData_pNPCAddAmmoList;                // 1f8
+    uint64_t WeaponData_pAmmo;                // 200
+    uint64_t WeaponData_pEquipSlot;                // 208
+    uint64_t WeaponData_pEffect;                // 210
+    uint64_t WeaponData_pKeywords;                // 218
+    uint64_t WeaponData_pAimModel;                // 220
+    uint64_t WeaponData_pZoomData;                // 228
+    uint64_t WeaponData_pRangedData;                // 230
+    uint64_t WeaponData_pEnchantments;                // 238
+    uint64_t WeaponData_pMaterialSwapA;                // 240
+    uint64_t WeaponData_pDamageTypesA;                // 248
+    uint64_t WeaponData_pActorValuesA;                // 250
     uint64_t unk258;                // 258
     uint64_t unk260;                // 260
     uint64_t unk268;                // 268
@@ -3526,11 +3526,11 @@ public:
     uint64_t unk2a0;                // 2a0
     uint64_t unk2a8;                // 2a8
     uint64_t unk2b0;                // 2b0
-    uint64_t unk2b8;                // 2b8
-    uint64_t unk2c0;                // 2c0
+    uint64_t WeaponData_pSkill;                // 2b8
+    uint64_t WeaponData_pResistance;                // 2c0
     uint32_t unk2c8;                        // 2c8
-    uint16_t unk2cc;                        // 2cc
-    uint8_t unk2ce;                         // 2ce
+    uint16_t WeaponData_usRank;                        // 2cc
+    uint8_t WeaponData_cAccuracyBonus;                         // 2ce
     int8_t animationType;                   // 2cf
     TESModel* firstPersonModel;             // 2d0
 };
@@ -3642,9 +3642,9 @@ struct BIPOBJECT
     TESModel* part;                         // 20
     void* skinTexture;                      // 28
     NiAVObject* partClone;                  // 30
-    uint64_t unk38;                         // 38
-    uint64_t unk40;                         // 40
-    uint64_t unk48;                         // 48
+    uint64_t HandleList_pHead;                         // 38
+    uint64_t spObjectGraphManager_pPtr;                         // 40
+    uint64_t spHitEffect_m_pObject;                         // 48
     uint64_t unk50;                         // 50
 };
 
@@ -6073,44 +6073,44 @@ public:
     static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0x10, true); }
     static void operator delete(void* pvMem);
 
-    virtual void unknown010();   // slot 2 (+0x10)
+    virtual void GetRTTI();   // slot 2 (+0x10)
     virtual void unknown018();   // slot 3 (+0x18)
     virtual NiNode* IsNode();   // slot 4 (+0x20)
-    virtual void unknown028();   // slot 5 (+0x28)
-    virtual void unknown030();   // slot 6 (+0x30)
-    virtual void unknown038();   // slot 7 (+0x38)
+    virtual void IsSwitchNode();   // slot 5 (+0x28)
+    virtual void IsFadeNode();   // slot 6 (+0x30)
+    virtual void IsMultiBoundNode();   // slot 7 (+0x38)
     virtual BSGeometry* IsGeometry();   // slot 8 (+0x40)
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
     virtual void unknown140();
     virtual void unknown148();
     virtual void unknown150();
@@ -6201,7 +6201,7 @@ public:
     NiNode(unsigned int uiChildArraySize);
 
     virtual void AttachChild(NiAVObject* apChild, bool abFirstAvail);   // slot 58 (+0x1d0)
-    virtual void unknown1d8();   // slot 59 (+0x1d8)
+    virtual void InsertChildAt();   // slot 59 (+0x1d8)
     virtual void unknown1e0();   // slot 60 (+0x1e0)
     virtual void DetachChild(NiAVObject* apChild);   // slot 61 (+0x1e8)
 
@@ -6239,10 +6239,10 @@ class TESModel
 {
 public:
     virtual ~TESModel();   // slot 0 (+0x0)
-    virtual void unknown008();   // slot 1 (+0x8)
-    virtual void unknown010();   // slot 2 (+0x10)
-    virtual void unknown018();   // slot 3 (+0x18)
-    virtual void unknown020();   // slot 4 (+0x20)
+    virtual void GetFormComponentType();   // slot 1 (+0x8)
+    virtual void InitializeDataComponent();   // slot 2 (+0x10)
+    virtual void ClearDataComponent();   // slot 3 (+0x18)
+    virtual void InitComponent();   // slot 4 (+0x20)
     virtual void unknown028();   // slot 5 (+0x28)
     virtual void unknown030();   // slot 6 (+0x30)
     virtual const char* GetModel() const;   // slot 7 (+0x38)
@@ -6265,8 +6265,8 @@ struct BIPOBJECT
     NiAVObject* pPartClone;   // 0x28
     void* pModExtra;   // 0x30
     void* pHitEffect;   // 0x38
-    uint64_t unk40;   // 0x40
-    uint64_t unk48;   // 0x48
+    uint64_t spObjectGraphManager_pPtr;   // 0x40
+    uint64_t spHitEffect_m_pObject;   // 0x48
     uint64_t unk50;   // 0x50
 };
 
@@ -6444,13 +6444,13 @@ public:
     uint64_t unk050;   // 0x50
     uint64_t unk058;   // 0x58
     uint64_t unk060;   // 0x60
-    uint64_t unk068;   // 0x68
+    uint64_t pSinksA_pBuffer;   // 0x68
     uint64_t unk070;   // 0x70
     uint64_t unk078;   // 0x78
-    uint64_t unk080;   // 0x80
+    uint64_t pPendingRegistersA_pBuffer;   // 0x80
     uint64_t unk088;   // 0x88
     uint64_t unk090;   // 0x90
-    uint64_t unk098;   // 0x98
+    uint64_t pPendingUnregistersA_pBuffer;   // 0x98
     uint64_t unk0a0;   // 0xa0
     uint64_t unk0a8;   // 0xa8
     uint64_t unk0b0;   // 0xb0
@@ -6474,14 +6474,14 @@ public:
     uint64_t unk0c8;   // 0xc8
     uint64_t unk0d0;   // 0xd0
     uint64_t unk0d8;   // 0xd8
-    uint64_t unk0e0;   // 0xe0
+    uint64_t data_pObjectReference;   // 0xe0
     uint64_t unk0e8;   // 0xe8
-    uint64_t unk0f0;   // 0xf0
-    uint64_t unk0f8;   // 0xf8
-    uint64_t unk100;   // 0x100
+    uint64_t pLoadedData;   // 0xf0
+    uint64_t pInventoryList;   // 0xf8
+    uint64_t spExtraList_pPtr;   // 0x100
     uint64_t unk108;   // 0x108
     uint64_t unk110;   // 0x110
-    uint64_t unk118;   // 0x118
+    uint64_t pPostUpdateDispelList;   // 0x118
     uint64_t unk120;   // 0x120
     uint64_t unk128;   // 0x128
     uint64_t unk130;   // 0x130
@@ -6493,7 +6493,7 @@ public:
     uint64_t unk160;   // 0x160
     uint64_t unk168;   // 0x168
     uint64_t unk170;   // 0x170
-    uint64_t unk178;   // 0x178
+    uint64_t pSinksA_pBuffer;   // 0x178
     uint64_t unk180;   // 0x180
     uint64_t unk188;   // 0x188
     uint64_t unk190;   // 0x190
@@ -6510,7 +6510,7 @@ public:
     uint64_t unk1e8;   // 0x1e8
     uint64_t unk1f0;   // 0x1f0
     uint64_t unk1f8;   // 0x1f8
-    uint64_t unk200;   // 0x200
+    uint64_t pPendingUnregistersA_pBuffer;   // 0x200
     uint64_t unk208;   // 0x208
     uint64_t unk210;   // 0x210
     uint64_t unk218;   // 0x218
@@ -6518,7 +6518,7 @@ public:
     uint64_t unk228;   // 0x228
     uint64_t unk230;   // 0x230
     uint64_t unk238;   // 0x238
-    uint64_t unk240;   // 0x240
+    uint64_t pPendingRegistersA_pBuffer;   // 0x240
     uint64_t unk248;   // 0x248
     uint64_t unk250;   // 0x250
     uint64_t unk258;   // 0x258
@@ -6540,8 +6540,8 @@ public:
     uint64_t unk2d8;   // 0x2d8
     uint64_t unk2e0;   // 0x2e0
     uint64_t unk2e8;   // 0x2e8
-    uint64_t unk2f0;   // 0x2f0
-    uint64_t unk2f8;   // 0x2f8
+    uint64_t pEditorLocForm;   // 0x2f0
+    uint64_t pEditorLocation;   // 0x2f8
     AIProcess* pCurrentProcess;   // 0x300
 };
 
@@ -6567,43 +6567,43 @@ class bhkWorld
 public:
     uint64_t unk000;   // 0x0
     uint64_t unk008;   // 0x8
-    uint64_t unk010;   // 0x10
-    uint64_t unk018;   // 0x18
+    uint64_t spTaskQueue_m_pntr;   // 0x10
+    uint64_t StepListenerA_pBuffer;   // 0x18
     uint64_t unk020;   // 0x20
     uint64_t unk028;   // 0x28
-    uint64_t unk030;   // 0x30
+    uint64_t spBehaviorInterface_m_pntr;   // 0x30
     uint64_t unk038;   // 0x38
     uint64_t unk040;   // 0x40
     uint64_t unk048;   // 0x48
     uint64_t unk050;   // 0x50
     uint64_t unk058;   // 0x58
-    uint64_t unk060;   // 0x60
+    uint64_t spWorldNP_m_pntr;   // 0x60
     uint64_t unk068;   // 0x68
-    uint64_t unk070;   // 0x70
-    uint64_t unk078;   // 0x78
+    uint64_t CharProxyManager_pDeferredReleaseColObjs;   // 0x70
+    uint64_t CharProxyManager_ProxyControllersA_pBuffer;   // 0x78
     uint64_t unk080;   // 0x80
     uint64_t unk088;   // 0x88
     uint64_t unk090;   // 0x90
     uint64_t unk098;   // 0x98
     uint64_t unk0a0;   // 0xa0
-    uint64_t unk0a8;   // 0xa8
+    uint64_t CharProxyManager_mProxyControllerIndex_pTerminator;   // 0xa8
     uint64_t unk0b0;   // 0xb0
-    uint64_t unk0b8;   // 0xb8
-    uint64_t unk0c0;   // 0xc0
+    uint64_t CharProxyManager_mProxyControllerIndex_pTable;   // 0xb8
+    uint64_t CharProxyManager_DeferredCommandsA_pBuffer;   // 0xc0
     uint64_t unk0c8;   // 0xc8
     uint64_t unk0d0;   // 0xd0
     uint64_t unk0d8;   // 0xd8
-    uint64_t unk0e0;   // 0xe0
-    uint64_t unk0e8;   // 0xe8
+    uint64_t CharRigidBodyManager_pDeferredReleaseColObjs;   // 0xe0
+    uint64_t CharRigidBodyManager_RigidBodyControllersA_pBuffer;   // 0xe8
     uint64_t unk0f0;   // 0xf0
     uint64_t unk0f8;   // 0xf8
     uint64_t unk100;   // 0x100
     uint64_t unk108;   // 0x108
     uint64_t unk110;   // 0x110
-    uint64_t unk118;   // 0x118
+    uint64_t CharRigidBodyManager_mRigidBodyControllerIndex_pTerminator;   // 0x118
     uint64_t unk120;   // 0x120
-    uint64_t unk128;   // 0x128
-    uint64_t unk130;   // 0x130
+    uint64_t CharRigidBodyManager_mRigidBodyControllerIndex_pTable;   // 0x128
+    uint64_t CharRigidBodyManager_DeferredCommandsA_pBuffer;   // 0x130
     uint64_t unk138;   // 0x138
     uint64_t unk140;   // 0x140
     hclBSWorld* pClothWorld;   // 0x148
@@ -6972,51 +6972,51 @@ struct BSModelDB {
 class TESBoundObject {
 public:
   virtual ~TESBoundObject();
-  virtual void Unk01();
-  virtual void Unk02();
-  virtual void Unk03();
-  virtual void Unk04();
+  virtual void GetFormComponentType();
+  virtual void InitializeDataComponent();
+  virtual void ClearDataComponent();
+  virtual void InitComponent();
   virtual void Unk05();
   virtual void Unk06();
-  virtual void Unk07();
-  virtual void Unk08();
-  virtual void Unk09();
-  virtual void Unk0A();
-  virtual void Unk0B();
-  virtual void Unk0C();
-  virtual void Unk0D();
-  virtual void Unk0E();
-  virtual void Unk0F();
-  virtual void Unk10();
-  virtual void Unk11();
-  virtual void Unk12();
-  virtual void Unk13();
-  virtual void Unk14();
-  virtual void Unk15();
-  virtual void Unk16();
-  virtual void Unk17();
-  virtual void Unk18();
-  virtual void Unk19();
-  virtual void Unk1A();
-  virtual void Unk1B();
-  virtual void Unk1C();
-  virtual void Unk1D();
-  virtual void Unk1E();
-  virtual void Unk1F();
-  virtual void Unk20();
-  virtual void Unk21();
-  virtual void Unk22();
-  virtual void Unk23();
-  virtual void Unk24();
-  virtual void Unk25();
-  virtual void Unk26();
-  virtual void Unk27();
-  virtual void Unk28();
-  virtual void Unk29();
-  virtual void Unk2A();
-  virtual void Unk2B();
-  virtual void Unk2C();
-  virtual void Unk2D();
+  virtual void InitializeData();
+  virtual void ClearData();
+  virtual void Load();
+  virtual void LoadPartial();
+  virtual void LoadEdit();
+  virtual void CreateDuplicateForm();
+  virtual void AddChange();
+  virtual void RemoveChange();
+  virtual void FindInFileFast();
+  virtual void CheckSaveGame();
+  virtual void SaveGame();
+  virtual void LoadGame();
+  virtual void InitLoadGame();
+  virtual void FinishLoadGame();
+  virtual void Revert();
+  virtual void InitItemImpl();
+  virtual void GetRevertFile();
+  virtual void GetDescriptionOwnerFile();
+  virtual void GetSavedFormType();
+  virtual void GetFormDetailedString();
+  virtual void GetKnown();
+  virtual void GetRandomAnim();
+  virtual void GetPlayable();
+  virtual void IsHeadingMarker();
+  virtual void IsHeadtrackMarker();
+  virtual void GetDangerous();
+  virtual void QHasCurrents();
+  virtual void GetObstacle();
+  virtual void QIsLODLandObject();
+  virtual void GetOnLocalMap();
+  virtual void GetMustUpdate();
+  virtual void SetOnLocalMap();
+  virtual void GetIgnoredBySandbox();
+  virtual void SetDelete();
+  virtual void SetAltered();
+  virtual void SaveObjectBound();
+  virtual void LoadObjectBound();
+  virtual void SavePreviewTransform();
+  virtual void LoadPreviewTransform();
   virtual bool IsBoundObject() const;
   bool IsBound() const throw() { return IsBoundObject(); }
 };
@@ -7024,22 +7024,22 @@ public:
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData();
-  virtual void Unk01();
-  virtual void Unk02();
-  virtual void Unk03();
-  virtual void Unk04();
-  virtual void Unk05();
-  virtual void Unk06();
-  virtual void Unk07();
-  virtual void Unk08();
-  virtual void Unk09();
-  virtual void Unk0A();
-  virtual void Unk0B();
-  virtual void Unk0C();
-  virtual void Unk0D();
-  virtual void Unk0E();
-  virtual void Unk0F();
-  virtual void Unk10();
+  virtual void GetKeywordData();
+  virtual void DeleteKeywordData();
+  virtual void CreateKeywordData();
+  virtual void GetBlockBashData();
+  virtual void DeleteBlockBashData();
+  virtual void CreateBlockBashData();
+  virtual void GetEnchantmentArray();
+  virtual void DeleteEnchantmentArray();
+  virtual void CreateEnchantmentArray();
+  virtual void GetMaterialSwapArray();
+  virtual void DeleteMaterialSwapArray();
+  virtual void CreateMaterialSwapArray();
+  virtual void GetWeight();
+  virtual void GetValue();
+  virtual void GetHealth();
+  virtual void GetColorRemappingIndex();
   virtual void PostAttach3D(NiAVObject *apObj3D, TESObjectREFR *apRef) const;
   void PostAttach(NiAVObject *apObj3D, TESObjectREFR *apRef) const throw() { PostAttach3D(apObj3D, apRef); }
   long refCount;
@@ -7164,62 +7164,62 @@ public:
 
 class NiAVObject : public NiObjectNET {
 public:
-    virtual void Unk02();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
-    virtual void Unk2B();
-    virtual void Unk2C();
-    virtual void Unk2D();
-    virtual void Unk2E();
-    virtual void Unk2F();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
     virtual void HandleMissingAttachBone(NiAVObject* apBone, bool abWarn);
 
     void* m_pkParent;
@@ -8224,8 +8224,8 @@ public:
     // src: PC_PDB_2019
     BGSObjectInstance(const BGSObjectInstance& other);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pObject;
+    uint64_t spInstanceData_pPtr;
 };
 
 // src: PC_PDB_2019 0x1401c80e0

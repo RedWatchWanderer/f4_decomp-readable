@@ -497,8 +497,8 @@ public:
     void* sourceFiles;      // 0x08
     uint32_t formFlags;     // 0x10
     uint32_t formID;        // 0x14
-    uint16_t unk18;         // 0x18
-    uint8_t unk1A;          // 0x1A
+    uint16_t sInGameFormFlags;         // 0x18
+    uint8_t cFormType;          // 0x1A
     uint8_t formType;       // 0x1B
 };
 
@@ -514,15 +514,15 @@ public:
     void* unk20;            // 0x20
     void* unk28;            // 0x28
     void* unk30;            // 0x30
-    void* unk38;            // 0x38
+    void* ObjectTemplate_ItemA_pBuffer;            // 0x38
     void* unk40;            // 0x40
     void* unk48;            // 0x48
     void* unk50;            // 0x50
-    void* unk58;            // 0x58
-    void* unk60;            // 0x60
+    void* PreviewTransform_pTransform;            // 0x58
+    void* SoundTagComponent;            // 0x60
     void* unk68;            // 0x68
     void* unk70;            // 0x70
-    void* unk78;            // 0x78
+    void* cMaterialName_pData;            // 0x78
     void* unk80;            // 0x80
     void* unk88;            // 0x88
     void* unk90;            // 0x90
@@ -551,14 +551,14 @@ public:
     void InitItemImpl();
 
     void* unk20;                        // 0x20
-    void* unk28;                        // 0x28
-    void* unk30;                        // 0x30
-    void* unk38;                        // 0x38
-    void* unk40;                        // 0x40
+    void* cModel_pData;                        // 0x28
+    void* pTexturesA;                        // 0x30
+    void* pMaterialsA;                        // 0x38
+    void* pAddonsA;                        // 0x40
     void* unk48;                        // 0x48
     void* unk50;                        // 0x50
     void* unk58;                        // 0x58
-    uint32_t unk60;                     // 0x60
+    uint32_t Data_eSoundLevel;                     // 0x60
     uint8_t flags;                      // 0x64
     BGSTextureSet* textureSet;          // 0x68
     BGSTextureSet* secondaryTextureSet; // 0x70
@@ -1032,7 +1032,7 @@ void DecalData_dtor(void* member);
 class TESForm {
 public:
     virtual void Unk00();
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
 };

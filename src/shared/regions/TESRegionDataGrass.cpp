@@ -127,13 +127,13 @@ extern "C" void TESRegionData_dtor(void* self);
 struct TESRegionDataGrass {
     void* vtable;
     uint64_t unk08;
-    void* unk10;
+    void* pObjects;
 };
 
 extern "C" void TESRegionDataGrass_dtor(TESRegionDataGrass* self)
 {
     self->vtable = &TESRegionDataGrass_vftable;
-    void* p = self->unk10;
+    void* p = self->pObjects;
     if (p != nullptr) {
         void** vt = *reinterpret_cast<void***>(p);
         reinterpret_cast<void (*)(void*, int)>(vt[0])(p, 1);
@@ -226,13 +226,13 @@ struct TESRegionDataGrass {
     void* vtable;
     uint32_t unk08;
     uint32_t unk0c;
-    void* unk10;
+    void* pObjects;
 };
 
 extern "C" void* TESRegionDataGrass_scalar_deleting_dtor(TESRegionDataGrass* self, uint32_t flags)
 {
     self->vtable = &TESRegionDataGrass_vftable;
-    void* p = self->unk10;
+    void* p = self->pObjects;
     if (p != nullptr) {
         void** vt = *reinterpret_cast<void***>(p);
         reinterpret_cast<void(*)(void*, int)>(vt[0])(p, 1);

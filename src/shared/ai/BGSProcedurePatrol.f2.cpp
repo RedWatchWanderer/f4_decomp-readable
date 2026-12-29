@@ -364,6 +364,8 @@ void BGSProcedurePatrol::StartTravelToRef(BGSProcessContext &arContext,
 
 // @f4 0x1406ef2c0
 namespace ns_BGSProcedurePatrol_StartTravelToRefLow {
+class TESObjectCELL;
+class TESWorldSpace;
 class Actor;
 
 class TESObjectREFR;

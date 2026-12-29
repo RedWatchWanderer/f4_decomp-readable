@@ -15,13 +15,13 @@ namespace ns_BGSDebris_TestHavokLayer {
 // One record in the debris form's data list.
 struct BGSDebrisData
 {
-    uint64_t unk00;        // 0x00
+    uint64_t TextureIDA_pBuffer;        // 0x00
     uint64_t unk08;        // 0x08
     uint64_t unk10;        // 0x10
-    uint64_t unk18;        // 0x18
+    uint64_t MaterialIDA_pBuffer;        // 0x18
     uint64_t unk20;        // 0x20
     uint64_t unk28;        // 0x28
-    uint64_t unk30;        // 0x30
+    uint64_t AddOnsA_pBuffer;        // 0x30
     uint64_t unk38;        // 0x38
     uint64_t unk40;        // 0x40
     const char* pszModelPath; // 0x48
@@ -89,7 +89,7 @@ namespace DBTraits
 {
 struct ArgsType
 {
-    uint64_t unk00;      // 0x00
+    uint64_t TextureIDA_pBuffer;      // 0x00
     uint8_t unk08_0 : 1; // 0x08
     uint8_t unk08_1 : 1;
     uint8_t unk08_2 : 1;
@@ -127,7 +127,7 @@ void BGSDebris::TestHavokLayer()
 
         NiPointer<NiNode> spModel;
         BSModelDB::DBTraits::ArgsType kArgs;
-        kArgs.unk00 = 0;
+        kArgs.TextureIDA_pBuffer = 0;
         kArgs.unk08_0 = 1;
         kArgs.unk08_1 = 0;
         kArgs.unk08_2 = 1;
@@ -241,7 +241,7 @@ public:
     static void* operator new(size_t size) { return GetMemoryManager()->Allocate(size, 0, false); }
     static void operator delete(void* memory);
 
-    uint8_t unk08[0x12];
+    uint8_t SourceFiles_pArray[0x12];
     uint8_t formType;
     uint8_t unk1b[5];
 };
@@ -255,10 +255,10 @@ public:
     virtual ~BGSDebris();
 
     struct Data {
-        __forceinline Data() : data(0), unk08(0) {}
+        __forceinline Data() : data(0), SourceFiles_pArray(0) {}
 
         void* data;
-        uint64_t unk08;
+        uint64_t SourceFiles_pArray;
     } debris;
 };
 

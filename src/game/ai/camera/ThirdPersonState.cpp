@@ -207,15 +207,15 @@ public:
     void* boneNode;
     void* targetNode;
     float savedZoom;
-    float f104;
-    float f108;
-    float f10C;
-    float f110;
-    float f114;
-    float f118;
-    float f11C;
-    float f120;
-    float f124;
+    float fZoomChange;
+    float _StartTogglePOVFreeRot_x;
+    float _StartTogglePOVFreeRot_y;
+    float fCollisionRecoveryFactor;
+    float fSavedCollisionPercent;
+    float fAnimationBlend;
+    float fAnimationBlendDirection;
+    float fSearchDistanceBlend;
+    float fSearchLastCameraYaw;
     bool b128;
     bool b129;
     bool b12A;
@@ -249,15 +249,15 @@ ThirdPersonState::ThirdPersonState(TESCamera* cameraPtr, uint32_t stateId)
       boneNode(nullptr),
       targetNode(nullptr),
       savedZoom(0.0f),
-      f104(FLT_MAX),
-      f108(FLT_MAX),
-      f10C(FLT_MAX),
-      f110(FLT_MAX),
-      f114(0.0f),
-      f118(0.0f),
-      f11C(1.0f),
-      f120(0.0f),
-      f124(0.0f),
+      fZoomChange(FLT_MAX),
+      _StartTogglePOVFreeRot_x(FLT_MAX),
+      _StartTogglePOVFreeRot_y(FLT_MAX),
+      fCollisionRecoveryFactor(FLT_MAX),
+      fSavedCollisionPercent(0.0f),
+      fAnimationBlend(0.0f),
+      fAnimationBlendDirection(1.0f),
+      fSearchDistanceBlend(0.0f),
+      fSearchLastCameraYaw(0.0f),
       b128(true),
       b129(false),
       b12A(false),
@@ -505,7 +505,7 @@ class TESCameraState
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void ShouldHandleEvent();
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();
@@ -513,9 +513,9 @@ public:
     virtual void Unk06();
     virtual void Unk07();
     virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
+    virtual void Begin();
+    virtual void End();
+    virtual void Update();
     virtual void GetRotation(NiQuaternion& arRotation);
 
     char stateData[0x20];   // 08
@@ -1202,7 +1202,7 @@ class TESCameraState
 {
 public:
     virtual ~TESCameraState();
-    virtual void vf01();
+    virtual void ShouldHandleEvent();
     virtual void vf02();
     virtual void vf03();
     virtual void vf04();

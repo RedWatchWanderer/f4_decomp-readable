@@ -117,12 +117,12 @@ struct MovementPlannerAgentNavmeshBounds
     void* m18; // +0x18
     void* m20; // +0x20
     uint8_t pad28[0x8];
-    void* m30; // +0x30
+    void* pRegisterInterface; // +0x30
     uint8_t pad38[0x18];
-    Object3* m50; // +0x50
+    Object3* spPendingObstacles_pPtr; // +0x50
     unsigned char m58; // +0x58
     uint8_t pad59[0x2af];
-    Object2* m308; // +0x308
+    Object2* spPath_pPtr; // +0x308
 };
 
 struct Object2
@@ -159,15 +159,15 @@ MovementPlannerAgentNavmeshBounds::~MovementPlannerAgentNavmeshBounds()
     this->m0 = MovementPlannerAgentNavmeshBounds_vftable_MovementAgent;
     this->m18 = MovementPlannerAgentNavmeshBounds_vftable_IMovementPlannerAgent;
     this->m20 = MovementPlannerAgentNavmeshBounds_vftable_IMovementPathManagerAgent;
-    if (this->m30 != 0)
+    if (this->pRegisterInterface != 0)
     {
-        this->m30 = 0;
+        this->pRegisterInterface = 0;
     }
-    void* value5 = this->m308;
-    if (this->m308 != 0)
+    void* value5 = this->spPath_pPtr;
+    if (this->spPath_pPtr != 0)
     {
-        void* value = this->m308;
-        if (_InterlockedDecrement((long*)&this->m308->m0) == 0)
+        void* value = this->spPath_pPtr;
+        if (_InterlockedDecrement((long*)&this->spPath_pPtr->m0) == 0)
         {
             BSPathingSolution_dtor(value);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -179,11 +179,11 @@ MovementPlannerAgentNavmeshBounds::~MovementPlannerAgentNavmeshBounds()
         value5 = value;
     }
     BSTArray_dtor_VelocityObstacle(&this->m58);
-    void* value12 = this->m50;
-    if (this->m50 != 0)
+    void* value12 = this->spPendingObstacles_pPtr;
+    if (this->spPendingObstacles_pPtr != 0)
     {
-        Object3* value7 = this->m50;
-        if (_InterlockedDecrement((long*)&this->m50->m0) == 0)
+        Object3* value7 = this->spPendingObstacles_pPtr;
+        if (_InterlockedDecrement((long*)&this->spPendingObstacles_pPtr->m0) == 0)
         {
             BSPathingLocation_dtor(&value7->m2c0);
             BSTArray_dtor_VelocityObstacle(&value7->m8);

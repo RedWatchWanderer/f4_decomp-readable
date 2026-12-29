@@ -288,9 +288,9 @@ class hkbContext;
 // One expression of an evaluate-expression modifier.
 struct hkbExpressionData
 {
-    uint64_t unk00;                  // 0x00
+    uint64_t m_expression_m_stringAndFlag;                  // 0x00
     uint64_t unk08;                  // 0x08
-    uint8_t unk10;                   // 0x10
+    uint8_t m_eventMode_m_storage;                   // 0x10
     uint8_t m_assignmentType;        // 0x11
     uint8_t m_falloffType;           // 0x12
     uint8_t unk13;                   // 0x13
@@ -314,14 +314,14 @@ public:
     virtual void activate(hkbContext const& context);
 
     uint64_t unk08;                  // 0x08
-    uint64_t unk10;                  // 0x10
-    uint64_t unk18;                  // 0x18
+    uint64_t m_variableBindingSet_m_pntr;                  // 0x10
+    uint64_t m_cachedBindables_m_data;                  // 0x18
     uint64_t unk20;                  // 0x20
     uint64_t unk28;                  // 0x28
-    uint64_t unk30;                  // 0x30
-    uint64_t unk38;                  // 0x38
+    uint64_t m_userData;                  // 0x30
+    uint64_t m_name_m_stringAndFlag;                  // 0x38
     uint64_t unk40;                  // 0x40
-    uint64_t unk48;                  // 0x48
+    uint64_t m_nodeInfo;                  // 0x48
     uint64_t unk50;                  // 0x50
     hkbExpressionDataArray* m_pExpressions;   // 0x58
 };
@@ -512,10 +512,10 @@ struct hkbExpressionDataArray { char pad[0x10]; hkbExpressionData* m_data; int m
 class hkbEvaluateExpressionModifier
 {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
-    virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
+    virtual void v0(); virtual void v1(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void collectBindables(); virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable(); virtual void activate(); virtual void update(); virtual void handleEvent(); virtual void deactivate(); virtual void getMaxNumChildren();
+    virtual void getChildren(); virtual void isValid(); virtual void precompute(); virtual void cloneNode(); virtual void createInternalState(); virtual void getInternalState();
+    virtual void getInternalStateUser(); virtual void setInternalState(); virtual void setInternalStateUser(); virtual void getActiveEvents();
     char pad[0x50];
     hkbExpressionDataArray* m_expressions;
     hkbCompiledExpressionSet* m_compiledExpressionSet;

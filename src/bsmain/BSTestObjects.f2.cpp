@@ -40,46 +40,46 @@ class BSTriShape;
 
 class NiProperty : public NiRefObject {
 public:
-    virtual void VFunc02() {}
+    virtual void GetRTTI() {}
     virtual void VFunc03() {}
     virtual void VFunc04() {}
-    virtual void VFunc05() {}
-    virtual void VFunc06() {}
-    virtual void VFunc07() {}
-    virtual void VFunc08() {}
-    virtual void VFunc09() {}
-    virtual void VFunc10() {}
-    virtual void VFunc11() {}
-    virtual void VFunc12() {}
-    virtual void VFunc13() {}
-    virtual void VFunc14() {}
-    virtual void VFunc15() {}
-    virtual void VFunc16() {}
-    virtual void VFunc17() {}
-    virtual void VFunc18() {}
-    virtual void VFunc19() {}
-    virtual void VFunc20() {}
-    virtual void VFunc21() {}
-    virtual void VFunc22() {}
-    virtual void VFunc23() {}
-    virtual void VFunc24() {}
-    virtual void VFunc25() {}
-    virtual void VFunc26() {}
-    virtual void VFunc27() {}
-    virtual void VFunc28() {}
-    virtual void VFunc29() {}
-    virtual void VFunc30() {}
-    virtual void VFunc31() {}
-    virtual void VFunc32() {}
-    virtual void VFunc33() {}
-    virtual void VFunc34() {}
-    virtual void VFunc35() {}
-    virtual void VFunc36() {}
-    virtual void VFunc37() {}
-    virtual void VFunc38() {}
-    virtual void VFunc39() {}
-    virtual void VFunc40() {}
-    virtual void VFunc41() {}
+    virtual void IsSwitchNode() {}
+    virtual void IsFadeNode() {}
+    virtual void IsMultiBoundNode() {}
+    virtual void IsGeometry() {}
+    virtual void IsTriStrips() {}
+    virtual void IsTriShape() {}
+    virtual void IsDynamicTriShape() {}
+    virtual void IsSegmentedTriShape() {}
+    virtual void IsSubIndexTriShape() {}
+    virtual void IsNiGeometry() {}
+    virtual void IsNiTriBasedGeom() {}
+    virtual void IsNiTriShape() {}
+    virtual void IsParticlesGeom() {}
+    virtual void IsParticleSystem() {}
+    virtual void IsLinesGeom() {}
+    virtual void IsLight() {}
+    virtual void IsBhkNiCollisionObject() {}
+    virtual void IsBhkBlendCollisionObject() {}
+    virtual void IsBhkRigidBody() {}
+    virtual void IsBhkLimitedHingeConstraint() {}
+    virtual void IsbhkNPCollisionObject() {}
+    virtual void CreateClone() {}
+    virtual void LoadBinary() {}
+    virtual void LinkObject() {}
+    virtual void RegisterStreamables() {}
+    virtual void SaveBinary() {}
+    virtual void IsEqual() {}
+    virtual void ProcessClone() {}
+    virtual void PostLinkObject() {}
+    virtual void StreamCanSkip() {}
+    virtual void GetStreamableRTTI() {}
+    virtual void GetBlockAllocationSize() {}
+    virtual void GetGroup() {}
+    virtual void SetGroup() {}
+    virtual void IsNiControllerManager() {}
+    virtual void Type() {}
+    virtual void Update() {}
     virtual void SetupGeometry(BSTriShape* apGeometry);
 };
 
@@ -101,44 +101,44 @@ public:
                                        const NiPoint3* apVertices, const NiPoint2* apUVs,
                                        const NiColorA* apColors, uint16_t* apIndices);
     virtual void VFunc03() {}
-    virtual void VFunc04() {}
-    virtual void VFunc05() {}
-    virtual void VFunc06() {}
-    virtual void VFunc07() {}
+    virtual void CreateTriShapeRendererData() {}
+    virtual void CreateSubIndexTriShape() {}
+    virtual void IncRefTriShape() {}
+    virtual void DecRefTriShape() {}
     virtual void VFunc08() {}
     virtual void VFunc09() {}
-    virtual void VFunc10() {}
-    virtual void VFunc11() {}
-    virtual void VFunc12() {}
-    virtual void VFunc13() {}
-    virtual void VFunc14() {}
-    virtual void VFunc15() {}
-    virtual void VFunc16() {}
-    virtual void VFunc17() {}
-    virtual void VFunc18() {}
+    virtual void IncRefDynamicTriShape() {}
+    virtual void DecRefDynamicTriShape() {}
+    virtual void ConvertBSTriShapeToBSDynamicTriShape() {}
+    virtual void ApplyMaterials() {}
+    virtual void SetTriShapeStreamDynamicFlags() {}
+    virtual void CreateParticleShape() {}
+    virtual void IncRefParticleShape() {}
+    virtual void DecRefParticleShape() {}
+    virtual void CreateLineShape() {}
     virtual void VFunc19() {}
     virtual void VFunc20() {}
     virtual void VFunc21() {}
-    virtual void VFunc22() {}
-    virtual void VFunc23() {}
-    virtual void VFunc24() {}
-    virtual void VFunc25() {}
-    virtual void VFunc26() {}
-    virtual void VFunc27() {}
-    virtual void VFunc28() {}
-    virtual void VFunc29() {}
-    virtual void VFunc30() {}
-    virtual void VFunc31() {}
-    virtual void VFunc32() {}
-    virtual void VFunc33() {}
-    virtual void VFunc34() {}
-    virtual void VFunc35() {}
-    virtual void VFunc36() {}
-    virtual void VFunc37() {}
-    virtual void VFunc38() {}
-    virtual void VFunc39() {}
-    virtual void VFunc40() {}
-    virtual void VFunc41() {}
+    virtual void IncRefLines() {}
+    virtual void DecRefLines() {}
+    virtual void IncRefDynamicLines() {}
+    virtual void DecRefDynamicLines() {}
+    virtual void LoadTexture() {}
+    virtual void CreateStreamingTexture() {}
+    virtual void ReadStreamingTextureData() {}
+    virtual void CreateStreamingTextureArraySlice() {}
+    virtual void ReadStreamingTextureDataToArraySlice() {}
+    virtual void FinishStreamingTexture() {}
+    virtual void IncRefTexture() {}
+    virtual void DecRefTexture() {}
+    virtual void GetTextureWidthHeight() {}
+    virtual void GetTextureFormat() {}
+    virtual void UpdateTextureToDesiredMipLevel() {}
+    virtual void LoadUpgradeTextureData() {}
+    virtual void UpdateStreamingTextureToDesiredMipLevel() {}
+    virtual void FinishStreamingTextureUpgade() {}
+    virtual void CreateVertexBuffer() {}
+    virtual void DecRefVertexBuffer() {}
     virtual NiProperty* CreateEffectShaderProperty(bool abFlag1, bool abFlag2);
 };
 

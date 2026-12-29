@@ -380,13 +380,13 @@ public:
     uint32_t f08, f0c, f10, f14, f18, f1c, f20;
     LocalPt a;
     LocalPt b;
-    uint32_t f3c;
+    uint32_t m_kCapsule_m_fRadius;
 };
 
 
 NiCapsuleBV::NiCapsuleBV(const NiCapsuleBV& other)
 {
-    f3c = 0;
+    m_kCapsule_m_fRadius = 0;
     f08 = other.f08;
     f0c = other.f0c;
     f10 = other.f10;
@@ -394,7 +394,7 @@ NiCapsuleBV::NiCapsuleBV(const NiCapsuleBV& other)
     f18 = other.f18;
     f1c = other.f1c;
     f20 = other.f20;
-    f3c = other.f3c;
+    m_kCapsule_m_fRadius = other.m_kCapsule_m_fRadius;
     this->CalculateCapsule();
 }
 }   // namespace ns_NiCapsuleBV_ctor

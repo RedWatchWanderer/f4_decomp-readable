@@ -199,73 +199,73 @@ class TESForm
 {
 public:
     virtual ~TESForm();
-    virtual void vf001();
-    virtual void vf002();
-    virtual void vf003();
-    virtual void vf004();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf005();
     virtual void vf006();
-    virtual void vf007();
+    virtual void InitializeData();
     virtual void ClearData();                                     // slot 8
     virtual bool Load(TESFile* file);                             // slot 9
-    virtual void vf00a();
-    virtual void vf00b();
-    virtual void vf00c();
-    virtual void vf00d();
-    virtual void vf00e();
-    virtual void vf00f();
-    virtual void vf010();
-    virtual void vf011();
-    virtual void vf012();
-    virtual void vf013();
-    virtual void vf014();
-    virtual void vf015();
-    virtual void vf016();
-    virtual void vf017();
-    virtual void vf018();
-    virtual void vf019();
-    virtual void vf01a();
-    virtual void vf01b();
-    virtual void vf01c();
-    virtual void vf01d();
-    virtual void vf01e();
-    virtual void vf01f();
-    virtual void vf020();
-    virtual void vf021();
-    virtual void vf022();
-    virtual void vf023();
-    virtual void vf024();
-    virtual void vf025();
-    virtual void vf026();
-    virtual void vf027();
-    virtual void vf028();
-    virtual void vf029();
-    virtual void vf02a();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
     virtual void LoadBoundData(TESFile* file);
-    virtual void vf02c();
+    virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform(TESFile* file);
-    virtual void vf02e();
-    virtual void vf02f();
-    virtual void vf030();
-    virtual void vf031();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void vf032();
     virtual void vf033();
-    virtual void vf034();
-    virtual void vf035();
-    virtual void vf036();
-    virtual void vf037();
-    virtual void vf038();
-    virtual void vf039();
-    virtual void vf03a();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
     virtual bool SetFormEditorID(const char* editorID);
-    virtual void vf03c();
-    virtual void vf03d();
-    virtual void vf03e();
-    virtual void vf03f();
-    virtual void vf040();
-    virtual void vf041();
-    virtual void vf042();
-    virtual void vf043();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
     virtual BGSObjectTemplate* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
@@ -709,19 +709,19 @@ protected:
     BSParticleShaderEmitter(EMITTER_TYPE eType);
 
 public:
-    void* unk10;
+    void* pProperty;
     uint16_t usType;
-    uint16_t unk1a;
-    float unk1c;
-    float unk20;
-    float unk24;
-    void* unk28;
+    uint16_t uiParticleCount;
+    float fAlpha;
+    float fGenerateRemainder;
+    float fMaxParticleRatio;
+    void* pTextureAnims;
     BSParticleShaderEmitterSlot slots[78];
 };
 
 // src: PC_PDB_2019 0x14038fee0
 BSParticleShaderEmitter::BSParticleShaderEmitter(EMITTER_TYPE eType)
-    : unk10(0), usType(static_cast<uint16_t>(eType)), unk1a(0), unk1c(1.0f), unk20(0.5f), unk24(1.0f), unk28(0) {}
+    : pProperty(0), usType(static_cast<uint16_t>(eType)), uiParticleCount(0), fAlpha(1.0f), fGenerateRemainder(0.5f), fMaxParticleRatio(1.0f), pTextureAnims(0) {}
 }   // namespace ns_BSParticleShaderEmitter_ctor
 
 // @f4 0x14038ff60
@@ -952,27 +952,27 @@ struct BSShaderData
     uint8_t pad59[0x17];
     unsigned char m70; // +0x70
     uint8_t pad71[0x57];
-    void* mc8; // +0xc8
+    void* pLightingFloatControllerA_pBuffer; // +0xc8
     uint8_t padd0[0x8];
-    int md8; // +0xd8
+    int pLightingFloatControllerA_iSize; // +0xd8
     uint8_t paddc[0x4];
-    void* me0; // +0xe0
+    void* pLightingUShortControllerA_pBuffer; // +0xe0
     uint8_t pade8[0x8];
-    int mf0; // +0xf0
+    int pLightingUShortControllerA_iSize; // +0xf0
     uint8_t padf4[0x4];
-    void* mf8; // +0xf8
+    void* pLightingColorControllerA_pBuffer; // +0xf8
     uint8_t pad100[0x8];
-    int m108; // +0x108
+    int pLightingColorControllerA_iSize; // +0x108
     uint8_t pad10c[0x4];
-    void* m110; // +0x110
+    void* pEffectFloatControllerA_pBuffer; // +0x110
     uint8_t pad118[0x8];
-    int m120; // +0x120
+    int pEffectFloatControllerA_iSize; // +0x120
     uint8_t pad124[0x4];
-    void* m128; // +0x128
+    void* pEffectColorControllerA_pBuffer; // +0x128
     uint8_t pad130[0x8];
-    int m138; // +0x138
+    int pEffectColorControllerA_iSize; // +0x138
     uint8_t pad13c[0x94];
-    Object2* m1d0; // +0x1d0
+    Object2* spTextureSet_m_pObject; // +0x1d0
 };
 
 struct Object2
@@ -990,50 +990,50 @@ void* BSFixedString_dtor(void*);
 
 void BSShaderData_dtor(BSShaderData* apThis)
 {
-    if (apThis->m1d0 != 0)
+    if (apThis->spTextureSet_m_pObject != 0)
     {
-        Object2* value = apThis->m1d0;
-        long count0 = _InterlockedDecrement((long*)&apThis->m1d0->m8);
+        Object2* value = apThis->spTextureSet_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apThis->spTextureSet_m_pObject->m8);
         if (count0 == 0)
         {
             value->vf1();
         }
     }
-    if (apThis->m128 != 0)
+    if (apThis->pEffectColorControllerA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apThis->m128);
-        apThis->m138 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apThis->pEffectColorControllerA_pBuffer);
+        apThis->pEffectColorControllerA_iSize = 0;
     }
-    BSTArrayBase_dtor(&apThis->m138);
-    BSTArrayHeapAllocator_dtor(&apThis->m128);
-    if (apThis->m110 != 0)
+    BSTArrayBase_dtor(&apThis->pEffectColorControllerA_iSize);
+    BSTArrayHeapAllocator_dtor(&apThis->pEffectColorControllerA_pBuffer);
+    if (apThis->pEffectFloatControllerA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apThis->m110);
-        apThis->m120 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apThis->pEffectFloatControllerA_pBuffer);
+        apThis->pEffectFloatControllerA_iSize = 0;
     }
-    BSTArrayBase_dtor(&apThis->m120);
-    BSTArrayHeapAllocator_dtor(&apThis->m110);
-    if (apThis->mf8 != 0)
+    BSTArrayBase_dtor(&apThis->pEffectFloatControllerA_iSize);
+    BSTArrayHeapAllocator_dtor(&apThis->pEffectFloatControllerA_pBuffer);
+    if (apThis->pLightingColorControllerA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apThis->mf8);
-        apThis->m108 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apThis->pLightingColorControllerA_pBuffer);
+        apThis->pLightingColorControllerA_iSize = 0;
     }
-    BSTArrayBase_dtor(&apThis->m108);
-    BSTArrayHeapAllocator_dtor(&apThis->mf8);
-    if (apThis->me0 != 0)
+    BSTArrayBase_dtor(&apThis->pLightingColorControllerA_iSize);
+    BSTArrayHeapAllocator_dtor(&apThis->pLightingColorControllerA_pBuffer);
+    if (apThis->pLightingUShortControllerA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apThis->me0);
-        apThis->mf0 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apThis->pLightingUShortControllerA_pBuffer);
+        apThis->pLightingUShortControllerA_iSize = 0;
     }
-    BSTArrayBase_dtor(&apThis->mf0);
-    BSTArrayHeapAllocator_dtor(&apThis->me0);
-    if (apThis->mc8 != 0)
+    BSTArrayBase_dtor(&apThis->pLightingUShortControllerA_iSize);
+    BSTArrayHeapAllocator_dtor(&apThis->pLightingUShortControllerA_pBuffer);
+    if (apThis->pLightingFloatControllerA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apThis->mc8);
-        apThis->md8 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apThis->pLightingFloatControllerA_pBuffer);
+        apThis->pLightingFloatControllerA_iSize = 0;
     }
-    BSTArrayBase_dtor(&apThis->md8);
-    BSTArrayHeapAllocator_dtor(&apThis->mc8);
+    BSTArrayBase_dtor(&apThis->pLightingFloatControllerA_iSize);
+    BSTArrayHeapAllocator_dtor(&apThis->pLightingFloatControllerA_pBuffer);
     BSFixedString_dtor(&apThis->m70);
     BSFixedString_dtor(&apThis->m58);
 }

@@ -30,7 +30,7 @@ class NiFloatInterpolator : public NiKeyBasedInterpolator
 public:
     void CopyMembers(NiFloatInterpolator*, NiCloningProcess&);
 
-    uint32_t unknown018;
+    uint32_t m_fFloatValue;
     uint8_t unknown01c[0x4];
     NiPointer<NiFloatData> m_spFloatData;
     uint32_t m_uiLastIdx;
@@ -46,7 +46,7 @@ void NiFloatInterpolator::CopyMembers(NiFloatInterpolator* dest, NiCloningProces
 {
     // 0x141c2c970 is NiKeyBasedInterpolator::CopyMembers (PDB 1.10.155); the shared map names this address NiKeyBasedInterpolator::LinkObject
     NiKeyBasedInterpolator::NiKeyBasedInterpolator_CopyMembers(dest, cloning);
-    dest->unknown018 = this->unknown018;
+    dest->m_fFloatValue = this->m_fFloatValue;
     dest->m_spFloatData = this->m_spFloatData;
     dest->m_uiLastIdx = this->m_uiLastIdx;
 }

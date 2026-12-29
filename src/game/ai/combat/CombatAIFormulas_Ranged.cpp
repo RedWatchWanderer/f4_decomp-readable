@@ -137,12 +137,12 @@ public:
 class IMovementState {
 public:
   virtual void Unk00();
-  virtual void Unk01();
-  virtual void Unk02();
-  virtual void Unk03();
-  virtual void Unk04();
-  virtual void Unk05();
-  virtual void Unk06();
+  virtual void DoGetNumericID();
+  virtual void DoGetPathingLocation();
+  virtual void DoGetLocation();
+  virtual void DoGetEulerAngles();
+  virtual void DoGetMovementSpeed();
+  virtual void DoGetAnimationSpeed();
   virtual float GetCurrentSpeed() const;
 };
 
@@ -301,12 +301,12 @@ public:
 class IMovementState {
 public:
   virtual void Unk00();
-  virtual void Unk01();
-  virtual void Unk02();
-  virtual void Unk03();
-  virtual void Unk04();
-  virtual void Unk05();
-  virtual void Unk06();
+  virtual void DoGetNumericID();
+  virtual void DoGetPathingLocation();
+  virtual void DoGetLocation();
+  virtual void DoGetEulerAngles();
+  virtual void DoGetMovementSpeed();
+  virtual void DoGetAnimationSpeed();
   virtual float GetCurrentSpeed() const;
 };
 

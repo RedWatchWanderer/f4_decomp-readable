@@ -2596,14 +2596,14 @@ extern "C" int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BS
 struct MovementPathManagerArbiter {
     void* field0;
     void* field8;
-    void* field10;
+    void* pMovementState;
 
     int TrackAgent(void* path, float radius, void* agent, void* request);
 };
 
 int MovementPathManagerArbiter::TrackAgent(void* path, float radius, void* agent, void* request) {
     AgentContext context;
-    context.node = &this->field10;
+    context.node = &this->pMovementState;
     context.agent = agent;
     return AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch(this, path, radius, context, request);
 }

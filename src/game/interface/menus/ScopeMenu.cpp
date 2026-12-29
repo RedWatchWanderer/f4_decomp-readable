@@ -482,8 +482,8 @@ struct Object7;
 struct ScopeMenu
 {
     uint8_t pad0[0xf0];
-    Object6* mf0;
-    unsigned char mf8;
+    Object6* spImageSpaceMod_m_pObject;
+    unsigned char bWasIn3rdPerson;
 };
 
 struct Object2
@@ -560,7 +560,7 @@ void ScopeMenu_OnEnteringFade(ScopeMenu* apThis)
     void* result6;
     void* result7;
     result = IMenu_SetMenuCanBeVisible(apThis, true);
-    if (0 != apThis->mf8)
+    if (0 != apThis->bWasIn3rdPerson)
     {
         result2 = PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
     }
@@ -581,20 +581,20 @@ void ScopeMenu_OnEnteringFade(ScopeMenu* apThis)
     }
     value6 = (Object4*)value5;
 L_82:
-    if ((apThis->mf0 == 0 && value6 != 0) && value6->m38 != 0)
+    if ((apThis->spImageSpaceMod_m_pObject == 0 && value6 != 0) && value6->m38 != 0)
     {
         result5 = ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(value6->m38);
         result6 = ImageSpaceModifierInstanceForm_Trigger(value6->m38, real_3f800000, 0);
-        if ((void*)apThis->mf0 != result6)
+        if ((void*)apThis->spImageSpaceMod_m_pObject != result6)
         {
-            value10 = apThis->mf0;
+            value10 = apThis->spImageSpaceMod_m_pObject;
             if (result6 != 0)
             {
-                void* value9 = apThis->mf0;
+                void* value9 = apThis->spImageSpaceMod_m_pObject;
                 _InterlockedIncrement((long*)((uint8_t*)result6 + 8));
                 value10 = (Object6*)value9;
             }
-            apThis->mf0 = (Object6*)result6;
+            apThis->spImageSpaceMod_m_pObject = (Object6*)result6;
             if (value10 != 0)
             {
                 long count0 = _InterlockedDecrement((long*)&value10->m8);

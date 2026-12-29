@@ -1647,7 +1647,7 @@ namespace ns_BSScript_ObjectTypeInfo_GetVariableNameArray {
 
 class BSScrapArrayAllocator {
 public:
-    void* unk00;
+    void* pScrapHeap;
     void* pData;
     uint32_t capacity;
 };
@@ -1754,7 +1754,7 @@ void ObjectTypeInfo::GetVariableNameArray(BSScrapArray<BSFixedString>& arOut) co
     }
 
     BSScrapArray<BSFixedString> builder;
-    builder.unk00 = 0;
+    builder.pScrapHeap = 0;
     builder.pData = 0;
     builder.capacity = 0;
     BSTArrayBase_ctor(&builder.size);
@@ -1782,9 +1782,9 @@ void ObjectTypeInfo::GetVariableNameArray(BSScrapArray<BSFixedString>& arOut) co
     uint32_t oldSize = arOut.size;
     arOut.size = builder.size;
     builder.size = oldSize;
-    void* oldUnk = (&arOut.unk00)[0];
-    arOut.unk00 = builder.unk00;
-    builder.unk00 = oldUnk;
+    void* oldUnk = (&arOut.pScrapHeap)[0];
+    arOut.pScrapHeap = builder.pScrapHeap;
+    builder.pScrapHeap = oldUnk;
     void* oldData = arOut.pData;
     arOut.pData = builder.pData;
     builder.pData = oldData;
@@ -3941,7 +3941,7 @@ namespace ns_BSScript_ObjectTypeInfo_VariableInfo_ctor_BSScriptObjectTypeInfo {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct BSFixedString {
-    void* unk00;
+    void* pData;
     uint64_t unk08;
     uint8_t unk10;
 };

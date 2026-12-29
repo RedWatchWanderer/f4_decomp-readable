@@ -80,9 +80,9 @@ struct IdleSelectionMovementData
     __declspec(align(16)) NiPoint3A TargetAngle;
     __declspec(align(16)) NiPoint3 LastFrameMovementVector;
     float unk5C;
-    float unk60;
-    float unk64;
-    float unk68;
+    float DesiredMovement_RotationSpeed_x;
+    float DesiredMovement_RotationSpeed_y;
+    float DesiredMovement_RotationSpeed_z;
     float unk6C;
     MovementSpeedData Speeds;
 };
@@ -115,11 +115,11 @@ class IMovementSelectIdle
 {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void SelectIdle();
+    virtual void RetrieveIdleData();
+    virtual void PlayIdle();
     virtual void StopIdle(float afBlendTime);
-    virtual void Slot5();
+    virtual void FlushIdle();
     virtual bool QIdleBlocked();
 };
 
@@ -141,7 +141,7 @@ struct MovementStateSpeeds
 struct IMovementControllerRegisterInterface
 {
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void RegisterInterface();
     virtual void Slot2();
     virtual IMovementSelectIdle* QueryInterface(const void* apName);
 };

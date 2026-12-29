@@ -2360,17 +2360,17 @@ class MemoryHeap
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
+	virtual void Size();
+	virtual void GetMemoryStats();
+	virtual void ContainsBlockImpl();
+	virtual void AllocateAlignImpl();
+	virtual void DeallocateAlignImpl();
+	virtual void TryAllocateImpl();
+	virtual void GetName();
+	virtual void Allocate();
 	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
+	virtual void PointerInHeap();
+	virtual void TotalSize();
 	virtual void Deallocate(void* apMemory);
 };
 
@@ -2392,17 +2392,17 @@ class MemoryHeap
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
+	virtual void Size();
+	virtual void GetMemoryStats();
+	virtual void ContainsBlockImpl();
+	virtual void AllocateAlignImpl();
+	virtual void DeallocateAlignImpl();
+	virtual void TryAllocateImpl();
+	virtual void GetName();
+	virtual void Allocate();
 	virtual void Unknown09();
-	virtual void Unknown10();
-	virtual void Unknown11();
+	virtual void PointerInHeap();
+	virtual void TotalSize();
 	virtual void Deallocate(void* apMemory);
 };
 
@@ -9447,19 +9447,19 @@ void Scaleform_Render_GlyphCache_recursiveBlur(FilterContext* context, Surface* 
 namespace ns_Scaleform_HashSetBase_setRawCapacity_VectorGlyphShape {
 struct MemoryHeap {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
+    virtual void Size();
+    virtual void GetMemoryStats();
+    virtual void ContainsBlockImpl();
+    virtual void AllocateAlignImpl();
+    virtual void DeallocateAlignImpl();
+    virtual void TryAllocateImpl();
+    virtual void GetName();
+    virtual void Allocate();
+    virtual void Deallocate();
     virtual void* Alloc(uintptr_t size, const AllocInfo* info);
-    virtual void v11();
+    virtual void TotalSize();
     virtual void Free(void* ptr);
-    virtual void v13();
+    virtual void ShouldTrySmallBlockPools();
     virtual void* AllocAutoHeap(const void* thisPtr, uintptr_t size, const AllocInfo* info);
 };
 

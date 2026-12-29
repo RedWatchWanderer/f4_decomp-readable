@@ -1100,9 +1100,9 @@ public:
     BGSEntryPointFunctionData() : pParent(nullptr), ID(0) {}
     BGSEntryPointFunctionData(BGSPerk* parent, unsigned short id) : pParent(parent), ID(id) {}
     virtual ~BGSEntryPointFunctionData() {}
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void GetType();
+    virtual void InitItem();
+    virtual void ApplyOnAdd();
     virtual BGSEntryPointFunctionData* CheckConvert(unsigned char aucFunction) const;
 
     static void* operator new(size_t size) {
@@ -1551,9 +1551,9 @@ public:
     void ResolveSpellItem(TESForm* owner);
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pParent;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t ActivateChoiceLabel_StringData_pData;
     union {
         unsigned int formID;
         SpellItem* spellItem;

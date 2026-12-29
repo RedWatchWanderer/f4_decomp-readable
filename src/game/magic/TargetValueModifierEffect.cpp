@@ -321,14 +321,14 @@ class ActiveEffect
 {
 public:
     virtual ~ActiveEffect();
-    virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08();
-    virtual void V09(); virtual void V10(); virtual void V11(); virtual void V12();
-    virtual void V13(); virtual void V14(); virtual void V15(); virtual void V16();
-    virtual void V17(); virtual void V18(); virtual void V19(); virtual void V20();
-    virtual void V21();
+    virtual void AdjustForPerks(); virtual void OnAdd(); virtual void OnRemove(); virtual void GetVisualsTarget();
+    virtual void Update(); virtual void EvaluateConditions(); virtual void EvaluateActiveStatus(); virtual void IsCausingHealthDamage();
+    virtual void IsCausingRadDamage(); virtual void SetLocation(); virtual void SaveGame(); virtual void LoadGame();
+    virtual void FinishLoadGame(); virtual void Revert(); virtual void Compare(); virtual void HandleEvent();
+    virtual void SwitchAttachedRoot(); virtual void HandleQueuedStart(); virtual void ShouldDispelOnDeath(); virtual void GetAllowMultipleCastingSourceStacking();
+    virtual void ClearTargetImpl();
     virtual void Start();           // slot 22 (+0xb0)
-    virtual void V23(); virtual void V24(); virtual void V25(); virtual void V26();
+    virtual void Finish(); virtual void CanFinish(); virtual void CheckCustomSkillUseConditions(); virtual void GetCustomSkillUseMagnitudeMultiplier();
     virtual bool V27();             // 0xd8
     virtual void V28();             // 0xe0
     virtual void V29(); virtual void V30(); virtual void V31(); virtual void V32();
@@ -338,8 +338,8 @@ public:
     char pad08[0x50];
     MagicTarget* pTarget;           // 0x58
     char pad60[0x7c - 0x60];
-    float f7c;                      // 0x7c
-    float f80;                      // 0x80
+    float fDuration;                      // 0x7c
+    float fMagnitude;                      // 0x80
     char pad84[0x98 - 0x84];
 };
 
@@ -364,12 +364,12 @@ void TargetValueModifierEffect::Start()
     float fDelta = V34() - pActor->avOwner.GetValue(pAV);
     if (V27())
     {
-        f80 = fDelta;
+        fMagnitude = fDelta;
         V28();
     }
     else if (!pWhichActorValue->IsFlag2())
     {
-        f80 = fDelta / f7c;
+        fMagnitude = fDelta / fDuration;
     }
 }
 }   // namespace ns_TargetValueModifierEffect_Start
@@ -854,79 +854,79 @@ public:
 class TESForm {
 public:
     virtual void VFunc0();
-    virtual void VFunc1();
-    virtual void VFunc2();
-    virtual void VFunc3();
-    virtual void VFunc4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void VFunc5();
     virtual void VFunc6();
-    virtual void VFunc7();
-    virtual void VFunc8();
-    virtual void VFunc9();
-    virtual void VFunc10();
-    virtual void VFunc11();
-    virtual void VFunc12();
-    virtual void VFunc13();
-    virtual void VFunc14();
-    virtual void VFunc15();
-    virtual void VFunc16();
-    virtual void VFunc17();
-    virtual void VFunc18();
-    virtual void VFunc19();
-    virtual void VFunc20();
-    virtual void VFunc21();
-    virtual void VFunc22();
-    virtual void VFunc23();
-    virtual void VFunc24();
-    virtual void VFunc25();
-    virtual void VFunc26();
-    virtual void VFunc27();
-    virtual void VFunc28();
-    virtual void VFunc29();
-    virtual void VFunc30();
-    virtual void VFunc31();
-    virtual void VFunc32();
-    virtual void VFunc33();
-    virtual void VFunc34();
-    virtual void VFunc35();
-    virtual void VFunc36();
-    virtual void VFunc37();
-    virtual void VFunc38();
-    virtual void VFunc39();
-    virtual void VFunc40();
-    virtual void VFunc41();
-    virtual void VFunc42();
-    virtual void VFunc43();
-    virtual void VFunc44();
-    virtual void VFunc45();
-    virtual void VFunc46();
-    virtual void VFunc47();
-    virtual void VFunc48();
-    virtual void VFunc49();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void VFunc50();
     virtual void VFunc51();
-    virtual void VFunc52();
-    virtual void VFunc53();
-    virtual void VFunc54();
-    virtual void VFunc55();
-    virtual void VFunc56();
-    virtual void VFunc57();
-    virtual void VFunc58();
-    virtual void VFunc59();
-    virtual void VFunc60();
-    virtual void VFunc61();
-    virtual void VFunc62();
-    virtual void VFunc63();
-    virtual void VFunc64();
-    virtual void VFunc65();
-    virtual void VFunc66();
-    virtual void VFunc67();
-    virtual void VFunc68();
-    virtual void VFunc69();
-    virtual void VFunc70();
-    virtual void VFunc71();
-    virtual void VFunc72();
-    virtual void VFunc73();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
     virtual void VFunc74();
     virtual void VFunc75();
     virtual void VFunc76();

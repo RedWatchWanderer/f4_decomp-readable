@@ -508,8 +508,8 @@ public:
     void setListener(hknpCharacterRigidBodyListener* listener);
 
     uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
+    uint64_t m_shape;
+    uint64_t m_world;
     hkRefPtr<hknpCharacterRigidBodyListener> m_listener;
 };
 
@@ -2034,8 +2034,8 @@ class hknpSurfaceVelocity
 public:
     virtual ~hknpSurfaceVelocity();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void calcSurfaceVelocity(const hkVector4f& point, const hkVector4f& normal, const hkTransformf& transform, hkVector4f* linearVelocity, hkVector4f* angularVelocity) const = 0;
 };
 
@@ -3000,16 +3000,16 @@ struct hkMemoryRouter {
     static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_stack_m_impl;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_stack_m_cur;
+    uint64_t m_stack_m_end;
+    uint64_t m_stack_m_firstNonLifoEnd;
+    uint64_t m_stack_m_cachedEmptySlab;
+    uint64_t m_stack_m_slabAllocator;
+    uint64_t m_stack_m_largeAllocator;
+    uint64_t m_stack_m_internalAllocator;
+    uint64_t m_temp;
     hkMemoryAllocator* heap;
 };
 
@@ -3164,16 +3164,16 @@ namespace ns_hkSignal2_MemberSlot_scalar_deleting_dtor_hknpSolverData_hknpCharac
 struct hkMemoryRouter
 {
 	uint64_t unk00;              // 00
-	uint64_t unk08;              // 08
+	uint64_t m_stack_m_impl;              // 08
 	uint64_t unk10;              // 10
-	uint64_t unk18;              // 18
-	uint64_t unk20;              // 20
-	uint64_t unk28;              // 28
-	uint64_t unk30;              // 30
-	uint64_t unk38;              // 38
-	uint64_t unk40;              // 40
-	uint64_t unk48;              // 48
-	uint64_t unk50;              // 50
+	uint64_t m_stack_m_cur;              // 18
+	uint64_t m_stack_m_end;              // 20
+	uint64_t m_stack_m_firstNonLifoEnd;              // 28
+	uint64_t m_stack_m_cachedEmptySlab;              // 30
+	uint64_t m_stack_m_slabAllocator;              // 38
+	uint64_t m_stack_m_largeAllocator;              // 40
+	uint64_t m_stack_m_internalAllocator;              // 48
+	uint64_t m_temp;              // 50
 	hkMemoryAllocator* heap;     // 58
 };
 
@@ -3185,8 +3185,8 @@ class hkSlot  // src: RTTI
 public:
 	virtual ~hkSlot() {}
 
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
+	uint64_t m_next_m_ptrAndInt;  // 08
+	uint64_t m_object;  // 10
 	uint64_t unk18;  // 18
 };
 

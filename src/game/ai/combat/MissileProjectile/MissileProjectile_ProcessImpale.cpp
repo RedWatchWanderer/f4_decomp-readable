@@ -200,10 +200,10 @@ public:
 
 struct DismemberedLimb
 {
-    uint64_t unk00;
+    uint64_t ObjectArray_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t DismemberRoot_pData;
     float fDepth;
     unsigned char ucLimb;
     bool bRemoved;
@@ -290,11 +290,11 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t spTaskQueue_m_pntr;
+    uint64_t StepListenerA_pBuffer;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t spBehaviorInterface_m_pntr;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;

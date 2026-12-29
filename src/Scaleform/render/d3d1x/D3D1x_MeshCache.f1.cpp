@@ -137,10 +137,10 @@ namespace ns_Scaleform_Render_D3D1x_IndexBuffer_allocBuffer {
 
 struct ID3D11Device
 {
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual int32_t unknown018(void* desc, void* initialData, void** buffer);
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
+    virtual int32_t CreateBuffer(void* desc, void* initialData, void** buffer);
 };
 
 struct BufferDesc
@@ -155,7 +155,7 @@ struct BufferDesc
 
 struct IndexBuffer
 {
-    uint8_t unknown000[0x20];
+    uint8_t QueryInterface[0x20];
     uint32_t count;
     uint8_t unknown024[0x1c];
     void* buffer;
@@ -171,7 +171,7 @@ bool Scaleform_Render_D3D1x_IndexBuffer_allocBuffer(IndexBuffer* object, ID3D11D
     desc.CPUAccessFlags = 0x10000;
     desc.MiscFlags = 0;
     desc.StructureByteStride = 0;
-    return device->unknown018(&desc, 0, &object->buffer) >= 0;
+    return device->CreateBuffer(&desc, 0, &object->buffer) >= 0;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_IndexBuffer_allocBuffer
 
@@ -181,15 +181,15 @@ namespace ns_Scaleform_Render_D3D1x_VertexBuffer_allocBuffer {
 
 struct ID3D11Device
 {
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual int32_t unknown018(void* desc, void* initialData, void* buffer);
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
+    virtual int32_t CreateBuffer(void* desc, void* initialData, void* buffer);
 };
 
 struct VertexBuffer
 {
-    uint8_t unknown000[0x20];
+    uint8_t QueryInterface[0x20];
     uint32_t size;
     uint8_t unknown024[0x1c];
     uint8_t unknown040;
@@ -213,7 +213,7 @@ bool Scaleform_Render_D3D1x_VertexBuffer_allocBuffer(VertexBuffer* object, ID3D1
     data.accessFlags[0] = 0x10000;
     data.accessFlags[1] = 0;
     data.stride = 0;
-    return device->unknown018(&data, 0, &object->unknown040) >= 0;
+    return device->CreateBuffer(&data, 0, &object->unknown040) >= 0;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_VertexBuffer_allocBuffer
 

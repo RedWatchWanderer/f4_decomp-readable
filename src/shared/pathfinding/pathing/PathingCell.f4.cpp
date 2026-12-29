@@ -50,9 +50,9 @@ public:
 class BSPathingSpace
 {
 public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void GetType();
+    virtual void IsEqual();
+    virtual void GetFlightMaximumHeightAtPosition();
     virtual ~BSPathingSpace();
     volatile long uiRefCount;
 };

@@ -958,7 +958,7 @@ namespace ns_HeapArray_UidItem_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -996,7 +996,7 @@ namespace ns_hkArray_hkVersionPatchManager_PatchInfo_hkContainerHeapAllocator_dt
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1034,7 +1034,7 @@ namespace ns_hkArray_ClassVersion_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1072,7 +1072,7 @@ namespace ns_hkArray_UidItem_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1110,7 +1110,7 @@ namespace ns_hkArray_dtor_hkVersionPatchManager {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1148,7 +1148,7 @@ namespace ns_hkArray_dtor_char {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1686,7 +1686,7 @@ namespace ns_hkArrayBase_ClassVersion_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1721,7 +1721,7 @@ namespace ns_hkArrayBase_UidItem_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2381,7 +2381,7 @@ namespace ns_hkArray_clearAndDeallocate_hkVersionPatchManager {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2419,7 +2419,7 @@ namespace ns_hkArray_ClassVersion_hkContainerHeapAllocator_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2457,7 +2457,7 @@ namespace ns_hkArray_UidItem_hkContainerHeapAllocator_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2495,7 +2495,7 @@ namespace ns_hkArray_clearAndDeallocate_hkSerializeMultiMap_hkVersionPatchManage
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2533,7 +2533,7 @@ namespace ns_hkArray_clearAndDeallocate_char {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2571,7 +2571,7 @@ namespace ns_hkArray_clearAndDeallocate_hkSerializeMultiMap_uint64_hkPointerMap_
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2806,9 +2806,9 @@ namespace ns_hkSerializeMultiMap_getFreeIndex_char {
 class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void*, int) throw();
 };
 
@@ -3665,8 +3665,8 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 // @f4 0x1417f9d60
 namespace ns_hkArray_hkDataClass_MemberInfo_hkContainerHeapAllocator_setSize {
 struct hkDataClass_MemberInfo {
- void* field00; void* field08; void* field10; void* field18;
- hkDataClass_MemberInfo():field00(0),field08(0),field10(0),field18(0){}
+ void* m_name; void* field08; void* field10; void* field18;
+ hkDataClass_MemberInfo():m_name(0),field08(0),field10(0),field18(0){}
 };
 // src: PC_PDB_2019 0x1417f9d60
 void hkArray_hkDataClass_MemberInfo_hkContainerHeapAllocator_setSize(hkArray<hkDataClass_MemberInfo,hkContainerHeapAllocator>* self,int size){self->setSize(size);}

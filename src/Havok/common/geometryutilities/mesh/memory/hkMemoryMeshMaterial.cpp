@@ -702,7 +702,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkMeshTexture_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -1074,7 +1074,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkMeshTexture_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -1150,7 +1150,7 @@ class hkReferencedObject
 public:
     virtual ~hkReferencedObject();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject() const;
 
     void removeReference() const
@@ -1268,11 +1268,11 @@ struct hkMemoryMeshMaterial {
     float f20, f24, f28, f2c, f30, f34, f38, f3c;
     float f40, f44, f48, f4c, f50, f54, f58, f5c;
     float f60, f64, f68, f6c, f70, f74, f78;
-    float f7c;
+    float m_displacementAmount;
 };
 
 float hkMemoryMeshMaterial_getDisplacementAmount(hkMemoryMeshMaterial* p) {
-    return p->f7c;
+    return p->m_displacementAmount;
 }
 }   // namespace ns_hkMemoryMeshMaterial_getDisplacementAmount
 
@@ -1493,7 +1493,7 @@ public:
 
     unsigned __int64 unk08;          //  8
     unsigned __int64 m_materialName; // 16
-    unsigned __int64 unk18;          // 24
+    unsigned __int64 m_textures_m_data;          // 24
     unsigned __int64 unk20;          // 32
     unsigned __int64 unk28;          // 40
     unsigned __int64 unk30;          // 48

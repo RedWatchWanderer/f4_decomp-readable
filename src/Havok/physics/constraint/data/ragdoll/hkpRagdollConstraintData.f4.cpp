@@ -163,7 +163,7 @@ class __declspec(novtable) hkReferencedObject : public hkBaseObject {
 public:
     virtual ~hkReferencedObject() {}
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject() const;   // 18
     void removeReference() const {
         if (m_memSizeAndFlags != 0) {

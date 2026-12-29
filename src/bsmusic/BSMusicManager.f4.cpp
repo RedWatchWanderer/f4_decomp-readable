@@ -127,8 +127,8 @@ public:
     virtual void Resume();
     virtual void Pause();
     virtual void Finish(bool abImmediately);
-    virtual void Unk_04();
-    virtual void Unk_05();
+    virtual void DoApplyDuckingAttenuation();
+    virtual void DoClearDucking();
     virtual void Restart();
 
     bool IsRemovalQueued() const { return ((uiFlags >> 4) & 1) != 0; }

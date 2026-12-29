@@ -123,10 +123,10 @@ class BSStorage : public BSIntrusiveRefCounted
 {
 public:
 	virtual ~BSStorage();
-	virtual void v1();
-	virtual void v2();
-	virtual void v3();
-	virtual void v4();
+	virtual void GetSize();
+	virtual void GetPosition();
+	virtual void Seek();
+	virtual void Read();
 	virtual BSStorageDefs::ErrorCode Write(unsigned __int64 auiNumBytes, const char* apBytes);
 
 	template <class T>

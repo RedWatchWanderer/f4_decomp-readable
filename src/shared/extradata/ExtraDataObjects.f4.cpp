@@ -2762,15 +2762,15 @@ namespace ns_ExtraAliasInstanceArray_SaveGame {
 class BGSBaseAlias {
 public:
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t AliasName_pData;
+    uint64_t pOwningQuest;
     uint32_t uiAliasID;
 };
 
 struct BGSRefAliasInstanceData {
     TESForm* pQuest;
     BGSBaseAlias* pAlias;
-    uint64_t unk10;
+    uint64_t pInstancedPackagesA;
 };
 
 
@@ -5794,7 +5794,7 @@ struct BGSRefAliasInstanceData
 {
     void* pQuest;
     void* pAlias;
-    uint64_t unk10;
+    uint64_t pInstancedPackagesA;
 };
 
 struct RemoveNullAliasFunctor

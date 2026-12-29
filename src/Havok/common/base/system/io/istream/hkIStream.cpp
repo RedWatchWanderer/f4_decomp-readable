@@ -759,10 +759,10 @@ class hkStreamReader {
 public:
     virtual ~hkStreamReader();
     virtual void vfunc08() = 0;
-    virtual void vfunc10() = 0;
-    virtual void vfunc18() = 0;
-    virtual void vfunc20() = 0;
-    virtual void vfunc28() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
+    virtual void isOk() = 0;
+    virtual void read() = 0;
     virtual int skip(int nbytes) = 0;
     virtual int peek(void* buf, int nbytes) = 0;
 };

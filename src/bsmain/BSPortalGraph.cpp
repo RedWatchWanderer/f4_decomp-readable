@@ -734,7 +734,7 @@ public:
 	RefArray array78;
 	RefArray array90;
 	RefArray arrayA8;
-	uint32_t unkC0;
+	uint32_t uiWorldID;
 };
 
 BSPortalGraph::~BSPortalGraph() throw()
@@ -748,7 +748,7 @@ BSPortalGraph::~BSPortalGraph() throw()
 		ref70 = 0;
 		ReleaseRef(ref);
 	}
-	unkC0 = 0;
+	uiWorldID = 0;
 	BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_dtor(&arrayA8);
 	BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&array90);
 	BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&array78);

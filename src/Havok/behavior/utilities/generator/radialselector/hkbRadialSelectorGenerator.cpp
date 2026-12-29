@@ -204,24 +204,24 @@ public:
     struct GeneratorPair {
         hkbGenerator* m_generators[2];
         float m_minAngle, m_maxAngle;
-        uint64_t unk18, unk20;
+        uint64_t m_cachedBindables_m_data, unk20;
     };
     virtual bool isValid(const hkbCharacter* character, hkStringPtr& errorString) const;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_syncInfo;
     uint64_t unk80;
     hkArrayBase<GeneratorPair> m_generatorPairs;   // 88
 };
@@ -281,11 +281,11 @@ class hkbGenerator
 {
 public:
     virtual ~hkbGenerator();
-    virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
-    virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10();
-    virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20();
-    virtual void v21(); virtual void v22();
+    virtual void v1(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void collectBindables(); virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable(); virtual void activate(); virtual void update(); virtual void handleEvent(); virtual void deactivate();
+    virtual void getMaxNumChildren(); virtual void getChildren(); virtual void isValid(); virtual void precompute(); virtual void cloneNode();
+    virtual void createInternalState(); virtual void getInternalState(); virtual void getInternalStateUser(); virtual void setInternalState(); virtual void setInternalStateUser();
+    virtual void getActiveEvents(); virtual void getActiveVariablesSpecial();
     virtual void generate(const hkbContext& context, const hkbGeneratorOutput** activeChildrenOutput, hkbGeneratorOutput& output, float timeOffset) const = 0;
     char pad[0x88 - 8];
 };
@@ -955,7 +955,7 @@ namespace ns_hkArray_clearAndDeallocate_hkbRadialSelectorGenerator {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

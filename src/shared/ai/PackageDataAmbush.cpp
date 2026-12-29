@@ -105,7 +105,7 @@ class TESAmbushPackageData : public TESPackageData
 public:
     bool Compare(TESPackageData* other);   // TESPackageData slot 02 of the symbol map's TESAmbushPackageData vtable
 
-    AmbushPackageData008* unknown008;   // 08
+    AmbushPackageData008* pAmbushLocation;   // 08
 };
 
 bool TESAmbushPackageData::Compare(TESPackageData* other)
@@ -113,12 +113,12 @@ bool TESAmbushPackageData::Compare(TESPackageData* other)
     TESAmbushPackageData* ambush = dynamic_cast<TESAmbushPackageData*>(other);
     if (!ambush)
         return true;
-    if (unknown008)
+    if (pAmbushLocation)
     {
-        if (unknown008->PackageLocation_Compare(ambush->unknown008))
+        if (pAmbushLocation->PackageLocation_Compare(ambush->pAmbushLocation))
             return true;
     }
-    else if (ambush->unknown008)
+    else if (ambush->pAmbushLocation)
     {
         return true;
     }

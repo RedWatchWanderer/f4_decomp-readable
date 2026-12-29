@@ -154,13 +154,13 @@ public:
     char pad00[0x260];
     unsigned __int64 flags260;
     char pad268[0x8];
-    unsigned int field270;
+    unsigned int fExpirationTimer;
 };
 void FlameProjectile::ResetExpirationTimer()
 {
     unsigned __int64 mask = 0x8000000000ull;
     unsigned __int64 v = flags260;
-    field270 = 0;
+    fExpirationTimer = 0;
     v ^= (v ^ 0) & (1ull << 22);
     flags260 = v | mask;
 }

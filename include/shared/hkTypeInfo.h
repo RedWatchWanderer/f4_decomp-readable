@@ -10,4 +10,8 @@ struct hkTypeInfo
     void (*cleanupLoadedObject)(void* object);
     const void* vtable;
     unsigned __int64 size;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void finishLoadedObjectWithoutTracker(void *, int) const;
 };

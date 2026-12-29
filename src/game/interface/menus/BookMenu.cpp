@@ -1005,7 +1005,7 @@ struct Object
 struct BookMenu
 {
     uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
+    unsigned char InputEventHandlingEnabled; // +0x18
 };
 
 struct Object3
@@ -1022,7 +1022,7 @@ bool BookMenu_SetupAnimEventSinks(BookMenu* apThis, Object* aspNewGraph)
     {
         if (((uint8_t*)apThis - 0xe0) != 0)
         {
-            BSTEventSource_BSAnimationGraphEvent_RegisterSink(&aspNewGraph->m0->m68, &apThis->m18, aspNewGraph->m0);
+            BSTEventSource_BSAnimationGraphEvent_RegisterSink(&aspNewGraph->m0->m68, &apThis->InputEventHandlingEnabled, aspNewGraph->m0);
             return true;
         }
         BSTEventSource_BSAnimationGraphEvent_RegisterSink(&aspNewGraph->m0->m68, 0, aspNewGraph->m0);

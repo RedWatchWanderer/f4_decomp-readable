@@ -89,7 +89,7 @@ struct BSFaceGenManager
     uint8_t pad0[0x80];
     void* m80; // +0x80
     uint8_t pad88[0x3078];
-    void* m3100; // +0x3100
+    void* PendingCustomizationQueue_pLLQueue; // +0x3100
     uint8_t pad3108[0x78];
     unsigned char m3180; // +0x3180
     uint8_t pad3181[0x37];
@@ -98,12 +98,12 @@ struct BSFaceGenManager
     unsigned char m31f0; // +0x31f0
     uint8_t pad31f1[0x3f];
     void* pCustomizationBuffer; // +0x3230
-    int m3238; // +0x3238
+    int OwnCustomizationData_uiRefCount; // +0x3238
     uint8_t pad323c[0x23c];
-    Object2* m3478; // +0x3478
-    void* m3480; // +0x3480
+    Object2* spCachedFaceGenData_pPtr; // +0x3478
+    void* CachedNPCsA_pBuffer; // +0x3480
     uint8_t pad3488[0x8];
-    int m3490; // +0x3490
+    int CachedNPCsA_iSize; // +0x3490
     uint8_t pad3494[0x1c];
     unsigned char m34b0; // +0x34b0
 };
@@ -143,20 +143,20 @@ void* BSFaceGenManager_dtor(BSFaceGenManager* apThis)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 1);
         value5 = value3;
     }
-    _InterlockedDecrement((long*)&apThis->m3238);
+    _InterlockedDecrement((long*)&apThis->OwnCustomizationData_uiRefCount);
     BSFaceGenModelMap_dtor(&apThis->m34b0);
-    if (apThis->m3480 != 0)
+    if (apThis->CachedNPCsA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apThis->m3480);
-        apThis->m3490 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apThis->CachedNPCsA_pBuffer);
+        apThis->CachedNPCsA_iSize = 0;
     }
-    BSTArrayBase_dtor(&apThis->m3490);
-    BSTArrayHeapAllocator_dtor(&apThis->m3480);
-    void* value14 = apThis->m3478;
-    if (apThis->m3478 != 0)
+    BSTArrayBase_dtor(&apThis->CachedNPCsA_iSize);
+    BSTArrayHeapAllocator_dtor(&apThis->CachedNPCsA_pBuffer);
+    void* value14 = apThis->spCachedFaceGenData_pPtr;
+    if (apThis->spCachedFaceGenData_pPtr != 0)
     {
-        void* value10 = apThis->m3478;
-        if (_InterlockedDecrement((long*)&apThis->m3478->m0) == 0)
+        void* value10 = apThis->spCachedFaceGenData_pPtr;
+        if (_InterlockedDecrement((long*)&apThis->spCachedFaceGenData_pPtr->m0) == 0)
         {
             BSFaceGenUtils_FaceGenData_dtor(value10);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -167,11 +167,11 @@ void* BSFaceGenManager_dtor(BSFaceGenManager* apThis)
         }
         value14 = value10;
     }
-    BSFaceGenUtils_FaceGenData_dtor(&apThis->m3238);
+    BSFaceGenUtils_FaceGenData_dtor(&apThis->OwnCustomizationData_uiRefCount);
     BSFaceGenManager_PendingCustomizationData_dtor(&apThis->m31f0);
     BSFaceGenManager_PendingCustomizationData_dtor(&apThis->m31b8);
     BSTObjectArena_dtor_BSFaceGenManager(&apThis->m3180);
-    apThis->m3100 = 0;
+    apThis->PendingCustomizationQueue_pLLQueue = 0;
     apThis->m80 = BSTMessageQueue_BSFaceGenManager_PendingCustomizationData_vftable;
     BSTSingletonSDMBase_pinstanceS_BSFaceGenManager = 0;
     return BSTMessageQueue_BSFaceGenManager_PendingCustomizationData_vftable;
@@ -1260,13 +1260,13 @@ struct FormRef {
 // The form component that holds a form's display name.  src: reasoned name
 struct TESFullName {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unknown05();
     virtual void Unknown06();
-    virtual void Unknown07();
+    virtual void GetFullNameLength();
     virtual const char* GetName();  // slot 8
 };
 
@@ -3433,16 +3433,16 @@ void QueuedFile_dtor(void* object) throw();
 struct QueuedFile {
     ~QueuedFile() throw() { QueuedFile_dtor(this); }
     void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t spParent_m_pObject;
+    uint64_t pChildren;
     uint64_t unk58;
 };
 

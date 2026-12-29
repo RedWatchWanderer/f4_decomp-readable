@@ -110,7 +110,7 @@ namespace ns_hknpDefaultCompressedMeshShapeCinfo_getNumTriangles {
 struct hkGeometry
 {
     uint8_t unknown000[0x28];
-    int unknown028;
+    int m_triangles_m_size;
 };
 
 struct hknpDefaultCompressedMeshShapeCinfo
@@ -124,7 +124,7 @@ int hknpDefaultCompressedMeshShapeCinfo_getNumTriangles(const hknpDefaultCompres
 {
     if (object->geometry != nullptr)
     {
-        return object->geometry->unknown028;
+        return object->geometry->m_triangles_m_size;
     }
     return 0;
 }

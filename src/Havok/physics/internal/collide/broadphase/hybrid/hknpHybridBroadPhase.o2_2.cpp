@@ -433,7 +433,7 @@ public:
 	}
 
 	uint64_t unk00;           // 00
-	uint64_t unk08;           // 08
+	uint64_t m_impl;           // 08
 	int m_slabSize;           // 10
 	int pad14;                // 14
 	void* m_cur;              // 18

@@ -366,7 +366,7 @@ extern BSXAudio2Graph* spProtectedGraph;
 class BSAudio {
 public:
     virtual ~BSAudio();
-    virtual void Slot1();
+    virtual void Init();
     virtual void Shutdown();
 
     uint8_t pad08[0x0C];

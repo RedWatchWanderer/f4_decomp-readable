@@ -60,19 +60,19 @@ public:
     virtual void *IsMultiBoundNode();         // 0x38
     virtual BSGeometry *IsGeometry();         // 0x40
 
-    virtual void vfunc09(); virtual void vfunc10(); virtual void vfunc11(); virtual void vfunc12();
-    virtual void vfunc13(); virtual void vfunc14(); virtual void vfunc15(); virtual void vfunc16();
-    virtual void vfunc17(); virtual void vfunc18();
-    virtual void vfunc19(); virtual void vfunc20(); virtual void vfunc21(); virtual void vfunc22();
-    virtual void vfunc23(); virtual void vfunc24(); virtual void vfunc25(); virtual void vfunc26();
-    virtual void vfunc27(); virtual void vfunc28(); virtual void vfunc29(); virtual void vfunc30();
-    virtual void vfunc31(); virtual void vfunc32(); virtual void vfunc33(); virtual void vfunc34();
-    virtual void vfunc35(); virtual void vfunc36(); virtual void vfunc37(); virtual void vfunc38();
-    virtual void vfunc39(); virtual void vfunc40(); virtual void vfunc41(); virtual void vfunc42();
-    virtual void vfunc43(); virtual void vfunc44(); virtual void vfunc45(); virtual void vfunc46();
-    virtual void vfunc47(); virtual void vfunc48(); virtual void vfunc49(); virtual void vfunc50();
-    virtual void vfunc51(); virtual void vfunc52(); virtual void vfunc53(); virtual void vfunc54();
-    virtual void vfunc55(); virtual void vfunc56(); virtual void vfunc57();
+    virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape();
+    virtual void IsParticlesGeom(); virtual void IsParticleSystem();
+    virtual void IsLinesGeom(); virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone();
+    virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary();
+    virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup();
+    virtual void IsNiControllerManager(); virtual void UpdateControllers(); virtual void PerformOp(); virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate(); virtual void SetDefaultMaterialNeedsUpdateFlag(); virtual void SetAppCulled(); virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags(); virtual void UpdateDownwardPass(); virtual void UpdateSelectedDownwardPass(); virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound(); virtual void UpdateWorldData(); virtual void UpdateTransformAndBounds(); virtual void UpdateTransforms();
+    virtual void PreAttachUpdate(); virtual void PostAttachUpdate(); virtual void OnVisible();
 
     unsigned char pad_0010[0x110];            // 0x10 .. 0x120
 };
@@ -82,7 +82,7 @@ class NiNode : public NiAVObject
 {
 public:
     virtual void AttachChild(NiAVObject *apChild, bool abFirstAvail);   // 0x1d0
-    virtual void vfunc59(); virtual void vfunc60(); virtual void vfunc61();
+    virtual void InsertChildAt(); virtual void vfunc60(); virtual void vfunc61();
     virtual void vfunc62();
     virtual void DetachChildAt(uint32_t auiIndex);                      // 0x1f8
 

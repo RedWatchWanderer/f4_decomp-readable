@@ -275,7 +275,7 @@ struct hkpWrappedConstraintData
 {
     void SetWrappedConstraintData(void* apData);
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* m_constraintData_m_pntr; // +0x18
 };
 
 static inline void HkAddReference(void* p)
@@ -319,19 +319,19 @@ void hkpWrappedConstraintData::SetWrappedConstraintData(void* apData)
     {
         HkAddReference(apData);
     }
-    if (this->m18 != 0)
+    if (this->m_constraintData_m_pntr != 0)
     {
-        HkRemoveReference(this->m18);
+        HkRemoveReference(this->m_constraintData_m_pntr);
     }
     if (apData != 0)
     {
         HkAddReference(apData);
     }
-    if (this->m18 != 0)
+    if (this->m_constraintData_m_pntr != 0)
     {
-        HkRemoveReference(this->m18);
+        HkRemoveReference(this->m_constraintData_m_pntr);
     }
-    this->m18 = apData;
+    this->m_constraintData_m_pntr = apData;
 }
 }   // namespace ns_hkpWrappedConstraintData_SetWrappedConstraintData
 

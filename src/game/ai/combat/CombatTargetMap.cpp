@@ -1877,8 +1877,8 @@ struct Point {
 struct CombatTargetLocationData {
     unsigned int id;
     Angle angle;
-    uint32_t unk0c;
-    uint32_t unk10;
+    uint32_t Angle_fStart;
+    uint32_t Angle_fEnd;
     Point point;
 };
 
@@ -5175,13 +5175,13 @@ class CombatPathingRequest
 {
 public:
     virtual ~CombatPathingRequest();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
     virtual bool CheckSearch(CombatNavmeshSearch* apSearch);   // 08 (reasoned name)
 
 };
@@ -5350,17 +5350,17 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
-    CombatPathDestinationActor() : unk78(0) {}
+    CombatPathDestinationActor() : fHeight(0) {}
     virtual ~CombatPathDestinationActor();
-    int unk78;
+    int fHeight;
 };
 
 template <class Base, class Request, class Destination>
@@ -5434,17 +5434,17 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
-    CombatPathDestinationActor() : unk78(0) {}
+    CombatPathDestinationActor() : fHeight(0) {}
     virtual ~CombatPathDestinationActor();
-    int unk78;
+    int fHeight;
 };
 
 template <class Base, class Request, class Destination>
@@ -5516,17 +5516,17 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
-    CombatPathDestinationActor() : unk78(0) {}
+    CombatPathDestinationActor() : fHeight(0) {}
     virtual ~CombatPathDestinationActor();
-    int unk78;
+    int fHeight;
 };
 
 template <class Base, class Request, class Destination>
@@ -5593,17 +5593,17 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
-    CombatPathDestinationActor() : unk78(0) {}
+    CombatPathDestinationActor() : fHeight(0) {}
     virtual ~CombatPathDestinationActor();
-    int unk78;
+    int fHeight;
 };
 
 template <class Base, class Request, class Destination>
@@ -13810,7 +13810,7 @@ struct __declspec(novtable) BSPathingStreamWrite
     virtual void Unk08();
     virtual void Unk09();
     virtual void Unk0A();
-    virtual void Unk0B();
+    virtual void DoWriteNumericID();
     virtual void WriteRequest(const RequestPtr& request);
     void Write(const RequestPtr& request) throw() { WriteRequest(request); }
 };

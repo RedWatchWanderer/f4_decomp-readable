@@ -62,10 +62,10 @@ public:
     char* LoadStringA(char* apString);
 
     char* m_pBuffer;
-    uint64_t unk10;
-    uint32_t unk18;
+    uint64_t Buffer_pScrapHeap;
+    uint32_t Buffer_uiSize;
     uint32_t unk1C;
-    uint32_t unk20;
+    uint32_t iBufferSize;
     uint32_t m_uiPosition;
 };
 

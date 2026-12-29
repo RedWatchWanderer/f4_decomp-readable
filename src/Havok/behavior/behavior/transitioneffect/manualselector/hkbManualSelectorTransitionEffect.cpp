@@ -26,25 +26,25 @@ public:
     hkbTransitionEffect(hkbNodeType nodeType);
     virtual ~hkbTransitionEffect();
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_syncInfo;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
+    uint64_t m_patchedBindingInfo_m_pntr;
+    uint64_t m_fromGenerator;
+    uint64_t m_toGenerator;
 };
 class hkbCustomIdSelector;
 class hkbManualSelectorTransitionEffect : public hkbTransitionEffect {
@@ -78,7 +78,7 @@ public:
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_stringData_m_pntr;
     int8_t m_defaultEventMode;  // src: Havok
 };
 
@@ -87,20 +87,20 @@ class hkbCharacter {
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_nearbyCharacters_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_userData;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_generatorOutput;
+    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_ragdollDriver_m_pntr;
+    uint64_t m_ragdollInterface_m_pntr;
+    uint64_t m_characterControllerDriver_m_pntr;
+    uint64_t m_footIkDriver_m_pntr;
+    uint64_t m_handIkDriver_m_pntr;
+    uint64_t m_dockingDriver_m_pntr;
+    uint64_t m_aiControlDriver_m_pntr;
+    uint64_t m_setup_m_pntr;
     hkbBehaviorGraph* m_behaviorGraph;  // src: Havok
     hkbProjectData* m_projectData;      // src: Havok
 
@@ -123,27 +123,27 @@ class hkbNode {
 public:
     virtual ~hkbNode();
     virtual void vfunc08();
-    virtual void vfunc10();
-    virtual void vfunc18();
-    virtual void vfunc20();
-    virtual void vfunc28();
-    virtual void vfunc30();
-    virtual void vfunc38();
-    virtual void vfunc40();
-    virtual void vfunc48();
-    virtual void vfunc50();
-    virtual void vfunc58();
-    virtual void vfunc60();
-    virtual void vfunc68();
-    virtual void vfunc70();
-    virtual void vfunc78();
-    virtual void vfunc80();
-    virtual void vfunc88();
-    virtual void vfunc90();
-    virtual void vfunc98();
-    virtual void vfuncA0();
-    virtual void vfuncA8();
-    virtual void vfuncB0();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
+    virtual void activate();
+    virtual void update();
+    virtual void handleEvent();
+    virtual void deactivate();
+    virtual void getMaxNumChildren();
+    virtual void getChildren();
+    virtual void isValid();
+    virtual void precompute();
+    virtual void cloneNode();
+    virtual void createInternalState();
+    virtual void getInternalState();
+    virtual void getInternalStateUser();
+    virtual void setInternalState();
+    virtual void setInternalStateUser();
+    virtual void getActiveEvents();
+    virtual void getActiveVariablesSpecial();
     virtual void vfuncB8();
     virtual void vfuncC0();
     virtual void vfuncC8();
@@ -160,29 +160,29 @@ public:
 
     uint64_t unk08;
     void* m_variableBindingSet;  // src: Havok
-    uint64_t unk18;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk40;
 };
 
 // src: Havok (class name)
 class hkbTransitionEffect : public hkbNode {
 public:
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_syncInfo;
     uint64_t unk80;
     int8_t m_selfTransitionMode;  // src: Havok
     int8_t m_eventMode;           // src: Havok
     int8_t m_defaultEventMode;    // src: Havok
-    uint64_t unk90;
+    uint64_t m_patchedBindingInfo_m_pntr;
     hkbGenerator* m_fromGenerator;  // src: Havok
     hkbGenerator* m_toGenerator;    // src: Havok
 };
@@ -196,10 +196,10 @@ protected:
     void selectCurrentTransitionEffect(const hkbContext& context);
 
 public:
-    uint64_t unkA8;
+    uint64_t m_transitionEffects_m_data;
     uint64_t unkB0;
     uint64_t unkB8;
-    uint64_t unkC0;
+    uint64_t m_indexSelector_m_pntr;
     uint64_t unkC8;
     hkbTransitionEffect* m_currentTransitionEffect;  // src: reasoned name
     const void* m_parentStateMachine;                // src: reasoned name
@@ -521,34 +521,34 @@ class hkbTransitionEffect
 public:
     virtual void Unk_00();
     virtual void Unk_08();
-    virtual void Unk_10();
-    virtual void Unk_18();
-    virtual void Unk_20();
-    virtual void Unk_28();
-    virtual void Unk_30();
-    virtual void Unk_38();
-    virtual void Unk_40();
-    virtual void Unk_48();
-    virtual void Unk_50();
-    virtual void Unk_58();
-    virtual void Unk_60();
-    virtual void Unk_68();
-    virtual void Unk_70();
-    virtual void Unk_78();
-    virtual void Unk_80();
-    virtual void Unk_88();
-    virtual void Unk_90();
-    virtual void Unk_98();
-    virtual void Unk_a0();
-    virtual void Unk_a8();
-    virtual void Unk_b0();
-    virtual void Unk_b8();
-    virtual void Unk_c0();
-    virtual void Unk_c8();
-    virtual void Unk_d0();
-    virtual void Unk_d8();
-    virtual void Unk_e0();
-    virtual void Unk_e8();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
+    virtual void activate();
+    virtual void update();
+    virtual void handleEvent();
+    virtual void deactivate();
+    virtual void getMaxNumChildren();
+    virtual void getChildren();
+    virtual void isValid();
+    virtual void precompute();
+    virtual void cloneNode();
+    virtual void createInternalState();
+    virtual void getInternalState();
+    virtual void getInternalStateUser();
+    virtual void setInternalState();
+    virtual void setInternalStateUser();
+    virtual void getActiveEvents();
+    virtual void getActiveVariablesSpecial();
+    virtual void generate();
+    virtual void canRecycleOutput();
+    virtual void updateSync();
+    virtual void setLocalTime();
+    virtual void startEcho();
+    virtual void preUpdate();
+    virtual void computePartitionInfo();
     virtual bool isDone();                        // 0xf0
 
     unsigned __int64 m_nodeState[20];             // 0x08, the inherited node state
@@ -690,10 +690,10 @@ struct hkbCustomIdSelector
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual int unknown028(const hkbContext& context, const hkbNode& node, int value);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void canSelect();
+    virtual int selectCustomId(const hkbContext& context, const hkbNode& node, int value);
 };
 
 uint8_t hkbCustomIdSelector_computeId_unsigned_char(hkbCustomIdSelector* object, const hkbContext& context, const hkbNode& node, int index, uint8_t defaultId, int flags)
@@ -701,7 +701,7 @@ uint8_t hkbCustomIdSelector_computeId_unsigned_char(hkbCustomIdSelector* object,
     uint8_t result = defaultId;
     if (object != NULL)
     {
-        int selected = object->unknown028(context, node, -1);
+        int selected = object->selectCustomId(context, node, -1);
         if (selected >= 0)
             result = (uint8_t)selected;
     }
@@ -970,7 +970,7 @@ namespace ns_hkArrayBase_hkbTransitionEffect_copyFromArray {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
     virtual void* bufAlloc(int32_t& reqNumBytesInOut);
     virtual void blockFree(void* p, int32_t numBytes);

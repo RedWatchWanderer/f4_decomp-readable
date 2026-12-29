@@ -4864,7 +4864,7 @@ extern "C" void* EquipActorOutfitItemsFunctor_vftable;
 struct EquipActorOutfitItemsFunctor {
     void* vtable;
     uint8_t unk08[0x38];
-    uint8_t unk40;
+    uint8_t bQueueItem;
 };
 
 extern "C" EquipActorOutfitItemsFunctor* EquipActorOutfitItemsFunctor_ctor(EquipActorOutfitItemsFunctor* self, uint32_t auiOutfitID, uint32_t arInventoryOwner, uint8_t abQueueItem)
@@ -4873,7 +4873,7 @@ extern "C" EquipActorOutfitItemsFunctor* EquipActorOutfitItemsFunctor_ctor(Equip
     EquipActorOutfitItemsFunctor* obj = self;
     TESObjectREFR_HandleOutfitItemsFunctor_ctor(obj);
     obj->vtable = &EquipActorOutfitItemsFunctor_vftable;
-    obj->unk40 = flag;
+    obj->bQueueItem = flag;
     return obj;
 }
 }   // namespace ns_EquipActorOutfitItemsFunctor_ctor
@@ -9670,7 +9670,7 @@ extern "C" int MemoryManager_Instance_cbuffer;
 struct BSAnimationGraphChannel {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t ChannelName_pData;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;

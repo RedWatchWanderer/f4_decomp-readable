@@ -118,15 +118,15 @@ struct PipboyMenu
     uint8_t pad21[0x1f];
     unsigned char m40;
     uint8_t pad41[0x17];
-    unsigned int m58;
+    unsigned int uiMenuFlags;
     uint8_t pad5c[0x8];
-    unsigned char m64;
+    unsigned char ucDepthPriority;
     uint8_t pad65[0xb];
     unsigned char m70;
     char pad71[0x7];
-    unsigned int m78;
+    unsigned int ShaderFXObjectsA_iAllocSize;
     uint8_t pad7c[0xc];
-    void* m88;
+    void* pFilterHolder__Myptr;
     uint8_t pad90[0x50];
     void* me0;
     void* me8;
@@ -153,7 +153,7 @@ struct PipboyMenu
     uint8_t m240;
     uint8_t pad241[0x17];
     unsigned int m258;
-    bool m25c;
+    bool PerformFastTravelCheck;
 };
 
 struct Object3
@@ -272,24 +272,24 @@ void* PipboyMenu_ctor(PipboyMenu* apThis, void* unusedArg2)
     PipboyMapMenu_ctor(&apThis->m1c0, sub, &apThis->m20);
     PipboyRadioMenu_ctor(&apThis->m220, sub, &apThis->m20);
     PipboyPlayerInfoMenu_ctor(&apThis->m240, sub, &apThis->m20);
-    apThis->m58 |= 0xa0a101;
+    apThis->uiMenuFlags |= 0xa0a101;
     apThis->m258 = 0;
-    apThis->m25c = 0;
+    apThis->PerformFastTravelCheck = 0;
     if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) != 0)
     {
-        apThis->m58 |= 0x10000;
+        apThis->uiMenuFlags |= 0x10000;
     }
     ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 1);
     ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 2);
     ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 3);
     BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, apThis, &apThis->m40, "PipboyMenu", "root1.Menu_mc", 1, 0.0f);
-    BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value(&apThis->m88, &apThis->m20);
+    BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value(&apThis->pFilterHolder__Myptr, &apThis->m20);
     {
       __declspec(align(8)) Object3* sub2 = (Object3*)&apThis->m70;
-      unsigned int value20 = apThis->m78;
+      unsigned int value20 = apThis->ShaderFXObjectsA_iAllocSize;
       StackObj60 tmp;
       void* value21;
-      value21 = apThis->m88;
+      value21 = apThis->pFilterHolder__Myptr;
       (&tmp.m0)[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
       tmp.m8 = sub2;
       uint32_t result18 = BSTArrayBase_AddUninitialized(&sub2->m10, &tmp, value20, 8);
@@ -299,8 +299,8 @@ void* PipboyMenu_ctor(PipboyMenu* apThis, void* unusedArg2)
           *p = value21;
       }
     }
-    GameMenuBase_SetUpButtonBar(apThis, apThis->m88, "ButtonHintBar_mc", 2);
-    apThis->m64 = 8;
+    GameMenuBase_SetUpButtonBar(apThis, apThis->pFilterHolder__Myptr, "ButtonHintBar_mc", 2);
+    apThis->ucDepthPriority = 8;
     SendHUDMessage_PushHudMode((HUDMode_QPipboy()));
     PlayerCamera_SetAllowAutoVanityMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0);
     BSTEventSource_MenuOpenCloseEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->m18, &apThis->me0);
@@ -316,7 +316,7 @@ void* PipboyMenu_ctor(PipboyMenu* apThis, void* unusedArg2)
     tmp2.mc = 0.85f;
     PipboyManager_AddMenuToPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, apThis, &tmp3, &tmp2);
     PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &apThis->m240, 9);
-    apThis->m25c = !TESObjectREFR_GetInterior(pPlayer_2) && PlayerCharacter_GetDifficultyLevel(pPlayer_2) != 6;
+    apThis->PerformFastTravelCheck = !TESObjectREFR_GetInterior(pPlayer_2) && PlayerCharacter_GetDifficultyLevel(pPlayer_2) != 6;
     uint32_t tmp4;
     tmp4 = 0;
     tmp5 = &tmp4;
@@ -363,7 +363,7 @@ struct PipboyMenu
     uint8_t pad228[0x18];
     void* m240; // +0x240
     uint8_t pad248[0x11];
-    unsigned char m259; // +0x259
+    unsigned char PipboyCursorEnabled; // +0x259
 };
 
 struct Object2
@@ -431,7 +431,7 @@ void PipboyMenu_dtor(PipboyMenu* apThis)
     if (BSTSingletonSDMBase_pinstanceS_MenuCursor != 0)
     {
         MenuCursor_RestoreDefaultGamepadCursorSpeed(BSTSingletonSDMBase_pinstanceS_MenuCursor);
-        if (apThis->m259 != 0)
+        if (apThis->PipboyCursorEnabled != 0)
         {
             ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 5);
             MenuCursor_UnregisterCursor(BSTSingletonSDMBase_pinstanceS_MenuCursor);
@@ -1577,8 +1577,8 @@ class PipboySubMenu {
 public:
     virtual ~PipboySubMenu();
 
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t rDataObj;
+    uint64_t rMenuObj;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -1614,13 +1614,13 @@ class PipboyLogMenu : public PipboySubMenu {
 // src: PC_PDB_2019 (class name)
 class PipboyMapMenu : public PipboySubMenu {
 public:
-    uint64_t unk18;
+    uint64_t WorldMapTexture_spGamebryoTexture_m_pObject;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t WorldMapTexture_TexturePath_pData;
+    uint64_t MapPageObj_pObjectInterface;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t MapPageObj_mValue;
+    uint64_t MapPageObj_DataAux;
     uint64_t unk50;
     uint64_t unk58;
 };
@@ -1658,7 +1658,7 @@ public:
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t LoadedModelsA_pBuffer;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
@@ -1673,15 +1673,15 @@ public:
     uint64_t unk90;
     uint64_t unk98;
     uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
+    uint64_t spLoadTask_m_pObject;
+    uint64_t pTempRef;
+    uint64_t spOriginalExtra_pPtr;
+    uint64_t str3DRendererName_pData;
+    uint64_t QueuedDisplayItem_pObject;
+    uint64_t QueuedDisplayItem_spStackData_pPtr;
     uint64_t unkD8;
-    uint64_t unkE0;
-    uint8_t unkE8;
+    uint64_t pItemBase;
+    uint8_t DisableInputUserCount;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -1694,7 +1694,7 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t spDebugModeGeom_m_pObject;
     Inventory3DManager inventory3DManager;
 };
 
@@ -1726,36 +1726,36 @@ public:
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie_pObject;
+    uint64_t CustomRendererName_pData;
+    uint64_t MenuName_pData;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t ShaderFXObjectsA_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pFilterHolder__Myptr;
+    uint64_t pButtonHintBar_mc__Myptr;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
-    uint64_t unkB0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkB8;
     uint64_t unkC0;
     uint64_t unkC8;
-    uint64_t unkD0;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkD8;
     uint64_t unkE0;
     uint64_t unkE8;
-    uint64_t unkF0;
+    uint64_t DataObj_pObjectInterface;
     uint64_t unkF8;
-    uint64_t unk100;
-    uint64_t unk108;
+    uint64_t DataObj_mValue;
+    uint64_t DataObj_DataAux;
     PipboyStatsMenu statsMenu;
     PipboySpecialMenu specialMenu;
     PipboyPerksMenu perksMenu;
@@ -1779,7 +1779,7 @@ void PipboyMenu::OnLeavePage(uint32_t page)
         BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(static_cast<UserEvents::INPUT_CONTEXT_ID>(0x17));
         break;
     case 1:
-        ++BSTSingletonSDMBase_pinstanceS_PipboyManager->inventory3DManager.unkE8;
+        ++BSTSingletonSDMBase_pinstanceS_PipboyManager->inventory3DManager.DisableInputUserCount;
         BSTSingletonSDMBase_pinstanceS_PipboyManager->inventory3DManager.ClearModel();
         PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &inventoryMenu, 3);
         break;
@@ -1854,8 +1854,8 @@ class PipboySubMenu
 {
 public:
     void* vtbl;  // +0x00
-    void* unk08;  // +0x08
-    void* unk10;  // +0x10
+    void* rDataObj;  // +0x08
+    void* rMenuObj;  // +0x10
 };
 
 class PipboyStatsMenu : public PipboySubMenu
@@ -1895,13 +1895,13 @@ class PipboyPlayerInfoMenu : public PipboySubMenu
 class PipboyMapMenu : public PipboySubMenu
 {
 public:
-    uint64_t unk18;  // +0x18
+    uint64_t WorldMapTexture_spGamebryoTexture_m_pObject;  // +0x18
     uint64_t unk20;  // +0x20
-    uint64_t unk28;  // +0x28
-    uint64_t unk30;  // +0x30
+    uint64_t WorldMapTexture_TexturePath_pData;  // +0x28
+    uint64_t MapPageObj_pObjectInterface;  // +0x30
     uint64_t unk38;  // +0x38
-    uint64_t unk40;  // +0x40
-    uint64_t unk48;  // +0x48
+    uint64_t MapPageObj_mValue;  // +0x40
+    uint64_t MapPageObj_DataAux;  // +0x48
     uint64_t unk50;  // +0x50
     uint64_t unk58;  // +0x58
     bool CheckFastTravel(unsigned int aiIndex);
@@ -1910,7 +1910,7 @@ public:
 class PipboyRadioMenu : public PipboySubMenu
 {
 public:
-    bool unk18;  // +0x18
+    bool bRadioModeOn;  // +0x18
     void ToggleRadioMode();
 };
 
@@ -1950,14 +1950,14 @@ public:
     uint64_t unk020;  // +0x020
     uint64_t unk028;  // +0x028
     uint64_t unk030;  // +0x030
-    uint64_t unk038;  // +0x038
+    uint64_t spDebugModeGeom_m_pObject;  // +0x038
     uint64_t unk040;  // +0x040
     uint64_t unk048;  // +0x048
     uint64_t unk050;  // +0x050
     uint64_t unk058;  // +0x058
     uint64_t unk060;  // +0x060
     uint64_t unk068;  // +0x068
-    uint64_t unk070;  // +0x070
+    uint64_t _3DModelManager_LoadedModelsA_pBuffer;  // +0x070
     uint64_t unk078;  // +0x078
     uint64_t unk080;  // +0x080
     uint64_t unk088;  // +0x088
@@ -1972,15 +1972,15 @@ public:
     uint64_t unk0d0;  // +0x0d0
     uint64_t unk0d8;  // +0x0d8
     uint64_t unk0e0;  // +0x0e0
-    uint64_t unk0e8;  // +0x0e8
-    uint64_t unk0f0;  // +0x0f0
-    uint64_t unk0f8;  // +0x0f8
-    uint64_t unk100;  // +0x100
-    uint64_t unk108;  // +0x108
-    uint64_t unk110;  // +0x110
+    uint64_t _3DModelManager_spLoadTask_m_pObject;  // +0x0e8
+    uint64_t _3DModelManager_pTempRef;  // +0x0f0
+    uint64_t _3DModelManager_spOriginalExtra_pPtr;  // +0x0f8
+    uint64_t _3DModelManager_str3DRendererName_pData;  // +0x100
+    uint64_t _3DModelManager_QueuedDisplayItem_pObject;  // +0x108
+    uint64_t _3DModelManager_QueuedDisplayItem_spStackData_pPtr;  // +0x110
     uint64_t unk118;  // +0x118
-    uint64_t unk120;  // +0x120
-    uint8_t unk128;  // +0x128
+    uint64_t _3DModelManager_pItemBase;  // +0x120
+    uint8_t _3DModelManager_DisableInputUserCount;  // +0x128
 };
 
 class PipboyDataManager;
@@ -2032,9 +2032,9 @@ void PipboyMenu::OnEnterPage(unsigned int aPage)
         break;
     case 1:
         BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(DEFAULT_OBJECT_PIPBOY_INVENTORY, ActionInput::ACTIONPRIORITY_2);
-        if (BSTSingletonSDMBase_pinstanceS_PipboyManager->unk128)
+        if (BSTSingletonSDMBase_pinstanceS_PipboyManager->_3DModelManager_DisableInputUserCount)
         {
-            --BSTSingletonSDMBase_pinstanceS_PipboyManager->unk128;
+            --BSTSingletonSDMBase_pinstanceS_PipboyManager->_3DModelManager_DisableInputUserCount;
         }
         PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, InventoryMenuObj, 3);
         break;
@@ -2054,7 +2054,7 @@ void PipboyMenu::OnEnterPage(unsigned int aPage)
         }
         break;
     case 4:
-        if (!RadioMenuObj.unk18)
+        if (!RadioMenuObj.bRadioModeOn)
         {
             RadioMenuObj.ToggleRadioMode();
         }

@@ -835,7 +835,7 @@ struct hkcdPlanarGeometry
 {
     void copyVerticesCacheFrom(Object5* other);
     uint8_t pad0[0x28];
-    void* m28; // +0x28
+    void* m_vertices_m_pntr; // +0x28
 };
 
 struct Object5
@@ -900,11 +900,11 @@ void hkcdPlanarGeometry::copyVerticesCacheFrom(Object5* other)
     {
         value4 = 0;
     }
-    if (this->m28 != 0 && (void*)this->m28 != (void*)value4)
+    if (this->m_vertices_m_pntr != 0 && (void*)this->m_vertices_m_pntr != (void*)value4)
     {
-        HkRemoveReference(this->m28);
+        HkRemoveReference(this->m_vertices_m_pntr);
     }
-    this->m28 = value4;
+    this->m_vertices_m_pntr = value4;
     Object7* value5 = 0;
     if (other->m28 != 0)
     {
@@ -1594,7 +1594,7 @@ namespace ns_hkArray_hkFindUniquePositionsUtil_Entry_hkContainerHeapAllocator_dt
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1632,7 +1632,7 @@ namespace ns_hkArray_hkIntVector_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2426,7 +2426,7 @@ namespace ns_hkArrayBase_clearAndDeallocate_VertexIdDiscriminant {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2489,7 +2489,7 @@ namespace ns_hkArrayBase_hkIntVector_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2524,7 +2524,7 @@ namespace ns_hkArrayBase_hkVector4d_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2559,7 +2559,7 @@ namespace ns_hkArrayBase_hkcdPlanarGeometryPredicates_Orientation_clearAndDeallo
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -3313,7 +3313,7 @@ namespace ns_hkArray_hkIntVector_hkContainerHeapAllocator_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -3351,7 +3351,7 @@ namespace ns_hkArray_hkVector4d_hkContainerHeapAllocator_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

@@ -476,7 +476,7 @@ struct NiUpdateData {
     uint32_t unk04;
     void* culler;      // 08
     uint64_t flags;    // 10
-    uint32_t unk18;    // 18
+    uint32_t FadeNodeDepth;    // 18
 };
 
 // src: RTTI (.?AVNiAVObject@@) seen through its vtable slot 48, Update(NiUpdateData&, flags) (reasoned); a separate
@@ -630,7 +630,7 @@ bool Update(BSPSysHavokUpdateModifier* modifier, float time, ParticleData* data)
         update.time = particle->age;
         update.culler = 0;
         update.flags = 1;
-        update.unk18 = 0;
+        update.FadeNodeDepth = 0;
         mesh->Update(update, 0);
         particle->lastUpdate = time;
     }
@@ -1207,10 +1207,10 @@ public:
     const void* const* vtable;  // 0x00
     uint64_t unk08, unk10, unk18, unk20, unk28;
     const void* const* unk30;
-    void* unk38;
+    void* m_kMeshes_m_pBase;
     uint64_t unk40;
-    DeletingMember* unk48;
-    RefCountedHandle* unk50;
+    DeletingMember* pCollisionObjectHandler;
+    RefCountedHandle* spRotationModifier_m_pObject;
 
     void* BSPSysHavokUpdateModifier_scalar_deleting_dtor(uint32_t flags);
 };
@@ -1222,17 +1222,17 @@ void* BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier_scalar_deleting_dtor(
 {
     vtable = BSPSysHavokUpdateModifier_vftable;
 
-    if (unk48) {
-        delete unk48;
-        unk48 = 0;
+    if (pCollisionObjectHandler) {
+        delete pCollisionObjectHandler;
+        pCollisionObjectHandler = 0;
     }
 
-    RefCountedHandle* handle = unk50;
+    RefCountedHandle* handle = spRotationModifier_m_pObject;
     if (handle && _InterlockedDecrement(&handle->refCount) == 0)
         handle->DeleteThis();
 
     unk30 = NiTArray_vftable_NiAVObject_NiTNewInterface;
-    NiTNewInterface_NiPointer_NiAVObject_Deallocate(unk38);
+    NiTNewInterface_NiPointer_NiAVObject_Deallocate(m_kMeshes_m_pBase);
     NiPSysModifier_dtor(this);
 
     if (flags & 1) {

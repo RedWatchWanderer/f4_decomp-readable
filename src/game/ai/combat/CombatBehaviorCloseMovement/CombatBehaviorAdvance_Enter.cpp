@@ -193,8 +193,8 @@ public:
   virtual void GetObjectType();
   virtual void SaveGame();
   virtual void LoadGame();
-  virtual void vf5();
-  virtual void vf6();
+  virtual void Update();
+  virtual void Queue();
   virtual void Start();
   char pathState[0x20 - 0x10];
   AITimer RetryTimer;

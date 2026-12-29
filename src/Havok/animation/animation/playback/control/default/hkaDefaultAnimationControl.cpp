@@ -270,15 +270,15 @@ struct AnimationTarget {
 
 struct hkaDefaultAnimationControl {
     uint8_t unknown000[0x10];
-    float unknown010;
+    float m_localTime;
     uint8_t unknown014[0x24];
-    AnimationTarget* unknown038;
+    AnimationTarget* m_binding_m_pntr;
 };
 
 void hkaDefaultAnimationControl_samplePartialTracks(const hkaDefaultAnimationControl* object, unsigned int trackCount, hkQsTransformf* transforms, unsigned int count, float* weights)
 {
-    TrackDispatcher* dispatcher = object->unknown038->unknown018;
-    dispatcher->unknown028(object->unknown010, trackCount, transforms, count, weights);
+    TrackDispatcher* dispatcher = object->m_binding_m_pntr->unknown018;
+    dispatcher->unknown028(object->m_localTime, trackCount, transforms, count, weights);
 }
 }   // namespace ns_hkaDefaultAnimationControl_samplePartialTracks
 
@@ -604,7 +604,7 @@ namespace ns_hkArray_hkaDefaultAnimationControlListener_hkContainerHeapAllocator
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -825,7 +825,7 @@ namespace ns_hkArray_clearAndDeallocate_hkaDefaultAnimationControlListener {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

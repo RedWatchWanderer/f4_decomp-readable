@@ -60,10 +60,10 @@ class BGSSceneAction
 {
 public:
     virtual void VFunc0();
-    virtual void VFunc1();
-    virtual void VFunc2();
-    virtual void VFunc3();
-    virtual void VFunc4();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
     virtual void Copy(BGSSceneAction* apCopy);
 
     uint32_t iActorID;
@@ -428,13 +428,13 @@ public:
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
@@ -445,11 +445,11 @@ public:
     NiPoint3 location;                      // d0
     float unkdc;                            // dc
     // src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes: the first base sub-object of Actor after it starts at 110)
-    uint64_t unke0;                         // e0
+    uint64_t data_pObjectReference;                         // e0
     uint64_t unke8;                         // e8
-    uint64_t unkf0;                         // f0
-    uint64_t unkf8;                         // f8
-    uint64_t unk100;                        // 100
+    uint64_t pLoadedData;                         // f0
+    uint64_t pInventoryList;                         // f8
+    uint64_t spExtraList_pPtr;                        // 100
     uint64_t unk108;                        // 108
 };
 
@@ -462,7 +462,7 @@ public:
     // src: PC_PDB_2019 (base sub-objects: MagicTarget at 110, ActorState at 128, six event sinks from 138,
     // IPostAnimationChannelUpdateFunctor at 168 and four event sources of 0x58 bytes each from 170)
     void* magicTarget;                      // 110  MagicTarget (its virtual table pointer)
-    uint64_t unk118;                        // 118
+    uint64_t pPostUpdateDispelList;                        // 118
     uint64_t unk120;                        // 120
     void* actorState;                       // 128  ActorState (its virtual table pointer)
     uint64_t unk130;                        // 130
@@ -475,7 +475,7 @@ public:
     void* postAnimationChannelUpdateFunctor;   // 168  IPostAnimationChannelUpdateFunctor
     // BSTEventSource<MovementMessageUpdateRequestImmediate>, 170 to 1c8
     uint64_t unk170;                        // 170
-    uint64_t unk178;                        // 178
+    uint64_t pSinksA_pBuffer;                        // 178
     uint64_t unk180;                        // 180
     uint64_t unk188;                        // 188
     uint64_t unk190;                        // 190
@@ -502,7 +502,7 @@ public:
     uint64_t unk228;                        // 228
     uint64_t unk230;                        // 230
     uint64_t unk238;                        // 238
-    uint64_t unk240;                        // 240
+    uint64_t pPendingRegistersA_pBuffer;                        // 240
     uint64_t unk248;                        // 248
     uint64_t unk250;                        // 250
     uint64_t unk258;                        // 258
@@ -517,7 +517,7 @@ public:
     uint64_t unk298;                        // 298
     uint64_t unk2a0;                        // 2a0
     uint64_t unk2a8;                        // 2a8
-    uint64_t unk2b0;                        // 2b0
+    uint64_t pPendingUnregistersA_pBuffer;                        // 2b0
     uint64_t unk2b8;                        // 2b8
     uint64_t unk2c0;                        // 2c0
     uint64_t unk2c8;                        // 2c8
@@ -598,22 +598,22 @@ class TESPackage : public TESForm
 public:
     uint64_t unk20;                         // 20  PACKAGE_DATA
     uint64_t unk28;                         // 28
-    uint64_t unk30;                         // 30  pPackData
-    uint64_t unk38;                         // 38  pPackLoc
-    uint64_t unk40;                         // 40  pPackTarg
-    uint64_t unk48;                         // 48  pIdleCollection
+    uint64_t pPackData;                         // 30  pPackData
+    uint64_t pPackLoc;                         // 38  pPackLoc
+    uint64_t pPackTarg;                         // 40  pPackTarg
+    uint64_t pIdleCollection;                         // 48  pIdleCollection
     uint64_t unk50;                         // 50  packSched
     uint64_t unk58;                         // 58
-    uint64_t unk60;                         // 60  packConditions
-    uint64_t unk68;                         // 68  pCombatStyle
-    uint64_t unk70;                         // 70  pOwnerQuest
-    uint64_t unk78;                         // 78  OnBegin
+    uint64_t packConditions_pHead;                         // 60  packConditions
+    uint64_t pCombatStyle;                         // 68  pCombatStyle
+    uint64_t pOwnerQuest;                         // 70  pOwnerQuest
+    uint64_t OnBegin_pIdle;                         // 78  OnBegin
     uint64_t unk80;                         // 80
     uint64_t unk88;                         // 88
-    uint64_t unk90;                         // 90  OnEnd
+    uint64_t OnEnd_pIdle;                         // 90  OnEnd
     uint64_t unk98;                         // 98
     uint64_t unka0;                         // a0
-    uint64_t unka8;                         // a8  OnChange
+    uint64_t OnChange_pIdle;                         // a8  OnChange
     uint64_t unkb0;                         // b0
     uint64_t unkb8;                         // b8
     PACKAGE_PROCEDURE_TYPE ePROCEDURE_TYPE; // c0
@@ -651,19 +651,19 @@ class BGSScene : public TESForm
 public:
     uint64_t unk20;             // 20
     uint64_t unk28;             // 28
-    uint64_t unk30;             // 30
+    uint64_t PhasesA_pBuffer;             // 30
     uint64_t unk38;             // 38
     uint64_t unk40;             // 40
-    uint64_t unk48;             // 48
+    uint64_t ActorsA_pBuffer;             // 48
     uint64_t unk50;             // 50
     uint64_t unk58;             // 58
-    uint64_t unk60;             // 60
+    uint64_t ActorFlagsA_pBuffer;             // 60
     uint64_t unk68;             // 68
     uint64_t unk70;             // 70
-    uint64_t unk78;             // 78
+    uint64_t ActorProgressionFlagsA_pBuffer;             // 78
     uint64_t unk80;             // 80
     uint64_t unk88;             // 88
-    uint64_t unk90;             // 90
+    uint64_t ActionsA_pBuffer;             // 90
     uint64_t unk98;             // 98
     uint64_t unka0;             // a0
     TESQuest* pParentQuest;     // a8

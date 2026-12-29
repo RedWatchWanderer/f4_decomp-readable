@@ -70,14 +70,14 @@ public:
     uint16_t heapCount;             // src: reasoned name
     uint16_t blockHeapCount;        // src: reasoned name
     UnkMemoryHeap** heaps;          // src: reasoned name
-    void* unk10;
+    void* pAllowOtherContextAllocs;
     void* heapMap[127];             // src: reasoned name
-    uint64_t unk410;
+    uint64_t pThreadScrapHeap;
     UnkMemoryHeap** blockHeaps;     // src: reasoned name
-    uint64_t unk420;
-    uint64_t unk428;
-    UnkMemoryHeap* unk430;
-    UnkMemoryHeap* unk438;
+    uint64_t pBigAllocHeap;
+    uint64_t pEmergencyHeap;
+    UnkMemoryHeap* pSmallBlockAllocator;
+    UnkMemoryHeap* pCompactingStore;
 };
 
 // src: PC_PDB_2019 0x140003ec0
@@ -87,13 +87,13 @@ void FreeUnalignedMemory(MemoryManager* manager, void* block);
 MemoryManager::~MemoryManager()
 {
     BSThreadEvent_KillSDM();
-    if (unk438) {
-        unk438->~UnkMemoryHeap();
-        unk438 = 0;
+    if (pCompactingStore) {
+        pCompactingStore->~UnkMemoryHeap();
+        pCompactingStore = 0;
     }
-    if (unk430) {
-        unk430->~UnkMemoryHeap();
-        unk430 = 0;
+    if (pSmallBlockAllocator) {
+        pSmallBlockAllocator->~UnkMemoryHeap();
+        pSmallBlockAllocator = 0;
     }
     if (heaps) {
         while (heapCount > 0) {
@@ -107,8 +107,8 @@ MemoryManager::~MemoryManager()
     }
     memset(heapMap, 0, sizeof(heapMap));
     initialized = false;
-    if (unk10) {
-        FreeUnalignedMemory(&MemoryManager::Instance(), unk10);
+    if (pAllowOtherContextAllocs) {
+        FreeUnalignedMemory(&MemoryManager::Instance(), pAllowOtherContextAllocs);
     }
     if (blockHeaps) {
         for (uint16_t i = 0; i < blockHeapCount - 1; ++i) {
@@ -887,15 +887,15 @@ class IMemoryHeap
 {
 public:
     virtual void v00();
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
-    virtual void v38();
-    virtual void v40();
-    virtual void v48();
+    virtual void Size();
+    virtual void GetMemoryStats();
+    virtual void ContainsBlockImpl();
+    virtual void AllocateAlignImpl();
+    virtual void DeallocateAlignImpl();
+    virtual void TryAllocateImpl();
+    virtual void GetName();
+    virtual void Allocate();
+    virtual void Deallocate();
     virtual bool PointerInHeap(const void* apMem) const;
 };
 
@@ -1078,10 +1078,10 @@ struct MemoryManager;
 
 struct MemoryManager
 {
-    int8_t m0; // +0x0
-    __forceinline MemoryManager& operator=(const MemoryManager& rhs_) { m0 = (&rhs_.m0)[0]; return *this; }
+    int8_t bInitialized; // +0x0
+    __forceinline MemoryManager& operator=(const MemoryManager& rhs_) { bInitialized = (&rhs_.bInitialized)[0]; return *this; }
     ~MemoryManager() throw() {}
-    __forceinline MemoryManager(const MemoryManager& rhs_) { m0 = (&rhs_.m0)[0]; }
+    __forceinline MemoryManager(const MemoryManager& rhs_) { bInitialized = (&rhs_.bInitialized)[0]; }
     MemoryManager() {}
 };
 
@@ -1092,7 +1092,7 @@ void MemoryManager_SpecifyMemoryLayout(void*);
 void MemoryManager_Initialize(MemoryManager* apThis)
 {
     MemoryManager_SpecifyMemoryLayout(apThis);
-    (&apThis->m0)[0] = 1;
+    (&apThis->bInitialized)[0] = 1;
     MemoryManager_SpecifyPools(apThis);
     etMemContextS = etMemContextS;
 }

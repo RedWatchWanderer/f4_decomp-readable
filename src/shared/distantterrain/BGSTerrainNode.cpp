@@ -784,7 +784,7 @@ namespace BSResource {
         unsigned int GetState() const { return flags & 0x70000000; }
         bool IsLoaded() const { unsigned int s = GetState(); return s == 0x30000000 || s == 0x40000000; }
 
-        uint8_t unk00[0x0c];
+        uint8_t pNode[0x0c];
         volatile unsigned int flags;
         uint8_t unk10[0x20 - 0x10];
         void* pData;
@@ -798,7 +798,7 @@ public:
     void Hide();
     void Show();
 
-    uint8_t unk00[0x21];
+    uint8_t pNode[0x21];
     bool bAttached;
 };
 
@@ -808,7 +808,7 @@ class BGSDistantObjectBlock {
 public:
     void Attach();
 
-    void* unk00;
+    void* pNode;
     NiAVObject* spNode;
     uint8_t unk10[0x29 - 0x10];
     bool bAttached;
@@ -828,7 +828,7 @@ extern unsigned int BGSTerrainNode_Settings_uLockedObjectMapLOD;   // object LOD
 // src: PC_PDB_2019 (class name)
 class BGSTerrainManager {
 public:
-    uint8_t unk00[0x20];
+    uint8_t pNode[0x20];
     unsigned int uiMinLevel;
 };
 
@@ -1010,7 +1010,7 @@ private:
     BGSTerrainNode* children;
     BGSTerrainNode* parent;
     unsigned int state;
-    float fade;
+    float uiNodeNumber;
     short x;
     short y;
 };
@@ -1061,7 +1061,7 @@ namespace BSResource {
         unsigned int GetState() const { return flags & 0x70000000; }
         bool IsLoaded() const { unsigned int s = GetState(); return s == 0x30000000 || s == 0x40000000; }
 
-        uint8_t unk00[0x0c];
+        uint8_t pNode[0x0c];
         volatile unsigned int flags;
         uint8_t unk10[0x20 - 0x10];
         void* pData;
@@ -1075,7 +1075,7 @@ public:
     void Hide();
     void Show();
 
-    uint8_t unk00[0x21];
+    uint8_t pNode[0x21];
     bool bAttached;
 };
 
@@ -1085,7 +1085,7 @@ class BGSDistantObjectBlock {
 public:
     void Attach();
 
-    void* unk00;
+    void* pNode;
     NiAVObject* spNode;
     uint8_t unk10[0x29 - 0x10];
     bool bAttached;
@@ -1108,7 +1108,7 @@ extern unsigned int BGSTerrainNode_Settings_uLockedObjectMapLOD;   // object LOD
 // src: PC_PDB_2019 (class name)
 class BGSTerrainManager {
 public:
-    uint8_t unk00[0x20];
+    uint8_t pNode[0x20];
     unsigned int uiMinLevel;
 };
 

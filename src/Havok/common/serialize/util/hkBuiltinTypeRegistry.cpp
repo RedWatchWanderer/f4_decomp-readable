@@ -47,8 +47,8 @@ extern hkVtableClassRegistry_x* hkSingleton_hkVtableClassRegistry_s_instance;
 
 class hkBuiltinTypeRegistry {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void v0(); virtual void v1(); virtual void getClassType(); virtual void deleteThisReferencedObject();
+    virtual void getTypeInfoRegistry(); virtual void getClassNameRegistry(); virtual void getVtableClassRegistry();
     virtual void addType(const hkTypeInfo* info, const hkClass* klass);
 };
 
@@ -159,7 +159,7 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(hkCache
 struct hkClassNameRegistry
 {
     const void* vtable;
-    uint32_t field08;
+    uint32_t m_memSizeAndRefCount;
     uint8_t pad0C[4];
 };
 
@@ -176,7 +176,7 @@ hkDynamicClassNameRegistry::hkDynamicClassNameRegistry(char const* name)
 {
     m_name = name;
     vtable = hkDynamicClassNameRegistry_vftable;
-    field08 = 0xffff0001u;
+    m_memSizeAndRefCount = 0xffff0001u;
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(&m_map, hkStringMapOperations());
 }
 }   // namespace ns_hkDynamicClassNameRegistry_ctor
@@ -1340,9 +1340,9 @@ public:
 };
 class hkTypeInfoRegistry {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9();
+    virtual void v0(); virtual void v1(); virtual void getClassType(); virtual void deleteThisReferencedObject();
+    virtual void registerTypeInfo(); virtual void finishLoadedObject(); virtual void cleanupLoadedObject(); virtual void merge();
+    virtual void getTypeInfo(); virtual void v9();
     virtual void registerClassList(const hkClass* const* classes);  // slot 10, 0x50
 };
 class hkDumbRegistry {

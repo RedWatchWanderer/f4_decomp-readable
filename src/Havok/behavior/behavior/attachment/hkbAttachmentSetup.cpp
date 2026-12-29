@@ -10,26 +10,26 @@ extern "C" void* hkbAttachmentSetup_vftable;
 
 struct hkbAttachmentSetup {
     void* vtable;
-    uint32_t unk08;
+    uint32_t m_memSizeAndRefCount;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint8_t unk2c;
+    uint32_t m_fixUpGain;
+    uint32_t m_maxLinearDistance;
+    uint32_t m_maxAngularDistance;
+    uint8_t m_attachmentType_m_storage;
 };
 
 extern "C" hkbAttachmentSetup* hkbAttachmentSetup_ctor(hkbAttachmentSetup* self)
 {
     self->vtable = &hkbAttachmentSetup_vftable;
-    self->unk08 = 0xffff0001;
+    self->m_memSizeAndRefCount = 0xffff0001;
     self->unk10 = 0;
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 0x18) = 0x3e99999aULL;
-    self->unk20 = 0;
-    self->unk24 = 0x3f800000;
-    self->unk28 = 0x43340000;
+    self->m_fixUpGain = 0;
+    self->m_maxLinearDistance = 0x3f800000;
+    self->m_maxAngularDistance = 0x43340000;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->unk2c = 0;
+    self->m_attachmentType_m_storage = 0;
     return self;
 }
 }   // namespace ns_hkbAttachmentSetup_ctor

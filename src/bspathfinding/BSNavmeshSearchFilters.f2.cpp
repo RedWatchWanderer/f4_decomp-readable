@@ -45,7 +45,7 @@ struct BSPathingDoorData {
 };
 
 struct BSPathingAvoidNodeArray {
-    uint64_t unk00;
+    uint64_t pBuffer;
     uint64_t unk08;
     uint64_t unk10;
     long refCount;
@@ -84,7 +84,7 @@ struct BSPathingRestrictions {
 
 struct BSPathingSearchParameters {
     uint64_t unk00;
-    uint16_t unk08;
+    uint16_t uiRetryCount;
     uint8_t flags;
     uint8_t pad0b[5];
 };
@@ -261,7 +261,7 @@ struct NavmeshSearchTraversalData {
     uint64_t unk20;
     uint32_t uiEdge;
     uint32_t unk2c;
-    uint64_t unk30;
+    uint64_t hToTri_pNavMesh;
     uint64_t unk38;
     const uint16_t* pTriangle;
 };

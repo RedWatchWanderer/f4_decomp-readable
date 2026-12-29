@@ -308,10 +308,10 @@ public:
     void ClosedownPipboy();
 
     uint8_t unk0[0x1c];
-    uint32_t m_1c;
+    uint32_t hPipboyHumSound_iSoundID;
     uint8_t unk1[0x1a8];
     uint8_t m_1c8[8];
-    uint8_t m_1d0;
+    uint8_t bPipboyActive_OptionalValue_AlignedBuffer;
     uint8_t unk2[3];
     BSSpinLock m_1d4;
 };
@@ -322,7 +322,7 @@ void PipboyManager::ClosedownPipboy() {
     uint8_t active;
     {
         BSAutoLock<BSSpinLock> guard(m_1d4);
-        active = m_1d0;
+        active = bPipboyActive_OptionalValue_AlignedBuffer;
     }
     if (active) {
         bool val = false;
@@ -331,7 +331,7 @@ void PipboyManager::ClosedownPipboy() {
         PipboyManager_DisablePipboyShader(this);
         PipboyManager_StopAnimationGraphListening(this);
         uint16_t ms = BSAudioUtil_ClampFadeTimeSeconds(fPipboyLoopFadeTimeSeconds_uValue_str);
-        BSSoundHandle_FadeOutAndRelease(&m_1c, ms);
+        BSSoundHandle_FadeOutAndRelease(&hPipboyHumSound_iSoundID, ms);
         Actor* player = pPlayer_2;
         if (player->pCurrentProcess) {
             AIProcess_SetWeaponBonesCulled(player->pCurrentProcess, *player, false, 0);

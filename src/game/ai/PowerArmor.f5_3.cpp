@@ -54,14 +54,14 @@ template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BST
 class ActorValueOwner {
   public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void GetActorValue();
+    virtual void GetPermanentActorValue();
     virtual float GetValue(const ActorValueInfo &arInfo);
-    virtual void v4();
-    virtual void v5();
+    virtual void SetBaseActorValue();
+    virtual void ModBaseActorValue();
     virtual void ModifyValue(int aeModifier, const ActorValueInfo &arInfo, float afDelta);
-    virtual void v7();
-    virtual void v8();
+    virtual void GetModifier();
+    virtual void RestoreActorValue();
     virtual void SetBaseValue(const ActorValueInfo &arInfo, float afValue);
 };
 

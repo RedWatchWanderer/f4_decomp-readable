@@ -76,48 +76,48 @@ extern void MemoryManager_Deallocate(BSSpinLock* lock, void* payload, int flags)
 // Layout: the payload pointer lives at 0x160 and the sub-object at 0x158.
 struct TESKey {
     void* unk00;
-    void* unk08;
+    void* SourceFiles_pArray;
     void* unk10;
     void* unk18;
     void* unk20;
     void* unk28;
     void* unk30;
-    void* unk38;
+    void* ObjectTemplate_ItemA_pBuffer;
     void* unk40;
     void* unk48;
     void* unk50;
-    void* unk58;
-    void* unk60;
+    void* PreviewTransform_pTransform;
+    void* SoundTagComponent;
     void* unk68;
-    void* unk70;
+    void* strFullName_StringData_pData;
     void* unk78;
-    void* unk80;
-    void* unk88;
-    void* unk90;
-    void* unk98;
+    void* cModel_pData;
+    void* pTexturesA;
+    void* pMaterialsA;
+    void* pAddonsA;
     void* unka0;
-    void* unka8;
+    void* pSwapForm;
     void* unkb0;
     void* unkb8;
-    void* unkc0;
+    void* TextureName_pData;
     void* unkc8;
     void* unkd0;
     void* unkd8;
     void* unke0;
     void* unke8;
-    void* unkf0;
+    void* pData;
     void* unkf8;
     void* unk100;
-    void* unk108;
+    void* Icon_TextureName_pData;
     void* unk110;
-    void* unk118;
-    void* unk120;
+    void* pPickupSound;
+    void* pPutdownSound;
     void* unk128;
     void* unk130;
-    void* unk138;
+    void* pKeywordsA;
     void* unk140;
     void* unk148;
-    void* unk150;
+    void* pFeaturedItemMessage;
     uint64_t sub158;
     void* payload160;
 };
@@ -142,8 +142,8 @@ struct TESFile
 {
     uint64_t unk000[86];
     uint16_t version;            // +0x2b0
-    uint16_t unk2b2;
-    uint32_t unk2b4;
+    uint16_t m_currentform_sVCVersion;
+    uint32_t m_currentchunkID;
     uint32_t chunkSize;          // +0x2b8
 };
 

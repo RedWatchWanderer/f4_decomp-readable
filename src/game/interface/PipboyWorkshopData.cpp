@@ -232,7 +232,7 @@ class PipboyWorkshopData
 {
 public:
     virtual void Unk00();
-    virtual void Unk08();
+    virtual void Populate();
     void DoClearData();
 
     uint8_t pad008[0xa0];

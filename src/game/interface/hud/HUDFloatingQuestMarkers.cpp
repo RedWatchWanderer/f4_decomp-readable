@@ -721,18 +721,18 @@ uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocat
 // Scrap allocator with an embedded array of eight-byte elements.
 class BSScrapArrayAllocator {
 public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t pScrapHeap;
+    uint64_t pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unk14;
     BSTArrayBase array;
 };
 
 // Constructs a scrap allocator with room for capacity elements.  src: RTTI
 BSScrapArrayAllocator* BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_ctor(BSScrapArrayAllocator* self, uint32_t capacity) {
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
+    self->pScrapHeap = 0;
+    self->pBuffer = 0;
+    self->uiAllocSize = 0;
     BSTArrayBase_ctor(&self->array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(self);
     BSTArrayBase_InitialReserve(&self->array, functor, capacity, 8);

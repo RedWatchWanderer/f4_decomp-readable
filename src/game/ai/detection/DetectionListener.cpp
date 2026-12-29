@@ -202,13 +202,13 @@ extern "C" char MemoryManager_Instance_cbuffer;
 struct DetectionCollector {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t KnowledgeArray_pBuffer;
 };
 
 extern "C" DetectionCollector* DetectionCollector_scalar_deleting_dtor(DetectionCollector* self, int flags)
 {
     self->vtable = &DetectionCollector_vftable;
-    BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_dtor(&self->unk10);
+    BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_dtor(&self->KnowledgeArray_pBuffer);
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {

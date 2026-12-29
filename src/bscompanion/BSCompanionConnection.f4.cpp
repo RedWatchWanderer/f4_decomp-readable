@@ -110,10 +110,10 @@ struct BSCompanionConnection {
     };
 
     virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
+    virtual void IsConnected() = 0;
+    virtual void Disconnect() = 0;
+    virtual void RegisterOnDisconnect() = 0;
+    virtual void UnregisterOnDisconnect() = 0;
     virtual void SendData(unsigned char* data, uint64_t size) = 0;
 
     unsigned char KeepAliveReceiveTimer[0x10];

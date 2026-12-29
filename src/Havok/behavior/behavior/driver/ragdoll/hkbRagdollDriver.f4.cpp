@@ -128,14 +128,14 @@ public:
 class hkbRagdollInterface : public hkReferencedObject {
 public:
     virtual bool isInWorld() const;
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
+    virtual void clone();
+    virtual void scaleBy();
+    virtual void getRigidBodyOfBone();
+    virtual void getConstraintOfBone();
+    virtual void updateConstraints();
     virtual const hkaSkeleton* getSkeleton() const;
-    virtual void v11();
-    virtual void v12();
+    virtual void setSkeleton();
+    virtual void getPoseWorldSpace();
     virtual void setPoseWorldSpace(const hkQsTransformf* poseWS);
 };
 

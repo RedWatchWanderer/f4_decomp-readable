@@ -100,8 +100,8 @@ public:
     uint64_t unk18;
     uint64_t Start_Location_pNavMesh;
     uint64_t Start_Location_pNavMeshes;
-    uint64_t unk30;
-    uint16_t unk38;
+    uint64_t Start_Location_spCell_pPtr;
+    uint16_t Start_Location_usTriangle;
     uint8_t Start_Location_uiFlags;
     unsigned char bStartMoving : 1;   // 0x3b
     unsigned char bStopFirst : 1;
@@ -110,30 +110,30 @@ public:
     uint32_t unk44;
     float fGoalSpeed;   // 0x48
     uint32_t Goal_TargetPoint_y;
-    uint32_t unk50;
+    uint32_t Goal_TargetPoint_z;
     float fMinSpeed;   // 0x54
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint16_t unk80;
+    uint64_t Goal_Location_pNavMesh;
+    uint64_t Goal_Location_pNavMeshes;
+    uint64_t Goal_Location_spCell_pPtr;
+    uint16_t Goal_Location_usTriangle;
     uint8_t Goal_Location_uiFlags;
     unsigned char ucSpeedFlags;   // 0x83
     uint32_t unk84;
     uint64_t unk88;
     float fPathLength;   // 0x90
     uint32_t unk94;
-    uint64_t unk98;
+    uint64_t Restrictions_spAvoidNodeArray_m_pObject;
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
-    uint16_t unkb8;
+    uint16_t SearchParameters_uiRetryCount;
     unsigned short usFlags;   // 0xba
     uint32_t unkbc;
     uint64_t unkc0;
     uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t ActorAttributes_spLockData_pPtr;
     unsigned int uiFlags;   // 0xd8
     uint32_t unkdc;
 };
@@ -147,11 +147,11 @@ public:
     uint64_t unke8;
     uint64_t unkf0;
     uint64_t unkf8;
-    uint64_t unk100;
+    uint64_t spDefaultParameters_pPtr;
     int iDistanceMode;   // 0x108
     float fDistances[4];   // 0x10c
     uint32_t unk11c;
-    uint64_t unk120;
+    uint64_t OptionalStartArray_pBuffer;
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;
@@ -198,10 +198,10 @@ public:
     virtual void R230(); virtual void R231(); virtual void R232(); virtual void R233(); virtual void R234(); virtual void R235(); virtual void R236(); virtual void R237(); virtual void R238(); virtual void R239();
     virtual void R240(); virtual void R241(); virtual void R242(); virtual void R243(); virtual void R244(); virtual void R245(); virtual void R246(); virtual void R247(); virtual void R248();
     virtual void InterruptSitSleep();
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;   // 0x10
     uint32_t iFormID;
-    uint16_t unk18;
+    uint16_t sInGameFormFlags;
     uint8_t formType;   // 0x1a
     uint8_t unk1b;
     uint32_t unk1c;
@@ -250,16 +250,16 @@ public:
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
-    uint64_t unkb8;
+    uint64_t pParentCell;
     uint64_t unkc0;
     uint64_t unkc8;
     uint64_t unkd0;
     uint64_t unkd8;
-    uint64_t unke0;
+    uint64_t data_pObjectReference;
     uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList_pPtr;
     uint64_t unk108;
     uint64_t unk110;
     uint64_t pPostUpdateDispelList;
@@ -337,9 +337,9 @@ public:
 class AIProcess
 {
 public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMiddleLow;
+    uint64_t pMiddleHigh;
+    uint64_t pHigh;
     uint64_t unk18;
     TESPackage* pRunningPackage;   // 0x20
     void ClearDefaultHeadTrackTarget(Actor* apActor);
@@ -414,7 +414,7 @@ class IPackageDataAIWorldLocationHandle : public IPackageDataBase, public Proced
 struct BGSProcessParams
 {
     Actor* pActor;
-    void* unk08;
+    void* pQuest;
     void* key;   // 0x10
     void* pPackage;   // 0x18
 };

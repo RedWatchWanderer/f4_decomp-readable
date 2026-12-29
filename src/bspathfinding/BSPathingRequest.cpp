@@ -208,13 +208,13 @@ struct BSPathingRequest
     uint8_t pad11[0x47];
     unsigned char m58; // +0x58
     uint8_t pad59[0x3f];
-    void* m98; // +0x98
+    void* Restrictions_spAvoidNodeArray_m_pObject; // +0x98
     uint8_t pada0[0x30];
-    Object4* md0; // +0xd0
+    Object4* ActorAttributes_spLockData_pPtr; // +0xd0
     uint8_t padd8[0x8];
     unsigned char me0; // +0xe0
     uint8_t pade1[0x1f];
-    Object3* m100; // +0x100
+    Object3* spDefaultParameters_pPtr; // +0x100
     uint8_t pad108[0x18];
     unsigned char m120; // +0x120
 };
@@ -276,26 +276,26 @@ BSPathingRequest::~BSPathingRequest()
     }
     BSTArrayBase_dtor(&sub->m10);
     BSTArrayHeapAllocator_dtor(sub);
-    if (this->m100 != 0)
+    if (this->spDefaultParameters_pPtr != 0)
     {
-        Object3* value12 = this->m100;
-        if (_InterlockedDecrement((long*)&this->m100->m8) == 0)
+        Object3* value12 = this->spDefaultParameters_pPtr;
+        if (_InterlockedDecrement((long*)&this->spDefaultParameters_pPtr->m8) == 0)
         {
             value12->vf0(1);
         }
     }
     MovementActorAvoidanceParameters_dtor(&this->me0);
-    if (this->md0 != 0)
+    if (this->ActorAttributes_spLockData_pPtr != 0)
     {
-        Object4* value15 = this->md0;
-        if (_InterlockedDecrement((long*)&this->md0->m8) == 0)
+        Object4* value15 = this->ActorAttributes_spLockData_pPtr;
+        if (_InterlockedDecrement((long*)&this->ActorAttributes_spLockData_pPtr->m8) == 0)
         {
             value15->vf0(1);
         }
     }
-    if (this->m98 != 0)
+    if (this->Restrictions_spAvoidNodeArray_m_pObject != 0)
     {
-        BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(this->m98);
+        BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(this->Restrictions_spAvoidNodeArray_m_pObject);
     }
     BSPathingLocation_dtor(&this->m58);
     BSPathingLocation_dtor(&this->m10);
@@ -1214,9 +1214,9 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pNavMesh;
+    uint64_t pNavMeshes;
+    uint64_t spCell_pPtr;
     uint64_t unk28;
 };
 
@@ -1224,7 +1224,7 @@ class BSPathingStart
 {
 public:
     BSPathingLocation kLocation;
-    uint32_t unk30;
+    uint32_t Tangent;
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>

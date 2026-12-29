@@ -179,9 +179,9 @@ struct AddCellGrassTask {
     void* vtable;
     uint8_t unk08[0x58];
     void* ptr60;
-    uint32_t unk68;
-    uint32_t unk6c;
-    uint8_t unk70;
+    uint32_t x;
+    uint32_t y;
+    uint8_t bCancel;
 };
 
 extern "C" AddCellGrassTask* AddCellGrassTask_ctor(AddCellGrassTask* self, void* arg)
@@ -189,8 +189,8 @@ extern "C" AddCellGrassTask* AddCellGrassTask_ctor(AddCellGrassTask* self, void*
     QueuedFile_ctor(self, 4, 0, true);
     self->vtable = &AddCellGrassTask_vftable;
     self->ptr60 = arg;
-    self->unk70 = 0;
-    TESObjectCELL_GetDataXandY(arg, &self->unk68, &self->unk6c);
+    self->bCancel = 0;
+    TESObjectCELL_GetDataXandY(arg, &self->x, &self->y);
     return self;
 }
 }   // namespace ns_AddCellGrassTask_ctor

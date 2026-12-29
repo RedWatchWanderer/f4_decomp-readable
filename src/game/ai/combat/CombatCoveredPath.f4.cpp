@@ -73,22 +73,22 @@ struct PathFollower {
 
 struct CombatPath {
     virtual void Slot0() throw();
-    virtual void Slot1() throw();
-    virtual void Slot2() throw();
-    virtual void Slot3() throw();
-    virtual void Slot4() throw();
-    virtual void Slot5() throw();
-    virtual void Slot6() throw();
-    virtual void Slot7() throw();
+    virtual void DeleteThis() throw();
+    virtual void GetObjectType() throw();
+    virtual void SaveGame() throw();
+    virtual void LoadGame() throw();
+    virtual void Update() throw();
+    virtual void Queue() throw();
+    virtual void Start() throw();
     virtual void Slot8() throw();
     virtual bool GetDestination(BSPathingLocation& destination) const throw();
     virtual bool GetPathDistance(float& arfPathDistance) const throw();
-    virtual void Slot11() throw();
-    virtual void Slot12() throw();
+    virtual void CheckFinalPathSegment() throw();
+    virtual void CalculatePathLocation() throw();
     virtual void Slot13() throw();
     virtual void Slot14() throw();
-    virtual void Slot15() throw();
-    virtual void Slot16() throw();
+    virtual void SetAccelerationDecelerationMult() throw();
+    virtual void GetPathRequest() throw();
     virtual PathFollower* GetFollower() const throw();
     void* fields[7];
     unsigned int eInternalState;
@@ -187,7 +187,7 @@ public:
 
 class CombatPath : public NiRefObject {
 public:
-    virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06();
+    virtual void GetObjectType(); virtual void SaveGame(); virtual void LoadGame(); virtual void Update(); virtual void Queue();
     virtual void Start();   // slot 7
     void AddPathController(CombatPathController* apController);
     char pad10[4];
@@ -684,8 +684,8 @@ public:
     virtual bool Unknown50();
     virtual bool Unknown58();
     virtual bool Unknown60();
-    virtual bool Unknown68();
-    virtual bool Unknown70(BSTSmartPointer<BSPathingSolution>& arspSolution);
+    virtual bool DoReadPathingRequest();
+    virtual bool DoReadPathingSolution(BSTSmartPointer<BSPathingSolution>& arspSolution);
 };
 
 // How each type is read from a pathing stream.  src: f4decomp_symbols.json (BSPathingStream::Trait<T>::Read)
@@ -694,7 +694,7 @@ namespace BSPathingStream {
     struct Trait {
         static bool Read(BSPathingStreamRead& arStream, T& arValue)
         {
-            return arStream.Unknown70(arValue);
+            return arStream.DoReadPathingSolution(arValue);
         }
     };
 }
@@ -992,8 +992,8 @@ public:
     virtual bool Unknown50();
     virtual bool Unknown58();
     virtual bool Unknown60();
-    virtual bool Unknown68();
-    virtual bool Unknown70(BSTSmartPointer<BSPathingSolution>& arspSolution);
+    virtual bool DoReadPathingRequest();
+    virtual bool DoReadPathingSolution(BSTSmartPointer<BSPathingSolution>& arspSolution);
 };
 
 // How each type is read from a pathing stream.  src: f4decomp_symbols.json (BSPathingStream::Trait<T>::Read)
@@ -1002,7 +1002,7 @@ namespace BSPathingStream {
     struct Trait {
         static bool Read(BSPathingStreamRead& arStream, T& arValue)
         {
-            return arStream.Unknown70(arValue);
+            return arStream.DoReadPathingSolution(arValue);
         }
     };
 }
@@ -1547,11 +1547,11 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t Location_pNavMesh;
+    uint64_t Location_pNavMeshes;
+    uint64_t Location_spCell_pPtr;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t spActionAtNode_pPtr;
     uint64_t unk38;
     uint64_t unk40;
 };

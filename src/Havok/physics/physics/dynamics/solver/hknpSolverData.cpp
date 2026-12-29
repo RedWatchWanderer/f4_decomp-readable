@@ -1539,13 +1539,13 @@ inline hkMemoryAllocator& hkContainerHeapAllocator::getAllocator()
 class hknpCsContactJacRange
 {
 public:
-    uint64_t unk00;
+    uint64_t m_startBlock;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_next;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_tempsRange_m_startBlock;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
@@ -1896,9 +1896,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -1948,9 +1948,9 @@ class hkMemoryAllocator
 {
 public:
     virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
+    virtual void blockAlloc() = 0;
     virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
+    virtual void bufAlloc() = 0;
     virtual void blockFree(void* p, int numBytes) = 0;
 };
 
@@ -1988,9 +1988,9 @@ namespace ns_hkArrayBase_hknpCsContactJacRange_clearAndDeallocate_hknpSolverData
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
-    virtual void v3();
+    virtual void bufAlloc();
     virtual void blockFree(void* p, int32_t numBytes);
 };
 
@@ -2334,9 +2334,9 @@ public:
         m_headerLo = 0;
         m_contactPtr = 0;
         m_activeFlag = 0;
-        m_acc0 = 0;
-        m_acc1 = 0;
-        m_acc2 = 0;
+        m_tempsRange_m_numElements = 0;
+        m_solveStateInfo_totalBytes = 0;
+        m_solveStateInfo_maxNumPoints = 0;
     }
 
     uint8_t pad00[0x0c];
@@ -2346,9 +2346,9 @@ public:
     uint8_t pad18[0x08];
     uint8_t m_activeFlag;
     uint8_t pad21[0x1b];
-    uint32_t m_acc0;
-    uint32_t m_acc1;
-    uint32_t m_acc2;
+    uint32_t m_tempsRange_m_numElements;
+    uint32_t m_solveStateInfo_totalBytes;
+    uint32_t m_solveStateInfo_maxNumPoints;
     uint8_t pad48[0x08];
 };
 

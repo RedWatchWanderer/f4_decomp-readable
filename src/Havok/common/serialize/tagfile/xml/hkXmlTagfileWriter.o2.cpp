@@ -370,8 +370,8 @@ void HandleMap::reserve(hkMemoryAllocator& alloc, int numElements) {
 // @f4 0x1417f3bb0
 namespace ns_hkArray_hkDataClass_MemberInfo_hkContainerTempAllocator_setSize {
 struct hkDataClass_MemberInfo {
- void* field00; void* field08; void* field10; void* field18;
- hkDataClass_MemberInfo():field00(0),field08(0),field10(0),field18(0){}
+ void* m_name; void* field08; void* field10; void* field18;
+ hkDataClass_MemberInfo():m_name(0),field08(0),field10(0),field18(0){}
 };
 // src: PC_PDB_2019 0x1417f3bb0
 void hkArray_hkDataClass_MemberInfo_hkContainerTempAllocator_setSize(hkArray<hkDataClass_MemberInfo,hkContainerTempAllocator>* self,int size){self->setSize(size);}

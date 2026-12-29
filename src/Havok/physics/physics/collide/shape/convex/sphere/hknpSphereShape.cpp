@@ -109,7 +109,7 @@ namespace ns_hknpSphereShape_ctor {
 class hkFinishLoadedObjectFlag
 {
 public:
-    int32_t unknown000;
+    int32_t m_finishing;
 };
 
 class hknpConvexShape
@@ -123,14 +123,14 @@ class hknpSphereShape : public hknpConvexShape
 {
 public:
     uint8_t unknown008[0x8];
-    uint16_t unknown010;
+    uint16_t m_flags_m_storage;
 
     hknpSphereShape(hkFinishLoadedObjectFlag flag)
         : hknpConvexShape(flag)
     {
-        if (flag.unknown000 != 0)
+        if (flag.m_finishing != 0)
         {
-            unknown010 |= 0x111;
+            m_flags_m_storage |= 0x111;
         }
     }
 };

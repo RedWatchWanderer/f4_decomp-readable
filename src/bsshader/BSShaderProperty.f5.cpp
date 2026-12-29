@@ -45,7 +45,7 @@ extern BSGraphics::Renderer BSGraphics_gRenderer;
 class NiTexture : public NiRefObject
 {
 public:
-    uint8_t unknown010[0x28];
+    uint8_t GetRTTI[0x28];
     BSGraphics::Texture* pRendererTexture;   // 0x38
 };
 
@@ -58,7 +58,7 @@ public:
     unsigned int uiShadowAccumFlags;    // 0x4
     unsigned int uiLightListChanged;    // 0x8
     uint8_t unknown00c[0x4];            // 0xc
-    uint8_t unknown010[0x18];           // 0x10
+    uint8_t GetRTTI[0x18];           // 0x10
 
     unsigned int GetNumberofLights() const;
     unsigned int GetNumberofShadowLights(BSShaderProperty* apProperty);
@@ -70,7 +70,7 @@ class BSFadeNode
 public:
     uint8_t unknown000[0x140];
     BSShaderPropertyLightData kLightData;   // 0x140
-    uint8_t unknown168[0x38];
+    uint8_t GetRenderPasses_LocalMap[0x38];
     float fCurrentFade;                     // 0x1a0
 };
 
@@ -95,7 +95,7 @@ public:
     BSShaderProperty* pShaderProperty;  // 0x10
     BSGeometry* pGeometry;              // 0x18
     void* pInstanceGroupPass;           // 0x20
-    uint8_t unknown028[0x8];            // 0x28
+    uint8_t IsSwitchNode[0x8];            // 0x28
     BSLight** ppSceneLights;            // 0x30
     BSRenderPass* pNext;                // 0x38
     BSRenderPass* pPassGroupNext;       // 0x40
@@ -113,68 +113,68 @@ class BSShaderProperty
 public:
     virtual ~BSShaderProperty();                    // slot 0 (0x0)
     virtual void DeleteThis();                      // slot 1 (0x8)
-    virtual void unknown010();                      // slot 2
+    virtual void GetRTTI();                      // slot 2
     virtual void unknown018();                      // slot 3
     virtual void unknown020();                      // slot 4
-    virtual void unknown028();                      // slot 5
-    virtual void unknown030();                      // slot 6
-    virtual void unknown038();                      // slot 7
-    virtual void unknown040();                      // slot 8
-    virtual void unknown048();                      // slot 9
-    virtual void unknown050();                      // slot 10
-    virtual void unknown058();                      // slot 11
-    virtual void unknown060();                      // slot 12
-    virtual void unknown068();                      // slot 13
-    virtual void unknown070();                      // slot 14
-    virtual void unknown078();                      // slot 15
-    virtual void unknown080();                      // slot 16
-    virtual void unknown088();                      // slot 17
-    virtual void unknown090();                      // slot 18
-    virtual void unknown098();                      // slot 19
-    virtual void unknown0a0();                      // slot 20
-    virtual void unknown0a8();                      // slot 21
-    virtual void unknown0b0();                      // slot 22
-    virtual void unknown0b8();                      // slot 23
-    virtual void unknown0c0();                      // slot 24
-    virtual void unknown0c8();                      // slot 25
-    virtual void unknown0d0();                      // slot 26
-    virtual void unknown0d8();                      // slot 27
-    virtual void unknown0e0();                      // slot 28
-    virtual void unknown0e8();                      // slot 29
-    virtual void unknown0f0();                      // slot 30
-    virtual void unknown0f8();                      // slot 31
-    virtual void unknown100();                      // slot 32
-    virtual void unknown108();                      // slot 33
-    virtual void unknown110();                      // slot 34
-    virtual void unknown118();                      // slot 35
-    virtual void unknown120();                      // slot 36
-    virtual void unknown128();                      // slot 37
-    virtual void unknown130();                      // slot 38
-    virtual void unknown138();                      // slot 39
-    virtual void unknown140();                      // slot 40
-    virtual void unknown148();                      // slot 41
-    virtual void unknown150();                      // slot 42
-    virtual void unknown158();                      // slot 43
-    virtual void unknown160();                      // slot 44
-    virtual void unknown168();                      // slot 45
-    virtual void unknown170();                      // slot 46
-    virtual void unknown178();                      // slot 47
-    virtual void unknown180();                      // slot 48
-    virtual void unknown188();                      // slot 49
-    virtual void unknown190();                      // slot 50
-    virtual void unknown198();                      // slot 51
-    virtual void unknown1a0();                      // slot 52
-    virtual void unknown1a8();                      // slot 53
-    virtual void unknown1b0();                      // slot 54
-    virtual void unknown1b8();                      // slot 55
-    virtual void unknown1c0();                      // slot 56
+    virtual void IsSwitchNode();                      // slot 5
+    virtual void IsFadeNode();                      // slot 6
+    virtual void IsMultiBoundNode();                      // slot 7
+    virtual void IsGeometry();                      // slot 8
+    virtual void IsTriStrips();                      // slot 9
+    virtual void IsTriShape();                      // slot 10
+    virtual void IsDynamicTriShape();                      // slot 11
+    virtual void IsSegmentedTriShape();                      // slot 12
+    virtual void IsSubIndexTriShape();                      // slot 13
+    virtual void IsNiGeometry();                      // slot 14
+    virtual void IsNiTriBasedGeom();                      // slot 15
+    virtual void IsNiTriShape();                      // slot 16
+    virtual void IsParticlesGeom();                      // slot 17
+    virtual void IsParticleSystem();                      // slot 18
+    virtual void IsLinesGeom();                      // slot 19
+    virtual void IsLight();                      // slot 20
+    virtual void IsBhkNiCollisionObject();                      // slot 21
+    virtual void IsBhkBlendCollisionObject();                      // slot 22
+    virtual void IsBhkRigidBody();                      // slot 23
+    virtual void IsBhkLimitedHingeConstraint();                      // slot 24
+    virtual void IsbhkNPCollisionObject();                      // slot 25
+    virtual void CreateClone();                      // slot 26
+    virtual void LoadBinary();                      // slot 27
+    virtual void LinkObject();                      // slot 28
+    virtual void RegisterStreamables();                      // slot 29
+    virtual void SaveBinary();                      // slot 30
+    virtual void IsEqual();                      // slot 31
+    virtual void ProcessClone();                      // slot 32
+    virtual void PostLinkObject();                      // slot 33
+    virtual void StreamCanSkip();                      // slot 34
+    virtual void GetStreamableRTTI();                      // slot 35
+    virtual void GetBlockAllocationSize();                      // slot 36
+    virtual void GetGroup();                      // slot 37
+    virtual void SetGroup();                      // slot 38
+    virtual void IsNiControllerManager();                      // slot 39
+    virtual void Type();                      // slot 40
+    virtual void Update();                      // slot 41
+    virtual void SetupGeometry();                      // slot 42
+    virtual void GetRenderPasses();                      // slot 43
+    virtual void GetRenderPasses_ShadowMapOrMask();                      // slot 44
+    virtual void GetRenderPasses_LocalMap();                      // slot 45
+    virtual void CreateVatsMaskRenderPass();                      // slot 46
+    virtual void GetNumberofPasses();                      // slot 47
+    virtual void GetRenderDepthPass();                      // slot 48
+    virtual void CanMerge();                      // slot 49
+    virtual void SetMaterialAlpha();                      // slot 50
+    virtual void QMaterialAlpha();                      // slot 51
+    virtual void GetRootName();                      // slot 52
+    virtual void ForEachTexture();                      // slot 53
+    virtual void QShader();                      // slot 54
+    virtual void ClearUnusedMaterialValues();                      // slot 55
+    virtual void ClarifyShader();                      // slot 56
     virtual NiTexture* GetBaseTexture() const;                    // src: PDB 1.10.155, slot 57 (0x1c8)
-    virtual void unknown1d0();                      // slot 58
-    virtual void unknown1d8();                      // slot 59
-    virtual void unknown1e0();                      // slot 60
+    virtual void GetWaterFogPassList();                      // slot 58
+    virtual void AcceptsEffectData();                      // slot 59
+    virtual void PrecacheTextures();                      // slot 60
     virtual unsigned int DetermineUtilityShaderDecl() const;      // slot 61 (0x1e8)
     virtual unsigned int GetMaterialType() const;                 // slot 62 (0x1f0)
-    virtual void unknown1f8();                      // slot 63
+    virtual void DoClearRenderPasses();                      // slot 63
 
     class RenderPassArray
     {

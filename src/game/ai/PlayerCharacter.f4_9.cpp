@@ -37,7 +37,7 @@ struct REFR_LIGHT
 {
     NiPointer<NiLight> spLight;     // 0x00
     NiPointer<BSLight> spBSLight;   // 0x08
-    float fFade;                    // 0x10
+    float fWantDimmer;                    // 0x10
 };
 
 // src: PC_PDB_2019 (ActorMagicCaster)

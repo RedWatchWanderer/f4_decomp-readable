@@ -501,8 +501,8 @@ public:
 class hkTypeInfoRegistry
 {
 public:
-    virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3();
-    virtual void Slot4(); virtual void Slot5(); virtual void Slot6(); virtual void Slot7();
+    virtual void Slot0(); virtual void Slot1(); virtual void getClassType(); virtual void deleteThisReferencedObject();
+    virtual void registerTypeInfo(); virtual void finishLoadedObject(); virtual void cleanupLoadedObject(); virtual void merge();
     virtual const hkTypeInfo* getTypeInfo(const char* name) const;
 };
 
@@ -554,12 +554,12 @@ class hkTypeInfoRegistry
 public:
     virtual void Unknown00();
     virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
-    virtual void Unknown38();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void registerTypeInfo();
+    virtual void finishLoadedObject();
+    virtual void cleanupLoadedObject();
+    virtual void merge();
     virtual const hkTypeInfo* getTypeInfo(const char* name) const;     // 0x40
 };
 
@@ -605,12 +605,12 @@ class hkTypeInfoRegistry
 public:
     virtual void Unknown00();
     virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
-    virtual void Unknown38();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void registerTypeInfo();
+    virtual void finishLoadedObject();
+    virtual void cleanupLoadedObject();
+    virtual void merge();
     virtual const hkTypeInfo* finishLoadedObjectInfo(const char* name) const;     // 0x40
 };
 

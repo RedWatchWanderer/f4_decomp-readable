@@ -177,7 +177,7 @@ class BGSLocationReferenceIDArray {
 public:
     BGSLocationReferenceIDArray();
 
-    uint64_t unknown00;
+    uint64_t pLocation;
     BSTArray ids;
 };
 
@@ -2712,7 +2712,7 @@ struct AliasVtable {
 
 struct BGSBaseAlias {
     AliasVtable* vtable;
-    uint64_t unk08;
+    uint64_t AliasName_pData;
     TESQuest* pOwningQuest;
     uint32_t uiAliasID;
     uint32_t uiFlags;
@@ -4351,9 +4351,9 @@ class BGSBaseAlias
 public:
     virtual ~BGSBaseAlias();
 
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
+    uint64_t AliasName_pData;
+    uint64_t pOwningQuest;
+    uint32_t uiAliasID;
 };
 
 class TESQuest
@@ -4362,7 +4362,7 @@ public:
     struct AliasesAccess
     {
         // src: reasoned name
-        static uint32_t GetHash(const BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>& aliases, unsigned int index) { return aliases[index]->unk18; }
+        static uint32_t GetHash(const BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>& aliases, unsigned int index) { return aliases[index]->uiAliasID; }
     };
 };
 
@@ -4460,11 +4460,11 @@ public:
 class BGSQuestObjective
 {
 public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
-    uint16_t unk1C;
+    uint64_t strDisplayText_StringData_pData;
+    uint64_t pOwnerQuest;
+    uint64_t pTargetsA;
+    uint32_t uiNumTargets;
+    uint16_t usIndex;
 };
 
 class TESQuest
@@ -4473,7 +4473,7 @@ public:
     struct ListObjectivesAccess
     {
         // src: reasoned name
-        static uint32_t GetHash(const BSTArray<BGSQuestObjective*, BSTArrayHeapAllocator>& objectives, unsigned int index) { return objectives[index]->unk1C; }
+        static uint32_t GetHash(const BSTArray<BGSQuestObjective*, BSTArrayHeapAllocator>& objectives, unsigned int index) { return objectives[index]->usIndex; }
     };
 };
 
@@ -4500,7 +4500,7 @@ public:
 private:
     bool BaseInsert(unsigned int index, const Container& container);
 
-    uint64_t unk00;
+    uint64_t strDisplayText_StringData_pData;
     uint32_t* table;
     uint32_t size;
     uint32_t mask;
@@ -4571,10 +4571,10 @@ public:
 class TESQuestStage
 {
 public:
-    uint64_t unk00;
+    uint64_t ListStageItemsA_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
-    uint16_t unk18;
+    uint16_t m_Data_usIndex;
 };
 
 class TESQuest
@@ -4583,7 +4583,7 @@ public:
     struct ListStagesAccess
     {
         // src: reasoned name
-        static uint32_t GetHash(const BSTArray<TESQuestStage*, BSTArrayHeapAllocator>& stages, unsigned int index) { return stages[index]->unk18; }
+        static uint32_t GetHash(const BSTArray<TESQuestStage*, BSTArrayHeapAllocator>& stages, unsigned int index) { return stages[index]->m_Data_usIndex; }
     };
 };
 
@@ -4610,7 +4610,7 @@ public:
 private:
     bool BaseInsert(unsigned int index, const Container& container);
 
-    uint64_t unk00;
+    uint64_t ListStageItemsA_pBuffer;
     uint32_t* table;
     uint32_t size;
     uint32_t mask;
@@ -6740,17 +6740,17 @@ class TESQuest
 {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t strFullName_StringData_pData;
+    uint64_t InstanceDataA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t FileOffsetA_pBuffer;
     uint64_t unk60;
     uint64_t unk68;
     BGSBaseAlias** pAliasesA;
@@ -7752,8 +7752,8 @@ class BGSLocation
 {
 public:
     uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
     uint32_t formID;
 };
 
@@ -7766,7 +7766,7 @@ public:
     uint32_t unk0c;
     uint32_t unk10;
     uint32_t unk14;
-    uint32_t unk18;
+    uint32_t uiAliasID;
     uint32_t flags;
 };
 
@@ -7907,21 +7907,21 @@ class QueuedPromoteQuestTask {
 public:
     virtual void QueuedPromoteQuestTask_PostProcess();  // vtable slot 6
 
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
+    uint32_t iRefCount;
     uint32_t state;  // 34
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t RefDataArray_pBuffer;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t PromotedRefsArray_pBuffer;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t pOwner;
     TESQuest* quest;  // 78
 };
 

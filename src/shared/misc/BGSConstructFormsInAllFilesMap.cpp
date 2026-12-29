@@ -450,8 +450,8 @@ struct BGSConstructFormsInFileMap
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
     uint8_t pad9[0x27];
-    Object2* m30; // +0x30
-    Object3* m38; // +0x38
+    Object2* pInteriorCells; // +0x30
+    Object3* pWorldSpaces; // +0x38
 };
 
 struct Object2
@@ -483,11 +483,11 @@ BGSConstructFormsInFileMap::~BGSConstructFormsInFileMap()
     {
         __int64 tmp;
         BSTScatterTableBase_KillTable_BGSConstructFormsMap_BSContainer(&this->m8, &tmp, 1);
-        void* value7 = this->m30;
-        if (this->m30 != 0)
+        void* value7 = this->pInteriorCells;
+        if (this->pInteriorCells != 0)
         {
-            Object2* value2 = this->m30;
-            BSTScatterTableBase_KillTable_BGSConstructCellSubBlocksMap_BSContainer(&this->m30->m8, &tmp, 1);
+            Object2* value2 = this->pInteriorCells;
+            BSTScatterTableBase_KillTable_BGSConstructCellSubBlocksMap_BSContainer(&this->pInteriorCells->m8, &tmp, 1);
             BSTScatterTableBase_dtor_BGSConstructCellSubBlocksMap(&value2->m8);
             if (MemoryManager_Instance_uiinitFence != 2)
             {
@@ -496,11 +496,11 @@ BGSConstructFormsInFileMap::~BGSConstructFormsInFileMap()
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
             value7 = value2;
         }
-        void* value13 = this->m38;
-        if (this->m38 != 0)
+        void* value13 = this->pWorldSpaces;
+        if (this->pWorldSpaces != 0)
         {
-            Object3* value8 = this->m38;
-            BSTScatterTableBase_KillTable_BGSConstructCellBlocksMap_BSContainer(&this->m38->m8, &tmp, 1);
+            Object3* value8 = this->pWorldSpaces;
+            BSTScatterTableBase_KillTable_BGSConstructCellBlocksMap_BSContainer(&this->pWorldSpaces->m8, &tmp, 1);
             BSTScatterTableBase_dtor_BGSConstructCellBlocksMap(&value8->m8);
             if (MemoryManager_Instance_uiinitFence != 2)
             {
@@ -1123,15 +1123,15 @@ class BGSConstructFormsMap;
 
 class BGSConstructFormsInFileMap : public BSTHashMap<unsigned int, BGSConstructFormsMap*> {
 public:
-    BGSConstructFormsInFileMap() : unk30(0), unk38(0), iCount(0) {}
+    BGSConstructFormsInFileMap() : pInteriorCells(0), pWorldSpaces(0), iCount(0) {}
 
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddCellForm(TESWorldSpace* apWorldSpace, int aiCellX, int aiCellY, TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags);
 
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pInteriorCells;
+    uint64_t pWorldSpaces;
     unsigned int iCount;
 };
 
@@ -1144,7 +1144,7 @@ protected:
 
 public:
 
-    uint64_t unk30[9];
+    uint64_t pInteriorCells[9];
     unsigned int iCount;
 };
 

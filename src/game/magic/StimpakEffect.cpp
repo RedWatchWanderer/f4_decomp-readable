@@ -575,13 +575,13 @@ class ActiveEffect
 {
 public:
     virtual ~ActiveEffect();
-    virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08();
-    virtual void V09(); virtual void V10(); virtual void V11(); virtual void V12();
-    virtual void V13(); virtual void V14(); virtual void V15(); virtual void V16();
-    virtual void V17(); virtual void V18(); virtual void V19(); virtual void V20();
-    virtual void V21(); virtual void V22(); virtual void V23(); virtual void V24();
-    virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28();
+    virtual void AdjustForPerks(); virtual void OnAdd(); virtual void OnRemove(); virtual void GetVisualsTarget();
+    virtual void Update(); virtual void EvaluateConditions(); virtual void EvaluateActiveStatus(); virtual void IsCausingHealthDamage();
+    virtual void IsCausingRadDamage(); virtual void SetLocation(); virtual void SaveGame(); virtual void LoadGame();
+    virtual void FinishLoadGame(); virtual void Revert(); virtual void Compare(); virtual void HandleEvent();
+    virtual void SwitchAttachedRoot(); virtual void HandleQueuedStart(); virtual void ShouldDispelOnDeath(); virtual void GetAllowMultipleCastingSourceStacking();
+    virtual void ClearTargetImpl(); virtual void Start(); virtual void Finish(); virtual void CanFinish();
+    virtual void CheckCustomSkillUseConditions(); virtual void GetCustomSkillUseMagnitudeMultiplier(); virtual void V27(); virtual void V28();
     virtual void V29(); virtual void V30(); virtual void V31(); virtual void V32();
     virtual void V33();
     virtual void V34();

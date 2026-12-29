@@ -239,11 +239,11 @@ public:
     void getAllPolygonIds(hkArray<VPolygonId>& polygonIdsOut);
 
     hkcdPlanarGeometryPlanesCollection* m_planes;  // src: reasoned name
-    uint64_t unk20;
+    uint64_t m_vertices_m_data;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_lines_m_data;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_edges_m_data;
     uint64_t unk48;
     VPolygonCollection m_polys;  // src: reasoned name
 };
@@ -1627,7 +1627,7 @@ namespace ns_hkArrayBase_clearAndDeallocate_EdgeIdDiscriminant {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1662,7 +1662,7 @@ namespace ns_hkArrayBase_hkcdVertexGeometry_Edge_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1697,7 +1697,7 @@ namespace ns_hkArrayBase_hkcdVertexGeometry_Line_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1840,7 +1840,7 @@ namespace ns_hkArrayBase_hkcdIntAabb_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2623,7 +2623,7 @@ namespace ns_hkArray_clearAndDeallocate_hkcdVertexGeometry_Edge {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

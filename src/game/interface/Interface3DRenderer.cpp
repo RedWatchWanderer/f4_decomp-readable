@@ -4528,13 +4528,13 @@ struct BSGeom {
 };
 struct NiAVObject {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v3();
     virtual NiNode* IsNode();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual BSGeom* IsGeometry();
 };
 struct NiNode : public NiAVObject {

@@ -632,17 +632,17 @@ struct NiTransformData
 {
     void GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime);
     uint8_t pad0[0x10];
-    unsigned short m10; // +0x10
-    unsigned short m12; // +0x12
-    unsigned short m14; // +0x14
+    unsigned short m_usNumRotKeys; // +0x10
+    unsigned short m_usNumPosKeys; // +0x12
+    unsigned short m_usNumScaleKeys; // +0x14
     uint8_t pad16[0x2];
-    int m18; // +0x18
-    int m1c; // +0x1c
-    int m20; // +0x20
+    int m_eRotType; // +0x18
+    int m_ePosType; // +0x1c
+    int m_eScaleType; // +0x20
     uint8_t pad24[0x4];
-    void* m28; // +0x28
-    void* m30; // +0x30
-    void* m38; // +0x38
+    void* m_pkRotKeys; // +0x28
+    void* m_pkPosKeys; // +0x30
+    void* m_pkScaleKeys; // +0x38
 };
 
 void NiAnimationKey_GuaranteeKeyAtStartAndEnd(int, int, void*, void*, float, float);
@@ -652,32 +652,32 @@ void NiTransformData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTim
 {
     int tmp;
     void* tmp2;
-    if (this->m10 != 0)
+    if (this->m_usNumRotKeys != 0)
     {
-        int value = this->m18;
-        tmp = this->m10;
-        tmp2 = this->m28;
+        int value = this->m_eRotType;
+        tmp = this->m_usNumRotKeys;
+        tmp2 = this->m_pkRotKeys;
         NiAnimationKey_GuaranteeKeyAtStartAndEnd(2, value, &tmp2, &tmp, fStartTime, fEndTime);
-        this->m10 = (*(unsigned short*)&tmp);
-        this->m28 = tmp2;
+        this->m_usNumRotKeys = (*(unsigned short*)&tmp);
+        this->m_pkRotKeys = tmp2;
     }
-    if (this->m12 != 0)
+    if (this->m_usNumPosKeys != 0)
     {
-        int value2 = this->m1c;
-        tmp = this->m12;
-        tmp2 = this->m30;
+        int value2 = this->m_ePosType;
+        tmp = this->m_usNumPosKeys;
+        tmp2 = this->m_pkPosKeys;
         NiAnimationKey_GuaranteeKeyAtStartAndEnd(1, value2, &tmp2, &tmp, fStartTime, fEndTime);
-        this->m12 = (*(unsigned short*)&tmp);
-        this->m30 = tmp2;
+        this->m_usNumPosKeys = (*(unsigned short*)&tmp);
+        this->m_pkPosKeys = tmp2;
     }
-    if (this->m14 != 0)
+    if (this->m_usNumScaleKeys != 0)
     {
-        int value3 = this->m20;
-        tmp = this->m14;
-        tmp2 = this->m38;
+        int value3 = this->m_eScaleType;
+        tmp = this->m_usNumScaleKeys;
+        tmp2 = this->m_pkScaleKeys;
         NiAnimationKey_GuaranteeKeyAtStartAndEnd(0, value3, &tmp2, &tmp, fStartTime, fEndTime);
-        this->m14 = (*(unsigned short*)&tmp);
-        this->m38 = tmp2;
+        this->m_usNumScaleKeys = (*(unsigned short*)&tmp);
+        this->m_pkScaleKeys = tmp2;
     }
 }
 }   // namespace ns_NiTransformData_GuaranteeKeysAtStartAndEnd

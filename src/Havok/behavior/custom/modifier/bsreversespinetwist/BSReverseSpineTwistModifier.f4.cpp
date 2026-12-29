@@ -45,13 +45,13 @@ public:
     hkQuaternionf m_a0;
     hkInt16 m_b0;
     char padb2[2];
-    float m_b4;
-    float m_b8;
-    float m_bc;
-    float m_c0;
-    float m_c4;
-    float m_c8;
-    int m_cc;
+    float m_RunSpeed;
+    float m_WalkSpeed;
+    float m_MaxZRotationRun;
+    float m_MaxZRotationWalk;
+    float m_MaxTurnDeltaRun;
+    float m_MaxTurnDeltaWalk;
+    int m_IN_Speed;
     Spring_f73b70 m_d0;
     hkArray<int> m_e8;
 
@@ -70,13 +70,13 @@ BSReverseSpineTwistModifier::BSReverseSpineTwistModifier()
     , m_90(0.0f, 0.0f, 0.0f, 0.0f)
     , m_a0(0.0f, 0.0f, 0.0f, 1.0f)
     , m_b0(-1)
-    , m_b4(400.0f)
-    , m_b8(80.0f)
-    , m_bc(30.0f)
-    , m_c0(30.0f)
-    , m_c4(90.0f)
-    , m_c8(90.0f)
-    , m_cc(0)
+    , m_RunSpeed(400.0f)
+    , m_WalkSpeed(80.0f)
+    , m_MaxZRotationRun(30.0f)
+    , m_MaxZRotationWalk(30.0f)
+    , m_MaxTurnDeltaRun(90.0f)
+    , m_MaxTurnDeltaWalk(90.0f)
+    , m_IN_Speed(0)
 {
 }
 }   // namespace ns_BSReverseSpineTwistModifier_ctor

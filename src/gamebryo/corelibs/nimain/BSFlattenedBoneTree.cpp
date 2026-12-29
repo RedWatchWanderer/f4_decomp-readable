@@ -776,7 +776,7 @@ public:
 class NiAVObject {
 public:
     virtual ~NiAVObject();
-    virtual void Unk_01();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI() const;
     virtual NiNode* IsNode();
     virtual const NiNode* IsNode() const;
@@ -786,10 +786,10 @@ public:
 class NiNode : public NiAVObject {
 public:
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -816,9 +816,9 @@ public:
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t m_uFlags_Flags;
+    uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
     NiAVObject** children;
@@ -873,7 +873,7 @@ class NiAVObject
 {
 public:
     virtual void V00();
-    virtual void V01();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI() const;
     virtual void V03();
     virtual NiNode* GetAsNiNode();
@@ -944,21 +944,21 @@ struct BSFlattenedBoneTreeData {
 class BSFlattenedBoneTree : public NiNode, public BSFlattenedBoneTreeData {
 public:
     BSFlattenedBoneTree(unsigned int flags) : NiNode(flags) {
-        unk15c = 0;
-        unk160 = 0;
-        unk164 = 0;
-        unk168 = &BSTScatterTableKernel_deadbeef_BSFixedString_int;
-        unk178 = 0;
+        BoneMap_uiSize = 0;
+        BoneMap_uiFree = 0;
+        BoneMap_uiLastFree = 0;
+        BoneMap_pTerminator = &BSTScatterTableKernel_deadbeef_BSFixedString_int;
+        BoneMap_pTable = 0;
     }
     virtual const void* GetRTTI() const;
 
     unsigned char unk150[0x0c];
-    uint32_t unk15c;
-    uint32_t unk160;
-    uint32_t unk164;
-    void* unk168;
+    uint32_t BoneMap_uiSize;
+    uint32_t BoneMap_uiFree;
+    uint32_t BoneMap_uiLastFree;
+    void* BoneMap_pTerminator;
     unsigned char unk170[0x08];
-    uint64_t unk178;
+    uint64_t BoneMap_pTable;
 };
 
 

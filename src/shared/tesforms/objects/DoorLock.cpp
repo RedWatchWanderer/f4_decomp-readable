@@ -521,23 +521,23 @@ class ActorLockData {
 public:
     ActorLockData& operator=(const ActorLockData& other);
 
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pActorBase;
+    uint64_t pKey1;
+    uint64_t pKey2;
     ActorLockEntry* entries;
     uint8_t entryCount;
-    uint8_t unk21;
-    uint8_t unk22;
-    uint8_t unk23;
+    uint8_t bHasLockPick;
+    uint8_t bIsAlarmed;
+    uint8_t bIsGuard;
 };
 
 // Copies the header fields, reallocates the entry block when the counts differ, then copies the entries.
 // src: PC_PDB_2019 0x14030b020
 ActorLockData& ActorLockData::operator=(const ActorLockData& other)
 {
-    unk00 = other.unk00;
-    unk08 = other.unk08;
-    unk10 = other.unk10;
+    pActorBase = other.pActorBase;
+    pKey1 = other.pKey1;
+    pKey2 = other.pKey2;
     if (entryCount != other.entryCount) {
         delete[] entries;
         if (entryCount) {
@@ -549,9 +549,9 @@ ActorLockData& ActorLockData::operator=(const ActorLockData& other)
     if (entryCount) {
         memcpy_s(entries, entryCount * 4, other.entries, entryCount * 4);
     }
-    unk21 = other.unk21;
-    unk22 = other.unk22;
-    unk23 = other.unk23;
+    bHasLockPick = other.bHasLockPick;
+    bIsAlarmed = other.bIsAlarmed;
+    bIsGuard = other.bIsGuard;
     return *this;
 }
 }   // namespace ns_ActorLockData_operator_assign

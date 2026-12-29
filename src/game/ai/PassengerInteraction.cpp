@@ -231,8 +231,8 @@ struct BGSKeyword;
 struct NiAVObject // src: PDB 1.10.155
 {
     virtual void unk0() = 0;
-    virtual void unk1() = 0;
-    virtual void unk2() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void GetRTTI() = 0;
     virtual void unk3() = 0;
     virtual NiNode* IsNode_2() = 0;
 };
@@ -676,7 +676,7 @@ class RefrInteraction
 {
 public:
     virtual void v0();
-    virtual void v1();
+    virtual void QueuedSync();
     virtual ActorHandle GetTargetActorHandle() const;
     bool GetTargetAsActor(NiPointer<Actor>& aspActor) const throw();
 };
@@ -2529,8 +2529,8 @@ public:
     };
 
     virtual ~RefrInteraction();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void QueuedSync();
+    virtual void GetTargetActorHandle();
     virtual Type GetType() const;      // 18
 
     volatile long uiRefCount;          // 08

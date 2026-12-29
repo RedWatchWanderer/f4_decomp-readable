@@ -32,7 +32,7 @@ namespace ns_finishLoadedObjecthknpLodShape {
 class hkFinishLoadedObjectFlag
 {
 public:
-    int unk00;
+    int m_finishing;
 };
 
 class hknpLodShape
@@ -47,7 +47,7 @@ void finishLoadedObjecthknpLodShape(hknpLodShape* p, int finishing)
     if (p)
     {
         hkFinishLoadedObjectFlag flag;
-        flag.unk00 = finishing;
+        flag.m_finishing = finishing;
         new (p) hknpLodShape(flag);
     }
 }

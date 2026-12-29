@@ -106,10 +106,10 @@ protected:
 // src: RTTI
 class NiPSysRadialFieldModifier : public NiPSysFieldModifier {
 public:
-    NiPSysRadialFieldModifier() : field050(0.0f) {}
+    NiPSysRadialFieldModifier() : m_fRadialType(0.0f) {}
     static NiObject* CreateObject();
 
-    float field050;  // src: reasoned (+0x50)
+    float m_fRadialType;  // src: reasoned (+0x50)
     uint32_t unk054;  // src: reasoned (not set by the constructor)
 };
 

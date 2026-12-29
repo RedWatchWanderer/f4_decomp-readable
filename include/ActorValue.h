@@ -163,4 +163,13 @@ public:
     BSTArray<ActorValueInfo*, BSTArrayHeapAllocator> kHardcodedActorValuesA;   // 0x420
     BSTArray<ActorValueInfo*, BSTArrayHeapAllocator> ConditionActorValuesA;   // 0x438
     unsigned int uiAVTypeCounts[10];   // 0x450
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const ActorValueInfo &QAGILITY();
+    static const ActorValueInfo &QPERCEPTION();
+    static const ActorValueInfo &QRADS();
+    static const ActorValueInfo &QAP_RATE_MULT();
+    static const ActorValueInfo &QRAD_INGESTION_RESISTANCE();
+    static const ActorValueInfo &QWORKSHOP_PLAYER_OWNED();
 };

@@ -37,23 +37,23 @@ struct BSTScatterTableDefaultHashPolicy {};
 class BGSSoundDescriptor
 {
 public:
-    BGSSoundDescriptor() : unk08(0), unk10(0) {}
+    BGSSoundDescriptor() : pCategory(0), uiAlternateID(0) {}
     virtual ~BGSSoundDescriptor();
 
-    uint64_t unk08;   // 08
-    uint32_t unk10;   // 10
+    uint64_t pCategory;   // 08
+    uint32_t uiAlternateID;   // 10
 };
 
 template <class T, class HashPolicy>
 class BSTSet
 {
 public:
-    BSTSet() : unk0C(0), unk10(0), unk14(0), unk18((void*)BSTScatterTableKernel_deadbeef_BGSSoundDescriptorForm_BSTSetKeyValuePolicy), unk28(0) {}
+    BSTSet() : unk0C(0), uiAlternateID(0), unk14(0), unk18((void*)BSTScatterTableKernel_deadbeef_BGSSoundDescriptorForm_BSTSetKeyValuePolicy), unk28(0) {}
 
     uint64_t unk00;        // 00
-    uint32_t unk08;        // 08
+    uint32_t pCategory;        // 08
     uint32_t unk0C;   // 0C
-    uint32_t unk10;       // 10
+    uint32_t uiAlternateID;       // 10
     uint32_t unk14;   // 14
     void* unk18;       // 18
     uint64_t unk20;        // 20
@@ -214,8 +214,8 @@ class BGSSoundDescriptor
 {
 public:
     virtual ~BGSSoundDescriptor();
-    virtual void vf01();
-    virtual void vf02();
+    virtual void DoResolve();
+    virtual void DoMultiResolve();
     virtual void Load(TESFile* apFile);
 
     uint8_t pad08[0x18 - 0x08];
@@ -400,7 +400,7 @@ struct BGSSoundDescriptor
     virtual ~BGSSoundDescriptor();
     virtual bool DoResolve(BSISoundDescriptor::Resolution& arkResolution, float afDistance, BSISoundDescriptor::ExtraResolutionData* apData) const = 0;
 
-    uint64_t unk08;
+    uint64_t pCategory;
     uint64_t unk10;
 };
 
@@ -686,15 +686,15 @@ void BSTScatterTableBase_ForEachImpl_HasChildFormFunctor(Member* member, Request
 class BGSCompoundSoundDef {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
-    virtual void Unknown38();
-    virtual void Unknown40();
-    virtual void Unknown48();
+    virtual void DoResolve();
+    virtual void DoMultiResolve();
+    virtual void DoAudibilityTest();
+    virtual void DoGetMultiResolves();
+    virtual void InitItem();
+    virtual void Load();
+    virtual void DoGetType();
+    virtual void DoGetMaxAudibleDistance();
+    virtual void DoGetIsLoop();
     virtual bool Lookup(void* name, uint32_t value);   // slot 10 placeholder
     char pad[0x20 - 8];
     Member member;   // 0x20

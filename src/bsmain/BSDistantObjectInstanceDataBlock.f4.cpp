@@ -91,11 +91,11 @@ protected:
 // src: RTTI
 class BSDistantObjectInstanceDataBlock : public NiObject {
 public:
-    BSDistantObjectInstanceDataBlock() : field010(0), field018(0), field020(0) {}
+    BSDistantObjectInstanceDataBlock() : pData(0), pIDs(0), field020(0) {}
     static NiObject* CreateObject();
 
-    void* field010;  // src: reasoned (+0x10)
-    void* field018;  // src: reasoned (+0x18)
+    void* pData;  // src: reasoned (+0x10)
+    void* pIDs;  // src: reasoned (+0x18)
     void* field020;  // src: reasoned (+0x20)
 };
 

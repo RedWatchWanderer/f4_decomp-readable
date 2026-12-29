@@ -1342,12 +1342,12 @@ struct hkStringPtr {
 struct hkbSetWordVariableCommand {
     hkbSetWordVariableCommand() : m_stringPtr(hkFinishLoadedObjectFlag()) {}
     virtual void getVtable();
-    int unk08;
+    int m_memSizeAndRefCount;
     int unk0C;
     int unk10;
     int unk14;
     hkStringPtr m_stringPtr;
-    int unk20;
+    int m_value_m_value;
     int unk24;
     int unk28;
     int unk2C;
@@ -3311,7 +3311,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkbAuxiliaryNodeInfo_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -3343,9 +3343,9 @@ struct hkRefPtr {
 
 struct hkMemoryAllocator {
     virtual void f00() = 0;
-    virtual void f08() = 0;
-    virtual void f10() = 0;
-    virtual void f18() = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual void bufAlloc() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
 
@@ -3377,7 +3377,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkbBehaviorGraph_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -3409,9 +3409,9 @@ struct hkRefPtr {
 
 struct hkMemoryAllocator {
     virtual void f00() = 0;
-    virtual void f08() = 0;
-    virtual void f10() = 0;
-    virtual void f18() = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual void bufAlloc() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
 
@@ -3443,7 +3443,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkbAuxiliaryNodeInfo_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -3496,7 +3496,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkbBehaviorGraph_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -3572,7 +3572,7 @@ class hkReferencedObject
 public:
     virtual ~hkReferencedObject();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject() const;
 
     void removeReference() const
@@ -3703,7 +3703,7 @@ class hkReferencedObject
 public:
     virtual ~hkReferencedObject();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject() const;
 
     void removeReference() const

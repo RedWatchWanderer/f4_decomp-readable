@@ -6457,15 +6457,15 @@ public:
 class BSEventFlag;
 
 struct z_stream_s {
-    uint64_t f00;
+    uint64_t next_in;
     uint64_t f08;
-    uint64_t f10;
+    uint64_t next_out;
     uint64_t f18;
-    uint64_t f20;
-    uint64_t f28;
-    uint64_t f30;
-    uint64_t f38;
-    uint64_t f40;
+    uint64_t msg;
+    uint64_t state;
+    uint64_t zalloc;
+    uint64_t zfree;
+    uint64_t opaque;
     uint64_t f48;
     uint64_t f50;
 };

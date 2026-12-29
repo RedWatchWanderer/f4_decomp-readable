@@ -522,13 +522,13 @@ void ScriptCompiler_dtor()
 namespace ns_ScriptCompiler_CompilePartialScript {
 struct ScriptCompileData
 {
-    void* m0;
+    void* input;
     char pad8[0x4];
-    int m0c;
+    int eCompilerIndex;
     bool m10[20];
-    uint8_t m24;
+    uint8_t bIsPartialScript;
     uint8_t pad25[0x4b];
-    void* m70;
+    void* pCurrentScript;
     unsigned char permtail[16];
 };
 
@@ -544,25 +544,25 @@ uint8_t ScriptCompiler_CompilePartialScript(void* self, void* apScript, uint64_t
     void* saved = apScript;
 
     ScriptCompileData_ctor(&compileData);
-    compileData.m0c = index;
-    compileData.m24 = 1;
-    compileData.m70 = saved;
+    compileData.eCompilerIndex = index;
+    compileData.bIsPartialScript = 1;
+    compileData.pCurrentScript = saved;
     if (index != 1)
     {
         uint64_t vtable = *(uint64_t*)saved;
         if ((((int(*)(void*))((void**)vtable)[0x1c8 / 8])(saved)) != 0)
         {
-            void** t1 = *(void***)compileData.m70;
-            void* str = ((void*(*)(void*))t1[0x1d0 / 8])(compileData.m70);
+            void** t1 = *(void***)compileData.pCurrentScript;
+            void* str = ((void*(*)(void*))t1[0x1d0 / 8])(compileData.pCurrentScript);
             BSStringT_char_1_DynamicMemoryManagementPol_Set((&compileData.m10)[0], str, 0);
             goto done;
         }
     }
-    int idx = compileData.m0c;
+    int idx = compileData.eCompilerIndex;
     void* str = (void*)compilerNames[idx];
     BSStringT_char_1_DynamicMemoryManagementPol_Set(compileData.m10, str, 0);
 done:
-    compileData.m0 = (void *)(*(uint64_t*)((uint8_t*)saved + 0x38));
+    compileData.input = (void *)(*(uint64_t*)((uint8_t*)saved + 0x38));
     uint8_t result = ScriptCompiler_Compile(self, saved, &compileData);
     ScriptCompileData_dtor(&compileData);
     return result;
@@ -2818,22 +2818,22 @@ struct ScriptLine {
 // The state of one script compilation.  src: PC_PDB_2019 (class name)
 class ScriptCompileData {
 public:
-    uint64_t unk00;
+    uint64_t input;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t cScriptName_pString;
     uint64_t unk18;
     uint64_t unk20;
     uint32_t errorLine;  // src: reasoned name
     uint32_t unk2c;
-    uint64_t unk30;
+    uint64_t pOutput;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t listVariables_m_item;
+    uint64_t listVariables_m_pkNext;
+    uint64_t listRefObjects_m_item;
+    uint64_t listRefObjects_m_pkNext;
+    uint64_t pCurrentScript;
     BSSimpleList<ScriptLine*> lines;  // src: reasoned name
 };
 

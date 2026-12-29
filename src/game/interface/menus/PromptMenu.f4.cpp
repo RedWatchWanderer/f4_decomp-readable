@@ -478,15 +478,15 @@ public:
     BSTArrayHeapAllocator shaderFXObjectsAllocator;
     BSTArrayBase shaderFXObjectsBase;
     void* filterHolder;
-    void* unk90;
-    void* unk98;
+    void* pButtonHintBar_mc__Myptr;
+    void* CachedColorFXInfosA_pBuffer;
     void* unkA0;
     void* unkA8;
-    void* unkB0;
+    void* CachedBackgroundFXInfosA_pBuffer;
     void* unkB8;
     void* unkC0;
     void* unkC8;
-    void* unkD0;
+    void* MenuHUDMode_AlignedBuffer;
     void* unkD8;
 };
 

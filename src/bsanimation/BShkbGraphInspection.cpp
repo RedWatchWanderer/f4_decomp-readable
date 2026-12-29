@@ -329,8 +329,8 @@ class hkbSymbolIdMap {
 public:
   virtual void slot0();
   virtual void slot1();
-  virtual void slot2();
-  virtual void slot3();
+  virtual void getClassType();
+  virtual void deleteThisReferencedObject();
   virtual int internalToExternal(int) const;
   virtual int externalToInternal(int) const;
   static __forceinline int translate(const hkbSymbolIdMap *from,
@@ -391,9 +391,9 @@ class hkbNode {
 public:
   virtual void slot0();
   virtual void slot1();
-  virtual void slot2();
-  virtual void slot3();
-  virtual void slot4();
+  virtual void getClassType();
+  virtual void deleteThisReferencedObject();
+  virtual void collectBindables();
   virtual int copyVariablesToMembers(hkbSyncVariableSetup &, hkbBehaviorGraph &,
                                      bool);
   __forceinline void sync(hkbSyncVariableSetup &s,
@@ -510,7 +510,7 @@ struct hkbBehaviorGraph
     char data[0x110];
     void* wildcardFlags;
     char data2[0x178 - 0x118];
-    void* field178;
+    void* m_internalToRootVariableIdMap_m_data;
 };
 
 class hkbContext
@@ -586,7 +586,7 @@ hkbGenerator* FindClipInStateMachine(hkbStateMachine& arStateMachine, const hkbC
             hkbBehaviorGraph* behavior = arContext.m_behavior;
             if (!behavior)
                 goto foundState;
-            if (!behavior->field178)
+            if (!behavior->m_internalToRootVariableIdMap_m_data)
                 goto foundState;
         }
         stateId = arStateMachine.getStartStateId(arContext);

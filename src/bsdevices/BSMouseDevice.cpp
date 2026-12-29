@@ -22,21 +22,21 @@ struct BSMouseDevice {
     void* vtbl;
     volatile int64_t f08;
     uint8_t pad10[0xc];
-    uint32_t f1c;
+    uint32_t DeviceButtons_uiSize;
     int32_t f1c_hi;
-    uint32_t f24;
+    uint32_t DeviceButtons_uiLastFree;
     void* volatile f28;
     uint8_t pad30[8];
-    uint64_t f38;
+    uint64_t DeviceButtons_pTable;
     uint8_t pad40[12];
-    int32_t f4c;
+    int32_t ButtonNameIDMap_uiSize;
     int32_t f4c_hi;
     uint16_t f54;
     uint16_t f54_hi;
-    void* f58;
+    void* ButtonNameIDMap_pTerminator;
     uint8_t pad60[8];
-    int64_t f68;
-    BSMouseDevice& operator=(const BSMouseDevice& rhs_) { vtbl = rhs_.vtbl; f08 = rhs_.f08; f1c = rhs_.f1c; f1c_hi = rhs_.f1c_hi; f24 = rhs_.f24; f28 = rhs_.f28; f38 = rhs_.f38; f4c = rhs_.f4c; f4c_hi = rhs_.f4c_hi; f54 = rhs_.f54; f54_hi = rhs_.f54_hi; f58 = rhs_.f58; f68 = rhs_.f68; memcpy(pad10, rhs_.pad10, sizeof(pad10)); memcpy(pad30, rhs_.pad30, sizeof(pad30)); memcpy(pad40, rhs_.pad40, sizeof(pad40)); memcpy(pad60, rhs_.pad60, sizeof(pad60)); return *this; }
+    int64_t ButtonNameIDMap_pTable;
+    BSMouseDevice& operator=(const BSMouseDevice& rhs_) { vtbl = rhs_.vtbl; f08 = rhs_.f08; DeviceButtons_uiSize = rhs_.DeviceButtons_uiSize; f1c_hi = rhs_.f1c_hi; DeviceButtons_uiLastFree = rhs_.DeviceButtons_uiLastFree; f28 = rhs_.f28; DeviceButtons_pTable = rhs_.DeviceButtons_pTable; ButtonNameIDMap_uiSize = rhs_.ButtonNameIDMap_uiSize; f4c_hi = rhs_.f4c_hi; f54 = rhs_.f54; f54_hi = rhs_.f54_hi; ButtonNameIDMap_pTerminator = rhs_.ButtonNameIDMap_pTerminator; ButtonNameIDMap_pTable = rhs_.ButtonNameIDMap_pTable; memcpy(pad10, rhs_.pad10, sizeof(pad10)); memcpy(pad30, rhs_.pad30, sizeof(pad30)); memcpy(pad40, rhs_.pad40, sizeof(pad40)); memcpy(pad60, rhs_.pad60, sizeof(pad60)); return *this; }
 };
 
 BSMouseDevice* BSMouseDevice_ctor(BSMouseDevice* __restrict self)
@@ -45,15 +45,15 @@ BSMouseDevice* BSMouseDevice_ctor(BSMouseDevice* __restrict self)
     {
       Stream s;
 
-      ((uint64_t*)&self->f1c)[0] = 0;
+      ((uint64_t*)&self->DeviceButtons_uiSize)[0] = 0;
       (&self->f08)[0] = 0x1;
       (&self->f28)[0] = &BSTScatterTableKernel_deadbeef_BSInputDevice;
-      (&self->f24)[0] = 0;
-      (&self->f38)[0] = 0;
-      (&self->f58)[0] = &BSTScatterTableKernel_deadbeef_BSFixedStringCS_uint;
-      ((uint64_t*)&self->f4c)[0] = 0;
+      (&self->DeviceButtons_uiLastFree)[0] = 0;
+      (&self->DeviceButtons_pTable)[0] = 0;
+      (&self->ButtonNameIDMap_pTerminator)[0] = &BSTScatterTableKernel_deadbeef_BSFixedStringCS_uint;
+      ((uint64_t*)&self->ButtonNameIDMap_uiSize)[0] = 0;
       ((uint32_t*)&self->f54)[0] = 0;
-      (&self->f68)[0] = 0;
+      (&self->ButtonNameIDMap_pTable)[0] = 0;
 
 
       auto t1 = (void**)self;

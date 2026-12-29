@@ -29,4 +29,9 @@ public:
     }
 
     uint64_t absolutePosition;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned __int64 GetLine(char *, unsigned __int64);
+    unsigned __int64 PutS(const char *);
 };

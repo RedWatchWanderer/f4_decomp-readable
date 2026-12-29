@@ -1344,10 +1344,10 @@ class BGSLoadGameBuffer {
 public:
     void* pVftable;      // 0x00
     void* pBuffer;       // 0x08
-    uint64_t unk10;      // 0x10
+    uint64_t Buffer_pScrapHeap;      // 0x10
     uint32_t uiSize;     // 0x18
     uint32_t unk1C;      // 0x1C
-    uint32_t unk20;      // 0x20
+    uint32_t iBufferSize;      // 0x20
     uint32_t uiPosition; // 0x24
 };
 
@@ -1776,8 +1776,8 @@ public:
     // src: PC_PDB_2019
     BGSInventoryItem(TESBoundObject*, ExtraDataList*, unsigned int);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pObject;
+    uint64_t spStackData_pPtr;
 };
 
 // src: PC_PDB_2019 0x1401ae910

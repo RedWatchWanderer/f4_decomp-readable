@@ -4,8 +4,8 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
+	virtual void blockAlloc();
+	virtual void blockFree();
 	virtual void bufAlloc();
 	virtual void bufFree(void* p, int numBytes);  // 20
 };

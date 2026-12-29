@@ -1,0 +1,16 @@
+// ThumbstickEvent: class
+// src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
+#pragma once
+#include "f4_common.h"
+#include "types/IDEvent.h"
+
+class ThumbstickEvent : public IDEvent
+{
+public:
+    virtual ~ThumbstickEvent();
+
+    float fXValue;   // 0x38
+    float fYValue;   // 0x3c
+    int ePrevDir;   // 0x40
+    int eCurrDir;   // 0x44
+};   // 0x48

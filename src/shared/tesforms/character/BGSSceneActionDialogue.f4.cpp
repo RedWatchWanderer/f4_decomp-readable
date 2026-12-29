@@ -804,42 +804,42 @@ class ActorState
 {
 public:
     virtual ~ActorState();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual unsigned int unknown120();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
+    virtual void DoGetCurrentMaxSpeeds();
+    virtual void DoGetMovementRadius();
+    virtual void DoGetMovementWidth();
+    virtual void DoGetMovementLength();
+    virtual void DoGetMovementHeight();
+    virtual void DoGetMovementPitch();
+    virtual void DoGetLookingHeight();
+    virtual void DoGetPathingRadius();
+    virtual void DoMakeDefaultMovementParameters();
+    virtual void DoGetDefaultMovementParameters();
+    virtual void DoGetFlightAngleGain();
+    virtual void DoGetCharacterState();
+    virtual void DoGetUseVelocityObstacles();
+    virtual void DoGetCollisionFilter();
+    virtual void DoCanRotate();
+    virtual void DoUpdatePathingRequest();
+    virtual void DoGetFaceTargetSource();
+    virtual void DoGetFaceTargetAllowRoll();
+    virtual void DoShouldDecelerateToStop();
+    virtual void DoGetMaxAngles();
+    virtual void DoGetLookingLocation();
+    virtual void DoGetSprinting();
+    virtual void DoIsHovering();
+    virtual void SetWeaponMagicDrawn();
+    virtual void SetWeaponState();
+    virtual void DoSetSitSleepState();
+    virtual unsigned int DoGetSitSleepState();
     uint32_t unknown008Bits;
     uint8_t unknown00c[4];
 };
@@ -867,7 +867,7 @@ public:
     void* pLoadedData;
     void* pInventoryList;
     ExtraDataList* spExtraList;
-    uint8_t unknown108[8];
+    uint8_t SetWeaponMagicDrawn[8];
     virtual void unknown250();
     virtual void unknown258();
     virtual void unknown260();
@@ -1088,7 +1088,7 @@ struct DialogueData
 class TESTopic : public TESForm
 {
 public:
-    uint8_t unknown020[0x10];
+    uint8_t DoGetEulerAngles[0x10];
     DialogueData m_Data;
     uint8_t unknown034[0x2c];
     uint32_t uiNumTopicInfos;
@@ -1099,7 +1099,7 @@ public:
 class BGSScene : public TESForm
 {
 public:
-    uint8_t unknown020[8];
+    uint8_t DoGetEulerAngles[8];
     uint32_t m_uFlags;
     uint8_t unknown02c[0x7c];
     TESQuest* pParentQuest;
@@ -1126,9 +1126,9 @@ class MenuTopicManager
 {
 public:
     uint8_t unknown000[0x14];
-    uint32_t unknown014;
-    uint8_t unknown018[0x34];
-    uint8_t unknown04c;
+    uint32_t hSpeaker_iBits;
+    uint8_t DoGetLocation[0x34];
+    uint8_t bMenuOpen;
     void SetSpeaker(TESObjectREFR* speaker);
 };
 
@@ -1211,11 +1211,11 @@ public:
     float fMinLoopTime;
     BSTArray<unsigned int, BSTArrayHeapAllocator> iHeadTrackTargetA;
     float fCurrentLoopTimer;
-    uint8_t unknown04c[4];
+    uint8_t bMenuOpen[4];
     BGSKeyword* pAnimFaceArchType;
     BGSKeyword* pSubtypeKeyword;
     BGSSoundOutput* pOutputModel;
-    uint8_t unknown068[8];
+    uint8_t DoGetMovementLength[8];
     unsigned int iHeadTargetValue;
     float fHeadTrackChangeTimer;
 };
@@ -1234,7 +1234,7 @@ void BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene)
             if (spref->spExtraList->GetSayToExtra())
             {
                 BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > handle = spref->CreateRefHandle();
-                if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->unknown014 != handle.iBits)
+                if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker_iBits != handle.iBits)
                     spref->UpdateSoundCallBack(true);
             }
             else
@@ -1271,7 +1271,7 @@ void BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene)
                             actor->InitiateGetUpPackage();
                         bProceed = false;
                     }
-                    else if (sptarget && ((actor->unknown484 & 7) == 7 || BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(12)) && actor->CanHeadTrack(*sptarget, false) && QFaceHeadTrackTarget(apParentScene) && actor->unknown120() == 0)
+                    else if (sptarget && ((actor->unknown484 & 7) == 7 || BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(12)) && actor->CanHeadTrack(*sptarget, false) && QFaceHeadTrackTarget(apParentScene) && actor->DoGetSitSleepState() == 0)
                     {
                         if (actor->ShouldRotateToTrack())
                             actor->m_uFlags |= 0x400000;
@@ -1371,7 +1371,7 @@ void BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene)
                                 Actor* headActor = sphead->cFormType == 0x41 ? static_cast<Actor*>((TESObjectREFR*)sphead) : 0;
                                 if (headActor && !Actor_IsPathing(headActor))
                                 {
-                                    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->unknown04c != 0)
+                                    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen != 0)
                                     {
                                         if (headActor->pCurrentProcess)
                                             headActor->pCurrentProcess->SetTalkingtoPC(true);

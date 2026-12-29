@@ -315,7 +315,7 @@ namespace ns_hkArray_hknpIdxRange_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -722,7 +722,7 @@ class hknpSolverSchedulerTask : public hkTask
 public:
     virtual ~hknpSolverSchedulerTask();
 
-    uint64_t unk10;
+    uint64_t m_solverStepInfo;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -959,8 +959,8 @@ void hkArrayBase_hknpSolverSchedulerTask_clear(ElementArray* array)
 // @f4 0x1418ff250
 namespace ns_hkArray_hknpIdxRange_hkContainerHeapAllocator_clearAndDeallocate {
 struct hknpIdxRange {
-    uint32_t m_a;
-    uint32_t m_b;
+    uint32_t m_start;
+    uint32_t m_numElements;
 };
 
 struct hkMemoryAllocator {

@@ -14,4 +14,10 @@ public:
     bool bActive : 1;               // 14
     bool bActionComplete : 1;       // 14
     unsigned int iUniqueID : 30;    // 18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static BGSSceneAction *CreateAction(int);
+    bool GetInPhaseRange(unsigned int);
+    void SetActive(bool);
 };

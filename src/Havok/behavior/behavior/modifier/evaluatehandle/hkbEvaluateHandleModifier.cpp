@@ -236,13 +236,13 @@ class hkbEvaluateHandleModifier
 {
 public:
     uint8_t unknown008[0xd8];
-    float unknown0e0;
+    float m_timeSinceLastModify;
     virtual void update(const hkbContext& context, float seconds);
 };
 
 void hkbEvaluateHandleModifier_update(hkbEvaluateHandleModifier* object, const hkbContext& context, float seconds)
 {
-    object->unknown0e0 += seconds;
+    object->m_timeSinceLastModify += seconds;
 }
 }   // namespace ns_hkbEvaluateHandleModifier_update
 

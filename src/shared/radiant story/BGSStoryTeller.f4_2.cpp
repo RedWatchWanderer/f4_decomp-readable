@@ -261,7 +261,7 @@ public:
     BSPointerHandle<TESObjectREFR> GetHandle();
 
     uint64_t unk00, unk08, unk10;
-    uint16_t unk18;
+    uint16_t sInGameFormFlags;
     uint8_t cFormType;
 };
 

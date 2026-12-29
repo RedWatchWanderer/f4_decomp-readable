@@ -275,7 +275,7 @@ public:
     char m_acFileName[260];
     uint16_t unk30C;
     uint16_t unk30E;
-    void* unk310;
+    void* m_pkSearchPath;
     NiTLargeObjectArray<NiPointer<NiObject> > m_kObjects;
     NiTLargePrimitiveArray<uint32_t> m_kTopObjects;
     NiTLargeObjectArray<NiPointer<NiObject> > m_kLinkIDs;

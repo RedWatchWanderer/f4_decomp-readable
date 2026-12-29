@@ -99,8 +99,8 @@ struct hknpExternMeshShape
     uint8_t pad8[0x28];
     unsigned char m30; // +0x30
     uint8_t pad31[0x2f];
-    void* m60; // +0x60
-    void* m68; // +0x68
+    void* m_geometry; // +0x60
+    void* m_boundingVolumeData; // +0x68
 };
 
 struct Object2
@@ -142,15 +142,15 @@ hknpExternMeshShape::~hknpExternMeshShape()
     {
         hkSignal0_fire_hknpCompoundShape_2(&hknpExternMeshShape_getMutationSignals(this)->m8);
     }
-    if (this->m60 != 0)
+    if (this->m_geometry != 0)
     {
-        HkRemoveReference(this->m60);
-        this->m60 = 0;
+        HkRemoveReference(this->m_geometry);
+        this->m_geometry = 0;
     }
-    if (this->m68 != 0)
+    if (this->m_boundingVolumeData != 0)
     {
-        HkRemoveReference(this->m68);
-        this->m68 = 0;
+        HkRemoveReference(this->m_boundingVolumeData);
+        this->m_boundingVolumeData = 0;
     }
     hknpSparseCompactMap_unsigned_short_dtor(&this->m30);
     hknpShape_dtor(this);
@@ -455,7 +455,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    uint64_t unk20;
+    uint64_t m_properties;
     uint64_t unk28;
     uint64_t unk30;
 };
@@ -463,9 +463,9 @@ public:
 // src: PC_PDB_2019 (class name)
 class hknpCompositeShape : public hknpShape {
 public:
-    uint64_t unk38;
+    uint64_t m_edgeWeldingMap_m_primaryKeyToIndex_m_data;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_edgeWeldingMap_m_valueAndSecondaryKeys_m_data;
     uint64_t unk50;
     uint64_t unk58;
 };

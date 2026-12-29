@@ -191,51 +191,51 @@ public:
     uint64_t unk000;
     uint64_t unk008;
     uint64_t unk010;
-    uint64_t unk018;
+    uint64_t Map_pTerminator;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t Map_pTable;
     uint64_t unk030;
     uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
+    uint64_t pCombatGroup;
+    uint64_t pCombatState;
+    uint64_t pCombatInventory;
+    uint64_t pCombatBlackboard;
     CombatBehaviorController* pBehaviorController;   // +0x060
     ActorHandle hAttacker;                           // +0x068
     ActorHandle hTarget;                             // +0x06c
     ActorHandle hLastTarget;                         // +0x070
-    unsigned int unk074;
+    unsigned int eCurrentStance;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t pCurrentCombatStyle;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t AimControllerArray_pBuffer;
     uint64_t unk0a0;
     uint64_t unk0a8;
-    uint64_t unk0b0;
-    uint64_t unk0b8;
-    uint64_t unk0c0;
+    uint64_t pActiveAimController;
+    uint64_t pCurrentAimController;
+    uint64_t ViewControllerArray_pBuffer;
     uint64_t unk0c8;
     uint64_t unk0d0;
-    uint64_t unk0d8;
-    uint64_t unk0e0;
+    uint64_t pActiveViewController;
+    uint64_t CombatAreaArray_pBuffer;
     uint64_t unk0e8;
     uint64_t unk0f0;
-    uint64_t unk0f8;
-    uint64_t unk100;
+    uint64_t pActiveCombatArea;
+    uint64_t TargetSelectorArray_pBuffer;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
+    uint64_t spDefaultTargetSelector_m_pObject;
+    uint64_t pActiveTargetSelector;
+    uint64_t CombatObjectArray_pBuffer;
     uint64_t unk130;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
-    uint64_t unk158;
+    uint64_t BehaviorTreeMap_pTerminator;
     uint64_t unk160;
-    uint64_t unk168;
+    uint64_t BehaviorTreeMap_pTable;
     unsigned int uiCacheCount;                       // +0x170
     unsigned int unk174;
     NiPointer<Actor> spCachedAttacker;               // +0x178

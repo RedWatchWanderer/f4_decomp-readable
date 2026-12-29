@@ -64,7 +64,7 @@ public:
 
     void* unk08;
     NiBoundingVolume** volumes;  // 10 (array storage)
-    uint16_t unk18;
+    uint16_t m_kBoundingVolume_m_usMaxSize;
     uint16_t volumeCount;        // 1A
 };
 
@@ -104,14 +104,14 @@ extern "C" void NiFree_NiMemoryDefines(void* self);
 struct NiUnionBV {
     void* vtable;
     void* vtable08;
-    void* field10;
+    void* m_kBoundingVolume_m_pBase;
 };
 
 extern "C" void NiUnionBV_dtor(NiUnionBV* self)
 {
     self->vtable = &NiUnionBV_vftable;
     NiUnionBV_RemoveAllBoundingVolumes(self);
-    void* p = self->field10;
+    void* p = self->m_kBoundingVolume_m_pBase;
     self->vtable08 = &NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_vftable;
     NiFree_NiMemoryDefines(p);
     self->vtable = &NiBoundingVolume_vftable;
@@ -168,10 +168,10 @@ namespace ns_NiUnionBV_UpdateWorldData {
 class NiBoundingVolume {
 public:
     virtual ~NiBoundingVolume();
-    virtual void Unk01();
+    virtual void SaveBinary();
     virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void Type();
+    virtual void WhichObjectIntersect();
     virtual void UpdateWorldData(const NiBoundingVolume& model, const NiTransform& world);
 };
 
@@ -182,7 +182,7 @@ public:
 
     void* unk08;
     NiBoundingVolume** volumes;  // 10 (array storage)
-    uint16_t unk18;
+    uint16_t m_kBoundingVolume_m_usMaxSize;
     uint16_t volumeCount;        // 1A
 };
 
@@ -493,7 +493,7 @@ bool NiUnionBV::UnionOtherFindIntersect(float time,const NiBoundingVolume& a,con
 namespace ns_NiUnionBV_UnionUnionFindIntersect {
 class NiBoundingVolume {
 public:
-    virtual void Slot0();
+    virtual void LoadBinary();
     static bool FindIntersect(float fTime, const NiBoundingVolume& kABV0, const NiPoint3& kV0,
         const NiBoundingVolume& kABV1, const NiPoint3& kV1, float& fIntrTime, NiPoint3& kIntrPt,
         bool bCalcNormals, NiPoint3& kNormal0, NiPoint3& kNormal1);

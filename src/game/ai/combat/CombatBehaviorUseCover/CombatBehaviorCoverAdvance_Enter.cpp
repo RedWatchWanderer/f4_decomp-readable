@@ -179,7 +179,7 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    uint64_t unk008;
+    uint64_t SourceFiles_pArray;
     uint64_t unk010;
     uint64_t unk018;
 };
@@ -208,7 +208,7 @@ class MagicTarget
 public:
     virtual ~MagicTarget();
 
-    uint64_t unk008;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk010;
 };
 

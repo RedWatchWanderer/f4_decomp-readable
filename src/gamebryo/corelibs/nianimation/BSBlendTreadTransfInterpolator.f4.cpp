@@ -49,10 +49,10 @@ protected:
 // src: RTTI
 class BSBlendTreadTransfInterpolator : public NiBlendInterpolator {
 public:
-    BSBlendTreadTransfInterpolator() : field048(0.0f) {}
+    BSBlendTreadTransfInterpolator() : fCurrLerp(0.0f) {}
     static NiObject* CreateObject();
 
-    float field048;  // src: reasoned (+0x48)
+    float fCurrLerp;  // src: reasoned (+0x48)
     uint32_t unk04c;  // src: reasoned (not set by the constructor)
 };
 

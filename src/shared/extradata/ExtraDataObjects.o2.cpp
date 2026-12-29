@@ -2433,7 +2433,7 @@ struct Actor
     uint8_t unk000[0x108];
     uint64_t flags108;
     uint8_t unk110[0x1A0 - 0x110];
-    float unk1A0;
+    float pPendingRegistersA_iSize;
 };
 
 extern bool BSFadeNode_bFadeEnabled;
@@ -2444,7 +2444,7 @@ bool BSFadeNode_IsVisible(Actor* actor)
     bool flagged = (actor->flags108 >> 15) & 1;
     if (flagged)
         return true;
-    if (BSFadeNode_bFadeEnabled && actor->unk1A0 <= 0.0f)
+    if (BSFadeNode_bFadeEnabled && actor->pPendingRegistersA_iSize <= 0.0f)
         return false;
     return true;
 }

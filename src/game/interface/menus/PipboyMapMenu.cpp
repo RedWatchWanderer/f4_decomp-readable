@@ -1908,9 +1908,9 @@ class PipboyValue
 public:
     virtual ~PipboyValue();
     virtual void ClearDirtyToGame();
-    virtual void V10();
-    virtual void V18();
-    virtual void V20();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     virtual void SetDirtyToGame();      // 28
 
     unsigned int GetId() const;
@@ -2247,9 +2247,9 @@ class PipboyValue
 public:
     virtual ~PipboyValue();
     virtual void ClearDirtyToGame();
-    virtual void V10();
-    virtual void V18();
-    virtual void V20();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     virtual void SetDirtyToGame();      // 28
 
     unsigned int GetId() const;

@@ -173,8 +173,8 @@ struct hkbAttachmentModifier
 {
     void deactivate();
     uint8_t pad0[0xa0];
-    void* ma0; // +0xa0
-    void* ma8; // +0xa8
+    void* m_attacherHandle; // +0xa0
+    void* m_attacheeHandle; // +0xa8
 };
 
 void* hkbAttachmentModifier_detach(void*);
@@ -202,15 +202,15 @@ static inline void HkRemoveReference(void* p)
 void hkbAttachmentModifier::deactivate()
 {
     hkbAttachmentModifier_detach(this);
-    if (this->ma0 != 0)
+    if (this->m_attacherHandle != 0)
     {
-        HkRemoveReference(this->ma0);
-        this->ma0 = 0;
+        HkRemoveReference(this->m_attacherHandle);
+        this->m_attacherHandle = 0;
     }
-    if (this->ma8 != 0)
+    if (this->m_attacheeHandle != 0)
     {
-        HkRemoveReference(this->ma8);
-        this->ma8 = 0;
+        HkRemoveReference(this->m_attacheeHandle);
+        this->m_attacheeHandle = 0;
     }
 }
 }   // namespace ns_hkbAttachmentModifier_deactivate
@@ -259,23 +259,23 @@ class hkbAttachmentModifier : public hkReferencedObject
 public:
     void setAttachmentSetup(hkbAttachmentSetup* setup);
 
-    uint64_t unk010;
-    uint64_t unk018;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t m_nodeInfo;
     uint64_t unk050;
     uint64_t unk058;
-    uint64_t unk060;
+    uint64_t m_sendToAttacherOnAttach_m_payload;
     uint64_t unk068;
-    uint64_t unk070;
+    uint64_t m_sendToAttacheeOnAttach_m_payload;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t m_sendToAttacherOnDetach_m_payload;
     uint64_t unk088;
-    uint64_t unk090;
+    uint64_t m_sendToAttacheeOnDetach_m_payload;
     hkRefPtr<hkbAttachmentSetup> m_attachmentSetup;
 };
 
@@ -349,12 +349,12 @@ public:
 
 class hkbCharacter : public hkReferencedObject {
 public:
-    uint64_t unk10;
+    uint64_t m_nearbyCharacters_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_userData;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_generatorOutput;
+    uint64_t m_name_m_stringAndFlag;
     hkbRagdollDriver* m_ragdollDriver;
 };
 
@@ -363,7 +363,7 @@ public:
     virtual ~hkbSpatialQueryInterface();
     virtual void unk08();
     virtual void unk10();
-    virtual void unk18();
+    virtual void getNearbyRigidBodies();
     virtual void markForWrite();
     virtual void unmarkForWrite();
 };
@@ -397,49 +397,49 @@ class hkbBehaviorGraph {
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_syncInfo;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t m_uniqueIdPool_m_data;
     uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
+    uint64_t m_idToStateMachineTemplateMap;
+    uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
+    uint64_t m_pseudoRandomGenerator;
+    uint64_t m_rootGenerator_m_pntr;
+    uint64_t m_data_m_pntr;
+    uint64_t m_template_m_pntr;
+    uint64_t m_rootGeneratorClone;
+    uint64_t m_activeNodes;
+    uint64_t m_globalTransitionData_m_pntr;
     hkbSymbolIdMap* m_eventIdMap;
 };
 
 struct hkbAttachmentInstance {
-    uint64_t unk00;
+    uint64_t m_setup;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_targets_m_attacherHandle_m_frame;
+    uint64_t m_targets_m_attacherHandle_m_rigidBody_m_pntr;
     hkbCharacter* m_attacher;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_targets_m_attacheeHandle_m_frame;
+    uint64_t m_targets_m_attacheeHandle_m_rigidBody_m_pntr;
     hkbCharacter* m_attachee;
 };
 
@@ -450,13 +450,13 @@ public:
 
 class hkbAttachmentSetup : public hkReferencedObject {
 public:
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1C;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
+    uint32_t m_blendInTime;
+    uint32_t m_moveAttacherFraction;
+    uint32_t m_gain;
+    uint32_t m_extrapolationTimeStep;
+    uint32_t m_fixUpGain;
+    uint32_t m_maxLinearDistance;
+    uint32_t m_maxAngularDistance;
     unsigned char m_keepMotionType;
 };
 
@@ -473,14 +473,14 @@ public:
 
 class hkbModifier : public hkReferencedObject {
 public:
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
 };
 

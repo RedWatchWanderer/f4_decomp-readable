@@ -80,7 +80,7 @@ public:
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint32_t unk30;
+    uint32_t uiUniqueCode;
     uint32_t unk34;
     uint64_t unk38;
     uint64_t unk40;
@@ -105,34 +105,34 @@ class BSShaderProperty
 {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void DeleteThis();
     virtual const void* GetRTTI();
-    virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12();
-    virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
-    virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32();
-    virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
-    virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42();
-    virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
-    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52();
-    virtual void v53();
+    virtual void v03(); virtual void v04(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
+    virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape(); virtual void IsParticlesGeom();
+    virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary();
+    virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone();
+    virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup();
+    virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void Type(); virtual void Update(); virtual void SetupGeometry();
+    virtual void GetRenderPasses(); virtual void GetRenderPasses_ShadowMapOrMask(); virtual void GetRenderPasses_LocalMap(); virtual void CreateVatsMaskRenderPass(); virtual void GetNumberofPasses();
+    virtual void GetRenderDepthPass(); virtual void CanMerge(); virtual void SetMaterialAlpha(); virtual void QMaterialAlpha(); virtual void GetRootName();
+    virtual void ForEachTexture();
     virtual int QShader();
 
     void SetFlag(uint32_t flag, bool set);
     void SetMaterial(BSShaderMaterial* material, bool flag);
 
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
     uint64_t unk28;
     uint64_t flags;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t kRenderPassList_pPassList;
+    uint64_t kDebugRenderPassList_pPassList;
+    uint64_t pFadeNode;
+    uint64_t pEffectData;
     BSShaderMaterial* material;
 };
 
@@ -190,10 +190,10 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -201,7 +201,7 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     NiPoint3 translate;
-    uint32_t unk6C;
+    uint32_t m_kLocal_m_fScale;
     uint64_t unk70;
     uint64_t unk78;
     uint64_t unk80;
@@ -220,17 +220,17 @@ public:
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t m_spCollisionObject_m_pObject;
     uint64_t flags;
-    uint64_t unk110;
+    uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
-    uint32_t unk128;
+    uint32_t kModelBound_m_kCenter_z;
     float radius;
     uint64_t unk130;
     BSShaderProperty* shaderProperty;
-    uint64_t unk140;
-    uint64_t unk148;
+    uint64_t spSkinInstance_m_pObject;
+    uint64_t pRendererData;
     uint64_t vertexDesc;
     uint64_t unk158;
 };
@@ -259,7 +259,7 @@ public:
     BSTObjectArenaScrapAllocBase();
     ~BSTObjectArenaScrapAllocBase();
 
-    uint64_t unk00;
+    uint64_t pScrapHeap;
 };
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
@@ -441,25 +441,25 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName_pData;
     uint64_t unk18;
     uint32_t unk20;
     uint32_t capacity;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t DataMap_pTerminator;
     uint64_t unk38;
     VertexEntry* entries;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t SrcDataMap_pTerminator;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t SrcDataMap_pTable;
     VertexRecord* records;
     uint64_t unk80;
     uint32_t vertexSlots;
     uint32_t unk8C;
-    uint64_t unk90;
+    uint64_t uiVertexDesc;
     uint32_t uiTotalVerts;
     uint32_t uiTotalPrims;
     template <class F>
@@ -636,7 +636,7 @@ void BSPackedCombinedGeomDataExtra::BuildTriShapeData(BSTriShape& arShape, BSFad
     BSMeshCombinerUtility::TryScrapFree(pib_current);
     BSMeshCombinerUtility::TryScrapFree(pcolors);
     if (doColorRemap && property->QShader() == 8) {
-        if (property->material->unk30 == 0)
+        if (property->material->uiUniqueCode == 0)
             property->SetMaterial(property->material, true);
         property->material->emitScale = 1.0f;
     }
@@ -1488,10 +1488,10 @@ public:
 // src: RTTI
 class BSPackedCombinedSharedGeomDataExtra : public BSPackedCombinedGeomDataExtra {
 public:
-    BSPackedCombinedSharedGeomDataExtra() : field0b0(0) {}
+    BSPackedCombinedSharedGeomDataExtra() : pGeomDataIDA(0) {}
     static NiObject* CreateObject();
 
-    void* field0b0;  // src: reasoned (+0xb0)
+    void* pGeomDataIDA;  // src: reasoned (+0xb0)
 };
 
 // Makes an empty object for the stream loader.  src: PC_PDB_2019 0x142846380

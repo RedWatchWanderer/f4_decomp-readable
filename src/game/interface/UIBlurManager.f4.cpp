@@ -61,7 +61,7 @@ class UIBlurManager : public BSTSingletonSDM<UIBlurManager>,
 public:
     UIBlurManager();
 
-    uint64_t unk18;
+    uint64_t pBlurEffect;
     uint32_t blurCount;
 };
 

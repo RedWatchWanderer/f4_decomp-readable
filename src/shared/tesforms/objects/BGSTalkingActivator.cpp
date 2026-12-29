@@ -152,39 +152,39 @@ extern const unsigned char BGSTalkingActivator_vftable_BGSNativeTerminalForm[];
 struct BGSTalkingActivator;void TESObjectACTI_dtor(BGSTalkingActivator*);
 struct BGSTalkingActivator {
 const void* vtable0;
-unsigned __int64 field8;
+unsigned __int64 SourceFiles_pArray;
 unsigned __int64 field10;
 unsigned __int64 field18;
 unsigned __int64 field20;
 unsigned __int64 field28;
 unsigned __int64 field30;
-unsigned __int64 field38;
+unsigned __int64 ObjectTemplate_ItemA_pBuffer;
 unsigned __int64 field40;
 unsigned __int64 field48;
 unsigned __int64 field50;
-unsigned __int64 field58;
-unsigned __int64 field60;
+unsigned __int64 PreviewTransform_pTransform;
+unsigned __int64 SoundTagComponent;
 const void* vtable68;
-unsigned __int64 field70;
+unsigned __int64 strFullName_StringData_pData;
 const void* vtable78;
-unsigned __int64 field80;
-unsigned __int64 field88;
-unsigned __int64 field90;
-unsigned __int64 field98;
+unsigned __int64 cModel_pData;
+unsigned __int64 pTexturesA;
+unsigned __int64 pMaterialsA;
+unsigned __int64 pAddonsA;
 unsigned __int64 fielda0;
-unsigned __int64 fielda8;
+unsigned __int64 pSwapForm;
 unsigned __int64 fieldb0;
 const void* vtableb8;
-unsigned __int64 fieldc0;
+unsigned __int64 pData;
 const void* vtablec8;
 const void* vtabled0;
 const void* vtabled8;
-unsigned __int64 fielde0;
+unsigned __int64 pKeywordsA;
 unsigned __int64 fielde8;
 const void* vtablef0;
-unsigned __int64 fieldf8;
+unsigned __int64 pProperties;
 const void* vtable100;
-unsigned __int64 field108;
+unsigned __int64 pForcedType;
 const void* vtable110;
 void TESObjectACTI_ClearData();~BGSTalkingActivator();};
 BGSTalkingActivator::~BGSTalkingActivator(){
@@ -279,7 +279,7 @@ struct BGSVoiceType;
 // Form being post-loaded.  src: RTTI
 struct TESForm {
     char pad000[0x10];
-    uint32_t field10;       // +0x10
+    uint32_t iFormFlags;       // +0x10
     char pad014[0x134];
     uint64_t field148;      // +0x148
     union {
@@ -294,7 +294,7 @@ struct TESForm {
 // Post-load: converts the stored voice type handle.  src: reasoned name
 void BGSTalkingActivator_InitItemImpl(TESForm* self)
 {
-    uint32_t flags = self->field10;
+    uint32_t flags = self->iFormFlags;
     uint8_t bit = (uint8_t)(flags >> 3) & 1;
     if (bit != 0)
         return;

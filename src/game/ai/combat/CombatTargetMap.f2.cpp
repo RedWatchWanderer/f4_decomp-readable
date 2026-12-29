@@ -83,7 +83,7 @@ float GetAngleDelta(float afAngle1, float afAngle2);
 class CombatObject {
 public:
     virtual ~CombatObject();
-    unsigned int unk08;
+    unsigned int m_uiRefCount;
     unsigned int unk0C;
 };
 

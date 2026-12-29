@@ -1152,28 +1152,28 @@ class NiNode;
 class BSGeometry {
 public:
     virtual void VFunc00();
-    virtual void VFunc08();
-    virtual void VFunc10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void VFunc18();
     virtual void VFunc20();
-    virtual void VFunc28();
-    virtual void VFunc30();
-    virtual void VFunc38();
-    virtual void VFunc40();
-    virtual void VFunc48();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
     virtual BSTriShapeData* IsTriShape();
 };
 
 class NiAVObject {
 public:
     virtual void VFunc00();
-    virtual void VFunc08();
-    virtual void VFunc10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void VFunc18();
     virtual NiNode* IsNode();
-    virtual void VFunc28();
-    virtual void VFunc30();
-    virtual void VFunc38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual BSGeometry* IsGeometry();
 };
 

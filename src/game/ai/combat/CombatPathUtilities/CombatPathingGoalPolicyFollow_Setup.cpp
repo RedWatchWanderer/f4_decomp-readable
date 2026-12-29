@@ -172,7 +172,7 @@ public:
     BSPathingLocation GoalLocation;    // 0x58
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t Restrictions_spAvoidNodeArray_m_pObject;
     uint64_t unkA0;
     uint32_t Restrictions_AreaRestrictions_Center_z;
     uint8_t unkAC;
@@ -205,7 +205,7 @@ class CombatPathBuilder
 {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t spRequest_pPtr;
     BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;   // 0x10
 };
 

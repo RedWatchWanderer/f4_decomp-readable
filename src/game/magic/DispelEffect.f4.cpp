@@ -60,12 +60,12 @@ extern void ActiveEffect_Dispel(ActiveEffect *self, bool abForceNow);
 class MagicTarget {
 public:
     virtual ~MagicTarget();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual ActiveEffectList *GetActiveEffectList();
 };
 struct HandleRef {

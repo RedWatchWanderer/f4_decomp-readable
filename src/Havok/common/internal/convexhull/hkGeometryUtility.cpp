@@ -47,11 +47,11 @@ namespace ns_hkGeometryUtility_createConvexGeometry_hkArray {
 // destructor callees). Fields below the workspace pointer are opaque to this unit.
 struct hkgpConvexHull {
     void* vftable;
-    unsigned int unk08;
+    unsigned int m_memSizeAndRefCount;
     unsigned int pad0c;
-    void* unk10;
-    void* unk18;
-    void* unk20;
+    void* m_data;
+    void* m_userData;
+    void* m_userObject;
     void* unk28;
 };
 

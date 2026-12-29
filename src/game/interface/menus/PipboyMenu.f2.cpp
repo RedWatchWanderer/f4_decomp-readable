@@ -108,8 +108,8 @@ struct PipboyMenu {
     InventoryPage inventory;
     RadioPage radio;
     MapPage map;
-    uint32_t unk210;
-    uint32_t unk214;
+    uint32_t MapMenuObj_CenteredQuestMarkerID;
+    uint32_t MapMenuObj_CenteredMapMarkerID;
     uint64_t unk218;
     WorkshopPage workshop;
     bool favorites;
@@ -408,7 +408,7 @@ void PipboyMenu_Call(PipboyMenu* menu, CallParams* params)
         if (params->argCount == 1) {
             MovieValue* arg = params->args;
             if (arg->GetType() == MovieValue::UInt) {
-                menu->unk210 = arg->data.integer;
+                menu->MapMenuObj_CenteredQuestMarkerID = arg->data.integer;
                 PipboyMenu_SetMapTab(menu, true);
                 MovieValue page(3u);
                 menu->menuObject.Invoke("TryToSetPage", 0, &page, 1);
@@ -420,7 +420,7 @@ void PipboyMenu_Call(PipboyMenu* menu, CallParams* params)
         if (params->argCount == 1) {
             MovieValue* arg = params->args;
             if (arg->GetType() == MovieValue::UInt) {
-                menu->unk214 = arg->data.integer;
+                menu->MapMenuObj_CenteredMapMarkerID = arg->data.integer;
                 PipboyMenu_SetMapTab(menu, true);
                 MovieValue page(3u);
                 menu->menuObject.Invoke("TryToSetPage", 0, &page, 1);
@@ -759,16 +759,16 @@ class BSPCGamepadDeviceHandler
 {
 public:
     virtual ~BSPCGamepadDeviceHandler();
-    virtual void Slot08();
-    virtual void Slot10();
-    virtual void Slot18();
+    virtual void Poll();
+    virtual void Shutdown();
+    virtual void IsConnected();
     virtual void Slot20();
-    virtual void Slot28();
-    virtual void Slot30();
-    virtual void Slot38();
-    virtual void Slot40();
-    virtual void Slot48();
-    virtual void Slot50();
+    virtual void ClearInputState();
+    virtual void SetVibration();
+    virtual void SetDirectionRepeatRates();
+    virtual void RestoreDirectionRepeatRates();
+    virtual void SetDeviceLight();
+    virtual void ResetDeviceLight();
     virtual bool IsEnabled() const;
 };
 

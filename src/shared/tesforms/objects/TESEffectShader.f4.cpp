@@ -40,12 +40,12 @@ public:
   Scale3 fillScale;
   float f58, f5c;
   Scale3 rimScale;
-  float f6c;
+  float fBoundDiameter;
   unsigned u70, u74, u78, u7c, u80;
 
   BSEffectShaderData()
       : uiRefCount(0), p08(0), p10(0), p18(0), p30(0), p38(0), p40(0), u48(0),
-        f58(0.0f), f5c(0.0f), f6c(0.0f), u70(6), u74(7), u78(1), u7c(0), u80(0) {}
+        f58(0.0f), f5c(0.0f), fBoundDiameter(0.0f), u70(6), u74(7), u78(1), u7c(0), u80(0) {}
   static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
   void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
 };

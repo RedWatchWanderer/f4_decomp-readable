@@ -394,12 +394,12 @@ class hknpVehicleWheelCollide
 public:
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038(uint64_t value);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void init();
+    virtual void collideWheels();
+    virtual void updateBeforeCollisionDetection();
+    virtual void addToWorld(uint64_t value);
 };
 
 struct hknpVehicleInstance
@@ -411,14 +411,14 @@ struct hknpVehicleInstance
 struct hknpActionManager
 {
     uint8_t unknown000[0x10];
-    uint64_t unknown010;
+    uint64_t m_world;
 };
 
 void hknpVehicleInstance_onActionAdded(hknpVehicleInstance* object, hknpActionManager* manager)
 {
     hknpVehicleWheelCollide* collide = object->m_wheelCollide;
-    uint64_t value = manager->unknown010;
-    collide->unknown038(value);
+    uint64_t value = manager->m_world;
+    collide->addToWorld(value);
 }
 }   // namespace ns_hknpVehicleInstance_onActionAdded
 
@@ -1070,14 +1070,14 @@ class hknpUnaryAction
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getBodies();
+    virtual void removeBody();
+    virtual void applyAction();
+    virtual void onActionAdded();
+    virtual void onActionRemoved();
+    virtual void onWorldShifted();
     virtual void v10();
     virtual void v11();
     virtual void v12();
@@ -1729,8 +1729,8 @@ public:
 
     virtual ~hknpVehicleBrake();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void calcBreakingInfo(float dt, const hknpVehicleInstance* vehicle,
                                   const hknpVehicleDriverInput::FilteredDriverInputOutput& filteredInfo,
                                   WheelBreakingOutput& brakingOutput);
@@ -5407,7 +5407,7 @@ namespace ns_hkArray_dtor_hknpVehicleWheelCollide {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -5634,7 +5634,7 @@ namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleWheelCollide {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -5761,7 +5761,7 @@ namespace ns_hkArray_clearAndDeallocate_hknpVehicleWheelCollide {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

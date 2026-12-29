@@ -1129,9 +1129,9 @@ namespace ns_hkArrayBase_hkcdBspBooleanImpl_StackEntry_clearAndDeallocate {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
-    virtual void v3();
+    virtual void bufAlloc();
     virtual void blockFree(void* p, int32_t numBytes);
 };
 

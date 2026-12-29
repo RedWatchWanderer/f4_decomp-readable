@@ -131,7 +131,7 @@ class hknpCollisionFilter;
 class hknpShape
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void v04(); virtual void v05();
+    virtual void v00(); virtual void v01(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void getType(); virtual void calcSize();
     virtual void calcAabb(const hkTransformf& transform, hkAabb& aabbOut) const;
 };
 
@@ -201,7 +201,7 @@ public:
     virtual void addBodies(const hknpBodyId* ids, int numIds, hknpBody* bodies);
     virtual void removeBodies(const hknpBodyId* ids, int numIds, hknpBody* bodies);
     virtual void updateBodyLayers(const hknpBodyId* ids, int numIds);   // src: reasoned name
-    virtual void v04(); virtual void v05(); virtual void buildTaskGraph(); virtual void getExtents(); virtual void findAllPairs(); virtual void findNewPairs();
+    virtual void update(); virtual void optimize(); virtual void buildTaskGraph(); virtual void getExtents(); virtual void findAllPairs(); virtual void findNewPairs();
     virtual void queryAabb(const AabbQuery& query, hkArray<hknpBodyId>& hitsOut) const;
 };
 

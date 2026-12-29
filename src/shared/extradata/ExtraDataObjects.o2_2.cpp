@@ -75,11 +75,11 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 class BSExtraData
 {
 public:
-    BSExtraData() : next(NULL), unk10(0) {}
+    BSExtraData() : next(NULL), usFlags(0) {}
     virtual ~BSExtraData() {}
 
     BSExtraData* next;  // 0x08
-    uint16_t     unk10; // 0x10
+    uint16_t     usFlags; // 0x10
     uint8_t      type;  // 0x12
 };
 
@@ -309,37 +309,37 @@ struct Object4;
 struct ExtraAnimGraphPreload
 {
     void* m0;
-    void* m8;
-    unsigned short m10;
-    unsigned char m12;
+    void* pNext;
+    unsigned short usFlags;
+    unsigned char cEtype;
     uint8_t pad13[0x5];
     void* m18;
     uint8_t pad20[0x10];
     unsigned char m30;
     uint8_t pad31[0x17];
-    void* m48;
-    void* m50;
-    void* m58;
-    void* m60;
-    void* m68;
-    void* m70;
-    int m78;
+    void* DefaultIdleManagerRootsA_pHead;
+    void* DefaultIdleManagerRootsA_ppTail;
+    void* DefaultIdleManagerRootsA_pCurr;
+    void* DefaultIdleManagerRootsA_pAvail;
+    void* DefaultIdleManagerRootsA_pCurrAddPos;
+    void* DefaultIdleManagerRootsA_pCurrHeadPos;
+    int DefaultIdleManagerRootsA_Size;
     uint8_t pad7c[0x4];
-    void* m80;
-    void* m88;
-    void* m90;
-    void* m98;
-    void* ma0;
-    void* ma8;
-    int mb0;
+    void* WeaponIdleManagerRootsA_pHead;
+    void* WeaponIdleManagerRootsA_ppTail;
+    void* WeaponIdleManagerRootsA_pCurr;
+    void* WeaponIdleManagerRootsA_pAvail;
+    void* WeaponIdleManagerRootsA_pCurrAddPos;
+    void* WeaponIdleManagerRootsA_pCurrHeadPos;
+    int WeaponIdleManagerRootsA_Size;
     uint8_t padb4[0x4];
-    void* mb8;
-    void* mc0;
-    void* mc8;
-    void* md0;
-    void* md8;
-    void* me0;
-    int me8;
+    void* FurnitureIdleManagerRootsA_pHead;
+    void* FurnitureIdleManagerRootsA_ppTail;
+    void* FurnitureIdleManagerRootsA_pCurr;
+    void* FurnitureIdleManagerRootsA_pAvail;
+    void* FurnitureIdleManagerRootsA_pCurrAddPos;
+    void* FurnitureIdleManagerRootsA_pCurrHeadPos;
+    int FurnitureIdleManagerRootsA_Size;
     uint8_t padec[0x4];
     unsigned int mf0;
     uint8_t padf4[0x14];
@@ -353,13 +353,13 @@ struct ExtraAnimGraphPreload
     uint8_t pad134[0x14];
     unsigned char m148;
     uint8_t pad149[0x7];
-    int m150;
+    int hFurniture_iBits;
     unsigned short m154;
-    unsigned char m156;
+    unsigned char bUse;
     uint8_t pad157[0x1];
     void* pRace;
-    int m160;
-    unsigned char m164;
+    int hActor_iBits;
+    unsigned char bTaskCompleted;
 };
 
 struct Object2
@@ -409,10 +409,10 @@ void* BSTArrayHeapAllocator_ctor(void*);
 void* ExtraAnimGraphPreload_ctor(ExtraAnimGraphPreload* apThis, void* apRace)
 {
     StackObj20 tmp;
-    apThis->m12 = 0xce;
+    apThis->cEtype = 0xce;
     apThis->m0 = &BSExtraData_vftable;
-    apThis->m8 = 0;
-    apThis->m10 = 0;
+    apThis->pNext = 0;
+    apThis->usFlags = 0;
     SimpleAnimationGraphManagerHolder_ctor(&apThis->m18, apRace);
     apThis->m0 = &ExtraAnimGraphPreload_vftable_BSExtraData;
     apThis->m18 = &ExtraAnimGraphPreload_vftable_SimpleAnimationGraphManagerHolder;
@@ -442,7 +442,7 @@ void* ExtraAnimGraphPreload_ctor(ExtraAnimGraphPreload* apThis, void* apRace)
         } while ((cur2) != 0);
         sub2->m0 = 7;
     }
-    Arena* arena = (Arena*)&apThis->m48;
+    Arena* arena = (Arena*)&apThis->DefaultIdleManagerRootsA_pHead;
     arena->head = 0;
     arena->self = &arena->head;
     arena->a = 0;
@@ -450,7 +450,7 @@ void* ExtraAnimGraphPreload_ctor(ExtraAnimGraphPreload* apThis, void* apRace)
     arena->c = 0;
     arena->d = 0;
     arena->e = 0;
-    Arena* arena2 = (Arena*)&apThis->m80;
+    Arena* arena2 = (Arena*)&apThis->WeaponIdleManagerRootsA_pHead;
     arena2->head = 0;
     arena2->self = &arena2->head;
     arena2->a = 0;
@@ -458,7 +458,7 @@ void* ExtraAnimGraphPreload_ctor(ExtraAnimGraphPreload* apThis, void* apRace)
     arena2->c = 0;
     arena2->d = 0;
     arena2->e = 0;
-    Arena* arena3 = (Arena*)&apThis->mb8;
+    Arena* arena3 = (Arena*)&apThis->FurnitureIdleManagerRootsA_pHead;
     arena3->head = 0;
     arena3->self = &arena3->head;
     arena3->a = 0;
@@ -472,12 +472,12 @@ void* ExtraAnimGraphPreload_ctor(ExtraAnimGraphPreload* apThis, void* apRace)
     BSTArrayBase_ctor(&apThis->m128);
     apThis->m130 = 0x80000000;
     BSTArrayBase_ctor(&apThis->m148);
-    (&apThis->m150)[0] = 0;
+    (&apThis->hFurniture_iBits)[0] = 0;
     apThis->pRace = apRace;
     apThis->m154 = 0;
-    apThis->m156 = 0;
-    apThis->m160 = 0;
-    (&apThis->m164)[0] = 0;
+    apThis->bUse = 0;
+    apThis->hActor_iBits = 0;
+    (&apThis->bTaskCompleted)[0] = 0;
     return apThis;
 }
 }   // namespace ns_ExtraAnimGraphPreload_ctor
@@ -1083,8 +1083,8 @@ void ExtraInvestedGold_LoadGame(char* self, void* apLoadGameBuffer)
 namespace ns_ExtraVoiceType_SaveGame {
 struct ContainerObject {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pObj;
+    uint64_t pItemExtra;
     void* data;
 };
 
@@ -2618,9 +2618,9 @@ struct MarkerUsedData {
 public:
     // Built only through ConstructItems; this function uses only its size.
 
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t hActorinMarker_iBits;
+    uint32_t uiMarkerId;
+    uint32_t Expiration_fTimeStamp;
 };
 
 // src: PC_PDB_2019 0x1400cb420
@@ -12003,7 +12003,7 @@ struct ExtraDataArray : BSTArrayHeapAllocator {
 
 struct ExtraFactionChanges {
     const void* const* vtable;
-    uint64_t unk08;
+    uint64_t pNext;
     uint64_t unk10;
     uint64_t unk18;
     ExtraDataArray changes;
@@ -12254,7 +12254,7 @@ struct ItemArray : BSTArrayHeapAllocator {
 
 struct ExtraGuardedRefData {
     const void* const* vtable;
-    uint64_t unk08;
+    uint64_t pNext;
     uint64_t unk10;
     ItemArray items;
 };

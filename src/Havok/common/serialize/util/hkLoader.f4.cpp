@@ -112,11 +112,11 @@ class hkResource {
 public:
     virtual void v0() = 0;
     virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
+    virtual void getName() = 0;
+    virtual void callDestructors() = 0;
+    virtual void getImportsExports() = 0;
     virtual void* getContentsWithRegistry(const char* className, const hkTypeInfoRegistry* reg) const = 0;
 };
 

@@ -1942,6 +1942,7 @@ int BGSObjectInstanceExtra_lambda_037129bd_operator_call(Self* self, void* o)
 
 // @f4 0x14003e6f0
 namespace ns_CommonCompare {
+class BGSObjectInstanceExtra;
 
 // The packed mod values of an object instance: the data and the offset of the first block header.
 struct ModValuesBuffer

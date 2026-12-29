@@ -114,9 +114,9 @@ class IProcedureTreeItem {
 public:
     virtual ~IProcedureTreeItem();
     virtual void Copy(IProcedureTreeItem* apSource, TESForm* apOwner);
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
+    virtual void InitItem();
+    virtual void Load();
+    virtual void Process();
     virtual void ResolveData(BGSPackageDataList* apData, bool abOwner);
     virtual const BSFixedString& GetTypeName() const;
 };

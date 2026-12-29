@@ -56,10 +56,10 @@ protected:
 // src: RTTI
 class NiPSysSphereEmitter : public NiPSysVolumeEmitter {
 public:
-    NiPSysSphereEmitter() : field078(0.0f) {}
+    NiPSysSphereEmitter() : m_fEmitterRadius(0.0f) {}
     static NiObject* CreateObject();
 
-    float field078;  // src: reasoned (+0x78)
+    float m_fEmitterRadius;  // src: reasoned (+0x78)
     uint32_t unk07c;  // src: reasoned (not set by the constructor)
 };
 

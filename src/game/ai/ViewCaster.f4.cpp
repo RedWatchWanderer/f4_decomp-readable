@@ -463,15 +463,15 @@ struct BSTOptional {
 };
 
 struct ViewCasterData {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
+    uint32_t hActivatePickRef_iBits;
+    uint32_t hMagnetismRef_iBits;
+    uint32_t hTelekinesisPickRef_iBits;
+    uint32_t hDialoguePickRef_iBits;
+    uint64_t pAVObject;
+    uint64_t pShapeCastAVObject;
+    uint32_t uiCollisionGroup;
     struct __declspec(align(8)) Status {
-        bool unk00;
+        bool hActivatePickRef_iBits;
         BSTOptional<uint32_t> target;   // +0x04
     } status;                                       // +0x28
 };
@@ -499,7 +499,7 @@ public:
     void* operator new(size_t, void* a_where) { return a_where; }
     void operator delete(void*, void*) {}
 
-    uint8_t unk00[0x10];
+    uint8_t hActivatePickRef_iBits[0x10];
     BSTEventSource<T> source;   // +0x10
 };
 }
@@ -521,7 +521,7 @@ class BSTValueEventSource {
 public:
     void BroadcastEvent();
 
-    uint64_t unk00;
+    uint64_t hActivatePickRef_iBits;
     ViewCasterData value;   // +0x08
     bool hasValue;                    // +0x40
     uint8_t pad41[7];

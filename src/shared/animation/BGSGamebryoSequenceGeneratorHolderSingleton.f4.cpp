@@ -152,7 +152,7 @@ public:
 class hkLoader : public hkReferencedObject
 {
 public:
-    uint64_t unk10;  // 10
+    uint64_t m_loadedData_m_data;  // 10
     uint64_t unk18;  // 18
 };
 
@@ -216,38 +216,38 @@ class BShkbAnimationGraph :
 public:
     uint64_t unk1C8;  // 1C8
     uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
+    uint64_t CharacterInstance_m_nearbyCharacters_m_data;  // 1D8
     uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
+    uint64_t CharacterInstance_m_userData;  // 1E8
     uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
+    uint64_t CharacterInstance_m_generatorOutput;  // 1F8
+    uint64_t CharacterInstance_m_name_m_stringAndFlag;  // 200
+    uint64_t CharacterInstance_m_ragdollDriver_m_pntr;  // 208
+    uint64_t CharacterInstance_m_ragdollInterface_m_pntr;  // 210
+    uint64_t CharacterInstance_m_characterControllerDriver_m_pntr;  // 218
+    uint64_t CharacterInstance_m_footIkDriver_m_pntr;  // 220
+    uint64_t CharacterInstance_m_handIkDriver_m_pntr;  // 228
+    uint64_t CharacterInstance_m_dockingDriver_m_pntr;  // 230
+    uint64_t CharacterInstance_m_aiControlDriver_m_pntr;  // 238
+    uint64_t CharacterInstance_m_setup_m_pntr;  // 240
+    uint64_t CharacterInstance_m_behaviorGraph_m_pntr;  // 248
+    uint64_t CharacterInstance_m_projectData_m_pntr;  // 250
+    uint64_t CharacterInstance_m_animationBindingSet_m_pntr;  // 258
+    uint64_t CharacterInstance_m_spatialQueryInterface;  // 260
+    uint64_t CharacterInstance_m_world;  // 268
+    uint64_t CharacterInstance_m_boneAttachments_m_data;  // 270
     uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
+    uint64_t CharacterInstance_m_eventQueue;  // 280
+    uint64_t CharacterInstance_m_characterLuaState;  // 288
+    uint64_t CharacterInstance_m_assetManager;  // 290
     uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
+    uint64_t BoneMappingA_pBuffer;  // 2A0
     uint64_t unk2A8;  // 2A8
     uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
+    uint64_t NonTransControllerA_pBuffer;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t BoneLODA_pBuffer;  // 2D0
     uint64_t unk2D8;  // 2D8
     uint64_t unk2E0;  // 2E0
     uint64_t unk2E8;  // 2E8
@@ -263,10 +263,10 @@ public:
     uint64_t unk338;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
+    uint64_t fInterpolationTimeOffsetA;  // 350
     uint64_t unk358;  // 358
-    uint64_t unk360;  // 360
-    uint64_t unk368;  // 368
+    uint64_t ProjectName_pData;  // 360
+    uint64_t ProjectHandle_pEntry;  // 368
     BShkbHkxDB::ProjectDBData* pProjectDBData;  // 370  src: reasoned name
 };
 
@@ -290,10 +290,10 @@ public:
 class NiControllerSequence : public NiObject
 {
 public:
-    uint64_t unk010;  // 010
+    uint64_t m_kName_pData;  // 010
     uint64_t unk018;  // 018
-    uint64_t unk020;  // 020
-    uint64_t unk028;  // 028
+    uint64_t m_pkInterpArray;  // 020
+    uint64_t m_pkIDTagArray;  // 028
     uint64_t unk030;  // 030
     NiTextKeyExtraData* m_spTextKeys;  // 38
 };

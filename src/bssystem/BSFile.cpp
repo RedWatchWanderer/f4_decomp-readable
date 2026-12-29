@@ -556,9 +556,9 @@ void BSFile_CheckIsGood(BSFile* file);
 class BSFile {
 public:
     uint64_t unk00, unk08, unk10;
-    void* unk18;
-    void* unk20;
-    uint64_t unk28;
+    void* m_uiBufferReadSize;
+    void* m_uiPos;
+    uint64_t m_uiCurrentFilePos;
     void* buffer;
     Pending pending;
     bool ready;
@@ -579,8 +579,8 @@ bool BSFile::OpenByFilePointer(void* argument)
     if (state == 0 || state == 3)
         return true;
     void* block = buffer;
-    unk20 = 0;
-    unk18 = 0;
+    m_uiPos = 0;
+    m_uiBufferReadSize = 0;
     if (block) {
         ReleaseBlock(block);
         buffer = 0;
@@ -599,31 +599,31 @@ public:
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
+    virtual void DoWrite();
     virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void GetFileSize();
     virtual void Seek(int64_t offset, int32_t origin);
 
     void NiFile_Flush();
     uint64_t NiFile_GetFileSize();
     uint64_t GetSize();
 
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t m_uiBufferAllocSize;
+    uint64_t m_uiBufferReadSize;
+    uint64_t m_uiPos;
+    uint64_t m_uiCurrentFilePos;
+    uint64_t m_pBuffer;
     uint32_t mode;
     uint32_t unk3C;
-    uint64_t unk40;
+    uint64_t m_kSystemFile_hFile;
     uint32_t bufferState;
     uint32_t unk4C;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t m_pAuxBuffer;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
@@ -658,9 +658,9 @@ public:
     uint64_t unk158;
     uint64_t unk160;
     uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
+    uint64_t uiResult;
+    uint64_t uiIOSize;
+    uint64_t uiTrueFilePos;
     uint64_t size;
 };
 
@@ -798,11 +798,11 @@ class NiBinaryStream
 public:
     virtual ~NiBinaryStream();
     virtual void vfunc01();
-    virtual void vfunc02();
-    virtual void vfunc03();
-    virtual void vfunc04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual unsigned __int64 DoRead(void* apBuffer, unsigned __int64 auiBytes);
-    virtual void vfunc06();
+    virtual void DoWrite();
     virtual void vfunc07();
     virtual void vfunc08();
     virtual void DoSeek(__int64 aiOffset, int aiWhence);
@@ -990,10 +990,10 @@ class NiBinaryStream {
 public:
     virtual ~NiBinaryStream();
     virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual unsigned __int64 DoWrite(const void* pvBuffer, unsigned __int64 uiBytes);
 
     unsigned __int64 m_uiAbsoluteCurrentPos;
@@ -1035,10 +1035,10 @@ class NiBinaryStream {
 public:
     virtual ~NiBinaryStream();
     virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual unsigned __int64 DoWrite(const void* pvBuffer, unsigned __int64 uiBytes);
 
     unsigned __int64 m_uiAbsoluteCurrentPos;
@@ -1082,11 +1082,11 @@ public:
 class BSFile
 {
 public:
-    virtual void V0(); virtual void V1(); virtual void V2(); virtual void V3(); virtual void V4(); virtual void V5();
-    virtual unsigned __int64 V6(const void* apBuffer, unsigned __int64 auiBytes); // slot 6
+    virtual void V0(); virtual void V1(); virtual void V2(); virtual void GetPosition(); virtual void GetBufferInfo(); virtual void DoRead();
+    virtual unsigned __int64 DoWrite(const void* apBuffer, unsigned __int64 auiBytes); // slot 6
     unsigned __int64 Write(const void* apBuffer, unsigned __int64 auiBytes)
     {
-        unsigned __int64 uiWritten = V6(apBuffer, auiBytes);
+        unsigned __int64 uiWritten = DoWrite(apBuffer, auiBytes);
         uiPos += uiWritten;
         return uiWritten;
     }
@@ -1138,10 +1138,10 @@ public:
     virtual ~NiFile();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
+    virtual void DoWrite();
     virtual void Unk07();
     virtual void Unk08();
     virtual void Seek(__int64 aiOffset, int aiWhence);

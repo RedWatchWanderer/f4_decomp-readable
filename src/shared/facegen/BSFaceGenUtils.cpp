@@ -3950,10 +3950,10 @@ public:
 class BSShaderMaterial {
 public:
     virtual uint32_t unk00() = 0;
-    virtual uint32_t unk08() = 0;
-    virtual uint32_t unk10() = 0;
-    virtual uint32_t unk18() = 0;
-    virtual uint32_t unk20() = 0;
+    virtual uint32_t Create() = 0;
+    virtual uint32_t CopyMembers() = 0;
+    virtual uint32_t ComputeCRC32() = 0;
+    virtual uint32_t GetDefault() = 0;
     virtual uint32_t GetFeature() = 0;
     virtual uint32_t GetType() = 0;
 };
@@ -3962,16 +3962,16 @@ class BSShaderProperty {
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint32_t unk28;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint32_t fAlpha;
     int32_t iFadeNode;
     uint64_t ulFlags;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t kRenderPassList_pPassList;
+    uint64_t kDebugRenderPassList_pPassList;
+    uint64_t pFadeNode;
+    uint64_t pEffectData;
     BSShaderMaterial* pMaterial;
 
     bool HasFlag(uint64_t flag) const { return (ulFlags & flag) > 0; }
@@ -3982,15 +3982,15 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     NiObjectNET** ppkBones;
-    uint64_t unk18;
+    uint64_t m_spSkinPartition_m_pObject;
     uint32_t uiBoneCount;
 };
 
 class BSGeometry : public NiObjectNET {
 public:
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -4017,9 +4017,9 @@ public:
     uint64_t unke8;
     uint64_t unkf0;
     uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t m_uFlags_Flags;
+    uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
     uint64_t unk128;
@@ -4842,51 +4842,51 @@ class NiAVObject
 {
 public:
     virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf03();
     virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
     virtual NiAVObject* GetObjectByName(const LocalBSFixedString& arName);
 };
 
@@ -7346,15 +7346,15 @@ class BSTriShape;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual NiNode* IsNode();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual BSGeometry* IsGeometry();
-    virtual void Unk09();
+    virtual void IsTriStrips();
     virtual BSTriShape* IsTriShape();
 
     uint8_t pad08[0x118];
@@ -7599,8 +7599,8 @@ struct NiNode;
 class NiAVObject {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Slot03();
     virtual NiNode* GetAsNiNode();
 };
@@ -8013,15 +8013,15 @@ class BSGeometry;
 class NiObjectNET {
 public:
     virtual ~NiObjectNET();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual void Unk40();
-    virtual void Unk48();
+    virtual void IsTriStrips();
     virtual BSGeometry* IsGeometry();
 
     void* pUnknown08;

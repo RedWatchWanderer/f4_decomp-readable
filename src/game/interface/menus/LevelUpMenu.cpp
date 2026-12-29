@@ -84,9 +84,9 @@ struct LevelUpMenu
     void* me0;
     unsigned char me8;
     uint8_t pade9[0x1f];
-    Object5* m108;
-    Object4* m110;
-    Object3* m118;
+    Object5* pInfoCard_mc__Myptr;
+    Object4* pSelectionRect_mc__Myptr;
+    Object3* pXPMeter_mc__Myptr;
     unsigned char m120;
     uint8_t pad121[0x17];
     unsigned char m138;
@@ -95,8 +95,8 @@ struct LevelUpMenu
     uint8_t pad151[0x17];
     unsigned char m168;
     uint8_t pad169[0x20];
-    unsigned char m189;
-    unsigned char m18a;
+    unsigned char bFromPipboy;
+    unsigned char bPerkAdded;
 };
 
 struct Object2
@@ -148,12 +148,12 @@ void LevelUpMenu_dtor(LevelUpMenu* apThis)
     apThis->m0 = LevelUpMenu_vftable_SWFToCodeFunctionHandler;
     apThis->m10 = LevelUpMenu_vftable_BSInputEventUser;
     apThis->me0 = LevelUpMenu_vftable;
-    if (apThis->m18a != 0)
+    if (apThis->bPerkAdded != 0)
     {
         int result = PlayerCharacter_GetDifficultyLevel(pPlayer_2);
         if (result != 6)
         {
-            if (apThis->m189 != 0)
+            if (apThis->bFromPipboy != 0)
             {
                 BSTSingletonSDMBase_pinstanceS_PipboyManager->m1e1 = 1;
             }
@@ -172,17 +172,17 @@ void LevelUpMenu_dtor(LevelUpMenu* apThis)
     BSScaleformExternalTexture_dtor(&apThis->m150);
     BSScaleformExternalTexture_dtor(&apThis->m138);
     BSScaleformExternalTexture_dtor(&apThis->m120);
-    if (apThis->m118 != 0)
+    if (apThis->pXPMeter_mc__Myptr != 0)
     {
-        apThis->m118->vf0(1);
+        apThis->pXPMeter_mc__Myptr->vf0(1);
     }
-    if (apThis->m110 != 0)
+    if (apThis->pSelectionRect_mc__Myptr != 0)
     {
-        apThis->m110->vf0(1);
+        apThis->pSelectionRect_mc__Myptr->vf0(1);
     }
-    if (apThis->m108 != 0)
+    if (apThis->pInfoCard_mc__Myptr != 0)
     {
-        apThis->m108->vf0(1);
+        apThis->pInfoCard_mc__Myptr->vf0(1);
     }
     Object6* sub = (Object6*)&apThis->me8;
     uint8_t flags = (uint8_t)(sub->m8 >> 6);
@@ -668,7 +668,7 @@ public:
     uint8_t pad14[0x06];
     uint8_t formType;
     uint8_t pad1b[0x41];
-    uint8_t unk5c;
+    uint8_t Data_bHidden;
 
     bool IsDeleted() const { return (formFlags & 0x20) != 0; }
     bool IsPerkAttainable(TESObjectREFR* refr) const;
@@ -704,7 +704,7 @@ uint32_t PerkAccumulatorFunc::Visit(const BGSPerk* form) {
         {
             const BGSPerk* key = form;
             shouldAdd = form->IsPerkAttainable(pPlayer_2) &&
-                        form->unk5c == 0 &&
+                        form->Data_bHidden == 0 &&
                         SortedFind(this->processed, key) == static_cast<uint32_t>(-1);
         }
         if (shouldAdd) {
@@ -1015,16 +1015,16 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase& base, const Unknown_Functor&
 class BGSPerk {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t TextureName_pData;
     uint64_t Data;
     uint64_t PerkConditions;
     uint64_t PerkEntries;

@@ -458,7 +458,7 @@ class CombatCoverEdge {
 public:
     unsigned int GetID() const { return uiID; }
 
-    uint64_t unk00;
+    uint64_t hEdge_pNavMeshInfo;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -467,7 +467,7 @@ public:
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint32_t unk48;
+    uint32_t fLength;
     unsigned int uiID;
     uint64_t unk50;
 };
@@ -485,7 +485,7 @@ public:
 
     CombatCoverLocation* ReserveCover(const CombatCoverEdgeSegment& arCoverEdgeSegment, const CombatCoverSearch* apCoverSearch, float afCoverOffset);
 
-    uint64_t unk00;
+    uint64_t CoverEdge_hEdge_pNavMeshInfo;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -496,7 +496,7 @@ public:
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t SegmentArray_pBuffer;
     uint64_t unk60;
     uint64_t unk68;
 };
@@ -959,7 +959,7 @@ class CombatCoverEdge {
 public:
     unsigned int GetID() const { return uiID; }
 
-    uint64_t unk00;
+    uint64_t hEdge_pNavMeshInfo;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -968,7 +968,7 @@ public:
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint32_t unk48;
+    uint32_t fLength;
     unsigned int uiID;
     uint64_t unk50;
 };
@@ -991,7 +991,7 @@ public:
 
     bool ReserveCover(CombatCoverLocation* apCoverLocation);
 
-    uint64_t unk00;
+    uint64_t CoverEdge_hEdge_pNavMeshInfo;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -1002,7 +1002,7 @@ public:
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t SegmentArray_pBuffer;
     uint64_t unk60;
     uint64_t unk68;
 };

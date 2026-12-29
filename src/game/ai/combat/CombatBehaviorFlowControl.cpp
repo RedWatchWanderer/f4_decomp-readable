@@ -421,14 +421,14 @@ extern "C" BSFixedString* CombatBehaviorTreeValueNode_unsigned_int_GetClassType(
 struct CombatBehaviorTreeNode
 {
     virtual void vf0() = 0;
-    virtual void vf1() = 0;
-    virtual void vf2() = 0;
-    virtual void vf3() = 0;
-    virtual void vf4() = 0;
-    virtual void vf5() = 0;
-    virtual void vf6() = 0;
-    virtual void vf7() = 0;
-    virtual void vf8() = 0;
+    virtual void GetName() = 0;
+    virtual void Enter() = 0;
+    virtual void Exit() = 0;
+    virtual void Update() = 0;
+    virtual void Abort() = 0;
+    virtual void SaveGame() = 0;
+    virtual void LoadGame() = 0;
+    virtual void Validate() = 0;
     virtual BSFixedString* GetType() = 0;
 
     unsigned char pad0[0x10];
@@ -474,15 +474,15 @@ namespace ns_ConditionalChildSelector_SelectChild {
 class CombatBehaviorTreeNode {
 public:
     virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
+    virtual void GetName();
+    virtual void Enter();
+    virtual void Exit();
+    virtual void Update();
+    virtual void Abort();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void vf08();
-    virtual void vf09();
+    virtual void GetType();
     virtual int Validate() const;
 
     const char* Name;
@@ -1897,9 +1897,9 @@ namespace ns_BSScrapArray_BSTTuple_unsigned_int_float_ctor_CombatBehaviorFlowCon
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
 class BSScrapArrayAllocator {
 public:
-    void* field_00;
-    void* field_08;
-    uint32_t field_10;
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 struct ScrapArray {
@@ -1913,9 +1913,9 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 // Constructs an empty scratch array and reserves room for the requested number of eight byte items.
 ScrapArray* BSScrapArray_BSTTuple_unsigned_int_float_ctor_CombatBehaviorFlowControl(ScrapArray* array, uint32_t capacity)
 {
-    array->allocator.field_00 = 0;
-    array->allocator.field_08 = 0;
-    array->allocator.field_10 = 0;
+    array->allocator.pScrapHeap = 0;
+    array->allocator.pBuffer = 0;
+    array->allocator.uiAllocSize = 0;
     BSTArrayBase_ctor(&array->base);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
     BSTArrayBase_InitialReserve(&array->base, functor, capacity, 8);

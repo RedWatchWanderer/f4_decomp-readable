@@ -187,7 +187,7 @@ class hknpModifierManager
 {
 public:
     uint8_t unknown000[0x5e8];
-    hknpCollisionFilter* unknown5e8;   // 0x5e8
+    hknpCollisionFilter* m_collisionFilter_m_pntr;   // 0x5e8
 };
 
 struct hknpBodyId;
@@ -199,7 +199,7 @@ public:
     hknpCollisionFilter* getCollisionFilter()   // proven body, kept copy 0x140254010
     {
         hknpReadAccessScope scope(&m_threadSafetyCheck);
-        return m_modifierManager->unknown5e8;
+        return m_modifierManager->m_collisionFilter_m_pntr;
     }
 
     const hknpBody& getBody(hknpBodyId aBodyId);
@@ -491,7 +491,7 @@ public:
     static bhkNPCollisionObject* Getbhk(const hknpBody& arBody);
 
     uint8_t unknown000[0x10];
-    void* unknown010;   // 0x10
+    void* m_pkSceneObject;   // 0x10
     uint8_t unknown018[0x30 - 0x18];
 };
 
@@ -666,7 +666,7 @@ bool MovementAvoidBoxManager::CheckAvoidBox(const MovementAvoidBoxQuery& arQuery
         bFoundNonStairs = bFoundNonStairs || !bhkUtilFunctions::GetMaterialIsStairs(uiMaterial);
 
         bhkNPCollisionObject* pCollisionObject = bhkNPCollisionObject::Getbhk(arBody);
-        void* pSource = pCollisionObject ? pCollisionObject->unknown010 : 0;
+        void* pSource = pCollisionObject ? pCollisionObject->m_pkSceneObject : 0;
         BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->unknownVirtual040(pSource, &arRetResult.spDoor);
     }
 

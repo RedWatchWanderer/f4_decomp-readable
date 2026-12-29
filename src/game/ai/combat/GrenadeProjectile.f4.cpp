@@ -907,13 +907,13 @@ public:
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
@@ -924,11 +924,11 @@ public:
     uint64_t unkd0;                         // d0
     uint64_t unkd8;                         // d8
     // src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes)
-    uint64_t unke0;                         // e0
+    uint64_t data_pObjectReference;                         // e0
     uint64_t unke8;                         // e8
-    uint64_t unkf0;                         // f0
-    uint64_t unkf8;                         // f8
-    uint64_t unk100;                        // 100
+    uint64_t pLoadedData;                         // f0
+    uint64_t pInventoryList;                         // f8
+    uint64_t spExtraList_pPtr;                        // 100
     uint64_t unk108;                        // 108
 };
 
@@ -947,7 +947,7 @@ public:
     // src: reasoned name (the handle of the reference that fired the projectile, handed out as a copy)
     BSPointerHandle<TESObjectREFR> GetShooterHandle() const { return shooter; }
 
-    uint64_t unk110;                        // 110
+    uint64_t ImpactsA_pBuffer;                        // 110
     uint64_t unk118;                        // 118
     uint64_t unk120;                        // 120
     uint64_t unk128;                        // 128
@@ -959,18 +959,18 @@ public:
     uint64_t unk158;                        // 158
     uint64_t unk160;                        // 160
     uint64_t unk168;                        // 168
-    uint64_t unk170;                        // 170
-    uint64_t unk178;                        // 178
+    uint64_t spCollisionObject_m_pObject;                        // 170
+    uint64_t spDroppedRefr_m_pObject;                        // 178
     uint64_t unk180;                        // 180
     uint64_t unk188;                        // 188
     uint64_t unk190;                        // 190
-    uint64_t unk198;                        // 198
-    uint64_t unk1a0;                        // 1a0
+    uint64_t spLight_m_pObject;                        // 198
+    uint64_t spActorCause_m_pObject;                        // 1a0
     BSPointerHandle<TESObjectREFR> shooter; // 1a8
-    uint32_t unk1ac;                        // 1ac
+    uint32_t hDesiredTarget_iBits;                        // 1ac
     uint64_t unk1b0;                        // 1b0
     uint64_t unk1b8;                        // 1b8
-    uint64_t unk1c0;                        // 1c0
+    uint64_t pExplosion;                        // 1c0
     MagicItem* spell;                       // 1c8  the spell a magic projectile was cast with
 };
 

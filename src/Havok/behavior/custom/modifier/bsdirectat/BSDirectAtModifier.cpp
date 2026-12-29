@@ -813,11 +813,11 @@ public:
     BSDirectAtModifier(const BSDirectAtModifier&);
     virtual ~BSDirectAtModifier();
 
-    uint8_t field58;
-    uint8_t field59;
-    uint8_t field5A;
+    uint8_t m_directAtOn_m_bool;
+    uint8_t m_target_m_storage;
+    uint8_t m_context_m_storage;
     uint16_t sourceBoneIndex;
-    uint8_t field5E;
+    uint8_t m_offsetsCharacterRelative_m_bool;
     uint16_t startBoneIndex;
     uint16_t endBoneIndex;
     float limitHeadingDegrees;
@@ -826,36 +826,36 @@ public:
     float offsetPitchDegrees;
     float onGain;
     float offGain;
-    uint32_t field7C;
-    uint32_t field80;
-    uint32_t field84;
-    uint32_t field88;
-    uint32_t field8C;
-    uint8_t field90;
-    uint32_t field94;
-    uint32_t field98;
-    uint8_t field9C;
-    uint32_t fieldA0;
-    uint32_t fieldA4;
-    uint32_t fieldA8;
-    uint32_t fieldAC;
-    uint8_t fieldB0;
-    uint8_t fieldB1;
-    uint32_t fieldB4;
-    uint32_t fieldB8;
-    uint32_t fieldBC;
-    uint8_t fieldC0;
-    uint32_t fieldC4;
-    uint32_t fieldC8;
-    uint8_t fieldCC;
-    uint32_t fieldD0;
+    uint32_t m_onLeadIn;
+    uint32_t m_offLeadIn;
+    uint32_t m_initialHeadingOffset;
+    uint32_t m_initialPitchOffset;
+    uint32_t m_initialGain;
+    uint8_t m_allowSourceBonePoseCapture_m_bool;
+    uint32_t m_sourceBonePoseCaptureBlendGain;
+    uint32_t m_useCurrentSourceBonePoseEventId;
+    uint8_t m_counteractSourceBoneWorldSpaceDelta_m_bool;
+    uint32_t m_snapToTargetEventId;
+    uint32_t m_directAtCameraX;
+    uint32_t m_directAtCameraY;
+    uint32_t m_directAtCameraZ;
+    uint8_t m_drawDebugInfo_m_bool;
+    uint8_t m_active_m_bool;
+    uint32_t m_currentHeadingOffset;
+    uint32_t m_currentPitchOffset;
+    uint32_t m_currentGain;
+    uint8_t m_firstModify_m_bool;
+    uint32_t m_headingOffset;
+    uint32_t m_pitchOffset;
+    uint8_t m_buseSourceBonePoseCapture_m_bool;
+    uint32_t m_sourceBonePoseGain;
     __m128 fieldE0;
     __m128 fieldF0;
     __m128 field100;
     DirectAtVectorState tracking;
-    uint8_t field150;
-    uint32_t field154;
-    uint8_t field158;
+    uint8_t m_snapToTarget_m_bool;
+    uint32_t m_timeStep;
+    uint8_t m_directAtTarget_m_bool;
     __m128 field160;
     DirectAtVectorFrame reference;
     DirectAtRuntimeChain runtimeChain;
@@ -863,11 +863,11 @@ public:
 
 BSDirectAtModifier::BSDirectAtModifier(const BSDirectAtModifier& other)
     : hkbModifier(other),
-      field58(other.field58),
-      field59(other.field59),
-      field5A(other.field5A),
+      m_directAtOn_m_bool(other.m_directAtOn_m_bool),
+      m_target_m_storage(other.m_target_m_storage),
+      m_context_m_storage(other.m_context_m_storage),
       sourceBoneIndex(other.sourceBoneIndex),
-      field5E(other.field5E),
+      m_offsetsCharacterRelative_m_bool(other.m_offsetsCharacterRelative_m_bool),
       startBoneIndex(other.startBoneIndex),
       endBoneIndex(other.endBoneIndex),
       limitHeadingDegrees(other.limitHeadingDegrees),
@@ -876,36 +876,36 @@ BSDirectAtModifier::BSDirectAtModifier(const BSDirectAtModifier& other)
       offsetPitchDegrees(other.offsetPitchDegrees),
       onGain(other.onGain),
       offGain(other.offGain),
-      field7C(other.field7C),
-      field80(other.field80),
-      field84(other.field84),
-      field88(other.field88),
-      field8C(other.field8C),
-      field90(other.field90),
-      field94(other.field94),
-      field98(other.field98),
-      field9C(other.field9C),
-      fieldA0(other.fieldA0),
-      fieldA4(other.fieldA4),
-      fieldA8(other.fieldA8),
-      fieldAC(other.fieldAC),
-      fieldB0(other.fieldB0),
-      fieldB1(other.fieldB1),
-      fieldB4(other.fieldB4),
-      fieldB8(other.fieldB8),
-      fieldBC(other.fieldBC),
-      fieldC0(other.fieldC0),
-      fieldC4(other.fieldC4),
-      fieldC8(other.fieldC8),
-      fieldCC(other.fieldCC),
-      fieldD0(other.fieldD0),
+      m_onLeadIn(other.m_onLeadIn),
+      m_offLeadIn(other.m_offLeadIn),
+      m_initialHeadingOffset(other.m_initialHeadingOffset),
+      m_initialPitchOffset(other.m_initialPitchOffset),
+      m_initialGain(other.m_initialGain),
+      m_allowSourceBonePoseCapture_m_bool(other.m_allowSourceBonePoseCapture_m_bool),
+      m_sourceBonePoseCaptureBlendGain(other.m_sourceBonePoseCaptureBlendGain),
+      m_useCurrentSourceBonePoseEventId(other.m_useCurrentSourceBonePoseEventId),
+      m_counteractSourceBoneWorldSpaceDelta_m_bool(other.m_counteractSourceBoneWorldSpaceDelta_m_bool),
+      m_snapToTargetEventId(other.m_snapToTargetEventId),
+      m_directAtCameraX(other.m_directAtCameraX),
+      m_directAtCameraY(other.m_directAtCameraY),
+      m_directAtCameraZ(other.m_directAtCameraZ),
+      m_drawDebugInfo_m_bool(other.m_drawDebugInfo_m_bool),
+      m_active_m_bool(other.m_active_m_bool),
+      m_currentHeadingOffset(other.m_currentHeadingOffset),
+      m_currentPitchOffset(other.m_currentPitchOffset),
+      m_currentGain(other.m_currentGain),
+      m_firstModify_m_bool(other.m_firstModify_m_bool),
+      m_headingOffset(other.m_headingOffset),
+      m_pitchOffset(other.m_pitchOffset),
+      m_buseSourceBonePoseCapture_m_bool(other.m_buseSourceBonePoseCapture_m_bool),
+      m_sourceBonePoseGain(other.m_sourceBonePoseGain),
       fieldE0(other.fieldE0),
       fieldF0(other.fieldF0),
       field100(other.field100),
       tracking(other.tracking),
-      field150(other.field150),
-      field154(other.field154),
-      field158(other.field158),
+      m_snapToTarget_m_bool(other.m_snapToTarget_m_bool),
+      m_timeStep(other.m_timeStep),
+      m_directAtTarget_m_bool(other.m_directAtTarget_m_bool),
       field160(other.field160),
       reference(other.reference)
 {

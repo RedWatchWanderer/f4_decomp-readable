@@ -12,8 +12,8 @@ namespace ns_hkbProjectAssetManager_dtor {
 class hkMemoryAllocator {
 public:
     virtual void f00();
-    virtual void f08();
-    virtual void f10();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* bufAlloc(int& reqNumBytesInOut);
     virtual void bufFree(void* p, int numBytes);
 };
@@ -190,7 +190,7 @@ class hkaSkeleton : public hkReferencedObject {};
 
 class hkbRagdollInterface : public hkReferencedObject {
 public:
-  virtual void vf4();
+  virtual void isInWorld();
   virtual hkbRagdollInterface *clone() const;
 };
 

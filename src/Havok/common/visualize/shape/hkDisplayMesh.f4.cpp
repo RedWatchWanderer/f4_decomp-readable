@@ -106,18 +106,18 @@ public:
     // src: PC_PDB_2019 0x1417d9070
     void setContents(void* object, const hkClass& klass);
 
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_reg_m_pntr;
+    uint64_t m_vtable_m_pntr;
+    uint64_t m_infoReg_m_pntr;
+    uint64_t m_classes_m_map_m_elem;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_contents_m_object;
+    uint64_t m_contents_m_class;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t m_typeManager_m_homogenousClass;
     uint64_t unk70;
     uint64_t unk78;
     uint64_t unk80;
@@ -128,26 +128,26 @@ public:
     uint64_t unkA8;
     uint64_t unkB0;
     uint64_t unkB8;
-    uint64_t unkC0;
+    uint64_t m_typeManager_m_classMap_m_map_m_elem;
     uint64_t unkC8;
     uint64_t unkD0;
-    uint64_t unkD8;
+    uint64_t m_typeManager_m_typeMultiMap_m_map_m_elem;
     uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
+    uint64_t m_typeManager_m_typeFreeList_m_free;
+    uint64_t m_typeManager_m_typeFreeList_m_elementSize;
+    uint64_t m_typeManager_m_typeFreeList_m_lastIncrementalBlock;
+    uint64_t m_typeManager_m_typeFreeList_m_activeBlocks;
+    uint64_t m_typeManager_m_typeFreeList_m_freeBlocks;
+    uint64_t m_typeManager_m_typeFreeList_m_blockSize;
+    uint64_t m_typeManager_m_typeFreeList_m_align;
+    uint64_t m_typeManager_m_typeFreeList_m_numBlockElements;
+    uint64_t m_typeManager_m_typeFreeList_m_top;
+    uint64_t m_typeManager_m_typeFreeList_m_blockEnd;
+    uint64_t m_typeManager_m_typeFreeList_m_elementAllocator;
+    uint64_t m_typeManager_m_typeFreeList_m_blockAllocator;
+    uint64_t m_typeManager_m_typeFreeList_m_totalNumElements;
+    uint64_t m_typeManager_m_typeFreeList_m_numFreeElements;
+    uint64_t m_buffer_m_data;
     uint64_t unk160;
     uint64_t unk168;
 };
@@ -198,7 +198,7 @@ class hkDisplayMesh : public hkReferencedObject {
 public:
     void serializeMeshData();
 
-    uint64_t unk10;
+    uint64_t m_geometry;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;

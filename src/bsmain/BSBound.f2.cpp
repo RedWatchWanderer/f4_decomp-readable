@@ -15,7 +15,7 @@ class BSBound {
 public:
     virtual ~BSBound();
 
-    uint32_t unk8;
+    uint32_t m_uiRefCount;
     uint32_t unkC;
     uint32_t unk10;
     uint32_t unk14;

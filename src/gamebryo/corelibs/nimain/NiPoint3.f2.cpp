@@ -42,8 +42,8 @@ extern float DEG_360_NiPoint3;
 class NiPoint3
 {
 public:
-    float unknown000;
-    float unknown004;
+    float x;
+    float y;
 
     float GetUnclampedZAngleFromVector(void) const;
 };
@@ -51,7 +51,7 @@ public:
 float NiPoint3_GetZAngleFromVector(NiPoint3* object)
 {
     float angle = object->GetUnclampedZAngleFromVector();
-    if (object->unknown000 != 0.0f || object->unknown004 != 0.0f) {
+    if (object->x != 0.0f || object->y != 0.0f) {
         angle = fmodf(angle, DEG_360_NiPoint3);
         if (angle < 0.0f)
             angle += DEG_360_NiPoint3;

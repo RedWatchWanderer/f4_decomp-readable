@@ -299,11 +299,11 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t Location_pNavMesh;
+    uint64_t Location_pNavMeshes;
+    uint64_t Location_spCell_pPtr;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t spActionAtNode_pPtr;
 };
 
 // src: PC_PDB_2019 0x1424a3370

@@ -81,9 +81,9 @@ class BSStorage
 {
 public:
     virtual ~BSStorage();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual BSStorageDefs::ErrorCode Read(unsigned __int64 auiSize, void* apBuffer) const;
 };
 
@@ -391,10 +391,10 @@ class BSStorage
 {
 public:
     virtual ~BSStorage();
-    virtual uint64_t unk00() const;
-    virtual uint64_t unk08() const;
-    virtual int unk10(uint64_t offset, int origin) const;
-    virtual int unk18(uint64_t numBytes, void* buffer) const;
+    virtual uint64_t GetSize() const;
+    virtual uint64_t GetPosition() const;
+    virtual int Seek(uint64_t offset, int origin) const;
+    virtual int Read(uint64_t numBytes, void* buffer) const;
 };
 
 namespace BSScript {
@@ -424,10 +424,10 @@ bool ReadableStringTable::SkipString(const BSStorage& aInput) const
     bool result = true;
     switch (IndexSize) {
     case SIS_SMALL:
-        result = aInput.unk18(sizeof(smallIndex), &smallIndex) == 0;
+        result = aInput.Read(sizeof(smallIndex), &smallIndex) == 0;
         break;
     case SIS_LARGE:
-        result = aInput.unk18(sizeof(largeIndex), &largeIndex) == 0;
+        result = aInput.Read(sizeof(largeIndex), &largeIndex) == 0;
         break;
     }
     return result;
@@ -446,9 +446,9 @@ class BSStorage
 {
 public:
     virtual ~BSStorage();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual int32_t ReadBytes(uint32_t size, void* buffer) const;
 
     template <class T>
@@ -9854,7 +9854,7 @@ public:
     // src: PC_PDB_2019
     ~BSFixedString();
 
-    uint64_t unk00;
+    uint64_t pData;
 };
 
 class BSScript

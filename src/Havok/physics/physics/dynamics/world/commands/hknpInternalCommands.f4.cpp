@@ -208,8 +208,8 @@ class hkSecondaryCommandDispatcher
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void exec(const hkCommand& command) = 0;
 
     hkUint64 m_referenceData;

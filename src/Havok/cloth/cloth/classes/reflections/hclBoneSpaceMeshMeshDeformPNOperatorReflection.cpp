@@ -671,9 +671,9 @@ class hkMemoryAllocator
 {
 public:
     virtual ~hkMemoryAllocator();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void bufFree(void* memory, int sizeInBytes);
 };
 

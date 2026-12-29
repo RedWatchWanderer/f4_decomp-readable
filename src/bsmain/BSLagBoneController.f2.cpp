@@ -88,17 +88,17 @@ class NiTimeController : public NiObject
 public:
     virtual bool IsEqual(NiObject* apObject);
 
-    int unk08;
+    int m_uiRefCount;
     int unk0C;
     int unk10;
-    int unk14;
-    int unk18;
-    int unk1C;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2C;
-    int unk30;
+    int m_fFrequency;
+    int m_fPhase;
+    int m_fLoKeyTime;
+    int m_fHiKeyTime;
+    int m_fStartTime;
+    int m_fLastTime;
+    int m_fWeightedLastTime;
+    int m_fScaledTime;
     int unk34;
     int unk38;
     int unk3C;
@@ -245,9 +245,9 @@ public:
 class NiAVObject : public NiRefObject
 {
 public:
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
     NiNode* m_pkParent;           // 0x28
     NiTransform m_kLocal;         // 0x30
     NiTransform m_kWorld;         // 0x70

@@ -406,25 +406,25 @@ class NiNode;
 
 class NiAVObject {public:
 	virtual void vf00();
-	virtual void vf01();
+	virtual void DeleteThis();
 	virtual const NiRTTI* GetRTTI() const;
 	virtual void vf03();
 	virtual NiNode* IsNode();
-	virtual void vf05();
-	virtual void vf06();
-	virtual void vf07();
-	virtual void vf08();
-	virtual void vf09();
-	virtual void vf0a();
-	virtual void vf0b();
-	virtual void vf0c();
-	virtual void vf0d();
-	virtual void vf0e();
-	virtual void vf0f();
-	virtual void vf10();
-	virtual void vf11();
-	virtual void vf12();
-	virtual void vf13();
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
 	virtual NiLight* IsLight();
 	char pad[0x128 - 8];
 	void Update(NiUpdateData& updateData);
@@ -615,8 +615,8 @@ class BSLight
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DeleteThis();
+    virtual void SetLight();
     virtual bool GetIsShadowLight();
 
     void RemoveFromPortalGraph();
@@ -641,36 +641,36 @@ public:
     uint64_t unk88;
     uint64_t unk90;
     uint64_t unk98;
-    uint64_t unka0;
+    uint64_t fSpotParam;
     uint64_t unka8;
     uint64_t unkb0;
     NiPointer<NiAVObject> spLight;          // +0xb8
-    uint64_t unkc0;
-    uint64_t unkc8;
+    uint64_t lFadeNodeList_m_pkHead;
+    uint64_t lFadeNodeList_m_pkTail;
     uint64_t unkd0;
-    uint64_t unkd8;
+    uint64_t lFadeNodeList_pFence;
     uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
+    uint64_t kGeomListFence;
+    uint64_t kMultiboundRooms_pBuffer;
     uint64_t unkf8;
     uint64_t unk100;
-    uint64_t unk108;
+    uint64_t kPortals_pBuffer;
     uint64_t unk110;
     uint64_t unk118;
-    uint64_t unk120;
+    uint64_t kProcessedNodes_pBuffer;
     uint64_t unk128;
     uint64_t unk130;
     BSPortalGraph* pPortalGraph;            // +0x138
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
+    uint64_t pCullingProcess;
+    uint64_t spGeometry_m_pObject;
+    uint64_t spCamera_m_pObject;
+    uint64_t spGoboTexture_m_pObject;
     uint64_t unk160;
     uint64_t unk168;
-    uint8_t unk170;
+    uint8_t bPointLight;
     bool bAmbientLight;                     // +0x171
-    uint8_t unk172;
-    uint8_t unk173;
+    uint8_t bDynamicLight;
+    uint8_t bPortalStrict;
     uint32_t unk174;
     uint64_t unk178;
     uint64_t unk180;
@@ -686,10 +686,10 @@ class NiNode
 public:
     uint64_t unk0;
     uint64_t unk8;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -716,12 +716,12 @@ public:
     uint64_t unke8;
     uint64_t unkf0;
     uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t m_uFlags_Flags;
+    uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
-    uint64_t unk128;
+    uint64_t m_kChildren_m_pBase;
     uint64_t unk130;
     uint64_t unk138;
 };
@@ -2330,17 +2330,17 @@ public:
 class BSMultiBoundShape
 {
 public:
-    virtual void Unk00(); virtual void Unk01(); virtual void Unk02(); virtual void Unk03();
-    virtual void Unk04(); virtual void Unk05(); virtual void Unk06(); virtual void Unk07();
-    virtual void Unk08(); virtual void Unk09(); virtual void Unk10(); virtual void Unk11();
-    virtual void Unk12(); virtual void Unk13(); virtual void Unk14(); virtual void Unk15();
-    virtual void Unk16(); virtual void Unk17(); virtual void Unk18(); virtual void Unk19();
-    virtual void Unk20(); virtual void Unk21(); virtual void Unk22(); virtual void Unk23();
-    virtual void Unk24(); virtual void Unk25(); virtual void Unk26(); virtual void Unk27();
-    virtual void Unk28(); virtual void Unk29(); virtual void Unk30(); virtual void Unk31();
-    virtual void Unk32(); virtual void Unk33(); virtual void Unk34(); virtual void Unk35();
-    virtual void Unk36(); virtual void Unk37(); virtual void Unk38(); virtual void Unk39();
-    virtual void Unk40(); virtual void Unk41(); virtual void Unk42(); virtual void Unk43();
+    virtual void Unk00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void Unk03();
+    virtual void Unk04(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
+    virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
+    virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary();
+    virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
+    virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
+    virtual void QType(); virtual void QMultiBoundRadius(); virtual void Unk42(); virtual void Unk43();
     virtual bool WithinFrustum(NiFrustum* pkFrustum);    // 0x160
 
     char pad08[0x10 - 0x8];
@@ -2642,11 +2642,11 @@ class NiAVObject
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Slot03();
     virtual NiNode* AsNode();           // 0x20
-    virtual void Slot05();
+    virtual void IsSwitchNode();
     virtual BSFadeNode* AsFadeNode();   // 0x30
 
     bool IsFadeEnabled() const { return (m_uFlags >> 14) & 1; }

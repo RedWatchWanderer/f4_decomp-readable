@@ -376,24 +376,24 @@ public:
     uint64_t unk2F8;
     uint64_t unk300;
     uint64_t unk308;
-    uint64_t unk310;
+    uint64_t m_pkSearchPath;
     uint64_t unk318;
-    uint64_t unk320;
+    uint64_t m_kObjects_m_pBase;
     uint64_t unk328;
     uint64_t unk330;
     uint64_t unk338;
-    uint64_t unk340;
+    uint64_t m_kObjectSizes_m_pBase;
     uint64_t unk348;
     uint64_t unk350;
     uint64_t unk358;
-    uint64_t unk360;
+    uint64_t m_kTopObjects_m_pBase;
     uint64_t unk368;
     uint64_t unk370;
     uint64_t unk378;
-    uint64_t unk380;
+    uint64_t m_kFixedStrings_m_pBase;
     uint64_t unk388;
     uint64_t unk390;
-    uint64_t unk398;
+    uint64_t m_pkIstr;
 
     NiBinaryStream* output;  // src: reasoned name
 };
@@ -797,9 +797,9 @@ struct BSStreamHeader {
 struct NiBinaryStream {
     virtual ~NiBinaryStream();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual unsigned __int64 DoRead(void* pvBuffer, unsigned int uiBytes); // slot 5 (offset 0x28)
     unsigned __int64 m_uiAbsoluteCurrentPos; // offset 8
 };
@@ -1602,7 +1602,7 @@ public:
     float worldBound[4];
     void* collisionObject;
     uint64_t flags;
-    uint64_t unk110;
+    uint64_t uiUserData;
     uint64_t unk118;
 };
 

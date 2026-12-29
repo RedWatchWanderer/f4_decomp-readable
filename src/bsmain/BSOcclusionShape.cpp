@@ -191,7 +191,7 @@ class NiFrustumPlanes {
 public:
     NiPlane m_akPlanes[6];          // 0x00..0x5f
     unsigned int m_uiActivePlanes;  // 0x60
-    unsigned int f64;               // 0x64
+    unsigned int m_uiBasePlaneStates;               // 0x64
     unsigned int f68;               // 0x68
     unsigned int f6c;               // 0x6c
 

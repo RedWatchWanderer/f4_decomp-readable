@@ -22,7 +22,7 @@ extern "C" void hkStringPtr_ctor_hkFinishLoadedObjectFlag(Sub10* p);
 struct hclConstraintSet
 {
     virtual void vf();
-    int unk08;
+    int m_memSizeAndRefCount;
     int unk0c;
     Sub10 sub10; // +0x10
     hclConstraintSet() { hkStringPtr_ctor_hkFinishLoadedObjectFlag(&sub10); }
@@ -31,8 +31,8 @@ struct hclConstraintSet
 // hclLocalRangeConstraintSet: local-range constraint set (// src: RTTI ??_R0?AVhclLocalRangeConstraintSet@@@8)
 struct hclLocalRangeConstraintSet : hclConstraintSet
 {
-    int field18; // +0x18
-    hclLocalRangeConstraintSet() : field18(5) {}
+    int m_type_m_storage; // +0x18
+    hclLocalRangeConstraintSet() : m_type_m_storage(5) {}
 };
 
 void finishLoadedObjecthclLocalRangeConstraintSet(hclLocalRangeConstraintSet* p)

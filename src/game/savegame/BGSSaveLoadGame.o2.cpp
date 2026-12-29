@@ -105,10 +105,10 @@ public:
     uint8_t GetFormType() const { return cFormType; }
     uint32_t GetFormID() const { return iFormID; }
     static const char* GetFormTypeString(int aeType) { return aeType < 0x9f ? formEnumString_0_pFormString[aeType].pFormString : str_empty; }
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
     uint32_t iFormID;    // 14
-    uint16_t unk18;
+    uint16_t sInGameFormFlags;
     uint8_t cFormType;   // 1a
 };
 

@@ -4772,22 +4772,22 @@ class CombatPath
 {
 public:
     virtual ~CombatPath();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
     virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
+    virtual void Update();
+    virtual void Queue();
+    virtual void Start();
     virtual void vf08();
     virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void vf0d();
     virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
+    virtual void SetAccelerationDecelerationMult();
+    virtual void GetPathRequest();
     virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
     // src: reasoned name (slot 18, the pathing request of the path)
     virtual BSPathingRequest* GetPathingRequest() const;
@@ -5061,22 +5061,22 @@ class CombatPath
 {
 public:
     virtual ~CombatPath();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
     virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
+    virtual void Update();
+    virtual void Queue();
+    virtual void Start();
     virtual void vf08();
     virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void vf0d();
     virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
+    virtual void SetAccelerationDecelerationMult();
+    virtual void GetPathRequest();
     virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
     // src: reasoned name (slot 18, the pathing request of the path)
     virtual BSPathingRequest* GetPathingRequest() const;
@@ -5337,22 +5337,22 @@ class CombatPath
 {
 public:
     virtual ~CombatPath();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
     virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
+    virtual void Update();
+    virtual void Queue();
+    virtual void Start();
     virtual void vf08();
     virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void vf0d();
     virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
+    virtual void SetAccelerationDecelerationMult();
+    virtual void GetPathRequest();
     virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
     // src: reasoned name (slot 18, the pathing request of the path)
     virtual BSPathingRequest* GetPathingRequest() const;
@@ -5611,22 +5611,22 @@ class CombatPath
 {
 public:
     virtual ~CombatPath();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
     virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
+    virtual void Update();
+    virtual void Queue();
+    virtual void Start();
     virtual void vf08();
     virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void vf0d();
     virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
+    virtual void SetAccelerationDecelerationMult();
+    virtual void GetPathRequest();
     virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
     // src: reasoned name (slot 18, the pathing request of the path)
     virtual BSPathingRequest* GetPathingRequest() const;
@@ -6042,9 +6042,9 @@ class CombatChangePositionPathController
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
     virtual void LoadGame(Stream* stream);
 
     char pad08[0x18 - 0x8];
@@ -7139,7 +7139,7 @@ struct BSFastNavmeshTriLocation {
 };
 
 struct BSFastNavmeshEdgeHandle {
-    uint64_t unk00;
+    uint64_t pNavMesh;
 };
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
@@ -7403,7 +7403,7 @@ struct BSFastNavmeshTriLocation {
 };
 
 struct BSFastNavmeshEdgeHandle {
-    uint64_t unk00;
+    uint64_t pNavMesh;
 };
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {

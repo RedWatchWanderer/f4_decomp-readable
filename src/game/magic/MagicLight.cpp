@@ -99,7 +99,7 @@ struct REFR_LIGHT
 
     NiPointer spLight;
     NiPointer spShadowLight;
-    float fFade;
+    float fWantDimmer;
 };
 
 struct LocalMagicLight
@@ -119,7 +119,7 @@ LocalMagicLight::LocalMagicLight(unsigned int aiLightID, NiAVObject* apObj)
 {
     pLightObject = 0;
     LightData.Clear();
-    LightData.fFade = 1.0f;
+    LightData.fWantDimmer = 1.0f;
     bFadeIn = false;
     fFadeTimer = 0.0f;
     fFadeTargetTime = 0.0f;
@@ -138,7 +138,7 @@ struct MagicLight
     Object2* pParent;
     void* pLightObject;
     Object3* LightData;
-    Object4* field_18;
+    Object4* LightData_spBSLight_m_pObject;
 };
 
 struct Object2
@@ -254,20 +254,20 @@ void MagicLight_dtor(MagicLight* apThis)
             lightData->vf1();
         }
     }
-    if (apThis->field_18 != 0)
+    if (apThis->LightData_spBSLight_m_pObject != 0)
     {
-        Object4* field18 = apThis->field_18;
-        (&apThis->field_18)[0] = 0;
+        Object4* field18 = apThis->LightData_spBSLight_m_pObject;
+        (&apThis->LightData_spBSLight_m_pObject)[0] = 0;
         if (_InterlockedDecrement((long*)&field18->refCount) == 0)
         {
             field18->vf1();
         }
     }
     (&apThis->pLightObject)[0] = 0;
-    if (apThis->field_18 != 0)
+    if (apThis->LightData_spBSLight_m_pObject != 0)
     {
-        Object4* field18 = apThis->field_18;
-        if (_InterlockedDecrement((long*)&apThis->field_18->refCount) == 0)
+        Object4* field18 = apThis->LightData_spBSLight_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->LightData_spBSLight_m_pObject->refCount) == 0)
         {
             field18->vf1();
         }

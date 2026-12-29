@@ -85,23 +85,23 @@ public:
     uint64_t unk80;                     // 80
     uint64_t unk88;                     // 88
     uint64_t unk90;                     // 90
-    uint64_t unk98;                     // 98
+    uint64_t pPendingUnregistersA_pBuffer;                     // 98
     uint64_t unka0;                     // a0
     uint64_t unka8;                     // a8
     uint64_t unkb0;                     // b0
-    uint64_t unkb8;                     // b8
+    uint64_t pParentCell;                     // b8
     uint64_t unkc0;                     // c0
     uint64_t unkc8;                     // c8
     uint64_t unkd0;                     // d0
     uint64_t unkd8;                     // d8
-    uint64_t unke0;                     // e0
+    uint64_t data_pObjectReference;                     // e0
     uint64_t unke8;                     // e8
-    uint64_t unkf0;                     // f0
-    uint64_t unkf8;                     // f8
-    uint64_t unk100;                    // 100
+    uint64_t pLoadedData;                     // f0
+    uint64_t pInventoryList;                     // f8
+    uint64_t spExtraList_pPtr;                    // 100
     uint64_t unk108;                    // 108
     uint64_t unk110;                    // 110
-    uint64_t unk118;                    // 118
+    uint64_t pPostUpdateDispelList;                    // 118
     uint64_t unk120;                    // 120
     uint64_t unk128;                    // 128
     uint64_t unk130;                    // 130
@@ -113,7 +113,7 @@ public:
     uint64_t unk160;                    // 160
     uint64_t unk168;                    // 168
     uint64_t unk170;                    // 170
-    uint64_t unk178;                    // 178
+    uint64_t pSinksA_pBuffer;                    // 178
     uint64_t unk180;                    // 180
     uint64_t unk188;                    // 188
     uint64_t unk190;                    // 190
@@ -127,7 +127,7 @@ public:
     uint64_t unk1d0;                    // 1d0
     uint64_t unk1d8;                    // 1d8
     uint64_t unk1e0;                    // 1e0
-    uint64_t unk1e8;                    // 1e8
+    uint64_t pPendingRegistersA_pBuffer;                    // 1e8
     uint64_t unk1f0;                    // 1f0
     uint64_t unk1f8;                    // 1f8
     uint64_t unk200;                    // 200
@@ -160,23 +160,23 @@ public:
     uint64_t unk2d8;                    // 2d8
     uint64_t unk2e0;                    // 2e0
     uint64_t unk2e8;                    // 2e8
-    uint64_t unk2f0;                    // 2f0
-    uint64_t unk2f8;                    // 2f8
+    uint64_t pEditorLocForm;                    // 2f0
+    uint64_t pEditorLocation;                    // 2f8
     AIProcess* pCurrentProcess;                         // 300
-    uint64_t unk308;                    // 308
-    uint64_t unk310;                    // 310
-    uint64_t unk318;                    // 318
-    uint64_t unk320;                    // 320
-    uint64_t unk328;                    // 328
-    uint64_t unk330;                    // 330
-    uint64_t unk338;                    // 338
+    uint64_t pActorMover;                    // 308
+    uint64_t pSpeakingAnimArchType;                    // 310
+    uint64_t spMovementController_pPtr;                    // 318
+    uint64_t pInitialPackage;                    // 320
+    uint64_t pCombatController;                    // 328
+    uint64_t pVendorFaction;                    // 330
+    uint64_t AVStorage_BaseValuesA_pBuffer;                    // 338
     uint64_t unk340;                    // 340
     uint64_t unk348;                    // 348
-    uint64_t unk350;                    // 350
+    uint64_t AVStorage_ModifiersA_pBuffer;                    // 350
     uint64_t unk358;                    // 358
     uint64_t unk360;                    // 360
     uint64_t unk368;                    // 368
-    uint64_t unk370;                    // 370
+    uint64_t pExclusiveBranch;                    // 370
     uint32_t eCriticalStage;                            // 378
     BSPointerHandle<TESObjectREFR> hDialogueItemTarget; // 37c
 };
@@ -277,19 +277,19 @@ public:
 
     uint64_t unk20;                     // 20
     uint64_t unk28;                     // 28
-    uint64_t unk30;                     // 30
+    uint64_t PhasesA_pBuffer;                     // 30
     uint64_t unk38;                     // 38
     uint64_t unk40;                     // 40
-    uint64_t unk48;                     // 48
+    uint64_t ActorsA_pBuffer;                     // 48
     uint64_t unk50;                     // 50
     uint64_t unk58;                     // 58
-    uint64_t unk60;                     // 60
+    uint64_t ActorFlagsA_pBuffer;                     // 60
     uint64_t unk68;                     // 68
     uint64_t unk70;                     // 70
-    uint64_t unk78;                     // 78
+    uint64_t ActorProgressionFlagsA_pBuffer;                     // 78
     uint64_t unk80;                     // 80
     uint64_t unk88;                     // 88
-    uint64_t unk90;                     // 90
+    uint64_t ActionsA_pBuffer;                     // 90
     uint64_t unk98;                     // 98
     uint64_t unka0;                     // a0
     TESQuest* pParentQuest;     // a8

@@ -518,13 +518,13 @@ public:
     void* unk0B8;                   // 0x0B8
     void* unk0C0;                   // 0x0C0
     void* unk0C8;                   // 0x0C8
-    void* unk0D0;                   // 0x0D0
+    void* pSinksA_pBuffer;                   // 0x0D0
     void* unk0D8;                   // 0x0D8
     void* unk0E0;                   // 0x0E0
     void* unk0E8;                   // 0x0E8
     void* unk0F0;                   // 0x0F0
     void* unk0F8;                   // 0x0F8
-    void* unk100;                   // 0x100
+    void* pPendingUnregistersA_pBuffer;                   // 0x100
     void* unk108;                   // 0x108
     void* unk110;                   // 0x110
     void* unk118;                   // 0x118
@@ -532,27 +532,27 @@ public:
     void* unk128;                   // 0x128
     void* unk130;                   // 0x130
     void* unk138;                   // 0x138
-    void* unk140;                   // 0x140
+    void* pPendingRegistersA_pBuffer;                   // 0x140
     void* unk148;                   // 0x148
     void* unk150;                   // 0x150
     void* unk158;                   // 0x158
     void* unk160;                   // 0x160
     void* unk168;                   // 0x168
     void* unk170;                   // 0x170
-    void* unk178;                   // 0x178
+    void* ReleasedMoviesA_pBuffer;                   // 0x178
     void* unk180;                   // 0x180
     void* unk188;                   // 0x188
-    void* unk190;                   // 0x190
+    void* MenuStack_pBuffer;                   // 0x190
     void* unk198;                   // 0x198
     void* unk1A0;                   // 0x1A0
     void* unk1A8;                   // 0x1A8
     void* unk1B0;                   // 0x1B0
     void* unk1B8;                   // 0x1B8
-    void* unk1C0;                   // 0x1C0
+    void* MenuMap_pTerminator;                   // 0x1C0
     void* unk1C8;                   // 0x1C8
-    void* unk1D0;                   // 0x1D0
+    void* MenuMap_pTable;                   // 0x1D0
     void* unk1D8;                   // 0x1D8
-    unsigned int unk1E0;            // 0x1E0
+    unsigned int uiMenuMode;            // 0x1E0
 };
 
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;               // the interface's instance pointer
@@ -597,7 +597,7 @@ public:
 bool HelpMessageManager::Data::IsInContext() const
 {
     return strContext == InterfaceStrings::QNoMenu()
-               ? BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unk1E0 <= 0
+               ? BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode <= 0
                : (strContext == QEmptyString() || BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->GetMenuOpen(strContext));
 }
 }   // namespace ns_HelpMessageManager_Data_IsInContext
@@ -654,7 +654,7 @@ public:
     // src: PC_PDB_2019
     ~BSFixedString();
 
-    uint64_t unk00;
+    uint64_t pData;
 };
 
 class HelpMessageManager

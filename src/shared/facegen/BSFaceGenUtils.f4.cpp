@@ -1588,15 +1588,15 @@ namespace BSSkin { class Instance; }
 
 class NiAVObject : public NiRefObject {
 public:
-    virtual void Slot02();
+    virtual void GetRTTI();
     virtual void Slot03();
     virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
     virtual NiAVObject* IsGeometry();
 };
 
@@ -2567,11 +2567,11 @@ class NiAVObject : public NiObjectNET {
 public:
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual void Unk08();
-    virtual void Unk09();
+    virtual void IsTriStrips();
     virtual BSGeometry* IsGeometry();
 };
 
@@ -2603,7 +2603,7 @@ public:
     uint64_t uiRefCount;
     NiPointer<BSGeometry> spGeometry;
     BSFaceGenMorphData* pMorphData;
-    uint64_t unk20;
+    uint64_t spCharGenMorphs_m_pObject;
 };
 
 class BSFaceGenModel {
@@ -2638,10 +2638,10 @@ public:
 class TESModel {
 public:
     virtual ~TESModel();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk05();
     virtual void Unk06();
     virtual const char* GetModel() const;

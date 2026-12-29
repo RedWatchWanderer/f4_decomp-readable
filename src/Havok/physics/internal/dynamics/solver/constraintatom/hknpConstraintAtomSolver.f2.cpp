@@ -73,8 +73,8 @@ struct ConstraintExport { ConstraintId m_constraintId; ImmediateId m_immediateId
 class hknpModifier {
 public:
     virtual ~hknpModifier();
-    virtual void unknown1(); virtual void unknown2(); virtual void unknown3(); virtual void unknown4();
-    virtual void unknown5(); virtual void unknown6(); virtual void unknown7(); virtual void unknown8();
+    virtual void getEnabledFunctions(); virtual void manifoldCreatedCallback(); virtual void manifoldProcessCallback(); virtual void manifoldDestroyedCallback();
+    virtual void postContactJacobianSetup(); virtual void postContactJacobianReused(); virtual void postContactSolve(); virtual void postContactImpulseClipped();
     virtual void onConstraintExport(const hknpSimulationThreadContext*, const ConstraintExport*, void*);
 };
 struct ModifierEntry { unsigned int m_functions; unsigned int m_reserved; hknpModifier* m_modifier; };

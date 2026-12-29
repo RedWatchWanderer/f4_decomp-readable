@@ -87,10 +87,10 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t flags;
     uint32_t formID;
-    uint16_t unk18;
+    uint16_t sInGameFormFlags;
     uint8_t formType;
     uint8_t unk1B;
 };
@@ -4119,7 +4119,7 @@ struct BSHandleRefObject
 struct TESObjectREFR
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     BSHandleRefObject handleRefObject;

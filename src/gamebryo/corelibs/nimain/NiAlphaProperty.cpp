@@ -121,9 +121,9 @@ public:
     bool GetNoSorter() const { return (flags & 0x2000) != 0; }
 
     void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
+    void* m_kName_pData;
+    void* m_spControllers_m_pObject;
+    void* pExtra;
     uint16_t flags;       // 28
     uint8_t testRef;      // 2A
 };
@@ -244,9 +244,9 @@ public:
     bool GetNoSorter() const { return (flags & 0x2000) != 0; }
 
     void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
+    void* m_kName_pData;
+    void* m_spControllers_m_pObject;
+    void* pExtra;
     uint16_t flags;       // 28
     uint8_t testRef;      // 2A
 };

@@ -148,8 +148,8 @@ inline float Clamp(float value, float low, float high)
 
 class BSInputDevice {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
+    virtual void Initialize(); virtual void Poll(); virtual void Shutdown(); virtual void IsConnected();
+    virtual void V04(); virtual void ClearInputState(); virtual void V06(); virtual void V07();
     virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11();
     // Converts raw stick values into the -1..1 range.
     virtual void NormalizeThumbstick(int aiXHardware, int aiYHardware, float& arfX, float& arfY);

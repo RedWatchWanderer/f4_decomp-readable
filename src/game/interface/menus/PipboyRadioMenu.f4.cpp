@@ -80,7 +80,7 @@ void PipboyRadioData_ForEachRadioStation_lambda_4e03de11(void* stations, RadioLi
 class PipboySubMenu {
 public:
     virtual ~PipboySubMenu();
-    virtual void Unk01();
+    virtual void ProcessEvent();
     virtual void UpdateData() = 0;
 
     Value* dataObject;

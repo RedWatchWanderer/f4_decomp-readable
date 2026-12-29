@@ -82,9 +82,9 @@ class MagicTarget
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void* Unknown02();
-    virtual bool Unknown03();
+    virtual void AddTarget();
+    virtual void* GetTargetStatsObject();
+    virtual bool MagicTargetIsActor();
 };
 
 struct CheckTargetArgs
@@ -98,7 +98,7 @@ extern "C" bool TESObjectREFR_IsReferenceFormType(int a1);
 // src: PC_PDB_2019 0x140c62930
 bool CheckLockEffectTarget(CheckTargetArgs& arArgs)
 {
-    if (arArgs.pTarget->Unknown02() != NULL && !arArgs.pTarget->Unknown03())
+    if (arArgs.pTarget->GetTargetStatsObject() != NULL && !arArgs.pTarget->MagicTargetIsActor())
     {
         if (TESObjectREFR_IsReferenceFormType(0x20) || TESObjectREFR_IsReferenceFormType(0x1f))
             return true;

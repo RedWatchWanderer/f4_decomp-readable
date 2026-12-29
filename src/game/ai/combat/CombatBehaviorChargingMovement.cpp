@@ -3564,19 +3564,19 @@ struct CombatBehaviorChargePast
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
     uint8_t pad11[0xf];
-    void* m20; // +0x20
-    void* m28; // +0x28
-    unsigned char m30; // +0x30
-    unsigned char m31; // +0x31
-    unsigned char m32; // +0x32
+    void* spPath_m_pObject; // +0x20
+    void* spAimController_m_pObject; // +0x28
+    unsigned char bSide; // +0x30
+    unsigned char bFront; // +0x31
+    unsigned char Sprint; // +0x32
 };
 
 struct BGSSaveFormBuffer
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
-    unsigned int m10; // +0x10
-    int m14; // +0x14
+    void* Buffer_pBuffer; // +0x8
+    unsigned int iBufferSize; // +0x10
+    int iBufferPosition; // +0x14
 };
 
 void* BGSSaveGameBuffer_SaveData_NiPoint3A(void*, void*, int, int);
@@ -3585,43 +3585,43 @@ void* CombatObjectT_Save_CombatObject(void*, void*);
 
 void CombatBehaviorChargePast_SaveGame(CombatBehaviorChargePast* apThis, BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, apThis->m20);
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, apThis->m28);
-    int value6 = apSaveGameBuffer->m14 + 1;
-    int value7 = apThis->m30;
-    if (((unsigned int)(apSaveGameBuffer->m14 + 1)) > apSaveGameBuffer->m10)
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, apThis->spPath_m_pObject);
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, apThis->spAimController_m_pObject);
+    int value6 = apSaveGameBuffer->iBufferPosition + 1;
+    int value7 = apThis->bSide;
+    if (((unsigned int)(apSaveGameBuffer->iBufferPosition + 1)) > apSaveGameBuffer->iBufferSize)
     {
-        int value3 = apSaveGameBuffer->m14 + 1;
-        int value4 = apThis->m30;
-        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, apSaveGameBuffer->m14 + 1);
+        int value3 = apSaveGameBuffer->iBufferPosition + 1;
+        int value4 = apThis->bSide;
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition + 1);
         value6 = value3;
         value7 = value4;
     }
-    void* value8 = apSaveGameBuffer->m8;
-    ((unsigned char*)apSaveGameBuffer->m8)[(unsigned int)apSaveGameBuffer->m14] = value7;
-    apSaveGameBuffer->m14 = value6;
-    int value12 = apThis->m31;
-    if (((unsigned int)(value6 + 1)) > apSaveGameBuffer->m10)
+    void* value8 = apSaveGameBuffer->Buffer_pBuffer;
+    ((unsigned char*)apSaveGameBuffer->Buffer_pBuffer)[(unsigned int)apSaveGameBuffer->iBufferPosition] = value7;
+    apSaveGameBuffer->iBufferPosition = value6;
+    int value12 = apThis->bFront;
+    if (((unsigned int)(value6 + 1)) > apSaveGameBuffer->iBufferSize)
     {
-        int value10 = apThis->m31;
+        int value10 = apThis->bFront;
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, value6 + 1);
         value12 = value10;
     }
-    ((unsigned char*)apSaveGameBuffer->m8)[(unsigned int)apSaveGameBuffer->m14] = value12;
-    apSaveGameBuffer->m14 = value6 + 1;
+    ((unsigned char*)apSaveGameBuffer->Buffer_pBuffer)[(unsigned int)apSaveGameBuffer->iBufferPosition] = value12;
+    apSaveGameBuffer->iBufferPosition = value6 + 1;
     BGSSaveGameBuffer_SaveData_NiPoint3A(apSaveGameBuffer, &apThis->m10, 0 + 0x10, 0);
-    int value17 = apThis->m32;
-    int value18 = apSaveGameBuffer->m14 + 1;
-    if (((unsigned int)(apSaveGameBuffer->m14 + 1)) > apSaveGameBuffer->m10)
+    int value17 = apThis->Sprint;
+    int value18 = apSaveGameBuffer->iBufferPosition + 1;
+    if (((unsigned int)(apSaveGameBuffer->iBufferPosition + 1)) > apSaveGameBuffer->iBufferSize)
     {
-        int value14 = apThis->m32;
-        int value15 = apSaveGameBuffer->m14 + 1;
-        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, apSaveGameBuffer->m14 + 1);
+        int value14 = apThis->Sprint;
+        int value15 = apSaveGameBuffer->iBufferPosition + 1;
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition + 1);
         value17 = value14;
         value18 = value15;
     }
-    ((unsigned char*)apSaveGameBuffer->m8)[(unsigned int)apSaveGameBuffer->m14] = value17;
-    apSaveGameBuffer->m14 = value18;
+    ((unsigned char*)apSaveGameBuffer->Buffer_pBuffer)[(unsigned int)apSaveGameBuffer->iBufferPosition] = value17;
+    apSaveGameBuffer->iBufferPosition = value18;
 }
 }   // namespace ns_CombatBehaviorChargePast_SaveGame
 
@@ -5216,8 +5216,8 @@ struct CombatPathingRequest
 struct CombatNavmeshSearch
 {
     virtual void unk0() = 0;
-    virtual void unk1() = 0;
-    virtual void unk2() = 0;
+    virtual void GetNodeConnections() = 0;
+    virtual void IsGoalNode() = 0;
     virtual void AddStartNode(BSFastNavmeshTriLocation* node, float weight) = 0;
     char unk00[0x160];
     CombatPathBuilder* pBuilder;
@@ -18835,21 +18835,21 @@ public:
 
 class CombatPathRequestStandard {
 public:
-    CombatPathRequestStandard() : unk00(0) {}
-    void* unk00;
+    CombatPathRequestStandard() : spRequest_pPtr(0) {}
+    void* spRequest_pPtr;
 };
 
 extern "C" char BSTScatterTableKernel_deadbeef_BSTTuple_uchar[];
 class CombatPathingGoalPolicyCharge {
 public:
-    CombatPathingGoalPolicyCharge() : m0(0), m8(0), m1c(0), m20(0), m24(0), m28(BSTScatterTableKernel_deadbeef_BSTTuple_uchar), m38(0) {}
-    void* m0;
-    void* m8;
+    CombatPathingGoalPolicyCharge() : pSearch(0), Goal_pNavMesh(0), Goal_Location_y(0), Goal_Location_z(0), m24(0), spTargetLocationSearch_m_pObject(BSTScatterTableKernel_deadbeef_BSTTuple_uchar), m38(0) {}
+    void* pSearch;
+    void* Goal_pNavMesh;
     char pad10[0xc];
-    uint32_t m1c;
-    uint32_t m20;
+    uint32_t Goal_Location_y;
+    uint32_t Goal_Location_z;
     uint32_t m24;
-    const char* m28;
+    const char* spTargetLocationSearch_m_pObject;
     char pad30[8];
     void* m38;
 };
@@ -18857,8 +18857,8 @@ class CombatPathingSearchPolicyCharge {};
 template <class Goal, class Search>
 class CombatPathRequestGeneric {
 public:
-    CombatPathRequestGeneric() : unk00(0), unk08(0), unk30(0), unk38(0), unk40(0), unk48(0) {}
-    void* unk00;
+    CombatPathRequestGeneric() : spRequest_pPtr(0), unk08(0), unk30(0), unk38(0), unk40(0), unk48(0) {}
+    void* spRequest_pPtr;
     void* unk08;
     char pad10[0x20];
     void* unk30;
@@ -18881,17 +18881,17 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
-    CombatPathDestinationActor() : unk78(0) {}
+    CombatPathDestinationActor() : fHeight(0) {}
     virtual ~CombatPathDestinationActor();
-    int unk78;
+    int fHeight;
 };
 
 template <class Base, class Request, class Destination>
@@ -19140,8 +19140,8 @@ public:
 
 class CombatPathRequestStandard {
 public:
-    CombatPathRequestStandard() : unk00(0) {}
-    void* unk00;
+    CombatPathRequestStandard() : spRequest_pPtr(0) {}
+    void* spRequest_pPtr;
 };
 
 class CombatPathingGoalPolicyWithdraw {
@@ -19156,8 +19156,8 @@ public:
 template <class Goal, class Search>
 class CombatPathRequestGeneric {
 public:
-    CombatPathRequestGeneric() : unk00(0), unk08(0), unkA(0), unkB(0) { flags.v = 0x10000; }
-    void* unk00;
+    CombatPathRequestGeneric() : spRequest_pPtr(0), unk08(0), unkA(0), unkB(0) { flags.v = 0x10000; }
+    void* spRequest_pPtr;
     void* unk08;
     Goal goal;
     void* unkA;
@@ -19848,42 +19848,42 @@ struct NiRefObject {
 };
 
 struct CombatPath : NiRefObject {
-    uint32_t f10;
-    uint32_t f14;
-    uint32_t f18;
-    uint32_t f1c;
-    uint32_t f20;
-    uint32_t f24;
-    uint32_t f28;
-    uint32_t f2c;
-    uint64_t f30;
-    uint32_t f38;
+    uint32_t hActor_iBits;
+    uint32_t eState;
+    uint32_t eLastState;
+    uint32_t eSpeed;
+    uint32_t RetryTimer_fStartTime;
+    uint32_t RetryTimer_fTargetTime;
+    uint32_t WaitTimer_fStartTime;
+    uint32_t WaitTimer_fTargetTime;
+    uint64_t spPathController_m_pObject;
+    uint32_t Flags_Flags;
     uint32_t f3c;
     CombatPath() {
-        f10 = 0;
-        f20 = 0xff7fffffu;
-        f24 = 0xff7fffffu;
-        f30 = 0;
-        f28 = 0xff7fffffu;
-        f2c = 0xff7fffffu;
-        f38 = 0;
+        hActor_iBits = 0;
+        RetryTimer_fStartTime = 0xff7fffffu;
+        RetryTimer_fTargetTime = 0xff7fffffu;
+        spPathController_m_pObject = 0;
+        WaitTimer_fStartTime = 0xff7fffffu;
+        WaitTimer_fTargetTime = 0xff7fffffu;
+        Flags_Flags = 0;
     }
 };
 
 struct CombatPathDestinationActor {
     void* vfptr;    // 0x00 in the base, 0x40 in the derived object
-    float f48;
-    float f4c;
-    float f50;
+    float Destination_Point_x;
+    float Destination_Point_y;
+    float Destination_Point_z;
     uint32_t f54;
-    uint64_t f58;
-    float f60;
+    uint64_t Destination_pSpace;
+    float fRadius;
     uint32_t f64;
-    uint32_t f68;
-    uint32_t f6c;
-    uint32_t f70;
+    uint32_t hRef_iBits;
+    uint32_t UpdateRefTimer_fStartTime;
+    uint32_t UpdateRefTimer_fTargetTime;
     uint32_t f74;
-    uint32_t f78;
+    uint32_t fHeight;
     uint32_t f7c;
 };
 
@@ -19931,16 +19931,16 @@ struct CombatPathRequestGeneric {
 };
 
 inline void initDestinationFields(CombatPathDestinationActor* self) {
-    self->f48 = NiPoint3_ZERO;
-    self->f4c = NiPoint3_ZERO_y;
-    self->f50 = NiPoint3_ZERO_z;
-    self->f58 = 0;
-    float* pf = &self->f60;
+    self->Destination_Point_x = NiPoint3_ZERO;
+    self->Destination_Point_y = NiPoint3_ZERO_y;
+    self->Destination_Point_z = NiPoint3_ZERO_z;
+    self->Destination_pSpace = 0;
+    float* pf = &self->fRadius;
     *pf = CombatPath_DEFAULT_RADIUS;
-    self->f68 = 0;
-    self->f6c = 0xff7fffffu;
-    self->f70 = 0xff7fffffu;
-    self->f78 = 0;
+    self->hRef_iBits = 0;
+    self->UpdateRefTimer_fStartTime = 0xff7fffffu;
+    self->UpdateRefTimer_fTargetTime = 0xff7fffffu;
+    self->fHeight = 0;
 }
 
 struct CombatPathT : CombatPath, CombatPathDestinationActor, CombatPathRequestGeneric {
@@ -20239,16 +20239,16 @@ public:
         bounds[1] = -3.402823466e+38f;
         bounds[2] = -3.402823466e+38f;
         bounds[3] = -3.402823466e+38f;
-        unk30 = 0;
-        unk38 = 0;
+        spPathController_m_pObject = 0;
+        Flags_Flags = 0;
     }
 
     PathState unk10;
-    uint32_t unk14;
+    uint32_t eState;
     uint64_t unk18;
     float bounds[4];
-    void* unk30;
-    uint32_t unk38;
+    void* spPathController_m_pObject;
+    uint32_t Flags_Flags;
 };
 
 template <class Request>
@@ -20288,11 +20288,11 @@ class CombatPathDestination
 class CombatPathDestinationLocation : public CombatPathDestination
 {
 public:
-    CombatPathDestinationLocation() { location.x = NiPoint3_ZERO.x; location.y = NiPoint3_ZERO.y; location.z = NiPoint3_ZERO.z; unkA0 = 0; unkA8 = CombatPath_DEFAULT_RADIUS; }
+    CombatPathDestinationLocation() { location.x = NiPoint3_ZERO.x; location.y = NiPoint3_ZERO.y; location.z = NiPoint3_ZERO.z; Destination_pSpace = 0; fRadius = CombatPath_DEFAULT_RADIUS; }
 
     NiPoint3 location;
-    void* unkA0;
-    float unkA8;
+    void* Destination_pSpace;
+    float fRadius;
 };
 
 template <class Path, class Request, class Destination>

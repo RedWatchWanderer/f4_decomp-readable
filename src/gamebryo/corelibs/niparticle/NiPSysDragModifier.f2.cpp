@@ -19,26 +19,26 @@ namespace ns_NiPSysDragModifier_IsEqual {
 struct NiPSysDragModifier
 {
 	char pad00[0x30];
-	NiObject* field30;  // +0x30
-	float field38;  // +0x38
-	float field3C;  // +0x3C
-	float field40;  // +0x40
-	float field44;  // +0x44
-	float field48;  // +0x48
-	float field4C;  // +0x4C
+	NiObject* m_pkDragObj;  // +0x30
+	float m_kDragAxis_x;  // +0x38
+	float m_kDragAxis_y;  // +0x3C
+	float m_kDragAxis_z;  // +0x40
+	float m_fPercentage;  // +0x44
+	float m_fRange;  // +0x48
+	float m_fFalloff;  // +0x4C
 };
 
 bool NiPSysModifier_IsEqual(NiPSysDragModifier* self, NiPSysDragModifier* other);
 
 bool NiPSysDragModifier_IsEqual(NiPSysDragModifier* self, NiPSysDragModifier* other)
 {
-	return NiPSysModifier_IsEqual(self, other) && !(self->field30 && !other->field30 || !self->field30 && other->field30) && (!self->field30 || !other->field30 || self->field30->IsEqual(other->field30))
-		&& other->field38 == self->field38
-		&& other->field3C == self->field3C
-		&& other->field40 == self->field40
-		&& other->field44 == self->field44
-		&& other->field48 == self->field48
-		&& other->field4C == self->field4C;
+	return NiPSysModifier_IsEqual(self, other) && !(self->m_pkDragObj && !other->m_pkDragObj || !self->m_pkDragObj && other->m_pkDragObj) && (!self->m_pkDragObj || !other->m_pkDragObj || self->m_pkDragObj->IsEqual(other->m_pkDragObj))
+		&& other->m_kDragAxis_x == self->m_kDragAxis_x
+		&& other->m_kDragAxis_y == self->m_kDragAxis_y
+		&& other->m_kDragAxis_z == self->m_kDragAxis_z
+		&& other->m_fPercentage == self->m_fPercentage
+		&& other->m_fRange == self->m_fRange
+		&& other->m_fFalloff == self->m_fFalloff;
 }
 }   // namespace ns_NiPSysDragModifier_IsEqual
 

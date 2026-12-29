@@ -95,19 +95,19 @@ public:
     void* unk0a0;                       // 0x0A0
     void* unk0a8;                       // 0x0A8
     void* unk0b0;                       // 0x0B0
-    void* unk0b8;                       // 0x0B8
+    void* pParentCell;                       // 0x0B8
     void* unk0c0;                       // 0x0C0
     void* unk0c8;                       // 0x0C8
     void* unk0d0;                       // 0x0D0
     void* unk0d8;                       // 0x0D8
-    void* unk0e0;                       // 0x0E0
+    void* data_pObjectReference;                       // 0x0E0
     void* unk0e8;                       // 0x0E8
-    void* unk0f0;                       // 0x0F0
-    void* unk0f8;                       // 0x0F8
-    void* unk100;                       // 0x100
+    void* pLoadedData;                       // 0x0F0
+    void* pInventoryList;                       // 0x0F8
+    void* spExtraList_pPtr;                       // 0x100
     void* unk108;                       // 0x108
     void* unk110;                       // 0x110
-    void* unk118;                       // 0x118
+    void* pPostUpdateDispelList;                       // 0x118
     void* unk120;                       // 0x120
     void* unk128;                       // 0x128
     void* unk130;                       // 0x130
@@ -119,7 +119,7 @@ public:
     void* unk160;                       // 0x160
     void* unk168;                       // 0x168
     void* unk170;                       // 0x170
-    void* unk178;                       // 0x178
+    void* pSinksA_pBuffer;                       // 0x178
     void* unk180;                       // 0x180
     void* unk188;                       // 0x188
     void* unk190;                       // 0x190
@@ -136,7 +136,7 @@ public:
     void* unk1e8;                       // 0x1E8
     void* unk1f0;                       // 0x1F0
     void* unk1f8;                       // 0x1F8
-    void* unk200;                       // 0x200
+    void* pPendingUnregistersA_pBuffer;                       // 0x200
     void* unk208;                       // 0x208
     void* unk210;                       // 0x210
     void* unk218;                       // 0x218
@@ -144,7 +144,7 @@ public:
     void* unk228;                       // 0x228
     void* unk230;                       // 0x230
     void* unk238;                       // 0x238
-    void* unk240;                       // 0x240
+    void* pPendingRegistersA_pBuffer;                       // 0x240
     void* unk248;                       // 0x248
     void* unk250;                       // 0x250
     void* unk258;                       // 0x258
@@ -166,23 +166,23 @@ public:
     void* unk2d8;                       // 0x2D8
     void* unk2e0;                       // 0x2E0
     void* unk2e8;                       // 0x2E8
-    void* unk2f0;                       // 0x2F0
-    void* unk2f8;                       // 0x2F8
-    void* unk300;                       // 0x300
-    void* unk308;                       // 0x308
-    void* unk310;                       // 0x310
-    void* unk318;                       // 0x318
-    void* unk320;                       // 0x320
-    void* unk328;                       // 0x328
-    void* unk330;                       // 0x330
-    void* unk338;                       // 0x338
+    void* pEditorLocForm;                       // 0x2F0
+    void* pEditorLocation;                       // 0x2F8
+    void* pCurrentProcess;                       // 0x300
+    void* pActorMover;                       // 0x308
+    void* pSpeakingAnimArchType;                       // 0x310
+    void* spMovementController_pPtr;                       // 0x318
+    void* pInitialPackage;                       // 0x320
+    void* pCombatController;                       // 0x328
+    void* pVendorFaction;                       // 0x330
+    void* AVStorage_BaseValuesA_pBuffer;                       // 0x338
     void* unk340;                       // 0x340
     void* unk348;                       // 0x348
-    void* unk350;                       // 0x350
+    void* AVStorage_ModifiersA_pBuffer;                       // 0x350
     void* unk358;                       // 0x358
     void* unk360;                       // 0x360
     void* unk368;                       // 0x368
-    void* unk370;                       // 0x370
+    void* pExclusiveBranch;                       // 0x370
     void* unk378;                       // 0x378
     void* unk380;                       // 0x380
     void* unk388;                       // 0x388
@@ -201,13 +201,13 @@ public:
     void* unk3f0;                       // 0x3F0
     void* unk3f8;                       // 0x3F8
     void* unk400;                       // 0x400
-    void* unk408;                       // 0x408
-    void* unk410;                       // 0x410
-    void* unk418;                       // 0x418
-    void* unk420;                       // 0x420
-    void* unk428;                       // 0x428
+    void* pCastPowerItems;                       // 0x408
+    void* pSelectedPower;                       // 0x410
+    void* pRace;                       // 0x418
+    void* pPerks;                       // 0x420
+    void* spBiped_pPtr;                       // 0x428
     void* unk430;                       // 0x430
-    unsigned int unk438;                   // 0x438
+    unsigned int PerkArrayLock_uiLock;                   // 0x438
     unsigned int uiFlags;                   // 0x43C
 };
 
@@ -266,18 +266,18 @@ public:
     virtual ~ValueModifierEffect();
     void* unk008;                       // 0x008
     void* unk010;                       // 0x010
-    void* unk018;                       // 0x018
+    void* HitEffectController_pEffect;                       // 0x018
     void* unk020;                       // 0x020
     void* unk028;                       // 0x028
     void* unk030;                       // 0x030
     void* unk038;                       // 0x038
-    void* unk040;                       // 0x040
-    void* unk048;                       // 0x048
-    void* unk050;                       // 0x050
-    void* unk058;                       // 0x058
-    void* unk060;                       // 0x060
-    void* unk068;                       // 0x068
-    void* unk070;                       // 0x070
+    void* spSourceNode_m_pObject;                       // 0x040
+    void* pSpell;                       // 0x048
+    void* pEffect;                       // 0x050
+    void* pTarget;                       // 0x058
+    void* pSource;                       // 0x060
+    void* pHitEffects;                       // 0x068
+    void* pDisplacementSpell;                       // 0x070
     void* unk078;                       // 0x078
     void* unk080;                       // 0x080
     void* unk088;                       // 0x088

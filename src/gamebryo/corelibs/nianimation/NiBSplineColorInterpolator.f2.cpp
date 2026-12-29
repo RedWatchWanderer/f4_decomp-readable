@@ -15,8 +15,8 @@ public:
     void* unk08;
     void* unk10;
     void* unk18;
-    void* unk20;
-    void* unk28;
+    void* m_spData_m_pObject;
+    void* m_spBasisData_m_pObject;
     NiColorA color;          // 30
     uint32_t colorHandle;    // 40
 };

@@ -517,7 +517,7 @@ public:
     int    m_n3;
     int    m_n4;
     int    m_n5;
-    float  m_f10;
+    float  m_kWorld_m_fScale;
 private:
     char padTail[0xb0];
 };
@@ -623,7 +623,7 @@ void NiMeshParticleSystem::UpdateWorldData(NiUpdateData* apData)
     pkMesh->m_n3 = m_n3;
     pkMesh->m_n4 = m_n4;
     pkMesh->m_n5 = m_n5;
-    _mm_store_ss(&pkMesh->m_f10, _mm_and_ps(_mm_load_ss(&m_f10),
+    _mm_store_ss(&pkMesh->m_f10, _mm_and_ps(_mm_load_ss(&m_kWorld_m_fScale),
         _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff))));
 
     pkHolder->m_pkMesh->UpdateWorldData(apData);

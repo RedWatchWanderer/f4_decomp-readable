@@ -467,14 +467,14 @@ extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 
 struct BSPathSmootherPOV
 {
-	BSPathSmootherPOV() : eType(0xFFFFFFFF), Position(NiPoint3_ZERO), unk10(0), fWeight(1.0f), pParent(0) {}
+	BSPathSmootherPOV() : eType(0xFFFFFFFF), Position(NiPoint3_ZERO), SphereData_fRadius(0), fWeight(1.0f), pParent(0) {}
 
 	static void* operator new(size_t aSize) { return MemoryManager::GetSingleton().GetThreadScrapHeap()->Allocate(aSize, 8); }
 	static void operator delete(void*) {}
 
 	uint32_t eType;        // 00
 	NiPoint3 Position;     // 04
-	uint32_t unk10;        // 10
+	uint32_t SphereData_fRadius;        // 10
 	uint8_t unk14[0x1C];   // 14
 	float fWeight;         // 30
 	uint32_t pad34;        // 34
@@ -506,7 +506,7 @@ void BSPathSmootherPOVSearch::AddGoalPOV()
 	pGoalPOV = new BSPathSmootherPOV();
 	pGoalPOV->eType = 3;
 	pGoalPOV->Position = GoalPosition;
-	pGoalPOV->unk10 = 0;
+	pGoalPOV->SphereData_fRadius = 0;
 	if (pListener)
 		pListener->OnGoalPOVAdded(pGoalPOV->Position);
 }

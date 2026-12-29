@@ -57,15 +57,15 @@ public:
     bool GetAppCulled() const { return ((m_uFlags >> 39) & 1) != 0; }   // Q14: the culled flag, bit 39 of the flags
 
     NiAVObject* m_pParent;          // 0x10
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     NiTransform m_kLocal;           // 0x30
     NiTransform m_kWorld;           // 0x70
     NiTransform m_kPreviousWorld;   // 0xb0
     uint64_t unk0f0;
     uint64_t unk0f8;
-    uint64_t unk100;
+    uint64_t m_spCollisionObject_m_pObject;
     uint64_t m_uFlags;              // 0x108
 };
 
@@ -93,10 +93,10 @@ class SceneGraph
 public:
     uint64_t unk000;
     uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
@@ -123,12 +123,12 @@ public:
     uint64_t unk0e8;
     uint64_t unk0f0;
     uint64_t unk0f8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t m_uFlags_Flags;
+    uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
-    uint64_t unk128;
+    uint64_t m_kChildren_m_pBase;
     uint64_t unk130;
     uint64_t unk138;
     NiCamera* pCamera;   // 0x140
@@ -168,11 +168,11 @@ public:
 
     uint64_t unk000;
     uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
+    uint64_t spTaskQueue_m_pntr;
+    uint64_t StepListenerA_pBuffer;
     uint64_t unk020;
     uint64_t unk028;
-    uint64_t unk030;
+    uint64_t spBehaviorInterface_m_pntr;
     uint64_t unk038;
     uint64_t unk040;
     uint64_t unk048;
@@ -472,74 +472,74 @@ public:
     uint64_t unk020;
     uint64_t unk028;
     uint64_t unk030;
-    uint64_t unk038;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk040;
     uint64_t unk048;
     uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     uint64_t unk068;
-    uint64_t unk070;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
+    uint64_t cModel_pData;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unk0a0;
-    uint64_t unk0a8;
+    uint64_t pSwapForm;
     uint64_t unk0b0;
     uint64_t unk0b8;
-    uint64_t unk0c0;
+    uint64_t TextureName_pData;
     uint64_t unk0c8;
-    uint64_t unk0d0;
+    uint64_t pFormEnchanting;
     uint64_t unk0d8;
     uint64_t unk0e0;
-    uint64_t unk0e8;
+    uint64_t pData;
     uint64_t unk0f0;
-    uint64_t unk0f8;
+    uint64_t pEquipSlot;
     uint64_t unk100;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t Icon_TextureName_pData;
     uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
+    uint64_t pPickupSound;
+    uint64_t pPutdownSound;
     uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
+    uint64_t pBlockBashImpactDataSet;
+    uint64_t pAltBlockMaterialType;
     uint64_t unk150;
     uint64_t unk158;
-    uint64_t unk160;
+    uint64_t pKeywordsA;
     uint64_t unk168;
     uint64_t unk170;
     uint64_t unk178;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t unk190;
+    uint64_t pInstanceNamingRules;
     uint64_t unk198;
     uint64_t unk1a0;
-    uint64_t unk1a8;
-    uint64_t unk1b0;
-    uint64_t unk1b8;
-    uint64_t unk1c0;
-    uint64_t unk1c8;
-    uint64_t unk1d0;
-    uint64_t unk1d8;
-    uint64_t unk1e0;
-    uint64_t unk1e8;
-    uint64_t unk1f0;
-    uint64_t unk1f8;
-    uint64_t unk200;
-    uint64_t unk208;
-    uint64_t unk210;
-    uint64_t unk218;
-    uint64_t unk220;
-    uint64_t unk228;
-    uint64_t unk230;
-    uint64_t unk238;
-    uint64_t unk240;
-    uint64_t unk248;
-    uint64_t unk250;
+    uint64_t WeaponData_pAttackSound;
+    uint64_t WeaponData_pAttackSound2D;
+    uint64_t WeaponData_pAttackLoop;
+    uint64_t WeaponData_pAttackFailSound;
+    uint64_t WeaponData_pIdleSound;
+    uint64_t WeaponData_pEquipSound;
+    uint64_t WeaponData_pUnEquipSound;
+    uint64_t WeaponData_pFastEquipSound;
+    uint64_t WeaponData_pBlockBashData;
+    uint64_t WeaponData_pImpactDataSet;
+    uint64_t WeaponData_pNPCAddAmmoList;
+    uint64_t WeaponData_pAmmo;
+    uint64_t WeaponData_pEquipSlot;
+    uint64_t WeaponData_pEffect;
+    uint64_t WeaponData_pKeywords;
+    uint64_t WeaponData_pAimModel;
+    uint64_t WeaponData_pZoomData;
+    uint64_t WeaponData_pRangedData;
+    uint64_t WeaponData_pEnchantments;
+    uint64_t WeaponData_pMaterialSwapA;
+    uint64_t WeaponData_pDamageTypesA;
+    uint64_t WeaponData_pActorValuesA;
     uint64_t unk258;
     uint64_t unk260;
     uint64_t unk268;
@@ -552,8 +552,8 @@ public:
     uint64_t unk2a0;
     uint64_t unk2a8;
     uint64_t unk2b0;
-    uint64_t unk2b8;
-    uint64_t unk2c0;
+    uint64_t WeaponData_pSkill;
+    uint64_t WeaponData_pResistance;
     uint32_t unk2c8;
     uint8_t unk2cc;
     uint8_t unk2cd;
@@ -575,29 +575,29 @@ class BGSProjectile
 {
 public:
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t SourceFiles_pArray;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
     uint64_t unk028;
     uint64_t unk030;
-    uint64_t unk038;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk040;
     uint64_t unk048;
     uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     uint64_t unk068;
-    uint64_t unk070;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
+    uint64_t cModel_pData;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unk0a0;
     uint64_t unk0a8;
     uint64_t unk0b0;
-    uint64_t unk0b8;
+    uint64_t pData;
     // Q14: the flag's inline accessor (its real name is not known)
     bool SeeksAimTarget() const { return bSeeksAimTarget; }
 
@@ -746,21 +746,21 @@ public:
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
-    uint64_t unk068;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk0a0;
     uint64_t unk0a8;
     uint64_t unk0b0;
     TESObjectCELL* pParentCell;   // 0xb8
     OBJ_REFR data;                // 0xc0
-    uint64_t unk0f0;
-    uint64_t unk0f8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList_pPtr;
     uint64_t unk108;
 };
 
@@ -789,7 +789,7 @@ public:
     CFilter GetCollisionFilter() const;
 
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
@@ -801,7 +801,7 @@ public:
     uint64_t unk160;
     uint64_t unk168;
     uint64_t unk170;
-    uint64_t unk178;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk180;
     uint64_t unk188;
     uint64_t unk190;
@@ -818,7 +818,7 @@ public:
     uint64_t unk1e8;
     uint64_t unk1f0;
     uint64_t unk1f8;
-    uint64_t unk200;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk208;
     uint64_t unk210;
     uint64_t unk218;
@@ -826,7 +826,7 @@ public:
     uint64_t unk228;
     uint64_t unk230;
     uint64_t unk238;
-    uint64_t unk240;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk248;
     uint64_t unk250;
     uint64_t unk258;
@@ -968,7 +968,7 @@ class ProcessLists
 public:
     uint64_t unk000;
     uint64_t unk008;
-    uint64_t unk010;
+    uint64_t MovementSyncSema_hSemaphore;
     uint64_t unk018;
     uint64_t unk020;
     uint64_t unk028;

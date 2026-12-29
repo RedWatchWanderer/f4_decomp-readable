@@ -2705,7 +2705,7 @@ struct BSSubBehaviorGraphSingletonData
     uint8_t pad8[0x38];
     unsigned char m40; // +0x40
     uint8_t pad41[0x117];
-    Object4* m158; // +0x158
+    Object4* spSubBehaviorHandles_m_pObject; // +0x158
     unsigned char m160; // +0x160
     uint8_t pad161[0x17];
     unsigned char m178; // +0x178
@@ -2797,10 +2797,10 @@ void BSSubBehaviorGraphSingletonData_dtor(BSSubBehaviorGraphSingletonData* apThi
     }
     BSTArrayBase_dtor(&sub2->m10);
     BSTArrayHeapAllocator_dtor(sub2);
-    if (apThis->m158 != 0)
+    if (apThis->spSubBehaviorHandles_m_pObject != 0)
     {
-        Object4* value24 = apThis->m158;
-        long count0 = _InterlockedDecrement((long*)&apThis->m158->m30);
+        Object4* value24 = apThis->spSubBehaviorHandles_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apThis->spSubBehaviorHandles_m_pObject->m30);
         if (count0 == 0)
         {
             value24->vf0(1);
@@ -5338,54 +5338,54 @@ private:
     virtual void Run();
 
 public:
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
     uint64_t unk048;
     uint64_t unk050;
-    uint64_t unk058;
+    uint64_t SharedData_AnimationBindingMap_pTerminator;
     uint64_t unk060;
-    uint64_t unk068;
+    uint64_t SharedData_AnimationBindingMap_pTable;
     uint64_t unk070;
     uint64_t unk078;
     uint64_t unk080;
-    uint64_t unk088;
+    uint64_t SharedData_mNameToEventID_pTerminator;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t SharedData_mNameToEventID_pTable;
     uint64_t unk0A0;
     uint64_t unk0A8;
     uint64_t unk0B0;
-    uint64_t unk0B8;
+    uint64_t SharedData_mNameToVariableID_pTerminator;
     uint64_t unk0C0;
-    uint64_t unk0C8;
+    uint64_t SharedData_mNameToVariableID_pTable;
     uint64_t unk0D0;
     uint64_t unk0D8;
     uint64_t unk0E0;
-    uint64_t unk0E8;
+    uint64_t SharedData_mNameToCharacterPropertyID_pTerminator;
     uint64_t unk0F0;
-    uint64_t unk0F8;
-    uint64_t unk100;
+    uint64_t SharedData_mNameToCharacterPropertyID_pTable;
+    uint64_t SharedData_pRootSubGraph;
     uint64_t unk108;
     uint64_t unk110;
     uint64_t unk118;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
-    uint64_t unk138;
+    uint64_t SharedData_StateMachineTemplateMap_pTerminator;
     uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
+    uint64_t SharedData_StateMachineTemplateMap_pTable;
+    uint64_t SharedData_spGlobalTransitionData_pPtr;
     BShkbHkxDB::QueuedHandles* handles;                         // 158  src: reasoned name
     BSTArray<BSFixedString, BSTArrayHeapAllocator> behaviorFiles;  // 160  src: reasoned name
-    uint64_t unk178;
+    uint64_t AnimationPathA_pBuffer;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t unk190;
+    uint64_t GraphNameC_pData;
     SubgraphIdentifier subgraph;                                 // 198  src: reasoned name
     uint32_t unk1A0;
     bool hasExtraFiles;                                          // 1A4  src: reasoned name

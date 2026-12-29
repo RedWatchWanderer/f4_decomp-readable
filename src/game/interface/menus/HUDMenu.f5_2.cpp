@@ -38,50 +38,50 @@ class NiAVObject
 {
 public:
     virtual ~NiAVObject();
-    virtual void slot1();
-    virtual void slot2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void slot3();
     virtual void slot4();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
-    virtual void slot8();
-    virtual void slot9();
-    virtual void slot10();
-    virtual void slot11();
-    virtual void slot12();
-    virtual void slot13();
-    virtual void slot14();
-    virtual void slot15();
-    virtual void slot16();
-    virtual void slot17();
-    virtual void slot18();
-    virtual void slot19();
-    virtual void slot20();
-    virtual void slot21();
-    virtual void slot22();
-    virtual void slot23();
-    virtual void slot24();
-    virtual void slot25();
-    virtual void slot26();
-    virtual void slot27();
-    virtual void slot28();
-    virtual void slot29();
-    virtual void slot30();
-    virtual void slot31();
-    virtual void slot32();
-    virtual void slot33();
-    virtual void slot34();
-    virtual void slot35();
-    virtual void slot36();
-    virtual void slot37();
-    virtual void slot38();
-    virtual void slot39();
-    virtual void slot40();
-    virtual void slot41();
-    virtual void slot42();
-    virtual void slot43();
-    virtual void slot44();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
     virtual void SetAppCulled(bool culled);
 };
 
@@ -868,18 +868,18 @@ class NiAVObject
 {
 public:
     // Virtual table slots above the two this code uses.
-    virtual void vf000(); virtual void vf008(); virtual void vf010(); virtual void vf018();
-    virtual void vf020(); virtual void vf028(); virtual void vf030(); virtual void vf038();
-    virtual void vf040(); virtual void vf048(); virtual void vf050(); virtual void vf058();
-    virtual void vf060(); virtual void vf068(); virtual void vf070(); virtual void vf078();
-    virtual void vf080(); virtual void vf088(); virtual void vf090(); virtual void vf098();
-    virtual void vf0A0(); virtual void vf0A8(); virtual void vf0B0(); virtual void vf0B8();
-    virtual void vf0C0(); virtual void vf0C8(); virtual void vf0D0(); virtual void vf0D8();
-    virtual void vf0E0(); virtual void vf0E8(); virtual void vf0F0(); virtual void vf0F8();
-    virtual void vf100(); virtual void vf108(); virtual void vf110(); virtual void vf118();
-    virtual void vf120(); virtual void vf128(); virtual void vf130(); virtual void vf138();
-    virtual void vf140(); virtual void vf148(); virtual void vf150(); virtual void vf158();
-    virtual void vf160();
+    virtual void vf000(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void vf018();
+    virtual void vf020(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
+    virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
+    virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary();
+    virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
+    virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
+    virtual void UpdateControllers(); virtual void PerformOp(); virtual void AttachProperty(); virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
 
     virtual void SetDisable(bool a_disable);                             // 0x168
     virtual NiAVObject* GetObjectByName(const BSFixedString& a_name);    // 0x170
@@ -888,9 +888,9 @@ public:
     void* unk30_; void* unk38_; void* unk40_; void* unk48_; void* unk50_;
     void* unk58_;
 
-    float unk60;
-    float unk64;
-    float unk68;
+    float m_kLocal_m_Translate_x;
+    float m_kLocal_m_Translate_y;
+    float m_kLocal_m_Translate_z;
 };
 
 class NiNode : public NiAVObject {};
@@ -953,7 +953,7 @@ namespace Interface3D
 
         float unk48;
         uint32_t unk4C;
-        uint8_t unk50;
+        uint8_t NextAmmoCount_EventDataStruct_OptionalValue_AlignedBuffer;
         uint8_t unk51;
         uint8_t unk52;
         uint8_t unk53;
@@ -972,20 +972,20 @@ class PowerArmorGeometry
     // Base objects, value event sinks and pipboy effect pointer.
     void* unk00; void* unk08; void* unk10; void* unk18; void* unk20;
     void* unk28; void* unk30; void* unk38; void* unk40; void* unk48;
-    void* unk50; void* unk58; void* unk60; void* unk68; void* unk70;
+    void* NextAmmoCount_EventDataStruct_OptionalValue_AlignedBuffer; void* unk58; void* m_kLocal_m_Translate_x; void* m_kLocal_m_Translate_z; void* unk70;
     void* unk78; void* unk80; void* unk88; void* unk90; void* unk98;
     void* unkA0; void* unkA8; void* unkB0; void* unkB8; void* unkC0;
     void* unkC8; void* unkD0; void* unkD8;
 
     void* pPAPipboyEffect;             // 0xE0
     NiPointer<NiNode> spPADashDials;   // 0xE8
-    void* unkF0;                       // 0xF0 (spPipboyPAGlass)
+    void* spPipboyPAGlass_m_pObject;                       // 0xF0 (spPipboyPAGlass)
     NiAVObject* pPADashLightSpot;      // 0xF8
     NiAVObject* pPADashLightScope;     // 0x100
     NiAVObject* pPADashLightAux;       // 0x108
 
     // Queued 3D queue, HUD mode set, radiation smoother, rain pointers, flags.
-    void* unk110; void* unk118; void* unk120; void* unk128; void* unk130;
+    void* pPADash; void* unk118; void* unk120; void* unk128; void* unk130;
     void* unk138; void* unk140; void* unk148; void* unk150; void* unk158;
     void* unk160; void* unk168; void* unk170;
 };
@@ -1074,9 +1074,9 @@ void PowerArmorGeometry::InitializePAHUDGeom()
         translateZ = fUIPowerArmorGeometry_TranslateZ_uValue_str;
     }
     NiAVObject* pDashDials = spPADashDials;
-    pDashDials->unk60 = translateX;
-    pDashDials->unk64 = translateY;
-    pDashDials->unk68 = translateZ;
+    pDashDials->m_kLocal_m_Translate_x = translateX;
+    pDashDials->m_kLocal_m_Translate_y = translateY;
+    pDashDials->m_kLocal_m_Translate_z = translateZ;
 
     NiUpdateData data;
     ProcessForwardableRequest(pDashDials, &data);

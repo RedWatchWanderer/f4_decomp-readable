@@ -20,7 +20,7 @@ public:
 
 struct BSFixedStringCS
 {
-    uint64_t unk00;
+    uint64_t pData;
 };
 
 struct FXCrosshairBase
@@ -56,7 +56,7 @@ struct DisplayInfo
 struct Movie
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void ProcessEvent();
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();

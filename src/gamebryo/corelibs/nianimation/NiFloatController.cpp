@@ -342,8 +342,8 @@ struct NiFloatController
 	uint64_t unk20;  // 20
 	uint64_t unk28;  // 28
 	uint64_t unk30;  // 30
-	uint64_t unk38;  // 38
-	uint64_t unk40;  // 40
+	uint64_t m_pkTarget;  // 38
+	uint64_t m_spNext_m_pObject;  // 40
 	uint64_t unk48;  // 48
 	NiPointer<NiRefObject> m_object50;  // 50
 
@@ -399,14 +399,14 @@ struct NiFloatData {
     uint32_t m_numKeys;
     uint8_t pad14[0x4];
     void* m_keys;
-    uint32_t field20;
-    uint8_t field24;
+    uint32_t m_eType;
+    uint8_t m_ucKeySize;
 };
 
 struct NiFloatController {
     uint8_t pad0[0x1c];
-    uint32_t field1c;
-    uint32_t field20;
+    uint32_t m_fLoKeyTime;
+    uint32_t m_fHiKeyTime;
     uint8_t pad24[0x24];
     uint32_t m_uiLastIdx;
     uint8_t pad4c[0x4];
@@ -441,8 +441,8 @@ void NiFloatController::ReplaceAnim(uint32_t uiNumKeys, NiFloatKey* pkKeys, int 
             allocated->m_numKeys = 0;
             allocated->vtable = (void**)NiFloatData_vftable;
             allocated->m_keys = 0;
-            allocated->field20 = 0;
-            allocated->field24 = 0;
+            allocated->m_eType = 0;
+            allocated->m_ucKeySize = 0;
             newData = allocated;
         }
         else
@@ -473,8 +473,8 @@ void NiFloatController::ReplaceAnim(uint32_t uiNumKeys, NiFloatKey* pkKeys, int 
     uint8_t keySize = NiAnimationKey_ms_keysizes[eType];
     uint32_t lastKeyIdx = uiNumKeys - 1;
     m_uiLastIdx = 0;
-    field1c = pkKeys->m_type;
-    field20 = *(uint32_t*)((uint8_t*)pkKeys + lastKeyIdx * keySize);
+    m_fLoKeyTime = pkKeys->m_type;
+    m_fHiKeyTime = *(uint32_t*)((uint8_t*)pkKeys + lastKeyIdx * keySize);
 }
 }   // namespace ns_NiFloatController_ReplaceAnim
 

@@ -104,8 +104,8 @@ struct CombatPathingRequest {
 class CombatNavmeshSearch {
 public:
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
+    virtual void GetNodeConnections();
+    virtual void IsGoalNode();
     virtual void AddStartNode(const BSFastNavmeshTriLocation &, float);
     char search[0x160];
     CombatPathBuilder *pBuilder;

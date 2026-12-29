@@ -1909,9 +1909,9 @@ struct SlotComponent {
 
 struct TESForm {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
-    uint16_t unk18;
+    uint16_t sInGameFormFlags;
     uint8_t formType;
     uint8_t unk1B;
     uint32_t unk1C;

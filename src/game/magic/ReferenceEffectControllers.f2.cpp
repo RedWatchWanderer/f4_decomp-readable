@@ -70,10 +70,10 @@ public:
 class ActorMagicCaster
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
+    virtual void v00(); virtual void Update(); virtual void CastSpellImmediate(); virtual void FindTouchTarget(); virtual void RequestCastImpl(); virtual void StartChargeImpl();
+    virtual void StartReadyImpl(); virtual void StartCastImpl(); virtual void FinishCastImpl(); virtual void InterruptCastImpl(); virtual void SpellCast(); virtual void CheckCast();
+    virtual void GetCasterStatsObject(); virtual void GetCasterAsActor(); virtual void GetCasterObjectReference(); virtual void GetMagicNode(); virtual void ClearMagicNode(); virtual void SetCurrentSpellImpl();
+    virtual void SelectSpellImpl(); virtual void DeselectSpellImpl(); virtual void SetSkipCheckCast(); virtual void SetCastingTimerForCharge();
     virtual MagicSystem::CastingSource GetCastingSource() const;
 };
 
@@ -101,9 +101,9 @@ static inline float GetDistance(const NiPoint3& arA, const NiPoint3& arB)
 class WeaponEnchantmentController : public ReferenceEffectController
 {
 public:
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void HandleEvent(); virtual void GetElapsedTime(); virtual void GetScale(); virtual void SwitchAttachedRoot(); virtual void GetSourcePosition();
+    virtual void GetUseSourcePosition(); virtual void GetNoInitialFlare(); virtual void GetEffectPersists(); virtual void GetGoryVisuals(); virtual void RemoveHitEffect(); virtual void GetTargetReference();
+    virtual void GetHitEffectArt(); virtual void GetHitEffectShader(); virtual void GetManagerHandlesSaveLoad();
     virtual NiAVObject* GetAttachRoot();
     virtual float GetParticleAttachExtent();
 

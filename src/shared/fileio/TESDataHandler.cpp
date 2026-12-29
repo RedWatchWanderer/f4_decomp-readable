@@ -841,64 +841,64 @@ extern __declspec(thread) int etMemContextS;    // per-thread cell tag  // src: 
 struct TESObjectCELL
 {
     virtual void* dtr_BaseFormComponent(int flags) = 0; // +0x000 slot 0
-    virtual void v01() = 0;                             // +0x008
-    virtual void v02() = 0;                             // +0x010
-    virtual void v03() = 0;                             // +0x018
-    virtual void v04() = 0;                             // +0x020
+    virtual void GetFormComponentType() = 0;                             // +0x008
+    virtual void InitializeDataComponent() = 0;                             // +0x010
+    virtual void ClearDataComponent() = 0;                             // +0x018
+    virtual void InitComponent() = 0;                             // +0x020
     virtual void v05() = 0;                             // +0x028
     virtual void v06() = 0;                             // +0x030
-    virtual void v07() = 0;                             // +0x038
-    virtual void v08() = 0;                             // +0x040
-    virtual void v09() = 0;                             // +0x048
-    virtual void v10() = 0;                             // +0x050
-    virtual void v11() = 0;                             // +0x058
-    virtual void v12() = 0;                             // +0x060
-    virtual void v13() = 0;                             // +0x068
-    virtual void v14() = 0;                             // +0x070
-    virtual void v15() = 0;                             // +0x078
-    virtual void v16() = 0;                             // +0x080
-    virtual void v17() = 0;                             // +0x088
-    virtual void v18() = 0;                             // +0x090
-    virtual void v19() = 0;                             // +0x098
-    virtual void v20() = 0;                             // +0x0a0
-    virtual void v21() = 0;                             // +0x0a8
-    virtual void v22() = 0;                             // +0x0b0
-    virtual void v23() = 0;                             // +0x0b8
-    virtual void v24() = 0;                             // +0x0c0
-    virtual void v25() = 0;                             // +0x0c8
-    virtual void v26() = 0;                             // +0x0d0
-    virtual void v27() = 0;                             // +0x0d8
-    virtual void v28() = 0;                             // +0x0e0
-    virtual void v29() = 0;                             // +0x0e8
-    virtual void v30() = 0;                             // +0x0f0
-    virtual void v31() = 0;                             // +0x0f8
-    virtual void v32() = 0;                             // +0x100
-    virtual void v33() = 0;                             // +0x108
-    virtual void v34() = 0;                             // +0x110
-    virtual void v35() = 0;                             // +0x118
-    virtual void v36() = 0;                             // +0x120
-    virtual void v37() = 0;                             // +0x128
-    virtual void v38() = 0;                             // +0x130
-    virtual void v39() = 0;                             // +0x138
-    virtual void v40() = 0;                             // +0x140
-    virtual void v41() = 0;                             // +0x148
-    virtual void v42() = 0;                             // +0x150
-    virtual void v43() = 0;                             // +0x158
-    virtual void v44() = 0;                             // +0x160
-    virtual void v45() = 0;                             // +0x168
-    virtual void v46() = 0;                             // +0x170
-    virtual void v47() = 0;                             // +0x178
-    virtual void v48() = 0;                             // +0x180
-    virtual void v49() = 0;                             // +0x188
+    virtual void InitializeData() = 0;                             // +0x038
+    virtual void ClearData() = 0;                             // +0x040
+    virtual void Load() = 0;                             // +0x048
+    virtual void LoadPartial() = 0;                             // +0x050
+    virtual void LoadEdit() = 0;                             // +0x058
+    virtual void CreateDuplicateForm() = 0;                             // +0x060
+    virtual void AddChange() = 0;                             // +0x068
+    virtual void RemoveChange() = 0;                             // +0x070
+    virtual void FindInFileFast() = 0;                             // +0x078
+    virtual void CheckSaveGame() = 0;                             // +0x080
+    virtual void SaveGame() = 0;                             // +0x088
+    virtual void LoadGame() = 0;                             // +0x090
+    virtual void InitLoadGame() = 0;                             // +0x098
+    virtual void FinishLoadGame() = 0;                             // +0x0a0
+    virtual void Revert() = 0;                             // +0x0a8
+    virtual void InitItemImpl() = 0;                             // +0x0b0
+    virtual void GetRevertFile() = 0;                             // +0x0b8
+    virtual void GetDescriptionOwnerFile() = 0;                             // +0x0c0
+    virtual void GetSavedFormType() = 0;                             // +0x0c8
+    virtual void GetFormDetailedString() = 0;                             // +0x0d0
+    virtual void GetKnown() = 0;                             // +0x0d8
+    virtual void GetRandomAnim() = 0;                             // +0x0e0
+    virtual void GetPlayable() = 0;                             // +0x0e8
+    virtual void IsHeadingMarker() = 0;                             // +0x0f0
+    virtual void IsHeadtrackMarker() = 0;                             // +0x0f8
+    virtual void GetDangerous() = 0;                             // +0x100
+    virtual void QHasCurrents() = 0;                             // +0x108
+    virtual void GetObstacle() = 0;                             // +0x110
+    virtual void QIsLODLandObject() = 0;                             // +0x118
+    virtual void GetOnLocalMap() = 0;                             // +0x120
+    virtual void GetMustUpdate() = 0;                             // +0x128
+    virtual void SetOnLocalMap() = 0;                             // +0x130
+    virtual void GetIgnoredBySandbox() = 0;                             // +0x138
+    virtual void SetDelete() = 0;                             // +0x140
+    virtual void SetAltered() = 0;                             // +0x148
+    virtual void SaveObjectBound() = 0;                             // +0x150
+    virtual void LoadObjectBound() = 0;                             // +0x158
+    virtual void SavePreviewTransform() = 0;                             // +0x160
+    virtual void LoadPreviewTransform() = 0;                             // +0x168
+    virtual void IsBoundObject() = 0;                             // +0x170
+    virtual void IsObject() = 0;                             // +0x178
+    virtual void IsMagicItem() = 0;                             // +0x180
+    virtual void IsWater() = 0;                             // +0x188
     virtual void v50() = 0;                             // +0x190
     virtual void v51() = 0;                             // +0x198
-    virtual void v52() = 0;                             // +0x1a0
-    virtual void v53() = 0;                             // +0x1a8
-    virtual void v54() = 0;                             // +0x1b0
-    virtual void v55() = 0;                             // +0x1b8
-    virtual void v56() = 0;                             // +0x1c0
-    virtual void v57() = 0;                             // +0x1c8
-    virtual void v58() = 0;                             // +0x1d0
+    virtual void GetRefCount() = 0;                             // +0x1a0
+    virtual void GetTextForParsedSubTag() = 0;                             // +0x1a8
+    virtual void Copy() = 0;                             // +0x1b0
+    virtual void BelongsInGroup() = 0;                             // +0x1b8
+    virtual void CreateGroupData() = 0;                             // +0x1c0
+    virtual void GetFormEditorIDLength() = 0;                             // +0x1c8
+    virtual void GetFormEditorID() = 0;                             // +0x1d0
     virtual void SetFormEditorID(const char* editorID) = 0; // +0x1d8 slot 59
 
     char pad08[0x38];
@@ -5612,55 +5612,55 @@ struct TESObjectCELL {
 struct TESObjectREFR {
     void* vtable;
     virtual void* slot00() {}
-    virtual void* slot01() {}
-    virtual void* slot02() {}
-    virtual void* slot03() {}
-    virtual void* slot04() {}
+    virtual void* GetFormComponentType() {}
+    virtual void* InitializeDataComponent() {}
+    virtual void* ClearDataComponent() {}
+    virtual void* InitComponent() {}
     virtual void* slot05() {}
     virtual void* slot06() {}
-    virtual void* slot07() {}
-    virtual void* slot08() {}
-    virtual void* slot09() {}
-    virtual void* slot10() {}
-    virtual void* slot11() {}
-    virtual void* slot12() {}
-    virtual void* slot13() {}
-    virtual void* slot14() {}
-    virtual void* slot15() {}
-    virtual void* slot16() {}
-    virtual void* slot17() {}
-    virtual void* slot18() {}
-    virtual void* slot19() {}
-    virtual void* slot20() {}
-    virtual void* slot21() {}
-    virtual void* slot22() {}
-    virtual void* slot23() {}
-    virtual void* slot24() {}
-    virtual void* slot25() {}
-    virtual void* slot26() {}
-    virtual void* slot27() {}
-    virtual void* slot28() {}
-    virtual void* slot29() {}
-    virtual void* slot30() {}
-    virtual void* slot31() {}
-    virtual void* slot32() {}
-    virtual void* slot33() {}
-    virtual void* slot34() {}
-    virtual void* slot35() {}
-    virtual void* slot36() {}
-    virtual void* slot37() {}
-    virtual void* slot38() {}
-    virtual void* slot39() {}
-    virtual void* slot40() {}
-    virtual void* slot41() {}
-    virtual void* slot42() {}
-    virtual void* slot43() {}
-    virtual void* slot44() {}
-    virtual void* slot45() {}
-    virtual void* slot46() {}
-    virtual void* slot47() {}
-    virtual void* slot48() {}
-    virtual void* slot49() {}
+    virtual void* InitializeData() {}
+    virtual void* ClearData() {}
+    virtual void* Load() {}
+    virtual void* LoadPartial() {}
+    virtual void* LoadEdit() {}
+    virtual void* CreateDuplicateForm() {}
+    virtual void* AddChange() {}
+    virtual void* RemoveChange() {}
+    virtual void* FindInFileFast() {}
+    virtual void* CheckSaveGame() {}
+    virtual void* SaveGame() {}
+    virtual void* LoadGame() {}
+    virtual void* InitLoadGame() {}
+    virtual void* FinishLoadGame() {}
+    virtual void* Revert() {}
+    virtual void* InitItemImpl() {}
+    virtual void* GetRevertFile() {}
+    virtual void* GetDescriptionOwnerFile() {}
+    virtual void* GetSavedFormType() {}
+    virtual void* GetFormDetailedString() {}
+    virtual void* GetKnown() {}
+    virtual void* GetRandomAnim() {}
+    virtual void* GetPlayable() {}
+    virtual void* IsHeadingMarker() {}
+    virtual void* IsHeadtrackMarker() {}
+    virtual void* GetDangerous() {}
+    virtual void* QHasCurrents() {}
+    virtual void* GetObstacle() {}
+    virtual void* QIsLODLandObject() {}
+    virtual void* GetOnLocalMap() {}
+    virtual void* GetMustUpdate() {}
+    virtual void* SetOnLocalMap() {}
+    virtual void* GetIgnoredBySandbox() {}
+    virtual void* SetDelete() {}
+    virtual void* SetAltered() {}
+    virtual void* SaveObjectBound() {}
+    virtual void* LoadObjectBound() {}
+    virtual void* SavePreviewTransform() {}
+    virtual void* LoadPreviewTransform() {}
+    virtual void* IsBoundObject() {}
+    virtual void* IsObject() {}
+    virtual void* IsMagicItem() {}
+    virtual void* IsWater() {}
     virtual void* slot50() {}
     virtual TESObjectREFR* IsReference_2() = 0; // slot 51 (offset 0x198)
 };
@@ -5708,63 +5708,63 @@ class TESForm
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v5();
     virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual void v44();
-    virtual void v45();
-    virtual void v46();
-    virtual void v47();
-    virtual void v48();
-    virtual void v49();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void v50();
     virtual void v51();
-    virtual void v52();
-    virtual void v53();
-    virtual void v54();
-    virtual void v55();
-    virtual void v56();
-    virtual void v57();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
     virtual const char* GetEditorID();
 };
 
@@ -7589,12 +7589,12 @@ public:
     void ForEachFormOfType(int32_t formType);
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pSinksA_pBuffer;
     BSTFormArray unk10;
     BSTFormArray unk28;
     BSTFormArray unk40;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pObjectList;
     BSTFormArray formArrays[159];
 };
 
@@ -7628,12 +7628,12 @@ public:
     void ForEachFormOfType(int32_t formType, void* visitor);
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pSinksA_pBuffer;
     BSTFormArray unk10;
     BSTFormArray unk28;
     BSTFormArray unk40;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pObjectList;
     BSTFormArray formArrays[159];
 };
 
@@ -7666,12 +7666,12 @@ public:
     void ForEachFormOfType(int32_t formType);
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pSinksA_pBuffer;
     BSTFormArray unk10;
     BSTFormArray unk28;
     BSTFormArray unk40;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pObjectList;
     BSTFormArray formArrays[159];
 };
 
@@ -7813,12 +7813,12 @@ public:
     void ForEachFormOfType(int32_t formType);
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pSinksA_pBuffer;
     BSTFormArray unk10;
     BSTFormArray unk28;
     BSTFormArray unk40;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pObjectList;
     BSTFormArray formArrays[159];
 };
 

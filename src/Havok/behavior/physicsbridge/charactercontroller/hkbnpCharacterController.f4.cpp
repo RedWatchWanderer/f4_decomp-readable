@@ -69,14 +69,14 @@ public:
 class hkbCharacterController : public hkReferencedObject
 {
 public:
-    virtual void slot04();
-    virtual void slot05();
-    virtual void slot06();
-    virtual void slot07();
-    virtual void slot08();
-    virtual void slot09();
-    virtual void slot10();
-    virtual void slot11();
+    virtual void applyVelocityModifiers();
+    virtual void integrate();
+    virtual void isIntegratedWithPhysics();
+    virtual void getPosition();
+    virtual void setPosition();
+    virtual void getLinearVelocity();
+    virtual void checkSupport();
+    virtual void setCollisionFilterInfo();
     virtual hknpWorld* getWorld() const;              // 0x60
     virtual void getBodyId(hknpBodyId& bodyIdOut) const; // 0x68
 };

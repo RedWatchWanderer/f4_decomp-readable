@@ -123,13 +123,13 @@ public:
 
     virtual void vf00();
     virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
-    virtual void vf28();
-    virtual void vf30();
-    virtual void vf38();
-    virtual void vf40();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void openReader();
+    virtual void openWriter();
+    virtual void remove();
+    virtual void mkdir();
+    virtual void stat();
     virtual hkRefNew<Impl> createIterator(const char* name, const char* wildcard);
 };
 
@@ -357,9 +357,9 @@ union hkRefCountBits {
 
 struct hkMemoryAllocator {
     virtual void slot0() = 0;
-    virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual void bufAlloc() = 0;
     virtual void deallocate(void* p, uint32_t bytes) = 0;
 };
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[8];

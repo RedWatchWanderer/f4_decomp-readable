@@ -79,8 +79,8 @@ class hknpActionManager;
 class hknpAction : public hkReferencedObject {
 public:
     virtual void getBodyIds(const hknpBodyId*& idsOut, int& numIdsOut) const;
-    virtual void v5();
-    virtual void v6();
+    virtual void removeBody();
+    virtual void applyAction();
     virtual void onAdded(hknpActionManager* mgr);
 };
 

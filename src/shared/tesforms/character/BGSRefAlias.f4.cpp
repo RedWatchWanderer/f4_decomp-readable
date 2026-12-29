@@ -109,7 +109,7 @@ public:
     virtual ~BGSBaseAlias() {}
 
     BSFixedString aliasName;
-    uint64_t unk10;
+    uint64_t pOwningQuest;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;

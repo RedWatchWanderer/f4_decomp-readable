@@ -1223,17 +1223,17 @@ public:
     hkbNode(hkFinishLoadedObjectFlag flag);
     virtual ~hkbNode();
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint16_t unk40;
-    uint8_t unk42;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
+    uint16_t m_id;
+    uint8_t m_cloneState_m_storage;
     uint8_t m_type;   // 43
     uint32_t unk44;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
 };
 class hkbGeneratorPartitionInfo {
 public:
@@ -1598,7 +1598,7 @@ class __declspec(novtable) hkReferencedObject : public hkBaseObject
 {
 public:
     virtual void vf01();
-    virtual void vf02();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject() const throw(); // slot 3
 
     void addReference() const
@@ -1643,7 +1643,7 @@ public:
 class hkMemoryAllocator
 {
 public:
-    virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();
+    virtual void vf00(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
     virtual void bufFree(void* p, int numBytes); // slot 4
 };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc; // hkContainerHeapAllocator::s_alloc

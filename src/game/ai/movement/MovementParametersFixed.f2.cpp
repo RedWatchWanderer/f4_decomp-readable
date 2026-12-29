@@ -22,35 +22,35 @@ public:
     void Read(Stream& stream);
 
     uint8_t unknown000[0x10];
-    float unknown010;
-    float unknown014;
-    float unknown018;
-    float unknown01c;
-    float unknown020;
-    float unknown024;
-    float unknown028;
+    float MaxRotationSpeedMult_x;
+    float MaxRotationSpeedMult_y;
+    float MaxRotationSpeedMult_z;
+    float fMaxSpeed;
+    float fAcceleration;
+    float fDeceleration;
+    float fAngleAcceleration;
 };
 
 void MovementParametersFixed::Read(Stream& stream)
 {
-    stream.unknown008(unknown01c);
-    stream.unknown008(unknown020);
-    stream.unknown008(unknown024);
-    stream.unknown008(unknown010);
-    stream.unknown008(unknown014);
-    stream.unknown008(unknown018);
-    if (unknown010 > 1.0f)
-        unknown010 = 1.0f;
-    else if (unknown010 < 0.0f)
-        unknown010 = 0.0f;
-    if (unknown014 > 1.0f)
-        unknown014 = 1.0f;
-    else if (unknown014 < 0.0f)
-        unknown014 = 0.0f;
-    if (unknown018 > 1.0f)
-        unknown018 = 1.0f;
-    else if (unknown018 < 0.0f)
-        unknown018 = 0.0f;
-    stream.unknown008(unknown028);
+    stream.unknown008(fMaxSpeed);
+    stream.unknown008(fAcceleration);
+    stream.unknown008(fDeceleration);
+    stream.unknown008(MaxRotationSpeedMult_x);
+    stream.unknown008(MaxRotationSpeedMult_y);
+    stream.unknown008(MaxRotationSpeedMult_z);
+    if (MaxRotationSpeedMult_x > 1.0f)
+        MaxRotationSpeedMult_x = 1.0f;
+    else if (MaxRotationSpeedMult_x < 0.0f)
+        MaxRotationSpeedMult_x = 0.0f;
+    if (MaxRotationSpeedMult_y > 1.0f)
+        MaxRotationSpeedMult_y = 1.0f;
+    else if (MaxRotationSpeedMult_y < 0.0f)
+        MaxRotationSpeedMult_y = 0.0f;
+    if (MaxRotationSpeedMult_z > 1.0f)
+        MaxRotationSpeedMult_z = 1.0f;
+    else if (MaxRotationSpeedMult_z < 0.0f)
+        MaxRotationSpeedMult_z = 0.0f;
+    stream.unknown008(fAngleAcceleration);
 }
 }   // namespace ns_MovementParametersFixed_Read

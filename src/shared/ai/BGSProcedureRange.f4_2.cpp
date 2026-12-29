@@ -380,9 +380,9 @@ public:
     uint64_t spWaypointGeometry;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t CurrentTargetLocation_pNavMesh;
+    uint64_t CurrentTargetLocation_pNavMeshes;
+    uint64_t CurrentTargetLocation_spCell_pPtr;
     uint64_t unk40;
     WaypointArray ValidWaypoints;
     WaypointArray InvalidWaypoints;
@@ -651,12 +651,12 @@ public:
     }
     void operator delete(void* memory);
 
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     UnkList unk08;
-    uint32_t unk28;
-    uint64_t unk30;
+    uint32_t uiFlags;
+    uint64_t pFlagOverrides;
 };
 
 class BGSProcedureRange : public BGSProcedureBase

@@ -15,14 +15,14 @@ class hkDataObjectImpl
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual const hkClass* unknown010();
+    virtual void getHandle();
+    virtual const hkClass* getClass();
 };
 
 class hkDataObject
 {
 public:
-    hkDataObjectImpl* unknown000;
+    hkDataObjectImpl* m_impl;
 };
 
 class hkClass
@@ -38,10 +38,10 @@ class hkClassNameRegistry
 public:
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual const hkClass* unknown028(const char* name) const;
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getName();
+    virtual const hkClass* getClassByName(const char* name) const;
 };
 
 class hkDataObjectToNative
@@ -56,9 +56,9 @@ public:
 
 const hkClass* hkDataObjectToNative_findClassOf(hkDataObjectToNative* object, const hkDataObject& obj)
 {
-    const hkClass* dataClass = obj.unknown000->unknown010();
+    const hkClass* dataClass = obj.m_impl->getClass();
     const char* className = dataClass->unknown010();
-    return object->classReg->unknown028(className);
+    return object->classReg->getClassByName(className);
 }
 }   // namespace ns_hkDataObjectToNative_findClassOf
 
@@ -173,15 +173,15 @@ namespace ns_hkMemoryAllocator_bufAlloc_signed_char {
 
 struct hkMemoryAllocator {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual signed char* unknown018(int& count);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual signed char* bufAlloc(int& count);
 };
 
 signed char* hkMemoryAllocator_bufAlloc_signed_char(hkMemoryAllocator* object, int& size)
 {
     int count = size;
-    signed char* result = object->unknown018(count);
+    signed char* result = object->bufAlloc(count);
     size = count;
     return result;
 }
@@ -242,15 +242,15 @@ namespace ns_hkMemoryAllocator_bufAlloc_hkBool {
 
 struct hkMemoryAllocator {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual signed char* unknown018(int& count);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual signed char* bufAlloc(int& count);
 };
 
 signed char* hkMemoryAllocator_bufAlloc_hkBool(hkMemoryAllocator* object, int& size)
 {
     int count = size;
-    signed char* result = object->unknown018(count);
+    signed char* result = object->bufAlloc(count);
     size = count;
     return result;
 }
@@ -263,15 +263,15 @@ namespace ns_hkMemoryAllocator_bufAlloc_hkHalf {
 struct hkMemoryAllocator
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int& n);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int& n);
 };
 
 unsigned short* hkMemoryAllocator_bufAlloc_hkHalf(hkMemoryAllocator* object, int& reqNumInOut)
 {
     int n = reqNumInOut + reqNumInOut;
-    void* result = object->unknown018(n);
+    void* result = object->bufAlloc(n);
     reqNumInOut = n / 2;
     return (unsigned short*)result;
 }
@@ -285,16 +285,16 @@ namespace ns_hkMemoryAllocator_bufAlloc_hkMatrix3f {
 struct hkMemoryAllocator
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int& size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int& size);
 };
 
 hkMatrix3f* hkMemoryAllocator_bufAlloc_hkMatrix3f(hkMemoryAllocator* object, int& size)
 {
     int bytes = size * 3;
     bytes <<= 4;
-    void* memory = object->unknown018(bytes);
+    void* memory = object->bufAlloc(bytes);
     int divisor = 0x2aaaaaab;
     int count = bytes / divisor;
     count = (count >> 3) + ((count >> 3) >> 31);
@@ -315,23 +315,23 @@ struct hkaSkeletonMapperData {
 
 struct hkMemoryAllocator {
     virtual void* unknown000(unsigned int);
-    virtual void* unknown008(int);
-    virtual void unknown010(void*, int);
-    virtual void* unknown018(int&);
-    virtual void unknown020(void*, int);
-    virtual void* unknown028(void*, int, int&);
-    virtual void unknown030(void**, int, int);
-    virtual void unknown038(void**, int, int);
-    virtual void unknown040(void*);
-    virtual int unknown048(const void*, int);
-    virtual void unknown050();
-    virtual void* unknown058();
+    virtual void* blockAlloc(int);
+    virtual void blockFree(void*, int);
+    virtual void* bufAlloc(int&);
+    virtual void bufFree(void*, int);
+    virtual void* bufRealloc(void*, int, int&);
+    virtual void blockAllocBatch(void**, int, int);
+    virtual void blockFreeBatch(void**, int, int);
+    virtual void getMemoryStatistics(void*);
+    virtual int getAllocatedSize(const void*, int);
+    virtual void resetPeakMemoryStatistics();
+    virtual void* getExtendedInterface();
 };
 
 hkaSkeletonMapperData::SimpleMapping* hkMemoryAllocator_bufAlloc_hkMatrix4f(hkMemoryAllocator* object, int& reqNumInOut)
 {
     int n = reqNumInOut * 64;
-    void* memory = object->unknown018(n);
+    void* memory = object->bufAlloc(n);
     reqNumInOut = n / 64;
     return (hkaSkeletonMapperData::SimpleMapping*)memory;
 }
@@ -342,8 +342,8 @@ namespace ns_hkMemoryAllocator_bufAlloc_hkQuaternionf {
 class hkMemoryAllocator {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* bufAlloc(int& reqNumBytesInOut);   // src: reasoned (slot 3)
 
     template <class T> T* _bufAlloc(int& numElemsInOut);
@@ -371,16 +371,16 @@ namespace ns_hkMemoryAllocator_bufAlloc_hkRotationf {
 struct hkMemoryAllocator
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int& size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int& size);
 };
 
 hkMatrix3f* hkMemoryAllocator_bufAlloc_hkRotationf(hkMemoryAllocator* object, int& size)
 {
     int bytes = size * 3;
     bytes <<= 4;
-    void* memory = object->unknown018(bytes);
+    void* memory = object->bufAlloc(bytes);
     int divisor = 0x2aaaaaab;
     int count = bytes / divisor;
     count = (count >> 3) + ((count >> 3) >> 31);
@@ -419,23 +419,23 @@ struct hkaSkeletonMapperData {
 
 struct hkMemoryAllocator {
     virtual void* unknown000(unsigned int);
-    virtual void* unknown008(int);
-    virtual void unknown010(void*, int);
-    virtual void* unknown018(int&);
-    virtual void unknown020(void*, int);
-    virtual void* unknown028(void*, int, int&);
-    virtual void unknown030(void**, int, int);
-    virtual void unknown038(void**, int, int);
-    virtual void unknown040(void*);
-    virtual int unknown048(const void*, int);
-    virtual void unknown050();
-    virtual void* unknown058();
+    virtual void* blockAlloc(int);
+    virtual void blockFree(void*, int);
+    virtual void* bufAlloc(int&);
+    virtual void bufFree(void*, int);
+    virtual void* bufRealloc(void*, int, int&);
+    virtual void blockAllocBatch(void**, int, int);
+    virtual void blockFreeBatch(void**, int, int);
+    virtual void getMemoryStatistics(void*);
+    virtual int getAllocatedSize(const void*, int);
+    virtual void resetPeakMemoryStatistics();
+    virtual void* getExtendedInterface();
 };
 
 hkaSkeletonMapperData::SimpleMapping* hkMemoryAllocator_bufAlloc_hkTransformf(hkMemoryAllocator* object, int& reqNumInOut)
 {
     int n = reqNumInOut * 64;
-    void* memory = object->unknown018(n);
+    void* memory = object->bufAlloc(n);
     reqNumInOut = n / 64;
     return (hkaSkeletonMapperData::SimpleMapping*)memory;
 }

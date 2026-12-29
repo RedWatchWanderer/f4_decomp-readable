@@ -149,8 +149,8 @@ public:
     virtual void Init(Json::Value& arParams) = 0;
 
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pValidationResult;
+    uint64_t pExecutionResult;
     uint64_t unk20;
 };
 
@@ -406,8 +406,8 @@ class PipboyCommand
 public:
     const void* const* vtable;
     void* unk08;
-    void* unk10;
-    void* unk18;
+    void* pValidationResult;
+    void* pExecutionResult;
     void* unk20;
     void* unk28;
     void* unk30;

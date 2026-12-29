@@ -197,8 +197,8 @@ namespace ns_VATSCamera_ModFuncInputLookAt_Execute {
 class NiPoint2
 {
 public:
-    float unknown000;
-    float unknown004;
+    float x;
+    float y;
 };
 
 
@@ -211,8 +211,8 @@ void VATSCamera_ModFuncInputLookAt_Execute(VATSCamera_StateOutput& arOutput, con
 {
     NiPoint3 currentEuler;
     arOutput.matrix.ToEulerAnglesZYX(currentEuler.z, currentEuler.y, currentEuler.x);
-    currentEuler.x -= arInput.unknown004;
-    currentEuler.z += arInput.unknown000;
+    currentEuler.x -= arInput.y;
+    currentEuler.z += arInput.x;
     arOutput.matrix.FromEulerAnglesZXY(currentEuler.z, currentEuler.x, currentEuler.y);
 }
 }   // namespace ns_VATSCamera_ModFuncInputLookAt_Execute

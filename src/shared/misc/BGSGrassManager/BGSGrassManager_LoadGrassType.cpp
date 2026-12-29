@@ -232,9 +232,9 @@ public:
     uint64_t unk0e8;           // 0xe8
     uint64_t unk0f0;           // 0xf0
     uint64_t unk0f8;           // 0xf8
-    uint64_t unk100;           // 0x100
-    uint64_t unk108;           // 0x108
-    uint64_t unk110;           // 0x110
+    uint64_t m_spCollisionObject_m_pObject;           // 0x100
+    uint64_t m_uFlags_Flags;           // 0x108
+    uint64_t uiUserData;           // 0x110
     uint64_t unk118;           // 0x118
     NiTObjectArray<NiAVObject*> m_kChildren;   // 0x120
 
@@ -283,10 +283,10 @@ public:
     void SetMaterial(BSShaderMaterial* apMaterial, bool abUnique);
 
     uint64_t uiFlags;          // 0x30
-    uint64_t unk38;            // 0x38
-    uint64_t unk40;            // 0x40
+    uint64_t kRenderPassList_pPassList;            // 0x38
+    uint64_t kDebugRenderPassList_pPassList;            // 0x40
     uint64_t pFadeNode;            // 0x48
-    uint64_t unk50;            // 0x50
+    uint64_t pEffectData;            // 0x50
     BSShaderMaterial* pMaterial;   // 0x58
     uint64_t unk60;            // 0x60
     uint64_t unk68;            // 0x68
@@ -316,10 +316,10 @@ class BSGrassShaderProperty : public BSShaderProperty
 public:
     BSGrassShaderProperty();
 
-    uint64_t unk100;           // 0x100
+    uint64_t pDepthRenderPass;           // 0x100
     uint64_t unk108;           // 0x108
     uint64_t unk110;           // 0x110
-    uint64_t unk118;           // 0x118
+    uint64_t kLightData_lLightList_pBuffer;           // 0x118
     uint64_t unk120;           // 0x120
     uint64_t unk128;           // 0x128
     uint64_t kDepthRenderPassList_pPassList;           // 0x130
@@ -348,9 +348,9 @@ public:
     uint64_t unk0e8;           // 0xe8
     uint64_t unk0f0;           // 0xf0
     uint64_t unk0f8;           // 0xf8
-    uint64_t unk100;           // 0x100
-    uint64_t unk108;           // 0x108
-    uint64_t unk110;           // 0x110
+    uint64_t m_spCollisionObject_m_pObject;           // 0x100
+    uint64_t m_uFlags_Flags;           // 0x108
+    uint64_t uiUserData;           // 0x110
     uint64_t unk118;           // 0x118
     uint64_t unk120;           // 0x120
     uint64_t unk128;           // 0x128

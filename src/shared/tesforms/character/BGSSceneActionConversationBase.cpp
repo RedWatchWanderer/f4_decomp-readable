@@ -224,12 +224,12 @@ class BGSSceneAction
 public:
     virtual ~BGSSceneAction();
     virtual bool Load(TESFile* file);
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy();
+    virtual void QIsLooping();
+    virtual void QFaceHeadTrackTarget();
     virtual uint32_t GetType() const;                             // slot 8 (5 = dialogue)
 
     uint8_t pad08[0x20 - 0x08];

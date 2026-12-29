@@ -5889,8 +5889,8 @@ class CombatBehaviorTreeCreateContextNodeBase
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void GetName();
+    virtual void Enter();
     char pad08[0x28 - 0x8];
 };
 
@@ -6692,12 +6692,12 @@ class CombatBehaviorTreeCreateContextNodeBase
 {
 public:
     virtual void Unk00(CombatBehaviorThread* apThread) const;
-    virtual void Unk01(CombatBehaviorThread* apThread) const;
-    virtual void Unk02(CombatBehaviorThread* apThread) const;
-    virtual void Unk03(CombatBehaviorThread* apThread) const;
-    virtual void Unk04(CombatBehaviorThread* apThread) const;
-    virtual void Unk05(CombatBehaviorThread* apThread) const;
-    virtual void Unk06(CombatBehaviorThread* apThread) const;
+    virtual void GetName(CombatBehaviorThread* apThread) const;
+    virtual void Enter(CombatBehaviorThread* apThread) const;
+    virtual void Exit(CombatBehaviorThread* apThread) const;
+    virtual void Update(CombatBehaviorThread* apThread) const;
+    virtual void Abort(CombatBehaviorThread* apThread) const;
+    virtual void SaveGame(CombatBehaviorThread* apThread) const;
     virtual void LoadGame(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer) const;
 };
 

@@ -139,22 +139,22 @@ class FutBinaryFileC
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
+	virtual void openForRead();
+	virtual void openForOverwrite();
+	virtual void openForUpdate();
+	virtual void openForAppend();
 	virtual bool Write(const void* a_data, uint32_t a_size, uint32_t a_count);  // 28
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08();
-	virtual void Unk09();
+	virtual void readHeader();
+	virtual void write();
+	virtual void read();
+	virtual void seek();
 	virtual void Close();  // 50
 
 	GameString fileName;  // 08
 	uint64_t   unk28;     // 28
 	uint64_t   unk30;     // 30
-	uint64_t   unk38;     // 38
-	uint64_t   unk40;     // 40
+	uint64_t   fileId__Mysize;     // 38
+	uint64_t   fileId__Myres;     // 40
 	FILE*      file;      // 48
 };
 
@@ -185,16 +185,16 @@ class FutBinaryFileC
 {
 public:
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
+    virtual void openForRead();
+    virtual void openForOverwrite();
+    virtual void openForUpdate();
+    virtual void openForAppend();
+    virtual void writeHeader();
     virtual bool readHeader(void* data, unsigned int size, unsigned int num);
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
+    virtual void write();
+    virtual void read();
+    virtual void seek();
+    virtual void close();
 
     uint8_t pad08[0x40];
     _iobuf* fptr;
@@ -293,22 +293,22 @@ class FutBinaryFileC
 {
 public:
 	virtual ~FutBinaryFileC();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual void Unknown07();
-	virtual void Unknown08();
+	virtual void openForRead();
+	virtual void openForOverwrite();
+	virtual void openForUpdate();
+	virtual void openForAppend();
+	virtual void writeHeader();
+	virtual void readHeader();
+	virtual void write();
+	virtual void read();
 	virtual bool seek(long offset);
 	virtual void Close();
 
 	FileName name;  // 0x08
 	uint64_t unk28;
 	uint64_t unk30;
-	uint64_t unk38;
-	uint64_t unk40;
+	uint64_t fileId__Mysize;
+	uint64_t fileId__Myres;
 	FILE* file;  // 0x48
 };
 

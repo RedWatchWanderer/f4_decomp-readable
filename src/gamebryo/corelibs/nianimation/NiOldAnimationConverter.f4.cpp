@@ -45,41 +45,41 @@ public:
     virtual const NiRTTI* GetRTTI() const;
     virtual void v03();
     virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
 
     static bool IsKindOf(const NiRTTI* pkRTTI, const NiObject* pkObject)
     {
@@ -132,12 +132,12 @@ public:
     virtual void v43();
     virtual void v44();
     virtual void v45();
-    virtual void v46();
-    virtual void v47();
-    virtual void v48();
-    virtual void v49();
-    virtual void v50();
-    virtual void v51();
+    virtual void IsBoolValueSupported();
+    virtual void IsFloatValueSupported();
+    virtual void IsQuaternionValueSupported();
+    virtual void IsPoint3ValueSupported();
+    virtual void IsColorAValueSupported();
+    virtual void IsTransformValueSupported();
     virtual void Collapse();
 
     float m_fLastTime;
@@ -307,14 +307,14 @@ private:
 
 class NiTimeController : public NiObject {
 public:
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
+    virtual void Start();
+    virtual void Stop();
+    virtual void Update();
     virtual void SetTarget(NiObjectNET* pkTarget);
-    virtual void v44();
-    virtual void v45();
-    virtual void v46();
-    virtual void v47();
+    virtual void IsTransformController();
+    virtual void IsVertexController();
+    virtual void ComputeScaledTime();
+    virtual void OnPreDisplay();
 
     NiObjectNET* GetTarget() const { return m_pkTarget; }
 
@@ -333,12 +333,12 @@ public:
 
 class NiInterpController : public NiTimeController {
 public:
-    virtual void v48();
-    virtual void v49();
-    virtual void v50();
-    virtual void v51();
-    virtual void v52();
-    virtual void v53();
+    virtual void IsStreamable();
+    virtual void TargetIsRequiredType();
+    virtual void GetInterpolatorCount();
+    virtual void GetInterpolatorID();
+    virtual void GetInterpolatorIndex();
+    virtual void GetInterpolatorIndexFx();
     virtual NiInterpolator* GetInterpolator(unsigned short usIndex = 0) const;
     virtual void SetInterpolator(NiInterpolator* pkInterpolator, unsigned short usIndex = 0);
 };
@@ -442,41 +442,41 @@ public:
     virtual const NiRTTI* GetRTTI() const;
     virtual void v03();
     virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
 
     static bool IsKindOf(const NiRTTI* pkRTTI, const NiObject* pkObject)
     {
@@ -527,12 +527,12 @@ public:
     virtual void v43();
     virtual void v44();
     virtual void v45();
-    virtual void v46();
-    virtual void v47();
-    virtual void v48();
-    virtual void v49();
-    virtual void v50();
-    virtual void v51();
+    virtual void IsBoolValueSupported();
+    virtual void IsFloatValueSupported();
+    virtual void IsQuaternionValueSupported();
+    virtual void IsPoint3ValueSupported();
+    virtual void IsColorAValueSupported();
+    virtual void IsTransformValueSupported();
     virtual void Collapse();
     virtual void GuaranteeTimeRange(float fStartTime, float fEndTime);
 
@@ -583,14 +583,14 @@ private:
 
 class NiTimeController : public NiObject {
 public:
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
+    virtual void Start();
+    virtual void Stop();
+    virtual void Update();
     virtual void SetTarget(NiObjectNET* pkTarget);
-    virtual void v44();
-    virtual void v45();
-    virtual void v46();
-    virtual void v47();
+    virtual void IsTransformController();
+    virtual void IsVertexController();
+    virtual void ComputeScaledTime();
+    virtual void OnPreDisplay();
 
     NiObjectNET* GetTarget() const { return m_pkTarget; }
     NiTimeController* GetNext() const { return m_spNext; }
@@ -610,12 +610,12 @@ public:
 
 class NiInterpController : public NiTimeController {
 public:
-    virtual void v48();
-    virtual void v49();
-    virtual void v50();
-    virtual void v51();
-    virtual void v52();
-    virtual void v53();
+    virtual void IsStreamable();
+    virtual void TargetIsRequiredType();
+    virtual void GetInterpolatorCount();
+    virtual void GetInterpolatorID();
+    virtual void GetInterpolatorIndex();
+    virtual void GetInterpolatorIndexFx();
     virtual NiInterpolator* GetInterpolator(unsigned short usIndex = 0) const;
     virtual void SetInterpolator(NiInterpolator* pkInterpolator, unsigned short usIndex = 0);
     virtual void ResetTimeExtrema();

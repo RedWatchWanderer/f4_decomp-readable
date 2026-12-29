@@ -35,18 +35,18 @@ class MoviePlayer
 {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
+    virtual void MuteAudio();
+    virtual void UnmuteAudio();
+    virtual void PauseMusic();
+    virtual void UnPauseMusic();
     virtual void Lock();
     virtual void Unlock();
-    virtual void Unk38();
-    virtual void Unk40();
-    virtual void Unk48();
-    virtual void Unk50();
-    virtual void Unk58();
-    virtual void Unk60();
+    virtual void LockRenderer();
+    virtual void UnlockRenderer();
+    virtual void GetScreenWidth();
+    virtual void GetScreenHeight();
+    virtual void IsRendererInsideFrame();
+    virtual void QueueResourceDeletion();
     virtual DWORD GetThreadID();
 
     bool IsRunning() const
@@ -65,13 +65,13 @@ public:
         bWoken = true;
     }
 
-    void* unk08;
+    void* hMovieLoadingThreadHandle;
     HANDLE hThread; // 0x10
-    void* unk18;
-    void* unk20;
-    void* unk28;
+    void* pCurrentMovie;
+    void* pPausedMovie;
+    void* pThreadLoadedMovie;
     void* unk30;
-    void* unk38;
+    void* fpThreadLoadCallback;
     void* unk40;
     HANDLE hSemaphore; // 0x48
     bool bWoken;       // 0x50
@@ -323,7 +323,7 @@ void Blit_RAD_3D_image_pow2(MovieTexture* texture);
 class Main {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void ProcessEvent();
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();

@@ -62,13 +62,13 @@ public:
     __m128 unknown060;
     uint8_t unknown070[0x10];
     __m128 unknown080;
-    uint32_t unknown090;
+    uint32_t m_secondsElapsed;
 };
 
 void hkbGravityModifier_activate(hkbGravityModifier* object, const hkbContext& context)
 {
     __m128 value = object->unknown060;
-    object->unknown090 = 0;
+    object->m_secondsElapsed = 0;
     object->unknown080 = value;
 }
 }   // namespace ns_hkbGravityModifier_activate

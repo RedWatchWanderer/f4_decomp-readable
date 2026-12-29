@@ -1578,7 +1578,7 @@ void GameVM_GetStackFrame(Owner* self, int first, int second, BSFixedString* nam
 namespace ns_GameVM_DumpPersistenceInformationToLog {
 struct BSFixedString
 {
-    uint64_t unk00;
+    uint64_t pData;
     uint64_t unk08;
 };
 
@@ -8634,12 +8634,12 @@ struct BSIntrusiveRefCounted
 class BSStorage : public BSIntrusiveRefCounted
 {
 public:
-    BSStorage() : unk10(0), unk18(false) {}
+    BSStorage() : upStreamBuffer__Myptr(0), UseStreamBuffer(false) {}
 
     virtual void* DeleteThis(uint32_t flags);
 
-    void* unk10;  // 10
-    bool unk18;   // 18
+    void* upStreamBuffer__Myptr;  // 10
+    bool UseStreamBuffer;   // 18
 };
 
 class BSMemStorage : public BSStorage
@@ -13872,13 +13872,13 @@ void BSTEventSinkGameScript_StatsEventPtrArray::Clear(bool freeMemory)
 namespace ns_BSTArray_Clear_ReadableStringTable {
 struct BSFixedString
 {
-    uint64_t unknown000;
+    uint64_t pData;
     ~BSFixedString();
 };
 
 struct Object
 {
-    uint8_t unknown000[0x8];
+    uint8_t pData[0x8];
     BSFixedString* entries;
     uint8_t unknown010[0x8];
     uint32_t count;

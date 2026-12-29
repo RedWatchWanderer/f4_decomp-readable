@@ -358,7 +358,7 @@ class CombatBehaviorThread {
 public:
     uint8_t unk00[0x148];
     int iStatus;
-    uint32_t unk14c;
+    uint32_t eState;
     uint32_t uiFlags;
     bool GetAscendingUpdate() const;
     void Ascend();

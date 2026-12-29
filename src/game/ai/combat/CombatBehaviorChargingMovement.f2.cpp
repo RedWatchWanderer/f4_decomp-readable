@@ -3863,6 +3863,7 @@ float CombatPathingGoalPolicyLocation_GetHeuristic(const PositionedA* a, const P
 
 // @f4 0x140872ab0
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -4204,6 +4205,7 @@ bool CombatNavmeshSearchT<
 
 // @f4 0x1408730a0
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -4543,6 +4545,7 @@ bool CombatNavmeshSearchT<
 
 // @f4 0x140873690
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -4878,6 +4881,7 @@ bool CombatNavmeshSearchT<
 
 // @f4 0x140873c80
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;

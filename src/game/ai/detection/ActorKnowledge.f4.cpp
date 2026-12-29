@@ -1226,7 +1226,7 @@ class DetectionListener : public NiRefObject
 {
 public:
     virtual DETECTION_PRIORITY DetectionUpdated(ActorKnowledge* apKnowledge);   // slot 2
-    virtual void Unknown03();                                                   // slot 3 (not called here)
+    virtual void DetectionListenerAdded();                                                   // slot 3 (not called here)
     virtual void DetectionListenerRemoved(ActorKnowledge* apKnowledge);         // slot 4
 };
 

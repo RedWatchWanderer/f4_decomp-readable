@@ -77,15 +77,15 @@ public:
     bool IsAllowPositiveDamage() const { return (uiAVFlags >> 26) & 1; }
 
     uint64_t unk_020;
-    uint64_t unk_028;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk_030;
     uint64_t unk_038;
     uint64_t unk_040;
     uint64_t unk_048;
     uint64_t unk_050;
     uint64_t unk_058;
-    uint64_t unk_060;
-    uint64_t unk_068;
+    uint64_t pModifiedCallback__Impl;
+    uint64_t cFormEditorID_pString;
     uint64_t unk_070;
     uint64_t unk_078;
     uint64_t unk_080;
@@ -105,7 +105,7 @@ public:
     uint64_t unk_0f0;
     uint64_t unk_0f8;
     uint64_t unk_100;
-    uint64_t unk_108;
+    uint64_t pDerivationFunction__Impl;
     uint64_t unk_110;
     uint64_t unk_118;
     uint64_t unk_120;
@@ -116,8 +116,8 @@ public:
     uint64_t unk_148;
     uint64_t unk_150;
     uint64_t unk_158;
-    uint64_t unk_160;
-    uint32_t unk_168;
+    uint64_t strAbbreviation_StringData_pData;
+    uint32_t iOldActorValue;
     uint32_t uiAVFlags;
     uint32_t eAVType;
 };
@@ -179,41 +179,41 @@ public:
 
 class BGSBodyPart {
 public:
-    uint64_t unk_000;
-    uint64_t unk_008;
-    uint64_t unk_010;
-    uint64_t unk_018;
-    uint64_t unk_020;
-    uint64_t unk_028;
-    uint64_t unk_030;
-    uint64_t unk_038;
-    uint64_t unk_040;
-    uint64_t unk_048;
+    uint64_t NodeName_pData;
+    uint64_t TargetName_pData;
+    uint64_t HitReactionVariablePrefix_pData;
+    uint64_t RuntimeHitReactionData_ChainStart_pData;
+    uint64_t RuntimeHitReactionData_ChainEnd_pData;
+    uint64_t RuntimeHitReactionData_VariableX_pData;
+    uint64_t RuntimeHitReactionData_VariableY_pData;
+    uint64_t RuntimeHitReactionData_VariableZ_pData;
+    uint64_t PartName_StringData_pData;
+    uint64_t GoreObjectName_pData;
     uint64_t unk_050;
-    uint64_t unk_058;
-    uint64_t unk_060;
-    uint64_t unk_068;
-    uint64_t unk_070;
+    uint64_t ExplosionSpecialDebris_cModel_pData;
+    uint64_t ExplosionSpecialDebris_pTexturesA;
+    uint64_t ExplosionSpecialDebris_pMaterialsA;
+    uint64_t ExplosionSpecialDebris_pAddonsA;
     uint64_t unk_078;
     uint64_t unk_080;
-    uint64_t unk_088;
-    uint64_t unk_090;
+    uint64_t Data_pExplosionGenericDebris;
+    uint64_t Data_pExplosion;
     uint64_t unk_098;
-    uint64_t unk_0a0;
-    uint64_t unk_0a8;
+    uint64_t Data_pDismemberGenericDebris;
+    uint64_t Data_pDismemberExplosion;
     uint64_t unk_0b0;
-    uint64_t unk_0b8;
-    uint64_t unk_0c0;
+    uint64_t Data_pOnCrippleGenericDebris;
+    uint64_t Data_pOnCrippleExplosion;
     uint64_t unk_0c8;
     uint64_t unk_0d0;
     uint64_t unk_0d8;
     uint64_t unk_0e0;
-    uint64_t unk_0e8;
-    uint64_t unk_0f0;
-    uint64_t unk_0f8;
+    uint64_t Data_pDismemberImpactDataSet;
+    uint64_t Data_pExplosionImpactDataSet;
+    uint64_t Data_pOnCrippleImpactDataSet;
     ActorValueInfo* pActorValue;
-    uint64_t unk_108;
-    uint32_t unk_110;
+    uint64_t Data_pArtObject;
+    uint32_t Data_fExplosionSpecialDebrisScale;
     uint8_t cFlags;
 };
 
@@ -229,10 +229,10 @@ public:
     }
 
     uint64_t unk_020;
-    uint64_t unk_028;
-    uint64_t unk_030;
-    uint64_t unk_038;
-    uint64_t unk_040;
+    uint64_t cModel_pData;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unk_048;
     uint64_t unk_050;
     BGSBodyPart* pParts[26];
@@ -450,44 +450,44 @@ public:
 
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:
-    uint64_t unk_000;
-    uint64_t unk_008;
-    uint64_t unk_010;
-    uint64_t unk_018;
-    uint64_t unk_020;
-    uint64_t unk_028;
-    uint64_t unk_030;
-    uint64_t unk_038;
-    uint64_t unk_040;
-    uint64_t unk_048;
-    uint64_t unk_050;
-    uint64_t unk_058;
-    uint64_t unk_060;
-    uint64_t unk_068;
-    uint64_t unk_070;
-    uint64_t unk_078;
-    uint64_t unk_080;
-    uint64_t unk_088;
-    uint64_t unk_090;
-    uint64_t unk_098;
-    uint64_t unk_0a0;
-    uint64_t unk_0a8;
-    uint64_t unk_0b0;
-    uint64_t unk_0b8;
-    uint64_t unk_0c0;
-    uint64_t unk_0c8;
-    uint64_t unk_0d0;
+    uint64_t pABSORB_CHANCE;
+    uint64_t pACTION_POINTS;
+    uint64_t pAGGRESSION;
+    uint64_t pAGILITY;
+    uint64_t pAIM_STABILITY;
+    uint64_t pALCHEMY;
+    uint64_t pANIMATION_MULT;
+    uint64_t pARMOR_PERKS;
+    uint64_t pASSISTANCE;
+    uint64_t pATTACK_DAMAGE_MULT;
+    uint64_t pBLINDNESS;
+    uint64_t pBLOCK;
+    uint64_t pBLOODY_MESS;
+    uint64_t pBOW_SPEED_BONUS;
+    uint64_t pBOW_STAGGER_BONUS;
+    uint64_t pBRAIN_CONDITION;
+    uint64_t pCARRY_WEIGHT;
+    uint64_t pCHARISMA;
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;
+    uint64_t pCONFIDENCE;
+    uint64_t pCRITICAL_CHANCE;
+    uint64_t pDAMAGE_RESISTANCE;
+    uint64_t pDEAFNESS;
+    uint64_t pENCHANTING;
+    uint64_t pENDURANCE;
+    uint64_t pENDURANCE_CONDITION;
+    uint64_t pEXPERIENCE;
     ActorValueInfo* pHealth;
-    uint64_t unk_0e0;
-    uint64_t unk_0e8;
-    uint64_t unk_0f0;
+    uint64_t pHEAL_RATE_MULT;
+    uint64_t pIDLE_CHATTER_TIME_MIN;
+    uint64_t pIDLE_CHATTER_TIME_MAX;
     ActorValueInfo* pIgnoreCrippledLimbs;
 };
 
 class BGSDefaultObjectManager : public BSTSingletonImplicit<BGSDefaultObjectManager> {
 public:
     uint64_t unk_000;
-    uint64_t unk_008;
+    uint64_t SourceFiles_pArray;
     uint64_t unk_010;
     uint64_t unk_018;
     uint64_t unk_020;
@@ -663,9 +663,9 @@ public:
 protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apRef, BGSAction* apAction, TESObjectREFR* apTarget, Data aData);
 
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t spRef_m_pObject;
+    uint64_t spTargetRef_m_pObject;
+    uint64_t pAction;
     uint64_t unk20;
 };
 
@@ -896,14 +896,14 @@ public:
 class DoorTeleportData
 {
 public:
-    uint64_t unk00;
+    uint64_t pTransitionCell;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > linkedDoor;
 };
 
 struct REFR_LOCK
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pKey;
     unsigned char uiFlags;
 };
 
@@ -1149,10 +1149,10 @@ public:
 
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t LockData_pActorBase;
+    uint64_t LockData_pKey1;
+    uint64_t LockData_pKey2;
+    uint64_t LockData_pOtherKeysA;
     uint64_t unk38;
     uint64_t unk40;
 };
@@ -1252,7 +1252,7 @@ inline float AlignedLengthXYZ(const NiPoint3A& point)
 class TESGlobal : public TESForm
 {
 public:
-    uint64_t unk20;
+    uint64_t cFormEditorID_pString;
     uint64_t unk28;
     float fValue;
 };

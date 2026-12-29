@@ -93,7 +93,7 @@ class hkReferencedObject {
 public:
     virtual void Slot00();
     virtual void Slot08();
-    virtual void Slot10();
+    virtual void getClassType();
     virtual void Destroy();
 
     union RefCountWord {

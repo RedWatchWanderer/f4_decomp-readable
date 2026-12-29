@@ -1304,9 +1304,9 @@ void BSAnimationGraphManager_ForEachAnimationGraph_NiPoint3(BSAnimationGraphMana
 class IAnimationGraphManagerHolder {
 public:
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
+    virtual void NotifyAnimationGraphImpl() = 0;
+    virtual void EventSuccessfullyProcessed() = 0;
+    virtual void ModifyInitialAnimationStateImpl() = 0;
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer& arOut) const = 0;
 
 private:
@@ -1379,7 +1379,7 @@ public:
 class IAnimationGraphManagerHolder
 {
 public:
-    virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();
+    virtual void vf00(); virtual void NotifyAnimationGraphImpl(); virtual void EventSuccessfullyProcessed(); virtual void ModifyInitialAnimationStateImpl();
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& arspManager) const; // slot 4
 private:
     template <class T> bool SetGraphVariableHelper(const BSFixedString& asName, const T& aValue);

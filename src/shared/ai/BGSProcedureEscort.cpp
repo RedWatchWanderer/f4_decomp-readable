@@ -853,18 +853,18 @@ struct BGSProcedureEscortExecState
     ~BGSProcedureEscortExecState();
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* EscortedActorsA_pBuffer; // +0x10
     uint8_t pad18[0x8];
-    int m20; // +0x20
+    int EscortedActorsA_iSize; // +0x20
     uint8_t pad24[0x4];
-    Object8* m28; // +0x28
-    Object7* m30; // +0x30
-    Object6* m38; // +0x38
+    Object8* spPathRequest_pPtr; // +0x28
+    Object7* DeferredPathHelper_spMessageQueue_pPtr; // +0x30
+    Object6* DeferredPathHelper_spRequest_pPtr; // +0x38
     uint8_t pad40[0x8];
-    Object5* m48; // +0x48
-    Object4* m50; // +0x50
-    Object3* m58; // +0x58
-    Object2* m60; // +0x60
+    Object5* spMeToGoalRequest_pPtr; // +0x48
+    Object4* spEscortedToGoalRequest_pPtr; // +0x50
+    Object3* spMeToGoalMessageQueue_pPtr; // +0x58
+    Object2* spEscortedToGoalMessageQueue_pPtr; // +0x60
 };
 
 struct Object2
@@ -920,69 +920,69 @@ BGSProcedureEscortExecState::~BGSProcedureEscortExecState()
 {
     this->m0 = BGSProcedureEscortExecState_vftable;
     BGSProcedureEscortExecState_RecycleChildren(this);
-    if (this->m60 != 0)
+    if (this->spEscortedToGoalMessageQueue_pPtr != 0)
     {
-        void* value2 = this->m60;
-        if (_InterlockedDecrement((long*)&this->m60->m0) == 0)
+        void* value2 = this->spEscortedToGoalMessageQueue_pPtr;
+        if (_InterlockedDecrement((long*)&this->spEscortedToGoalMessageQueue_pPtr->m0) == 0)
         {
             BSActorPathingMessageQueue_scalar_deleting_dtor(value2, 1);
         }
     }
-    if (this->m58 != 0)
+    if (this->spMeToGoalMessageQueue_pPtr != 0)
     {
-        void* value4 = this->m58;
-        if (_InterlockedDecrement((long*)&this->m58->m0) == 0)
+        void* value4 = this->spMeToGoalMessageQueue_pPtr;
+        if (_InterlockedDecrement((long*)&this->spMeToGoalMessageQueue_pPtr->m0) == 0)
         {
             BSActorPathingMessageQueue_scalar_deleting_dtor(value4, 1);
         }
     }
-    if (this->m50 != 0)
+    if (this->spEscortedToGoalRequest_pPtr != 0)
     {
-        Object4* value6 = this->m50;
-        if (_InterlockedDecrement((long*)&this->m50->m8) == 0)
+        Object4* value6 = this->spEscortedToGoalRequest_pPtr;
+        if (_InterlockedDecrement((long*)&this->spEscortedToGoalRequest_pPtr->m8) == 0)
         {
             value6->vf0(1);
         }
     }
-    if (this->m48 != 0)
+    if (this->spMeToGoalRequest_pPtr != 0)
     {
-        Object5* value8 = this->m48;
-        if (_InterlockedDecrement((long*)&this->m48->m8) == 0)
+        Object5* value8 = this->spMeToGoalRequest_pPtr;
+        if (_InterlockedDecrement((long*)&this->spMeToGoalRequest_pPtr->m8) == 0)
         {
             value8->vf0(1);
         }
     }
-    if (this->m38 != 0)
+    if (this->DeferredPathHelper_spRequest_pPtr != 0)
     {
-        Object6* value10 = this->m38;
-        if (_InterlockedDecrement((long*)&this->m38->m8) == 0)
+        Object6* value10 = this->DeferredPathHelper_spRequest_pPtr;
+        if (_InterlockedDecrement((long*)&this->DeferredPathHelper_spRequest_pPtr->m8) == 0)
         {
             value10->vf0(1);
         }
     }
-    if (this->m30 != 0)
+    if (this->DeferredPathHelper_spMessageQueue_pPtr != 0)
     {
-        void* value12 = this->m30;
-        if (_InterlockedDecrement((long*)&this->m30->m0) == 0)
+        void* value12 = this->DeferredPathHelper_spMessageQueue_pPtr;
+        if (_InterlockedDecrement((long*)&this->DeferredPathHelper_spMessageQueue_pPtr->m0) == 0)
         {
             BSActorPathingMessageQueue_scalar_deleting_dtor(value12, 1);
         }
     }
-    if (this->m28 != 0)
+    if (this->spPathRequest_pPtr != 0)
     {
-        Object8* value14 = this->m28;
-        if (_InterlockedDecrement((long*)&this->m28->m8) == 0)
+        Object8* value14 = this->spPathRequest_pPtr;
+        if (_InterlockedDecrement((long*)&this->spPathRequest_pPtr->m8) == 0)
         {
             value14->vf0(1);
         }
     }
-    if (this->m10 != 0)
+    if (this->EscortedActorsA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&this->m10);
-        this->m20 = 0;
+        BSTArrayHeapAllocator_Deallocate(&this->EscortedActorsA_pBuffer);
+        this->EscortedActorsA_iSize = 0;
     }
-    BSTArrayBase_dtor(&this->m20);
-    BSTArrayHeapAllocator_dtor(&this->m10);
+    BSTArrayBase_dtor(&this->EscortedActorsA_iSize);
+    BSTArrayHeapAllocator_dtor(&this->EscortedActorsA_pBuffer);
     this->m0 = IProcedureTreeExecState_vftable;
 }
 }   // namespace ns_BGSProcedureEscortExecState_dtor
@@ -1188,7 +1188,7 @@ public:
     virtual void vf08();
     virtual void vf09();
     virtual void vf0a();
-    virtual void vf0b();
+    virtual void DoWriteNumericID();
     // src: reasoned name (slot 12, writes a pathing request smart pointer)
     virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
 };
@@ -1210,28 +1210,28 @@ class IAIWorldLocation
 {
 public:
     virtual ~IAIWorldLocation();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    virtual void vf0d();
-    virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
+    virtual void GetOrientation();
+    virtual void GetLocationCoord();
+    virtual void GetParentCell();
+    virtual void GetWorldSpace();
+    virtual void GetOuterBoundRadius();
+    virtual void GetRadius();
+    virtual void IsMobile();
+    virtual void GetPathingShouldOrientAtEnd();
+    virtual void GetPreferSoftPathing();
+    virtual void GetPathingOrientAtEndTolerance();
+    virtual void GetWorldLocation();
+    virtual void IsSpherical();
+    virtual void GetAsRef();
+    virtual void IsValid();
+    virtual void IsAirborne();
+    virtual void GetHeight();
+    virtual void SetRadius();
     // src: reasoned name (slot 23, the type name saved before the location)
     virtual const BSFixedString& GetSaveTypeName() const;
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
@@ -1408,30 +1408,30 @@ class IAIWorldLocation
 {
 public:
     virtual ~IAIWorldLocation();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    virtual void vf0d();
-    virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
+    virtual void GetOrientation();
+    virtual void GetLocationCoord();
+    virtual void GetParentCell();
+    virtual void GetWorldSpace();
+    virtual void GetOuterBoundRadius();
+    virtual void GetRadius();
+    virtual void IsMobile();
+    virtual void GetPathingShouldOrientAtEnd();
+    virtual void GetPreferSoftPathing();
+    virtual void GetPathingOrientAtEndTolerance();
+    virtual void GetWorldLocation();
+    virtual void IsSpherical();
+    virtual void GetAsRef();
+    virtual void IsValid();
+    virtual void IsAirborne();
+    virtual void GetHeight();
+    virtual void SetRadius();
+    virtual void QType();
+    virtual void SaveGame();
     // src: reasoned name (slot 25, reads the location back)
     virtual void LoadGame(BGSLoadFormBuffer* buffer);
 };
@@ -2147,12 +2147,12 @@ struct ParamList {
 // The base of every AI procedure.  src: RTTI
 class BGSProcedureBase {
 public:
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     ParamList  params;  // 08
-    uint32_t             unk28;   // 28
-    uint64_t             unk30;   // 30
+    uint32_t             uiFlags;   // 28
+    uint64_t             pFlagOverrides;   // 30
 };
 
 // A procedure with a fixed table of parameter types.  src: RTTI
@@ -2203,13 +2203,13 @@ struct BGSProcedureBaseUnknown28
 class BGSProcedureBase
 {
 public:
-    BGSProcedureBase() : unknown20(false)
+    BGSProcedureBase() : Parameters_bPointerMode(false)
     {
     }
     virtual ~BGSProcedureBase();
 
     BGSProcedureBaseArray unknown08;
-    bool unknown20;
+    bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
 

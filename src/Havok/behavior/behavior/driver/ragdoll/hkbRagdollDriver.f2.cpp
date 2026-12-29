@@ -61,18 +61,18 @@ class hkbPhysicsInterface {
 public:
   virtual void v0();
   virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
-  virtual void v8();
-  virtual void v9();
-  virtual void v10();
-  virtual void v11();
-  virtual void v12();
-  virtual void v13();
+  virtual void getClassType();
+  virtual void deleteThisReferencedObject();
+  virtual void createRagdollInterface();
+  virtual void createCharacterController();
+  virtual void createRagdollController();
+  virtual void isRigidBodyInWorld();
+  virtual void isCollisionEnabled();
+  virtual void getGravity();
+  virtual void step();
+  virtual void endFrame();
+  virtual void getRigidBodyCenterOfMassImpl();
+  virtual void setRigidBodyTransformImpl();
   virtual void getRigidBodyTransform(hkReferencedObject *rigidBody, hkQsTransformf &transformOut) const;
 };
 
@@ -87,13 +87,13 @@ public:
 class hkbRagdollInterface : public hkReferencedObject {
 public:
   virtual bool isInWorld() const;
-  virtual void v5();
-  virtual void v6();
+  virtual void clone();
+  virtual void scaleBy();
   virtual hkReferencedObject *getRigidBodyOfBone(int index) const;
-  virtual void v8();
-  virtual void v9();
+  virtual void getConstraintOfBone();
+  virtual void updateConstraints();
   virtual const hkaSkeleton *getSkeleton() const;
-  virtual void v11();
+  virtual void setSkeleton();
   virtual void getPoseWorldSpace(hkQsTransformf *poseWorldSpaceOut) const;
   short getNumBones() const { return (short)getSkeleton()->m_bones.getSize(); }
 };

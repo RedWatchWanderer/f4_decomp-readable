@@ -618,8 +618,8 @@ public:
 struct IMovementState : public IMovementInterface
 {
     virtual ~IMovementState();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
     virtual void DoGetLocation();
     virtual void DoGetEulerAngles();
     virtual void DoGetMovementSpeed();
@@ -770,7 +770,7 @@ class CombatPathingTweener : public CombatObject
 public:
     void Update();
 
-    uint8_t unknown010[0x4];
+    uint8_t DoGetPathingLocation[0x4];
     NiPoint3 TargetLocation;  // 14
     float fTargetAngle;       // 20
     float fStartTime;         // 24
@@ -791,7 +791,7 @@ public:
     virtual void Fail(CombatPath* apPath);
     virtual void Shutdown(CombatPath* apPath);
 
-    uint8_t unknown010[0x8];
+    uint8_t DoGetPathingLocation[0x8];
 };
 
 // src: PC_PDB_2019 0x141012c60 (EnterCoverLocation), 0x141012550 (Update); src: PDB 1.10.155 (base, overrides, members at their offsets, the size, 0x40)
@@ -947,7 +947,7 @@ public:
 // src: PDB 1.10.155 (base; the size, 0x1a8)
 class MovementControllerNPC : public MovementControllerAI
 {
-    uint8_t unknown008[0x1a0];
+    uint8_t DoGetNumericID[0x1a0];
 };
 
 // settings' values with no name in the shared map, read at their objects' value members (src: PDB 1.10.155)

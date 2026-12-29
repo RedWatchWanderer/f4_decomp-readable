@@ -59,13 +59,13 @@ class BSPathingCell {
   public:
     virtual ~BSPathingCell();
     virtual void GetType();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void Write();
+    virtual void Read();
+    virtual void FixupNumericID();
+    virtual void IsEqual();
+    virtual void GetSpace();
+    virtual void GetBhkWorld();
+    virtual void QValid();
     virtual bool IsLoaded() const;
 };
 
@@ -117,13 +117,13 @@ class BSPathingDoor : public BSIntrusiveRefCounted {
     virtual ~BSPathingDoor();
     void IncRef() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
     virtual void GetType();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void GetNumericID();
+    virtual void Write();
+    virtual void Read();
+    virtual void FixupNumericID();
+    virtual void IsOpen();
+    virtual void IsClosed();
+    virtual void IsOpening();
     virtual void IsClosing();
     virtual bool GetThisSideLocation(BSPathingLocation &arLocation) const;
     virtual bool GetOtherSideLocation(BSPathingLocation &arLocation) const;

@@ -3480,8 +3480,8 @@ void bhkNPCollisionObject_ReleaseSystemInstance(NiObjectController* controller);
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual NiNode* GetAsNiNode();
 
@@ -6492,43 +6492,43 @@ struct LOADED_CELL_DATA
     uint8_t padc1[0x17];
     unsigned char md8;
     uint8_t padd9[0x17];
-    void* mf0;
+    void* AnimatedRefA_pBuffer;
     uint8_t padf8[0x8];
-    int m100;
+    int AnimatedRefA_iSize;
     uint8_t pad104[0x4];
-    void* m108;
+    void* FlickeringLightA_pBuffer;
     uint8_t pad110[0x8];
-    int m118;
+    int FlickeringLightA_iSize;
     uint8_t pad11c[0x4];
-    void* m120;
+    void* MovingRefs_pBuffer;
     uint8_t pad128[0x8];
-    int m130;
+    int MovingRefs_iSize;
     uint8_t pad134[0x4];
-    void* m138;
+    void* DecalRefsA_pBuffer;
     uint8_t pad140[0x8];
-    int m148;
+    int DecalRefsA_iSize;
     uint8_t pad14c[0x4];
-    void* m150;
+    void* SkyActorsA_pBuffer;
     uint8_t pad158[0x8];
-    int m160;
+    int SkyActorsA_iSize;
     uint8_t pad164[0x4];
-    void* m168;
+    void* FlightAvoidAreasA_pBuffer;
     uint8_t pad170[0x8];
-    int m178;
+    int FlightAvoidAreasA_iSize;
     uint8_t pad17c[0xc];
-    void* m188;
-    Object9* m190;
+    void* hCombinedGeometry_pEntry;
+    Object9* spCombinedGeometryTask_m_pObject;
     unsigned char m198;
     uint8_t pad199[0xf];
     unsigned char m1a8;
     uint8_t pad1a9[0xf];
-    Object8* m1b8;
-    Object7* m1c0;
-    Object6* m1c8;
-    Object5* m1d0;
-    Object4* m1d8;
-    Object3* m1e0;
-    Object2* m1e8;
+    Object8* spPortalGraph_m_pObject;
+    Object7* spCell3D_m_pObject;
+    Object6* spLightMarkerNode_m_pObject;
+    Object5* spSoundMarkerNode_m_pObject;
+    Object4* spMultiBoundNode_m_pObject;
+    Object3* spCombinedObjects_m_pObject;
+    Object2* spCombinedStaticCollision_m_pObject;
 };
 
 struct Object2
@@ -6610,64 +6610,64 @@ unsigned char BSResource_EntryDBBaseUtil_ReleaseEntryAction(void*);
 
 void LOADED_CELL_DATA_dtor(LOADED_CELL_DATA* apThis)
 {
-    if (apThis->m1e8 != 0)
+    if (apThis->spCombinedStaticCollision_m_pObject != 0)
     {
-        Object2* value = apThis->m1e8;
-        long c1 = _InterlockedDecrement((long*)&apThis->m1e8->m8);
+        Object2* value = apThis->spCombinedStaticCollision_m_pObject;
+        long c1 = _InterlockedDecrement((long*)&apThis->spCombinedStaticCollision_m_pObject->m8);
         if (c1 == 0)
         {
             value->vf1();
         }
     }
-    if (apThis->m1e0 != 0)
+    if (apThis->spCombinedObjects_m_pObject != 0)
     {
-        Object3* value3 = apThis->m1e0;
-        long c2 = _InterlockedDecrement((long*)&apThis->m1e0->m8);
+        Object3* value3 = apThis->spCombinedObjects_m_pObject;
+        long c2 = _InterlockedDecrement((long*)&apThis->spCombinedObjects_m_pObject->m8);
         if (c2 == 0)
         {
             value3->vf1();
         }
     }
-    if (apThis->m1d8 != 0)
+    if (apThis->spMultiBoundNode_m_pObject != 0)
     {
-        Object4* value5 = apThis->m1d8;
-        long c3 = _InterlockedDecrement((long*)&apThis->m1d8->m8);
+        Object4* value5 = apThis->spMultiBoundNode_m_pObject;
+        long c3 = _InterlockedDecrement((long*)&apThis->spMultiBoundNode_m_pObject->m8);
         if (c3 == 0)
         {
             value5->vf1();
         }
     }
-    if (apThis->m1d0 != 0)
+    if (apThis->spSoundMarkerNode_m_pObject != 0)
     {
-        Object5* value7 = apThis->m1d0;
-        long c4 = _InterlockedDecrement((long*)&apThis->m1d0->m8);
+        Object5* value7 = apThis->spSoundMarkerNode_m_pObject;
+        long c4 = _InterlockedDecrement((long*)&apThis->spSoundMarkerNode_m_pObject->m8);
         if (c4 == 0)
         {
             value7->vf1();
         }
     }
-    if (apThis->m1c8 != 0)
+    if (apThis->spLightMarkerNode_m_pObject != 0)
     {
-        Object6* value9 = apThis->m1c8;
-        long c5 = _InterlockedDecrement((long*)&apThis->m1c8->m8);
+        Object6* value9 = apThis->spLightMarkerNode_m_pObject;
+        long c5 = _InterlockedDecrement((long*)&apThis->spLightMarkerNode_m_pObject->m8);
         if (c5 == 0)
         {
             value9->vf1();
         }
     }
-    if (apThis->m1c0 != 0)
+    if (apThis->spCell3D_m_pObject != 0)
     {
-        Object7* value11 = apThis->m1c0;
-        long c6 = _InterlockedDecrement((long*)&apThis->m1c0->m8);
+        Object7* value11 = apThis->spCell3D_m_pObject;
+        long c6 = _InterlockedDecrement((long*)&apThis->spCell3D_m_pObject->m8);
         if (c6 == 0)
         {
             value11->vf1();
         }
     }
-    if (apThis->m1b8 != 0)
+    if (apThis->spPortalGraph_m_pObject != 0)
     {
-        Object8* value13 = apThis->m1b8;
-        long c7 = _InterlockedDecrement((long*)&apThis->m1b8->m8);
+        Object8* value13 = apThis->spPortalGraph_m_pObject;
+        long c7 = _InterlockedDecrement((long*)&apThis->spPortalGraph_m_pObject->m8);
         if (c7 == 0)
         {
             value13->vf1();
@@ -6675,21 +6675,21 @@ void LOADED_CELL_DATA_dtor(LOADED_CELL_DATA* apThis)
     }
     BSSimpleList_dtor(&apThis->m1a8);
     BSSimpleList_dtor(&apThis->m198);
-    if (apThis->m190 != 0)
+    if (apThis->spCombinedGeometryTask_m_pObject != 0)
     {
-        Object9* value17 = apThis->m190;
-        long c8 = _InterlockedDecrement((long*)&apThis->m190->m30);
+        Object9* value17 = apThis->spCombinedGeometryTask_m_pObject;
+        long c8 = _InterlockedDecrement((long*)&apThis->spCombinedGeometryTask_m_pObject->m30);
         if (c8 == 0)
         {
             value17->vf0(1);
         }
     }
-    void* value23 = apThis->m188;
-    if (apThis->m188 != 0)
+    void* value23 = apThis->hCombinedGeometry_pEntry;
+    if (apThis->hCombinedGeometry_pEntry != 0)
     {
-        void* value19 = apThis->m188;
+        void* value19 = apThis->hCombinedGeometry_pEntry;
         Object10* value20 = BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
-        unsigned char result11 = BSResource_EntryDBBaseUtil_ReleaseEntryAction(apThis->m188);
+        unsigned char result11 = BSResource_EntryDBBaseUtil_ReleaseEntryAction(apThis->hCombinedGeometry_pEntry);
         if (result11 != 0)
         {
             const uint32_t& q = value20->m1580 + 0x7f;
@@ -6699,48 +6699,48 @@ void LOADED_CELL_DATA_dtor(LOADED_CELL_DATA* apThis)
         }
         value23 = value19;
     }
-    if (apThis->m168 != 0)
+    if (apThis->FlightAvoidAreasA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apThis->m168);
-        apThis->m178 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apThis->FlightAvoidAreasA_pBuffer);
+        apThis->FlightAvoidAreasA_iSize = 0;
     }
-    BSTArrayBase_dtor(&apThis->m178);
-    BSTArrayHeapAllocator_dtor(&apThis->m168);
-    if (apThis->m150 != 0)
+    BSTArrayBase_dtor(&apThis->FlightAvoidAreasA_iSize);
+    BSTArrayHeapAllocator_dtor(&apThis->FlightAvoidAreasA_pBuffer);
+    if (apThis->SkyActorsA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apThis->m150);
-        apThis->m160 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apThis->SkyActorsA_pBuffer);
+        apThis->SkyActorsA_iSize = 0;
     }
-    BSTArrayBase_dtor(&apThis->m160);
-    BSTArrayHeapAllocator_dtor(&apThis->m150);
-    if (apThis->m138 != 0)
+    BSTArrayBase_dtor(&apThis->SkyActorsA_iSize);
+    BSTArrayHeapAllocator_dtor(&apThis->SkyActorsA_pBuffer);
+    if (apThis->DecalRefsA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apThis->m138);
-        apThis->m148 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apThis->DecalRefsA_pBuffer);
+        apThis->DecalRefsA_iSize = 0;
     }
-    BSTArrayBase_dtor(&apThis->m148);
-    BSTArrayHeapAllocator_dtor(&apThis->m138);
-    if (apThis->m120 != 0)
+    BSTArrayBase_dtor(&apThis->DecalRefsA_iSize);
+    BSTArrayHeapAllocator_dtor(&apThis->DecalRefsA_pBuffer);
+    if (apThis->MovingRefs_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apThis->m120);
-        apThis->m130 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apThis->MovingRefs_pBuffer);
+        apThis->MovingRefs_iSize = 0;
     }
-    BSTArrayBase_dtor(&apThis->m130);
-    BSTArrayHeapAllocator_dtor(&apThis->m120);
-    if (apThis->m108 != 0)
+    BSTArrayBase_dtor(&apThis->MovingRefs_iSize);
+    BSTArrayHeapAllocator_dtor(&apThis->MovingRefs_pBuffer);
+    if (apThis->FlickeringLightA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apThis->m108);
-        apThis->m118 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apThis->FlickeringLightA_pBuffer);
+        apThis->FlickeringLightA_iSize = 0;
     }
-    BSTArrayBase_dtor(&apThis->m118);
-    BSTArrayHeapAllocator_dtor(&apThis->m108);
-    if (apThis->mf0 != 0)
+    BSTArrayBase_dtor(&apThis->FlickeringLightA_iSize);
+    BSTArrayHeapAllocator_dtor(&apThis->FlickeringLightA_pBuffer);
+    if (apThis->AnimatedRefA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apThis->mf0);
-        apThis->m100 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apThis->AnimatedRefA_pBuffer);
+        apThis->AnimatedRefA_iSize = 0;
     }
-    BSTArrayBase_dtor(&apThis->m100);
-    BSTArrayHeapAllocator_dtor(&apThis->mf0);
+    BSTArrayBase_dtor(&apThis->AnimatedRefA_iSize);
+    BSTArrayHeapAllocator_dtor(&apThis->AnimatedRefA_pBuffer);
     BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_dtor(&apThis->md8);
     BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_dtor(&apThis->mc0);
     BSTScatterTableBase_dtor_BSMultiBoundNode_BSPointerHandle(&apThis->m98);
@@ -11102,7 +11102,7 @@ struct BSHandleRefObject
 struct TESObjectREFR
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     BSHandleRefObject handleRefObject;

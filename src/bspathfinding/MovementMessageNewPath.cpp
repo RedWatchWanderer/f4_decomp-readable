@@ -1616,7 +1616,7 @@ public:
         return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, 0);
     }
 
-    virtual void Slot1();
+    virtual void GetMessageType();
 
     MovementPathHandle path;
 };
@@ -1644,7 +1644,7 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 class MovementMessage
 {
 public:
-	MovementMessage() : unk08(0), unk10(0) {}
+	MovementMessage() : uiRefCount(0), unk10(0) {}
 
 	virtual void Unk00() = 0;
 
@@ -1655,7 +1655,7 @@ public:
 		return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(a_size, 0, false);
 	}
 
-	uint32_t unk08;  // 08
+	uint32_t uiRefCount;  // 08
 	uint64_t unk10;  // 10
 };
 

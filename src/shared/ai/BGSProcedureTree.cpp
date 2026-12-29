@@ -396,20 +396,20 @@ extern "C" void TESCondition_dtor(void* self);
 
 struct BGSProcedureTreeProcedure {
     void* vtable;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t Condition_pHead;
+    void* pProcedure;
 };
 
 extern "C" void BGSProcedureTreeProcedure_dtor(BGSProcedureTreeProcedure* self)
 {
     self->vtable = &BGSProcedureTreeProcedure_vftable;
-    void* p = self->unk10;
+    void* p = self->pProcedure;
     if (p != nullptr) {
         void** vt = *reinterpret_cast<void***>(p);
         reinterpret_cast<void(*)(void*, int)>(vt[0])(p, 1);
     }
     self->vtable = &BGSProcedureTreeConditionalItem_vftable;
-    TESCondition_dtor(&self->unk08);
+    TESCondition_dtor(&self->Condition_pHead);
     self->vtable = &IProcedureTreeItem_vftable;
 }
 }   // namespace ns_BGSProcedureTreeProcedure_dtor
@@ -1296,18 +1296,18 @@ class IProcedureTreeItem {
 public:
     virtual void v0();
     virtual void Copy(const IProcedureTreeItem* apCopy, TESForm* apOwner);
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
+    virtual void InitItem();
+    virtual void Load();
+    virtual void Process();
+    virtual void SetParameterListToPointerMode();
     virtual const BSFixedString& GetName() const;
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
+    virtual void CreateExecState();
+    virtual void GetSuccessCompletesPackage();
+    virtual void GetCombatProcedure();
+    virtual void Validate();
+    virtual void GetCanSucceed();
+    virtual void GetAllowPreferredSpeed();
+    virtual void ReceiveVisitor();
     virtual const BranchData* GetData() const;
     virtual void SetData(BranchData* apData);
     virtual bool HasData() const;
@@ -1985,14 +1985,14 @@ class IProcedureTreeExecState
 public:
     virtual ~IProcedureTreeExecState();
     virtual void CleanUp(BGSProcedureCleanUpContext& arContext);       // slot 1
-    virtual void ve02();
-    virtual void ve03();
-    virtual void ve04();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
     // src: reasoned name (slot 5, the registered type name of the exec state)
     virtual const BSFixedString& GetTypeName() const;
-    virtual void ve06();
-    virtual void ve07();
-    virtual void ve08();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
     // src: reasoned name (slot 9, the index of the child being run)
     virtual uint32_t GetCurrentChildIndex() const;
 };
@@ -2531,11 +2531,11 @@ class BGSProcedureTreeStackedExecState
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual void QType();
     virtual void SaveGame(ByteWriter* writer);
 
     void BGSProcedureTreeOneChildExecState_SaveGame(ByteWriter* writer);
@@ -2766,7 +2766,7 @@ struct ConditionCheckParams
     Actor* pActionRef;     // 00
     char pad08[0x18];
     Actor* pActor;         // 20
-    void* unk28;           // 28
+    void* pRunningPackageData;           // 28
     char pad30[0x70 - 0x30];
 };
 
@@ -2813,16 +2813,16 @@ class IProcedureTreeItem
 {
 public:
     virtual ~IProcedureTreeItem();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void Copy();
+    virtual void InitItem();
     virtual void Load(TESFile* apFile);
     virtual void Process(BGSProcessContext& arContext) const;
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual void SetParameterListToPointerMode();
+    virtual void QType();
     virtual IProcedureTreeExecState* CreateExecState() const;
-    virtual bool Unk08() const;  // passed to the child context
-    virtual void Unk09();
-    virtual bool Unk10(BGSProcessContext& arContext) const;
+    virtual bool GetSuccessCompletesPackage() const;  // passed to the child context
+    virtual void GetCombatProcedure();
+    virtual bool Validate(BGSProcessContext& arContext) const;
 
     TESCondition kConditions;  // 08
 };
@@ -2878,12 +2878,12 @@ void BGSProcedureTreeSimultaneous::Process(BGSProcessContext& arContext) const
         conditionParams.pActionRef = arContext.pData->pActor;
         conditionParams.InitFromForm(reinterpret_cast<const TESForm*>(arContext.pData->pActorPackage->pPackage));
         conditionParams.pActor = arContext.pData->pActor;
-        conditionParams.unk28 = arContext.pData->unk10;
+        conditionParams.pRunningPackageData = arContext.pData->unk10;
         const uint32_t uiChildCount = children.size;
         for (uint32_t i = 0; i < uiChildCount; ++i) {
             IProcedureTreeItem* pChild = children[i];
             uint32_t uiInfoIndex = pExecState->kChildren.Find(i);
-            if (pChild->Unk10(arContext) && pChild->kConditions.IsTrue(conditionParams)) {
+            if (pChild->Validate(arContext) && pChild->kConditions.IsTrue(conditionParams)) {
                 if (uiInfoIndex >= pExecState->kChildren.size) {
                     BGSProcedureTreeSimultaneousExecState::ChildInfo info;
                     info.uiChildIndex = i;
@@ -2905,7 +2905,7 @@ void BGSProcedureTreeSimultaneous::Process(BGSProcessContext& arContext) const
     for (BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::iterator it = pExecState->kChildren.begin(), itEnd = pExecState->kChildren.end(); it != itEnd; ++it) {
         BGSProcedureTreeSimultaneousExecState::ChildInfo info = *it;
         IProcedureTreeItem* pChild = children[info.uiChildIndex];
-        BGSProcessContext childContext(arContext.pData, info.pExecState, pChild->Unk08());
+        BGSProcessContext childContext(arContext.pData, info.pExecState, pChild->GetSuccessCompletesPackage());
         if (bApplyOverrides) {
             ApplyFlagOverrides(arContext, pChild);
         }
@@ -3170,16 +3170,16 @@ class BGSProcedureTreeSimultaneous
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
+    virtual void Copy();
+    virtual void InitItem();
+    virtual void Load();
+    virtual void Process();
+    virtual void SetParameterListToPointerMode();
+    virtual void QType();
+    virtual void CreateExecState();
+    virtual void GetSuccessCompletesPackage();
+    virtual void GetCombatProcedure();
+    virtual void Validate();
     virtual bool GetCanSucceed();   // slot 11
 
     uint8_t pad08[8];
@@ -3506,14 +3506,14 @@ class IProcedureTreeExecState
 {
 public:
     virtual ~IProcedureTreeExecState();
-    virtual void ve01();
-    virtual void ve02();
-    virtual void ve03();
-    virtual void ve04();
-    virtual void ve05();
-    virtual void ve06();
-    virtual void ve07();
-    virtual void ve08();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual void QType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
     // src: reasoned name (slot 9, the index of the child being run)
     virtual uint32_t GetCurrentChildIndex() const;
 };
@@ -3787,9 +3787,9 @@ struct Object3;
 struct BGSSaveFormBuffer
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
-    unsigned int m10; // +0x10
-    int m14; // +0x14
+    void* Buffer_pBuffer; // +0x8
+    unsigned int iBufferSize; // +0x10
+    int iBufferPosition; // +0x14
 };
 
 struct BGSProcedureTreeRandomExecState
@@ -3799,7 +3799,7 @@ struct BGSProcedureTreeRandomExecState
     uint8_t pad14[0x4];
     unsigned char m18; // +0x18
     uint8_t pad19[0xf];
-    int m28; // +0x28
+    int iPermutationA_iSize; // +0x28
 };
 
 struct Object3
@@ -3814,22 +3814,22 @@ void* BGSSaveGameBuffer_ExpandBuffer(void*, int);
 void BGSProcedureTreeRandomExecState_SaveGame(BGSProcedureTreeRandomExecState* apThis, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     BGSProcedureTreeOneChildExecState_SaveGame(apThis, apSaveGameBuffer);
-    int value5 = apSaveGameBuffer->m14 + 4;
+    int value5 = apSaveGameBuffer->iBufferPosition + 4;
     int value6 = apThis->iPermutationArrayIndex;
-    if (((unsigned int)(apSaveGameBuffer->m14 + 4)) > apSaveGameBuffer->m10)
+    if (((unsigned int)(apSaveGameBuffer->iBufferPosition + 4)) > apSaveGameBuffer->iBufferSize)
     {
-        int value2 = apSaveGameBuffer->m14 + 4;
+        int value2 = apSaveGameBuffer->iBufferPosition + 4;
         int iPermutationArrayIndex2 = apThis->iPermutationArrayIndex;
-        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, apSaveGameBuffer->m14 + 4);
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition + 4);
         value5 = value2;
         value6 = iPermutationArrayIndex2;
     }
-    (*(int*)((uint8_t*)apSaveGameBuffer->m8 + ((unsigned int)apSaveGameBuffer->m14))) = value6;
-    apSaveGameBuffer->m14 = value5;
+    (*(int*)((uint8_t*)apSaveGameBuffer->Buffer_pBuffer + ((unsigned int)apSaveGameBuffer->iBufferPosition))) = value6;
+    apSaveGameBuffer->iBufferPosition = value5;
     int value9;
     if (&apThis->m18 != 0)
     {
-        value9 = apThis->m28;
+        value9 = apThis->iPermutationA_iSize;
     }
     else
     {
@@ -3848,18 +3848,18 @@ void BGSProcedureTreeRandomExecState_SaveGame(BGSProcedureTreeRandomExecState* a
         do
         {
             Object3* sub = (Object3*)&apThis->m18;
-            value17 = apSaveGameBuffer->m14 + 4;
+            value17 = apSaveGameBuffer->iBufferPosition + 4;
             value18 = (*(int*)((uint8_t*)sub->m0 + cur2));
-            if (((unsigned int)(apSaveGameBuffer->m14 + 4)) > apSaveGameBuffer->m10)
+            if (((unsigned int)(apSaveGameBuffer->iBufferPosition + 4)) > apSaveGameBuffer->iBufferSize)
             {
-                int value14 = apSaveGameBuffer->m14 + 4;
+                int value14 = apSaveGameBuffer->iBufferPosition + 4;
                 int value15 = (*(int*)((uint8_t*)sub->m0 + cur2));
-                BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, apSaveGameBuffer->m14 + 4);
+                BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition + 4);
                 value17 = value14;
                 value18 = value15;
             }
-            (*(int*)((uint8_t*)apSaveGameBuffer->m8 + ((unsigned int)apSaveGameBuffer->m14))) = value18;
-            apSaveGameBuffer->m14 = value17;
+            (*(int*)((uint8_t*)apSaveGameBuffer->Buffer_pBuffer + ((unsigned int)apSaveGameBuffer->iBufferPosition))) = value18;
+            apSaveGameBuffer->iBufferPosition = value17;
             cur = cur - 1;
             cur2 = cur2 + 4;
         } while ((cur) != 0);
@@ -4007,10 +4007,10 @@ struct Package
 struct ActorPackage
 {
     uint64_t unk00;
-    void* unk08;
-    uint64_t unk10;
+    void* pPackage;
+    uint64_t pData;
     uint64_t unk18;
-    uint32_t unk20;
+    uint32_t fPackageStartTime;
     uint32_t flags;
 };
 
@@ -4027,208 +4027,208 @@ struct TaskQueue
 struct Actor
 {
     virtual void unk000();
-    virtual void unk008();
-    virtual void unk010();
-    virtual void unk018();
-    virtual void unk020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unk028();
     virtual void unk030();
-    virtual void unk038();
-    virtual void unk040();
-    virtual void unk048();
-    virtual void unk050();
-    virtual void unk058();
-    virtual void unk060();
-    virtual void unk068();
-    virtual void unk070();
-    virtual void unk078();
-    virtual void unk080();
-    virtual void unk088();
-    virtual void unk090();
-    virtual void unk098();
-    virtual void unk0a0();
-    virtual void unk0a8();
-    virtual void unk0b0();
-    virtual void unk0b8();
-    virtual void unk0c0();
-    virtual void unk0c8();
-    virtual void unk0d0();
-    virtual void unk0d8();
-    virtual void unk0e0();
-    virtual void unk0e8();
-    virtual void unk0f0();
-    virtual void unk0f8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void unk190();
     virtual void unk198();
-    virtual void unk1a0();
-    virtual void unk1a8();
-    virtual void unk1b0();
-    virtual void unk1b8();
-    virtual void unk1c0();
-    virtual void unk1c8();
-    virtual void unk1d0();
-    virtual void unk1d8();
-    virtual void unk1e0();
-    virtual void unk1e8();
-    virtual void unk1f0();
-    virtual void unk1f8();
-    virtual void unk200();
-    virtual void unk208();
-    virtual void unk210();
-    virtual void unk218();
-    virtual void unk220();
-    virtual void unk228();
-    virtual void unk230();
-    virtual void unk238();
-    virtual void unk240();
-    virtual void unk248();
-    virtual void unk250();
-    virtual void unk258();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void unk260();
     virtual void unk268();
-    virtual void unk270();
-    virtual void unk278();
-    virtual void unk280();
-    virtual void unk288();
-    virtual void unk290();
-    virtual void unk298();
-    virtual void unk2a0();
-    virtual void unk2a8();
-    virtual void unk2b0();
-    virtual void unk2b8();
-    virtual void unk2c0();
-    virtual void unk2c8();
-    virtual void unk2d0();
-    virtual void unk2d8();
-    virtual void unk2e0();
-    virtual void unk2e8();
-    virtual void unk2f0();
-    virtual void unk2f8();
-    virtual void unk300();
-    virtual void unk308();
-    virtual void unk310();
-    virtual void unk318();
-    virtual void unk320();
-    virtual void unk328();
-    virtual void unk330();
-    virtual void unk338();
-    virtual void unk340();
-    virtual void unk348();
-    virtual void unk350();
-    virtual void unk358();
-    virtual void unk360();
-    virtual void unk368();
-    virtual void unk370();
-    virtual void unk378();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene();
+    virtual void SetCurrentScene();
+    virtual void UpdateInDialogue();
+    virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch();
+    virtual void StopCurrentDialogue();
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause();
+    virtual void GetActorCause();
+    virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle();
+    virtual void GetStartingLocation();
+    virtual void SetStartingPosition();
+    virtual void UpdateRefLight();
+    virtual void RemoveItem();
+    virtual void AddWornOutfitImpl();
+    virtual void AddWornItem();
     virtual void unk380();
     virtual void unk388();
-    virtual void unk390();
-    virtual void unk398();
-    virtual void unk3a0();
-    virtual void unk3a8();
-    virtual void unk3b0();
-    virtual void unk3b8();
-    virtual void unk3c0();
-    virtual void unk3c8();
-    virtual void unk3d0();
-    virtual void unk3d8();
-    virtual void unk3e0();
-    virtual void unk3e8();
-    virtual void unk3f0();
-    virtual void unk3f8();
-    virtual void unk400();
-    virtual void unk408();
-    virtual void unk410();
-    virtual void unk418();
-    virtual void unk420();
-    virtual void unk428();
-    virtual void unk430();
-    virtual void unk438();
-    virtual void unk440();
-    virtual void unk448();
-    virtual void unk450();
+    virtual void SetEquipStateLocked();
+    virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot();
+    virtual void RemoveAllObjectsWorn();
+    virtual void PostRemoveWornObject();
+    virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight();
+    virtual void AddObjecttoContainer();
+    virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster();
+    virtual void GetMagicTarget();
+    virtual void IsChild();
+    virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase();
+    virtual void GetFaceNodeSkinned();
+    virtual void GetFaceNode();
+    virtual void ClampToGround();
+    virtual void DetachHavok();
+    virtual void InitHavok();
+    virtual void Load3D();
+    virtual void Release3DRelatedData();
+    virtual void Set3D();
+    virtual void ShouldBackgroundClone();
+    virtual void IsReadyForAttach();
     virtual void unk458();
     virtual void unk460();
-    virtual void unk468();
-    virtual void unk470();
-    virtual void unk478();
-    virtual void unk480();
-    virtual void unk488();
-    virtual void unk490();
-    virtual void unk498();
-    virtual void unk4a0();
-    virtual void unk4a8();
-    virtual void unk4b0();
-    virtual void unk4b8();
-    virtual void unk4c0();
-    virtual void unk4c8();
-    virtual void unk4d0();
-    virtual void unk4d8();
-    virtual void unk4e0();
-    virtual void unk4e8();
-    virtual void unk4f0();
-    virtual void unk4f8();
-    virtual void unk500();
+    virtual void GetFullyLoaded3D();
+    virtual void Is3rdPersonVisible();
+    virtual void PopulateGraphProjectsToLoad();
+    virtual void GetTESModel();
+    virtual void GetVisualsRace();
+    virtual void GetPhysicsTransform();
+    virtual void GetBoundMin();
+    virtual void GetBoundMax();
+    virtual void GetBehaviorRootNameOverrides();
+    virtual void GetBehaviorRootNameReplacement();
+    virtual void GetBehaviorRootData();
+    virtual void OnHeadInitialized();
+    virtual void InitNonNPCAnimation();
+    virtual void CheckAndFixSkinAndBoneOrder();
+    virtual void ModifyAnimationUpdateData();
+    virtual void ShouldSaveAnimationOnUnloading();
+    virtual void ShouldSaveAnimationOnSaving();
+    virtual void ShouldPerformRevert();
+    virtual void UpdateAnimation();
+    virtual void CollectPickNodes();
     virtual void unk508();
     virtual void unk510();
-    virtual void unk518();
-    virtual void unk520();
-    virtual void unk528();
-    virtual void unk530();
-    virtual void unk538();
-    virtual void unk540();
-    virtual void unk548();
-    virtual void unk550();
-    virtual void unk558();
-    virtual void unk560();
-    virtual void unk568();
-    virtual void unk570();
-    virtual void unk578();
-    virtual void unk580();
-    virtual void unk588();
-    virtual void unk590();
+    virtual void GetCurrentBiped();
+    virtual void SetBiped();
+    virtual void AttachWeapon();
+    virtual void RemoveWeapon();
+    virtual void CreateInventoryList();
+    virtual void DestroyInventoryList();
+    virtual void SetRunsInLow();
+    virtual void SetObjectReference();
+    virtual void MoveHavok();
+    virtual void GetLinearVelocity();
+    virtual void ApplyMovementDelta();
+    virtual void SetActionComplete();
+    virtual void SetMovementComplete();
+    virtual void Disable();
+    virtual void ResetInventory();
+    virtual void GetCurrent3D();
     virtual void unk598();
     virtual void unk5a0();
     virtual void unk5a8();
     virtual void unk5b0();
-    virtual void unk5b8();
-    virtual void unk5c0();
-    virtual void unk5c8();
-    virtual void unk5d0();
-    virtual void unk5d8();
-    virtual void unk5e0();
-    virtual void unk5e8();
-    virtual void unk5f0();
-    virtual void unk5f8();
-    virtual void unk600();
-    virtual void unk608();
-    virtual void unk610();
-    virtual void unk618();
-    virtual void unk620();
-    virtual void unk628();
-    virtual void unk630();
-    virtual void unk638();
-    virtual void unk640();
-    virtual void unk648(int arg);
-    uint64_t unk08;
+    virtual void OnAddCellPerformQueueReference();
+    virtual void DoMoveToHigh();
+    virtual void TryMoveToMiddleLow();
+    virtual void TryChangeSkyCellActorsProcessLevel();
+    virtual void SetDisplayGeometry();
+    virtual void TryUpdateActorLastSeenTime();
+    virtual void SaveGameTest();
+    virtual void GetSaveParentCell();
+    virtual void SetParentCell();
+    virtual void IsDead();
+    virtual void ProcessInWater();
+    virtual void ApplyCurrent();
+    virtual void GetDecalGroup();
+    virtual void InitDefaultWornImpl();
+    virtual void HasKeywordHelper();
+    virtual void PlayPickUpSound();
+    virtual void GetHeading();
+    virtual void SetAvoidanceDisabled();
+    virtual void DrawWeaponMagicHands(int arg);
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     RefObj refObj;
@@ -4283,7 +4283,7 @@ void ApplyFlagOverrides(Holder* holder, Package* package)
 
     if (aiProcess)
     {
-        if (TESPackage_QInterruptOverrideType(actorPackage->unk08) == 4)
+        if (TESPackage_QInterruptOverrideType(actorPackage->pPackage) == 4)
         {
             if (package->unk080() && !package->unk048())
                 actorPackage->flags |= 0x100000;
@@ -4296,7 +4296,7 @@ void ApplyFlagOverrides(Holder* holder, Package* package)
             if (((uint8_t)(actorPackage->flags >> 13) & 1) && package->unk060())
                 AIProcess_SetActorsAnimation(aiProcess, actor, 0x41, true);
             if (((uint8_t)(actorPackage->flags >> 21) & 1) && (actor->unk134 & 0xe) == 6)
-                actor->unk648(0);
+                actor->DrawWeaponMagicHands(0);
         }
 
         SmartPointer smartPtr;

@@ -287,7 +287,7 @@ class NiBillboardNode : public NiNode
 public:
     bool NiBillboardNode_IsEqual(NiObject* object);
 
-    uint16_t unknown140;
+    uint16_t m_uFlags_Flags;
 };
 
 bool NiBillboardNode::NiBillboardNode_IsEqual(NiObject* object)
@@ -295,7 +295,7 @@ bool NiBillboardNode::NiBillboardNode_IsEqual(NiObject* object)
     if (!NiNode::NiNode_IsEqual(object))
         return false;
     NiBillboardNode* other = static_cast<NiBillboardNode*>(object);
-    if ((unknown140 & 7) != (other->unknown140 & 7))
+    if ((m_uFlags_Flags & 7) != (other->m_uFlags_Flags & 7))
         return false;
     return true;
 }

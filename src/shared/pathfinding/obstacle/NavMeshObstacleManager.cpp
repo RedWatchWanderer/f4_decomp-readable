@@ -173,23 +173,23 @@ struct NavMeshObstacleManager
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
     uint8_t pad11[0x27];
-    void* m38; // +0x38
+    void* QueuedRefsToAddA_pBuffer; // +0x38
     uint8_t pad40[0x8];
-    int m48; // +0x48
+    int QueuedRefsToAddA_iSize; // +0x48
     uint8_t pad4c[0x4];
-    void* m50; // +0x50
+    void* QueuedRefsToRemoveA_pBuffer; // +0x50
     uint8_t pad58[0x8];
-    int m60; // +0x60
+    int QueuedRefsToRemoveA_iSize; // +0x60
     uint8_t pad64[0x4];
     unsigned char m68; // +0x68
     uint8_t pad69[0x17];
-    void* m80; // +0x80
+    void* ObstaclesToAddToUpdateA_pBuffer; // +0x80
     uint8_t pad88[0x8];
-    int m90; // +0x90
+    int ObstaclesToAddToUpdateA_iSize; // +0x90
     uint8_t pad94[0x4];
-    void* m98; // +0x98
+    void* ObstaclesToRemoveFromUpdateA_pBuffer; // +0x98
     uint8_t pada0[0x8];
-    int ma8; // +0xa8
+    int ObstaclesToRemoveFromUpdateA_iSize; // +0xa8
     uint8_t padac[0x4];
     unsigned char mb0; // +0xb0
     uint8_t padb1[0x7];
@@ -199,17 +199,17 @@ struct NavMeshObstacleManager
     uint8_t pade9[0x2f];
     unsigned char m118; // +0x118
     uint8_t pad119[0x27];
-    void* m140; // +0x140
+    void* QueuedClosedDoorA_pBuffer; // +0x140
     uint8_t pad148[0x8];
-    int m150; // +0x150
+    int QueuedClosedDoorA_iSize; // +0x150
     uint8_t pad154[0x4];
-    void* m158; // +0x158
+    void* QueuedOpenDoorA_pBuffer; // +0x158
     uint8_t pad160[0x8];
-    int m168; // +0x168
+    int QueuedOpenDoorA_iSize; // +0x168
     uint8_t pad16c[0x4];
-    void* m170; // +0x170
+    void* QueuedRemovedDoorA_pBuffer; // +0x170
     uint8_t pad178[0x8];
-    int m180; // +0x180
+    int QueuedRemovedDoorA_iSize; // +0x180
     uint8_t pad184[0xc];
     unsigned char m190; // +0x190
     uint8_t pad191[0x2f];
@@ -219,13 +219,13 @@ struct NavMeshObstacleManager
     uint8_t pad1e9[0x5f];
     unsigned char m248; // +0x248
     uint8_t pad249[0x27];
-    void* m270; // +0x270
+    void* BackgroundTasks_pBuffer; // +0x270
     uint8_t pad278[0x8];
-    int m280; // +0x280
+    int BackgroundTasks_iSize; // +0x280
     uint8_t pad284[0x4];
-    void* m288; // +0x288
+    void* ProcessedTasks_pBuffer; // +0x288
     uint8_t pad290[0x8];
-    int m298; // +0x298
+    int ProcessedTasks_iSize; // +0x298
 };
 
 extern __declspec(thread) int etMemContextS;
@@ -253,77 +253,77 @@ NavMeshObstacleManager::~NavMeshObstacleManager()
     NavMeshObstacleManager_ClearAllObstacles(this);
     BSTaskJobber_Shutdown(&this->m1e8);
     etMemContextS = value;
-    if (this->m288 != 0)
+    if (this->ProcessedTasks_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&this->m288);
-        this->m298 = 0;
+        BSTArrayHeapAllocator_Deallocate(&this->ProcessedTasks_pBuffer);
+        this->ProcessedTasks_iSize = 0;
     }
-    BSTArrayBase_dtor(&this->m298);
-    BSTArrayHeapAllocator_dtor(&this->m288);
-    if (this->m270 != 0)
+    BSTArrayBase_dtor(&this->ProcessedTasks_iSize);
+    BSTArrayHeapAllocator_dtor(&this->ProcessedTasks_pBuffer);
+    if (this->BackgroundTasks_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&this->m270);
-        this->m280 = 0;
+        BSTArrayHeapAllocator_Deallocate(&this->BackgroundTasks_pBuffer);
+        this->BackgroundTasks_iSize = 0;
     }
-    BSTArrayBase_dtor(&this->m280);
-    BSTArrayHeapAllocator_dtor(&this->m270);
+    BSTArrayBase_dtor(&this->BackgroundTasks_iSize);
+    BSTArrayHeapAllocator_dtor(&this->BackgroundTasks_pBuffer);
     BSTScatterTableBase_dtor_ObstacleTaskData(&this->m248);
     BSTaskJobber_dtor(&this->m1e8);
     BSTScatterTableBase_dtor_BSNavmeshReferenceObstacleArray(&this->m1c0);
     BSTScatterTableBase_dtor_BSNavmeshReferenceObstacleArray(&this->m190);
-    if (this->m170 != 0)
+    if (this->QueuedRemovedDoorA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&this->m170);
-        this->m180 = 0;
+        BSTArrayHeapAllocator_Deallocate(&this->QueuedRemovedDoorA_pBuffer);
+        this->QueuedRemovedDoorA_iSize = 0;
     }
-    BSTArrayBase_dtor(&this->m180);
-    BSTArrayHeapAllocator_dtor(&this->m170);
-    if (this->m158 != 0)
+    BSTArrayBase_dtor(&this->QueuedRemovedDoorA_iSize);
+    BSTArrayHeapAllocator_dtor(&this->QueuedRemovedDoorA_pBuffer);
+    if (this->QueuedOpenDoorA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&this->m158);
-        this->m168 = 0;
+        BSTArrayHeapAllocator_Deallocate(&this->QueuedOpenDoorA_pBuffer);
+        this->QueuedOpenDoorA_iSize = 0;
     }
-    BSTArrayBase_dtor(&this->m168);
-    BSTArrayHeapAllocator_dtor(&this->m158);
-    if (this->m140 != 0)
+    BSTArrayBase_dtor(&this->QueuedOpenDoorA_iSize);
+    BSTArrayHeapAllocator_dtor(&this->QueuedOpenDoorA_pBuffer);
+    if (this->QueuedClosedDoorA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&this->m140);
-        this->m150 = 0;
+        BSTArrayHeapAllocator_Deallocate(&this->QueuedClosedDoorA_pBuffer);
+        this->QueuedClosedDoorA_iSize = 0;
     }
-    BSTArrayBase_dtor(&this->m150);
-    BSTArrayHeapAllocator_dtor(&this->m140);
+    BSTArrayBase_dtor(&this->QueuedClosedDoorA_iSize);
+    BSTArrayHeapAllocator_dtor(&this->QueuedClosedDoorA_pBuffer);
     BSTScatterTableBase_dtor_bhkNPCollisionObject_BSTSetKeyValuePolicy(&this->m118);
     BSTScatterTableBase_dtor_bhkNPCollisionObject_BSTSetKeyValuePolicy(&this->me8);
     BSTScatterTableBase_dtor_bhkNPCollisionObject_BSNavmeshObstacleData(&this->mb8);
-    if (this->m98 != 0)
+    if (this->ObstaclesToRemoveFromUpdateA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&this->m98);
-        this->ma8 = 0;
+        BSTArrayHeapAllocator_Deallocate(&this->ObstaclesToRemoveFromUpdateA_pBuffer);
+        this->ObstaclesToRemoveFromUpdateA_iSize = 0;
     }
-    BSTArrayBase_dtor(&this->ma8);
-    BSTArrayHeapAllocator_dtor(&this->m98);
-    if (this->m80 != 0)
+    BSTArrayBase_dtor(&this->ObstaclesToRemoveFromUpdateA_iSize);
+    BSTArrayHeapAllocator_dtor(&this->ObstaclesToRemoveFromUpdateA_pBuffer);
+    if (this->ObstaclesToAddToUpdateA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&this->m80);
-        this->m90 = 0;
+        BSTArrayHeapAllocator_Deallocate(&this->ObstaclesToAddToUpdateA_pBuffer);
+        this->ObstaclesToAddToUpdateA_iSize = 0;
     }
-    BSTArrayBase_dtor(&this->m90);
-    BSTArrayHeapAllocator_dtor(&this->m80);
+    BSTArrayBase_dtor(&this->ObstaclesToAddToUpdateA_iSize);
+    BSTArrayHeapAllocator_dtor(&this->ObstaclesToAddToUpdateA_pBuffer);
     BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor(&this->m68);
-    if (this->m50 != 0)
+    if (this->QueuedRefsToRemoveA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&this->m50);
-        this->m60 = 0;
+        BSTArrayHeapAllocator_Deallocate(&this->QueuedRefsToRemoveA_pBuffer);
+        this->QueuedRefsToRemoveA_iSize = 0;
     }
-    BSTArrayBase_dtor(&this->m60);
-    BSTArrayHeapAllocator_dtor(&this->m50);
-    if (this->m38 != 0)
+    BSTArrayBase_dtor(&this->QueuedRefsToRemoveA_iSize);
+    BSTArrayHeapAllocator_dtor(&this->QueuedRefsToRemoveA_pBuffer);
+    if (this->QueuedRefsToAddA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&this->m38);
-        this->m48 = 0;
+        BSTArrayHeapAllocator_Deallocate(&this->QueuedRefsToAddA_pBuffer);
+        this->QueuedRefsToAddA_iSize = 0;
     }
-    BSTArrayBase_dtor(&this->m48);
-    BSTArrayHeapAllocator_dtor(&this->m38);
+    BSTArrayBase_dtor(&this->QueuedRefsToAddA_iSize);
+    BSTArrayHeapAllocator_dtor(&this->QueuedRefsToAddA_pBuffer);
     BSTScatterTableBase_dtor_BSNavmeshReferenceObstacleArray(&this->m10);
     BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager = 0;
 }
@@ -1199,124 +1199,124 @@ public:
 
 class TESObjectREFR : public TESForm {
 public:
-    virtual void Unk04A();
-    virtual void Unk04B();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void Unk04C();
     virtual void Unk04D();
-    virtual void Unk04E();
-    virtual void Unk04F();
-    virtual void Unk050();
-    virtual void Unk051();
-    virtual void Unk052();
-    virtual void Unk053();
-    virtual void Unk054();
-    virtual void Unk055();
-    virtual void Unk056();
-    virtual void Unk057();
-    virtual void Unk058();
-    virtual void Unk059();
-    virtual void Unk05A();
-    virtual void Unk05B();
-    virtual void Unk05C();
-    virtual void Unk05D();
-    virtual void Unk05E();
-    virtual void Unk05F();
-    virtual void Unk060();
-    virtual void Unk061();
-    virtual void Unk062();
-    virtual void Unk063();
-    virtual void Unk064();
-    virtual void Unk065();
-    virtual void Unk066();
-    virtual void Unk067();
-    virtual void Unk068();
-    virtual void Unk069();
-    virtual void Unk06A();
-    virtual void Unk06B();
-    virtual void Unk06C();
-    virtual void Unk06D();
-    virtual void Unk06E();
-    virtual void Unk06F();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene();
+    virtual void SetCurrentScene();
+    virtual void UpdateInDialogue();
+    virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch();
+    virtual void StopCurrentDialogue();
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause();
+    virtual void GetActorCause();
+    virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle();
+    virtual void GetStartingLocation();
+    virtual void SetStartingPosition();
+    virtual void UpdateRefLight();
+    virtual void RemoveItem();
+    virtual void AddWornOutfitImpl();
+    virtual void AddWornItem();
     virtual void Unk070();
     virtual void Unk071();
-    virtual void Unk072();
-    virtual void Unk073();
-    virtual void Unk074();
-    virtual void Unk075();
-    virtual void Unk076();
-    virtual void Unk077();
-    virtual void Unk078();
-    virtual void Unk079();
-    virtual void Unk07A();
-    virtual void Unk07B();
-    virtual void Unk07C();
-    virtual void Unk07D();
-    virtual void Unk07E();
-    virtual void Unk07F();
-    virtual void Unk080();
-    virtual void Unk081();
-    virtual void Unk082();
-    virtual void Unk083();
-    virtual void Unk084();
-    virtual void Unk085();
-    virtual void Unk086();
-    virtual void Unk087();
-    virtual void Unk088();
-    virtual void Unk089();
-    virtual void Unk08A();
+    virtual void SetEquipStateLocked();
+    virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot();
+    virtual void RemoveAllObjectsWorn();
+    virtual void PostRemoveWornObject();
+    virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight();
+    virtual void AddObjecttoContainer();
+    virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster();
+    virtual void GetMagicTarget();
+    virtual void IsChild();
+    virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase();
+    virtual void GetFaceNodeSkinned();
+    virtual void GetFaceNode();
+    virtual void ClampToGround();
+    virtual void DetachHavok();
+    virtual void InitHavok();
+    virtual void Load3D();
+    virtual void Release3DRelatedData();
+    virtual void Set3D();
+    virtual void ShouldBackgroundClone();
+    virtual void IsReadyForAttach();
     virtual void Unk08B();
     virtual NiAVObject* Get3D() const;
-    virtual void Unk08D();
-    virtual void Unk08E();
-    virtual void Unk08F();
-    virtual void Unk090();
-    virtual void Unk091();
-    virtual void Unk092();
-    virtual void Unk093();
-    virtual void Unk094();
-    virtual void Unk095();
-    virtual void Unk096();
-    virtual void Unk097();
-    virtual void Unk098();
-    virtual void Unk099();
-    virtual void Unk09A();
-    virtual void Unk09B();
-    virtual void Unk09C();
-    virtual void Unk09D();
-    virtual void Unk09E();
-    virtual void Unk09F();
-    virtual void Unk0A0();
+    virtual void GetFullyLoaded3D();
+    virtual void Is3rdPersonVisible();
+    virtual void PopulateGraphProjectsToLoad();
+    virtual void GetTESModel();
+    virtual void GetVisualsRace();
+    virtual void GetPhysicsTransform();
+    virtual void GetBoundMin();
+    virtual void GetBoundMax();
+    virtual void GetBehaviorRootNameOverrides();
+    virtual void GetBehaviorRootNameReplacement();
+    virtual void GetBehaviorRootData();
+    virtual void OnHeadInitialized();
+    virtual void InitNonNPCAnimation();
+    virtual void CheckAndFixSkinAndBoneOrder();
+    virtual void ModifyAnimationUpdateData();
+    virtual void ShouldSaveAnimationOnUnloading();
+    virtual void ShouldSaveAnimationOnSaving();
+    virtual void ShouldPerformRevert();
+    virtual void UpdateAnimation();
+    virtual void CollectPickNodes();
     virtual void Unk0A1();
     virtual void Unk0A2();
-    virtual void Unk0A3();
-    virtual void Unk0A4();
-    virtual void Unk0A5();
-    virtual void Unk0A6();
-    virtual void Unk0A7();
-    virtual void Unk0A8();
-    virtual void Unk0A9();
-    virtual void Unk0AA();
-    virtual void Unk0AB();
-    virtual void Unk0AC();
-    virtual void Unk0AD();
-    virtual void Unk0AE();
-    virtual void Unk0AF();
-    virtual void Unk0B0();
-    virtual void Unk0B1();
-    virtual void Unk0B2();
+    virtual void GetCurrentBiped();
+    virtual void SetBiped();
+    virtual void AttachWeapon();
+    virtual void RemoveWeapon();
+    virtual void CreateInventoryList();
+    virtual void DestroyInventoryList();
+    virtual void SetRunsInLow();
+    virtual void SetObjectReference();
+    virtual void MoveHavok();
+    virtual void GetLinearVelocity();
+    virtual void ApplyMovementDelta();
+    virtual void SetActionComplete();
+    virtual void SetMovementComplete();
+    virtual void Disable();
+    virtual void ResetInventory();
+    virtual void GetCurrent3D();
     virtual void Unk0B3();
     virtual void Unk0B4();
     virtual void Unk0B5();
     virtual void Unk0B6();
-    virtual void Unk0B7();
-    virtual void Unk0B8();
-    virtual void Unk0B9();
-    virtual void Unk0BA();
-    virtual void Unk0BB();
-    virtual void Unk0BC();
-    virtual void Unk0BD();
-    virtual void Unk0BE();
-    virtual void Unk0BF();
+    virtual void OnAddCellPerformQueueReference();
+    virtual void DoMoveToHigh();
+    virtual void TryMoveToMiddleLow();
+    virtual void TryChangeSkyCellActorsProcessLevel();
+    virtual void SetDisplayGeometry();
+    virtual void TryUpdateActorLastSeenTime();
+    virtual void SaveGameTest();
+    virtual void GetSaveParentCell();
+    virtual void SetParentCell();
     virtual bool IsDynamic(bool abCheck);
 
     float GetScale() const;
@@ -1327,7 +1327,7 @@ class bhkNPCollisionObject;
 class BSNavmeshObstacleData : public NiRefObject {
 public:
     const bhkNPCollisionObject* pCollisionObject;
-    uint64_t unk018;
+    uint64_t spCoverData_m_pObject;
     uint64_t unk020;
     uint64_t unk028;
     uint64_t unk030;
@@ -1358,11 +1358,11 @@ public:
     uint64_t unk0F8;
     uint64_t unk100;
     uint64_t unk108;
-    uint64_t unk110;
+    uint64_t iLastUpdateTime;
     unsigned int uiFormID;
     float fScale;
     uint8_t unk120;
-    uint8_t unk121;
+    uint8_t bExterior;
     bool bActive;
 };
 
@@ -1552,55 +1552,55 @@ namespace ns_NavMeshObstacleManager_GatherObstaclesForReferenceID {
 class TESForm {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v05();
     virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual void v44();
-    virtual void v45();
-    virtual void v46();
-    virtual void v47();
-    virtual void v48();
-    virtual void v49();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void v50();
     virtual void* v51();   // 0x198
 };
@@ -3644,7 +3644,7 @@ public:
     uint32_t iFormID;
     uint64_t unk18;
     void* unk20;
-    void* unk28;
+    void* strFullName_StringData_pData;
     uint64_t GrassCreateLock;
     uint64_t GrassTaskLock;
     uint16_t sCellFlags;

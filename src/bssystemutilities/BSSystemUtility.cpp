@@ -338,14 +338,14 @@ public:
 
 private:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
+    virtual void GetAuthenticationInfo();
+    virtual void QHardwareDipSwitch();
+    virtual void DoInitialize();
+    virtual void DoDestroy();
+    virtual void DoUpdate();
+    virtual void DoGetUserSignedIn();
+    virtual void DoGetUserName();
+    virtual void DoGetUserIcon();
 
     // src: reasoned from the warning dialog wrapper
     virtual void DisplayNoUserWarningDialogImpl();
@@ -505,19 +505,19 @@ public:
 private:
     // src: reasoned from virtual dispatch order. Earlier slots are unidentified.
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
+    virtual void GetAuthenticationInfo();
+    virtual void QHardwareDipSwitch();
+    virtual void DoInitialize();
+    virtual void DoDestroy();
+    virtual void DoUpdate();
+    virtual void DoGetUserSignedIn();
+    virtual void DoGetUserName();
+    virtual void DoGetUserIcon();
+    virtual void DoDisplaySelectUserDialog();
+    virtual void DoDisplayNoUserWarningDialog();
+    virtual void DoDisplaySelectUserDialogAsync();
+    virtual void DoDisplayMarketplaceDialog();
+    virtual void DoGetAdditionalContentIsOwned();
     virtual bool GetAdditionalContentIsInstalledImpl(unsigned int aDLCIndex) const;
 };
 

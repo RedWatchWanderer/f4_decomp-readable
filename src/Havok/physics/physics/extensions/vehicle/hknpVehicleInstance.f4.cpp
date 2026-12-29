@@ -1367,8 +1367,8 @@ public:
     };
     virtual ~hknpVehicleSteering();
     virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void calcMainSteeringAngle(float deltaTime, const hknpVehicleInstance* vehicle,
         const hknpVehicleDriverInput::FilteredDriverInputOutput& filteredDriverInputInfo,
         SteeringAnglesOutput& steeringOut);

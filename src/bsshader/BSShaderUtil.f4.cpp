@@ -46,8 +46,8 @@ public:
 class NiAVObject {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v03();
     virtual NiNode* IsNode();
     uint8_t pad08[0xa8];
@@ -70,7 +70,7 @@ public:
 class NiAccumulator {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI() const;
     uint32_t m_uiRefCount;
 };
@@ -85,12 +85,12 @@ public:
 class NiCullingProcess {
 public:
     virtual const NiRTTI* GetRTTI() const;
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
-    virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12();
-    virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();
-    virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20();
-    virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v01(); virtual void v02(); virtual void IsSwitchNode(); virtual void IsFadeNode();
+    virtual void IsMultiBoundNode(); virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape();
+    virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem();
+    virtual void IsLinesGeom(); virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void v24();
     virtual void v25();
     virtual void Process(NiCamera* apCamera, NiAVObject* apScene, void* apVisibleSet);
     void SetCustomCullPlanes(const NiFrustumPlanes& akPlanes);
@@ -578,13 +578,13 @@ struct BSTHashMap {
 
 class BSShaderProperty {
 public:
-    virtual void f00(); virtual void f01(); virtual void f02(); virtual void f03(); virtual void f04(); virtual void f05(); virtual void f06(); virtual void f07();
-    virtual void f08(); virtual void f09(); virtual void f0a(); virtual void f0b(); virtual void f0c(); virtual void f0d(); virtual void f0e(); virtual void f0f();
-    virtual void f10(); virtual void f11(); virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15(); virtual void f16(); virtual void f17();
-    virtual void f18(); virtual void f19(); virtual void f1a(); virtual void f1b(); virtual void f1c(); virtual void f1d(); virtual void f1e(); virtual void f1f();
-    virtual void f20(); virtual void f21(); virtual void f22(); virtual void f23(); virtual void f24(); virtual void f25(); virtual void f26(); virtual void f27();
-    virtual void f28(); virtual void f29(); virtual void f2a(); virtual void f2b(); virtual void f2c(); virtual void f2d(); virtual void f2e(); virtual void f2f();
-    virtual void f30(); virtual void f31(); virtual void f32(); virtual void f33(); virtual void f34(); virtual void f35();
+    virtual void f00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void f03(); virtual void f04(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
+    virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
+    virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
+    virtual void Type(); virtual void Update(); virtual void SetupGeometry(); virtual void GetRenderPasses(); virtual void GetRenderPasses_ShadowMapOrMask(); virtual void GetRenderPasses_LocalMap(); virtual void CreateVatsMaskRenderPass(); virtual void GetNumberofPasses();
+    virtual void GetRenderDepthPass(); virtual void CanMerge(); virtual void SetMaterialAlpha(); virtual void QMaterialAlpha(); virtual void GetRootName(); virtual void ForEachTexture();
     virtual int GetType();
 };
 
@@ -863,13 +863,13 @@ class NiAVObject
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v3();
     virtual NiNode* IsNode();               // 0x20
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual BSGeometry* IsGeometry();       // 0x40
 };
 

@@ -340,11 +340,11 @@ public:
 
     NiPoint3 location;
     uint32_t pad0C;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint16_t unk28;
-    uint8_t unk2A;
+    uint64_t pNavMesh;
+    uint64_t pNavMeshes;
+    uint64_t spCell_pPtr;
+    uint16_t usTriangle;
+    uint8_t uiFlags;
     uint8_t flags; // +0x2b
     uint32_t pad2C;
 };
@@ -357,10 +357,10 @@ public:
 class CombatArea {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Slot5();
     virtual void Slot6();
     virtual void Slot7();
@@ -635,14 +635,14 @@ class CombatArea {
 public:
   virtual ~CombatArea();
   virtual void DeleteThis() throw();
-  virtual void slot02();
-  virtual void slot03();
-  virtual void slot04();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
   virtual bool Contains(const BSPathingLocation &, float) throw();
   virtual void slot06();
   virtual void slot07();
-  virtual void slot08();
-  virtual void slot09();
+  virtual void CheckStraightLine();
+  virtual void GetWorldLocation();
   virtual void SetupPathingRequest(CombatPathingRequest *) throw();
 };
 class CombatPathingRequest {

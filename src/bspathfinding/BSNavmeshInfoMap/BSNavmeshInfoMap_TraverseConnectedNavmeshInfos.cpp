@@ -114,7 +114,7 @@ extern const BSNavmeshInfo* BSPathingLocation_GetBestNavMeshInfo(const BSPathing
 class BSPathingDoor {
 public:
     virtual ~BSPathingDoor();
-    virtual void Unk01();
+    virtual void GetType();
     virtual void GetNumericID();
     virtual void Write();
     virtual void Read();
@@ -192,7 +192,7 @@ public:
     };
 
     virtual ~BSNavmeshInfoMap();
-    virtual void Unk01();
+    virtual void GetNavMeshInfoFixID();
     virtual const BSNavmeshInfo* GetNavmeshInfo(unsigned int auiID);
 
     void TraverseConnectedNavmeshInfos(const BSNavmeshInfo& arStartInfo, IRecursiveVisitor& arVisitor);

@@ -11074,7 +11074,7 @@ class hknpAnyHitCollector
 public:
     virtual ~hknpAnyHitCollector();
     virtual void Slot1();
-    virtual void Slot2();
+    virtual void reset();
     virtual void addHit(const hknpCollisionResult& arHit);
     void hknpAnyHitCollector_addHit(const hknpCollisionResult& arHit);
 

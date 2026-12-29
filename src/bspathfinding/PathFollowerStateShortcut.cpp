@@ -13,23 +13,23 @@ extern "C" void* PathFollowerStateShortcut_vftable;
 
 struct PathFollowerStateShortcut {
     void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t hCastResult_ullData;
+    uint64_t spCastShape_m_pntr;
     uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
+    uint32_t uiCurrentTraceNodeIndex;
+    uint8_t bCanShortcut;
 };
 
 extern "C" PathFollowerStateShortcut* PathFollowerStateShortcut_ctor(PathFollowerStateShortcut* self)
 {
     IPathFollowerState_ctor(self);
     self->vtable = &PathFollowerStateShortcut_vftable;
-    self->unk08 = 0xFFFFFFFFFFFFFFFFULL;
+    self->hCastResult_ullData = 0xFFFFFFFFFFFFFFFFULL;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->unk10 = 0;
+    self->spCastShape_m_pntr = 0;
     self->unk18 = 0xFFFFFFFFFF7FFFFFULL;
-    self->unk20 = 0xFFFFFFFFU;
-    self->unk24 = 0;
+    self->uiCurrentTraceNodeIndex = 0xFFFFFFFFU;
+    self->bCanShortcut = 0;
     return self;
 }
 }   // namespace ns_PathFollowerStateShortcut_ctor

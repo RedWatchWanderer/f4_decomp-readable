@@ -359,8 +359,8 @@ public:
     void* unk148;
     void* unk150;
     void* unk158;
-    void* unk160;
-    uint32_t unk168;
+    void* strAbbreviation_StringData_pData;
+    uint32_t iOldActorValue;
     uint32_t uiFlags;
     int32_t eType;
 };
@@ -375,22 +375,22 @@ public:
 
 class ActorValue {
 public:
-    ActorValueInfo* unk000;
-    ActorValueInfo* unk008;
+    ActorValueInfo* pABSORB_CHANCE;
+    ActorValueInfo* pACTION_POINTS;
     Unk40 unk010;
     Unk40 unk050;
     Unk40 unk090;
-    ActorValueInfo* unk0D0;
-    ActorValueInfo* unk0D8;
+    ActorValueInfo* pEXPERIENCE;
+    ActorValueInfo* pHEALTH;
     Unk40 unk0E0;
     Unk40 unk120;
     Unk40 unk160;
     Unk40 unk1A0;
     Unk40 unk1E0;
-    ActorValueInfo* unk220;
-    ActorValueInfo* unk228;
-    ActorValueInfo* unk230;
-    ActorValueInfo* unk238;
+    ActorValueInfo* pSHOUT_RECOVERY_MULT;
+    ActorValueInfo* pSNEAK;
+    ActorValueInfo* pSPEECHCRAFT;
+    ActorValueInfo* pSPEED_MULT;
 };
 
 
@@ -578,9 +578,9 @@ void TESNPC::InitializeData()
         if (pInfo && pInfo->eType == 1 && !pInfo->QFlag1())
             SetPropertyValue(*pInfo, 0.0f);
     }
-    SetPropertyValue(*BSTSingletonImplicit<ActorValue>::QInstance().unk0D8, 0.0f);
-    SetPropertyValue(*BSTSingletonImplicit<ActorValue>::QInstance().unk008, 0.0f);
-    SetPropertyValue(*BSTSingletonImplicit<ActorValue>::QInstance().unk238, real_42c80000);
+    SetPropertyValue(*BSTSingletonImplicit<ActorValue>::QInstance().pHEALTH, 0.0f);
+    SetPropertyValue(*BSTSingletonImplicit<ActorValue>::QInstance().pACTION_POINTS, 0.0f);
+    SetPropertyValue(*BSTSingletonImplicit<ActorValue>::QInstance().pSPEED_MULT, real_42c80000);
 }
 }   // namespace ns_TESNPC_InitializeData
 
@@ -1322,10 +1322,10 @@ namespace ns_TESNPC_GetRootBehaviorGraphName_TESRace {
 class TESModel {
 public:
   virtual ~TESModel();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
+  virtual void GetFormComponentType();
+  virtual void InitializeDataComponent();
+  virtual void ClearDataComponent();
+  virtual void InitComponent();
   virtual void v5();
   virtual void v6();
   virtual const char *GetModel() const;
@@ -3809,28 +3809,28 @@ struct __declspec(novtable) TESBoundAnimObject:BaseFormComponent {virtual ~TESBo
 unsigned __int64 field20;
 unsigned __int64 field28;
 unsigned __int64 field30;
-unsigned __int64 field38;
+unsigned __int64 ObjectTemplate_ItemA_pBuffer;
 unsigned __int64 field40;
 unsigned __int64 field48;
 unsigned __int64 field50;
-unsigned __int64 field58;
-unsigned __int64 field60;
+unsigned __int64 PreviewTransform_pTransform;
+unsigned __int64 SoundTagComponent;
 void TESBoundAnimObject_ctor();TESBoundAnimObject(){TESBoundAnimObject_ctor();}};
 struct __declspec(novtable) BGSModelMaterialSwap:BaseFormComponent {virtual ~BGSModelMaterialSwap();
-unsigned __int64 field8;
-unsigned __int64 field10;
-unsigned __int64 field18;
-unsigned __int64 field20;
+unsigned __int64 cModel_pData;
+unsigned __int64 pTexturesA;
+unsigned __int64 pMaterialsA;
+unsigned __int64 pAddonsA;
 unsigned __int64 field28;
-unsigned __int64 field30;
+unsigned __int64 pSwapForm;
 unsigned __int64 field38;
 void BGSModelMaterialSwap_ctor();BGSModelMaterialSwap(){BGSModelMaterialSwap_ctor();}};
 struct __declspec(novtable) TESIcon:BaseFormComponent {virtual ~TESIcon();
-unsigned __int64 field8;
+unsigned __int64 TextureName_pData;
 void TESIcon_ctor();TESIcon(){TESIcon_ctor();}};
 struct __declspec(novtable) BGSMessageIcon:BaseFormComponent {virtual ~BGSMessageIcon();
 unsigned __int64 field8;
-unsigned __int64 field10;
+unsigned __int64 Icon_TextureName_pData;
 void BGSMessageIcon_ctor();BGSMessageIcon(){BGSMessageIcon_ctor();}};
 struct __declspec(novtable) TESWeightForm:BaseFormComponent {virtual ~TESWeightForm();
 unsigned __int64 field8;
@@ -3839,10 +3839,10 @@ struct __declspec(novtable) TESValueForm:BaseFormComponent {virtual ~TESValueFor
 unsigned __int64 field8;
 void TESValueForm_ctor();TESValueForm(){TESValueForm_ctor();}};
 struct __declspec(novtable) BGSDestructibleObjectForm:BaseFormComponent {virtual ~BGSDestructibleObjectForm();
-unsigned __int64 field8;
+unsigned __int64 pData;
 void BGSDestructibleObjectForm_ctor();BGSDestructibleObjectForm(){BGSDestructibleObjectForm_ctor();}};
 struct __declspec(novtable) BGSEquipType:BaseFormComponent {virtual ~BGSEquipType();
-unsigned __int64 field8;
+unsigned __int64 pEquipSlot;
 void BGSEquipType_ctor();BGSEquipType(){BGSEquipType_ctor();}};
 struct BGSPropertySheet:BaseFormComponent {virtual ~BGSPropertySheet();void* field8;BGSPropertySheet():field8(0){}};
 struct __declspec(novtable) IKeywordFormBase {virtual ~IKeywordFormBase();virtual bool HasKeyword(const BGSKeyword*,const TBO_InstanceData*)const;virtual void CollectAllKeywords(BSScrapArray<const BGSKeyword*>&,const TBO_InstanceData*)const;};
@@ -3856,37 +3856,37 @@ struct __declspec(novtable) TESActorBaseData:BaseFormComponent {virtual ~TESActo
 unsigned __int64 field8;
 unsigned __int64 field10;
 unsigned __int64 field18;
-unsigned __int64 field20;
-unsigned __int64 field28;
-unsigned __int64 field30;
-unsigned __int64 field38;
-unsigned __int64 field40;
-unsigned __int64 field48;
-unsigned __int64 field50;
+unsigned __int64 pDeathItem;
+unsigned __int64 pVoiceType;
+unsigned __int64 pBaseTemplateForm;
+unsigned __int64 ppTemplateFormA;
+unsigned __int64 pLegendChance;
+unsigned __int64 pLegendTemplate;
+unsigned __int64 FactionsA_pBuffer;
 unsigned __int64 field58;
 unsigned __int64 field60;
 void TESActorBaseData_ctor();TESActorBaseData(){TESActorBaseData_ctor();}};
 struct __declspec(novtable) TESContainer:BaseFormComponent {virtual ~TESContainer();
-unsigned __int64 field8;
+unsigned __int64 pContainerObjectsA;
 unsigned __int64 field10;
 void TESContainer_ctor();TESContainer(){TESContainer_ctor();}};
 struct __declspec(novtable) TESSpellList:BaseFormComponent {virtual ~TESSpellList();
-unsigned __int64 field8;
+unsigned __int64 pSpellData;
 void TESSpellList_ctor();TESSpellList(){TESSpellList_ctor();}};
 struct __declspec(novtable) TESAIForm:BaseFormComponent {virtual ~TESAIForm();
 unsigned __int64 field8;
 unsigned __int64 field10;
-unsigned __int64 field18;
-unsigned __int64 field20;
+unsigned __int64 AIPackList_listPackages_m_item;
+unsigned __int64 AIPackList_listPackages_m_pkNext;
 void TESAIForm_ctor();TESAIForm(){TESAIForm_ctor();}};
 struct __declspec(novtable) BGSSkinForm:BaseFormComponent {virtual ~BGSSkinForm();
-unsigned __int64 field8;
+unsigned __int64 pFormSkin;
 void BGSSkinForm_ctor();BGSSkinForm(){BGSSkinForm_ctor();}};
 struct __declspec(novtable) BGSAttackDataForm:BaseFormComponent {virtual ~BGSAttackDataForm();
-unsigned __int64 field8;
+unsigned __int64 spAttackDataMap_m_pObject;
 void BGSAttackDataForm_ctor();BGSAttackDataForm(){BGSAttackDataForm_ctor();}};
 struct __declspec(novtable) BGSPerkRankArray:BaseFormComponent {virtual ~BGSPerkRankArray();
-unsigned __int64 field8;
+unsigned __int64 pPerksA;
 unsigned __int64 field10;
 void BGSPerkRankArray_ctor();BGSPerkRankArray(){BGSPerkRankArray_ctor();}};
 struct TESActorBase:TESBoundAnimObject,TESActorBaseData,TESContainer,TESSpellList,TESAIForm,TESFullName,ActorValueOwner,BGSDestructibleObjectForm,BGSSkinForm,KeywordComponent,BGSAttackDataForm,BGSPerkRankArray,BGSPropertySheet {TESActorBase();virtual ~TESActorBase();};

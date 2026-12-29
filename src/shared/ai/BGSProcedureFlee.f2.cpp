@@ -643,18 +643,18 @@ public:
 class IAIWorldLocation {
 public:
     virtual ~IAIWorldLocation() throw();
-    virtual void Slot1() throw();
-    virtual void Slot2() throw();
-    virtual void Slot3() throw();
-    virtual void Slot4() throw();
-    virtual void Slot5() throw();
+    virtual void Clone() throw();
+    virtual void RecycleChildren() throw();
+    virtual void IsInSameSpaceAs() throw();
+    virtual void GetRefDistanceSqFrom() throw();
+    virtual void IsRefAt() throw();
     virtual float GetHeading() const throw();                  // slot 6
     virtual const NiPoint3& GetLocation() const throw();       // slot 7
     virtual TESObjectCELL* GetCell() const throw();            // slot 8
     virtual TESWorldSpace* GetWorldSpace() const throw();      // slot 9
-    virtual void Slot10() throw();
-    virtual void Slot11() throw();
-    virtual void Slot12() throw();
+    virtual void GetOuterBoundRadius() throw();
+    virtual void GetRadius() throw();
+    virtual void IsMobile() throw();
     virtual bool HasHeading() const throw();                   // slot 13
     virtual bool IsPathThrough() const throw();                // slot 14
     virtual float GetHeadingTolerance() const throw();         // slot 15

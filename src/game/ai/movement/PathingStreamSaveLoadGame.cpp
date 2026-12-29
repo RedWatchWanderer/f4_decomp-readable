@@ -938,7 +938,7 @@ class IMovementPlayIdleResult
 {
 public:
     virtual void Destroy(uint32_t flags);
-    virtual void slot1();
+    virtual void OnPlayIdleResult();
     virtual void IncRef();
     virtual int DecRef();
 };

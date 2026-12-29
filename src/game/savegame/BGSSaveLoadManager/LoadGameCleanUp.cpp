@@ -51,9 +51,9 @@ public:
 class BaseExtraList {
 public:
     BSExtraData* GetExtraData(uint8_t aeType) const; // 0x140080680
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pHead;
+    uint64_t ppTail;
+    uint64_t pFlags;
 };
 
 class ExtraDataList {
@@ -72,13 +72,13 @@ struct InventoryEntry {
 class BGSInventoryList {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
@@ -217,7 +217,7 @@ struct GameVM {
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk68;
     uint64_t unk70;
     uint64_t pPendingRegistersA_pBuffer;

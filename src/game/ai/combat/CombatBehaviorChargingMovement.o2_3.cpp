@@ -583,8 +583,8 @@ class CombatObject
 {
 public:
     virtual ~CombatObject();
-    virtual void vf01();
-    virtual void vf02();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
 
     uint32_t uiRefCount;        // 08
@@ -652,8 +652,8 @@ public:
     virtual void vf08();
     virtual void vf09();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
+    virtual void DoWriteNumericID();
+    virtual void DoWritePathingRequest();
     // src: reasoned name (slot 13, writes a pathing solution)
     virtual void WritePathingSolution(const BSTSmartPointer<BSPathingSolution>& arPath);
 };
@@ -890,8 +890,8 @@ class CombatObject
 {
 public:
     virtual ~CombatObject();
-    virtual void vf01();
-    virtual void vf02();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
 
     uint32_t uiRefCount;        // 08
@@ -959,8 +959,8 @@ public:
     virtual void vf08();
     virtual void vf09();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
+    virtual void DoWriteNumericID();
+    virtual void DoWritePathingRequest();
     // src: reasoned name (slot 13, writes a pathing solution)
     virtual void WritePathingSolution(const BSTSmartPointer<BSPathingSolution>& arPath);
 };
@@ -1089,7 +1089,7 @@ struct BSFastNavmeshTriLocation {
 };
 
 struct BSFastNavmeshEdgeHandle {
-    uint64_t unk00;
+    uint64_t pNavMesh;
 };
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
@@ -1318,7 +1318,7 @@ struct BSFastNavmeshTriLocation {
 };
 
 struct BSFastNavmeshEdgeHandle {
-    uint64_t unk00;
+    uint64_t pNavMesh;
 };
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {

@@ -292,9 +292,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
+	virtual void blockAlloc();
 	virtual void blockFree(void* p, int numBytes);  // 10
-	virtual void Unk03();
+	virtual void bufAlloc();
 	virtual void bufFree(void* p, int numBytes);    // 20
 };
 
@@ -552,7 +552,7 @@ namespace ns_hkArrayBase_hkcdStaticTree_CodecRaw_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

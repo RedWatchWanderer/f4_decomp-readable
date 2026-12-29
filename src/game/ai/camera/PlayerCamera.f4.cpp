@@ -105,8 +105,8 @@ public:
     uint64_t unk8;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t spCameraRoot_m_pObject;
+    uint64_t spCurrentState_pPtr;
     uint64_t unk30;
 };
 
@@ -399,12 +399,12 @@ public:
   virtual ~PlayerCameraTransitionState();
   PlayerCameraTransitionState(TESCamera *owner, unsigned state)
       : TESCameraState(owner, state), fromState(0), time(0), toState(),
-        target(), field48(0), flagA(false), flagB(false) {}
+        target(), eInterpolation(0), flagA(false), flagB(false) {}
   void *fromState;
   unsigned time;
   StatePtr toState;
   StatePtr target;
-  unsigned field48;
+  unsigned eInterpolation;
   bool flagA, flagB;
 };
 
@@ -543,7 +543,7 @@ class NiAVObject : public NiRefObject
 public:
     const NiPoint3& GetWorldTranslate() const { return m_kWorld.m_Translate; }
 
-    uint8_t unknown010[0x60];
+    uint8_t DoGetPathingLocation[0x60];
     NiTransform m_kWorld;  // 70
 };
 
@@ -700,7 +700,7 @@ public:
     virtual ~TESForm();
 
 private:
-    uint8_t unknown008[0x18];
+    uint8_t DoGetNumericID[0x18];
 };
 
 // src: PDB 1.10.155 (members)
@@ -708,16 +708,16 @@ struct OBJ_REFR
 {
     NiPoint3A Angle;     // 00
     NiPoint3A Location;  // 10
-    uint8_t unknown020[0x10];
+    uint8_t DoGetEulerAngles[0x10];
 };
 
 // src: PDB 1.10.155 (bases, member; the size, 0x110)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
-    uint8_t unknown030[0x90];
+    uint8_t DoGetAnimationSpeed[0x90];
     OBJ_REFR data;  // C0
-    uint8_t unknown0F0[0x20];
+    uint8_t DoGetLookingLocation[0x20];
 };
 
 // TESObjectREFR::pPlayerRefr (src: PDB 1.10.155), a static member the shared map does not name
@@ -736,41 +736,41 @@ class ActorState
 {
 public:
     virtual ~ActorState();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0A0();
-    virtual void unknown0A8();
-    virtual void unknown0B0();
-    virtual void unknown0B8();
-    virtual void unknown0C0();
-    virtual void unknown0C8();
-    virtual void unknown0D0();
-    virtual void unknown0D8();
-    virtual void unknown0E0();
-    virtual void unknown0E8();
-    virtual void unknown0F0();
-    virtual void unknown0F8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
+    virtual void DoGetCurrentMaxSpeeds();
+    virtual void DoGetMovementRadius();
+    virtual void DoGetMovementWidth();
+    virtual void DoGetMovementLength();
+    virtual void DoGetMovementHeight();
+    virtual void DoGetMovementPitch();
+    virtual void DoGetLookingHeight();
+    virtual void DoGetPathingRadius();
+    virtual void DoMakeDefaultMovementParameters();
+    virtual void DoGetDefaultMovementParameters();
+    virtual void DoGetFlightAngleGain();
+    virtual void DoGetCharacterState();
+    virtual void DoGetUseVelocityObstacles();
+    virtual void DoGetCollisionFilter();
+    virtual void DoCanRotate();
+    virtual void DoUpdatePathingRequest();
+    virtual void DoGetFaceTargetSource();
+    virtual void DoGetFaceTargetAllowRoll();
+    virtual void DoShouldDecelerateToStop();
+    virtual void DoGetMaxAngles();
+    virtual void DoGetLookingLocation();
+    virtual void DoGetSprinting();
+    virtual void DoIsHovering();
+    virtual void SetWeaponMagicDrawn();
+    virtual void SetWeaponState();
+    virtual void DoSetSitSleepState();
     virtual SIT_SLEEP_STATE DoGetSitSleepState() const = 0;
 
     SIT_SLEEP_STATE GetSitSleepState() const { return DoGetSitSleepState(); }
@@ -799,10 +799,10 @@ class TESCamera
 public:
     virtual ~TESCamera();
 
-    uint8_t unknown008[0x18];
+    uint8_t DoGetNumericID[0x18];
     NiPointer<NiNode> spCameraRoot;                                                  // 20
     BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> spCurrentState;  // 28
-    uint8_t unknown030[0x8];
+    uint8_t DoGetAnimationSpeed[0x8];
 };
 
 // src: PDB 1.10.155 (base, members, GetCameraPosition, Get1stPersonCameraPosition, QIsIn1stPerson, QCameraEquals)
@@ -814,9 +814,9 @@ public:
 
     bool QIsIn1stPerson() const { return QCameraEquals(0); }
 
-    uint8_t unknown038[0x2C];
+    uint8_t DoGetCurrentSpeed[0x2C];
     BSPointerHandle<Actor> hCameraTarget;  // 64
-    uint8_t unknown068[0x78];
+    uint8_t DoGetMovementLength[0x78];
     BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> CameraStatesA[13];  // E0
     uint8_t unknown148[0x40];
     NiPoint3 bufferedCameraPos;  // 188
@@ -886,7 +886,7 @@ namespace ns_PlayerCamera_UpdateCameraHeading {
 class TESForm {
 public:
     virtual ~TESForm();
-    virtual void Unk001();
+    virtual void GetFormComponentType();
 
     uint64_t uiUnk08;   // 0x8
     uint64_t uiUnk10;   // 0x10
@@ -1807,79 +1807,79 @@ class TESForm
 {
 public:
     virtual ~TESForm();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk028();
     virtual void Unk030();
-    virtual void Unk038();
-    virtual void Unk040();
-    virtual void Unk048();
-    virtual void Unk050();
-    virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068();
-    virtual void Unk070();
-    virtual void Unk078();
-    virtual void Unk080();
-    virtual void Unk088();
-    virtual void Unk090();
-    virtual void Unk098();
-    virtual void Unk0A0();
-    virtual void Unk0A8();
-    virtual void Unk0B0();
-    virtual void Unk0B8();
-    virtual void Unk0C0();
-    virtual void Unk0C8();
-    virtual void Unk0D0();
-    virtual void Unk0D8();
-    virtual void Unk0E0();
-    virtual void Unk0E8();
-    virtual void Unk0F0();
-    virtual void Unk0F8();
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
-    virtual void Unk128();
-    virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
-    virtual void Unk168();
-    virtual void Unk170();
-    virtual void Unk178();
-    virtual void Unk180();
-    virtual void Unk188();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Unk190();
     virtual void Unk198();
-    virtual void Unk1A0();
-    virtual void Unk1A8();
-    virtual void Unk1B0();
-    virtual void Unk1B8();
-    virtual void Unk1C0();
-    virtual void Unk1C8();
-    virtual void Unk1D0();
-    virtual void Unk1D8();
-    virtual void Unk1E0();
-    virtual void Unk1E8();
-    virtual void Unk1F0();
-    virtual void Unk1F8();
-    virtual void Unk200();
-    virtual void Unk208();
-    virtual void Unk210();
-    virtual void Unk218();
-    virtual void Unk220();
-    virtual void Unk228();
-    virtual void Unk230();
-    virtual void Unk238();
-    virtual void Unk240();
-    virtual void Unk248();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
     virtual void Unk250();
     virtual void Unk258();
     virtual void Unk260();
@@ -2060,7 +2060,7 @@ class TESCameraState
 {
 public:
     virtual ~TESCameraState();
-    virtual void Unk08();
+    virtual void ShouldHandleEvent();
     virtual void Unk10();
     virtual void Unk18();
     virtual void Unk20();
@@ -2294,13 +2294,13 @@ public:
 
     void SetCameraState(TESCameraState* apState);                   // 0x14082e930
 
-    float unk08;                // 0x08
-    float unk0C;                // 0x0C
-    float unk10;                // 0x10
-    float unk14;                // 0x14
-    float unk18;                // 0x18
-    unsigned int unk1C;         // 0x1C
-    void* unk20;                // 0x20
+    float RotationInput_x;                // 0x08
+    float RotationInput_y;                // 0x0C
+    float TranslationInput_x;                // 0x10
+    float TranslationInput_y;                // 0x14
+    float TranslationInput_z;                // 0x18
+    unsigned int fZoomInput;         // 0x1C
+    void* spCameraRoot_m_pObject;                // 0x20
     TESCameraState* currentState;   // 0x28
     bool bEnabled;              // 0x30
 };
@@ -2341,7 +2341,7 @@ public:
     void* unkC0;                // 0xC0
     void* unkC8;                // 0xC8
     void* unkD0;                // 0xD0
-    unsigned int unkD8;         // 0xD8
+    unsigned int TempReturnStatesA_iSize;         // 0xD8
     unsigned int unkDC;         // 0xDC
     TESCameraState* CameraStatesA[13];                                               // 0xE0  BSTSmartPointer<TESCameraState, ...>[13]
     NiPoint3 unk148;            // 0x148
@@ -3090,7 +3090,7 @@ class TESCameraState
 {
 public:
     virtual ~TESCameraState();
-    virtual void v08();
+    virtual void ShouldHandleEvent();
     virtual void v10();
     virtual void v18();
     virtual void v20();
@@ -3098,13 +3098,13 @@ public:
     virtual void v30();
     virtual void v38();
     virtual void v40();
-    virtual void v48();
-    virtual void v50();
-    virtual void v58();
-    virtual void v60();
-    virtual void v68();
-    virtual void v70();
-    virtual void v78();
+    virtual void Begin();
+    virtual void End();
+    virtual void Update();
+    virtual void GetRotation();
+    virtual void GetTranslation();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Revert(BGSLoadFormBuffer* apBuffer);
     unsigned char pad_0008[0x8];
     unsigned int uiRefCount;   // 0x10

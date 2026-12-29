@@ -16,7 +16,7 @@ void NiExtraData_ctor(NiStringsExtraData* data);
 struct NiStringsExtraData {
     void** vtable;
     void* unk08;
-    void* unk10;
+    void* m_kName_pData;
     unsigned int stringCount;
     char** strings;
 

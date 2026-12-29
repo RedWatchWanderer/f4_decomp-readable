@@ -2769,9 +2769,9 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual void V00();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
     virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager*& aspOut);
 };
 
@@ -2838,9 +2838,9 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual void V00();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
     virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager*& aspOut);
 };
 

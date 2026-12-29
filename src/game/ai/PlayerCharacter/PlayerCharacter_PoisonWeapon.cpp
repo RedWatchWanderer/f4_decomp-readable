@@ -73,7 +73,7 @@ public:
     virtual void unknownVirtual008();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void unknown020();
+    virtual void InitComponent();
     virtual void unknown028();
     virtual void unknown030();
     virtual void InitializeData();
@@ -82,7 +82,7 @@ public:
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void unknown068();
+    virtual void AddChange();
     virtual void RemoveChange();
     virtual void FindInFileFast();
     virtual void CheckSaveGame();
@@ -101,9 +101,9 @@ public:
     virtual void GetPlayable();
     virtual void IsHeadingMarker();
     virtual void IsHeadtrackMarker();
-    virtual void unknown100();
+    virtual void GetDangerous();
     virtual void QHasCurrents();
-    virtual void unknown110();
+    virtual void GetObstacle();
     virtual void QIsLODLandObject();
     virtual void GetOnLocalMap();
     virtual void GetMustUpdate();
@@ -382,14 +382,14 @@ public:
 class TESBoundObject : public TESForm
 {
 public:
-    uint8_t unknown020[0x48];
+    uint8_t InitComponent[0x48];
 };
 
 // src: PDB 1.10.155 (base, the size, 0x128)
 class TESObjectWEAP : public TESBoundObject
 {
 public:
-    uint8_t unknown068[0xc0];
+    uint8_t AddChange[0xc0];
 };
 
 // src: PDB 1.10.155 (class template BSTEventSource: the size, 0x58, Notify with its parameter)
@@ -483,14 +483,14 @@ public:
 
     uint8_t unknown0b8[0x40];
     BGSInventoryList* pInventoryList;  // f8
-    uint8_t unknown100[0x10];
+    uint8_t GetDangerous[0x10];
 };
 
 // src: PDB 1.10.155 (base; the size, 0x1e0)
 class AlchemyItem : public TESBoundObject
 {
 public:
-    uint8_t unknown068[0x178];
+    uint8_t AddChange[0x178];
 };
 
 // src: PDB 1.10.155 (class, base; the size, 0x490)
@@ -499,7 +499,7 @@ class Actor : public TESObjectREFR
 public:
     BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex aeEquipIndex) const;
 
-    uint8_t unknown110[0x490 - 0x110];
+    uint8_t GetObstacle[0x490 - 0x110];
 };
 
 // src: PDB 1.10.155 (class, base; the size, 0xe10)

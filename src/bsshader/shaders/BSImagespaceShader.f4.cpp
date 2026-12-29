@@ -60,8 +60,8 @@ class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
     const char* name1;
     const char* name2;
-    uint32_t field1d8;
-    uint8_t field1dc;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t unk1dd[3];
     ShaderList<const char*> arr1e0;
     ShaderList<const char*> arr1f8;
@@ -79,8 +79,8 @@ BSImagespaceShader::BSImagespaceShader(const char* name)
     name2 = 0;
     arr1e0.Push(str_GeometryOffset);
     name1 = str_ImagespaceShader;
-    field1d8 = 0;
-    field1dc = 0;
+    uiVersion = 0;
+    ucMinTempRegisters = 0;
 }
 }   // namespace ns_BSImagespaceShader_ctor
 

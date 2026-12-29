@@ -96,23 +96,23 @@ struct BGShkPhonemeControllerVTable {
 
 struct BGShkPhonemeController {
     BGShkPhonemeControllerVTable* vtable;  // 0x00
-    uint32_t field_8;                      // 0x08
+    uint32_t uiSource;                      // 0x08
     uint32_t field_C;                      // 0x0C
     uint32_t field_10;                     // 0x10
     uint32_t field_14;                     // 0x14
     uint32_t field_18;                     // 0x18
     uint32_t field_1C;                     // 0x1C
-    uint16_t field_20;                     // 0x20
+    uint16_t nTarget;                     // 0x20
 };
 
 extern "C" uint16_t BSFaceGenUtils_GetFaceGenMorphFromText(void* arg);
 
 bool BGShkPhonemeController_Init(BGShkPhonemeController* pThis, PhonemeSetupData* pData)
 {
-    pThis->field_8 = pData->field_10;
+    pThis->uiSource = pData->field_10;
     pThis->vtable->slot3(pThis, (char*)pData + 0x54, pData->field_8);
     if (pData->field_34) {
-        pThis->field_20 = BSFaceGenUtils_GetFaceGenMorphFromText(&pData->field_34);
+        pThis->nTarget = BSFaceGenUtils_GetFaceGenMorphFromText(&pData->field_34);
         return true;
     }
     return false;
@@ -199,8 +199,8 @@ class BShkNonTransformController  // src: PDB 1.10.155
 {
 public:
     virtual ~BShkNonTransformController();
-    virtual void VFunc1();
-    virtual void VFunc2();
+    virtual void Init();
+    virtual void Sync();
     virtual bool FindTarget(const char* apName, NiAVObject* apRoot);
 
     unsigned int uiSource;              // 0x8
@@ -986,10 +986,10 @@ void BSFixedString_ctor(void* self) throw();
 class BShkNonTransformController
 {
 public:
-    BShkNonTransformController() throw() : field08(0), field10(0) {}
+    BShkNonTransformController() throw() : uiSource(0), spTarget_m_pObject(0) {}
     virtual ~BShkNonTransformController();
-    uint32_t field08;
-    uint64_t field10;
+    uint32_t uiSource;
+    uint64_t spTarget_m_pObject;
 };
 
 // src: RTTI

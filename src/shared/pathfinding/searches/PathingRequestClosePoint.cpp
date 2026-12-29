@@ -32,14 +32,14 @@ public:
 
     uint64_t unk00;             // 00
     uint64_t unk08;             // 08
-    uint64_t unk10;             // 10
-    uint64_t unk18;             // 18
-    uint64_t unk20;             // 20
-    uint16_t unk28;             // 28
+    uint64_t pNavMesh;             // 10
+    uint64_t pNavMeshes;             // 18
+    uint64_t spCell_pPtr;             // 20
+    uint16_t usTriangle;             // 28
     uint8_t unk2A_0 : 1;        // 2A
     uint8_t bPreferred : 1;
     uint8_t unk2A_2 : 6;
-    uint8_t unk2B;              // 2B
+    uint8_t uiClientData;              // 2B
     uint32_t unk2C;             // 2C
 };
 

@@ -213,11 +213,11 @@ public:
     void RemoveArrayIndices(const BSScrapArray<uint8_t>& indices);
 
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pChanceGlobal;
+    uint64_t pKeywordChanceA;
     LEVELED_OBJECT* leveledLists;
-    uint64_t unk20;
-    uint8_t unk28;
+    uint64_t pScriptAddedListA;
+    uint8_t ucScriptListCount;
     uint8_t baseListCount;
 };
 

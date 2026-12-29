@@ -533,7 +533,7 @@ extern "C" {
 class hkMemoryAllocator {
 public:
     virtual void f00();
-    virtual void f08();
+    virtual void blockAlloc();
     virtual void blockFree(void* p, int numBytes);
     virtual void* bufAlloc(int& reqNumBytesInOut);
     virtual void bufFree(void* p, int numBytes);

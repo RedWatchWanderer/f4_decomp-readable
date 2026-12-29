@@ -255,9 +255,9 @@ struct CheckNavmeshPathFilter : CheckNavmeshPathFilterBase {
 
 class BSPathingCellManager {
 public:
-  virtual void Unk00();
-  virtual void Unk01();
-  virtual void Unk02();
+  virtual void GetExteriorCellWidth();
+  virtual void GetPathingCell();
+  virtual void IsCloseTo();
   virtual void Unk03();
   virtual void Unk04();
   virtual void Unk05();
@@ -385,7 +385,7 @@ public:
     BSPathingNode(const BSPathingNode& source);
     bool IsTeleportDoorNode() const;
 
-    uint64_t unk30;   // 0x30
+    uint64_t spActionAtNode_pPtr;   // 0x30
     uint64_t unk38;   // 0x38
     uint64_t unk40;   // 0x40
 };
@@ -490,21 +490,21 @@ public:
     uint64_t unk50;   // 0x50
     uint64_t unk58;   // 0x58
     uint64_t unk60;   // 0x60
-    uint64_t unk68;   // 0x68
-    uint64_t unk70;   // 0x70
-    uint64_t unk78;   // 0x78
+    uint64_t Goal_Location_pNavMesh;   // 0x68
+    uint64_t Goal_Location_pNavMeshes;   // 0x70
+    uint64_t Goal_Location_spCell_pPtr;   // 0x78
     uint64_t unk80;   // 0x80
     uint64_t unk88;   // 0x88
     uint64_t unk90;   // 0x90
-    uint64_t unk98;   // 0x98
+    uint64_t Restrictions_spAvoidNodeArray_m_pObject;   // 0x98
     uint64_t unkA0;   // 0xa0
     uint64_t unkA8;   // 0xa8
     uint64_t unkB0;   // 0xb0
     uint64_t unkB8;   // 0xb8
     uint64_t unkC0;   // 0xc0
     uint64_t unkC8;   // 0xc8
-    uint64_t unkD0;   // 0xd0
-    uint32_t unkD8;   // 0xd8
+    uint64_t ActorAttributes_spLockData_pPtr;   // 0xd0
+    uint32_t ActorAttributes_uiData;   // 0xd8
     unsigned char ucNavmeshFlags;   // 0xdc
     uint8_t unkDD;   // 0xdd
     uint16_t unkDE;   // 0xde
@@ -512,19 +512,19 @@ public:
     uint64_t unkE8;   // 0xe8
     uint64_t unkF0;   // 0xf0
     uint64_t unkF8;   // 0xf8
-    uint64_t unk100;   // 0x100
+    uint64_t spDefaultParameters_pPtr;   // 0x100
     uint64_t unk108;   // 0x108
     uint64_t unk110;   // 0x110
     uint64_t unk118;   // 0x118
-    uint64_t unk120;   // 0x120
+    uint64_t OptionalStartArray_pBuffer;   // 0x120
     uint64_t unk128;   // 0x128
     uint64_t unk130;   // 0x130
     uint64_t unk138;   // 0x138
-    uint32_t unk140;   // 0x140
+    uint32_t hActor_iBits;   // 0x140
     uint32_t uiFlags;   // 0x144
     uint64_t unk148;   // 0x148
     uint64_t unk150;   // 0x150
-    uint64_t unk158;   // 0x158
+    uint64_t spSearchArea_m_pObject;   // 0x158
     BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> spPath;   // 0x160
 
     // Q14: tests one bit of the request flags
@@ -543,7 +543,7 @@ class CombatPathBuilder
 {
 public:
     uint64_t unk00;   // 0x00
-    uint64_t unk08;   // 0x08
+    uint64_t spRequest_pPtr;   // 0x08
     BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> spPath;   // 0x10
 };
 
@@ -577,7 +577,7 @@ public:
         return (float)(iStartTime + iTimeBudget - BSPrecisionTimer::GetTimer()) * BSPrecisionTimer_fFrequencyMSRecip;
     }
 
-    uint64_t unk00;   // 0x00
+    uint64_t pImpl;   // 0x00
     int64_t iStartTime;   // 0x08
     int64_t iTimeBudget;   // 0x10
 };
@@ -648,31 +648,31 @@ public:
     uint64_t unk80;   // 0x80
     uint64_t unk88;   // 0x88
     uint64_t unk90;   // 0x90
-    uint64_t unk98;   // 0x98
+    uint64_t Restrictions_spAvoidNodeArray_m_pObject;   // 0x98
     uint64_t unkA0;   // 0xa0
     uint64_t unkA8;   // 0xa8
     uint64_t unkB0;   // 0xb0
     uint64_t unkB8;   // 0xb8
     uint64_t unkC0;   // 0xc0
     uint64_t unkC8;   // 0xc8
-    uint64_t unkD0;   // 0xd0
-    uint64_t unkD8;   // 0xd8
+    uint64_t ActorAttributes_spLockData_pPtr;   // 0xd0
+    uint64_t ActorAttributes_uiData;   // 0xd8
     uint64_t unkE0;   // 0xe0
     uint64_t unkE8;   // 0xe8
     uint64_t unkF0;   // 0xf0
     uint64_t unkF8;   // 0xf8
-    uint64_t unk100;   // 0x100
+    uint64_t spDefaultParameters_pPtr;   // 0x100
     uint64_t unk108;   // 0x108
     uint64_t unk110;   // 0x110
     uint64_t pGoalNode;   // 0x118
-    uint64_t unk120;   // 0x120
+    uint64_t OptionalStartArray_pBuffer;   // 0x120
     int64_t iSearchStartTime;   // 0x128
     int64_t iSearchTimeLimit;   // 0x130
     uint64_t unk138;   // 0x138
-    uint64_t unk140;   // 0x140
+    uint64_t hActor_iBits;   // 0x140
     uint64_t unk148;   // 0x148
     uint64_t unk150;   // 0x150
-    uint64_t unk158;   // 0x158
+    uint64_t spSearchArea_m_pObject;   // 0x158
     uint64_t unk160;   // 0x160
 };
 

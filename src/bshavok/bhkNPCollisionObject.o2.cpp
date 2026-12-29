@@ -937,7 +937,7 @@ struct hknpThreadSafetyCheck
     void hknpThreadSafetyCheck_releaseReadAccess() const throw();
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_criticalSection_m_section_DebugInfo;
 };
 
 struct hknpReadLock
@@ -964,16 +964,16 @@ struct hknpBody
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_shape;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     hknpMotionId m_motionId;
-    uint32_t unk6c;
+    uint32_t m_broadPhaseId;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
+    uint64_t m_motionToBodyRotation_m_vec;
+    uint64_t m_userData;
 };
 
 struct hknpMotion
@@ -982,7 +982,7 @@ struct hknpMotion
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_inverseInertia;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
@@ -1012,8 +1012,8 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_bodyManager_m_world;
+    uint64_t m_bodyManager_m_motionManager;
     hknpBody* m_bodies;
     uint64_t unk28[23];
     hknpMotion* m_motions;
@@ -1035,7 +1035,7 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_pkSceneObject;
     uint64_t unk18;
     bhkPhysicsSystem* spSystem;
     unsigned int uiSystemBodyIdx;

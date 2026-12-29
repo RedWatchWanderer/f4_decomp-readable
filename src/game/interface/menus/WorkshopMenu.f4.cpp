@@ -1331,7 +1331,7 @@ class TESForm {
 public:
     // src: PC_PDB_2019 (bound name)
     virtual ~TESForm();
-    uint64_t unknown08;   // +08
+    uint64_t SourceFiles_pArray;   // +08
     uint64_t unknown10;   // +10
     uint64_t unknown18;   // +18
 };
@@ -1474,12 +1474,12 @@ class TESWorldSpace;
 class BGSConstructibleObject : public TESForm {
 public:
     uint64_t unknown20;        // +20
-    uint64_t unknown28;        // +28
-    uint64_t unknown30;        // +30
+    uint64_t pPickupSound;        // +28
+    uint64_t pPutdownSound;        // +30
     uint64_t unknown38;        // +38
     uint64_t unknown40;        // +40
     uint64_t unknown48;        // +48
-    uint64_t unknown50;        // +50
+    uint64_t pRequiredItemA;        // +50
     TESCondition conditions;   // +58
 };
 
@@ -1617,11 +1617,11 @@ struct __declspec(align(16)) BaseLoadedInventoryModel {
     NiAVObject* spModel;          // +10
     uint64_t unknown018;          // +18
     uint64_t unknown020;          // +20
-    float unknown028;             // +28
-    float unknown02c;             // +2C
-    float unknown030;             // +30
-    float unknown034;             // +34
-    float unknown038;             // +38
+    float fInitialDistance;             // +28
+    float fBoundRadius;             // +2C
+    float HorizontalBound;             // +30
+    float VerticalBound;             // +34
+    float VerticalBoundOffset;             // +38
 };
 
 // One item of the workshop menu.  src: PC_PDB_2019 (struct name and layout)
@@ -1715,24 +1715,24 @@ protected:
 
     // GameMenuBase's fields, the event sinks and Item3DPositions (src: PC_PDB_2019 layout; not used here)
     uint64_t unknown0x40;   // +0x40
-    uint64_t unknown048;   // +48
-    uint64_t unknown050;   // +50
+    uint64_t CustomRendererName_pData;   // +48
+    uint64_t MenuName_pData;   // +50
     uint64_t unknown058;   // +58
     uint64_t unknown060;   // +60
     uint64_t unknown068;   // +68
-    uint64_t unknown070;   // +70
+    uint64_t ShaderFXObjectsA_pBuffer;   // +70
     uint64_t unknown078;   // +78
     uint64_t unknown080;   // +80
-    uint64_t unknown088;   // +88
-    uint64_t unknown090;   // +90
-    uint64_t unknown098;   // +98
+    uint64_t pFilterHolder__Myptr;   // +88
+    uint64_t pButtonHintBar_mc__Myptr;   // +90
+    uint64_t CachedColorFXInfosA_pBuffer;   // +98
     uint64_t unknown0a0;   // +A0
     uint64_t unknown0a8;   // +A8
-    uint64_t unknown0b0;   // +B0
+    uint64_t CachedBackgroundFXInfosA_pBuffer;   // +B0
     uint64_t unknown0b8;   // +B8
     uint64_t unknown0c0;   // +C0
     uint64_t unknown0c8;   // +C8
-    uint64_t unknown0d0;   // +D0
+    uint64_t MenuHUDMode_AlignedBuffer;   // +D0
     uint64_t unknown0d8;   // +D8
     uint64_t unknown0e0;   // +E0
     uint64_t unknown0e8;   // +E8
@@ -1755,7 +1755,7 @@ protected:
     uint64_t unknown0x178;   // +0x178
     uint64_t unknown180;   // +180
     uint64_t unknown188;   // +188
-    uint64_t unknown190;   // +190
+    uint64_t IconBG_CachedBackgroundFXInfosA_pBuffer;   // +190
     uint64_t unknown198;   // +198
     uint64_t unknown1a0;   // +1A0
     uint64_t unknown1a8;   // +1A8
@@ -1765,7 +1765,7 @@ protected:
     uint64_t unknown1c8;   // +1C8
     uint64_t unknown1d0;   // +1D0
     uint64_t unknown1d8;   // +1D8
-    uint64_t unknown1e0;   // +1E0
+    uint64_t _3DModelManager_LoadedModelsA_pBuffer;   // +1E0
     uint64_t unknown1e8;   // +1E8
     uint64_t unknown1f0;   // +1F0
     uint64_t unknown1f8;   // +1F8
@@ -1780,21 +1780,21 @@ protected:
     uint64_t unknown240;   // +240
     uint64_t unknown248;   // +248
     uint64_t unknown250;   // +250
-    uint64_t unknown258;   // +258
-    uint64_t unknown260;   // +260
-    uint64_t unknown268;   // +268
-    uint64_t unknown270;   // +270
-    uint64_t unknown278;   // +278
-    uint64_t unknown280;   // +280
+    uint64_t _3DModelManager_spLoadTask_m_pObject;   // +258
+    uint64_t _3DModelManager_pTempRef;   // +260
+    uint64_t _3DModelManager_spOriginalExtra_pPtr;   // +268
+    uint64_t _3DModelManager_str3DRendererName_pData;   // +270
+    uint64_t _3DModelManager_QueuedDisplayItem_pObject;   // +278
+    uint64_t _3DModelManager_QueuedDisplayItem_spStackData_pPtr;   // +280
     uint64_t unknown288;   // +288
-    uint64_t unknown290;   // +290
+    uint64_t _3DModelManager_pItemBase;   // +290
     uint64_t unknown298;   // +298
     uint64_t unknown2a0;   // +2A0
     uint64_t unknown2a8;   // +2A8
     uint64_t unknown2b0;   // +2B0
-    uint64_t unknown2b8;   // +2B8
+    uint64_t _3DModelManager_DisableRendererUsers_pTerminator;   // +2B8
     uint64_t unknown2c0;   // +2C0
-    uint64_t unknown2c8;   // +2C8
+    uint64_t _3DModelManager_DisableRendererUsers_pTable;   // +2C8
     uint64_t unknown2d0;   // +2D0
     uint64_t unknown2d8;   // +2D8
     uint64_t unknown2e0;   // +2E0
@@ -1806,24 +1806,24 @@ protected:
     BSFixedString DPadInput;                                                         // +388
     // IncludeList, ExcludeList and LastBudget (src: PC_PDB_2019 layout; not used here)
     uint64_t unknown0x390;   // +0x390
-    uint64_t unknown398;   // +398
+    uint64_t IncludeList_SourceFiles_pArray;   // +398
     uint64_t unknown3a0;   // +3A0
     uint64_t unknown3a8;   // +3A8
-    uint64_t unknown3b0;   // +3B0
+    uint64_t IncludeList_ArrayOfForms_pBuffer;   // +3B0
     uint64_t unknown3b8;   // +3B8
     uint64_t unknown3c0;   // +3C0
-    uint64_t unknown3c8;   // +3C8
+    uint64_t IncludeList_pScriptAddedTempFormA;   // +3C8
     uint64_t unknown3d0;   // +3D0
     uint64_t unknown3d8;   // +3D8
-    uint64_t unknown3e0;   // +3E0
+    uint64_t ExcludeList_SourceFiles_pArray;   // +3E0
     uint64_t unknown3e8;   // +3E8
     uint64_t unknown3f0;   // +3F0
-    uint64_t unknown3f8;   // +3F8
+    uint64_t ExcludeList_ArrayOfForms_pBuffer;   // +3F8
     uint64_t unknown400;   // +400
     uint64_t unknown408;   // +408
-    uint64_t unknown410;   // +410
+    uint64_t ExcludeList_pScriptAddedTempFormA;   // +410
     uint64_t unknown418;   // +418
-    uint64_t unknown420;   // +420
+    uint64_t LastBudget;   // +420
     unsigned short uiTopMenuCount;                                                   // +428
     bool bInputAdjustMode;                                                           // +42A
     bool bVerticalAdjustment;                                                        // +42B
@@ -4524,7 +4524,7 @@ public:
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint32_t unk50;
+    uint32_t kBaseColor_b;
     float fAlpha;
 };
 
@@ -4533,15 +4533,15 @@ class BSShaderProperty
 public:
     virtual ~BSShaderProperty();
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t ulFlags;
+    uint64_t kRenderPassList_pPassList;
+    uint64_t kDebugRenderPassList_pPassList;
+    uint64_t pFadeNode;
+    uint64_t pEffectData;
     BSEffectShaderMaterial* pMaterial;
 };
 
@@ -4557,51 +4557,51 @@ class NiAVObject
 {
 public:
     virtual ~NiAVObject();
-    virtual void VFunc08();
-    virtual void VFunc10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void VFunc18();
     virtual NiNode* IsNode();
-    virtual void VFunc28();
-    virtual void VFunc30();
-    virtual void VFunc38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual BSGeometry* IsGeometry();
-    virtual void VFunc48();
-    virtual void VFunc50();
-    virtual void VFunc58();
-    virtual void VFunc60();
-    virtual void VFunc68();
-    virtual void VFunc70();
-    virtual void VFunc78();
-    virtual void VFunc80();
-    virtual void VFunc88();
-    virtual void VFunc90();
-    virtual void VFunc98();
-    virtual void VFuncA0();
-    virtual void VFuncA8();
-    virtual void VFuncB0();
-    virtual void VFuncB8();
-    virtual void VFuncC0();
-    virtual void VFuncC8();
-    virtual void VFuncD0();
-    virtual void VFuncD8();
-    virtual void VFuncE0();
-    virtual void VFuncE8();
-    virtual void VFuncF0();
-    virtual void VFuncF8();
-    virtual void VFunc100();
-    virtual void VFunc108();
-    virtual void VFunc110();
-    virtual void VFunc118();
-    virtual void VFunc120();
-    virtual void VFunc128();
-    virtual void VFunc130();
-    virtual void VFunc138();
-    virtual void VFunc140();
-    virtual void VFunc148();
-    virtual void VFunc150();
-    virtual void VFunc158();
-    virtual void VFunc160();
-    virtual void VFunc168();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
     virtual NiAVObject* GetObjectByName(const BSFixedString& arName);
 };
 
@@ -4623,8 +4623,8 @@ class SimpleAnimationGraphManagerHolder
 {
 public:
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t spAnimationGraphManager_pPtr;
+    uint64_t spLoadingTask_m_pObject;
 };
 
 

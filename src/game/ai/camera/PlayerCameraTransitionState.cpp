@@ -226,11 +226,11 @@ public:
     void Begin();   // PlayerCameraTransitionState's Begin (src: CommonLibF4 TESCamera.h, slot 09)
 
     unsigned char unknown020[0x8];
-    uint64_t unknown028;   // 028
+    uint64_t uiStartTime;   // 028
 };
 
 void PlayerCameraTransitionState::Begin()
 {
-    unknown028 = appTimer_uiLastTime;
+    uiStartTime = appTimer_uiLastTime;
 }
 }   // namespace ns_PlayerCameraTransitionState_Begin

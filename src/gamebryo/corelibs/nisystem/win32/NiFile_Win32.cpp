@@ -113,8 +113,8 @@ public:
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t DoRead(void* dst, uint64_t size);
 
     char pad08[0x10 - 0x08];
@@ -301,10 +301,10 @@ struct NiFile
     uint64_t m_uiBufferReadSize;
     int64_t m_uiPos;
     uint8_t unknown028[0x8];
-    uint64_t unknown030;
-    uint32_t unknown038;
+    uint64_t m_pBuffer;
+    uint32_t m_kSystemFile_uiFlags;
     uint8_t unknown03c[0xc];
-    int unknown048;
+    int m_eMode;
     uint8_t m_bGood;
 };
 
@@ -316,16 +316,16 @@ bool NiFile::Flush()
     uint32_t value;
     int64_t count;
 
-    if (this->unknown048 == 0)
+    if (this->m_eMode == 0)
     {
         this->m_uiBufferReadSize = 0;
     }
     else if (this->m_uiPos != 0)
     {
         count = 0;
-        value = BSSystemFile_DoWrite(&this->unknown038, this->unknown030, this->m_uiPos, &count);
-        this->unknown038 = this->unknown038 & 0x80000000;
-        this->unknown038 = this->unknown038 | value;
+        value = BSSystemFile_DoWrite(&this->m_kSystemFile_uiFlags, this->m_pBuffer, this->m_uiPos, &count);
+        this->m_kSystemFile_uiFlags = this->m_kSystemFile_uiFlags & 0x80000000;
+        this->m_kSystemFile_uiFlags = this->m_kSystemFile_uiFlags | value;
         if (count != this->m_uiPos)
         {
             this->m_bGood = 0;

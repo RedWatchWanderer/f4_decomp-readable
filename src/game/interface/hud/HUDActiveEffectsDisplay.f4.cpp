@@ -296,14 +296,14 @@ public:
     BSGFxShaderFXTarget(BSGFxDisplayObject& parent, const BSGFxDisplayObject::DisplayObjectInit& init);
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pObjectInterface;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t mValue;
+    uint64_t DataAux;
+    uint64_t pFunctionsA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pParentDisplayObject;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
@@ -313,7 +313,7 @@ public:
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t ShaderFXObjectsA_pBuffer;
     uint64_t unk98;
     uint64_t unkA0;
     uint64_t unkA8;

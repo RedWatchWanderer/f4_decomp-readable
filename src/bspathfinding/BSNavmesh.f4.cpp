@@ -1718,7 +1718,7 @@ class BSNavmeshObstacleUndoData
 {
 public:
     virtual void v0();
-    virtual void v1();
+    virtual void DeleteThis();
     virtual void v2();
     virtual void v3();
     char pad08[0x18 - 0x8];

@@ -601,9 +601,9 @@ public:
 // src: PDB 1.10.155 (the loaded data of a reference: its flags at 0x20)
 struct LOADED_REF_DATA
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t HandleList_pHead;
+    uint64_t m_spData3D_m_pObject;
+    uint64_t pCurrentWaterType;
     uint64_t unk18;
     unsigned char ucFlags;
 };
@@ -1123,7 +1123,7 @@ class PlayerCharacter : public Actor
 public:
     void SetAIControlledPackage(bool abControlled);
 
-    uint64_t unk490[0x12d];
+    uint64_t eUseItem[0x12d];
     uint32_t CharGenHUDMode;
     uint16_t unkdfc;
     uint8_t ucControlFlags;             // 0xdfe
@@ -1227,8 +1227,8 @@ class IMovementParameters : public BSIntrusiveRefCounted
 {
 public:
     virtual ~IMovementParameters();
-    virtual void Unk08() const;
-    virtual void Unk10() const;
+    virtual void GetMaxSpeed() const;
+    virtual void GetAcceleration() const;
     virtual void GetDeceleration() const;
     virtual void GetAngleAcceleration() const;
     virtual void GetRotationSpeedMult() const;
@@ -1440,7 +1440,7 @@ class MovementControllerNPC : public BSIntrusiveRefCounted
 {
 public:
     virtual ~MovementControllerNPC();
-    virtual void Unk08();
+    virtual void RegisterInterface();
     virtual void Unk10();
     virtual IMovementPlannerDirectControl* QInterface(const void* apInterfaceID);
 };
@@ -1528,12 +1528,12 @@ struct MiddleHighProcessData
     float fFurnitureAngle;              // 0x418
     unsigned int fFurnitureEntryFootstepDeltaTarget;
     float fPackageIdleTimer;            // 0x420
-    unsigned int unk424;
+    unsigned int fEquippedWeight;
     uint64_t unk428[10];
     int iFurnitureMarkerID;             // 0x478
     unsigned int iOccupiedFurnitureMarkerId;
     uint64_t unk480[2];
-    unsigned int unk490;
+    unsigned int eUseItem;
     short sAnimActionSuccess;           // 0x494
     unsigned short usUpdate3DModel;
     unsigned int unk498;

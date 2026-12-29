@@ -1125,27 +1125,27 @@ extern "C" long _InterlockedIncrement(long* p);
 
 struct CombatInventoryItemStaff {
     virtual void vfunc01() {}
-    virtual void vfunc02() {}
-    virtual void vfunc03() {}
-    virtual void vfunc04() {}
-    virtual void vfunc05() {}
-    virtual void vfunc06() {}
-    virtual void vfunc07() {}
-    virtual void vfunc08() {}
-    virtual void vfunc09() {}
-    virtual void vfunc10() {}
-    virtual void vfunc11() {}
-    virtual void vfunc12() {}
-    virtual void vfunc13() {}
-    virtual void vfunc14() {}
-    virtual void vfunc15() {}
-    virtual void vfunc16() {}
-    virtual void vfunc17() {}
-    virtual void vfunc18() {}
-    virtual void vfunc19() {}
-    virtual void vfunc20() {}
-    virtual void vfunc21() {}
-    virtual void vfunc22() {}
+    virtual void DeleteThis() {}
+    virtual void GetObjectType() {}
+    virtual void SaveGame() {}
+    virtual void LoadGame() {}
+    virtual void GetMinRange() {}
+    virtual void GetMaxRange() {}
+    virtual void GetOptimalRange() {}
+    virtual void GetEquipRange() {}
+    virtual void CalculateScore() {}
+    virtual void Clone() {}
+    virtual void CheckBusy() {}
+    virtual void CheckShouldEquip() {}
+    virtual void GetResource() {}
+    virtual void Equip() {}
+    virtual void Unequip() {}
+    virtual void IsValid() {}
+    virtual void GetDescription() {}
+    virtual void GetType() {}
+    virtual void GetEquipType() {}
+    virtual void GetCategory() {}
+    virtual void CreateCaster() {}
     virtual void* getCasterData() { return nullptr; }
 
     long refCount;

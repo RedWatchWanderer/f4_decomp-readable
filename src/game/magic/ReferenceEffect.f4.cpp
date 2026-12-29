@@ -26,7 +26,7 @@ class TESObjectREFR {
 public:
     bool IsHandleValid() const { return (uiRefCount & 0x3ff) != 0; }
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -39,13 +39,13 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
@@ -74,28 +74,28 @@ typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefrHandle
 class ReferenceEffectController {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v0a();
+    virtual void HandleEvent();
+    virtual void GetElapsedTime();
+    virtual void GetScale();
+    virtual void SwitchAttachedRoot();
+    virtual void GetSourcePosition();
+    virtual void GetUseSourcePosition();
+    virtual void GetNoInitialFlare();
+    virtual void GetEffectPersists();
+    virtual void GetGoryVisuals();
+    virtual void RemoveHitEffect();
     virtual TESObjectREFR* GetTargetReference();   // 58
-    virtual void v0c();
-    virtual void v0d();
-    virtual void v0e();
-    virtual void v0f();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
+    virtual void GetHitEffectArt();
+    virtual void GetHitEffectShader();
+    virtual void GetManagerHandlesSaveLoad();
+    virtual void GetAttachRoot();
+    virtual void GetParticleAttachExtent();
+    virtual void GetUseParticleAttachExtent();
+    virtual void GetDoParticles();
+    virtual void GetParticlesUseLocalSpace();
+    virtual void GetUseRootWorldRotate();
+    virtual void GetIsRootActor();
+    virtual void GetClearWhenCellIsUnloaded();
     virtual bool GetUseAimAtTarget();   // b8
     virtual TESObjectREFR* GetAimAtTarget();   // c0
 };
@@ -426,9 +426,9 @@ public:
     bool QTopFadeNode() const { return m_uFlags.GetBit(TOP_FADENODE); }
 
 private:
-    uint8_t unknown008[0x100];
+    uint8_t HandleEvent[0x100];
     NiTFlags<unsigned __int64, NiAVObject> m_uFlags;
-    uint8_t unknown110[0x10];
+    uint8_t StreamCanSkip[0x10];
 };
 
 // src: PDB 1.10.155 (AtomicUpdateGeomArray and its parameter)
@@ -519,15 +519,15 @@ class ReferenceEffectController
 {
 public:
     virtual ~ReferenceEffectController();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
+    virtual void HandleEvent();
+    virtual void GetElapsedTime();
+    virtual void GetScale();
+    virtual void SwitchAttachedRoot();
+    virtual void GetSourcePosition();
+    virtual void GetUseSourcePosition();
+    virtual void GetNoInitialFlare();
+    virtual void GetEffectPersists();
+    virtual void GetGoryVisuals();
     virtual void RemoveHitEffect(ReferenceEffect*);  // slot 10
 };
 
@@ -537,65 +537,65 @@ class BSTempEffect
 public:
     virtual ~BSTempEffect();
     virtual void unknownVirtual008();
-    virtual void unknown010();
+    virtual void GetRTTI();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void Initialize();
+    virtual void Attach();
     virtual void Detach();  // slot 42
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1a0();
-    virtual void unknown1a8();
-    virtual void unknown1b0();
-    virtual void unknown1b8();
-    virtual void unknown1c0();
-    virtual void unknown1c8();
+    virtual void Update();
+    virtual void Get3D();
+    virtual void GetManagerHandlesSaveLoad();
+    virtual void GetClearWhenCellIsUnloaded();
+    virtual void GetType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void FinishLoadGame();
+    virtual void IsInterfaceEffect();
+    virtual void SetInterfaceEffect();
+    virtual void GetStackable();
+    virtual void GetStackableMatch();
+    virtual void Push();
+    virtual void Pop();
+    virtual void HandleDeferredDeleteImpl();
 
 private:
-    uint8_t unknown008[0x28];
+    uint8_t HandleEvent[0x28];
 };
 
 // src: PDB 1.10.155 (base, members, Detach, the slots it adds to 67, DetachImpl)
@@ -603,15 +603,15 @@ class ReferenceEffect : public BSTempEffect
 {
 public:
     virtual void Detach();
-    virtual void unknown1d0();
-    virtual void unknown1d8();
-    virtual void unknown1e0();
-    virtual void unknown1e8();
-    virtual void unknown1f0();
-    virtual void unknown1f8();
-    virtual void unknown200();
-    virtual void unknown208();
-    virtual void unknown210();
+    virtual void Init();
+    virtual void Suspend();
+    virtual void Resume();
+    virtual void Update3D();
+    virtual void ClearTarget();
+    virtual void UpdateParentCell();
+    virtual void UpdatePosition();
+    virtual void GetAttachRoot();
+    virtual void GetAttached();
     virtual void DetachImpl();  // slot 67
 
 private:

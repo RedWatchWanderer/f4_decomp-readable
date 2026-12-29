@@ -24,7 +24,7 @@ public:
     const void* const* vtable;
     uint64_t unk08;
     const void* const* vtable10;
-    uint32_t unk18;
+    uint32_t iShaderType;
 
     BSSkyShader* BSSkyShader_ctor();
     void BSShader_ctor(const char* name);
@@ -34,7 +34,7 @@ public:
 BSSkyShader* BSSkyShader::BSSkyShader_ctor()
 {
     BSShader_ctor("Sky");
-    unk18 = 7;
+    iShaderType = 7;
     vtable = BSSkyShader_vftable_NiRefObject;
     vtable10 = BSSkyShader_vftable_BSReloadShaderI;
     BSSkyShader_pSkyColor = NiColorA_BLACK;

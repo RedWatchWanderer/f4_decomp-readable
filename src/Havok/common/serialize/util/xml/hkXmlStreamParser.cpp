@@ -731,8 +731,8 @@ class hkXmlStreamParser
 public:
     void _pushLexeme();
     uint8_t unknown000[0x68];
-    int32_t unknown068;
-    int32_t unknown06c;
+    int32_t m_lex_m_buffer_m_bufferStart;
+    int32_t m_lex_m_buffer_m_lexemeStart;
     int32_t unknown070;
     uint8_t unknown074[0x4];
     int32_t unknown078;
@@ -749,8 +749,8 @@ void hkXmlStreamParser::_pushLexeme()
     int32_t index = array.count;
     Lexeme* entry = array.entries + index;
     array.count = index + 1;
-    entry->first = unknown06c - unknown068;
-    entry->second = unknown070 - unknown078 - unknown068;
+    entry->first = m_lex_m_buffer_m_lexemeStart - m_lex_m_buffer_m_bufferStart;
+    entry->second = unknown070 - unknown078 - m_lex_m_buffer_m_bufferStart;
 }
 }   // namespace ns_hkXmlStreamParser_pushLexeme
 

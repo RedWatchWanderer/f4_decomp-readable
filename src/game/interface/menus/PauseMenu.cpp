@@ -128,18 +128,18 @@ struct PauseMenu
     uint8_t pad18[0x1e8];
     unsigned char m200;
     uint8_t pad201[0x27];
-    Object12* m228;
-    Object11* m230;
-    Object10* m238;
-    Object9* m240;
-    Object8* m248;
-    Object7* m250;
-    Object6* m258;
-    unsigned char m260;
-    unsigned char m261;
-    unsigned char m262;
-    unsigned char m263;
-    unsigned char m264;
+    Object12* pHelpTopicList__Myptr;
+    Object11* pHelpPanelBrackets__Myptr;
+    Object10* pHelpListBrackets__Myptr;
+    Object9* pHelpText__Myptr;
+    Object8* pHelpTitleText__Myptr;
+    Object7* pHelpScrollUp__Myptr;
+    Object6* pHelpScrollDown__Myptr;
+    unsigned char RumbleLock;
+    unsigned char HideScreen3D;
+    unsigned char ModMenuShaderWasEnabled;
+    unsigned char VATSWasEnabled;
+    unsigned char VATSDepthTestMask;
 };
 
 struct Object2
@@ -232,11 +232,11 @@ void PauseMenu_dtor(PauseMenu* apThis)
     apThis->m10 = (void*)PauseMenu_vftable_BSInputEventUser;
     Inventory3DManager_SetAllRenderingDisabled(0);
     BackgroundScreenModel_Hide(BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel);
-    if (apThis->m263 != 0)
+    if (apThis->VATSWasEnabled != 0)
     {
-        VatsEffectControl_Enable(0, apThis->m264);
+        VatsEffectControl_Enable(0, apThis->VATSDepthTestMask);
     }
-    if (apThis->m262 != 0)
+    if (apThis->ModMenuShaderWasEnabled != 0)
     {
         ImageSpaceManager_pInstance->m18->m220->m8 = 1;
     }
@@ -258,34 +258,34 @@ void PauseMenu_dtor(PauseMenu* apThis)
     }
     sub->m8 = 0;
     ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x15);
-    Rumble_AutoRumblePause_dtor(&apThis->m260);
-    if (apThis->m258 != 0)
+    Rumble_AutoRumblePause_dtor(&apThis->RumbleLock);
+    if (apThis->pHelpScrollDown__Myptr != 0)
     {
-        apThis->m258->vf0(1);
+        apThis->pHelpScrollDown__Myptr->vf0(1);
     }
-    if (apThis->m250 != 0)
+    if (apThis->pHelpScrollUp__Myptr != 0)
     {
-        apThis->m250->vf0(1);
+        apThis->pHelpScrollUp__Myptr->vf0(1);
     }
-    if (apThis->m248 != 0)
+    if (apThis->pHelpTitleText__Myptr != 0)
     {
-        apThis->m248->vf0(1);
+        apThis->pHelpTitleText__Myptr->vf0(1);
     }
-    if (apThis->m240 != 0)
+    if (apThis->pHelpText__Myptr != 0)
     {
-        apThis->m240->vf0(1);
+        apThis->pHelpText__Myptr->vf0(1);
     }
-    if (apThis->m238 != 0)
+    if (apThis->pHelpListBrackets__Myptr != 0)
     {
-        apThis->m238->vf0(1);
+        apThis->pHelpListBrackets__Myptr->vf0(1);
     }
-    if (apThis->m230 != 0)
+    if (apThis->pHelpPanelBrackets__Myptr != 0)
     {
-        apThis->m230->vf0(1);
+        apThis->pHelpPanelBrackets__Myptr->vf0(1);
     }
-    if (apThis->m228 != 0)
+    if (apThis->pHelpTopicList__Myptr != 0)
     {
-        apThis->m228->vf0(1);
+        apThis->pHelpTopicList__Myptr->vf0(1);
     }
     StartMenuBase_dtor(apThis);
 }

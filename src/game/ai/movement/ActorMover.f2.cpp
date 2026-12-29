@@ -40,9 +40,9 @@ struct BSPathingRequest
     virtual void Release(int flag);
     int32_t refCount;
     uint8_t padc[0x3c];
-    float field48;
+    float Goal_TargetPoint_x;
     uint8_t pad4c[0x8];
-    float field54;
+    float Goal_fTargetAngleTolerance;
     uint8_t pad58[0x2b];
     uint8_t flags83;
 };
@@ -90,10 +90,10 @@ uint8_t ActorMover_SetGoalAndAngle_NiPoint3(ActorMover* mover, void* aGoalLocati
     float angle = afAngleToFace;
     req->flags83 = req->flags83 & 0xf7;
     req->flags83 = req->flags83 | 4;
-    req->field48 = angle;
+    req->Goal_TargetPoint_x = angle;
     if (tol != 1.1754944e-38f)
     {
-        req->field54 = tol;
+        req->Goal_fTargetAngleTolerance = tol;
     }
 
     uint8_t result = 0;

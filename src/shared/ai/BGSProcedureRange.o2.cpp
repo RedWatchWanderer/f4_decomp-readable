@@ -66,11 +66,11 @@ class hknpClosestHitCollector
 public:
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
+    virtual void reset();
+    virtual void addHit();
     virtual bool hasHit() const;
-    virtual int unknown028() const;
-    virtual const void* unknown030() const;
+    virtual int getNumHits() const;
+    virtual const void* getHits() const;
 };
 
 int hknpClosestHitCollector_getNumHits(const hknpClosestHitCollector* object)

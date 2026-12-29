@@ -585,7 +585,7 @@ public:
     uint32_t uiRefCount;                // 08
     // src: modding-community layout (the hit effect controller sub-object, 10 to 30)
     uint64_t unk10;                     // 10
-    uint64_t unk18;                     // 18
+    uint64_t HitEffectController_pEffect;                     // 18
     uint64_t unk20;                     // 20
     uint64_t unk28;                     // 28
     uint64_t persistentSound;           // 30  sound handle

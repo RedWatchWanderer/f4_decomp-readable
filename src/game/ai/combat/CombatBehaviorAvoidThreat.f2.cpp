@@ -2010,6 +2010,7 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyAvoidThreat_C
 
 // @f4 0x1410eda50
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -2344,6 +2345,7 @@ bool CombatNavmeshSearchT<
 
 // @f4 0x1410ee040
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyStandard {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;

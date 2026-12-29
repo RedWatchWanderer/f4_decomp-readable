@@ -91,7 +91,7 @@ struct hkbCombineTransformsModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_enable_m_bool; // +0x50
     uint8_t pad51[0xf];
     __m128 m60; // +0x60
     __m128 m70; // +0x70
@@ -99,9 +99,9 @@ struct hkbCombineTransformsModifier
     __m128 m90; // +0x90
     __m128 ma0; // +0xa0
     __m128 mb0; // +0xb0
-    unsigned char mc0; // +0xc0
-    unsigned char mc1; // +0xc1
-    unsigned char mc2; // +0xc2
+    unsigned char m_invertLeftTransform_m_bool; // +0xc0
+    unsigned char m_invertRightTransform_m_bool; // +0xc1
+    unsigned char m_invertResult_m_bool; // +0xc2
 };
 
 struct Object2
@@ -129,7 +129,7 @@ void* hkbCombineTransformsModifier_ctor(hkbCombineTransformsModifier* apThis, Ob
 {
     hkbNode_ctor(apThis, mod);
     apThis->m0 = hkbModifier_vftable;
-    apThis->m50 = mod->m50;
+    apThis->m_enable_m_bool = mod->m50;
     apThis->m0 = hkbCombineTransformsModifier_vftable;
     apThis->m60 = mod->m60;
     apThis->m70 = mod->m70;
@@ -137,9 +137,9 @@ void* hkbCombineTransformsModifier_ctor(hkbCombineTransformsModifier* apThis, Ob
     apThis->m90 = mod->m90;
     apThis->ma0 = mod->ma0;
     apThis->mb0 = mod->mb0;
-    apThis->mc0 = mod->mc0;
-    apThis->mc1 = mod->mc1;
-    apThis->mc2 = mod->mc2;
+    apThis->m_invertLeftTransform_m_bool = mod->mc0;
+    apThis->m_invertRightTransform_m_bool = mod->mc1;
+    apThis->m_invertResult_m_bool = mod->mc2;
     return apThis;
 }
 }   // namespace ns_hkbCombineTransformsModifier_ctor_2

@@ -195,20 +195,20 @@ extern "C" void* TESRegionObjectBase_vftable;
 
 struct TESRegionObject {
     void* vtable;
-    uint64_t unk08;
+    uint64_t pForm;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    void* unk40;
+    void* pChildren;
 };
 
 extern "C" void TESRegionObject_dtor(TESRegionObject* self)
 {
     self->vtable = &TESRegionObject_vftable;
-    void* p = self->unk40;
+    void* p = self->pChildren;
     if (p != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(p);
         reinterpret_cast<void(*)(void*, int)>(vtbl[0])(p, 1);
@@ -645,20 +645,20 @@ extern "C" char MemoryManager_Instance_cbuffer;
 
 struct TESRegionObject {
     void* vtable;
-    uint64_t unk08;
+    uint64_t pForm;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    void* unk40;
+    void* pChildren;
 };
 
 extern "C" TESRegionObject* TESRegionObject_scalar_deleting_dtor(TESRegionObject* self, int flags)
 {
     self->vtable = &TESRegionObject_vftable;
-    void* p = self->unk40;
+    void* p = self->pChildren;
     if (p != nullptr) {
         void** vt = *reinterpret_cast<void***>(p);
         typedef void (*Dtor)(void*, int);

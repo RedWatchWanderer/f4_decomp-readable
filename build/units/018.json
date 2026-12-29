@@ -171185,7 +171185,7 @@
 "?S43_TESObjectREFR@@3IA":"0x1459d7568",
 "?TESFurniture_ShouldIgnoreNavmeshObstacleCutting@@YA_NPEAVTESBoundObject@@@Z":"0x140316910",
 "?TESHavokUtilities_Should3DRagDoll@@YA_NPEAVTESObjectREFR@@PEAVNiAVObject@@@Z":"0x14063bdc0",
-"?TESObjectCELL_GetLand@@YAPEAUTESObjectLAND@@PEAUTESObjectCELL@@@Z":"0x1403b1530",
+"?TESObjectCELL_GetLand@@YAPEAUTESObjectLAND@@PEAVTESObjectCELL@@@Z":"0x1403b1530",
 "?TESObjectCELL_SetLowestProcessToMiddleLow@@YAXPEAX_N@Z":"0x1403af540",
 "?TESObjectREFR_AddAddonNodes@@YAXPEAVNiAVObject@@@Z":"0x1403f5fa0",
 "?TESObjectREFR_AttachEmbeddedWeapons@@YAXPEAVTESObjectREFR@@PEAVNiAVObject@@@Z":"0x140404410",

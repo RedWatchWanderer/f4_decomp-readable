@@ -242,8 +242,8 @@ public:
 	uint64_t unk08;  // 08
 	uint64_t unk10;  // 10
 	uint64_t unk18;  // 18
-	uint64_t unk20;  // 20
-	uint64_t unk28;  // 28
+	uint64_t m_spData_m_pObject;  // 20
+	uint64_t m_spBasisData_m_pObject;  // 28
 };
 
 class NiBSplineColorInterpolator : public NiBSplineInterpolator  // src: RTTI

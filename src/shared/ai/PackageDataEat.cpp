@@ -256,13 +256,13 @@ extern "C" char MemoryManager_Instance_cbuffer;
 
 struct TESEatPackageData {
     void* vtable;
-    void* unk08;
+    void* pSearchLocation;
 };
 
 extern "C" TESEatPackageData* TESEatPackageData_scalar_deleting_dtor(TESEatPackageData* self, uint32_t flags)
 {
     self->vtable = &TESEatPackageData_vftable;
-    void* p = self->unk08;
+    void* p = self->pSearchLocation;
     if (p != nullptr) {
         void** vt = *reinterpret_cast<void***>(p);
         reinterpret_cast<void(*)(void*, int)>(vt[0])(p, 1);

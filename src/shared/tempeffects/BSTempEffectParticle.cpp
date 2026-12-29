@@ -1190,10 +1190,10 @@ struct BSTempEffectParticle
 {
     void* m0;
     uint8_t pad8[0x28];
-    void* m30;
-    void* m38;
-    void* m40;
-    void* m48;
+    void* spParticleObject_m_pObject;
+    void* spCloneTask_m_pObject;
+    void* ModelHandle_pEntry;
+    void* spParentNode_m_pObject;
     float m50[4];
     float m60[4];
     float m70[4];
@@ -1201,16 +1201,16 @@ struct BSTempEffectParticle
     float fScale;
     unsigned int uiFlags;
     uint8_t pad94[0x4];
-    void* m98;
+    void* spFollowObject_m_pObject;
     unsigned char ma0;
     uint8_t pada1[0x3b];
-    int mdc;
+    int kFollowOffset_m_fScale;
     void* pDecalImpactData;
     void* pDecalEmitter;
-    unsigned int mf0;
+    unsigned int Sound1_iSoundID;
     unsigned short mf4;
     uint8_t padf6[0x2];
-    unsigned int mf8;
+    unsigned int Sound2_iSoundID;
     unsigned short mfc;
 };
 
@@ -1242,7 +1242,7 @@ struct Object5
 struct NiAVObject
 {
     uint8_t pad0[0x8];
-    int m8;
+    int m_uiRefCount;
 };
 
 extern unsigned char BSTempEffectParticle_vftable[];
@@ -1254,11 +1254,11 @@ void* BSTempEffectParticle_ctor(BSTempEffectParticle* apThis, void* apCell, floa
 {
     BSTempEffect_ctor_TESObjectCELL(apThis, apCell, afLifetime);
     apThis->m0 = BSTempEffectParticle_vftable;
-    (&apThis->m30)[0] = 0;
-    apThis->m38 = 0;
+    (&apThis->spParticleObject_m_pObject)[0] = 0;
+    apThis->spCloneTask_m_pObject = 0;
     void* value2 = arModelHandle->m0;
     arModelHandle->m0 = 0;
-    apThis->m40 = value2;
+    apThis->ModelHandle_pEntry = value2;
     Object3* result2 = (Object3*)TESObjectCELL_Get3D(apCell);
     Object5* value5;
     if (result2 != 0 && 4 < result2->m132)
@@ -1269,7 +1269,7 @@ void* BSTempEffectParticle_ctor(BSTempEffectParticle* apThis, void* apCell, floa
     {
         value5 = 0;
     }
-    apThis->m48 = value5;
+    apThis->spParentNode_m_pObject = value5;
     if (value5 != 0)
     {
         _InterlockedIncrement((long*)&value5->m8);
@@ -1280,17 +1280,17 @@ void* BSTempEffectParticle_ctor(BSTempEffectParticle* apThis, void* apCell, floa
     apThis->Position = arPosition;
     apThis->fScale = afScale;
     apThis->uiFlags = auiFlags;
-    apThis->m98 = apFollowObject;
+    apThis->spFollowObject_m_pObject = apFollowObject;
     if (apFollowObject != 0)
     {
-        _InterlockedIncrement((long*)&apFollowObject->m8);
+        _InterlockedIncrement((long*)&apFollowObject->m_uiRefCount);
     }
-    apThis->mdc = 0x3f800000;
+    apThis->kFollowOffset_m_fScale = 0x3f800000;
     apThis->pDecalImpactData = 0;
     apThis->pDecalEmitter = 0;
-    apThis->mf0 = 0xffffffff;
+    apThis->Sound1_iSoundID = 0xffffffff;
     (&apThis->mf4)[0] = 0;
-    apThis->mf8 = 0xffffffff;
+    apThis->Sound2_iSoundID = 0xffffffff;
     apThis->mfc = 0;
     NiTransform_MakeIdentity(&apThis->ma0);
     return apThis;

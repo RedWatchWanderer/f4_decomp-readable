@@ -28,7 +28,7 @@ protected:
     hkbModifierWrapper(hkbNodeType);
 
     uint8_t base00[0x50];   // hkbNode (constructor 0x1418bb520)
-    uint8_t unk50;   // 50
+    uint8_t m_enable_m_bool;   // 50
     uint8_t pad51[0x7];
     struct { uint64_t unk00; } m_modifier;   // 58 hkRefPtr<hkbModifier>
 };
@@ -36,7 +36,7 @@ protected:
 hkbModifierWrapper::hkbModifierWrapper(hkbNodeType nodeType)
 {
     hkbNode_ctor_hkbNodeType(this, nodeType);
-    unk50 = (uint8_t)0x1;
+    m_enable_m_bool = (uint8_t)0x1;
     ((void**)this)[0] = (void*)hkbModifierWrapper_vftable;
     m_modifier.unk00 = 0;
 }
@@ -182,14 +182,14 @@ class hkbModifierWrapper : public hkReferencedObject
 public:
     void setModifier(hkbModifier* modifier);
 
-    uint64_t unk010;
-    uint64_t unk018;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t m_nodeInfo;
     uint64_t unk050;
     hkRefPtr<hkbModifier> m_modifier;
 };

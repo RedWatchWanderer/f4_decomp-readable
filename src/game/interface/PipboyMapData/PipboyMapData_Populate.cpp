@@ -218,20 +218,20 @@ private:
     friend class PipboyMapData;
 
     void* unk008;   // 0x008
-    void* unk010;   // 0x010
+    void* pParentValue;   // 0x010
     void* unk018;   // 0x018
     void* unk020;   // 0x020
     void* unk028;   // 0x028
-    void* unk030;   // 0x030
+    void* MemberMap_pTerminator;   // 0x030
     void* unk038;   // 0x038
-    void* unk040;   // 0x040
+    void* MemberMap_pTable;   // 0x040
     void* unk048;   // 0x048
     void* unk050;   // 0x050
     void* unk058;   // 0x058
-    void* unk060;   // 0x060
+    void* AddedMemberIds_pTerminator;   // 0x060
     void* unk068;   // 0x068
-    void* unk070;   // 0x070
-    void* unk078;   // 0x078
+    void* AddedMemberIds_pTable;   // 0x070
+    void* RemovedMemberIds_pBuffer;   // 0x078
     void* unk080;   // 0x080
     void* unk088;   // 0x088
     void* unk090;   // 0x090
@@ -246,17 +246,17 @@ public:
     PipboyArray(PipboyValue* apParent);
 
     void* unk008;   // 0x008
-    void* unk010;   // 0x010
-    void* unk018;   // 0x018
+    void* pParentValue;   // 0x010
+    void* Elements_pBuffer;   // 0x018
     void* unk020;   // 0x020
     void* unk028;   // 0x028
     void* unk030;   // 0x030
     void* unk038;   // 0x038
     void* unk040;   // 0x040
-    void* unk048;   // 0x048
+    void* AddedElementsIds_pTerminator;   // 0x048
     void* unk050;   // 0x050
-    void* unk058;   // 0x058
-    void* unk060;   // 0x060
+    void* AddedElementsIds_pTable;   // 0x058
+    void* RemovedElementIds_pBuffer;   // 0x060
     void* unk068;   // 0x068
     void* unk070;   // 0x070
     void* unk078;   // 0x078
@@ -424,19 +424,19 @@ public:
     virtual ~PipboyDataGroup();
 
     void* unk008;
-    void* unk010;
+    void* pSinksA_pBuffer;
     void* unk018;
     void* unk020;
-    void* unk028;
+    void* pPendingRegistersA_pBuffer;
     void* unk030;
     void* unk038;
-    void* unk040;
+    void* pPendingUnregistersA_pBuffer;
     void* unk048;
     void* unk050;
     void* unk058;
     CRITICAL_SECTION lock;   // 0x60
-    void* unk088;
-    void* unk090;
+    void* rThrottleManager;
+    void* rRootValue;
 };
 
 // The pipboy map.  src: PC_PDB_2019 (layout, size 568)
@@ -496,7 +496,7 @@ class PlayerCharacter
 {
 public:
     void* unk000;   // 0x000
-    void* unk008;   // 0x008
+    void* SourceFiles_pArray;   // 0x008
     void* unk010;   // 0x010
     void* unk018;   // 0x018
     void* unk020;   // 0x020
@@ -518,15 +518,15 @@ public:
     void* unk0A0;   // 0x0A0
     void* unk0A8;   // 0x0A8
     void* unk0B0;   // 0x0B0
-    void* unk0B8;   // 0x0B8
+    void* pParentCell;   // 0x0B8
     void* unk0C0;   // 0x0C0
     void* unk0C8;   // 0x0C8
     void* unk0D0;   // 0x0D0
     void* unk0D8;   // 0x0D8
     void* data_pObjectReference;   // 0x0E0
     void* unk0E8;   // 0x0E8
-    void* unk0F0;   // 0x0F0
-    void* unk0F8;   // 0x0F8
+    void* pLoadedData;   // 0x0F0
+    void* pInventoryList;   // 0x0F8
     void* spExtraList_pPtr;   // 0x100
     void* unk108;   // 0x108
     void* unk110;   // 0x110

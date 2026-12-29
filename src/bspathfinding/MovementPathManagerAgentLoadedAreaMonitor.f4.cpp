@@ -42,9 +42,9 @@ public:
 
 class BSPathingCell : public BSIntrusiveRefCountedVirtual {
 public:
-  virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4();
+  virtual void GetType(); virtual void Write(); virtual void Read(); virtual void FixupNumericID();
   virtual bool IsEqual(const BSTSmartPointer<BSPathingCell> &) const;
-  virtual void Slot6(); virtual void Slot7(); virtual void Slot8();
+  virtual void GetSpace(); virtual void GetBhkWorld(); virtual void QValid();
   virtual bool QLoaded() const; virtual void Slot10();
   virtual bool IsInSameSpace(const BSTSmartPointer<BSPathingCell> &) const;
 };
@@ -110,26 +110,26 @@ public:
 
 struct IMovementState {
   virtual ~IMovementState();
-  virtual void Slot1();
+  virtual void DoGetNumericID();
   virtual void GetPathingLocation(BSPathingLocation &) const;
-  virtual void Slot3();
-  virtual void Slot4();
-  virtual void Slot5();
-  virtual void Slot6();
-  virtual void Slot7();
-  virtual void Slot8();
-  virtual void Slot9();
-  virtual void Slot10();
-  virtual void Slot11();
-  virtual void Slot12();
-  virtual void Slot13();
+  virtual void DoGetLocation();
+  virtual void DoGetEulerAngles();
+  virtual void DoGetMovementSpeed();
+  virtual void DoGetAnimationSpeed();
+  virtual void DoGetCurrentSpeed();
+  virtual void DoGetRotationSpeed();
+  virtual void DoGetMovementRotation();
+  virtual void DoGetCurrentMaxSpeeds();
+  virtual void DoGetMovementRadius();
+  virtual void DoGetMovementWidth();
+  virtual void DoGetMovementLength();
   virtual float GetMovementHeight() const;
-  virtual void Slot15();
-  virtual void Slot16();
+  virtual void DoGetMovementPitch();
+  virtual void DoGetLookingHeight();
   virtual float GetPathingRadius() const;
-  virtual void Slot18();
-  virtual void Slot19();
-  virtual void Slot20();
+  virtual void DoMakeDefaultMovementParameters();
+  virtual void DoGetDefaultMovementParameters();
+  virtual void DoGetFlightAngleGain();
   virtual int GetCharacterState() const;
 };
 struct MovementPathManagerUpdateData;

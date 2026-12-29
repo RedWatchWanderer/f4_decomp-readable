@@ -73,7 +73,7 @@ struct EventData
 struct InputEvent
 {
 	virtual ~InputEvent();
-	virtual void Unk01();
+	virtual void HasIDCode();
 	virtual EventData* GetData();
 
 	void* unk08;        // 08

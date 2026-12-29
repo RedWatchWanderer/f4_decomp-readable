@@ -269,9 +269,9 @@ struct BSPSysScaleModifier
 {
 	const void* m_vtable;  // 00
 	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
+	uint64_t m_kName_pData;  // 10
 	uint64_t unk18;  // 18
-	uint64_t unk20;  // 20
+	uint64_t m_pkTarget;  // 20
 	uint64_t unk28;  // 28
 	NiPointer<NiRefObject> m_object30;  // 30
 
@@ -342,9 +342,9 @@ public:
     virtual ~BSPSysScaleModifier();
 
     void* unk08;
-    void* unk10;
+    void* m_kName_pData;
     void* unk18;
-    void* unk20;
+    void* m_pkTarget;
     void* unk28;
     BSScaleCurve* scales;  // 30
 };

@@ -43,7 +43,7 @@ public:
     ExtraLightData() throw() : BSExtraData(0x91)
     {
         fFOV = ExtraLightDataStruct_fDefaultFOV;
-        fFade = ExtraLightDataStruct_fDefaultFade;
+        Data_fFade = ExtraLightDataStruct_fDefaultFade;
         fEndDistanceCap = ExtraLightDataStruct_fDefaultEndDistanceCap;
         fShadowDepthBias = ExtraLightDataStruct_fDefaultShadowDepthBias;
         fNearClip = ExtraLightDataStruct_fDefaultSpotNearClip;
@@ -54,13 +54,13 @@ public:
 
     __forceinline bool IsDefault() const throw()
     {
-        return ExtraLightDataStruct_fDefaultFOV == fFOV && ExtraLightDataStruct_fDefaultFade == fFade && ExtraLightDataStruct_fDefaultEndDistanceCap == fEndDistanceCap &&
+        return ExtraLightDataStruct_fDefaultFOV == fFOV && ExtraLightDataStruct_fDefaultFade == Data_fFade && ExtraLightDataStruct_fDefaultEndDistanceCap == fEndDistanceCap &&
                ExtraLightDataStruct_fDefaultShadowDepthBias == fShadowDepthBias && ExtraLightDataStruct_fDefaultSpotNearClip == fNearClip &&
                ExtraLightDataStruct_fDefaultVolumetricLightIntensity == fVolumetricIntensity;
     }
 
     float fFOV;
-    float fFade;
+    float Data_fFade;
     float fEndDistanceCap;
     float fShadowDepthBias;
     float fNearClip;
@@ -159,7 +159,7 @@ public:
     ExtraLightData() throw() : BSExtraData(0x91)
     {
         fFOV = ExtraLightDataStruct_fDefaultFOV;
-        fFade = ExtraLightDataStruct_fDefaultFade;
+        Data_fFade = ExtraLightDataStruct_fDefaultFade;
         fEndDistanceCap = ExtraLightDataStruct_fDefaultEndDistanceCap;
         fShadowDepthBias = ExtraLightDataStruct_fDefaultShadowDepthBias;
         fNearClip = ExtraLightDataStruct_fDefaultSpotNearClip;
@@ -170,13 +170,13 @@ public:
 
     __forceinline bool IsDefault() const throw()
     {
-        return ExtraLightDataStruct_fDefaultFOV == fFOV && ExtraLightDataStruct_fDefaultFade == fFade && ExtraLightDataStruct_fDefaultEndDistanceCap == fEndDistanceCap &&
+        return ExtraLightDataStruct_fDefaultFOV == fFOV && ExtraLightDataStruct_fDefaultFade == Data_fFade && ExtraLightDataStruct_fDefaultEndDistanceCap == fEndDistanceCap &&
                ExtraLightDataStruct_fDefaultShadowDepthBias == fShadowDepthBias && ExtraLightDataStruct_fDefaultSpotNearClip == fNearClip &&
                ExtraLightDataStruct_fDefaultVolumetricLightIntensity == fVolumetricIntensity;
     }
 
     float fFOV;
-    float fFade;
+    float Data_fFade;
     float fEndDistanceCap;
     float fShadowDepthBias;
     float fNearClip;

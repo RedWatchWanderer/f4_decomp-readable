@@ -996,7 +996,7 @@ struct hkServerDebugDisplayHandler
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    void* m20; // +0x20
+    void* m_inStream; // +0x20
     void* displayTriangle(Object6* a, Object2* b, Object3* c, Object4* color, int id, int tag, int apArg8);
 };
 
@@ -1059,7 +1059,7 @@ void* hkServerDebugDisplayHandler::displayTriangle(Object6* a, Object2* b, Objec
 {
     StackObj20 tmp;
     StackObj90 tmp2;
-    EnterCriticalSection(((hkServerDebugDisplayHandler*)((uint8_t*)this - 0x18))->m20);
+    EnterCriticalSection(((hkServerDebugDisplayHandler*)((uint8_t*)this - 0x18))->m_inStream);
     void* value6 = c;
     unsigned __int64 value7 = (unsigned __int64)b;
     if ((((hkServerDebugDisplayHandler*)((uint8_t*)this - 0x18))->m0) != 0)
@@ -1100,7 +1100,7 @@ void* hkServerDebugDisplayHandler::displayTriangle(Object6* a, Object2* b, Objec
       {
           value8 = 0;
       }
-      LeaveCriticalSection(((hkServerDebugDisplayHandler*)((uint8_t*)this - 0x18))->m20);
+      LeaveCriticalSection(((hkServerDebugDisplayHandler*)((uint8_t*)this - 0x18))->m_inStream);
       a->m0 = (value8 == 0);
     }
     return a;
@@ -1641,10 +1641,10 @@ class hkProcess {
 public:
     virtual ~hkProcess();
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_inStream;
+    uint64_t m_outStream;
+    uint64_t m_displayHandler;
+    uint64_t m_processHandler;
 };
 class hkDisplayGeometryBuilder;
 class hkDebugDisplayHandler {
@@ -1658,13 +1658,13 @@ public:
 protected:
     hkResult addGeometryInParts(const hkReferencedObject* source, hkDisplayGeometryBuilder* builder, const hkTransformf& transform, unsigned __int64 id, int tag, unsigned __int64 shapeIdHint);
 public:
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_outstreamLock;
+    uint64_t m_geometriesAwaitingRequests_m_data;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t m_geometriesAwaitingDeparture_m_data;
     uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_continueData;
+    uint64_t m_hashCountMap_m_map_m_elem;
     uint64_t unk80;
     int m_partsMode;   // 88
 };

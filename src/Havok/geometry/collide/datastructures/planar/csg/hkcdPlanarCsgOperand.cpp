@@ -320,7 +320,7 @@ struct Object5;
 struct hkcdPlanarCsgOperand
 {
     uint8_t pad0[0x28];
-    void* m28;
+    void* m_geomSources_m_data;
     void createGeometryFromGeometrySource(int geomSourceId, void* geomRes, int maxPlaneIdValue, void* polyIds, Object4* remapTable);
 };
 
@@ -371,7 +371,7 @@ void hkcdPlanarCsgOperand::createGeometryFromGeometrySource(int geomSourceId, vo
     StackObj40 tmp;
     tmp.m0 = 0;
     tmp.m8 = 0;
-    void* value = this->m28;
+    void* value = this->m_geomSources_m_data;
     tmp.mc = 2147483648;
     Object2* sub = (Object2*)((uint8_t*)value + (__int64)geomSourceId * 24);
     hkcdPlanarGeometry_getAllPolygons(sub->m0, &tmp, geomRes);
@@ -789,7 +789,7 @@ namespace ns_hkArray_dtor_ArraySlot {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -857,7 +857,7 @@ namespace ns_hkArray_dtor_hkHandle_uint_0_hkcdPlanarCsgOperand {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -895,7 +895,7 @@ namespace ns_hkArray_dtor_VPolygonCollectionBase {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -933,7 +933,7 @@ namespace ns_hkArray_dtor_hkHandle_uint_268435455_hkcdPlanarCsgOperand {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1029,7 +1029,7 @@ namespace ns_hkArray_hkcdOperandImpl_SrcPoly_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1570,16 +1570,16 @@ namespace ns_hkcdPlanarSolid_ArrayMgr_operator_new {
 struct hkMemoryRouter
 {
 	uint64_t unk00;
-	uint64_t unk08;
+	uint64_t m_stack_m_impl;
 	uint64_t unk10;
-	uint64_t unk18;
-	uint64_t unk20;
-	uint64_t unk28;
-	uint64_t unk30;
-	uint64_t unk38;
-	uint64_t unk40;
-	uint64_t unk48;
-	uint64_t unk50;
+	uint64_t m_stack_m_cur;
+	uint64_t m_stack_m_end;
+	uint64_t m_stack_m_firstNonLifoEnd;
+	uint64_t m_stack_m_cachedEmptySlab;
+	uint64_t m_stack_m_slabAllocator;
+	uint64_t m_stack_m_largeAllocator;
+	uint64_t m_stack_m_internalAllocator;
+	uint64_t m_temp;
 	hkMemoryAllocator* heap;  // 58
 };
 
@@ -2601,7 +2601,7 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkcdConvexCellsCollection {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2636,7 +2636,7 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkHandle_0_hkcdPlanarGeometryPolygon
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2735,7 +2735,7 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkHandle_268435455_hkcdPlanarGeometr
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2770,9 +2770,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -2897,7 +2897,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkcdPlanarSolid_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -3852,7 +3852,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkcdPlanarSolid_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -4355,7 +4355,7 @@ class hkReferencedObject
 public:
     virtual ~hkReferencedObject();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject() const;
 
     void removeReference() const
@@ -5249,7 +5249,7 @@ class hkcdPlanarCsgOperand : public hkReferencedObject
 public:
     void setDanglingGeometry(hkcdPlanarGeometry* geom);
 
-    uint64_t unk010;
+    uint64_t m_geometry_m_pntr;
     hkRefPtr<hkcdPlanarGeometry> m_danglingGeometry;
 };
 
@@ -5303,10 +5303,10 @@ class hkcdPlanarCsgOperand : public hkReferencedObject
 public:
     void setRegions(hkcdConvexCellsTree3D* regions);
 
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
+    uint64_t m_geometry_m_pntr;
+    uint64_t m_danglingGeometry_m_pntr;
+    uint64_t m_solid_m_pntr;
+    uint64_t m_geomSources_m_data;
     uint64_t unk030;
     hkRefPtr<hkcdConvexCellsTree3D> m_regions;
 };
@@ -5430,8 +5430,8 @@ class hkcdPlanarCsgOperand : public hkReferencedObject
 public:
     void setSolid(hkcdPlanarSolid* solid);
 
-    uint64_t unk010;
-    uint64_t unk018;
+    uint64_t m_geometry_m_pntr;
+    uint64_t m_danglingGeometry_m_pntr;
     hkRefPtr<hkcdPlanarSolid> m_solid;
 };
 

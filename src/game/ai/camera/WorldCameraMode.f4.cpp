@@ -19,7 +19,7 @@ class NiNode;
 class NiAVObject {
 public:
     void** vftable;
-    uint8_t unk08[0x20];
+    uint8_t SourceFiles_pArray[0x20];
     NiNode* m_parent;
 };
 
@@ -48,7 +48,7 @@ public:
 class TESBoundObject {
 public:
     void** vftable;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t uiFormFlags;
 
     __forceinline bool IsMarker() const
@@ -67,7 +67,7 @@ struct TESObjectREFRVtbl {
 class TESObjectREFR {
 public:
     TESObjectREFRVtbl* vftable;
-    uint8_t unk08[0xd8];
+    uint8_t SourceFiles_pArray[0xd8];
     TESBoundObject* pObjectReference;
 
     __forceinline NiAVObject* Get3D() const

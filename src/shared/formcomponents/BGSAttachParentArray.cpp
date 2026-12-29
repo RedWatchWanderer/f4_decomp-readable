@@ -472,9 +472,9 @@ class BaseFormComponent
 public:
     virtual void v00();
     virtual int GetComponentType();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
 };
 
 template <uint32_t N>

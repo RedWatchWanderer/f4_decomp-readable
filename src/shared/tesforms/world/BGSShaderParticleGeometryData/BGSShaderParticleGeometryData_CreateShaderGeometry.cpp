@@ -54,10 +54,10 @@ void NiObjectNET_SetName(void* apObject, const BSFixedString& arName);
 class BSGeometry : public NiRefObject
 {
 public:
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
@@ -75,7 +75,7 @@ public:
     uint64_t unk0a0;
     uint64_t unk0a8;
     uint64_t unk0b0;
-    uint32_t unk0b8;
+    uint32_t m_kWorldBound_m_kCenter_z;
     float fAlpha;                                  // +0xbc, set to 1.0 after creation
     uint64_t unk0c0;
     uint64_t unk0c8;
@@ -85,16 +85,16 @@ public:
     uint64_t unk0e8;
     uint64_t unk0f0;
     uint64_t unk0f8;
-    uint64_t unk100;
+    uint64_t m_spCollisionObject_m_pObject;
     uint64_t uiFlags;                              // +0x108
-    uint64_t unk110;
+    uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
     uint64_t unk128;
     NiPointer<NiRefObject> spProperties[2];        // +0x130
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
+    uint64_t spSkinInstance_m_pObject;
+    uint64_t pRendererData;
+    uint64_t uiVertexDesc;
     uint64_t unk158;
 };
 
@@ -130,10 +130,10 @@ public:
 protected:
     BSParticleShaderEmitter(EMITTER_TYPE aeEmitterType);
 
-    uint64_t unk010;
+    uint64_t pProperty;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t pTextureAnims;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
@@ -698,16 +698,16 @@ public:
         return MemoryManager::Instance().Allocate(auiSize, 0, false);
     }
 
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
     uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
+    uint64_t ulFlags;
+    uint64_t kRenderPassList_pPassList;
+    uint64_t kDebugRenderPassList_pPassList;
+    uint64_t pFadeNode;
+    uint64_t pEffectData;
+    uint64_t pMaterial;
     uint64_t unk060;
     uint64_t unk068;
     BSParticleShaderCubeEmitter* pEnvCubeEmitter;   // +0x70
@@ -734,10 +734,10 @@ public:
     uint64_t unk040;
     uint64_t unk048;
     uint64_t unk050;
-    uint64_t unk058;
+    uint64_t rootMaterialPath_pData;
     uint64_t unk060;
     uint64_t unk068;
-    uint64_t unk070;
+    uint64_t materialPath_pData;
     uint64_t unk078;
     uint64_t unk080;
     uint64_t unk088;
@@ -748,22 +748,22 @@ public:
     uint64_t unk0b0;
     uint64_t unk0b8;
     uint64_t unk0c0;
-    uint64_t unk0c8;
+    uint64_t pLightingFloatControllerA_pBuffer;
     uint64_t unk0d0;
     uint64_t unk0d8;
-    uint64_t unk0e0;
+    uint64_t pLightingUShortControllerA_pBuffer;
     uint64_t unk0e8;
     uint64_t unk0f0;
-    uint64_t unk0f8;
+    uint64_t pLightingColorControllerA_pBuffer;
     uint64_t unk100;
     uint64_t unk108;
-    uint64_t unk110;
+    uint64_t pEffectFloatControllerA_pBuffer;
     uint64_t unk118;
     uint64_t unk120;
-    uint64_t unk128;
+    uint64_t pEffectColorControllerA_pBuffer;
     uint64_t unk130;
     uint64_t unk138;
-    uint64_t unk140;
+    uint64_t pAlphaRefTestController;
     uint64_t unk148;
     uint64_t unk150;
     uint64_t unk158;
@@ -781,7 +781,7 @@ public:
     uint64_t unk1b8;
     uint64_t unk1c0;
     uint64_t unk1c8;
-    uint64_t unk1d0;
+    uint64_t spTextureSet_m_pObject;
     uint64_t unk1d8;
 };
 

@@ -61,19 +61,19 @@ extern float NiPoint3_ZERO_z;
 class BGSAIWorldLocationInteriorCell {
 public:
     virtual ~BGSAIWorldLocationInteriorCell() {}
-    void* field8;
-    float f10;
-    float f14;
-    float f18;
+    void* pCell;
+    float Point_x;
+    float Point_y;
+    float Point_z;
 };
 
 BGSAIWorldLocationInteriorCell* BGSAIWorldLocationInteriorCell_ctor(BGSAIWorldLocationInteriorCell* self)
 {
-    self->field8 = nullptr;
+    self->pCell = nullptr;
     self->BGSAIWorldLocationInteriorCell::BGSAIWorldLocationInteriorCell();
-    self->f10 = NiPoint3_ZERO;
-    self->f14 = NiPoint3_ZERO_y;
-    self->f18 = NiPoint3_ZERO_z;
+    self->Point_x = NiPoint3_ZERO;
+    self->Point_y = NiPoint3_ZERO_y;
+    self->Point_z = NiPoint3_ZERO_z;
     return self;
 }
 }   // namespace ns_BGSAIWorldLocationInteriorCell_ctor

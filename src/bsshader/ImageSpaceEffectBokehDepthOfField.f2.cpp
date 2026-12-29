@@ -10,7 +10,7 @@ class BSTriShape;
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
     char unk00[0xc];
-    bool unk0c;
+    bool bClear;
 };
 
 // A render target, depth buffer or texture bound to an image-space pass.
@@ -179,7 +179,7 @@ void ImageSpaceEffectBokehDepthOfField::Render(BSTriShape* apGeometry, ImageSpac
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 3, fDepthScale, fDepthSum, fDepthRange, fFar);
     ImageSpaceShaderParam_SetVertexConstant(pparam, 0, fWidth, fHeight, fHalfWidth, fHalfHeight);
     if (BSGraphics_gRenderTargetManager_bIsDynamicResolutionCurrentlyActivated)
-        pparam->unk0c = true;
+        pparam->bClear = true;
     ImageSpaceTexture_SetTextureRenderTarget(&pdst, ImageSpaceTexture_GetRenderTarget(textures.m_pBase[1]));
     ImageSpaceTexture_SetTextureRenderTarget(&psrc2, 0x54);
     ImageSpaceEffect* peffect = pEffectList.m_pBase[0];

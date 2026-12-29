@@ -364,7 +364,7 @@ public:
 	void RemoveTemporaryInventoryItems();
 
 	uint64_t          unk00;      // 00
-	uint64_t          unk08;      // 08
+	uint64_t          SourceFiles_pArray;      // 08
 	uint64_t          unk10;      // 10
 	uint64_t          unk18;      // 18
 	BSHandleRefObject handleRef;  // 20
@@ -424,22 +424,22 @@ struct ContainerMenu
 {
     uint8_t pad008[0x1f8];
     ItemSlot* playerItems;
-    uint32_t unk208;
+    uint32_t PlayerInv_StackedEntriesA_iAllocSize;
     uint32_t unk20c;
     uint32_t playerItemCount;
     uint32_t unk214;
     uint8_t playerLocked;
     uint8_t pad219[0x67];
     ItemSlot* containerItems;
-    uint32_t unk288;
+    uint32_t ContainerInv_StackedEntriesA_iAllocSize;
     uint32_t unk28c;
     uint32_t containerItemCount;
     uint32_t unk294;
     uint8_t containerLocked;
     uint8_t pad299[0x187];
-    uint32_t unk420;
-    uint32_t unk424;
-    uint32_t unk428;
+    uint32_t DisableHeavyFunc_fContainerCurrEncumbrance;
+    uint32_t DisableHeavyFunc_fContainerMaxEncumbrance;
+    uint32_t hContainerRef_iBits;
 
     virtual bool GetIsItemEquipped(int index, bool fromContainer);
 };
@@ -463,7 +463,7 @@ bool ContainerMenu::GetIsItemEquipped(int index, bool fromContainer)
             {
                 item = &InventoryUserUIInterface_INVALID_ENTRY;
             }
-            handle = unk428;
+            handle = hContainerRef_iBits;
             owner = &handle;
         }
         else

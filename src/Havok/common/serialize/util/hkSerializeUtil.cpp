@@ -243,8 +243,8 @@ class hkStreamReader {
 public:
     virtual ~hkStreamReader();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual hkBool isOk() const;
 };
 
@@ -278,7 +278,7 @@ struct hkDataWorldDict {
     hkDataWorldDict();
     virtual ~hkDataWorldDict();
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual hkDataObject getContents() const;
 };
 
@@ -2433,7 +2433,7 @@ public:
 class hkDataClassImpl : public hkDataRefCounted
 {
 public:
-    virtual void f1();                  // 08
+    virtual void getWorld();                  // 08
     virtual const char* getName() const; // 10
 };
 
@@ -2489,7 +2489,7 @@ public:
 class hkClassNameRegistry : public hkReferencedObject
 {
 public:
-    virtual void f4();                                                  // 20
+    virtual void getName();                                                  // 20
     virtual const hkClass* getClassByName(const char* name) const = 0;  // 28
 };
 

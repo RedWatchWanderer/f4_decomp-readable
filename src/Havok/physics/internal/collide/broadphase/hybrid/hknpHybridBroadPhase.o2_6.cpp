@@ -42,9 +42,9 @@ class hknpBroadPhase {
 public:
     enum UpdateMode { UPDATE_DEFAULT, UPDATE_ALL };
     virtual ~hknpBroadPhase();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void addBodies();
+    virtual void removeBodies();
+    virtual void markBodiesDirty();
     virtual void update(hknpBody* bodies, UpdateMode mode) = 0;
 };
 

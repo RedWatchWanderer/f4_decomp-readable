@@ -59,13 +59,13 @@ public:
     }
 
 private:
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     long iRefCount;
-    uint32_t unk34;
+    uint32_t eState;
     bool bPausable;
 };
 
@@ -78,47 +78,47 @@ public:
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t SharedData_AnimationBindingMap_pTerminator;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t SharedData_AnimationBindingMap_pTable;
     uint64_t unk70;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t SharedData_mNameToEventID_pTerminator;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t SharedData_mNameToEventID_pTable;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t SharedData_mNameToVariableID_pTerminator;
     uint64_t unkC0;
-    uint64_t unkC8;
+    uint64_t SharedData_mNameToVariableID_pTable;
     uint64_t unkD0;
     uint64_t unkD8;
     uint64_t unkE0;
-    uint64_t unkE8;
+    uint64_t SharedData_mNameToCharacterPropertyID_pTerminator;
     uint64_t unkF0;
-    uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t SharedData_mNameToCharacterPropertyID_pTable;
+    uint64_t SharedData_pRootSubGraph;
     uint64_t unk108;
     uint64_t unk110;
     uint64_t unk118;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
-    uint64_t unk138;
+    uint64_t SharedData_StateMachineTemplateMap_pTerminator;
     uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
+    uint64_t SharedData_StateMachineTemplateMap_pTable;
+    uint64_t SharedData_spGlobalTransitionData_pPtr;
     void* pQueuedHandles;
     BSTArray<BSFixedString, BSTArrayHeapAllocator> unk160;
     BSTArray<BSFixedString, BSTArrayHeapAllocator> unk178;
     BSFixedString unk190;
-    uint64_t unk198;
+    uint64_t IdentifierC_ulIdentifier;
     unsigned __int16 usUseCount;
     unsigned char ucID;
     bool bFinishedLoading;
-    bool unk1A4;
+    bool bFoundSubgraphFilenames;
 };
 
 template <>
@@ -231,12 +231,12 @@ struct BSTDefaultScatterTable
     };
 
     uint64_t unk00;
-    uint32_t unk08;
+    uint32_t iKey;
     unsigned int uiSize;
     unsigned int uiFree;
     unsigned int uiLastFree;
     Entry* pTerminator;
-    uint64_t unk20;
+    uint64_t ppRoot;
     Entry* pTable;
 };
 
@@ -1933,17 +1933,17 @@ public:
 class hkbBehaviorGraphData : public hkReferencedObject
 {
 public:
-    unsigned __int64 unk10;
+    unsigned __int64 m_attributeDefaults_m_data;
     unsigned __int64 unk18;
-    unsigned __int64 unk20;
+    unsigned __int64 m_variableInfos_m_data;
     unsigned __int64 unk28;
-    unsigned __int64 unk30;
+    unsigned __int64 m_characterPropertyInfos_m_data;
     unsigned __int64 unk38;
-    unsigned __int64 unk40;
+    unsigned __int64 m_eventInfos_m_data;
     unsigned __int64 unk48;
-    unsigned __int64 unk50;
+    unsigned __int64 m_variableBounds_m_data;
     unsigned __int64 unk58;
-    unsigned __int64 unk60;
+    unsigned __int64 m_variableInitialValues;
     hkRefPtr<hkbBehaviorGraphStringData> m_stringData;   // 68
 };
 
@@ -1962,33 +1962,33 @@ public:
     void initializeGlobalTransitionData();
     void setGlobalTransitionData(GlobalTransitionData* apData);
 
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
+    unsigned __int64 m_variableBindingSet_m_pntr;
+    unsigned __int64 m_cachedBindables_m_data;
     unsigned __int64 unk20;
     unsigned __int64 unk28;
     hkUlong m_userData;     // 30
     hkStringPtr m_name;     // 38
     unsigned __int64 unk40;
-    unsigned __int64 unk48;
+    unsigned __int64 m_nodeInfo;
     unsigned __int64 unk50;
     unsigned __int64 unk58;
     unsigned __int64 unk60;
     unsigned __int64 unk68;
     unsigned __int64 unk70;
-    unsigned __int64 unk78;
+    unsigned __int64 m_syncInfo;
     unsigned __int64 unk80;
     unsigned __int64 unk88;
-    unsigned __int64 unk90;
+    unsigned __int64 m_uniqueIdPool_m_data;
     unsigned __int64 unk98;
-    unsigned __int64 unka0;
-    unsigned __int64 unka8;
+    unsigned __int64 m_idToStateMachineTemplateMap;
+    unsigned __int64 m_mirroredExternalIdMap_m_data;
     unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
-    unsigned __int64 unkc0;
+    unsigned __int64 m_pseudoRandomGenerator;
+    unsigned __int64 m_rootGenerator_m_pntr;
     hkRefPtr<hkbBehaviorGraphData> m_data;   // c8
-    unsigned __int64 unkd0;
-    unsigned __int64 unkd8;
-    unsigned __int64 unke0;
+    unsigned __int64 m_template_m_pntr;
+    unsigned __int64 m_rootGeneratorClone;
+    unsigned __int64 m_activeNodes;
     hkRefPtr<GlobalTransitionData> m_globalTransitionData;   // e8
 };
 
@@ -2254,11 +2254,11 @@ public:
     void OnLoadFinished();
 
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
+    unsigned __int64 iKey;
+    unsigned __int64 pLeft;
+    unsigned __int64 pRight;
+    unsigned __int64 ppRoot;
+    unsigned __int64 uiParentAndBlack;
     unsigned __int64 unk30;
     unsigned __int64 unk38;
     SharedBehaviorGraphData SharedData;            // 40

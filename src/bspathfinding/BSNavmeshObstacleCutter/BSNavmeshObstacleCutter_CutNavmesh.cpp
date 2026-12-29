@@ -445,19 +445,19 @@ public:
     uint64_t unk98;                                                  // 0x98
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t PreviousEdgeMap_pTerminator;
     uint64_t unkb8;
-    uint64_t unkc0;
+    uint64_t PreviousEdgeMap_pTable;
     uint64_t unkc8;
     uint64_t unkd0;
     uint64_t unkd8;
-    uint64_t unke0;
+    uint64_t PreviousCoverEdgeMap_pTerminator;
     uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
+    uint64_t PreviousCoverEdgeMap_pTable;
+    uint64_t PortalSwapsA_pBuffer;
     uint64_t unk100;
     uint64_t unk108;
-    uint64_t unk110;
+    uint64_t BrokenPortalsA_pBuffer;
     uint64_t unk118;
     uint64_t unk120;
 };
@@ -495,16 +495,16 @@ public:
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
-    uint64_t unkb8;
+    uint64_t CoverMap_pTerminator;
     uint64_t unkc0;
-    uint64_t unkc8;
+    uint64_t CoverMap_pTable;
     uint64_t unkd0;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
     uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
+    uint64_t MeshGrid_GridData;
+    uint64_t Obstacles_pBuffer;
     uint64_t unk108;
     uint64_t unk110;
     ObstacleMap* pTriangleToObstacleMap;                               // 0x118

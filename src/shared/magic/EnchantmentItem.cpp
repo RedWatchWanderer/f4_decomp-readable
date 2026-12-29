@@ -703,12 +703,12 @@ public:
 class TBO_InstanceData : public BSIntrusiveRefCounted {
 public:
     virtual ~TBO_InstanceData();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
+    virtual void GetKeywordData();
+    virtual void DeleteKeywordData();
+    virtual void CreateKeywordData();
+    virtual void GetBlockBashData();
+    virtual void DeleteBlockBashData();
+    virtual void CreateBlockBashData();
     virtual BSTArray<EnchantmentItem*>* GetEnchantments();
     virtual void ClearEnchantments();
     virtual void CreateEnchantments();

@@ -31,7 +31,7 @@ struct Value
 
 struct BSFixedStringCS
 {
-    void* m0;
+    void* pData;
 };
 
 struct BSGFxFunctionHandler : FunctionHandler
@@ -338,17 +338,17 @@ extern "C" void Scaleform_RefCountImpl_Release(void* self);
 
 struct BSGFxFunctionBase {
     void* vtable;
-    void* unk08;
-    uint64_t unk10;
+    void* pHandler_pObject;
+    uint64_t FuncName_pData;
 };
 
 extern "C" void BSGFxFunctionBase_dtor(BSGFxFunctionBase* self)
 {
     self->vtable = &BSGFxFunctionBase_vftable;
-    BSGFxFunctionHandler_ClearFunctionHandler(self->unk08);
-    BSFixedStringCS_dtor(&self->unk10);
-    if (self->unk08 != nullptr) {
-        Scaleform_RefCountImpl_Release(self->unk08);
+    BSGFxFunctionHandler_ClearFunctionHandler(self->pHandler_pObject);
+    BSFixedStringCS_dtor(&self->FuncName_pData);
+    if (self->pHandler_pObject != nullptr) {
+        Scaleform_RefCountImpl_Release(self->pHandler_pObject);
     }
 }
 }   // namespace ns_BSGFxFunctionBase_dtor

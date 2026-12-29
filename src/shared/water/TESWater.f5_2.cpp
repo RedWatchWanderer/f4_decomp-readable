@@ -36,11 +36,11 @@ class NiUpdateData;
 class NiUpdateData
 {
 public:
-    float unknown000;
+    float fTime;
     uint32_t unknown004;
-    uint64_t unknown008;
+    uint64_t pCamera;
     uint64_t unknown010;
-    uint32_t unknown018;
+    uint32_t FadeNodeDepth;
     uint32_t unknown01c;
 };
 
@@ -71,59 +71,59 @@ public:
     virtual void unknownVirtual010();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual BSGeometry* IsGeometry();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
     virtual void unknownVirtual078();
-    virtual void unknown080();
+    virtual void IsNiTriShape();
     virtual void unknownVirtual088();
     virtual void unknownVirtual098();
     virtual void unknownVirtual0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
     virtual void unknownVirtual108();
     virtual void unknownVirtual110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown160b();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
     virtual void SetAppCulled(bool appCulled);
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1a0();
-    virtual void unknown1a8();
-    virtual void unknown1b0();
-    virtual void unknown1b8();
-    virtual void unknown1c0();
-    virtual void unknown1c8();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
 
     void Update(NiUpdateData& updateData);
     // Q14: world axes read through by-value accessors
@@ -132,10 +132,10 @@ public:
     NiPoint3 GetWorldRightVector() const { NiPoint3 kVector; kVector.x = kWorldRow2.x; kVector.y = kWorldRow2.y; kVector.z = kWorldRow2.z; return kVector; }
 
 
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
@@ -151,7 +151,7 @@ public:
     NiPoint3 kWorldRow2;
     float unknown09c;
     NiPoint3 unknown0a0;
-    uint32_t unk0ac;
+    uint32_t m_kWorld_m_fScale;
     uint64_t unk0b0;
     uint64_t unk0b8;
     uint64_t unk0c0;
@@ -162,9 +162,9 @@ public:
     uint64_t unk0e8;
     uint64_t unk0f0;
     uint64_t unk0f8;
-    uint64_t unk100;
-    uint64_t unknown108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t m_uFlags_Flags;
+    uint64_t uiUserData;
     uint64_t unk118;
 };
 
@@ -202,7 +202,7 @@ class BSCullingProcess
 public:
     uint64_t unk000;
     uint64_t unk008;
-    uint64_t unk010;
+    uint64_t m_pkVisibleSet;
     const NiCamera* m_pkCamera;
     uint64_t unk020;
     uint64_t unk028;
@@ -239,18 +239,18 @@ public:
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
-    uint64_t unk138;
+    uint64_t kRoomSharedMap_pTerminator;
     uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
+    uint64_t kRoomSharedMap_pTable;
+    uint64_t pPortalGraphEntry;
     uint64_t unk158;
     uint64_t unk160;
     uint64_t unk168;
     uint64_t unk170;
     uint64_t unk178;
     uint64_t unk180;
-    uint64_t unk188;
-    uint64_t unk190;
+    uint64_t pCompoundFrustum;
+    uint64_t spAccumulator_m_pObject;
     uint64_t unk198;
 };
 
@@ -259,8 +259,8 @@ class TESWaterDisplacement : public NiRefObject
 public:
     unsigned int SetStencilBit();
 
-    uint64_t unk010;
-    uint64_t unk018;
+    uint64_t spWaterMaterial_pPtr;
+    uint64_t pWaterType;
     uint64_t unk020;
     uint8_t ucFlags;
     uint8_t unk029;
@@ -288,16 +288,16 @@ class TESWaterObject : public NiRefObject
 public:
     uint64_t unk010;
     uint64_t unk018;
-    NiAVObject* unknown020;
-    NiAVObject* unknown028;
-    uint64_t unk030;
-    WaterObjectWordFlag* unknown038;
-    WaterObjectByteFlag* unknown040;
-    TESWaterDisplacement* unknown048;
-    uint64_t unk050;
+    NiAVObject* spWaterObject_m_pObject;
+    NiAVObject* spWaterRipplesObject_m_pObject;
+    uint64_t pWaterType;
+    WaterObjectWordFlag* spWaterReflections_m_pObject;
+    WaterObjectByteFlag* spWaterNormals_m_pObject;
+    TESWaterDisplacement* spWaterDisplacement_m_pObject;
+    uint64_t MultiBoundShapeA_pBuffer;
     uint64_t unk058;
     uint64_t unk060;
-    uint8_t unknown068;
+    uint8_t ucFlags;
     uint8_t unk069;
     uint16_t unk06a;
     uint32_t unk06c;
@@ -310,13 +310,13 @@ public:
 
     uint16_t usFlags;
     uint16_t unk012;
-    uint32_t unk014;
+    uint32_t ReflectWaterPlane_m_kNormal_x;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
+    uint64_t spCubeMapCamera_m_pObject;
+    uint64_t spSorter_m_pObject;
+    uint64_t pCullingProcess;
+    uint64_t spWaterMaterial_pPtr;
     uint64_t unk048;
     uint64_t unk050;
     uint64_t unk058;
@@ -333,12 +333,12 @@ public:
     void Update();
 
     uint64_t unk010;
-    uint64_t unk018;
+    uint64_t pWaterType;
     uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
+    uint64_t spWaterMaterial_pPtr;
+    uint64_t hNormalMap01_pEntry;
+    uint64_t hNormalMap02_pEntry;
+    uint64_t hNormalMap03_pEntry;
 };
 
 template <class T, class Allocator>
@@ -383,19 +383,19 @@ struct AutoMemContext
 struct WaterShaderData
 {
     uint64_t unk000;
-    uint32_t unknown008;
-    uint32_t unk00c;
+    uint32_t DeepWaterColor;
+    uint32_t ShallowFogColorRange;
     uint64_t unk010;
     uint64_t unk018;
-    uint32_t unk020;
-    uint32_t unknown024;
-    float unknown028;
-    float unknown02c;
-    float unknown030;
-    uint32_t unk034;
+    uint32_t DeepFogAlphaRange;
+    uint32_t UnderwaterFogColor;
+    float UnderwaterFogAmount;
+    float UnderwaterFogDistNear;
+    float UnderwaterFogDistFar;
+    uint32_t NormalMagnitude;
     uint64_t unk038;
-    float unknown040;
-    uint32_t unk044;
+    float ReflectionAmount;
+    uint32_t FresnelAmount;
     uint64_t unk048;
     uint64_t unk050;
     uint64_t unk058;
@@ -419,11 +419,11 @@ class TESWaterForm
 {
 public:
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t SourceFiles_pArray;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
@@ -432,14 +432,14 @@ public:
     uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
-    uint64_t unk070;
+    uint64_t NoiseTexture0_TextureName_pData;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t NoiseTexture1_TextureName_pData;
     uint64_t unk088;
-    uint64_t unk090;
+    uint64_t NoiseTexture2_TextureName_pData;
     uint64_t unk098;
-    uint64_t unk0a0;
-    uint64_t unk0a8;
+    uint64_t pMaterialType;
+    uint64_t pWaterSound;
     WaterShaderData Data;
 };
 
@@ -452,17 +452,17 @@ public:
 struct TESObjectCELL
 {
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t SourceFiles_pArray;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk030;
     uint64_t unk038;
     uint16_t flags040;
     // Q14: sky-lighting cell flag bit (bit 7 of cell flags)
     bool UsesSkyLighting() const { return (flags040 & 0x80) != 0; }
-    uint16_t unk042;
+    uint16_t sCellGameFlags;
     uint32_t unk044;
 };
 
@@ -490,26 +490,26 @@ inline NiColor ToLinear(const NiColor& color)
 struct Sky
 {
     uint64_t unk000;
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
+    uint64_t spRoot_m_pObject;
+    uint64_t spMoonsRoot_m_pObject;
+    uint64_t spAuroraRoot_m_pObject;
+    uint64_t hAurora3d_pEntry;
+    uint64_t pExtLightingOverride;
     uint64_t unk030;
     uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0a0;
+    uint64_t pCurrentClimate;
+    uint64_t pCurrentWeather;
+    uint64_t pLastWeather;
+    uint64_t pDefaultWeather;
+    uint64_t pOverrideWeather;
+    uint64_t pCurrentRegion;
+    uint64_t pAtmosphere;
+    uint64_t pStars;
+    uint64_t pSun;
+    uint64_t pClouds;
+    uint64_t pMasser;
+    uint64_t pSecunda;
+    uint64_t pPrecip;
     NiColor kSkyColorA8;
     uint32_t unk0b4;
     uint64_t unk0b8;
@@ -543,23 +543,23 @@ public:
 
     uint64_t unk000;
     uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
+    uint64_t pGridDistantA;
+    uint64_t pGridCellA;
+    uint64_t pObjRoot;
+    uint64_t pLODLandRoot;
+    uint64_t pObjLODWaterRoot;
+    uint64_t pObjLight;
+    uint64_t pObjFog;
     uint64_t unk048;
     uint64_t unk050;
     TESObjectCELL* pInteriorCell;
-    uint64_t unk060;
-    uint64_t unk068;
+    uint64_t pInteriorBuffer;
+    uint64_t pExteriorBuffer;
     uint64_t unk070;
     uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
+    uint64_t pfnTACCallbackFunc;
+    uint64_t pTACCallbackData;
+    uint64_t pTACRegionFilter;
     Sky* pSky;
 };
 
@@ -586,19 +586,19 @@ struct ImageSpaceManager
     uint64_t unk000;
     uint64_t unk008;
     uint64_t unk010;
-    DepthOfFieldHolder* unknown018;
+    DepthOfFieldHolder* pEffectList_m_pBase;
     uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
+    uint64_t spScreenTriShape_m_pObject;
+    uint64_t spScreenTriShapeColors_m_pObject;
+    uint64_t spDynamicScreenTriShape_m_pObject;
+    uint64_t spPartialScreenTriShape_m_pObject;
     uint64_t unk048;
     uint64_t unk050;
     uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
+    uint64_t pBaseData;
+    uint64_t pOverRideBaseData;
+    uint64_t pUnderwaterBaseData;
+    uint64_t pConsoleBaseData;
     uint64_t unk080;
     uint64_t unk088;
     uint64_t unk090;
@@ -665,7 +665,7 @@ public:
     BSTArray<NiPointer<TESWaterDisplacement>, BSTArrayHeapAllocator> WaterDisplacements;
     uint64_t unk078;
     uint64_t unk080;
-    uint64_t unk088;
+    uint64_t spWaterRoot_m_pObject;
     TESWaterForm* pCurrentWaterType;
     uint64_t unk098;
     TESWorldSpace* pCustomWorldSpace;
@@ -680,16 +680,16 @@ public:
     unsigned int iLastFrameCounter;
     float fCameraWaterHeight;
     bool bForceWaterUpdate;
-    uint8_t unk0bd;
+    uint8_t bDisplayWaterSoundPlacement;
     uint16_t unk0be;
     uint64_t unk0c0;
     uint64_t unk0c8;
     uint64_t unk0d0;
     uint64_t unk0d8;
-    uint64_t unk0e0;
+    uint64_t WadingWaterMap_m_ppkHashTable;
     uint64_t unk0e8;
-    uint64_t unk0f0;
-    uint64_t unk0f8;
+    uint64_t ActorsInWaterList_m_pkHead;
+    uint64_t ActorsInWaterList_m_pkTail;
     uint64_t unk100;
     bool bSkipNextUpdate;
     uint8_t unk109;
@@ -796,7 +796,7 @@ void TESWaterSystem::UpdateWaterSystem(BSCullingProcess* apCullingProcess)
             maxZ = maxZ > kNearQuadZ[i] ? maxZ : kNearQuadZ[i];
 
         // Q14: depth-of-field pointer read once before the branches
-        ImageSpaceEffectDepthOfField* pDepthOfField = ImageSpaceManager_pInstance->unknown018->unknown030;
+        ImageSpaceEffectDepthOfField* pDepthOfField = ImageSpaceManager_pInstance->pEffectList_m_pBase->unknown030;
         if (minZ == maxZ)
         {
             BSShaderManager_St_fWaterIntersect = bUnderWater ? 1.0f : 0.0f;
@@ -853,10 +853,10 @@ void TESWaterSystem::UpdateWaterSystem(BSCullingProcess* apCullingProcess)
         NiColorA color;
         if (tes_2->GetWorldSpace() && tes_2->GetWorldSpace()->GetWaterType())
         {
-            unsigned int colour = tes_2->GetWorldSpace()->GetWaterType()->Data.unknown008;
+            unsigned int colour = tes_2->GetWorldSpace()->GetWaterType()->Data.DeepWaterColor;
             // Q14: water type fetched again after the colour read
             TESWaterForm* pWaterType = tes_2->GetWorldSpace()->GetWaterType();
-            BSWaterShader_WorldSpaceDeepWaterColor = ToLinearA(MakeColor(colour, pWaterType->Data.unknown040));
+            BSWaterShader_WorldSpaceDeepWaterColor = ToLinearA(MakeColor(colour, pWaterType->Data.ReflectionAmount));
         }
         else
         {
@@ -883,7 +883,7 @@ void TESWaterSystem::UpdateWaterSystem(BSCullingProcess* apCullingProcess)
             for (int index = (int)WaterObjects.QSize() - 1; index >= 0; --index)
             {
                 TESWaterObject* waterObject = WaterObjects[index];
-                BSGeometry* geometry = waterObject->unknown020->IsGeometry();
+                BSGeometry* geometry = waterObject->spWaterObject_m_pObject->IsGeometry();
                 if (geometry)
                 {
                     if (geometry->GetRefCount() == 1)
@@ -895,35 +895,35 @@ void TESWaterSystem::UpdateWaterSystem(BSCullingProcess* apCullingProcess)
                     {
                         WaterGeometryData* geometryData = geometry->unknown138;
                         geometryData->unknown074 = 0;
-                        if (!(waterObject->unknown020->unknown108 & 1) && ComputeWaterVisibility(waterObject, viewPoint, apCullingProcess))
+                        if (!(waterObject->spWaterObject_m_pObject->m_uFlags_Flags & 1) && ComputeWaterVisibility(waterObject, viewPoint, apCullingProcess))
                         {
-                            waterObject->unknown068 |= 1;
-                            if (waterObject->unknown038 && !bUnderWater)
-                                waterObject->unknown038->unknown010 |= 1;
-                            if (waterObject->unknown040)
-                                waterObject->unknown040->unknown010 |= 1;
-                            if (waterObject->unknown048)
+                            waterObject->ucFlags |= 1;
+                            if (waterObject->spWaterReflections_m_pObject && !bUnderWater)
+                                waterObject->spWaterReflections_m_pObject->unknown010 |= 1;
+                            if (waterObject->spWaterNormals_m_pObject)
+                                waterObject->spWaterNormals_m_pObject->unknown010 |= 1;
+                            if (waterObject->spWaterDisplacement_m_pObject)
                             {
-                                unsigned int stencilBit = waterObject->unknown048->SetStencilBit();
+                                unsigned int stencilBit = waterObject->spWaterDisplacement_m_pObject->SetStencilBit();
                                 if (stencilBit)
                                 {
-                                    waterObject->unknown048->ucFlags |= 1;
+                                    waterObject->spWaterDisplacement_m_pObject->ucFlags |= 1;
                                     geometryData->unknown074 = 1 << stencilBit;
                                 }
                             }
-                            if (waterObject->unknown028 && !(waterObject->unknown028->unknown108 & 1))
+                            if (waterObject->spWaterRipplesObject_m_pObject && !(waterObject->spWaterRipplesObject_m_pObject->m_uFlags_Flags & 1))
                             {
                                 NiUpdateData tmp;
-                                tmp.unknown000 = BSShaderManager_St_fTimerValues_2;
-                                tmp.unknown008 = 0;
+                                tmp.fTime = BSShaderManager_St_fTimerValues_2;
+                                tmp.pCamera = 0;
                                 tmp.unknown010 = 1;
-                                tmp.unknown018 = 0;
-                                waterObject->unknown028->Update(tmp);
+                                tmp.FadeNodeDepth = 0;
+                                waterObject->spWaterRipplesObject_m_pObject->Update(tmp);
                             }
                         }
                         else
                         {
-                            WaterObjects[index]->unknown068 &= ~1;
+                            WaterObjects[index]->ucFlags &= ~1;
                         }
                     }
                 }
@@ -932,7 +932,7 @@ void TESWaterSystem::UpdateWaterSystem(BSCullingProcess* apCullingProcess)
 
         if (bNearFrustum && pwaterForm)
         {
-            unsigned int colour = pwaterForm->Data.unknown024;
+            unsigned int colour = pwaterForm->Data.UnderwaterFogColor;
             unsigned char r = (unsigned char)colour;
             unsigned char g = (unsigned char)((unsigned short)colour >> 8);
             unsigned char b = (unsigned char)(colour >> 16);
@@ -941,15 +941,15 @@ void TESWaterSystem::UpdateWaterSystem(BSCullingProcess* apCullingProcess)
             color.g = g * (1.0f / 255.0f);
             color.b = b * (1.0f / 255.0f);
             BSWaterShader_kUnderwaterFogColor = ToLinearA(color);
-            color.r = pwaterForm->Data.unknown030;
-            color.g = pwaterForm->Data.unknown02c;
-            color.b = pwaterForm->Data.unknown028;
+            color.r = pwaterForm->Data.UnderwaterFogDistFar;
+            color.g = pwaterForm->Data.UnderwaterFogDistNear;
+            color.b = pwaterForm->Data.UnderwaterFogAmount;
             color.a = 0.0f;
             BSWaterShader_kUnderwaterFogParams = color;
         }
         else if (bUnderWater && pCurrentWaterType)
         {
-            unsigned int colour = pCurrentWaterType->Data.unknown024;
+            unsigned int colour = pCurrentWaterType->Data.UnderwaterFogColor;
             unsigned char r = (unsigned char)colour;
             unsigned char g = (unsigned char)((unsigned short)colour >> 8);
             unsigned char b = (unsigned char)(colour >> 16);
@@ -958,9 +958,9 @@ void TESWaterSystem::UpdateWaterSystem(BSCullingProcess* apCullingProcess)
             color.g = g * (1.0f / 255.0f);
             color.b = b * (1.0f / 255.0f);
             BSWaterShader_kUnderwaterFogColor = ToLinearA(color);
-            color.r = pCurrentWaterType->Data.unknown030;
-            color.g = pCurrentWaterType->Data.unknown02c;
-            color.b = pCurrentWaterType->Data.unknown028;
+            color.r = pCurrentWaterType->Data.UnderwaterFogDistFar;
+            color.g = pCurrentWaterType->Data.UnderwaterFogDistNear;
+            color.b = pCurrentWaterType->Data.UnderwaterFogAmount;
             color.a = 0.0f;
             BSWaterShader_kUnderwaterFogParams = color;
         }

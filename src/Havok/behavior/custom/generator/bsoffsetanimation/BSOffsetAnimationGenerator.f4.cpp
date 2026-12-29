@@ -9,11 +9,11 @@ extern hkError* hkSingleton_hkError_s_instance;
 
 class hkaAnimation : public hkReferencedObject {
 public:
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
+    virtual void sampleTracks();
+    virtual void samplePartialTracks();
+    virtual void sampleIndividualTransformTracks();
+    virtual void sampleIndividualFloatTracks();
+    virtual void getSizeInBytes();
     virtual int getNumOriginalFrames() const;
 
     __forceinline void getFrameAndDelta(hkReal time, hkUint32& frameOut, hkReal& deltaOut) const;

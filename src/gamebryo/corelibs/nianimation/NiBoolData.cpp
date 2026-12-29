@@ -11,9 +11,9 @@ class NiBinaryStream
 public:
     virtual void Slot00();
     virtual void Slot08();
-    virtual void Slot10();
-    virtual void Slot18();
-    virtual void Slot20();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t DoRead(void* pvBuffer, uint32_t uiBytes);
 
     uint64_t m_uiAbsoluteCurrentPos;

@@ -99,13 +99,13 @@ struct RADIO_DATA {
     {
         fFrequency = kInvalidFreq;
         fMinWeakSignalRange = kInvalidFreq;
-        unk08 = 0;
+        fMaxWeakSignalRange = 0;
         bIgnoreDistanceCheck = false;
     }
 
     float fFrequency;
     float fMinWeakSignalRange;
-    uint32_t unk08;
+    uint32_t fMaxWeakSignalRange;
     bool bIgnoreDistanceCheck;
 };
 
@@ -113,8 +113,8 @@ class BaseExtraList {
 public:
     bool HasExtra(unsigned char type) const;
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pHead;
+    uint64_t ppTail;
     uint64_t pFlags;
 };
 

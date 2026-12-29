@@ -258,7 +258,7 @@ struct BGSProcessParams
     Actor* pActor;
     void* source;
     void* key;
-    uint8_t unk18[0x10];
+    uint8_t pAction[0x10];
     float delta;
 };
 
@@ -328,7 +328,7 @@ struct ActionTable
 {
     uint8_t unk00[0xc];
     uint32_t capacity;
-    uint8_t unk10[8];
+    uint8_t spTargetRef_m_pObject[8];
     ActionEntry* sentinel;
     uint8_t unk20[0x1800];
     ActionEntry* entries;
@@ -412,9 +412,9 @@ public:
 protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget, Data aData);
 public:
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t spRef_m_pObject;
+    uint64_t spTargetRef_m_pObject;
+    uint64_t pAction;
     uint64_t unk20;
 };
 
@@ -428,7 +428,7 @@ public:
 class BGSActionData : public ActionInput, public ActionOutput
 {
 public:
-    BGSActionData(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget, const Data& aData) : ActionInput(aePriority, apSource, apAction, apTarget, aData), ActionOutput(), result(0), unk50(0), unk58(0)
+    BGSActionData(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget, const Data& aData) : ActionInput(aePriority, apSource, apAction, apTarget, aData), ActionOutput(), result(0), uiSequenceIndex(0), uiFlags(0)
     {
         unk40 = _mm_setzero_si128();
     }
@@ -436,9 +436,9 @@ public:
     uint32_t result;
     uint8_t unk3c[4];
     __m128i unk40;
-    uint32_t unk50;
+    uint32_t uiSequenceIndex;
     uint8_t unk54[4];
-    uint32_t unk58;
+    uint32_t uiFlags;
 };
 
 class TESActionData : public BGSActionData
@@ -1257,12 +1257,12 @@ public:
     }
     void operator delete(void* memory);
 
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     UnkList unk08;
-    uint32_t unk28;
-    uint64_t unk30;
+    uint32_t uiFlags;
+    uint64_t pFlagOverrides;
 };
 
 class BGSProcedureUseMagic : public BGSProcedureBase

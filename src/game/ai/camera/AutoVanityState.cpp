@@ -373,12 +373,12 @@ public:
     void GetRotation(NiQuaternion& rotation) const;   // AutoVanityState's GetRotation (src: CommonLibF4 TESCamera.h, slot 0C)
 
     unsigned char unknown020[0x8];
-    float unknown028;   // 028
+    float fAutoVanityRot;   // 028
 };
 
 void AutoVanityState::GetRotation(NiQuaternion& rotation) const
 {
-    rotation.FromEulerAnglesXYZ(0.0f, 0.0f, unknown028);
+    rotation.FromEulerAnglesXYZ(0.0f, 0.0f, fAutoVanityRot);
 }
 }   // namespace ns_AutoVanityState_GetRotation
 

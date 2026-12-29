@@ -128,10 +128,10 @@ class TESModel
 {
 public:
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t cModel_pData;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unk28;
 };
 
@@ -200,11 +200,11 @@ class NiAVObject
 {
 public:
     virtual void vf00();
-    virtual void vf08();
-    virtual void vf10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf18();
     virtual void vf20();
-    virtual void vf28();
+    virtual void IsSwitchNode();
     virtual NiNode* IsNode();
 
     uint64_t unk008, unk010, unk018, unk020;
@@ -229,21 +229,21 @@ class TBO_InstanceData
 {
 public:
     virtual void vf00();
-    virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
-    virtual void vf28();
-    virtual void vf30();
-    virtual void vf38();
-    virtual void vf40();
-    virtual void vf48();
+    virtual void GetKeywordData();
+    virtual void DeleteKeywordData();
+    virtual void CreateKeywordData();
+    virtual void GetBlockBashData();
+    virtual void DeleteBlockBashData();
+    virtual void CreateBlockBashData();
+    virtual void GetEnchantmentArray();
+    virtual void DeleteEnchantmentArray();
+    virtual void CreateEnchantmentArray();
     virtual const MaterialSwapArray* GetMaterialSwaps() const;
-    virtual void vf58();
-    virtual void vf60();
-    virtual void vf68();
-    virtual void vf70();
-    virtual void vf78();
+    virtual void DeleteMaterialSwapArray();
+    virtual void CreateMaterialSwapArray();
+    virtual void GetWeight();
+    virtual void GetValue();
+    virtual void GetHealth();
     virtual float GetColorRemappingIndex() const;
 };
 
@@ -1041,7 +1041,7 @@ class BSLightingShaderProperty;
 class BSShaderMaterial {
 public:
     char unk00[0x30];
-    uint32_t unk30;
+    uint32_t uiUniqueCode;
 };
 
 void BSShaderProperty_SetMaterial(BSLightingShaderProperty* property, BSShaderMaterial* material, bool unk);
@@ -1059,7 +1059,7 @@ public:
 bool BSLightingShaderProperty::ApplyMaterial()
 {
     BSShaderMaterial* material = shaderMaterial;
-    bool apply = material->unk30 == 0;
+    bool apply = material->uiUniqueCode == 0;
     if (apply) {
         BSShaderProperty_SetMaterial(this, material, true);
     }

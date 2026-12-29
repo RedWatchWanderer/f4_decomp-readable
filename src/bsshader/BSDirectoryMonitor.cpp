@@ -144,7 +144,7 @@ struct BSDirectoryMonitorThread {
     uint8_t unk08[0x48];
     void* handle50;
     void* handle58;
-    uint64_t unk60;
+    uint64_t pReceiver;
     uint8_t unk68[0x8];
     uint8_t flag70;
 };
@@ -153,7 +153,7 @@ extern "C" void BSDirectoryMonitorThread_dtor(BSDirectoryMonitorThread* self)
 {
     self->flag70 = 1;
     self->vtable = &BSDirectoryMonitorThread_vftable;
-    self->unk60 = 0;
+    self->pReceiver = 0;
     CloseHandle(self->handle58);
     CloseHandle(self->handle50);
     BSThread_dtor(self);

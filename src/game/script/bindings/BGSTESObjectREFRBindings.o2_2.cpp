@@ -11556,7 +11556,7 @@ struct ScriptResult;
 struct ScriptVariable
 {
     uint32_t type;
-    uint32_t unk04;
+    uint32_t data_fValue;
     float floatValue;
 };
 

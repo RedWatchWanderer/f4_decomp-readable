@@ -79,17 +79,17 @@ public:
         BSRenderPass* pPassList;
     };
 
-    virtual void v2();  virtual void v3();  virtual void v4();  virtual void v5();
-    virtual void v6();  virtual void v7();  virtual void v8();  virtual void v9();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
-    virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
-    virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
-    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();
-    virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
-    virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41();
-    virtual void v42();
+    virtual void GetRTTI();  virtual void v3();  virtual void v4();  virtual void IsSwitchNode();
+    virtual void IsFadeNode();  virtual void IsMultiBoundNode();  virtual void IsGeometry();  virtual void IsTriStrips();
+    virtual void IsTriShape(); virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape(); virtual void IsParticlesGeom();
+    virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight(); virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables();
+    virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject();
+    virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup();
+    virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void Type(); virtual void Update();
+    virtual void SetupGeometry();
     virtual RenderPassArray* GetRenderPasses(BSGeometry* apGeometry, unsigned int auiPassEnum, BSShaderAccumulator* apAccumulator) = 0; // slot 43 (+0x158)
 };
 
@@ -300,13 +300,13 @@ class ImageSpaceEffect
 {
 public:
     virtual ~ImageSpaceEffect();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void Render();
+    virtual void Dispatch();
+    virtual void Setup();
+    virtual void Shutdown();
+    virtual void BorrowTextures();
+    virtual void ReturnTextures();
+    virtual void UpdateComputeShaderParam();
     virtual bool IsActive(); // slot 8 (+0x40)
 
     unsigned char pad08[0xA8];

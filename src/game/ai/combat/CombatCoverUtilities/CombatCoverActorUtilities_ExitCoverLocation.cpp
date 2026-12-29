@@ -81,7 +81,7 @@ public:
     CombatBlackboard* pCombatBlackboard;
     uintptr_t unk60;
     uintptr_t unk68;
-    unsigned int unk70;
+    unsigned int hLastTarget_iBits;
     COMBAT_STANCE eCurrentStance;
 };
 

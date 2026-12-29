@@ -338,7 +338,7 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // src: reasoned name
 struct hkaBone
 {
-    uint64_t unk00; // src: reasoned name
+    uint64_t m_name_m_stringAndFlag; // src: reasoned name
     uint64_t unk08; // src: reasoned name
 };
 
@@ -348,8 +348,8 @@ class hkaSkeleton
 public:
     uint64_t unk00;              // src: reasoned name
     uint64_t unk08;              // src: reasoned name
-    uint64_t unk10;              // src: reasoned name
-    uint64_t unk18;              // src: reasoned name
+    uint64_t m_name_m_stringAndFlag;              // src: reasoned name
+    uint64_t m_parentIndices_m_data;              // src: reasoned name
     uint64_t unk20;              // src: reasoned name
     hkArray<hkaBone> m_bones;    // src: reasoned name
 };
@@ -359,11 +359,11 @@ class hknpRagdoll
 public:
     uint64_t unk00;          // src: reasoned name
     uint64_t unk08;          // src: reasoned name
-    uint64_t unk10;          // src: reasoned name
-    uint64_t unk18;          // src: reasoned name
-    uint64_t unk20;          // src: reasoned name
+    uint64_t m_data_m_pntr;          // src: reasoned name
+    uint64_t m_world_m_pntr;          // src: reasoned name
+    uint64_t m_bodyIds_m_data;          // src: reasoned name
     uint64_t unk28;          // src: reasoned name
-    uint64_t unk30;          // src: reasoned name
+    uint64_t m_constraintIds_m_data;          // src: reasoned name
     uint64_t unk38;          // src: reasoned name
     hkaSkeleton* m_skeleton; // src: reasoned name
 };
@@ -394,7 +394,7 @@ namespace hknpRagdollKeyFrameHierarchyUtility
         uint64_t unk28;         // src: reasoned name
         uint64_t unk30;         // src: reasoned name
         uint64_t unk38;         // src: reasoned name
-        uint64_t unk40;         // src: reasoned name
+        uint64_t m_controlDatas_m_data;         // src: reasoned name
         uint64_t unk48;         // src: reasoned name
         uint64_t unk50;         // src: reasoned name
         uint64_t unk58;         // src: reasoned name
@@ -418,11 +418,11 @@ public:
     uint64_t unk08;                                                  // src: reasoned name
     hknpRagdoll* m_ragdoll;                                          // src: reasoned name
     uint64_t unk18;                                                  // src: reasoned name
-    uint64_t unk20;                                                  // src: reasoned name
+    uint64_t m_desiredPose_m_data;                                                  // src: reasoned name
     uint64_t unk28;                                                  // src: reasoned name
-    uint64_t unk30;                                                  // src: reasoned name
+    uint64_t m_boneStrengths_m_data;                                                  // src: reasoned name
     uint64_t unk38;                                                  // src: reasoned name
-    uint64_t unk40;                                                  // src: reasoned name
+    uint64_t m_controlDatas_m_data;                                                  // src: reasoned name
     uint64_t unk48;                                                  // src: reasoned name
     hknpRagdollKeyFrameHierarchyUtility::RagdollControl m_control;   // src: reasoned name
     hkArray<hknpRagdollKeyFrameHierarchyUtility::WorkElem> m_workElems; // src: reasoned name

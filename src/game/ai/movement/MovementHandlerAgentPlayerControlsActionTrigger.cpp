@@ -240,7 +240,7 @@ namespace ns_MovementHandlerAgentPlayerControlsActionTrigger_Deactivate {
 struct MovementHandlerAgentPlayerControlsActionTrigger {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
     uint64_t unk18;
     int triggerId;  // 0x20
 };

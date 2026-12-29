@@ -422,7 +422,7 @@ struct hknpManifoldCollisionCache
     unsigned int m_bodyB;
     unsigned char m_type;
     unsigned char m_sizeDiv16;
-    unsigned short unk0a;
+    unsigned short m_scratch;
     unsigned short m_linearTim;
     unsigned short m_qualityFlagsOrTriggerFlags;
     unsigned char m_vertexIds[4];
@@ -430,7 +430,7 @@ struct hknpManifoldCollisionCache
     unsigned char m_propertyKeysUsed;
     unsigned short m_shapeBmaterialId;
     unsigned int m_propertyOffsets;
-    unsigned int unk1c;
+    unsigned int m_separatingNormal_m_packed;
     hkHalf m_frictionRhsMultiplier;
     unsigned char m_manifoldIndex;
     unsigned char m_solverInfoFlags;
@@ -443,7 +443,7 @@ struct hknpManifoldCollisionCache
     hkHalf m_maxImpulse;
     unsigned char m_fractionOfClippedImpulseToApply;
     unsigned char m_numContactPoints;
-    unsigned int unk3c;
+    unsigned int m_scratch2;
     hkVector4f m_integratedFrictionRhs;
 };
 
@@ -753,7 +753,7 @@ struct hknpManifoldCollisionCache
     unsigned int m_bodyB;
     unsigned char m_type;
     unsigned char m_sizeDiv16;
-    unsigned short unk0a;
+    unsigned short m_scratch;
     unsigned short m_linearTim;
     unsigned short m_qualityFlagsOrTriggerFlags;
     unsigned char m_vertexIds[4];
@@ -761,7 +761,7 @@ struct hknpManifoldCollisionCache
     unsigned char m_propertyKeysUsed;
     unsigned short m_shapeBmaterialId;
     unsigned int m_propertyOffsets;
-    unsigned int unk1c;
+    unsigned int m_separatingNormal_m_packed;
     hkHalf m_frictionRhsMultiplier;
     unsigned char m_manifoldIndex;
     unsigned char m_solverInfoFlags;
@@ -774,7 +774,7 @@ struct hknpManifoldCollisionCache
     hkHalf m_maxImpulse;
     unsigned char m_fractionOfClippedImpulseToApply;
     unsigned char m_numContactPoints;
-    unsigned int unk3c;
+    unsigned int m_scratch2;
     hkVector4f m_integratedFrictionRhs;
 };
 
@@ -1084,7 +1084,7 @@ struct hknpManifoldCollisionCache
     unsigned int m_bodyB;
     unsigned char m_type;
     unsigned char m_sizeDiv16;
-    unsigned short unk0a;
+    unsigned short m_scratch;
     unsigned short m_linearTim;
     unsigned short m_qualityFlagsOrTriggerFlags;
     unsigned char m_vertexIds[4];
@@ -1092,7 +1092,7 @@ struct hknpManifoldCollisionCache
     unsigned char m_propertyKeysUsed;
     unsigned short m_shapeBmaterialId;
     unsigned int m_propertyOffsets;
-    unsigned int unk1c;
+    unsigned int m_separatingNormal_m_packed;
     hkHalf m_frictionRhsMultiplier;
     unsigned char m_manifoldIndex;
     unsigned char m_solverInfoFlags;
@@ -1105,7 +1105,7 @@ struct hknpManifoldCollisionCache
     hkHalf m_maxImpulse;
     unsigned char m_fractionOfClippedImpulseToApply;
     unsigned char m_numContactPoints;
-    unsigned int unk3c;
+    unsigned int m_scratch2;
     hkVector4f m_integratedFrictionRhs;
 };
 

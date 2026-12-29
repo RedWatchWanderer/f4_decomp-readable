@@ -78,24 +78,24 @@ public:
     hkDisplayBox();
 
     void* vtable00;
-    uint32_t unk08;   // 08
+    uint32_t m_memSizeAndRefCount;   // 08
     uint8_t pad0C[0x4];
-    uint64_t unk10;   // 10
+    uint64_t m_geometry;   // 10
     uint8_t pad18[0x8];
     __m128 unk20;   // 20
     __m128 unk30;   // 30
     __m128 unk40;   // 40
     __m128 unk50;   // 50
-    uint32_t unk60;   // 60
+    uint32_t m_type;   // 60
     uint8_t pad64[0xc];
     struct { __m128 unk00; } m_halfExtents;   // 70 hkVector4f
 };
 
 hkDisplayBox::hkDisplayBox()
 {
-    unk08 = (uint32_t)0xffff0001;
-    unk10 = 0;
-    unk60 = (uint32_t)0x2;
+    m_memSizeAndRefCount = (uint32_t)0xffff0001;
+    m_geometry = 0;
+    m_type = (uint32_t)0x2;
     ((void**)this)[0] = (void*)hkDisplayGeometry_vftable;
     unk20 = g_vectorfConstants_29_m128_f32_0;
     unk30 = g_vectorfConstants_30_m128_f32_0;

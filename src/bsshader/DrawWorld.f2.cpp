@@ -167,13 +167,13 @@ class NiAVObject
 {
 public:
     virtual ~NiAVObject();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual NiNode* IsNode();          // 0x20
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual BSGeometry* IsGeometry();  // 0x40
 
     unsigned char pad08[0x118];

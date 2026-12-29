@@ -94,9 +94,9 @@ class BSShaderAccumulator : public NiRefObject {
 public:
   BSShaderAccumulator(BATCHRENDERER_CREATION_MODE aeMode);
   char pad[0x560 - 0x10];
-  unsigned field560;
+  unsigned eRenderMode;
   char pad2[0x580 - 0x564];
-  unsigned field580;
+  unsigned uiDepthPassIndex;
   char tail[0x590 - 0x584];
 };
 
@@ -160,7 +160,7 @@ BSShadowParabolicLight::BSShadowParabolicLight(bool abOmni) {
   BSShadowLight::SetShadowMapCount(abOmni ? 2 : 1);
   Map(0).spCamera = new NiCamera;
   Map(0).spAccumulator = new BSShaderAccumulator(BCM_DEFAULT);
-  Map(0).spAccumulator->field560 = 0x11;
+  Map(0).spAccumulator->eRenderMode = 0x11;
   unsigned size = BSShadowLight_uiPrimaryResolution;
   Map(0).kShadowMapRect.left = 0;
   Map(0).kShadowMapRect.right = size;
@@ -178,8 +178,8 @@ BSShadowParabolicLight::BSShadowParabolicLight(bool abOmni) {
     Map(1).iShadowMapIndex = 1;
     Map(1).spCamera = new NiCamera;
     Map(1).spAccumulator = new BSShaderAccumulator(BCM_DEFAULT);
-    Map(1).spAccumulator->field560 = 0x11;
-    Map(1).spAccumulator->field580 = 1;
+    Map(1).spAccumulator->eRenderMode = 0x11;
+    Map(1).spAccumulator->uiDepthPassIndex = 1;
     Map(1).bClearRenderTarget = false;
   } else {
     Map(0).iShadowMap = BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(&BSGraphics_gRenderTargetManager);
@@ -259,15 +259,15 @@ public:
 
     void* vftable;
     unsigned char pad_0008[0x114];
-    bool field_11c;
-    bool field_11d;
-    bool field_11e;
-    bool field_11f;
+    bool m_bCameraRelatedUpdates;
+    bool bUpdateAccumulateFlag;
+    bool bIgnorePreprocess;
+    bool bCustomCullPlanes;
     unsigned char pad_0120[0x30];
-    void* field_150;
-    unsigned int field_158;
+    void* pPortalGraphEntry;
+    unsigned int kCullMode;
     unsigned char pad_015c[0x2c];
-    void* field_188;
+    void* pCompoundFrustum;
     unsigned char pad_0190[0x18];
 };
 
@@ -297,7 +297,7 @@ public:
     unsigned char pad_00c0[0x80];
     BSParabolicCullingProcess* pCullingProcess;
     unsigned char pad_0148[0x2b];
-    bool field_173;
+    bool bPortalStrict;
     unsigned char pad_0174[0x1c];
 };
 
@@ -362,13 +362,13 @@ void BSShadowParabolicLight::Accumulate(BSCullingGroup*) {
         kpbculler.SetCamera(spCamera, pLight->fRadius, false);
         kpbculler.SetBackAccumulator(spBackAccumulator);
         kpbculler.SetAccumulator(spAccumulator);
-        kpbculler.field_11e = true;
-        kpbculler.field_158 = (field_173 != false) ? 4 : 3;
-        kpbculler.field_188 = nullptr;
-        kpbculler.field_11c = false;
-        void* pCompoundFrustum = pCullingProcess ? pCullingProcess->field_150 : nullptr;
-        kpbculler.field_150 = pCompoundFrustum;
-        kpbculler.field_11f = false;
+        kpbculler.bIgnorePreprocess = true;
+        kpbculler.kCullMode = (bPortalStrict != false) ? 4 : 3;
+        kpbculler.pCompoundFrustum = nullptr;
+        kpbculler.m_bCameraRelatedUpdates = false;
+        void* pCompoundFrustum = pCullingProcess ? pCullingProcess->pPortalGraphEntry : nullptr;
+        kpbculler.pPortalGraphEntry = pCompoundFrustum;
+        kpbculler.bCustomCullPlanes = false;
     }
 
     if (bHasObjects) {
@@ -378,7 +378,7 @@ void BSShadowParabolicLight::Accumulate(BSCullingGroup*) {
     }
 
     if (spAccumulator) {
-        kpbculler.field_150 = nullptr;
+        kpbculler.pPortalGraphEntry = nullptr;
     }
 }
 }   // namespace ns_BSShadowParabolicLight_Accumulate

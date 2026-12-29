@@ -51,12 +51,12 @@ protected:
 // src: RTTI
 class NiPSysColorModifier : public NiPSysModifier {
 public:
-    NiPSysColorModifier() : field030(0), field038(0), field03c(0.0f) {}
+    NiPSysColorModifier() : m_spColorData_m_pObject(0), m_fLoKeyTime(0), m_fHiKeyTime(0.0f) {}
     static NiObject* CreateObject();
 
-    void* field030;  // src: reasoned (+0x30)
-    uint32_t field038;  // src: reasoned (+0x38)
-    float field03c;  // src: reasoned (+0x3c)
+    void* m_spColorData_m_pObject;  // src: reasoned (+0x30)
+    uint32_t m_fLoKeyTime;  // src: reasoned (+0x38)
+    float m_fHiKeyTime;  // src: reasoned (+0x3c)
 };
 
 // Makes an empty object for the stream loader.  src: PC_PDB_2019 0x141c6dc20

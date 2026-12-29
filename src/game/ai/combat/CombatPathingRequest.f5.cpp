@@ -191,13 +191,13 @@ struct MeanderSettingsData {
 class BSPathingRequest : public BSIntrusiveRefCounted {
 public:
     virtual ~BSPathingRequest();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
     virtual void Slot08();
     virtual bool StartSearch(CombatNavmeshSearch* apSearch);
 
@@ -315,8 +315,8 @@ template <class TNode, class TLink, unsigned int UI_MAX_LINKS>
 class AStarSearch : public AStarSearchBase {
 public:
     virtual ~AStarSearch();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void GetType();
+    virtual void CopyTo();
     virtual void AddStartNode(const BSFastNavmeshTriLocation& arLocation, float afCost); // slot 3 (+0x18)
 
     void ClearSearchData();

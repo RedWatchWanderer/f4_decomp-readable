@@ -85,15 +85,15 @@ public:
     hkDisplayCone();
 
     void* vtable00;
-    uint32_t unk08;   // 08
+    uint32_t m_memSizeAndRefCount;   // 08
     uint8_t pad0C[0x4];
-    uint64_t unk10;   // 10
+    uint64_t m_geometry;   // 10
     uint8_t pad18[0x8];
     __m128 unk20;   // 20
     __m128 unk30;   // 30
     __m128 unk40;   // 40
     __m128 unk50;   // 50
-    uint32_t unk60;   // 60
+    uint32_t m_type;   // 60
     uint8_t pad64[0xc];
     struct { __m128 unk00; } m_startPos;   // 70 hkVector4f
     struct { __m128 unk00; } m_coneAxis;   // 80 hkVector4f
@@ -104,9 +104,9 @@ public:
 
 hkDisplayCone::hkDisplayCone()
 {
-    unk08 = (uint32_t)0xffff0001;
-    unk60 = (uint32_t)0x4;
-    unk10 = 0;
+    m_memSizeAndRefCount = (uint32_t)0xffff0001;
+    m_type = (uint32_t)0x4;
+    m_geometry = 0;
     ((void**)this)[0] = (void*)hkDisplayGeometry_vftable;
     unk20 = g_vectorfConstants_29_m128_f32_0;
     unk30 = g_vectorfConstants_30_m128_f32_0;
@@ -135,19 +135,19 @@ struct hkDisplayCone
     uint8_t unknown000[0x70];
     hkVector4f unknown070;
     hkVector4f unknown080;
-    int32_t unknown090;
-    float unknown094;
-    float unknown098;
+    int32_t m_numSegments;
+    float m_coneAngle;
+    float m_coneHeight;
 };
 
 void hkDisplayCone_setParameters(hkDisplayCone* object, float first, float second, int value,
                    const hkVector4f& firstVector, const hkVector4f& secondVector)
 {
-    object->unknown094 = first;
+    object->m_coneAngle = first;
     object->unknown070.components = secondVector.components;
     object->unknown080.components = firstVector.components;
-    object->unknown098 = second;
-    object->unknown090 = value;
+    object->m_coneHeight = second;
+    object->m_numSegments = value;
 }
 }   // namespace ns_hkDisplayCone_setParameters
 

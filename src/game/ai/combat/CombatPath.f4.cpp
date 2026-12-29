@@ -817,11 +817,11 @@ public:
   virtual ~IMovementQueryPathingState();
   virtual bool GetCurrentRequest(BSTSmartPointer<BSPathingRequest> &) const;
   virtual bool GetCurrentPath(BSTSmartPointer<BSPathingSolution> &) const;
-  virtual void Slot3();
-  virtual void Slot4();
+  virtual void DidRequestComplete();
+  virtual void DidRequestFail();
   virtual void Slot5();
-  virtual void Slot6();
-  virtual void Slot7();
+  virtual void IsRequestBuilding();
+  virtual void GetCurrentPathingState();
   virtual int IsRequestProcessing(const BSTSmartPointer<BSPathingRequest> &) const;
 };
 class MovementControllerNPC {
@@ -936,7 +936,7 @@ public:
   virtual void vf13();
   virtual void vf14();
   virtual void SetAccelerationDecelerationMult(float, float);
-  virtual void vf16();
+  virtual void GetPathRequest();
   virtual BSPathingRequest *GetPathingRequest() const;
   virtual BSPathingRequest *GetRequest() const;
   BSPointerHandle<Actor> hActor;
@@ -1243,7 +1243,7 @@ class MovementControllerNPC
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void RegisterInterface();
     virtual void Unk02();
     virtual void* QueryInterface(const MovementInterfaceID& arID);    // 18
 };
@@ -1262,23 +1262,23 @@ public:
 class CombatPath : public CombatObject
 {
 public:
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Update();
+    virtual void Queue();
+    virtual void Start();
     virtual void Unk08();
     virtual void Unk09();
-    virtual void Unk0a();
+    virtual void GetPathDistance();
     virtual bool CheckFinalPathSegment() const;         // 58
-    virtual void Unk0c();
+    virtual void CalculatePathLocation();
     virtual void Unk0d();
     virtual void Unk0e();
-    virtual void Unk0f();
+    virtual void SetAccelerationDecelerationMult();
     virtual void Unk10();
-    virtual void Unk11();
+    virtual void GetRequest();
     virtual CombatPathRequest* GetPathRequest() const;  // 90
 
     BSPointerHandle<Actor> hActor;  // 10
@@ -1287,7 +1287,7 @@ public:
     uint32_t eSpeed;                // 1c
     uint64_t unk20;                 // 20
     uint64_t unk28;                 // 28
-    uint64_t unk30;                 // 30
+    uint64_t spPathController_m_pObject;                 // 30
     uint64_t unk38;                 // 38
 };
 
@@ -1494,11 +1494,11 @@ public:
   virtual ~IMovementQueryPathingState();
   virtual bool GetCurrentRequest(BSTSmartPointer<BSPathingRequest> &) const;
   virtual bool GetCurrentPath(BSTSmartPointer<BSPathingSolution> &) const;
-  virtual void Slot3();
-  virtual void Slot4();
+  virtual void DidRequestComplete();
+  virtual void DidRequestFail();
   virtual void Slot5();
-  virtual void Slot6();
-  virtual void Slot7();
+  virtual void IsRequestBuilding();
+  virtual void GetCurrentPathingState();
   virtual int IsRequestProcessing(const BSTSmartPointer<BSPathingRequest> &) const;
 };
 class MovementControllerNPC {
@@ -1613,7 +1613,7 @@ public:
   virtual void vf13();
   virtual void vf14();
   virtual void SetAccelerationDecelerationMult(float, float);
-  virtual void vf16();
+  virtual void GetPathRequest();
   virtual BSPathingRequest *GetPathingRequest() const;
   virtual BSPathingRequest *GetRequest() const;
   BSPointerHandle<Actor> hActor;
@@ -2337,25 +2337,25 @@ public:
 class BSPathingGoal
 {
 public:
-    uint32_t unk000, unk004, unk008, unk00c;
+    uint32_t unk000, unk004, uiRetryCount, unk00c;
     BSPathingLocation Location;
-    uint32_t unk040;
-    float unknown044;
+    uint32_t fZDelta;
+    float fGoalRadius;
     uint32_t unk048, unk04c;
 };
 
 class BSPathingRestrictions
 {
 public:
-    uint32_t unk000, unk004, unk008, unk00c, unk010, unk014;
+    uint32_t unk000, unk004, uiRetryCount, unk00c, unk010, unk014;
 };
 
 class BSPathingSearchParameters
 {
 public:
     uint32_t unk000, unk004;
-    uint16_t unk008;
-    unsigned short unknown00A;
+    uint16_t uiRetryCount;
+    unsigned short uiFlags;
     uint32_t unk00c;
 };
 
@@ -2376,14 +2376,14 @@ public:
 class MovementActorAvoidanceParameters
 {
 public:
-    uint32_t unk000, unk004, unk008, unk00c, unk010, unk014;
+    uint32_t unk000, unk004, uiRetryCount, unk00c, unk010, unk014;
     uint32_t unk018, unk01c;
 };
 
 class MeanderSettingsData
 {
 public:
-    uint32_t unk000, unk004, unk008, unk00c, unk010, unk014;
+    uint32_t unk000, unk004, uiRetryCount, unk00c, unk010, unk014;
 };
 
 // src: PDB 1.10.155 (NotifyInternal and the public forwarding Notify)
@@ -2484,7 +2484,7 @@ public:
 class ActorLockData
 {
 public:
-    uint32_t unk000, unk004, unk008, unk00c, unk010, unk014;
+    uint32_t unk000, unk004, uiRetryCount, unk00c, unk010, unk014;
     uint32_t unk018, unk01c, unk020, unk024;
 };
 
@@ -2520,9 +2520,9 @@ public:
 class TESRace
 {
 public:
-    uint32_t unk000, unk004, unk008, unk00c, unk010, unk014;
+    uint32_t unk000, unk004, uiRetryCount, unk00c, unk010, unk014;
     uint32_t unk018, unk01c, unk020, unk024, unk028, unk02c;
-    uint32_t unk030, unk034, unk038, unk03c, unk040, unk044;
+    uint32_t unk030, unk034, unk038, unk03c, fZDelta, unk044;
     uint32_t unk048, unk04c, unk050, unk054, unk058, unk05c;
     uint32_t unk060, unk064, unk068, unk06c, unk070, unk074;
     uint32_t unk078, unk07c, unk080, unk084, unk088, unk08c;
@@ -2538,7 +2538,7 @@ public:
     uint32_t unk168, unk16c, unk170, unk174, unk178, unk17c;
     uint32_t unk180, unk184, unk188, unk18c, unk190, unk194;
     uint32_t unk198, unk19c;
-    unsigned int unknown1A0;
+    unsigned int Data_iFlags;
 };
 
 // src: PDB 1.10.155 (GetCurrentSpeed at slot 7, GetMovementHeading out of line)
@@ -2569,7 +2569,7 @@ public:
     float GetHeight() const;
     float GetFloatHeight() const;
 
-    uint32_t unk030, unk034, unk038, unk03c, unk040, unk044;
+    uint32_t unk030, unk034, unk038, unk03c, fZDelta, unk044;
     uint32_t unk048, unk04c, unk050, unk054, unk058, unk05c;
     uint32_t unk060, unk064, unk068, unk06c, unk070, unk074;
     uint32_t unk078, unk07c, unk080, unk084, unk088, unk08c;
@@ -2648,18 +2648,18 @@ public:
     virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer) = 0;
 
 private:
-    uint32_t unk008, unk00c;
+    uint32_t uiRetryCount, unk00c;
 };
 
 // src: PDB 1.10.155 (slots 5 to 9 and the next pointer)
 class CombatPathController : public CombatObject
 {
 public:
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040(CombatPath* apPath);
-    virtual void unknown048(CombatPath* apPath);
+    virtual void Init();
+    virtual void Start();
+    virtual void Update();
+    virtual void Finish(CombatPath* apPath);
+    virtual void Fail(CombatPath* apPath);
 
     CombatPathController* pNext;
 };
@@ -2746,7 +2746,7 @@ void CombatPath::SetState(STATE aeState)
             for (CombatPathController* pController = spPathController; pController;)
             {
                 CombatPathController* pNextController = pController->pNext;
-                pController->unknown040(this);
+                pController->Finish(this);
                 pController = pNextController;
             }
             break;
@@ -2754,7 +2754,7 @@ void CombatPath::SetState(STATE aeState)
             for (CombatPathController* pController = spPathController; pController;)
             {
                 CombatPathController* pNextController = pController->pNext;
-                pController->unknown048(this);
+                pController->Fail(this);
                 pController = pNextController;
             }
             break;
@@ -2790,20 +2790,20 @@ void CombatPath::BuildRequest(CombatFlagsT<__int64> aParameters)
         rAttributes.fActorRadius = (spactor->nFlyState != 0 && spactor->nFlyState != 5) ? spactor->GetFlightRadius() : spactor->GetPathingRadius();
         rAttributes.fActorHeight = spactor->GetHeight();
         rAttributes.fActorFloatHeight = spactor->GetFloatHeight();
-        rAttributes.uiFlags = (rAttributes.uiFlags & ~4u) | ((((unsigned char)~(unsigned char)(spactor->pRace->unknown1A0 >> 20) & 1) | 2) << 2);
+        rAttributes.uiFlags = (rAttributes.uiFlags & ~4u) | ((((unsigned char)~(unsigned char)(spactor->pRace->Data_iFlags >> 20) & 1) | 2) << 2);
         if (spactor->FightsInWater())
             rAttributes.uiTraversalFlags |= 2;
         else
             rAttributes.uiTraversalFlags &= ~2;
         rAttributes.uiTraversalFlags |= 0x20;
-        spRequest->SearchParameters.unknown00A &= 0xFFFE;
+        spRequest->SearchParameters.uiFlags &= 0xFFFE;
         spRequest->SetActorAvoidanceParametersAllActors();
         rAttributes.uiFlags &= ~0x400u;
         spRequest->Goal.Location.uiClientData &= ~2;
         spRequest->Goal.Location.uiClientData |= 1;
-        spRequest->SearchParameters.unknown00A |= 0x40;
+        spRequest->SearchParameters.uiFlags |= 0x40;
         float fRadius = spactor->GetRadius();
-        spRequest->Goal.unknown044 = fRadius > 0.0f ? fRadius : real_7f7fffff;
+        spRequest->Goal.fGoalRadius = fRadius > 0.0f ? fRadius : real_7f7fffff;
         spRequest->fTargetHeight = fCombatPathingDefaultTargetHeight_uValue_str;
         spRequest->SetActor(hActor);
         if (spactor->MovementState.GetCurrentSpeed() > fCombatPathingInitialHeadingSpeedThreshold_uValue_str)
@@ -4511,7 +4511,7 @@ public:
     virtual void v8();
     virtual void v9();
     virtual void v10();
-    virtual void v11();
+    virtual void DoWriteNumericID();
     virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& req); // +0x60
 };
 
@@ -4636,22 +4636,22 @@ public:
     };
 
     virtual ~CombatPath();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
-    virtual void Unknown38();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Update();
+    virtual void Queue();
+    virtual void Start();
     virtual void Unknown40();
     virtual void Unknown48();
-    virtual void Unknown50();
-    virtual void Unknown58();
-    virtual void Unknown60();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void Unknown68();
     virtual void Unknown70();
-    virtual void Unknown78();
-    virtual void Unknown80();
+    virtual void SetAccelerationDecelerationMult();
+    virtual void GetPathRequest();
     virtual BSPathingRequest* GetPathingRequest();   // slot 17
 
     char cData08[0x10 - 0x08];
@@ -5224,9 +5224,9 @@ class CombatPath
 {
 public:
     virtual ~CombatPath();
-    virtual void v08(); virtual void v10(); virtual void v18(); virtual void v20(); virtual void v28(); virtual void v30(); virtual void v38();
-    virtual void v40(); virtual void v48(); virtual void v50(); virtual void v58(); virtual void v60(); virtual void v68(); virtual void v70(); virtual void v78();
-    virtual void v80();
+    virtual void DeleteThis(); virtual void GetObjectType(); virtual void SaveGame(); virtual void LoadGame(); virtual void Update(); virtual void Queue(); virtual void Start();
+    virtual void v40(); virtual void v48(); virtual void GetPathDistance(); virtual void CheckFinalPathSegment(); virtual void CalculatePathLocation(); virtual void v68(); virtual void v70(); virtual void SetAccelerationDecelerationMult();
+    virtual void GetPathRequest();
     virtual CombatPathData* GetData(); // slot 17 (+0x88)
     char pad08[0x0c];
     unsigned int eState; // +0x14
@@ -5865,7 +5865,7 @@ public:
     uint32_t eSpeed;                // 1c
     uint64_t unk20;                 // 20
     uint64_t unk28;                 // 28
-    uint64_t unk30;                 // 30
+    uint64_t spPathController_m_pObject;                 // 30
     uint64_t unk38;                 // 38
 };
 

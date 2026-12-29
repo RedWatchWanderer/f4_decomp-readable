@@ -542,7 +542,7 @@ namespace ns_hkArray_dtor_hkDataObject_Handle {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -580,7 +580,7 @@ namespace ns_hkArray_hkDataObject_Handle_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -979,7 +979,7 @@ namespace ns_hkArrayBase_hkDataObjectToNative_Alloc_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1041,9 +1041,9 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkDataObject_Handle {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
-    virtual void v3();
+    virtual void bufAlloc();
     virtual void blockFree(void* p, int32_t numBytes);
 };
 
@@ -1070,7 +1070,7 @@ namespace ns_hkArrayBase_hkDataObject_Handle_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1375,16 +1375,16 @@ public:
     void addChunk(void* p, int n, HK_MEMORY_CLASS c);
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_topLevelObject;
+    uint64_t m_name;
+    uint64_t m_trackedObjects_m_map_m_elem;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_trackedTypes_m_map_m_elem;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_packfileClassRegistry_m_pntr;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t m_memory_m_data;
     uint64_t unk60;
     hkArray<Chunk, hkContainerHeapAllocator> m_memory;   // 68
 };
@@ -1571,7 +1571,7 @@ namespace ns_hkArray_clearAndDeallocate_hkDataObject_Handle {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1609,7 +1609,7 @@ namespace ns_hkArray_hkDataObject_Handle_hkContainerHeapAllocator_clearAndDeallo
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

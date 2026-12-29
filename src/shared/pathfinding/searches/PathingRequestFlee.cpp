@@ -96,13 +96,13 @@ public:
     void CopyTo(PathingRequestFlee& destination) const;
 
     unsigned char unknown008[0x138];
-    float unknown140;   // 140
+    float fMinFleeDistance;   // 140
 };
 
 void PathingRequestFlee::CopyTo(PathingRequestFlee& destination) const
 {
     PathingRequest::BSPathingRequest_CopyTo(destination);
-    destination.unknown140 = unknown140;
+    destination.fMinFleeDistance = fMinFleeDistance;
 }
 }   // namespace ns_PathingRequestFlee_CopyTo
 

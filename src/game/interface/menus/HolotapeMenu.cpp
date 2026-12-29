@@ -128,9 +128,9 @@ struct Object4;
 struct HolotapeDataManager
 {
     uint8_t pad0[0x10];
-    Object4* m10;
+    Object4* HolotapesDataA_pBuffer;
     uint8_t pad18[0x8];
-    int m20;
+    int HolotapesDataA_iSize;
 };
 
 struct Object2
@@ -158,10 +158,10 @@ bool HolotapeDataManager_QueryHolotapeData(HolotapeDataManager* apThis, Object2*
     void* value3;
     int cur = 0;
     Object3* cur2;
-    value = apThis->m20;
+    value = apThis->HolotapesDataA_iSize;
     if (value != 0)
     {
-        value2 = apThis->m10;
+        value2 = apThis->HolotapesDataA_pBuffer;
         value3 = astrKey->m0;
         cur2 = (Object3*)value2;
         do
@@ -360,29 +360,29 @@ public:
     void* unk08;
     const void* const* inputVtable;       // 0x10
     void* unk18;
-    void* unk20;
+    void* MenuObj_pObjectInterface;
     void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
+    void* MenuObj_mValue;
+    void* MenuObj_DataAux;
+    void* pUIMovie_pObject;
+    void* CustomRendererName_pData;
+    void* MenuName_pData;
     void* unk58;
     void* unk60;
     void* unk68;
-    void* unk70;
+    void* ShaderFXObjectsA_pBuffer;
     void* unk78;
     void* unk80;
-    void* unk88;
-    void* unk90;
-    void* unk98;
+    void* pFilterHolder__Myptr;
+    void* pButtonHintBar_mc__Myptr;
+    void* CachedColorFXInfosA_pBuffer;
     void* unkA0;
     void* unkA8;
-    void* unkB0;
+    void* CachedBackgroundFXInfosA_pBuffer;
     void* unkB8;
     void* unkC0;
     void* unkC8;
-    void* unkD0;
+    void* MenuHUDMode_AlignedBuffer;
     void* unkD8;
     const void* const* sinkVtable;        // 0xE0
     SoundHandleArray RegisteredSoundsA;   // 0xE8
@@ -576,25 +576,25 @@ public:
 class HolotapeMenu {
 public:
     virtual ~HolotapeMenu();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
+    virtual void PassesRenderConditionText();
+    virtual void SetIsTopButtonBar();
+    virtual void OnMenuStackChanged();
+    virtual void OnMenuDisplayStateChanged();
+    virtual void OnAddedToMenuStack();
+    virtual void OnRemovedFromMenuStack();
+    virtual void CanAdvanceMovie();
+    virtual void CanHandleWhenDisabled();
     virtual bool OnButtonEventRelease(const BSFixedString& arEventName) throw();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
+    virtual void CacheShaderFXQuadsForRenderer_Impl();
+    virtual void TransferCachedShaderFXQuadsForRenderer();
+    virtual void SetViewportRect();
+    virtual void AppendShaderFXInfos();
     virtual void Close() throw();
     char pad0[0x18];
     Scaleform::GFx::Value uiMovie;
@@ -793,7 +793,7 @@ class TESForm {
 public:
     virtual ~TESForm();
     TESFile* GetFile(int index);
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t flags;
     uint32_t formID;
 };
@@ -1917,13 +1917,13 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_HolotapeDataManager;
 struct HolotapeDataManager {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t HolotapesDataA_pBuffer;
 };
 
 extern "C" HolotapeDataManager* HolotapeDataManager_scalar_deleting_dtor(HolotapeDataManager* self, int flags)
 {
     self->vtable = &HolotapeDataManager_vftable;
-    BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor(&self->unk10);
+    BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor(&self->HolotapesDataA_pBuffer);
     BSTSingletonSDMBase_pinstanceS_HolotapeDataManager = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {

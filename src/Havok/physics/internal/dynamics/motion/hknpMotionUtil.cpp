@@ -2547,35 +2547,35 @@ public:
     uint64_t unk30;
     uint64_t unk38;
     hkUint32 m_flags;  // src: Havok
-    uint32_t unk44;
-    uint64_t unk48;
+    uint32_t m_collisionFilterInfo;
+    uint64_t m_shape;
     uint64_t unk50;
     uint64_t unk58;
-    uint32_t unk60;
+    uint32_t m_id_m_value;
     hknpBodyId m_nextAttachedBodyId;  // src: reasoned name
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
+    uint64_t m_motionToBodyRotation_m_vec;
+    uint64_t m_userData;
 };
 
 // src: Havok (class name)
 class hknpBodyManager {
 public:
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_world;
+    uint64_t m_motionManager;
     hkArray<hknpBody> m_bodies;  // src: reasoned name
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_previousAabbs_m_data;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_bodyNames_m_data;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_propertyMap_m_elem;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t m_activeBodyIds_m_data;
     uint64_t unk70;
     hkArray<hkUint8> m_bodyCellIndices;  // src: reasoned name
 };
@@ -2592,12 +2592,12 @@ public:
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_inverseInertia;
     hknpBodyId m_firstAttachedBodyId;  // src: reasoned name
     hkUint32 m_solverId;               // src: reasoned name
     uint64_t unk30;
     uint32_t unk38;
-    uint16_t unk3C;
+    uint16_t m_maxRotationToPreventTunneling_m_value;
     hkUint8 m_cellIndex;  // src: reasoned name
     hkUint8 unk3F;
 };

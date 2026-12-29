@@ -1396,11 +1396,11 @@ public:
 
 class ExtraEssentialProtected : public BSExtraData {
 public:
-    uint8_t f18;
-    uint8_t f19;
+    uint8_t Essential;
+    uint8_t Protected;
     uint8_t pad1A[6];
 
-    ExtraEssentialProtected() : BSExtraData(0x17), f18(0), f19(0) {}
+    ExtraEssentialProtected() : BSExtraData(0x17), Essential(0), Protected(0) {}
 };
 
 class ExtraDataList;
@@ -1427,7 +1427,7 @@ extern "C" void ExtraDataList_OverrideProtected(ExtraDataList* self, bool flag) 
         ed = mem ? ::new (mem) ExtraEssentialProtected() : nullptr;
         self->AddExtra(ed);
     }
-    ed->f19 = flag ? 1 : 2;
+    ed->Protected = flag ? 1 : 2;
 }
 }   // namespace ns_ExtraDataList_OverrideProtected
 
@@ -2662,11 +2662,11 @@ struct ExtraRefDataBase {
 // The portal-ref entry itself: its target-slot pointer and its own dispatch table.
 struct ExtraPortalRefData : ExtraRefDataBase {
     virtual void V1();
-    void* field18;          // +0x18
+    void* pData;          // +0x18
     ExtraPortalRefData();
 };
 
-ExtraPortalRefData::ExtraPortalRefData() : ExtraRefDataBase(), field18(0) {
+ExtraPortalRefData::ExtraPortalRefData() : ExtraRefDataBase(), pData(0) {
 }
 
 ExtraRefDataBase::ExtraRefDataBase() : field08(0), field10(0), field12(0x73) {
@@ -2690,7 +2690,7 @@ void* GetOrCreatePortalLinkedRefData(Owner* arExtra) {
         }
         ExtraDataList_AddExtra(arExtra, obj);
     }
-    void* target = obj->field18;
+    void* target = obj->pData;
     if (target == 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2701,7 +2701,7 @@ void* GetOrCreatePortalLinkedRefData(Owner* arExtra) {
         } else {
             target = 0;
         }
-        obj->field18 = target;
+        obj->pData = target;
     }
     return target;
 }
@@ -8435,16 +8435,16 @@ struct ExtraTextDisplayData {
 
     virtual void vfunc0() = 0;      // 0x00 — vtable pointer via virtual slot
 
-    void*  field_08;                // 0x08
-    uint16_t field_10;              // 0x10
-    uint8_t  field_12;              // 0x12
+    void*  pNext;                // 0x08
+    uint16_t usFlags;              // 0x10
+    uint8_t  cEtype;              // 0x12
     void*  ref_18;                  // 0x18 — initialised through the helper below
 
-    void*  field_20;                // 0x20
-    void*  field_28;                // 0x28
-    int32_t field_30;               // 0x30
-    void*  field_38;                // 0x38
-    uint16_t field_40;              // 0x40
+    void*  pDisplayNameText;                // 0x20
+    void*  pOwnerQuest;                // 0x28
+    int32_t uiOwnerInstance;               // 0x30
+    void*  pTextPairA;                // 0x38
+    uint16_t usCustomNameLength;              // 0x40
 };
 
 // Lazily-built static string attached to the object (src: disassembly of the callee).
@@ -8452,15 +8452,15 @@ extern "C" void BSFixedStringCS_ctor(void* p);
 
 ExtraTextDisplayData::ExtraTextDisplayData()
 {
-    field_08 = nullptr;
-    field_10 = 0;
-    field_12 = 0x99;
+    pNext = nullptr;
+    usFlags = 0;
+    cEtype = 0x99;
     BSFixedStringCS_ctor(&ref_18);
-    field_20 = nullptr;
-    field_28 = nullptr;
-    field_30 = -1;
-    field_38 = nullptr;
-    field_40 = 0;
+    pDisplayNameText = nullptr;
+    pOwnerQuest = nullptr;
+    uiOwnerInstance = -1;
+    pTextPairA = nullptr;
+    usCustomNameLength = 0;
 }
 }   // namespace ns_ExtraTextDisplayData_ctor_ExtraDataList
 
@@ -10033,21 +10033,21 @@ extern "C" void ActorCause_DecRefCount(void* ptr);
 
 struct ExtraActorCause {
     void* vtable;
-    uint64_t unk08;
+    uint64_t pNext;
     uint64_t unk10;
-    void* unk18;
+    void* spActorCause_m_pObject;
 };
 
 extern "C" void ExtraActorCause_dtor(ExtraActorCause* self)
 {
     void* ptr;
     self->vtable = &ExtraActorCause_vftable;
-    ptr = self->unk18;
+    ptr = self->spActorCause_m_pObject;
     if (ptr != nullptr) {
-        self->unk18 = nullptr;
+        self->spActorCause_m_pObject = nullptr;
         ActorCause_DecRefCount(ptr);
     }
-    ptr = self->unk18;
+    ptr = self->spActorCause_m_pObject;
     if (ptr != nullptr) {
         ActorCause_DecRefCount(ptr);
     }
@@ -10155,7 +10155,7 @@ extern "C" char MemoryManager_Instance_cbuffer;
 
 struct ExtraCollisionData {
     void* vtable;
-    uint64_t unk08;
+    uint64_t pNext;
     uint64_t unk10;
     void* ptr18;
 };

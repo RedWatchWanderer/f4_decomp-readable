@@ -2208,7 +2208,7 @@ class InventoryItemDisplayData {
 public:
     InventoryItemDisplayData(const InventoryItemDisplayData& aCopy);
 
-    void* unk00;
+    void* ItemName_pData;
     void* unk08;
     void* unk10;
 };
@@ -3145,7 +3145,7 @@ public:
     // src: PC_PDB_2019
     InventoryItemDisplayData(const InventoryItemDisplayData& other);
 
-    uint64_t unk00;
+    uint64_t ItemName_pData;
     uint64_t unk08;
     uint64_t unk10;
 };

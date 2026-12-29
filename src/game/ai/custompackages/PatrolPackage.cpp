@@ -143,7 +143,7 @@ struct PackageArray
 struct PatrolActorPackageData
 {
     void* vtable;        // 0x00
-    uint32_t field08;    // 0x08
+    uint32_t eState;    // 0x08
     uint32_t pad0c;      // 0x0c
     HandleSlot handle;   // 0x10
     uint32_t pad14;      // 0x14
@@ -156,7 +156,7 @@ struct PatrolActorPackageData
 PatrolActorPackageData::PatrolActorPackageData()
     : vtable(PatrolActorPackageData_vftable)
 {
-    this->field08 = 0;
+    this->eState = 0;
     this->handle.value = BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_PatrolActorPackageData_ctor
@@ -588,16 +588,16 @@ extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* reader, void* target, uin
 // The loaded package data.  src: RTTI (PatrolActorPackageData)
 struct PatrolActorPackageData {
     uint8_t pad00[8];      // 0x00
-    uint32_t field08;      // 0x08
-    int32_t field0c;       // 0x0c
+    uint32_t eState;      // 0x08
+    int32_t fCurrentTimeAtReference;       // 0x0c
     uint8_t pad10[8];      // 0x10
     void* items;           // 0x18
     uint8_t pad20[0x10];   // 0x20
-    int32_t field30;       // 0x30
-    uint8_t field34;       // 0x34
-    uint8_t field35;       // 0x35
+    int32_t iLoopAroundIndex;       // 0x30
+    uint8_t bCircularArray;       // 0x34
+    uint8_t bPatrolDirection;       // 0x35
     uint8_t pad36[2];      // 0x36
-    int32_t field38;       // 0x38
+    int32_t iCurrentReference;       // 0x38
 };
 
 // Loads the fixed fields and the trailing array.  src: reasoned name
@@ -605,14 +605,14 @@ void PatrolActorPackageData_LoadGame(PatrolActorPackageData* self, void** apCust
 {
     void* reader = *apCustomLoadGameBuffer;
 
-    BGSLoadGameBuffer_LoadDataEndian(reader, &self->field08, 4, 4);
-    self->field08 = (self->field08 <= 3) ? self->field08 : 0;
+    BGSLoadGameBuffer_LoadDataEndian(reader, &self->eState, 4, 4);
+    self->eState = (self->eState <= 3) ? self->eState : 0;
 
-    BGSLoadGameBuffer_LoadDataEndian(reader, &self->field0c, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &self->field38, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &self->field35, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &self->field34, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &self->field30, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &self->fCurrentTimeAtReference, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &self->iCurrentReference, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &self->bPatrolDirection, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &self->bCircularArray, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &self->iLoopAroundIndex, 4, 4);
 
     uint32_t count = (uint32_t)BGSLoadGameBuffer_LoadVariableSizedValue(reader);
     BSTArray_SetSize_BGSProcedureStayAway(&self->items, count);

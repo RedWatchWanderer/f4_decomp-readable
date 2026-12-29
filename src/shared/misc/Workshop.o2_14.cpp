@@ -135,10 +135,10 @@ class hknpShape {
 public:
   virtual ~hknpShape();
   virtual void slot1();
-  virtual void slot2();
-  virtual void slot3();
-  virtual void slot4();
-  virtual void slot5();
+  virtual void getClassType();
+  virtual void deleteThisReferencedObject();
+  virtual void getType();
+  virtual void calcSize();
   virtual void ApplyTransform(const hkTransformf &arTransform, void *apArg) const;
 };
 struct BodyHolder {

@@ -110,15 +110,15 @@ class BSPathingCell : public BSIntrusiveRefCounted
 {
 public:
     virtual ~BSPathingCell();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual bool unknown048() const;
+    virtual void GetType();
+    virtual void Write();
+    virtual void Read();
+    virtual void FixupNumericID();
+    virtual void IsEqual();
+    virtual void GetSpace();
+    virtual void GetBhkWorld();
+    virtual void QValid();
+    virtual bool QAttached() const;
 };
 
 class BSNavmeshInfo;
@@ -147,29 +147,29 @@ class BSPathingDoor : public BSIntrusiveRefCounted
 {
 public:
     virtual ~BSPathingDoor();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual bool unknown030() const;
-    virtual bool unknown038() const;
-    virtual bool unknown040() const;
-    virtual bool unknown048() const;
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual bool unknown080(BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>& arspDoor) const;
+    virtual void GetType();
+    virtual void GetNumericID();
+    virtual void Write();
+    virtual void Read();
+    virtual void FixupNumericID();
+    virtual bool IsOpen() const;
+    virtual bool IsClosed() const;
+    virtual bool IsOpening() const;
+    virtual bool IsClosing() const;
+    virtual void GetThisSideDoorLoc();
+    virtual void GetOtherSideDoorLoc();
+    virtual void GetThisSideHeading();
+    virtual void GetOtherSideHeading();
+    virtual void GetApproachDistance();
+    virtual void GetAdditionalPathingCost();
+    virtual bool GetOtherSideDoor(BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>& arspDoor) const;
 };
 
 class BSPathingLockData : public BSIntrusiveRefCounted
 {
 public:
     virtual ~BSPathingLockData();
-    virtual void unknown008();
+    virtual void GetType();
     virtual void unknown010();
     virtual void unknown018();
     virtual bool unknown020(const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>& arspDoor) const;
@@ -196,8 +196,8 @@ class IMovementMessageInterface
 {
 public:
     virtual ~IMovementMessageInterface();
-    virtual void unknown008();
-    virtual void unknown010(const BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount>& arspMessage);
+    virtual void PostWarpToMessage();
+    virtual void PostMessageA(const BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount>& arspMessage);
 };
 
 class IMovementQueryPathFollowing
@@ -211,34 +211,34 @@ public:
     };
 
     virtual ~IMovementQueryPathFollowing();
-    virtual void unknown008() const;
-    virtual void unknown010() const;
-    virtual void unknown018() const;
-    virtual void unknown020() const;
-    virtual void unknown028() const;
-    virtual void unknown030() const;
-    virtual void unknown038() const;
-    virtual void unknown040() const;
-    virtual void unknown048() const;
-    virtual void unknown050() const;
-    virtual void unknown058() const;
-    virtual void unknown060() const;
-    virtual void unknown068() const;
+    virtual void QLastGoalReached() const;
+    virtual void QLastPathInterrupted() const;
+    virtual void QCurrentPathParameter() const;
+    virtual void IsPathing() const;
+    virtual void IsMoving() const;
+    virtual void GetCurrentRequest() const;
+    virtual void GetCurrentPath() const;
+    virtual void GetCurrentGoalAndRadius() const;
+    virtual void GetDistanceToCurrentGoal() const;
+    virtual void HasCurrentGoalAngle() const;
+    virtual void CalculateAnticipatedLocation() const;
+    virtual void CalculateAnticipatedLocationAndDirection() const;
+    virtual void CalculateMaximumSpeedToFollowPath() const;
     virtual bool unknown070(float afDistance, NiPoint3& arPoint, NiPoint3& arTangent, const float& arfLimit) const;
     bool GetPointAtDistance(float afDistance, NiPoint3& arPoint, NiPoint3& arTangent, float afLimit = -1.0f) const
     {
         return unknown070(afDistance, arPoint, arTangent, afLimit);
     }
     virtual void unknown078() const;
-    virtual void unknown080() const;
-    virtual void unknown088() const;
-    virtual void unknown090() const;
-    virtual bool unknown098(NiPoint3A& arPoint, float& arfDistance) const;
-    virtual void unknown0a0() const;
-    virtual void unknown0a8() const;
-    virtual void unknown0b0() const;
-    virtual void unknown0b8() const;
-    virtual void unknown0c0() const;
+    virtual void FindClosestPointOnPath() const;
+    virtual void GetDistanceToParameter() const;
+    virtual void GetDistanceToStoppingPoint() const;
+    virtual bool GetStoppingPoint(NiPoint3A& arPoint, float& arfDistance) const;
+    virtual void GetNextAction() const;
+    virtual void GetNumNodesRemaining() const;
+    virtual void GetNextNode() const;
+    virtual void GetLastNode() const;
+    virtual void GetLastNodeIndex() const;
     virtual bool IterateOverNextNodes(INodeVisitor& arVisitor) const;
 };
 
@@ -246,7 +246,7 @@ class IMovementControllerRegisterInterface
 {
 public:
     virtual ~IMovementControllerRegisterInterface();
-    virtual void unknown008();
+    virtual void RegisterInterface();
     virtual void unknown010();
     virtual void* unknown018(const void* apID);
 };
@@ -471,7 +471,7 @@ MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBo
             BSPathingLocation currentLocation;
             pMovementState->GetPathingLocation(currentLocation);
             BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spCell(currentLocation.GetCell());
-            if (spCell && spCell->unknown048())
+            if (spCell && spCell->QAttached())
             {
                 float fspeed = pMovementState->GetMovementSpeed();
                 float fdeceleration = pMovementState->DenormalizeAcceleration(fNormalizedDeceleration);
@@ -489,7 +489,7 @@ MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBo
 
                 NiPoint3A pointOnPath;
                 float fpathDistToStop = 0.0f;
-                if (pPath->unknown098(pointOnPath, fpathDistToStop))
+                if (pPath->GetStoppingPoint(pointOnPath, fpathDistToStop))
                 {
                     fdistanceToStop += pMovementState->GetMovementLength() * 0.5f;
                     NiPoint3A stoppingPoint;
@@ -541,14 +541,14 @@ MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBo
             if (!bClear)
                 eResult = bAvoidBoxTriggersFailure.uValue.b ? MovementPathManagerAgentReturnData::AGENT_FAILED_NO_PATH : MovementPathManagerAgentReturnData::AGENT_FAILED;
             eState = STATE_IDLE;
-            if (!bClear && res.spDoor && !res.spDoor->unknown048() && !res.spDoor->unknown040())
+            if (!bClear && res.spDoor && !res.spDoor->IsClosing() && !res.spDoor->IsOpening())
             {
-                if (res.spDoor->unknown038() && bCanOpenDoors)
+                if (res.spDoor->IsClosed() && bCanOpenDoors)
                 {
                     if (!spLockData || spLockData->unknown020(res.spDoor))
                     {
                         BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> spdoorHit;
-                        if (!res.spDoor->unknown080(spdoorHit))
+                        if (!res.spDoor->GetOtherSideDoor(spdoorHit))
                         {
                             if (pRegisterInterface)
                             {
@@ -556,7 +556,7 @@ MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBo
                                 if (pMessages)
                                 {
                                     BSTSmartPointer<MovementMessageActivateDoor, BSTSmartPointerIntrusiveRefCount> spMessage(new MovementMessageActivateDoor(res.spDoor));
-                                    pMessages->unknown010(spMessage);
+                                    pMessages->PostMessageA(spMessage);
                                     eState = STATE_WAITING_FOR_DOOR;
                                     eResult = MovementPathManagerAgentReturnData::AGENT_WAIT;
                                     spLastDoor = res.spDoor;
@@ -576,7 +576,7 @@ MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBo
                         }
                     }
                 }
-                else if (res.spDoor->unknown030())
+                else if (res.spDoor->IsOpen())
                 {
                     eResult = MovementPathManagerAgentReturnData::AGENT_REPATH;
                 }
@@ -587,7 +587,7 @@ MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBo
     case STATE_WAITING_FOR_DOOR:
         if (spLastDoor)
         {
-            if (spLastDoor->unknown040())
+            if (spLastDoor->IsOpening())
                 eResult = MovementPathManagerAgentReturnData::AGENT_WAIT;
             else
             {

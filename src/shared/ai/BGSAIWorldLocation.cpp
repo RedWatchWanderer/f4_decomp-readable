@@ -91,13 +91,13 @@ class BGSAIWorldLocation
 {
 public:
     virtual void Unk000();
-    virtual void Unk008();
-    virtual void Unk010();
+    virtual void Clone();
+    virtual void RecycleChildren();
     virtual void Unk018();
-    virtual void Unk020();
-    virtual void Unk028();
-    virtual void Unk030();
-    virtual void Unk038();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
+    virtual void GetOrientation();
+    virtual void GetLocationCoord();
     virtual WorldRef* GetWorldRef();
     virtual void* GetWorldArea();
 
@@ -309,27 +309,27 @@ class IAIWorldLocation
 public:
     virtual ~IAIWorldLocation();
     virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
+    virtual void GetOrientation();
+    virtual void GetLocationCoord();
+    virtual void GetParentCell();
+    virtual void GetWorldSpace();
+    virtual void GetOuterBoundRadius();
+    virtual void GetRadius();
+    virtual void IsMobile();
+    virtual void GetPathingShouldOrientAtEnd();
+    virtual void GetPreferSoftPathing();
+    virtual void GetPathingOrientAtEndTolerance();
+    virtual void GetWorldLocation();
+    virtual void IsSpherical();
+    virtual void GetAsRef();
+    virtual void IsValid();
+    virtual void IsAirborne();
+    virtual void GetHeight();
+    virtual void SetRadius();
     virtual const BSFixedString& QType() const = 0;
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const = 0;
 };
@@ -403,27 +403,27 @@ public:
     virtual ~IAIWorldLocation();                                         // 00
     virtual IAIWorldLocation* Clone() const = 0;                         // 01
     virtual void RecycleChildren() const = 0;                            // 02
-    virtual void Unk_03() = 0;                                           // 03
-    virtual void Unk_04() = 0;                                           // 04
+    virtual void IsInSameSpaceAs() = 0;                                           // 03
+    virtual void GetRefDistanceSqFrom() = 0;                                           // 04
     virtual bool IsRefAt(TESObjectREFR* apRef) const = 0;                // 05
-    virtual void Unk_06() = 0;                                           // 06
-    virtual void Unk_07() = 0;                                           // 07
-    virtual void Unk_08() = 0;                                           // 08
+    virtual void GetOrientation() = 0;                                           // 06
+    virtual void GetLocationCoord() = 0;                                           // 07
+    virtual void GetParentCell() = 0;                                           // 08
     virtual TESWorldSpace* GetWorldSpace() const = 0;                    // 09
     virtual float GetOuterBoundRadius() const = 0;                       // 0a
-    virtual void Unk_0B() = 0;                                           // 0b
+    virtual void GetRadius() = 0;                                           // 0b
     virtual bool IsMobile() const = 0;                                   // 0c
     virtual bool GetPathingShouldOrientAtEnd() const = 0;                // 0d
-    virtual void Unk_0E() = 0;                                           // 0e
-    virtual void Unk_0F() = 0;                                           // 0f
+    virtual void GetPreferSoftPathing() = 0;                                           // 0e
+    virtual void GetPathingOrientAtEndTolerance() = 0;                                           // 0f
     virtual bool GetWorldLocation(BGSWorldLocation& arLocation) const = 0;   // 10
-    virtual void Unk_11() = 0;                                           // 11
-    virtual void Unk_12() = 0;                                           // 12
+    virtual void IsSpherical() = 0;                                           // 11
+    virtual void GetAsRef() = 0;                                           // 12
     virtual bool IsValid() const = 0;                                    // 13
-    virtual void Unk_14() = 0;                                           // 14
+    virtual void IsAirborne() = 0;                                           // 14
     virtual float GetHeight() const = 0;                                 // 15
-    virtual void Unk_16();                                               // 16
-    virtual void Unk_17() = 0;                                           // 17
+    virtual void SetRadius();                                               // 16
+    virtual void QType() = 0;                                           // 17
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const = 0;    // 18
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer) = 0;      // 19
 };

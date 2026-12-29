@@ -67,7 +67,7 @@ public:
     MovementParametersFixed();
 
     void* vtable;                    // 00 (IMovementParameters)
-    uint32_t unk08;                  // 08 (IMovementParameters)
+    uint32_t uiRefCount;                  // 08 (IMovementParameters)
     uint32_t pad0C;                  // 0C
     NiPoint3 MaxRotationSpeedMult;   // 10
     float fMaxSpeed;                 // 1C
@@ -79,7 +79,7 @@ public:
 
 MovementParametersFixed::MovementParametersFixed()
 {
-    unk08 = 0;
+    uiRefCount = 0;
     ((void**)this)[0] = (void*)MovementParametersFixed_vftable;
     MaxRotationSpeedMult.x = -1.0f;
     MaxRotationSpeedMult.y = -1.0f;
@@ -294,13 +294,13 @@ namespace ns_MovementParametersFixed_Write {
 // The fixed movement parameters written out to a stream.  src: RTTI
 struct MovementParametersFixed {
     char pad00[0x10];
-    float f10;   // +0x10
-    float f14;   // +0x14
-    float f18;   // +0x18
-    float f1c;   // +0x1c
-    float f20;   // +0x20
-    float f24;   // +0x24
-    float f28;   // +0x28
+    float MaxRotationSpeedMult_x;   // +0x10
+    float MaxRotationSpeedMult_y;   // +0x14
+    float MaxRotationSpeedMult_z;   // +0x18
+    float fMaxSpeed;   // +0x1c
+    float fAcceleration;   // +0x20
+    float fDeceleration;   // +0x24
+    float fAngleAcceleration;   // +0x28
 };
 
 // The stream the parameters are written to.  src: reasoned name
@@ -313,13 +313,13 @@ public:
 // Writes the movement parameters in their on-disk order.  src: reasoned name
 void MovementParametersFixed_Write(MovementParametersFixed* self, MovementWriter* writer)
 {
-    writer->Write(self->f1c);
-    writer->Write(self->f20);
-    writer->Write(self->f24);
-    writer->Write(self->f10);
-    writer->Write(self->f14);
-    writer->Write(self->f18);
-    writer->Write(self->f28);
+    writer->Write(self->fMaxSpeed);
+    writer->Write(self->fAcceleration);
+    writer->Write(self->fDeceleration);
+    writer->Write(self->MaxRotationSpeedMult_x);
+    writer->Write(self->MaxRotationSpeedMult_y);
+    writer->Write(self->MaxRotationSpeedMult_z);
+    writer->Write(self->fAngleAcceleration);
 }
 }   // namespace ns_MovementParametersFixed_Write
 

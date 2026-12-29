@@ -168,9 +168,9 @@ class hkTrackerLayoutHandler
 public:
     virtual void slot0();
     virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getReferences();
     virtual uint64_t getSize(const hkTrackerTypeTreeNode* curType, hkTrackerLayoutCalculator* layoutCalc);
 };
 

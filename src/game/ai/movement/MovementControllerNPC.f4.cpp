@@ -182,7 +182,7 @@ public:
 class BGSDefaultObjectManager {
 public:
     void* unk00;
-    void* unk08;
+    void* SourceFiles_pArray;
     void* unk10;
     void* unk18;
     BGSAction* pObjectArray[394];
@@ -374,7 +374,7 @@ public:
     virtual ~IMovementMotionDrivenControl();
     virtual void SetAnimationDriven();   // 01
     virtual void SetMotionDriven();      // 02
-    virtual void Unk03();                // 03
+    virtual void SetAnimationDrivenAllowRotation();                // 03
     virtual bool IsMotionDriven();       // 04  reasoned: true for the motion-driven movement types
 };
 

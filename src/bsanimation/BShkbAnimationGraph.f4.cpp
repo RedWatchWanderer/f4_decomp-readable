@@ -117,30 +117,30 @@ public:
 
     void* unk00;
     void* unk08;
-    void* unk10;
+    void* m_nearbyCharacters_m_data;
     void* unk18;
-    void* unk20;
+    void* m_userData;
     void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
-    void* unk78;
-    void* unk80;
-    void* unk88;
-    void* unk90;
-    void* unk98;
-    void* unkA0;
-    void* unkA8;
+    void* m_generatorOutput;
+    void* m_name_m_stringAndFlag;
+    void* m_ragdollDriver_m_pntr;
+    void* m_ragdollInterface_m_pntr;
+    void* m_characterControllerDriver_m_pntr;
+    void* m_footIkDriver_m_pntr;
+    void* m_handIkDriver_m_pntr;
+    void* m_dockingDriver_m_pntr;
+    void* m_aiControlDriver_m_pntr;
+    void* m_setup_m_pntr;
+    void* m_behaviorGraph_m_pntr;
+    void* m_projectData_m_pntr;
+    void* m_animationBindingSet_m_pntr;
+    void* m_spatialQueryInterface;
+    void* m_world;
+    void* m_boneAttachments_m_data;
     void* unkB0;
-    void* unkB8;
-    void* unkC0;
-    void* unkC8;
+    void* m_eventQueue;
+    void* m_characterLuaState;
+    void* m_assetManager;
     void* unkD0;
 };
 
@@ -774,16 +774,16 @@ inline hkMemoryAllocator& getAllocator()
 struct hkMemoryRouter
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_stack_m_impl;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_stack_m_cur;
+    uint64_t m_stack_m_end;
+    uint64_t m_stack_m_firstNonLifoEnd;
+    uint64_t m_stack_m_cachedEmptySlab;
+    uint64_t m_stack_m_slabAllocator;
+    uint64_t m_stack_m_largeAllocator;
+    uint64_t m_stack_m_internalAllocator;
+    uint64_t m_temp;
     hkMemoryAllocator* heap;
 };
 
@@ -1211,17 +1211,17 @@ public:
     hkbContext(hkbCharacter* character, hkbPhysicsInterface* physicsInterface, hkbAttachmentManager* attachmentManager);
     ~hkbContext();
 
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
+    void* m_character;
+    void* m_rootBehavior;
+    void* m_behavior;
+    void* m_nodeToIndexMap;
+    void* m_eventQueue;
+    void* m_sharedEventQueue;
+    void* m_generatorOutputListener;
+    void* m_syncVariableSetup;
     void* unk40;
-    void* unk48;
-    void* unk50;
+    void* m_nodeIdToInternalState;
+    void* m_physicsInterface_m_pntr;
     // The constructor at 0x141720530 stores its third argument here.
     hkbAttachmentManager* m_attachmentManager;
 };
@@ -1232,11 +1232,11 @@ class hkbBehaviorGraph
 public:
     virtual ~hkbBehaviorGraph();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
     virtual void activate(const hkbContext& context);   // 0x38
 
     std::aligned_storage<0x1a2, 1>::type unk008;
@@ -1432,13 +1432,13 @@ class hkbBehaviorGraph {
 public:
     virtual void vf00();
     virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
+    virtual void activate();
+    virtual void update();
     virtual void handleEvent(const hkbContext &context, const hkbEvent e);
     char pad08[0x1aa - 8];
     bool m_isActive;
@@ -5458,7 +5458,7 @@ struct ScatterTable {
 class IAnimationStreamRead {
 public:
   virtual ~IAnimationStreamRead();
-  virtual void v1();
+  virtual void DoGetVersion();
   virtual void v2();
   virtual void v3();
   virtual void v4();

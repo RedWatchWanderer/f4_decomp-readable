@@ -132,9 +132,9 @@ class BSStorage : public BSIntrusiveRefCounted
 {
 public:
     virtual ~BSStorage();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual int Read(unsigned __int64 auiSize, void* apBuffer) const;   // +0x20
 
     template <class T>

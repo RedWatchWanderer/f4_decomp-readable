@@ -169,9 +169,9 @@ public:
   VIRTUAL_PAD16(2)
   VIRTUAL_PAD4(30)
   VIRTUAL_PAD4(31)
-  virtual void Unk56();
-  virtual void Unk57();
-  virtual void Unk58();
+  virtual void PostAttachUpdate();
+  virtual void OnVisible();
+  virtual void UpdatePropertyControllers();
   virtual BSGeometrySegmentData *GetSegmentData();
 };
 

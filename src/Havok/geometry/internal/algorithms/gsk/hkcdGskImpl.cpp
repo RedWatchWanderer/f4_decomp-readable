@@ -414,10 +414,10 @@ struct Solver
 struct hkcdConvexPenetrationUtil
 {
     uint8_t unknown000[0x50];
-    Solver* unknown050;
+    Solver* m_shapeInterface_m_storage;
     uint8_t unknown058[0x18];
-    uint64_t unknown070;
-    uint64_t unknown078;
+    uint64_t m_shapeA_m_storage;
+    uint64_t m_shapeB_m_storage;
 };
 
 namespace hkcdWingedEdge
@@ -435,7 +435,7 @@ void hkcdConvexPenetrationUtil_getPointForSimplex_hkcdGskImpl(hkcdConvexPenetrat
 {
     hkVector4f firstPoint;
     hkVector4f secondPoint;
-    object->unknown050->unknown008(object->unknown070, point, object->unknown078,
+    object->m_shapeInterface_m_storage->unknown008(object->m_shapeA_m_storage, point, object->m_shapeB_m_storage,
                                    object, &vertex->unknown010, &secondPoint,
                                    &firstPoint);
     vertex->unknown000.unknown000 = _mm_sub_ps(vertex->unknown010.unknown000,

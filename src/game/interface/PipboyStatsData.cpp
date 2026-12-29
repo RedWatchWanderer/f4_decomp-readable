@@ -146,20 +146,20 @@ struct Object4;
 struct PipboyStatsData
 {
     uint8_t pad0[0xc8];
-    void* mc8;
+    void* rPlayerStatsObject;
     Object2* pActiveEffectsArray;
     uint8_t padd8[0xc];
-    int me4;
-    int me8;
-    int mec;
+    int ActiveEffectsMap_uiSize;
+    int ActiveEffectsMap_uiFree;
+    int ActiveEffectsMap_uiLastFree;
     uint8_t padf0[0x10];
-    Object2* m100;
+    Object2* ActiveEffectsMap_pTable;
     uint8_t pad108[0xc];
-    int m114;
-    int m118;
-    int m11c;
+    int ActiveEffectEntriesMap_uiSize;
+    int ActiveEffectEntriesMap_uiFree;
+    int ActiveEffectEntriesMap_uiLastFree;
     uint8_t pad120[0x10];
-    Object2* m130;
+    Object2* ActiveEffectEntriesMap_pTable;
 };
 
 struct Object2
@@ -184,10 +184,10 @@ void PipboyStatsData_DoClearData(PipboyStatsData* a)
     Object2* entry;
     int count;
     a->pActiveEffectsArray = nullptr;
-    entry = (&a->m100)[0];
+    entry = (&a->ActiveEffectsMap_pTable)[0];
     if (entry != nullptr)
     {
-        count = a->me4;
+        count = a->ActiveEffectsMap_uiSize;
         if (count != 0)
         {
             do
@@ -204,14 +204,14 @@ void PipboyStatsData_DoClearData(PipboyStatsData* a)
     }
     else
     {
-        a->me4 = 0;
+        a->ActiveEffectsMap_uiSize = 0;
     }
-    a->me8 = a->me4;
-    (&a->mec)[0] = a->me4;
-    entry = a->m130;
+    a->ActiveEffectsMap_uiFree = a->ActiveEffectsMap_uiSize;
+    (&a->ActiveEffectsMap_uiLastFree)[0] = a->ActiveEffectsMap_uiSize;
+    entry = a->ActiveEffectEntriesMap_pTable;
     if (entry != nullptr)
     {
-        count = a->m114;
+        count = a->ActiveEffectEntriesMap_uiSize;
         if (count != 0)
         {
             do
@@ -236,11 +236,11 @@ void PipboyStatsData_DoClearData(PipboyStatsData* a)
     }
     else
     {
-        a->m114 = 0;
+        a->ActiveEffectEntriesMap_uiSize = 0;
     }
-    a->m118 = a->m114;
-    (&a->m11c)[0] = a->m114;
-    return PipboyObject_Clear(a->mc8);
+    a->ActiveEffectEntriesMap_uiFree = a->ActiveEffectEntriesMap_uiSize;
+    (&a->ActiveEffectEntriesMap_uiLastFree)[0] = a->ActiveEffectEntriesMap_uiSize;
+    return PipboyObject_Clear(a->rPlayerStatsObject);
 }
 }   // namespace ns_PipboyStatsData_DoClearData
 
@@ -807,8 +807,8 @@ namespace ActorItemEquipped { struct Event; }
 class TESBoundObject {
 public:
     uint64_t vtable;
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
     uint32_t formID;
 };
 
@@ -830,10 +830,10 @@ public:
 class PipboyValue {
 public:
     virtual ~PipboyValue();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize();
+    virtual void SerializeChanges();
+    virtual void GetType();
     virtual void MarkChanged();
 };
 
@@ -855,19 +855,19 @@ class PipboyDataGroup {
 public:
     virtual ~PipboyDataGroup();
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
     CRITICAL_SECTION dataLock;
-    uint64_t unk88;
-    uint64_t unk90;
+    uint64_t rThrottleManager;
+    uint64_t rRootValue;
 };
 
 class PipboyStatsData

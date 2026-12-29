@@ -171,7 +171,7 @@ class IMovementPathManagerAgent
 {
 public:
     virtual ~IMovementPathManagerAgent();
-    virtual void Unk01();
+    virtual void GetPathManagerAgentType();
     virtual void SetNewPath(const BSTSmartPointer<BSPathingRequest>& aspRequest,
                             const BSTSmartPointer<BSPathingSolution>& aspSolution) = 0;
 };

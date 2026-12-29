@@ -43,21 +43,21 @@ class hkDataWorld {
 public:
     virtual ~hkDataWorld();
     virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void unk05();
-    virtual void unk06();
-    virtual void unk07();
-    virtual void unk08();
-    virtual void unk09();
-    virtual void unk0A();
-    virtual void unk0B();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void newClass();
+    virtual void newObject();
+    virtual void newArray();
+    virtual void getType();
+    virtual void getContents();
+    virtual void findAllClasses();
+    virtual void findClass();
+    virtual void findObject();
     virtual hkTypeManager& getTypeManager();  // src: Havok
-    virtual void unk0D();
-    virtual void unk0E();
-    virtual void unk0F();
-    virtual void unk10();
+    virtual void renameClass();
+    virtual void removeClass();
+    virtual void setClassVersion();
+    virtual void setClassParent();
     // src: PC_PDB_2019 0x141938720
     virtual void addClassMember(hkDataClass& klass, const char* name, hkTypeManager::Type* type, const void* valuePtr);
 

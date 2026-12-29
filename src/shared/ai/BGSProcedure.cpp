@@ -266,22 +266,22 @@ class IProcedure
 {
 public:
     virtual ~IProcedure();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
     virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    virtual void vf0d();
-    virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
+    virtual void InitExecState();
+    virtual void InitActorLocation();
+    virtual void InitActorAnimPose();
+    virtual void Process();
+    virtual void GetFollowTarget();
+    virtual void GetEscortTargets();
+    virtual void CheckGuardWarnTargets();
+    virtual void GetWarningToLeave();
     virtual uint32_t GetParameterCount() const;     // slot 17
     virtual void Load(TESFile* apFile);
 };
@@ -500,8 +500,8 @@ public:
 class BGSProcessParams
 {
 public:
-    void* field00;
-    void* field08;
+    void* rProcessingActor;
+    void* pQuest;
     struct BGSPackageDataList* pDataList;   // 0x10
 };
 
@@ -579,7 +579,7 @@ IPackageDataAIWorldLocationHandle* BGSProcedureBase::AllocateLocation(BGSProcess
     if (handle)
     {
         BGSProcessParams& p = arContext.rParams;
-        void* a = p.field00; void* b = p.pDataList; void* c = p.field08;
+        void* a = p.rProcessingActor; void* b = p.pDataList; void* c = p.pQuest;
         AILocationContext locContext = { a, b, c };
         arpLocation = handle->GetLocation(locContext);
     }
@@ -1451,12 +1451,12 @@ struct ParamList {
 // The base of every AI procedure.  src: RTTI
 class BGSProcedureBase {
 public:
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     ParamList  params;  // 08
-    uint32_t             unk28;   // 28
-    uint64_t             unk30;   // 30
+    uint32_t             uiFlags;   // 28
+    uint64_t             pFlagOverrides;   // 30
 };
 
 // A procedure with a fixed table of parameter types.  src: RTTI
@@ -1507,13 +1507,13 @@ struct BGSProcedureBaseUnknown28
 class BGSProcedureBase
 {
 public:
-    BGSProcedureBase() : unknown20(false)
+    BGSProcedureBase() : Parameters_bPointerMode(false)
     {
     }
     virtual ~BGSProcedureBase();
 
     BGSProcedureBaseArray unknown08;
-    bool unknown20;
+    bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
 

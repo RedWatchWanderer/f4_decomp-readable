@@ -382,23 +382,23 @@ public:
     // The slot of a cell, or null outside the grid.
     TESObjectCELL** GetCellSlot(uint32_t x, uint32_t y)
     {
-        if (x < unknown010 && y < unknown010)
-            return &unknown018[x * unknown010 + y];
+        if (x < iDimension && y < iDimension)
+            return &pGridCellA[x * iDimension + y];
         return NULL;
     }
 
     void ClearItem(uint32_t x, uint32_t y);
 
-    uint32_t unknown010;          // 010
-    TESObjectCELL** unknown018;   // 018
+    uint32_t iDimension;          // 010
+    TESObjectCELL** pGridCellA;   // 018
     unsigned char unknown020[0x44];
-    bool unknown064;              // 064
+    bool bLandAttached;              // 064
 };
 
 void GridCellArray::ClearItem(uint32_t x, uint32_t y)
 {
     *GetCellSlot(x, y) = NULL;
-    unknown064 = false;
+    bLandAttached = false;
 }
 }   // namespace ns_GridCellArray_ClearItem
 
@@ -467,10 +467,10 @@ class GridArray
 {
 public:
     virtual ~GridArray();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
+    virtual void DetachAll();
+    virtual void KillAll();
+    virtual void SetCenter();
+    virtual void Shift();
     virtual void Slot05();
     virtual void Detach(unsigned int x, unsigned int y); // src: PC_PDB_2019 0x1401d2f40
     virtual void MoveItem(unsigned int x1, unsigned int y1, unsigned int x2, unsigned int y2); // src: PC_PDB_2019 0x1401d3100

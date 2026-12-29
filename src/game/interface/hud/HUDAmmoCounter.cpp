@@ -5302,29 +5302,29 @@ struct HUDAmmoCounter
     uint8_t padf9[0x4f];
     unsigned char m148;
     uint8_t pad149[0x53];
-    unsigned char m19c;
+    unsigned char CurrentClipCount_hasValue;
     uint8_t pad19d[0x7];
-    unsigned char m1a4;
+    unsigned char CurrentReserveCount_hasValue;
     uint8_t pad1a5[0x7];
-    unsigned char m1ac;
+    unsigned char CurrentCrosshairMode_hasValue;
     uint8_t pad1ad[0x7];
-    unsigned char m1b4;
+    unsigned char CurrentWeaponState_hasValue;
     uint8_t pad1b5[0x3];
     void* m1b8;
     uint8_t pad1c0[0x8];
-    unsigned char m1c8;
+    unsigned char NextAmmoCount_EventDataStruct_OptionalValue_hasValue;
     uint8_t pad1c9[0xf];
     void* m1d8;
     uint8_t pad1e0[0x1];
-    unsigned char m1e1;
+    unsigned char PlayerReloadedEvent_EventDataStruct_OptionalValue_hasValue;
     uint8_t pad1e2[0xe];
     void* m1f0;
     uint8_t pad1f8[0x4];
-    unsigned char m1fc;
+    unsigned char CrosshairModeEvent_EventDataStruct_OptionalValue_hasValue;
     uint8_t pad1fd[0x13];
     void* m210;
     uint8_t pad218[0x4];
-    unsigned char m21c;
+    unsigned char WeaponStateEvent_EventDataStruct_OptionalValue_hasValue;
 };
 
 struct Object2
@@ -5377,9 +5377,9 @@ void HUDAmmoCounter_dtor(HUDAmmoCounter* apThis)
     {
         BSTEventSource_PlayerSetWeaponStateEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent->m10, &apThis->m210);
     }
-    if (apThis->m21c != 0)
+    if (apThis->WeaponStateEvent_EventDataStruct_OptionalValue_hasValue != 0)
     {
-        apThis->m21c = 0;
+        apThis->WeaponStateEvent_EventDataStruct_OptionalValue_hasValue = 0;
     }
     apThis->m210 = BSTEventSink_PlayerSetWeaponStateEvent_vftable;
     apThis->m1f0 = BSTValueEventSink_PlayerCrosshairModeEvent_vftable;
@@ -5387,9 +5387,9 @@ void HUDAmmoCounter_dtor(HUDAmmoCounter* apThis)
     {
         BSTEventSource_PlayerCrosshairModeEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent->m10, &apThis->m1f0);
     }
-    if (apThis->m1fc != 0)
+    if (apThis->CrosshairModeEvent_EventDataStruct_OptionalValue_hasValue != 0)
     {
-        apThis->m1fc = 0;
+        apThis->CrosshairModeEvent_EventDataStruct_OptionalValue_hasValue = 0;
     }
     apThis->m1f0 = BSTEventSink_PlayerCrosshairModeEvent_vftable;
     apThis->m1d8 = BSTValueEventSink_PlayerWeaponReloadEvent_vftable;
@@ -5397,9 +5397,9 @@ void HUDAmmoCounter_dtor(HUDAmmoCounter* apThis)
     {
         BSTEventSource_PlayerWeaponReloadEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent->m10, &apThis->m1d8);
     }
-    if (apThis->m1e1 != 0)
+    if (apThis->PlayerReloadedEvent_EventDataStruct_OptionalValue_hasValue != 0)
     {
-        apThis->m1e1 = 0;
+        apThis->PlayerReloadedEvent_EventDataStruct_OptionalValue_hasValue = 0;
     }
     apThis->m1d8 = BSTEventSink_PlayerWeaponReloadEvent_vftable;
     apThis->m1b8 = BSTValueEventSink_PlayerAmmoCountEvent_vftable;
@@ -5407,15 +5407,15 @@ void HUDAmmoCounter_dtor(HUDAmmoCounter* apThis)
     {
         BSTEventSource_PlayerAmmoCountEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent->m10, &apThis->m1b8);
     }
-    if (apThis->m1c8 != 0)
+    if (apThis->NextAmmoCount_EventDataStruct_OptionalValue_hasValue != 0)
     {
-        apThis->m1c8 = 0;
+        apThis->NextAmmoCount_EventDataStruct_OptionalValue_hasValue = 0;
     }
     apThis->m1b8 = BSTEventSink_PlayerAmmoCountEvent_vftable;
-    ClearOptional(&apThis->m1b4);
-    ClearOptional(&apThis->m1ac);
-    ClearOptional(&apThis->m1a4);
-    ClearOptional(&apThis->m19c);
+    ClearOptional(&apThis->CurrentWeaponState_hasValue);
+    ClearOptional(&apThis->CurrentCrosshairMode_hasValue);
+    ClearOptional(&apThis->CurrentReserveCount_hasValue);
+    ClearOptional(&apThis->CurrentClipCount_hasValue);
     BSGFxDisplayObject_dtor(&apThis->m148);
     BSGFxDisplayObject_dtor(&apThis->mf8);
     HUDComponentBase_dtor(apThis);

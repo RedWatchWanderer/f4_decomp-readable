@@ -643,13 +643,13 @@ public:
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject {
 public:
-    virtual void Slot1();
+    virtual void AppendShaderFXInfos();
     unsigned char pad[0xb0 - 0x50];
 };
 
 class HUDComponentBase : public BSGFxShaderFXTarget {
 public:
-    virtual void Slot2();
+    virtual void ProcessHUDMessage();
     unsigned char pad2[0xf8 - 0xb0];
 };
 

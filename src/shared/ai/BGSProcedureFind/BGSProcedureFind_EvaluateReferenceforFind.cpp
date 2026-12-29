@@ -42,7 +42,7 @@ void TESContainer_ForEachContainerObject_lambda_c4051fff(TESContainer* pContaine
 class TESBoundObject : public TESForm
 {
 public:
-    uint8_t unknown020[0x134];
+    uint8_t GetRefDistanceSqFrom[0x134];
     unsigned int unknown154; // 0x154
     uint8_t unknown158[0x18];
     unsigned char unknown170; // 0x170
@@ -96,7 +96,7 @@ class IKeywordFormBase
 public:
     virtual ~IKeywordFormBase(); // slot 0 (+0x0)
     virtual bool HasKeyword(const BGSKeyword* pKeyword, const TBO_InstanceData* pInstanceData) const; // slot 1 (+0x8)
-    virtual void unknown010(); // slot 2 (+0x10)
+    virtual void CollectAllKeywords(); // slot 2 (+0x10)
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner, public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
@@ -324,10 +324,10 @@ class IAIWorldLocation
 {
 public:
     virtual ~IAIWorldLocation(); // slot 0 (+0x0)
-    virtual void unknown008(); // slot 1 (+0x8)
-    virtual void unknown010(); // slot 2 (+0x10)
+    virtual void Clone(); // slot 1 (+0x8)
+    virtual void RecycleChildren(); // slot 2 (+0x10)
     virtual void IsInSameSpaceAs(); // slot 3 (+0x18)
-    virtual void unknown020(); // slot 4 (+0x20)
+    virtual void GetRefDistanceSqFrom(); // slot 4 (+0x20)
     virtual bool IsRefAt(TESObjectREFR* pRef) const; // slot 5 (+0x28)
     virtual void GetOrientation(); // slot 6 (+0x30)
     virtual void GetLocationCoord(); // slot 7 (+0x38)
@@ -335,7 +335,7 @@ public:
     virtual void GetWorldSpace(); // slot 9 (+0x48)
     virtual void GetOuterBoundRadius(); // slot 10 (+0x50)
     virtual void GetRadius(); // slot 11 (+0x58)
-    virtual void unknown060(); // slot 12 (+0x60)
+    virtual void IsMobile(); // slot 12 (+0x60)
     virtual void GetPathingShouldOrientAtEnd(); // slot 13 (+0x68)
     virtual void GetPreferSoftPathing(); // slot 14 (+0x70)
     virtual void GetPathingOrientAtEndTolerance(); // slot 15 (+0x78)
@@ -372,7 +372,7 @@ class ObjectListItem
 public:
     ObjectListItem();
     virtual ~ObjectListItem();
-    uint8_t unknown008[0x8];
+    uint8_t Clone[0x8];
     BSUntypedPointerHandle<21,5> hHandle; // 0x10
     TESBoundObject* pObject; // 0x18
     int iCount; // 0x20
@@ -393,7 +393,7 @@ public:
     bool IsEquipped(unsigned int uiCount) const;
     static BGSInventoryItem& GetScratchItem();
     TESBoundObject* pObject; // 0x0
-    uint8_t unknown008[0x8];
+    uint8_t Clone[0x8];
 };
 
 class BGSInventoryList
@@ -401,7 +401,7 @@ class BGSInventoryList
 public:
     uint8_t unknown000[0x58];
     BGSInventoryItem* pItems; // 0x58
-    uint8_t unknown060[0x8];
+    uint8_t IsMobile[0x8];
     unsigned int uiCount; // 0x68
     uint8_t unknown06c[0xc];
     BSReadWriteLock iLock; // 0x78

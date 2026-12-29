@@ -331,7 +331,7 @@ public:
     virtual ~BSFaceGenMorphData();
 
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t rTri;
 };
 
 struct WrinkleWeightData;
@@ -343,7 +343,7 @@ public:
     uint32_t unk00;
     uint32_t unk04;
     T*       unk08;
-    uint64_t unk10;
+    uint64_t rTri;
 };
 
 class BSFaceGenMorphDataHead : public BSFaceGenMorphData
@@ -674,16 +674,16 @@ class BSGeometry
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
     virtual BSDynamicTriShape* IsDynamicTriShape();   // 0b
 
     char pad008[0x150 - 0x8];

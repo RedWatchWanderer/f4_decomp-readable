@@ -127,18 +127,18 @@ protected:
 // src: RTTI
 class BSStripParticleSystem : public NiParticleSystem {
 public:
-    BSStripParticleSystem() : field158(2) {}
+    BSStripParticleSystem() : ucType(2) {}
     static NiObject* CreateObject();
 
-    uint8_t field158;  // src: reasoned (+0x158)
-    uint8_t unk159;  // src: reasoned (not set by the constructor)
+    uint8_t ucType;  // src: reasoned (+0x158)
+    uint8_t Registered;  // src: reasoned (not set by the constructor)
     uint8_t unk15a;  // src: reasoned (not set by the constructor)
     uint8_t unk15b;  // src: reasoned (not set by the constructor)
     uint32_t unk15c;  // src: reasoned (not set by the constructor)
-    uint64_t unk160;  // src: reasoned (not set by the constructor)
+    uint64_t m_spModelData_m_pObject;  // src: reasoned (not set by the constructor)
     uint64_t unk168;  // src: reasoned (not set by the constructor)
-    uint64_t unk170;  // src: reasoned (not set by the constructor)
-    uint64_t unk178;  // src: reasoned (not set by the constructor)
+    uint64_t m_kModifierList_m_pkHead;  // src: reasoned (not set by the constructor)
+    uint64_t m_kModifierList_m_pkTail;  // src: reasoned (not set by the constructor)
     uint64_t unk180;  // src: reasoned (not set by the constructor)
     uint64_t unk188;  // src: reasoned (not set by the constructor)
     uint64_t unk190;  // src: reasoned (not set by the constructor)

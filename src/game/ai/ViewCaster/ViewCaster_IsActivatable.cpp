@@ -42,12 +42,12 @@ public:
     void* unk020;                         // 0x020
     void* unk028;                         // 0x028
     void* unk030;                         // 0x030
-    void* unk038;                         // 0x038
+    void* ObjectTemplate_ItemA_pBuffer;                         // 0x038
     void* unk040;                         // 0x040
     void* unk048;                         // 0x048
     void* unk050;                         // 0x050
-    void* unk058;                         // 0x058
-    void* unk060;                         // 0x060
+    void* PreviewTransform_pTransform;                         // 0x058
+    void* SoundTagComponent;                         // 0x060
     void* unk068;                         // 0x068
     void* unk070;                         // 0x070
     void* unk078;                         // 0x078
@@ -96,10 +96,10 @@ class NiAVObject
 public:
     void* unk000;                         // 0x000
     void* unk008;                         // 0x008
-    void* unk010;                         // 0x010
-    void* unk018;                         // 0x018
-    void* unk020;                         // 0x020
-    void* unk028;                         // 0x028
+    void* m_kName_pData;                         // 0x010
+    void* m_spControllers_m_pObject;                         // 0x018
+    void* pExtra;                         // 0x020
+    void* m_pkParent;                         // 0x028
     void* unk030;                         // 0x030
     void* unk038;                         // 0x038
     void* unk040;                         // 0x040
@@ -251,8 +251,8 @@ public:
     void* unk008;                         // 0x008
     void* unk010;                         // 0x010
     void* unk018;                         // 0x018
-    void* unk020;                         // 0x020
-    void* unk028;                         // 0x028
+    void* spCameraRoot_m_pObject;                         // 0x020
+    void* spCurrentState_pPtr;                         // 0x028
     void* unk030;                         // 0x030
     void* unk038;                         // 0x038
     void* unk040;                         // 0x040
@@ -289,15 +289,15 @@ public:
     void* unk138;                         // 0x138
     void* unk140;                         // 0x140
     void* unk148;                         // 0x148
-    void* unk150;                         // 0x150
-    void* unk158;                         // 0x158
+    void* spCameraShape_m_pntr;                         // 0x150
+    void* spPhysicsWorld_m_pntr;                         // 0x158
     void* unk160;                         // 0x160
     void* unk168;                         // 0x168
     void* unk170;                         // 0x170
     void* unk178;                         // 0x178
     void* unk180;                         // 0x180
     void* unk188;                         // 0x188
-    unsigned int unk190;                   // 0x190
+    unsigned int bufferedCameraPos_z;                   // 0x190
     float fCameraHeading;                  // 0x194
 };
 
@@ -307,57 +307,57 @@ class ActorValueInfo;
 class ActorValue
 {
 public:
-    void* unk000;                         // 0x000
-    void* unk008;                         // 0x008
-    void* unk010;                         // 0x010
-    void* unk018;                         // 0x018
-    void* unk020;                         // 0x020
-    void* unk028;                         // 0x028
-    void* unk030;                         // 0x030
-    void* unk038;                         // 0x038
-    void* unk040;                         // 0x040
-    void* unk048;                         // 0x048
-    void* unk050;                         // 0x050
-    void* unk058;                         // 0x058
-    void* unk060;                         // 0x060
-    void* unk068;                         // 0x068
-    void* unk070;                         // 0x070
-    void* unk078;                         // 0x078
-    void* unk080;                         // 0x080
-    void* unk088;                         // 0x088
-    void* unk090;                         // 0x090
-    void* unk098;                         // 0x098
-    void* unk0a0;                         // 0x0A0
-    void* unk0a8;                         // 0x0A8
-    void* unk0b0;                         // 0x0B0
-    void* unk0b8;                         // 0x0B8
-    void* unk0c0;                         // 0x0C0
-    void* unk0c8;                         // 0x0C8
-    void* unk0d0;                         // 0x0D0
-    void* unk0d8;                         // 0x0D8
-    void* unk0e0;                         // 0x0E0
-    void* unk0e8;                         // 0x0E8
-    void* unk0f0;                         // 0x0F0
-    void* unk0f8;                         // 0x0F8
-    void* unk100;                         // 0x100
-    void* unk108;                         // 0x108
-    void* unk110;                         // 0x110
-    void* unk118;                         // 0x118
-    void* unk120;                         // 0x120
-    void* unk128;                         // 0x128
-    void* unk130;                         // 0x130
-    void* unk138;                         // 0x138
-    void* unk140;                         // 0x140
-    void* unk148;                         // 0x148
-    void* unk150;                         // 0x150
-    void* unk158;                         // 0x158
-    void* unk160;                         // 0x160
-    void* unk168;                         // 0x168
-    void* unk170;                         // 0x170
-    void* unk178;                         // 0x178
-    void* unk180;                         // 0x180
-    void* unk188;                         // 0x188
-    void* unk190;                         // 0x190
+    void* pABSORB_CHANCE;                         // 0x000
+    void* pACTION_POINTS;                         // 0x008
+    void* pAGGRESSION;                         // 0x010
+    void* pAGILITY;                         // 0x018
+    void* pAIM_STABILITY;                         // 0x020
+    void* pALCHEMY;                         // 0x028
+    void* pANIMATION_MULT;                         // 0x030
+    void* pARMOR_PERKS;                         // 0x038
+    void* pASSISTANCE;                         // 0x040
+    void* pATTACK_DAMAGE_MULT;                         // 0x048
+    void* pBLINDNESS;                         // 0x050
+    void* pBLOCK;                         // 0x058
+    void* pBLOODY_MESS;                         // 0x060
+    void* pBOW_SPEED_BONUS;                         // 0x068
+    void* pBOW_STAGGER_BONUS;                         // 0x070
+    void* pBRAIN_CONDITION;                         // 0x078
+    void* pCARRY_WEIGHT;                         // 0x080
+    void* pCHARISMA;                         // 0x088
+    void* pCOMBAT_HEALTH_REGEN_MULT;                         // 0x090
+    void* pCONFIDENCE;                         // 0x098
+    void* pCRITICAL_CHANCE;                         // 0x0A0
+    void* pDAMAGE_RESISTANCE;                         // 0x0A8
+    void* pDEAFNESS;                         // 0x0B0
+    void* pENCHANTING;                         // 0x0B8
+    void* pENDURANCE;                         // 0x0C0
+    void* pENDURANCE_CONDITION;                         // 0x0C8
+    void* pEXPERIENCE;                         // 0x0D0
+    void* pHEALTH;                         // 0x0D8
+    void* pHEAL_RATE_MULT;                         // 0x0E0
+    void* pIDLE_CHATTER_TIME_MIN;                         // 0x0E8
+    void* pIDLE_CHATTER_TIME_MAX;                         // 0x0F0
+    void* pIGNORE_CRIPPLED_LIMBS;                         // 0x0F8
+    void* pINTELLIGENCE;                         // 0x100
+    void* pINVISIBILITY;                         // 0x108
+    void* pKARMA;                         // 0x110
+    void* pLEFT_ATTACK_CONDITION;                         // 0x118
+    void* pLEFT_ITEM_CHARGE;                         // 0x120
+    void* pLEFT_MOBILITY_CONDITION;                         // 0x128
+    void* pLEFT_WEAPON_SPEED_MULT;                         // 0x130
+    void* pLOCKPICKING;                         // 0x138
+    void* pLUCK;                         // 0x140
+    void* pMASS;                         // 0x148
+    void* pMELEE_DAMAGE;                         // 0x150
+    void* pMORALITY;                         // 0x158
+    void* pMOVEMENT_NOISE_MULT;                         // 0x160
+    void* pNIGHT_EYE_BONUS;                         // 0x168
+    void* pPERCEPTION;                         // 0x170
+    void* pPERCEPTION_CONDITION;                         // 0x178
+    void* pPICKPOCKET;                         // 0x180
+    void* pPOISON_RESISTANCE;                         // 0x188
+    void* pPOWER_ARMOR_BATTERY;                         // 0x190
     void* pPOWER_ARMOR_HEAD_CONDITION;                         // 0x198
     void* pPOWER_ARMOR_TORSO_CONDITION;                         // 0x1A0
     void* pPOWER_ARMOR_LEFT_ARM_CONDITION;                         // 0x1A8

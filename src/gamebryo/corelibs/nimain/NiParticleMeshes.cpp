@@ -129,16 +129,16 @@ extern "C" void* NiParticleMeshes_vftable;
 struct NiParticleMeshes {
     void* vtable;
     uint8_t unk08[0x168];
-    uint32_t unk170;
-    uint8_t unk174;
+    uint32_t m_fTime;
+    uint8_t m_bUpdateControllers;
 };
 
 extern "C" NiParticleMeshes* NiParticleMeshes_ctor_NiParticleMeshesData(NiParticleMeshes* self)
 {
     NiParticles_ctor_NiParticlesData(self);
     self->vtable = &NiParticleMeshes_vftable;
-    self->unk174 = 1;
-    self->unk170 = 0;
+    self->m_bUpdateControllers = 1;
+    self->m_fTime = 0;
     return self;
 }
 }   // namespace ns_NiParticleMeshes_ctor_NiParticleMeshesData
@@ -540,16 +540,16 @@ extern "C" void* NiParticleMeshes_vftable;
 struct NiParticleMeshes {
     void* vtable;
     uint8_t unk08[0x168];
-    uint32_t unk170;
-    uint8_t unk174;
+    uint32_t m_fTime;
+    uint8_t m_bUpdateControllers;
 };
 
 extern "C" NiParticleMeshes* NiParticleMeshes_ctor(NiParticleMeshes* self)
 {
     NiParticles_ctor(self);
     self->vtable = &NiParticleMeshes_vftable;
-    self->unk174 = 1;
-    self->unk170 = 0;
+    self->m_bUpdateControllers = 1;
+    self->m_fTime = 0;
     return self;
 }
 }   // namespace ns_NiParticleMeshes_ctor

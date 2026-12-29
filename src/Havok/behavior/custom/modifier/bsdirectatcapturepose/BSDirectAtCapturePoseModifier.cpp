@@ -98,14 +98,14 @@ class BSDirectAtCapturePoseModifier
 public:
     virtual int activate();
 
-    int unk08;
+    int m_memSizeAndRefCount;
     int unk0C;
     int unk10;
     int unk14;
     int unk18;
     int unk1C;
-    int unk20;
-    int unk24;
+    int m_cachedBindables_m_size;
+    int m_cachedBindables_m_capacityAndFlags;
     int unk28;
     int unk2C;
     int unk30;
@@ -118,19 +118,19 @@ public:
     int unk4C;
     int unk50;
     int unk54;
-    int unk58;
-    unsigned char unk5C;
-    unsigned char unk5D;
+    int m_capturePoseEventId;
+    unsigned char m_capturePoseOnActivate_m_bool;
+    unsigned char m_capturePose_m_bool;
 };
 
-static_assert(offsetof(BSDirectAtCapturePoseModifier, unk5C) == 0x5C, "");
-static_assert(offsetof(BSDirectAtCapturePoseModifier, unk5D) == 0x5D, "");
+static_assert(offsetof(BSDirectAtCapturePoseModifier, m_capturePoseOnActivate_m_bool) == 0x5C, "");
+static_assert(offsetof(BSDirectAtCapturePoseModifier, m_capturePose_m_bool) == 0x5D, "");
 
 // Reads one byte of state and copies it to the adjacent byte, returning the value.
 int BSDirectAtCapturePoseModifier::activate()
 {
-    int result = unk5C;
-    unk5D = result;
+    int result = m_capturePoseOnActivate_m_bool;
+    m_capturePose_m_bool = result;
     return result;
 }
 }   // namespace ns_BSDirectAtCapturePoseModifier_activate

@@ -1724,15 +1724,15 @@ class BSDynamicTriShape;
 class BSTriShape : public NiRefObject
 {
 public:
-    virtual void Unk02();  // 0x10
+    virtual void GetRTTI();  // 0x10
     virtual void Unk03();  // 0x18
     virtual void Unk04();  // 0x20
-    virtual void Unk05();  // 0x28
-    virtual void Unk06();  // 0x30
-    virtual void Unk07();  // 0x38
-    virtual void Unk08();  // 0x40
-    virtual void Unk09();  // 0x48
-    virtual void Unk0A();  // 0x50
+    virtual void IsSwitchNode();  // 0x28
+    virtual void IsFadeNode();  // 0x30
+    virtual void IsMultiBoundNode();  // 0x38
+    virtual void IsGeometry();  // 0x40
+    virtual void IsTriStrips();  // 0x48
+    virtual void IsTriShape();  // 0x50
     virtual BSDynamicTriShape* IsDynamicTriShape(); // 0x58
 };
 
@@ -1881,9 +1881,9 @@ namespace ns_ImageSpaceManager_ShutdownEffects {
 class ImageSpaceEffect {
 public:
     virtual ~ImageSpaceEffect();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
+    virtual void Render();
+    virtual void Dispatch();
+    virtual void Setup();
     // src: reasoned name
     virtual void Shutdown();
 };
@@ -10493,7 +10493,7 @@ public:
     BSImagespaceShaderHUDGlassClear_Member member; // 0x158
     const char* className;      // 0x1c8
     const char* shaderName;     // 0x1d0
-    uint32_t    unk1D8;
+    uint32_t    uiVersion;
 };
 
 // Constructor.
@@ -10506,7 +10506,7 @@ BSImagespaceShaderHUDGlassClear* BSImagespaceShaderHUDGlassClear::BSImagespaceSh
     member.NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(1);
     className = str_BSImagespaceShaderHUDGlasslear;
     shaderName = str_ISHUDGlass;
-    unk1D8 = 0;
+    uiVersion = 0;
     BSImagespaceShader_Initialize();
     return this;
 }
@@ -12492,60 +12492,60 @@ public:
     BSImagespaceShaderTemporalAAPowerArmorPipboy* BSImagespaceShaderTemporalAAPowerArmorPipboy_ctor();
 
     const void* shaderVtable;
-    uint32_t unknown008;
+    uint32_t m_uiRefCount;
     uint32_t unknown00C;
     const void* reloadShaderVtable;
     uint64_t unknown018;
     uint64_t unknown020;
     uint64_t unknown028;
     uint64_t unknown030;
-    uint64_t unknown038;
+    uint64_t VertexShaderMap_pTerminator;
     uint64_t unknown040;
-    uint64_t unknown048;
+    uint64_t VertexShaderMap_pTable;
     uint64_t unknown050;
     uint64_t unknown058;
     uint64_t unknown060;
-    uint64_t unknown068;
+    uint64_t HullShaderMap_pTerminator;
     uint64_t unknown070;
-    uint64_t unknown078;
+    uint64_t HullShaderMap_pTable;
     uint64_t unknown080;
     uint64_t unknown088;
     uint64_t unknown090;
-    uint64_t unknown098;
+    uint64_t DomainShaderMap_pTerminator;
     uint64_t unknown0A0;
-    uint64_t unknown0A8;
+    uint64_t DomainShaderMap_pTable;
     uint64_t unknown0B0;
     uint64_t unknown0B8;
     uint64_t unknown0C0;
-    uint64_t unknown0C8;
+    uint64_t PixelShaderMap_pTerminator;
     uint64_t unknown0D0;
-    uint64_t unknown0D8;
+    uint64_t PixelShaderMap_pTable;
     uint64_t unknown0E0;
     uint64_t unknown0E8;
     uint64_t unknown0F0;
-    uint64_t unknown0F8;
+    uint64_t ComputeShaderMap_pTerminator;
     uint64_t unknown100;
-    uint64_t unknown108;
-    uint64_t unknown110;
+    uint64_t ComputeShaderMap_pTable;
+    uint64_t pFXPFilename;
     const void* effectVtable;
     uint64_t unknown120;
     uint64_t unknown128;
-    uint64_t unknown130;
+    uint64_t pEffectList_m_pBase;
     uint64_t unknown138;
     uint64_t unknown140;
-    uint64_t unknown148;
+    uint64_t pEffectParamList_m_pBase;
     uint64_t unknown150;
     uint64_t effectInputs;
-    uint64_t unknown160;
+    uint64_t pTextures_m_pBase;
     uint64_t unknown168;
     uint64_t unknown170;
-    uint64_t unknown178;
+    uint64_t pVSTextures_m_pBase;
     uint64_t unknown180;
     uint64_t unknown188;
-    uint64_t unknown190;
+    uint64_t pEffectInputs_m_pBase;
     uint64_t unknown198;
     uint64_t unknown1A0;
-    uint64_t unknown1A8;
+    uint64_t pEffectOutput_m_pBase;
     uint64_t unknown1B0;
     uint64_t unknown1B8;
     uint64_t unknown1C0;
@@ -12555,7 +12555,7 @@ public:
     const char* techniqueName;
     uint32_t passCount;
     uint8_t shaderVariant;
-    uint64_t unknown1E0;
+    uint64_t VertexConstantNamesA_pBuffer;
     uint64_t unknown1E8;
     uint64_t unknown1F0;
     ShaderNameArray constantNames;
@@ -12886,67 +12886,67 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t VertexShaderMap_pTerminator;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t VertexShaderMap_pTable;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t HullShaderMap_pTerminator;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t HullShaderMap_pTable;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t DomainShaderMap_pTerminator;
     uint64_t unkA0;
-    uint64_t unkA8;
+    uint64_t DomainShaderMap_pTable;
     uint64_t unkB0;
     uint64_t unkB8;
     uint64_t unkC0;
-    uint64_t unkC8;
+    uint64_t PixelShaderMap_pTerminator;
     uint64_t unkD0;
-    uint64_t unkD8;
+    uint64_t PixelShaderMap_pTable;
     uint64_t unkE0;
     uint64_t unkE8;
     uint64_t unkF0;
-    uint64_t unkF8;
+    uint64_t ComputeShaderMap_pTerminator;
     uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t ComputeShaderMap_pTable;
+    uint64_t pFXPFilename;
     const void* const* imageSpaceEffectVtable;
     uint64_t unk120;
     uint64_t unk128;
-    uint64_t unk130;
+    uint64_t pEffectList_m_pBase;
     uint64_t unk138;
     uint64_t unk140;
-    uint64_t unk148;
+    uint64_t pEffectParamList_m_pBase;
     uint64_t unk150;
     ShaderSlotTable slots;
     uint64_t unk170;
-    uint64_t unk178;
+    uint64_t pVSTextures_m_pBase;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t unk190;
+    uint64_t pEffectInputs_m_pBase;
     uint64_t unk198;
     uint64_t unk1A0;
-    uint64_t unk1A8;
+    uint64_t pEffectOutput_m_pBase;
     uint64_t unk1B0;
     uint64_t unk1B8;
     uint64_t unk1C0;
     const char* shaderName;
     const char* techniqueName;
-    uint32_t unk1D8;
+    uint32_t uiVersion;
     uint32_t unk1DC;
-    uint64_t unk1E0;
+    uint64_t VertexConstantNamesA_pBuffer;
     uint64_t unk1E8;
     uint64_t unk1F0;
     NameArray constants;
     NameArray textures;
-    uint64_t unk228;
+    uint64_t VSTextureNamesA_pBuffer;
     uint64_t unk230;
     uint64_t unk238;
-    void* unk240;
+    void* pLight;
 
     void BSImagespaceShader_Initialize();
     BSImagespaceShaderVLSSliceCoord* BSImagespaceShaderVLSSliceCoord_ctor();
@@ -12958,7 +12958,7 @@ BSImagespaceShaderVLSSliceCoord* BSImagespaceShaderVLSSliceCoord::BSImagespaceSh
     BSImagespaceShader_ctor(this, "ISVLSCoord");
     vtable = BSImagespaceShaderVLSSliceCoord_vftable_NiRefObject;
     reloadShaderVtable = BSImagespaceShaderVLSSliceCoord_vftable_BSReloadShaderI;
-    unk240 = 0;
+    pLight = 0;
     imageSpaceEffectVtable = BSImagespaceShaderVLSSliceCoord_vftable;
     slots.NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(3);
     shaderName = "BSImagespaceShaderVLSSliceCoord";
@@ -12969,7 +12969,7 @@ BSImagespaceShaderVLSSliceCoord* BSImagespaceShaderVLSSliceCoord::BSImagespaceSh
     constants.PushBack("lightscreenpos_numslice_numsampperslice");
     textures.PushBack("Image");
     textures.PushBack("Depth");
-    unk1D8 = 1;
+    uiVersion = 1;
     BSImagespaceShader_Initialize();
     return this;
 }
@@ -13250,8 +13250,8 @@ struct BSImagespaceShaderWaterDisplacementClearSimulation
     uint8_t unk120[0x38];
     uint64_t unk158;
     uint8_t unk160[0x68];
-    const char* unk1c8;
-    const char* unk1d0;
+    const char* pTechniqueName;
+    const char* pFXFilename;
 };
 
 extern "C" void* BSImagespaceShaderWaterDisplacementClearSimulation_ctor(BSImagespaceShaderWaterDisplacementClearSimulation* self)
@@ -13261,8 +13261,8 @@ extern "C" void* BSImagespaceShaderWaterDisplacementClearSimulation_ctor(BSImage
     self->unk10 = (uint64_t)&BSImagespaceShaderWaterDisplacementClearSimulation_vftable_BSReloadShaderI;
     self->unk118 = (uint64_t)&BSImagespaceShaderWaterDisplacementClearSimulation_vftable;
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&self->unk158, 1);
-    self->unk1c8 = "BSISWaterDisplacementClearSimulation";
-    self->unk1d0 = "ISWaterDisplacement";
+    self->pTechniqueName = "BSISWaterDisplacementClearSimulation";
+    self->pFXFilename = "ISWaterDisplacement";
     BSImagespaceShader_Initialize(self);
     return self;
 }

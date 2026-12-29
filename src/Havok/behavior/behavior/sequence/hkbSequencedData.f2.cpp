@@ -11,8 +11,8 @@ class hkbEventQueue;
 struct hkbSymbolIdMap {
   virtual void v0();
   virtual void v1();
-  virtual void v2();
-  virtual void v3();
+  virtual void getClassType();
+  virtual void deleteThisReferencedObject();
   virtual int getExternal(int internalId) const;
   virtual int getInternal(int externalId) const;
 };

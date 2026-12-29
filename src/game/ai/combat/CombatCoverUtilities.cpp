@@ -1085,7 +1085,7 @@ enum COVER_TYPE {
 class CombatCoverEdgeSegment {
 public:
     COVER_TYPE coverType;
-    uint8_t unk04;
+    uint8_t ucMinCoverHeight;
     uint8_t height;
     uint16_t pad06;
     float fOffsetArray[2];
@@ -1235,7 +1235,7 @@ public:
     bool CheckSecondaryThreatDistance(const NiPoint3& arLocation, float afDistance) const;
     uint64_t unk00[11];
     BSTArrayLike<NiPoint3> SecondaryThreatLocations;   // 58
-    uint64_t unk70;
+    uint64_t spAimController_m_pObject;
 };
 bool CombatCoverSearchData::CheckSecondaryThreatDistance(const NiPoint3& arLocation, float afDistance) const {
     bool bResult = true;
@@ -1689,7 +1689,7 @@ struct CombatCoverEdge
 
 struct CombatCoverEdgeSegment
 {
-    uint32_t unk00;
+    uint32_t eCoverType;
 };
 
 
@@ -1698,7 +1698,7 @@ class CombatCoverSearchData
 {
 public:
     CombatCoverSearchData() throw()
-        : first(0), next(0), last(0), edges(), unk70(0)
+        : first(0), next(0), last(0), edges(), spAimController_m_pObject(0)
     {
     }
 
@@ -1707,7 +1707,7 @@ public:
     void* last;                  // 0x10
     uint8_t unk18[0x40];         // 0x18
     CoverArray<CombatCoverEdge> edges;   // 0x58
-    uint64_t unk70;              // 0x70
+    uint64_t spAimController_m_pObject;              // 0x70
 };
 
 enum COVER_RESULT
@@ -1914,8 +1914,8 @@ public:
     uint8_t unk000[0x80];
     RefCounted* held;     // +0x80
     uint8_t unk088[0x130 - 0x88];
-    uint64_t unk130;                // +0x130
-    uint64_t unk138;                // +0x138
+    uint64_t pCoverSearchResult;                // +0x130
+    uint64_t pRequest;                // +0x138
     uint8_t unk140[0x16c - 0x140];
     BSSpinLock lock;                // +0x16c
 };
@@ -1926,7 +1926,7 @@ void CombatCoverSearch::FinishedPath()
 {
     {
         BSAutoLock<BSSpinLock> guard(lock);
-        unk130 = 0;
+        pCoverSearchResult = 0;
     }
     RefCounted* old = this->held;
     if (old) {
@@ -1936,7 +1936,7 @@ void CombatCoverSearch::FinishedPath()
             old->DeleteThis();
         }
     }
-    unk138 = 0;
+    pRequest = 0;
 }
 }   // namespace ns_CombatCoverSearch_FinishedPath
 
@@ -1967,7 +1967,7 @@ class CombatCoverEdge {
 public:
     unsigned int GetDirection(float afOffset, const NiPoint3& arLocation) const; // src: PC_PDB_2019 0x14101e670
 
-    uint64_t unk00;
+    uint64_t hEdge_pNavMeshInfo;
     uint64_t unk08;
     uint64_t unk10;
     NiPoint3 LeftPoint;
@@ -2832,8 +2832,8 @@ class CombatObject
 {
 public:
     virtual ~CombatObject();
-    virtual void vf01();
-    virtual void vf02();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
 
     uint32_t uiRefCount;        // 08
@@ -4244,7 +4244,7 @@ struct AimData {
 
 struct Actor {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -4256,29 +4256,29 @@ struct Actor {
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
-    uint64_t unkb8;
+    uint64_t pParentCell;
     uint64_t unkc0;
     uint64_t unkc8;
     uint64_t unkd0;
     uint64_t unkd8;
-    uint64_t unke0;
+    uint64_t data_pObjectReference;
     uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList_pPtr;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     uint64_t unk128;
     uint32_t unk130;
@@ -4814,22 +4814,22 @@ class CombatPath
 public:
     virtual void v0();
     char padBase[8];
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Update();
+    virtual void Queue();
+    virtual void Start();
     virtual void v8();
     virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void v13();
     virtual void v14();
-    virtual void v15();
-    virtual void v16();
+    virtual void SetAccelerationDecelerationMult();
+    virtual void GetPathRequest();
     virtual CombatPathController* GetPathController();   // slot 17
     ActorHandle hActor;   // 0x10
 };
@@ -5331,8 +5331,8 @@ class CombatObject
 {
 public:
     virtual ~CombatObject();
-    virtual void vf01();
-    virtual void vf02();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
 
     uint32_t uiRefCount;        // 08
@@ -7939,14 +7939,14 @@ class CombatNavmeshSearch
 {
 public:
 	virtual ~CombatNavmeshSearch();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08();
+	virtual void GetNodeConnections();
+	virtual void IsGoalNode();
+	virtual void AddStartNode();
+	virtual void AddStartNodes();
+	virtual void AddNode();
+	virtual void AddGoalNode();
+	virtual void Search();
+	virtual void GetGoalPolicy();
 	virtual CombatPathingSearchPolicy* GetSearchPolicyByType(unsigned type);
 
 	template <class T>
@@ -12169,35 +12169,35 @@ struct Object
 struct CombatCoverSearchData
 {
     CombatCoverSearchData(Object* __that);
-    int m0; // +0x0
-    int m4; // +0x4
+    int hActor_iBits; // +0x0
+    int Flags_Flags; // +0x4
     void* m8; // +0x8
     void* m10; // +0x10
-    int m18; // +0x18
-    int m1c; // +0x1c
-    int m20; // +0x20
-    int m24; // +0x24
-    unsigned char m28; // +0x28
-    unsigned char m29; // +0x29
-    unsigned char m2a; // +0x2a
-    unsigned char m2b; // +0x2b
-    unsigned char m2c; // +0x2c
-    unsigned char m2d; // +0x2d
-    unsigned char m2e; // +0x2e
-    unsigned char m2f; // +0x2f
-    int m30; // +0x30
-    int m34; // +0x34
-    int m38; // +0x38
-    int m3c; // +0x3c
-    int m40; // +0x40
-    int m44; // +0x44
-    int m48; // +0x48
-    int m4c; // +0x4c
-    int m50; // +0x50
+    int fActorRadius; // +0x18
+    int fActorHighAttackOffset; // +0x1c
+    int fActorLowAttackOffset; // +0x20
+    int fActorSpeed; // +0x24
+    unsigned char ucActorMinCoverHeight; // +0x28
+    unsigned char ucActorVeryLowCoverHeight; // +0x29
+    unsigned char ucActorLowCoverHeight; // +0x2a
+    unsigned char ucActorLowNarrowCoverHeight; // +0x2b
+    unsigned char ucActorMidCoverHeight; // +0x2c
+    unsigned char ucActorHighCoverHeight; // +0x2d
+    unsigned char ucActorStandCoverHeight; // +0x2e
+    unsigned char ucActorCrouchCoverHeight; // +0x2f
+    int ActorLocation_x; // +0x30
+    int ActorLocation_y; // +0x34
+    int ActorLocation_z; // +0x38
+    int ThreatLocation_x; // +0x3c
+    int ThreatLocation_y; // +0x40
+    int ThreatLocation_z; // +0x44
+    int ThreatAimLocation_x; // +0x48
+    int ThreatAimLocation_y; // +0x4c
+    int ThreatAimLocation_z; // +0x50
     uint8_t pad54[0x4];
     unsigned char m58; // +0x58
     uint8_t pad59[0x17];
-    void* m70; // +0x70
+    void* spAimController_m_pObject; // +0x70
 };
 
 struct Object3
@@ -12212,33 +12212,33 @@ void BSTArray_NiPoint3_BSTArrayHeapAllocator_ctor_CombatCoverUtilities(void*, vo
 // src: PC_PDB_2019 0x1410189d0
 CombatCoverSearchData::CombatCoverSearchData(Object* __that)
 {
-    this->m0 = __that->m0;
-    this->m4 = __that->m4;
+    this->hActor_iBits = __that->m0;
+    this->Flags_Flags = __that->m4;
     this->m8 = __that->m8;
     this->m10 = __that->m10;
-    this->m18 = __that->m18;
-    this->m1c = __that->m1c;
-    this->m20 = __that->m20;
-    this->m24 = __that->m24;
-    this->m28 = __that->m28;
-    this->m29 = __that->m29;
-    this->m2a = __that->m2a;
-    this->m2b = __that->m2b;
-    this->m2c = __that->m2c;
-    this->m2d = __that->m2d;
-    this->m2e = __that->m2e;
-    this->m2f = __that->m2f;
-    this->m30 = __that->m30;
-    this->m34 = __that->m34;
-    this->m38 = __that->m38;
-    this->m3c = __that->m3c;
-    this->m40 = __that->m40;
-    this->m44 = __that->m44;
-    this->m48 = __that->m48;
-    this->m4c = __that->m4c;
-    this->m50 = __that->m50;
+    this->fActorRadius = __that->m18;
+    this->fActorHighAttackOffset = __that->m1c;
+    this->fActorLowAttackOffset = __that->m20;
+    this->fActorSpeed = __that->m24;
+    this->ucActorMinCoverHeight = __that->m28;
+    this->ucActorVeryLowCoverHeight = __that->m29;
+    this->ucActorLowCoverHeight = __that->m2a;
+    this->ucActorLowNarrowCoverHeight = __that->m2b;
+    this->ucActorMidCoverHeight = __that->m2c;
+    this->ucActorHighCoverHeight = __that->m2d;
+    this->ucActorStandCoverHeight = __that->m2e;
+    this->ucActorCrouchCoverHeight = __that->m2f;
+    this->ActorLocation_x = __that->m30;
+    this->ActorLocation_y = __that->m34;
+    this->ActorLocation_z = __that->m38;
+    this->ThreatLocation_x = __that->m3c;
+    this->ThreatLocation_y = __that->m40;
+    this->ThreatLocation_z = __that->m44;
+    this->ThreatAimLocation_x = __that->m48;
+    this->ThreatAimLocation_y = __that->m4c;
+    this->ThreatAimLocation_z = __that->m50;
     BSTArray_NiPoint3_BSTArrayHeapAllocator_ctor_CombatCoverUtilities(&this->m58, &__that->m58);
-    this->m70 = __that->m70;
+    this->spAimController_m_pObject = __that->m70;
     void* value2 = __that->m70;
     if (__that->m70 != 0)
     {
@@ -12246,7 +12246,7 @@ CombatCoverSearchData::CombatCoverSearchData(Object* __that)
         _InterlockedIncrement((long*)&__that->m70->m8);
         value2 = value;
     }
-    this->m70 = value2;
+    this->spAimController_m_pObject = value2;
 }
 }   // namespace ns_CombatCoverSearchData_ctor_CombatCoverUtilities_2
 
@@ -19058,13 +19058,13 @@ public:
         return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, 0);
     }
 
-    virtual void Slot1();
+    virtual void DeleteThis();
 
     char unknown10[0x5e];
     ZeroWord unknown6E;
     char unknown70[0x34];
     ZeroDword unknownA4;
-    uint32_t unknownA8;
+    uint32_t eActorStance;
     ZeroDword unknownAC;
     char unknownB0[0x10];
 };

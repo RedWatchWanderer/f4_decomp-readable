@@ -35,15 +35,15 @@ struct MovementPathManagerAgentAvoidBox
     uint8_t pad8[0x10];
     unsigned char m18; // +0x18
     uint8_t pad19[0xf];
-    void* m28; // +0x28
+    void* pRegisterInterface; // +0x28
     uint8_t pad30[0x8];
     unsigned char m38; // +0x38
     uint8_t pad39[0x47];
-    Object6* m80; // +0x80
+    Object6* AvoidBoxResult_Value_spDoor_pPtr; // +0x80
     uint8_t pad88[0x10];
-    Object5* m98; // +0x98
-    Object4* ma0; // +0xa0
-    Object3* ma8; // +0xa8
+    Object5* spLastDoor_pPtr; // +0x98
+    Object4* spLockData_pPtr; // +0xa0
+    Object3* spPathingSolution_pPtr; // +0xa8
 };
 
 struct Object2
@@ -93,15 +93,15 @@ MovementPathManagerAgentAvoidBox::~MovementPathManagerAgentAvoidBox()
     Object2* sub = (Object2*)&this->m18;
     sub->m0 = MovementPathManagerAgentAvoidBox_vftable_IMovementPathManagerAgent;
     MovementPathManagerAgentAvoidBox_ClearPath(sub);
-    if (this->m28 != 0)
+    if (this->pRegisterInterface != 0)
     {
-        this->m28 = 0;
+        this->pRegisterInterface = 0;
     }
-    void* value7 = this->ma8;
-    if (this->ma8 != 0)
+    void* value7 = this->spPathingSolution_pPtr;
+    if (this->spPathingSolution_pPtr != 0)
     {
-        void* value3 = this->ma8;
-        if (_InterlockedDecrement((long*)&this->ma8->m0) == 0)
+        void* value3 = this->spPathingSolution_pPtr;
+        if (_InterlockedDecrement((long*)&this->spPathingSolution_pPtr->m0) == 0)
         {
             BSPathingSolution_dtor(value3);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -112,26 +112,26 @@ MovementPathManagerAgentAvoidBox::~MovementPathManagerAgentAvoidBox()
         }
         value7 = value3;
     }
-    if (this->ma0 != 0)
+    if (this->spLockData_pPtr != 0)
     {
-        Object4* value8 = this->ma0;
-        if (_InterlockedDecrement((long*)&this->ma0->m8) == 0)
+        Object4* value8 = this->spLockData_pPtr;
+        if (_InterlockedDecrement((long*)&this->spLockData_pPtr->m8) == 0)
         {
             value8->vf0(1);
         }
     }
-    if (this->m98 != 0)
+    if (this->spLastDoor_pPtr != 0)
     {
-        Object5* value10 = this->m98;
-        if (_InterlockedDecrement((long*)&this->m98->m8) == 0)
+        Object5* value10 = this->spLastDoor_pPtr;
+        if (_InterlockedDecrement((long*)&this->spLastDoor_pPtr->m8) == 0)
         {
             value10->vf0(1);
         }
     }
-    if (this->m80 != 0)
+    if (this->AvoidBoxResult_Value_spDoor_pPtr != 0)
     {
-        Object6* value12 = this->m80;
-        if (_InterlockedDecrement((long*)&this->m80->m8) == 0)
+        Object6* value12 = this->AvoidBoxResult_Value_spDoor_pPtr;
+        if (_InterlockedDecrement((long*)&this->AvoidBoxResult_Value_spDoor_pPtr->m8) == 0)
         {
             value12->vf0(1);
         }
@@ -351,11 +351,11 @@ void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(voi
 
 struct MovementPathManagerAgentAvoidBox {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
+    virtual void GetAgentType();
+    virtual void GetAgentSaveType();
+    virtual void GetPipelineStageInterface();
+    virtual void RegisterWithController();
+    virtual void GetDebugRenderingInterface();
     virtual void Reset() throw();
 
     char pad08[0x1c - 0x08];

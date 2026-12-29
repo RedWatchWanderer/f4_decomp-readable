@@ -1574,12 +1574,12 @@ class CombatObject : public NiRefObject {};
 class CombatPath : public CombatObject {
 public:
   virtual ~CombatPath();
-  virtual void Slot2();
-  virtual void Slot3();
-  virtual void Slot4();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
   virtual void Update();
-  virtual void Slot6();
-  virtual void Slot7();
+  virtual void Queue();
+  virtual void Start();
   virtual void Slot8();
   virtual bool GetDestination(BSPathingLocation &);
   unsigned hActor, eState;

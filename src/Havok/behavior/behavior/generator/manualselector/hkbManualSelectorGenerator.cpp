@@ -254,18 +254,18 @@ public:
   hkbNodeInfo *m_nodeInfo;
   char m_pad2[0x78 - 0x50];
   hkbGeneratorSyncInfo *m_syncInfo;
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
-  virtual void v8();
-  virtual void v9();
-  virtual void v10();
-  virtual void v11();
-  virtual void v12();
-  virtual void v13();
-  virtual void v14();
-  virtual void v15();
+  virtual void collectBindables();
+  virtual void copyVariablesToMembers();
+  virtual void copyVariableToEnable();
+  virtual void activate();
+  virtual void update();
+  virtual void handleEvent();
+  virtual void deactivate();
+  virtual void getMaxNumChildren();
+  virtual void getChildren();
+  virtual void isValid();
+  virtual void precompute();
+  virtual void cloneNode();
   virtual hkReferencedObject *createInternalState();
   virtual void getInternalState(hkReferencedObject &internalState) const;
 };
@@ -362,22 +362,22 @@ public:
   char m_pad[0x30];
   hkUint16 m_id;
   char m_pad2[0x88 - 0x10 - 0x30 - 2];
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
-  virtual void v8();
-  virtual void v9();
-  virtual void v10();
-  virtual void v11();
-  virtual void v12();
-  virtual void v14();
+  virtual void collectBindables();
+  virtual void copyVariablesToMembers();
+  virtual void copyVariableToEnable();
+  virtual void activate();
+  virtual void update();
+  virtual void handleEvent();
+  virtual void deactivate();
+  virtual void getMaxNumChildren();
+  virtual void getChildren();
+  virtual void isValid();
+  virtual void precompute();
   virtual hkbNode *cloneNode(hkbBehaviorGraph &rootBehavior) const;
-  virtual void v16();
-  virtual void v17();
-  virtual void v18();
-  virtual void v19();
+  virtual void createInternalState();
+  virtual void getInternalState();
+  virtual void getInternalStateUser();
+  virtual void setInternalState();
   virtual void setInternalStateUser(const hkbContext &context, const hkReferencedObject &internalState,
                                     hkPointerMap<hkInt16, const hkbNodeInternalStateInfo *> &nodeIdToInternalState);
 };
@@ -497,25 +497,25 @@ public:
 class hkbNode : public hkReferencedObject {
 public:
     virtual ~hkbNode();
-    virtual void vf04() {}
-    virtual void vf05() {}
-    virtual void vf06() {}
-    virtual void vf07() {}
-    virtual void vf08() {}
-    virtual void vf09() {}
-    virtual void vf10() {}
-    virtual void vf11() {}
-    virtual void vf12() {}
-    virtual void vf13() {}
-    virtual void vf14() {}
-    virtual void vf15() {}
-    virtual void vf16() {}
-    virtual void vf17() {}
-    virtual void vf18() {}
-    virtual void vf19() {}
-    virtual void vf20() {}
-    virtual void vf21() {}
-    virtual void vf22() {}
+    virtual void collectBindables() {}
+    virtual void copyVariablesToMembers() {}
+    virtual void copyVariableToEnable() {}
+    virtual void activate() {}
+    virtual void update() {}
+    virtual void handleEvent() {}
+    virtual void deactivate() {}
+    virtual void getMaxNumChildren() {}
+    virtual void getChildren() {}
+    virtual void isValid() {}
+    virtual void precompute() {}
+    virtual void cloneNode() {}
+    virtual void createInternalState() {}
+    virtual void getInternalState() {}
+    virtual void getInternalStateUser() {}
+    virtual void setInternalState() {}
+    virtual void setInternalStateUser() {}
+    virtual void getActiveEvents() {}
+    virtual void getActiveVariablesSpecial() {}
     virtual void vf23() {}
     virtual void vf24() {}
 
@@ -772,10 +772,10 @@ class hkbCustomIdSelector
 public:
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual int unknown028(const hkbContext& context, const hkbNode& node, int id);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void canSelect();
+    virtual int selectCustomId(const hkbContext& context, const hkbNode& node, int id);
 };
 
 short hkbCustomIdSelector_computeId_short(hkbCustomIdSelector* object, const hkbContext& context, const hkbNode& node, int index, short currentId, int fallback)
@@ -783,7 +783,7 @@ short hkbCustomIdSelector_computeId_short(hkbCustomIdSelector* object, const hkb
     short result = currentId;
     if (object != NULL)
     {
-        int computed = object->unknown028(context, node, -1);
+        int computed = object->selectCustomId(context, node, -1);
         if (computed >= 0)
             result = (short)computed;
     }
@@ -1110,7 +1110,7 @@ namespace ns_hkArrayBase_hkbGenerator_copyFromArray {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
     virtual void* bufAlloc(int32_t& reqNumBytesInOut);
     virtual void blockFree(void* p, int32_t numBytes);

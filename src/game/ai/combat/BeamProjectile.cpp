@@ -763,10 +763,10 @@ public:
     Pad64 unk188;
     Pad64 unk1c8;
     Pad64 unk208;
-    uint64_t unk248;
+    uint64_t pAmmoSource;
     uint64_t unk250;
     uint64_t unk258;
-    uint64_t unk260;
+    uint64_t uiFlags;
     uint64_t unk268;
 };
 
@@ -1144,13 +1144,13 @@ class NiAVObject
 {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v03();
     virtual NiNode* GetAsNiNode();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual BSGeometry* GetAsBSGeometry();
 };
 
@@ -1166,15 +1166,15 @@ public:
 class BSGeometry : public NiAVObject
 {
 public:
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void* v17();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void* IsParticlesGeom();
 };
 
 namespace BSVisit {
@@ -1194,7 +1194,7 @@ struct UpdateGeometryBoundFunc
 
     BSVisit::BSVisitControl operator()(BSGeometry* apGeometry)
     {
-        if (!apGeometry->v17())
+        if (!apGeometry->IsParticlesGeom())
             UpdateBound(*apGeometry, fScale);
         return BSVisit::kContinue;
     }
@@ -1251,8 +1251,8 @@ class NiNode;
 class NiAVObject {
 public:
     virtual ~NiAVObject() = 0;
-    virtual void vf01() = 0;
-    virtual void vf02() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void GetRTTI() = 0;
     virtual void vf03() = 0;
     virtual NiNode* IsNode() = 0;
 };
@@ -1735,10 +1735,10 @@ public:
     Pad64 unk188;
     Pad64 unk1c8;
     Pad64 unk208;
-    uint64_t unk248;
+    uint64_t pAmmoSource;
     uint64_t unk250;
     uint64_t unk258;
-    uint64_t unk260;
+    uint64_t uiFlags;
     uint64_t unk268;
 };
 

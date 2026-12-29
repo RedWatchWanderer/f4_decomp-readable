@@ -238,10 +238,10 @@ struct BSPathBuilder
     void* m0; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0x2f];
-    Object6* m38; // +0x38
-    void* m40; // +0x40
-    void* m48; // +0x48
-    unsigned char m50; // +0x50
+    Object6* spRequest_pPtr; // +0x38
+    void* spSolution_pPtr; // +0x40
+    void* pScrapHeap; // +0x48
+    unsigned char bPathUpdate; // +0x50
 };
 
 struct Object2
@@ -289,12 +289,12 @@ BSPathBuilder::BSPathBuilder(Object2* aspRequest, Object4* aspSolution)
 {
     this->m0 = BSPathBuilder_vftable;
     BSPathingLocation_ctor(&this->m8, aspRequest, aspSolution);
-    this->m38 = (Object6*)aspRequest->m0;
+    this->spRequest_pPtr = (Object6*)aspRequest->m0;
     if (aspRequest->m0 != 0)
     {
         _InterlockedIncrement((long*)&aspRequest->m0->m8);
     }
-    this->m40 = aspSolution->m0;
+    this->spSolution_pPtr = aspSolution->m0;
     if (aspSolution->m0 != 0)
     {
         _InterlockedIncrement((long*)&aspSolution->m0->m0);
@@ -304,12 +304,12 @@ BSPathBuilder::BSPathBuilder(Object2* aspRequest, Object4* aspSolution)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result3 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    Object6* value6 = this->m38;
-    this->m50 = 0;
-    this->m48 = result3;
+    Object6* value6 = this->spRequest_pPtr;
+    this->bPathUpdate = 0;
+    this->pScrapHeap = result3;
     BSPathingLocation_ClearTriangleData(&value6->m10);
-    BSPathingLocation_ClearTriangleData(&this->m38->m58);
-    BSPathingLocation_operator_assign(&this->m8, &this->m38->m10);
+    BSPathingLocation_ClearTriangleData(&this->spRequest_pPtr->m58);
+    BSPathingLocation_operator_assign(&this->m8, &this->spRequest_pPtr->m10);
     BSPathingLocation_ResolveNavMeshLocation(&this->m8);
 }
 }   // namespace ns_BSPathBuilder_ctor
@@ -701,7 +701,7 @@ struct PathNode
 
 struct NavMeshInfo
 {
-    uint32_t unk00;
+    uint32_t NavMeshID;
     NiPoint3 location;
 };
 

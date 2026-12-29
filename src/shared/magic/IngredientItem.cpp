@@ -141,14 +141,14 @@ static inline vbyte* byteAt(void* p, uintptr_t off) { return (vbyte*)p + off; }
 struct IngredientItem : INGREDIENT_BASES {
     IngredientItem();
     volatile uint32_t unk178;
-    uint32_t unk17c;
+    uint32_t data_iFlags;
     uint32_t unk180;
 };
 
 IngredientItem::IngredientItem()
 {
     unk178 = 0xffffffffu;
-    unk17c = 0;
+    data_iFlags = 0;
     unk180 = 0;
     *byteAt(this, 0x1a) = 0x21;
     unk178 = 0xffffffffu;
@@ -984,50 +984,50 @@ public:
 	void LoadGame(FormBuffer* a_buffer);
 
 	uint64_t unk000;  // 000
-	uint64_t unk008;  // 008
+	uint64_t SourceFiles_pArray;  // 008
 	uint64_t unk010;  // 010
 	uint64_t unk018;  // 018
 	uint64_t unk020;  // 020
 	uint64_t unk028;  // 028
 	uint64_t unk030;  // 030
-	uint64_t unk038;  // 038
+	uint64_t ObjectTemplate_ItemA_pBuffer;  // 038
 	uint64_t unk040;  // 040
 	uint64_t unk048;  // 048
 	uint64_t unk050;  // 050
-	uint64_t unk058;  // 058
-	uint64_t unk060;  // 060
+	uint64_t PreviewTransform_pTransform;  // 058
+	uint64_t SoundTagComponent;  // 060
 	uint64_t unk068;  // 068
-	uint64_t unk070;  // 070
+	uint64_t strFullName_StringData_pData;  // 070
 	uint64_t unk078;  // 078
 	uint64_t unk080;  // 080
-	uint64_t unk088;  // 088
+	uint64_t pKeywordsA;  // 088
 	uint64_t unk090;  // 090
-	uint64_t unk098;  // 098
+	uint64_t listOfEffects_pBuffer;  // 098
 	uint64_t unk0A0;  // 0A0
 	uint64_t unk0A8;  // 0A8
 	uint64_t unk0B0;  // 0B0
-	uint64_t unk0B8;  // 0B8
+	uint64_t pAVEffectSetting;  // 0B8
 	uint64_t unk0C0;  // 0C0
-	uint64_t unk0C8;  // 0C8
+	uint64_t spPreloadedItem_pPtr;  // 0C8
 	uint64_t unk0D0;  // 0D0
-	uint64_t unk0D8;  // 0D8
-	uint64_t unk0E0;  // 0E0
-	uint64_t unk0E8;  // 0E8
-	uint64_t unk0F0;  // 0F0
+	uint64_t cModel_pData;  // 0D8
+	uint64_t pTexturesA;  // 0E0
+	uint64_t pMaterialsA;  // 0E8
+	uint64_t pAddonsA;  // 0F0
 	uint64_t unk0F8;  // 0F8
-	uint64_t unk100;  // 100
+	uint64_t pSwapForm;  // 100
 	uint64_t unk108;  // 108
 	uint64_t unk110;  // 110
-	uint64_t unk118;  // 118
+	uint64_t TextureName_pData;  // 118
 	uint64_t unk120;  // 120
 	uint64_t unk128;  // 128
 	uint64_t unk130;  // 130
-	uint64_t unk138;  // 138
+	uint64_t pEquipSlot;  // 138
 	uint64_t unk140;  // 140
-	uint64_t unk148;  // 148
+	uint64_t pData;  // 148
 	uint64_t unk150;  // 150
-	uint64_t unk158;  // 158
-	uint64_t unk160;  // 160
+	uint64_t pPickupSound;  // 158
+	uint64_t pPutdownSound;  // 160
 	uint64_t unk168;  // 168
 	uint64_t unk170;  // 170
 	uint64_t unk178;  // 178

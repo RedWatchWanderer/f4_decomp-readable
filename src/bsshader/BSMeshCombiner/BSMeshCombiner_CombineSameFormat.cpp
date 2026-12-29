@@ -210,9 +210,9 @@ class NiObjectNET : public NiObject
 public:
     bool AddExtraData(NiExtraData* apExtra);
 
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
 };
 
 class NiExtraData : public NiObject
@@ -221,7 +221,7 @@ public:
     virtual void unknownVirtual140();
     virtual void unknownVirtual148();
 
-    uint64_t unk10;
+    uint64_t m_kName_pData;
 };
 
 class BSPackedCombinedGeomDataExtra : public NiExtraData
@@ -239,16 +239,16 @@ public:
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t DataMap_pTerminator;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t DataMap_pTable;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t SrcDataMap_pTerminator;
     uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
+    uint64_t SrcDataMap_pTable;
+    uint64_t ShapeDataA_pBuffer;
     uint64_t unk80;
     uint64_t unk88;
     unsigned __int64 uiVertexDesc;  // 90
@@ -311,13 +311,13 @@ class BSLightingShaderMaterialBase : public BSShaderMaterial
 public:
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t spDiffuseTexture_m_pObject;
+    uint64_t spNormalTexture_m_pObject;
+    uint64_t spRimSoftLightingTexture_m_pObject;
+    uint64_t spSmoothnessSpecMaskTexture_m_pObject;
+    uint64_t spLookupTexture_m_pObject;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t spTextureSet_m_pObject;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
@@ -342,10 +342,10 @@ public:
     float fAlpha;                 // 28
     uint32_t iLastRenderPassState;
     unsigned __int64 ulFlags;     // 30
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t kRenderPassList_pPassList;
+    uint64_t kDebugRenderPassList_pPassList;
+    uint64_t pFadeNode;
+    uint64_t pEffectData;
     BSShaderMaterial* pMaterial;  // 58
 };
 
@@ -378,7 +378,7 @@ public:
     void Update(NiUpdateData& arData);
     static void* operator new(size_t astSize) { return MemoryManager::Instance().Allocate(astSize, 16, true); }
 
-    uint64_t unk28;
+    uint64_t m_pkParent;
     NiTransform m_kLocal;        // 030
     NiTransform m_kWorld;        // 070
     uint64_t unkB0;

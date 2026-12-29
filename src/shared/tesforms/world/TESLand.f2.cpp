@@ -292,23 +292,23 @@ struct hkMemoryAllocator {
 
 struct hkMemoryRouter {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_stack_m_impl;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_stack_m_cur;
+    uint64_t m_stack_m_end;
+    uint64_t m_stack_m_firstNonLifoEnd;
+    uint64_t m_stack_m_cachedEmptySlab;
+    uint64_t m_stack_m_slabAllocator;
+    uint64_t m_stack_m_largeAllocator;
+    uint64_t m_stack_m_internalAllocator;
+    uint64_t m_temp;
     hkMemoryAllocator* heap;
 };
 
 struct hkReferencedObject {
     virtual void VFunc00() {}
     virtual void VFunc08() {}
-    virtual void VFunc10() {}
+    virtual void getClassType() {}
     virtual void DeleteThisAndDeallocate() {}
 
     union {
@@ -362,53 +362,53 @@ struct hknpBSMaterialProperties : hkReferencedObject {
 
 struct BSMultiBoundShape {
     virtual void VFunc00() = 0;
-    virtual void VFunc08() = 0;
-    virtual void VFunc10() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void GetRTTI() = 0;
     virtual void VFunc18() = 0;
     virtual void VFunc20() = 0;
-    virtual void VFunc28() = 0;
-    virtual void VFunc30() = 0;
-    virtual void VFunc38() = 0;
-    virtual void VFunc40() = 0;
-    virtual void VFunc48() = 0;
-    virtual void VFunc50() = 0;
-    virtual void VFunc58() = 0;
-    virtual void VFunc60() = 0;
-    virtual void VFunc68() = 0;
-    virtual void VFunc70() = 0;
-    virtual void VFunc78() = 0;
-    virtual void VFunc80() = 0;
-    virtual void VFunc88() = 0;
-    virtual void VFunc90() = 0;
-    virtual void VFunc98() = 0;
-    virtual void VFuncA0() = 0;
-    virtual void VFuncA8() = 0;
-    virtual void VFuncB0() = 0;
-    virtual void VFuncB8() = 0;
-    virtual void VFuncC0() = 0;
-    virtual void VFuncC8() = 0;
-    virtual void VFuncD0() = 0;
-    virtual void VFuncD8() = 0;
-    virtual void VFuncE0() = 0;
-    virtual void VFuncE8() = 0;
-    virtual void VFuncF0() = 0;
-    virtual void VFuncF8() = 0;
-    virtual void VFunc100() = 0;
-    virtual void VFunc108() = 0;
-    virtual void VFunc110() = 0;
-    virtual void VFunc118() = 0;
-    virtual void VFunc120() = 0;
-    virtual void VFunc128() = 0;
-    virtual void VFunc130() = 0;
-    virtual void VFunc138() = 0;
-    virtual void VFunc140() = 0;
-    virtual void VFunc148() = 0;
+    virtual void IsSwitchNode() = 0;
+    virtual void IsFadeNode() = 0;
+    virtual void IsMultiBoundNode() = 0;
+    virtual void IsGeometry() = 0;
+    virtual void IsTriStrips() = 0;
+    virtual void IsTriShape() = 0;
+    virtual void IsDynamicTriShape() = 0;
+    virtual void IsSegmentedTriShape() = 0;
+    virtual void IsSubIndexTriShape() = 0;
+    virtual void IsNiGeometry() = 0;
+    virtual void IsNiTriBasedGeom() = 0;
+    virtual void IsNiTriShape() = 0;
+    virtual void IsParticlesGeom() = 0;
+    virtual void IsParticleSystem() = 0;
+    virtual void IsLinesGeom() = 0;
+    virtual void IsLight() = 0;
+    virtual void IsBhkNiCollisionObject() = 0;
+    virtual void IsBhkBlendCollisionObject() = 0;
+    virtual void IsBhkRigidBody() = 0;
+    virtual void IsBhkLimitedHingeConstraint() = 0;
+    virtual void IsbhkNPCollisionObject() = 0;
+    virtual void CreateClone() = 0;
+    virtual void LoadBinary() = 0;
+    virtual void LinkObject() = 0;
+    virtual void RegisterStreamables() = 0;
+    virtual void SaveBinary() = 0;
+    virtual void IsEqual() = 0;
+    virtual void ProcessClone() = 0;
+    virtual void PostLinkObject() = 0;
+    virtual void StreamCanSkip() = 0;
+    virtual void GetStreamableRTTI() = 0;
+    virtual void GetBlockAllocationSize() = 0;
+    virtual void GetGroup() = 0;
+    virtual void SetGroup() = 0;
+    virtual void IsNiControllerManager() = 0;
+    virtual void QType() = 0;
+    virtual void QMultiBoundRadius() = 0;
     virtual void VFunc150() = 0;
     virtual void VFunc158() = 0;
-    virtual void VFunc160() = 0;
-    virtual void VFunc168() = 0;
-    virtual void VFunc170() = 0;
-    virtual void VFunc178() = 0;
+    virtual void WithinFrustum() = 0;
+    virtual void CompletelyWithinFrustum() = 0;
+    virtual void GetNiBound() = 0;
+    virtual void GetPointWithin() = 0;
     virtual void SetCenter(const NiPoint3& center) = 0;
 
     uint64_t unk08;
@@ -428,63 +428,63 @@ struct BSMultiBound {
 
 struct NiAVObject {
     virtual void VFunc00() = 0;
-    virtual void VFunc08() = 0;
-    virtual void VFunc10() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void GetRTTI() = 0;
     virtual void VFunc18() = 0;
     virtual void VFunc20() = 0;
-    virtual void VFunc28() = 0;
-    virtual void VFunc30() = 0;
+    virtual void IsSwitchNode() = 0;
+    virtual void IsFadeNode() = 0;
     virtual NiAVObject* GetMultiBoundNode() = 0;
-    virtual void VFunc40() = 0;
-    virtual void VFunc48() = 0;
-    virtual void VFunc50() = 0;
-    virtual void VFunc58() = 0;
-    virtual void VFunc60() = 0;
-    virtual void VFunc68() = 0;
-    virtual void VFunc70() = 0;
-    virtual void VFunc78() = 0;
-    virtual void VFunc80() = 0;
-    virtual void VFunc88() = 0;
-    virtual void VFunc90() = 0;
-    virtual void VFunc98() = 0;
-    virtual void VFuncA0() = 0;
-    virtual void VFuncA8() = 0;
-    virtual void VFuncB0() = 0;
-    virtual void VFuncB8() = 0;
-    virtual void VFuncC0() = 0;
-    virtual void VFuncC8() = 0;
-    virtual void VFuncD0() = 0;
-    virtual void VFuncD8() = 0;
-    virtual void VFuncE0() = 0;
-    virtual void VFuncE8() = 0;
-    virtual void VFuncF0() = 0;
-    virtual void VFuncF8() = 0;
-    virtual void VFunc100() = 0;
-    virtual void VFunc108() = 0;
-    virtual void VFunc110() = 0;
-    virtual void VFunc118() = 0;
-    virtual void VFunc120() = 0;
-    virtual void VFunc128() = 0;
-    virtual void VFunc130() = 0;
-    virtual void VFunc138() = 0;
-    virtual void VFunc140() = 0;
-    virtual void VFunc148() = 0;
-    virtual void VFunc150() = 0;
-    virtual void VFunc158() = 0;
-    virtual void VFunc160() = 0;
+    virtual void IsGeometry() = 0;
+    virtual void IsTriStrips() = 0;
+    virtual void IsTriShape() = 0;
+    virtual void IsDynamicTriShape() = 0;
+    virtual void IsSegmentedTriShape() = 0;
+    virtual void IsSubIndexTriShape() = 0;
+    virtual void IsNiGeometry() = 0;
+    virtual void IsNiTriBasedGeom() = 0;
+    virtual void IsNiTriShape() = 0;
+    virtual void IsParticlesGeom() = 0;
+    virtual void IsParticleSystem() = 0;
+    virtual void IsLinesGeom() = 0;
+    virtual void IsLight() = 0;
+    virtual void IsBhkNiCollisionObject() = 0;
+    virtual void IsBhkBlendCollisionObject() = 0;
+    virtual void IsBhkRigidBody() = 0;
+    virtual void IsBhkLimitedHingeConstraint() = 0;
+    virtual void IsbhkNPCollisionObject() = 0;
+    virtual void CreateClone() = 0;
+    virtual void LoadBinary() = 0;
+    virtual void LinkObject() = 0;
+    virtual void RegisterStreamables() = 0;
+    virtual void SaveBinary() = 0;
+    virtual void IsEqual() = 0;
+    virtual void ProcessClone() = 0;
+    virtual void PostLinkObject() = 0;
+    virtual void StreamCanSkip() = 0;
+    virtual void GetStreamableRTTI() = 0;
+    virtual void GetBlockAllocationSize() = 0;
+    virtual void GetGroup() = 0;
+    virtual void SetGroup() = 0;
+    virtual void IsNiControllerManager() = 0;
+    virtual void UpdateControllers() = 0;
+    virtual void PerformOp() = 0;
+    virtual void AttachProperty() = 0;
+    virtual void SetMaterialNeedsUpdate() = 0;
+    virtual void SetDefaultMaterialNeedsUpdateFlag() = 0;
     virtual void SetAppCulled(bool culled) = 0;
-    virtual void VFunc170() = 0;
-    virtual void VFunc178() = 0;
-    virtual void VFunc180() = 0;
-    virtual void VFunc188() = 0;
-    virtual void VFunc190() = 0;
-    virtual void VFunc198() = 0;
-    virtual void VFunc1A0() = 0;
-    virtual void VFunc1A8() = 0;
-    virtual void VFunc1B0() = 0;
-    virtual void VFunc1B8() = 0;
-    virtual void VFunc1C0() = 0;
-    virtual void VFunc1C8() = 0;
+    virtual void GetObjectByName() = 0;
+    virtual void SetSelectiveUpdateFlags() = 0;
+    virtual void UpdateDownwardPass() = 0;
+    virtual void UpdateSelectedDownwardPass() = 0;
+    virtual void UpdateRigidDownwardPass() = 0;
+    virtual void UpdateWorldBound() = 0;
+    virtual void UpdateWorldData() = 0;
+    virtual void UpdateTransformAndBounds() = 0;
+    virtual void UpdateTransforms() = 0;
+    virtual void PreAttachUpdate() = 0;
+    virtual void PostAttachUpdate() = 0;
+    virtual void OnVisible() = 0;
     virtual void VFunc1D0() = 0;
     virtual void VFunc1D8() = 0;
     virtual void VFunc1E0() = 0;
@@ -495,10 +495,10 @@ struct NiAVObject {
     virtual void VFunc208(bool flag, void* shape) = 0;
 
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -525,12 +525,12 @@ struct NiAVObject {
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t m_spCollisionObject_m_pObject;
     uint8_t flags;
     uint8_t pad109;
     uint16_t pad10A;
     uint32_t pad10C;
-    uint64_t unk110;
+    uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
     NiAVObject** children;
@@ -548,8 +548,8 @@ struct NiAVObject {
 
 struct TESObjectCELL {
     uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
     uint32_t formId;
 
     NiAVObject* GetLandNode() {
@@ -602,15 +602,15 @@ struct LoadedLandData {
 
 struct TESObjectLAND {
     uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
     uint32_t formId;             // +0x14
     uint64_t unk18;
     uint64_t unk20;
     uint32_t landFlags;          // +0x28
     uint32_t pad2C;
     TESObjectCELL* parentCell;   // +0x30
-    uint64_t unk38;
+    uint64_t spQueuedTextures_m_pObject;
     LoadedLandData* loadedData;  // +0x40
 
     bool IsFlag10() const {

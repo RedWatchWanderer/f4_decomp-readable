@@ -64,33 +64,33 @@ struct TESDialoguePackageDataSrc
 struct TESDialoguePackageData
 {
     void* vfptr;
-    uint32_t unk08;
+    uint32_t fFov;
     uint32_t unk0c;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint8_t unk20;
-    uint8_t unk21;
-    uint8_t unk22;
+    uint64_t ptopic;
+    uint64_t pTargetLocation;
+    uint8_t bNOHeadtracking;
+    uint8_t bDoNotControlTarget;
+    uint8_t bSpeakerMoveTalk;
     uint8_t unk23;
-    uint32_t unk24;
-    uint8_t unk28;
+    uint32_t fDistanceStartTalking;
+    uint8_t bSayTo;
     uint8_t unk29;
     uint8_t unk2a;
     uint8_t unk2b;
-    uint32_t unk2c;
+    uint32_t eTriggerType;
 };
 
 TESDialoguePackageData* TESDialoguePackageData_ctor_PACK_DIALOGUE_DATA(TESDialoguePackageData* self, TESDialoguePackageDataSrc* src)
 {
     self->vfptr = (void*)TESDialoguePackageData_vftable;
-    self->unk08 = src->unk00;
-    self->unk20 = src->unk08;
-    self->unk10 = src->unk04;
-    self->unk24 = src->unk0c;
-    self->unk18 = 0;
-    self->unk21 = src->unk09;
-    self->unk28 = src->unk10;
-    self->unk2c = src->unk14;
+    self->fFov = src->unk00;
+    self->bNOHeadtracking = src->unk08;
+    self->ptopic = src->unk04;
+    self->fDistanceStartTalking = src->unk0c;
+    self->pTargetLocation = 0;
+    self->bDoNotControlTarget = src->unk09;
+    self->bSayTo = src->unk10;
+    self->eTriggerType = src->unk14;
     return self;
 }
 }   // namespace ns_TESDialoguePackageData_ctor_PACK_DIALOGUE_DATA
@@ -103,14 +103,14 @@ extern "C" void* TESPackageData_vftable;
 struct TESDialoguePackageData {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+    uint64_t ptopic;
+    void* pTargetLocation;
 };
 
 extern "C" void TESDialoguePackageData_dtor(TESDialoguePackageData* self)
 {
     self->vtable = &TESDialoguePackageData_vftable;
-    void* p = self->unk18;
+    void* p = self->pTargetLocation;
     if (p != nullptr) {
         void** vt = *reinterpret_cast<void***>(p);
         typedef void (*Fn)(void*, int);

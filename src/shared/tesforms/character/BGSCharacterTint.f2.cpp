@@ -224,14 +224,14 @@ class BGSColorForm
 {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName_StringData_pData;
     uint32_t color;
     uint32_t unk34;
-    uint64_t unk38;
+    uint64_t Conditions_pHead;
     uint32_t flags;
 };
 
@@ -260,7 +260,7 @@ namespace BGSCharacterTint
             virtual ~Entry();
             virtual float GetDefaultValue() const;
 
-            uint64_t unk08;
+            uint64_t SourceFiles_pArray;
             uint64_t unk10;
             int32_t slot;
             uint32_t unk1C;
@@ -305,7 +305,7 @@ namespace BGSCharacterTint
         virtual bool GetMatchesTemplateDefault(const Template::Entry* templ);
         virtual int32_t GetType() const;
 
-        uint64_t unk08;
+        uint64_t SourceFiles_pArray;
         uint16_t unk10;
         uint8_t value;
     };
@@ -438,11 +438,11 @@ public:
 
     // src: reasoned names from the form layout
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName_StringData_pData;
     unsigned int color;
     unsigned int unk34;
     unsigned int unk38;
@@ -506,7 +506,7 @@ namespace BGSCharacterTint
         {
             // src: reasoned names from the base layout
             uint64_t unk00;
-            uint64_t unk08;
+            uint64_t SourceFiles_pArray;
             uint64_t unk10;
             uint64_t unk18;
         };

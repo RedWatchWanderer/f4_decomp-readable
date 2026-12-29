@@ -947,6 +947,7 @@ int BGSSceneActionPlayerDialogue_lambda_c43562b3_operator_call(Target** slot)
 
 // @f4 0x1402c6520
 namespace ns_EvaluateSpeechChallengeText {
+class TESTopicInfo;
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;

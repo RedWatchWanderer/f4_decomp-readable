@@ -425,18 +425,18 @@ extern "C" void CombatObjectBase_dtor(void* self);
 struct CombatTargetSelectorStandard {
     void* vtable;
     uint64_t unk08;
-    void* unk10;
+    void* pCombatController;
 };
 
 extern "C" void CombatTargetSelectorStandard_dtor(CombatTargetSelectorStandard* self)
 {
     self->vtable = &CombatTargetSelectorStandard_vftable;
-    if (self->unk10 != nullptr) {
+    if (self->pCombatController != nullptr) {
         uint8_t local[16];
         CombatPtr_ctor(local, self);
-        CombatEventSource_Unregister(self->unk10, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, local);
+        CombatEventSource_Unregister(self->pCombatController, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, local);
     }
-    void* p = self->unk10;
+    void* p = self->pCombatController;
     self->vtable = &CombatTargetSelector_vftable;
     if (p != nullptr) {
         CombatController_RemoveTargetSelector(p, self);
@@ -686,12 +686,12 @@ class CombatController {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t Map_pTerminator;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t Map_pTable;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pCombatGroup;
 
 public:
     CombatState* state;
@@ -1964,18 +1964,18 @@ extern "C" void CombatObjectBase_dtor(void* self);
 struct CombatTargetSelectorStandard {
     void* vtable;
     uint64_t unk08;
-    void* unk10;
+    void* pCombatController;
 };
 
 extern "C" void CombatTargetSelectorPreferred_dtor(CombatTargetSelectorStandard* self)
 {
     self->vtable = &CombatTargetSelectorStandard_vftable;
-    if (self->unk10 != nullptr) {
+    if (self->pCombatController != nullptr) {
         uint8_t local[16];
         CombatPtr_ctor(local, self);
-        CombatEventSource_Unregister(self->unk10, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, local);
+        CombatEventSource_Unregister(self->pCombatController, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, local);
     }
-    void* p = self->unk10;
+    void* p = self->pCombatController;
     self->vtable = &CombatTargetSelector_vftable;
     if (p != nullptr) {
         CombatController_RemoveTargetSelector(p, self);
@@ -3348,12 +3348,12 @@ public:
 
 class __declspec(novtable) CombatTargetSelector : public NiRefObject {
 public:
-    CombatTargetSelector() : unk18(0), unk20(0) {}
+    CombatTargetSelector() : hTarget_iBits(0), Flags_Flags(0) {}
 
-    uint64_t unk10;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
+    uint64_t pCombatController;
+    uint32_t hTarget_iBits;
+    uint32_t ePriority;
+    uint32_t Flags_Flags;
     uint32_t unk24;
 };
 
@@ -3418,12 +3418,12 @@ struct FloatRange {
 
 class __declspec(novtable) CombatTargetSelector : public NiRefObject {
 public:
-    __forceinline CombatTargetSelector() : unk18(0), unk20(0) {}
+    __forceinline CombatTargetSelector() : hTarget_iBits(0), Flags_Flags(0) {}
 
-    uint64_t unk10;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
+    uint64_t pCombatController;
+    uint32_t hTarget_iBits;
+    uint32_t ePriority;
+    uint32_t Flags_Flags;
     uint32_t unk24;
 };
 

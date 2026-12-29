@@ -509,7 +509,7 @@ public:
     float pad2, pad3;
     float heading;
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void GetPipelineStage();
     virtual bool GetCCTransform(NiTransform& arRetTransform) const;
 };
 
@@ -607,7 +607,7 @@ class IMovementQueryTweener
 {
 public:
     virtual ~IMovementQueryTweener();
-    virtual void Unk_01();
+    virtual void GetTransform();
     virtual float GetTweenerTimeRemaining() const = 0;
 };
 
@@ -616,7 +616,7 @@ class IMovementControllerRegisterInterface
 {
 public:
     virtual ~IMovementControllerRegisterInterface();
-    virtual void Unk_01();
+    virtual void RegisterInterface();
     virtual void Unk_02();
     virtual void* QueryInterface(const void* apID);
 };
@@ -791,8 +791,8 @@ class MovementAgent
 {
 public:
     virtual ~MovementAgent();
-    virtual void VFunc01();
-    virtual void VFunc02();
+    virtual void GetAgentType();
+    virtual void GetAgentSaveType();
     virtual void* QInterface(void* apType);   // 18
     uint32_t uiRefCount;
 };
@@ -815,7 +815,7 @@ public:
     virtual void* QInterfaceType();   // 08
     virtual bool RemoveAgent(const BSTSmartPointer<MovementAgent, BSTSmartPointerIntrusiveRefCount>& aspAgent);
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
 };
 
 class MovementTweenerArbiter : public MovementArbiter
@@ -875,18 +875,18 @@ class MovementTweenerArbiter
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
+    virtual void GetPipelineStage();
+    virtual void GetArbiterType();
+    virtual void GetArbiterSaveType();
+    virtual void RegisterWithController();
+    virtual void GetDebugRenderingInterface();
+    virtual void Activate();
+    virtual void Init();
+    virtual void UpdateSmallDelta();
+    virtual void UpdateLargeDelta();
+    virtual void Kill();
+    virtual void Deactivate();
+    virtual void UnregisterWithController();
     virtual void SaveGame(Stream* stream);   // slot 13
 
     uint8_t pad08[0x20];
@@ -1220,9 +1220,9 @@ class IMovementState
 {
 public:
     virtual ~IMovementState();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
     virtual void DoGetEulerAngles(NiPoint3& rkEuler) const = 0;
 
     void GetEulerAngles(NiPoint3& rkEuler) const { DoGetEulerAngles(rkEuler); }
@@ -1280,7 +1280,7 @@ class IMovementTweenerAgent
 {
 public:
     virtual ~IMovementTweenerAgent();
-    virtual void unknown008();
+    virtual void GetTweenerAgentType();
     virtual void ProcessUpdate(const MovementHandlerOutputDataSmallDelta& arUpdateData, MovementTweenerAgentOutputData& arOutputData);
 };
 

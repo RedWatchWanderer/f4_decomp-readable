@@ -407,27 +407,27 @@ public:
     unsigned int GetDetachTime() const; // GetDetachTime
 
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk030;
     uint64_t unk038;
     unsigned short cCellFlags;
     uint16_t sCellGameFlags;
     uint32_t unk044;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
+    uint64_t spExtraList_pPtr;
+    uint64_t pCellDataInterior;
+    uint64_t pCellLand;
     uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
+    uint64_t pNavMeshes;
+    uint64_t ReferencesA_pBuffer;
     uint64_t unk078;
     uint64_t unk080;
-    uint64_t unk088;
+    uint64_t spAutoWater_pPtr;
     uint64_t unk090;
     uint64_t unk098;
     uint64_t unk0a0;
-    uint64_t unk0a8;
+    uint64_t WaterSet_pTerminator;
     uint64_t unk0b0;
-    uint64_t unk0b8;
+    uint64_t WaterSet_pTable;
     uint64_t unk0c0;
     TESWorldSpace* pWorldSpace;
 };
@@ -582,21 +582,21 @@ public:
     uint64_t unk000;
     uint64_t unk008;
     uint64_t unk010;
-    uint64_t unk018;
+    uint64_t MovedReferencesMap_pTerminator;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t MovedReferencesMap_pTable;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t InteriorReferencesMap_pTerminator;
     uint64_t unk050;
-    uint64_t unk058;
+    uint64_t InteriorReferencesMap_pTable;
     uint64_t unk060;
     uint64_t unk068;
     uint64_t unk070;
-    uint64_t unk078;
+    uint64_t WorldspaceReferencesMap_pTerminator;
     uint64_t unk080;
-    uint64_t unk088;
+    uint64_t WorldspaceReferencesMap_pTable;
     uint64_t unk090;
 };
 
@@ -604,7 +604,7 @@ class BGSSaveLoadHistory {
 public:
     void AddNote(const char* apFormat, ...);
 
-    uint64_t unk000;
+    uint64_t Notes_pBuffer;
     uint64_t unk008;
     uint64_t unk010;
 };
@@ -613,31 +613,31 @@ class BGSSaveLoadGame {
 public:
     void CleanupExpiredData();
 
-    uint64_t unk000;
+    uint64_t SavedFiles_FileA_pBuffer;
     uint64_t unk008;
     uint64_t unk010;
-    uint64_t unk018;
+    uint64_t SavedFiles_SmallFileA_pBuffer;
     uint64_t unk020;
     uint64_t unk028;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t WorldspaceFormIDMap_FormIDToIndexMap_pTerminator;
     uint64_t unk050;
-    uint64_t unk058;
+    uint64_t WorldspaceFormIDMap_FormIDToIndexMap_pTable;
     uint64_t unk060;
     uint64_t unk068;
     uint64_t unk070;
-    uint64_t unk078;
+    uint64_t WorldspaceFormIDMap_IndexToFormIDMap_pTerminator;
     uint64_t unk080;
-    uint64_t unk088;
+    uint64_t WorldspaceFormIDMap_IndexToFormIDMap_pTable;
     uint64_t unk090;
     uint64_t unk098;
     uint64_t unk0a0;
     uint64_t unk0a8;
-    uint64_t unk0b0;
+    uint64_t QueuedInitPackageLocationsActorMap_pTerminator;
     uint64_t unk0b8;
-    uint64_t unk0c0;
+    uint64_t QueuedInitPackageLocationsActorMap_pTable;
     uint64_t QueuedMoveToEditorLocationArray_pBuffer;
     uint64_t unk0d0;
     uint64_t unk0d8;

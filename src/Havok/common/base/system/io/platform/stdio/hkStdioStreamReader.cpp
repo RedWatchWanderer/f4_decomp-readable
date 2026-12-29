@@ -61,7 +61,7 @@ class hkStdioStreamReader
 public:
     virtual int read(void* buf, int nbytes);
 
-    int unk08;
+    int m_memSizeAndRefCount;
     int unk0c;
     void* m_handle;
     char m_isOk;

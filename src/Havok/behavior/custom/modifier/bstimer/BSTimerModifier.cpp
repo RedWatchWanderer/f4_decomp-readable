@@ -266,18 +266,18 @@ struct BSTimerModifier
     BSTimerModifier(Object2* mod);
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    __int64 m30; // +0x30
+    __int64 m_userData; // +0x30
     uint8_t pad38[0x18];
-    unsigned char m50; // +0x50
+    unsigned char m_enable_m_bool; // +0x50
     uint8_t pad51[0x7];
-    int m58; // +0x58
+    int m_alarmTimeSeconds; // +0x58
     uint8_t pad5c[0x4];
-    int m60; // +0x60
+    int m_alarmEvent_m_id; // +0x60
     uint8_t pad64[0x4];
-    void* m68; // +0x68
-    unsigned char m70; // +0x70
+    void* m_alarmEvent_m_payload; // +0x68
+    unsigned char m_resetAlarm_m_bool; // +0x70
     uint8_t pad71[0x3];
-    int m74; // +0x74
+    int m_secondsElapsed; // +0x74
 };
 
 struct Object2
@@ -338,12 +338,12 @@ BSTimerModifier::BSTimerModifier(Object2* mod)
 {
     hkbNode_ctor(this, mod);
     this->m0 = hkbModifier_vftable;
-    this->m50 = mod->m50;
+    this->m_enable_m_bool = mod->m50;
     this->m0 = BSTimerModifier_vftable;
-    this->m58 = mod->m58;
+    this->m_alarmTimeSeconds = mod->m58;
     int value = mod->m60;
-    this->m68 = 0;
-    this->m60 = value;
+    this->m_alarmEvent_m_payload = 0;
+    this->m_alarmEvent_m_id = value;
     void* value3 = mod->m68;
     if (mod->m68 != 0)
     {
@@ -351,15 +351,15 @@ BSTimerModifier::BSTimerModifier(Object2* mod)
         HkAddReference(mod->m68);
         value3 = value2;
     }
-    if (this->m68 != 0)
+    if (this->m_alarmEvent_m_payload != 0)
     {
-        HkRemoveReference(this->m68);
+        HkRemoveReference(this->m_alarmEvent_m_payload);
     }
-    this->m68 = value3;
-    this->m70 = mod->m70;
+    this->m_alarmEvent_m_payload = value3;
+    this->m_resetAlarm_m_bool = mod->m70;
     int value4 = mod->m74;
-    this->m30 |= 2;
-    this->m74 = value4;
+    this->m_userData |= 2;
+    this->m_secondsElapsed = value4;
 }
 }   // namespace ns_BSTimerModifier_ctor_2
 

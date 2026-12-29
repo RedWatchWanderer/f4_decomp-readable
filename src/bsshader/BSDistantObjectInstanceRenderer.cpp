@@ -308,7 +308,7 @@ public:
         BSGraphics::StructuredBuffer* instanceBuffer;    // src: reasoned name
         BSGraphics::StructuredBuffer* visibilityBuffer;  // src: reasoned name
         void* visibilityData;                            // src: reasoned name
-        uint64_t unk28;
+        uint64_t pMaterial;
     };
 
     // One mesh and its instance blocks.  src: PC_PDB_2019 (class name)
@@ -322,10 +322,10 @@ public:
     void RemoveBlock(uint32_t auiHandle);
 
     BSTArray<InstancedGeom, BSTArrayHeapAllocator> geoms;
-    uint32_t unk18;
+    uint32_t uiNextHandle;
     uint32_t unk1C;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pPass;
+    uint64_t pMaterial;
     uint32_t blockCount;  // src: reasoned name
 };
 

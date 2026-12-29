@@ -684,9 +684,9 @@ public:
     uint64_t unk18;      // 18
     uint64_t unk20;      // 20
     uint64_t unk28;      // 28
-    uint64_t unk30;      // 30
+    uint64_t m_surfaceVelocity;      // 30
     uint64_t unk38;      // 38
-    uint64_t unk40;      // 40
+    uint64_t m_userData;      // 40
     uint64_t unk48;      // 48
 };
 
@@ -795,23 +795,23 @@ public:
     struct FreeListArrayOperations {
         static void setEmpty(hknpMaterial& material, uint32_t next)
         {
-            material.unk1C = -1.0f;
-            material.unk08 = next;
+            material.m_maxContactImpulse = -1.0f;
+            material.m_isExclusive = next;
         }
     };
 
-    uint64_t unk00;
-    uint32_t unk08;
-    uint32_t unk0C;
+    uint64_t m_name_m_stringAndFlag;
+    uint32_t m_isExclusive;
+    uint32_t m_flags_m_storage;
     uint32_t unk10;
     uint32_t unk14;
     uint32_t unk18;
-    float unk1C;
+    float m_maxContactImpulse;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_surfaceVelocity;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_userData;
     uint64_t unk48;
 };
 

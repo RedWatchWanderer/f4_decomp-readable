@@ -609,7 +609,7 @@ struct Hit
 struct hknpAllHitsCollector
 {
     void* vptr;
-    uint32_t unk08;
+    uint32_t m_hints;
     uint32_t unk0c;
     __m128 filter;
     Hit* hits;
@@ -645,7 +645,7 @@ void hknpCharacterProxy_checkSupport(void* self, void* direction, void* ground)
 
     collector.hits = hits;
     collector.capacity = 0x8000000a;
-    collector.unk08 = 0;
+    collector.m_hints = 0;
     *vptrSlot = hknpAllHitsCollector_vftable;
 
     const __m128 zero = _mm_setzero_ps();

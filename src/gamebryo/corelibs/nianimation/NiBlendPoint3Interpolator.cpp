@@ -170,11 +170,11 @@ protected:
 
 struct NiPoint3
 {
-    NiPoint3(const NiPoint3& a) : unk00(a.unk00), unk04(a.unk04), unk08(a.unk08) {}
+    NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
 
-    float unk00;
-    float unk04;
-    float unk08;
+    float x;
+    float y;
+    float z;
 };
 
 extern NiPoint3 NiInterpolator_INVALID_POINT3;

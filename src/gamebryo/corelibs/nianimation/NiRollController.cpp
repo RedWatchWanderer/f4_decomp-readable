@@ -165,9 +165,9 @@ namespace ns_NiRollController_CreateObject {
 struct NiRollController {
     void* vtable;
     uint8_t pad8[0x40];
-    int m48;
+    int m_uiLastIdx;
     uint8_t pad4c[0x4];
-    void* m50;
+    void* m_spFloatData_m_pObject;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -195,9 +195,9 @@ void* NiRollController_CreateObject()
     if (obj != nullptr)
     {
         NiTimeController_ctor(obj);
-        obj->m50 = 0;
+        obj->m_spFloatData_m_pObject = 0;
         (&obj->vtable)[0] = (void*)NiRollController_vftable;
-        (&obj->m48)[0] = 0;
+        (&obj->m_uiLastIdx)[0] = 0;
         return obj;
     }
     return obj;
@@ -298,11 +298,11 @@ class NiFloatData;
 
 class NiTimeController : public NiObject {
 public:
-    virtual void v40();
-    virtual void v41();
+    virtual void Start();
+    virtual void Stop();
     virtual void v42();
     virtual void SetTarget(NiObjectNET* pkTarget);
-    virtual void v44();
+    virtual void IsTransformController();
     virtual void Update(NiUpdateData& UpdateData);
 
     bool DontDoUpdate(float fTime);

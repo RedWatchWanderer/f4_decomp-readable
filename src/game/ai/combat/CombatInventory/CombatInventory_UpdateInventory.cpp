@@ -376,14 +376,14 @@ public:
     uint64_t unk00;             // 0x0
     uint64_t unk08;             // 0x8
     uint64_t unk10;             // 0x10
-    uint64_t unk18;             // 0x18
+    uint64_t Map_pTerminator;             // 0x18
     uint64_t unk20;             // 0x20
-    uint64_t unk28;             // 0x28
+    uint64_t Map_pTable;             // 0x28
     uint64_t unk30;             // 0x30
     uint64_t unk38;             // 0x38
-    uint64_t unk40;             // 0x40
-    uint64_t unk48;             // 0x48
-    uint64_t unk50;             // 0x50
+    uint64_t pCombatGroup;             // 0x40
+    uint64_t pCombatState;             // 0x48
+    uint64_t pCombatInventory;             // 0x50
     uint64_t pCombatBlackboard;             // 0x58
     uint64_t pBehaviorController;             // 0x60
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hAttacker;   // 0x68
@@ -466,13 +466,13 @@ class BGSInventoryList
 {
 public:
     uint64_t unk00;             // 0x0
-    uint64_t unk08;             // 0x8
+    uint64_t pSinksA_pBuffer;             // 0x8
     uint64_t unk10;             // 0x10
     uint64_t unk18;             // 0x18
-    uint64_t unk20;             // 0x20
+    uint64_t pPendingRegistersA_pBuffer;             // 0x20
     uint64_t unk28;             // 0x28
     uint64_t unk30;             // 0x30
-    uint64_t unk38;             // 0x38
+    uint64_t pPendingUnregistersA_pBuffer;             // 0x38
     uint64_t unk40;             // 0x40
     uint64_t unk48;             // 0x48
     uint64_t unk50;             // 0x50
@@ -542,9 +542,9 @@ public:
     uint64_t unk00;                     // 0x0
     uint64_t unk08;                     // 0x8
     BGSObjectInstance kObjectInstance;  // 0x10
-    uint32_t unk20;                     // 0x20
+    uint32_t fScore;                     // 0x20
     uint32_t uiFlags;                   // 0x24
-    uint64_t unk28;                     // 0x28
+    uint64_t Slot_pEquipSlot;                     // 0x28
     uint64_t unk30;                     // 0x30
     TESForm* pAmmo;                     // 0x38
 };

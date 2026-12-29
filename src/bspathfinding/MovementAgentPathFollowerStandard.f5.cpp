@@ -342,7 +342,7 @@ class IMovementControllerRegisterInterface
 {
   public:
     virtual ~IMovementControllerRegisterInterface();
-    virtual void unk08();
+    virtual void RegisterInterface();
     virtual void unk10();
     virtual IMovementPlayIdleControl* QueryInterface(const BSFixedString& arName);
 };
@@ -359,7 +359,7 @@ class IMovementPathManagerAgent
 {
   public:
     virtual ~IMovementPathManagerAgent();
-    virtual void unk08();
+    virtual void GetPathManagerAgentType();
     virtual void SetNewPath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest,
                             const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& aspSolution) = 0;
 };
@@ -367,7 +367,7 @@ class IMovementPathManagerAgent
 struct PathFollowerStatePlayIdle
 {
     void* vtable;
-    unsigned __int64 unk08;
+    unsigned __int64 spIdleData_pPtr;
     unsigned __int64 unk10;
 };
 
@@ -386,8 +386,8 @@ struct PathFollowerStateFollowPathToParameter
     unsigned __int64 unk08;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
+    unsigned __int64 pEndReachedFunctor;
+    unsigned __int64 spAnimationAtEndParameter_pPtr;
     unsigned __int64 unk30;
     unsigned __int64 unk38;
 };
@@ -399,14 +399,14 @@ struct PathFollowerStateKeepLastDirection
     unsigned __int64 unk10;
     unsigned __int64 unk18;
     unsigned __int64 unk20;
-    unsigned __int64 unk28;
+    unsigned __int64 pCheckEndReachedFunctor;
 };
 
 struct PathFollowerStateShortcut
 {
     void* vtable;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
+    unsigned __int64 hCastResult_ullData;
+    unsigned __int64 spCastShape_m_pntr;
     unsigned __int64 unk18;
     unsigned __int64 unk20;
 };

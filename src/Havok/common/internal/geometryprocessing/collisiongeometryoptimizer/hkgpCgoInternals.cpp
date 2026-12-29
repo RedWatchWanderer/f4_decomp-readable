@@ -991,7 +991,7 @@ struct hkgpCgoInternal
 {
     void getRing(int v0, int v1, void* ring) const;
     uint8_t pad0[0xf0];
-    Object2* mf0; // +0xf0
+    Object2* m_vertices_m_data; // +0xf0
 };
 
 struct Object2
@@ -1005,7 +1005,7 @@ void computeUnionOfSortedArray_hkgpCgoInternal_HTriangle(void*, void*, void*);
 // src: PC_PDB_2019 0x1419f3ce0
 void hkgpCgoInternal::getRing(int self, int v1, void* ring) const
 {
-    computeUnionOfSortedArray_hkgpCgoInternal_HTriangle((uint8_t*)&this->mf0->m10 + ((__int64)self << 6), (uint8_t*)&this->mf0->m10 + ((__int64)v1 << 6), ring);
+    computeUnionOfSortedArray_hkgpCgoInternal_HTriangle((uint8_t*)&this->m_vertices_m_data->m10 + ((__int64)self << 6), (uint8_t*)&this->m_vertices_m_data->m10 + ((__int64)v1 << 6), ring);
 }
 }   // namespace ns_hkgpCgoInternal_getRing
 

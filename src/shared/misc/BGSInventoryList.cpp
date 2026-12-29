@@ -1174,8 +1174,8 @@ public:
         bool abUseOriginalStack,
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOwner);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pObject;
+    uint64_t spStackData_pPtr;
 };
 
 class RefMatchFunctor : public BGSInventoryItem::StackDataCompareFunctor {
@@ -1185,7 +1185,7 @@ public:
     {
     }
 
-    virtual void v0();
+    virtual void CompareData();
 
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
 };
@@ -1197,7 +1197,7 @@ public:
     {
     }
 
-    virtual void v0();
+    virtual void WriteDataImpl();
 
     const BGSRefAlias& rRefAlias;
 };
@@ -1225,7 +1225,7 @@ public:
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef,
         const BGSRefAlias& arRefAlias);
 
-    uint64_t unk00[11];
+    uint64_t pObject[11];
     BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> DataA;
     float fCachedWeight;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hOwner;

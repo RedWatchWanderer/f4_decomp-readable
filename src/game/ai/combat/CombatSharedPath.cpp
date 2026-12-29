@@ -155,21 +155,21 @@ public:
     virtual ~CombatPath();
     virtual void DeleteThis();
     long refCount;
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Update();
+    virtual void Queue();
+    virtual void Start();
     virtual void v8();
     virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void v13();
     virtual void v14();
-    virtual void v15();
-    virtual void v16();
+    virtual void SetAccelerationDecelerationMult();
+    virtual void GetPathRequest();
     virtual CombatPathingRequest *GetRequest();
 };
 
@@ -248,11 +248,11 @@ struct HandleArray
 class CombatPath
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18();
+    virtual void v00(); virtual void DeleteThis(); virtual void GetObjectType(); virtual void SaveGame();
+    virtual void LoadGame(); virtual void Update(); virtual void Queue(); virtual void Start();
+    virtual void v08(); virtual void v09(); virtual void GetPathDistance(); virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation(); virtual void v13(); virtual void v14(); virtual void SetAccelerationDecelerationMult();
+    virtual void GetPathRequest(); virtual void GetRequest(); virtual void GetPathingRequest();
     virtual unsigned int GetObjectClassType() const;
     char pad08[0x68 - 8];
     HandleArray partners;     // 0x68

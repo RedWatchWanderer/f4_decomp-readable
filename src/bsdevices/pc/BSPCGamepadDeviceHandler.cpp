@@ -571,13 +571,13 @@ struct BSInputDevice {
     void* unk10;
     void* field18;
     void* unk20;
-    void* unk28;
+    void* DeviceButtons_pTerminator;
     void* unk30;
-    void* unk38;
+    void* DeviceButtons_pTable;
     void* unk40;
     void* field48;
     void* unk50;
-    void* unk58;
+    void* ButtonNameIDMap_pTerminator;
 
     BSInputDevice(int arg);
 };

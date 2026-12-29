@@ -336,25 +336,25 @@ public:
 	};
 
 	virtual int getType() const = 0;   // 20
-	virtual void vf28();
-	virtual void vf30();
-	virtual void vf38();
-	virtual void vf40();
-	virtual void vf48();
-	virtual void vf50();
-	virtual void vf58();
-	virtual void vf60();
-	virtual void vf68();
-	virtual void vf70();
-	virtual void vf78();
-	virtual void vf80();
-	virtual void vf88();
-	virtual void vf90();
-	virtual void vf98();
-	virtual void vfa0();
-	virtual void vfa8();
-	virtual void vfb0();
-	virtual void vfb8();
+	virtual void getConstraintInfo();
+	virtual void isValid();
+	virtual void setMaximumLinearImpulse();
+	virtual void setMaximumAngularImpulse();
+	virtual void setBreachImpulse();
+	virtual void getMaximumLinearImpulse();
+	virtual void getMaximumAngularImpulse();
+	virtual void getBreachImpulse();
+	virtual void setBodyToNotify();
+	virtual void getNotifiedBodyIndex();
+	virtual void setSolvingMethod();
+	virtual void setInertiaStabilizationFactor();
+	virtual void getInertiaStabilizationFactor();
+	virtual void getRuntimeInfo();
+	virtual void getSolverResults();
+	virtual void addInstance();
+	virtual void buildJacobian();
+	virtual void isBuildJacobianCallbackRequired();
+	virtual void buildJacobianCallback();
 	virtual void vfc0();
 
 	hkUlong m_userData;   // 10

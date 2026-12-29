@@ -24,7 +24,7 @@ class Movie
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
+    virtual void ProcessEvent();
     virtual void Slot02();
     virtual void Slot03();
     virtual void Slot04();

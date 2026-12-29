@@ -14,15 +14,15 @@ extern float fCombatInventoryEquipmentMinScoreMult_uValue_str;
 class CombatInventoryItem {
 public:
     virtual ~CombatInventoryItem();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
     virtual float GetMaxRange();  // 30
 
     uint8_t unk08[0x20 - 0x08];
-    float unk20;    // 20
+    float fScore;    // 20
     uint8_t unk24;  // 24
 };
 
@@ -31,20 +31,20 @@ public:
     bool CheckItemRange(CombatInventoryItem* item) const;
 
     uint8_t unk00[0x18];
-    float unk18;  // 18
+    float fEquipmentScore;  // 18
     uint8_t unk1c[0x20 - 0x1c];
-    float unk20;  // 20
-    float unk24;  // 24
+    float fEquipmentOptimalRange;  // 20
+    float fEquipmentMinimumRange;  // 24
 };
 
 bool CombatEquipment::CheckItemRange(CombatInventoryItem* item) const
 {
     bool result = true;
     float range = item->GetMaxRange();
-    if (range > 0.0f && unk18 > 0.0f && range < unk20) {
-        if (range < unk24) {
+    if (range > 0.0f && fEquipmentScore > 0.0f && range < fEquipmentOptimalRange) {
+        if (range < fEquipmentMinimumRange) {
             result = false;
-        } else if ((item->unk24 & 0xf) != 0 || unk18 * fCombatInventoryEquipmentMinScoreMult_uValue_str > item->unk20) {
+        } else if ((item->unk24 & 0xf) != 0 || fEquipmentScore * fCombatInventoryEquipmentMinScoreMult_uValue_str > item->fScore) {
             result = false;
         }
     }

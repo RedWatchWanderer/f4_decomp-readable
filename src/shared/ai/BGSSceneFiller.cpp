@@ -93,7 +93,7 @@ public:
 struct BGSSceneFillerData
 {
     ActorHandle hActor;
-    uint32_t unk04;
+    uint32_t LastOnScreenTime_fTimeStamp;
     bool bFlag;
 };
 
@@ -602,8 +602,8 @@ void BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Remove(Array12* array, ui
 namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_RemoveAt {
 struct BGSSceneFillerData
 {
-    uint32_t unk00;
-    uint32_t unk04;
+    uint32_t hActor_iBits;
+    uint32_t LastOnScreenTime_fTimeStamp;
     uint32_t unk08;
 };
 

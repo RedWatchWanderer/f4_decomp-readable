@@ -771,12 +771,12 @@ inline hknpCompositeShape::hknpCompositeShape(hkFinishLoadedObjectFlag flag)
 
 struct hknpShapeSignals
 {
-    void* m_a;
-    void* m_b;
+    void* m_shapeMutated_m_slots_m_ptrAndInt;
+    void* m_shapeDestroyed_m_slots_m_ptrAndInt;
 
     hknpShapeSignals()
-        : m_a(nullptr)
-        , m_b(nullptr)
+        : m_shapeMutated_m_slots_m_ptrAndInt(nullptr)
+        , m_shapeDestroyed_m_slots_m_ptrAndInt(nullptr)
     {
     }
 };
@@ -999,7 +999,7 @@ namespace ns_hkArray_dtor_hknpShapeInstance {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1043,7 +1043,7 @@ struct hkReferencedObject
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void getClassType();
     virtual void Release();
     uint32_t m_memSizeAndRefCount;
 };
@@ -1254,9 +1254,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -1294,7 +1294,7 @@ class hkSlot {
 public:
     enum { FLAGS_MASK = 3 };
     virtual ~hkSlot();
-    virtual void v1();
+    virtual void matchMethod();
     bool hasFlags() const { return (*reinterpret_cast<const uint8_t*>(&m_next) & FLAGS_MASK) != 0; }
     uintptr_t m_next;   // 08: next slot | flags
 };
@@ -1520,7 +1520,7 @@ namespace ns_hkArray_clearAndDeallocate_hknpShapeInstance {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

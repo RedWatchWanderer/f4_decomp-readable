@@ -145,12 +145,12 @@ public:
     virtual ~NiUnionBV();
 
     NiTPrimitiveArray<NiBoundingVolume*> m_kBoundingVolume;
-    uint32_t unk20;
+    uint32_t m_uiWhichObjectIntersect;
 };
 
 NiUnionBV::NiUnionBV() : m_kBoundingVolume(2, 1)
 {
-    unk20 = 0;
+    m_uiWhichObjectIntersect = 0;
 }
 }   // namespace ns_NiUnionBV_ctor
 
@@ -282,7 +282,7 @@ NiBoundingVolume* NiUnionBV::Create() const
 // @f4 0x141bf2ca0
 namespace ns_NiUnionBV_ctor_2 {
 // src: FNV NiUnionBV sparse-copy reference; target RTTI NiUnionBV/NiTPrimitiveArray<NiBoundingVolume*>, virtual clone slot and all sparse counter semantics recovered independently.
-class NiBoundingVolume{public:virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual NiBoundingVolume* Clone();};
+class NiBoundingVolume{public:virtual void LoadBinary();virtual void SaveBinary();virtual void v2();virtual void Type();virtual void WhichObjectIntersect();virtual void UpdateWorldData();virtual void Create();virtual NiBoundingVolume* Clone();};
 template<class T>struct NiTPrimitiveArray{virtual ~NiTPrimitiveArray();T* data;unsigned short capacity,used,size,grow;NiTPrimitiveArray(){capacity=0;used=0;size=0;grow=1;data=0;}void NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(unsigned short);void SetAt(unsigned i,T value){if(i>=used){used=(unsigned short)(i+1);if(value)++size;}else if(value){if(!data[i])++size;}else{if(data[i])--size;}data[i]=value;}};
 class NiUnionBV:public NiBoundingVolume{public:NiTPrimitiveArray<NiBoundingVolume*> array;NiUnionBV(const NiUnionBV&);};
 NiUnionBV::NiUnionBV(const NiUnionBV& other){array.NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(other.array.used);for(unsigned i=0;i<other.array.used;++i)if(other.array.data[i])array.SetAt(i,other.array.data[i]->Clone());}

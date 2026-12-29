@@ -191,17 +191,17 @@ struct hkbStateMachine
 {
     void deactivate(void* context);
     uint8_t pad0[0x30];
-    void* m30; // +0x30
+    void* m_userData; // +0x30
     uint8_t pad38[0x90];
-    unsigned char mc8; // +0xc8
+    unsigned char m_isActive_m_bool; // +0xc8
     uint8_t padc9[0x2f];
-    int mf8; // +0xf8
+    int m_activeTransitions_m_size; // +0xf8
     uint8_t padfc[0x4];
     unsigned char m100; // +0x100
     uint8_t pad101[0xf];
     unsigned char m110; // +0x110
     uint8_t pad111[0x17];
-    int m128; // +0x128
+    int m_delayedTransitions_m_size; // +0x128
 };
 
 struct Object2
@@ -233,14 +233,14 @@ void* hkbStateMachine_sendCurrentStateOnExit(hkbStateMachine*, void*);
 void hkbStateMachine::deactivate(void* context)
 {
     __int64 tmp;
-    if (this->mc8 != 0)
+    if (this->m_isActive_m_bool != 0)
     {
-        if (this->m30 != 0 && IStateMachineCallbackSingleton_pInstance != 0)
+        if (this->m_userData != 0 && IStateMachineCallbackSingleton_pInstance != 0)
         {
             IStateMachineCallbackSingleton_pInstance->vf2(context, this);
         }
-        hkbStateMachine_endTransition(this, this->mf8 - 1, context, 0);
-        this->m128 = 0;
+        hkbStateMachine_endTransition(this, this->m_activeTransitions_m_size - 1, context, 0);
+        this->m_delayedTransitions_m_size = 0;
         hkbStateMachine_sendCurrentStateOnExit(this, context);
         Object3* sub = (Object3*)&this->m100;
         if ((int)(sub->mc & 0x3fffffff) < 0)
@@ -252,7 +252,7 @@ void hkbStateMachine::deactivate(void* context)
         {
             hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, sub2, 0, 1);
         }
-        this->mc8 = 0;
+        this->m_isActive_m_bool = 0;
     }
 }
 }   // namespace ns_hkbStateMachine_deactivate
@@ -961,12 +961,12 @@ public:
     hkUint64 unk090;
     hkUint64 unk098;
     hkUint64 unk0A0;
-    int unk0A8;
-    int unk0AC;
-    int unk0B0;
-    int unk0B4;
-    int unk0B8;
-    int unk0BC;
+    int m_startStateId;
+    int m_returnToPreviousStateEventId;
+    int m_randomTransitionEventId;
+    int m_transitionToNextHigherStateEventId;
+    int m_transitionToNextLowerStateEventId;
+    int m_syncVariableIndex;
     hkUint64 unk0C0;
     hkUint64 unk0C8;
     hkArray<StateInfo*> m_states;
@@ -992,21 +992,21 @@ void hkbStateMachine::getActiveEvents(hkPointerMap<int, bool, hkContainerHeapAll
     insertActiveEvents(m_states.m_data[m_currentStateIndexAndEntered >> 1]->m_transitions, activeEvents);
     insertActiveEvents(m_wildcardTransitions, activeEvents);
 
-    if (unk0AC >= 0)
+    if (m_returnToPreviousStateEventId >= 0)
     {
-        activeEvents.insert(unk0AC, true);
+        activeEvents.insert(m_returnToPreviousStateEventId, true);
     }
-    if (unk0B0 >= 0)
+    if (m_randomTransitionEventId >= 0)
     {
-        activeEvents.insert(unk0B0, true);
+        activeEvents.insert(m_randomTransitionEventId, true);
     }
-    if (unk0B4 >= 0)
+    if (m_transitionToNextHigherStateEventId >= 0)
     {
-        activeEvents.insert(unk0B4, true);
+        activeEvents.insert(m_transitionToNextHigherStateEventId, true);
     }
-    if (unk0B8 >= 0)
+    if (m_transitionToNextLowerStateEventId >= 0)
     {
-        activeEvents.insert(unk0B8, true);
+        activeEvents.insert(m_transitionToNextLowerStateEventId, true);
     }
 }
 }   // namespace ns_hkbStateMachine_getActiveEvents
@@ -1020,28 +1020,28 @@ class hkbStateMachine : public hkbGenerator {
 public:
     virtual void getActiveVariablesSpecial(hkPointerMap<int, bool, hkContainerHeapAllocator>& activeVariables) const;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_syncInfo;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
+    uint64_t m_eventToSendWhenStateOrTransitionChanges_m_payload;
+    uint64_t m_eventToSendWhenStateOrTransitionChanges_m_sender;
+    uint64_t m_startStateIdSelector_m_pntr;
     uint64_t unka8;
     uint64_t unkb0;
-    uint32_t unkb8;
+    uint32_t m_transitionToNextLowerStateEventId;
     int m_syncVariableIndex;   // bc
 };
 
@@ -3286,10 +3286,10 @@ struct hkbStateMachine
 {
     int getStateIndex(int stateId) const;
     uint8_t pad0[0xd0];
-    Object2* md0; // +0xd0
-    int md8; // +0xd8
+    Object2* m_states_m_data; // +0xd0
+    int m_states_m_size; // +0xd8
     uint8_t paddc[0xc];
-    void* me8; // +0xe8
+    void* m_stateIdToIndexMap; // +0xe8
 };
 
 struct Object2
@@ -3310,13 +3310,13 @@ int hkbStateMachine::getStateIndex(int stateId) const
 {
     if (stateId == 0)
     {
-        if (this->md8 != stateId && this->md0->m0->m68 == stateId)
+        if (this->m_states_m_size != stateId && this->m_states_m_data->m0->m68 == stateId)
         {
             return 0;
         }
         return -1;
     }
-    return hkMapBase_getWithDefault_uint64(this->me8, (__int64)stateId, -1);
+    return hkMapBase_getWithDefault_uint64(this->m_stateIdToIndexMap, (__int64)stateId, -1);
 }
 }   // namespace ns_hkbStateMachine_getStateIndex
 
@@ -3538,13 +3538,13 @@ struct hkArray {
 class hkbStateMachine;
 
 struct hkbBehaviorGraphGlobalTransitionData {
-    uint64_t f00, f08, f10, f18, f20, f28, f30, f38, f40, f48;
+    uint64_t f00, f08, m_variableBindingSet_m_pntr, m_cachedBindables_m_data, f20, f28, f30, f38, f40, f48;
     hkPointerMap<uint16_t, hkbStateMachine*> m_stateMachineIdToTemplateMap;
 };
 
 class hkbBehaviorGraph {
 public:
-    uint64_t f00, f08, f10, f18, f20, f28, f30, f38;
+    uint64_t f00, f08, m_variableBindingSet_m_pntr, m_cachedBindables_m_data, f20, f28, f30, f38;
     uint64_t f40, f48, f50, f58, f60, f68, f70, f78;
     uint64_t f80, f88, f90, f98, fA0, fA8, fB0, fB8;
     uint64_t fC0, fC8, fD0, fD8, fE0;
@@ -3560,7 +3560,7 @@ public:
     };
 
     struct TransitionInfo {
-        uint64_t f00, f08, f10, f18, f20, f28, f30, f38;
+        uint64_t f00, f08, m_variableBindingSet_m_pntr, m_cachedBindables_m_data, f20, f28, f30, f38;
         uint16_t m_eventId;
         int16_t m_flags;
         uint32_t m_pad44;
@@ -3573,7 +3573,7 @@ public:
     };
 
     struct StateInfo {
-        uint64_t f00, f08, f10, f18, f20, f28, f30, f38, f40, f48;
+        uint64_t f00, f08, m_variableBindingSet_m_pntr, m_cachedBindables_m_data, f20, f28, f30, f38, f40, f48;
         TransitionInfoArray* m_transitions;
     };
 
@@ -3582,7 +3582,7 @@ public:
         uint64_t f08;
         TransitionInfoReference m_transitionInfoReference;
         uint16_t m_pad16;
-        uint64_t f18;
+        uint64_t m_cachedBindables_m_data;
         uint64_t f20;
     };
 
@@ -3590,10 +3590,10 @@ public:
         TransitionInfoReference m_delayedTransition;
         uint16_t m_pad06;
         uint64_t f08;
-        uint64_t f10;
+        uint64_t m_variableBindingSet_m_pntr;
     };
 
-    uint64_t f00, f08, f10, f18, f20, f28, f30, f38;
+    uint64_t f00, f08, m_variableBindingSet_m_pntr, m_cachedBindables_m_data, f20, f28, f30, f38;
     uint64_t f40, f48, f50, f58, f60, f68, f70, f78;
     uint64_t f80, f88, f90, f98, fA0, fA8, fB0, fB8;
     uint64_t fC0, fC8;
@@ -5805,7 +5805,7 @@ public:
 	}
 
 	uint64_t unk00;   // 00
-	uint64_t unk08;   // 08
+	uint64_t m_impl;   // 08
 	int m_slabSize;   // 10
 	int pad14;
 	void* m_cur;      // 18
@@ -7139,9 +7139,9 @@ namespace ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_clearAndDeallocate
 class hkMemoryAllocator {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void BufFree(void* data, int bytes);   // 0x20
 };
 
@@ -8601,8 +8601,8 @@ struct hkReferencedObject
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     unsigned int m_memSizeAndRefCount;
 };
 
@@ -8655,7 +8655,7 @@ static inline void HkRemoveReference(hkReferencedObject* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            p->vf3();
+            p->deleteThisReferencedObject();
         }
     }
 }

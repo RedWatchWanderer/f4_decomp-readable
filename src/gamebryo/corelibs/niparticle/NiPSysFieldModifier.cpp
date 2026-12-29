@@ -59,9 +59,9 @@ struct NiBinaryStream
 {
 	virtual void v00();
 	virtual void v01();
-	virtual void v02();
-	virtual void v03();
-	virtual void v04();
+	virtual void Seek();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
 	size_t absolutePos;
 };
@@ -149,10 +149,10 @@ class NiBinaryStream
 public:
     virtual void     Unk00();
     virtual void     Unk01();
-    virtual void     Unk02();
-    virtual void     Unk03();
-    virtual void     Unk04();
-    virtual void     Unk05();
+    virtual void     Seek();
+    virtual void     GetPosition();
+    virtual void     GetBufferInfo();
+    virtual void     DoRead();
     virtual uint64_t Write(const void* buffer, uint32_t bytes); // slot 6
 
     uint64_t absolutePosition; // 0x08
@@ -176,10 +176,10 @@ public:
     virtual void Unk04();
     virtual void Unk05();
     virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
+    virtual void RegisterFixedString();
+    virtual void RegisterSaveObject();
+    virtual void ChangeObject();
+    virtual void GetLinkIDFromObject();
     virtual void SaveLinkID(void* object); // slot 11
 
     uint8_t         unk008[0x398];

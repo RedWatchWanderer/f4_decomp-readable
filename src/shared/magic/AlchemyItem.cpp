@@ -195,49 +195,49 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t pKeywordsA;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t listOfEffects_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t pAVEffectSetting;
     uint64_t unkC0;
-    uint64_t unkC8;
+    uint64_t spPreloadedItem_pPtr;
     uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
+    uint64_t cModel_pData;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t pSwapForm;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t TextureName_pData;
     uint64_t unk120;
     uint64_t unk128;
-    uint64_t unk130;
+    uint64_t Icon_TextureName_pData;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
-    uint64_t unk150;
+    uint64_t pEquipSlot;
     uint64_t unk158;
-    uint64_t unk160;
+    uint64_t pData;
     uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
+    uint64_t pPickupSound;
+    uint64_t pPutdownSound;
     uint64_t unk180;
-    uint64_t unk188;
+    uint64_t pCraftingUseSound;
     uint64_t unk190;
     uint64_t unk198;
     uint64_t unk1A0;
@@ -627,13 +627,13 @@ class TESBoundObject : public TESForm
 {
 public:
     uint64_t unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60;
+    uint64_t SoundTagComponent;
 };
 
 class TESFullName : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t strFullName_StringData_pData;
 };
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
@@ -651,7 +651,7 @@ public:
 class TESIcon : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t TextureName_pData;
 };
 
 class BGSMessageIcon : public BaseFormComponent
@@ -669,13 +669,13 @@ public:
 class BGSEquipType : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t pEquipSlot;
 };
 
 class BGSDestructibleObjectForm : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t pData;
 };
 
 class BGSPickupPutdownSounds : public BaseFormComponent
@@ -687,7 +687,7 @@ public:
 class BGSCraftingUseSound : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t pCraftingUseSound;
 };
 
 class MagicItem :

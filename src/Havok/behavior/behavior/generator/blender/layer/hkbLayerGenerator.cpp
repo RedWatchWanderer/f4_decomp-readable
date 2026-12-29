@@ -244,7 +244,7 @@ struct hkbPoseHolder { const hkbPoseData* m_data; };
 struct hkbCharacterSetup {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_retargetingSkeletonMappers_m_data;
     uint64_t unk18;
     const hkaSkeleton* m_animationSkeleton;   // 20
 };
@@ -252,19 +252,19 @@ class hkbCharacter {
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_nearbyCharacters_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_userData;
     uint64_t unk28;
     const hkbPoseHolder* m_poseHolder;   // 30
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_ragdollDriver_m_pntr;
+    uint64_t m_ragdollInterface_m_pntr;
+    uint64_t m_characterControllerDriver_m_pntr;
+    uint64_t m_footIkDriver_m_pntr;
+    uint64_t m_handIkDriver_m_pntr;
+    uint64_t m_dockingDriver_m_pntr;
+    uint64_t m_aiControlDriver_m_pntr;
     const hkbCharacterSetup* m_setup;    // 78
 };
 class hkbContext { public: hkbCharacter* m_character; };
@@ -371,7 +371,7 @@ namespace ns_hkArray_hkbLayer_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -935,7 +935,7 @@ namespace ns_hkArray_hkbLayer_hkContainerHeapAllocator_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

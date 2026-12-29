@@ -22,6 +22,7 @@
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSDFLightShader_SetupGeometry {
+struct NiTexture;
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 // PC_PDB_2019 supplies the light layouts and the names kcolor, ktoview, kxfer, fsplitdistcache,
 // kfrust, kworld, klightproj, kinvview and krect. The helpers and local types are reconstructed.

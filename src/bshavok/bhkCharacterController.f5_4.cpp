@@ -292,22 +292,22 @@ class hknpShape : public hkReferencedObject
     };
 
     virtual hknpShapeType::Enum getType() const;
-    virtual void vf28();
-    virtual void vf30();
-    virtual void vf38();
-    virtual void vf40();
-    virtual void vf48();
-    virtual void vf50();
-    virtual void vf58();
-    virtual void vf60();
-    virtual void vf68();
-    virtual void vf70();
-    virtual void vf78();
-    virtual void vf80();
-    virtual void vf88();
-    virtual void vf90();
-    virtual void vf98();
-    virtual void vfa0();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
+    virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces();
+    virtual void getSignedDistances();
+    virtual void getSignedDistanceContacts();
+    virtual void createShapeKeyMask();
+    virtual void getShapeKeys();
     virtual void getLeafShapes(const hkUint32 *keys, int numKeys, hknpShapeCollector *collector) const;
     virtual void castRayImpl(hknpCollisionQueryContext *queryContext, const hknpRayCastQuery &query,
                              const hknpQueryFilterData &targetShapeFilterData,
@@ -603,13 +603,13 @@ class bhkICharOrientationController
 {
   public:
     virtual ~bhkICharOrientationController();
-    virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
+    virtual void SetSizeImpl();
+    virtual void UpdateSupportQueryLocationsImpl();
+    virtual void AddToClosestSupportImpl();
     virtual int GetStepSurface(bhkCharacterController *apController, const hkVector4f &arContactPos,
                                hkVector4f &arPosition); // 20
-    virtual void vf28();
-    virtual void vf30();
+    virtual void AdjustMovingBumpedObjectImpl();
+    virtual void ApplyRotationForBumpedCharacterImpl();
     virtual bool RejectStep(bhkCharacterController *apController, float afMaxStep, float afContactHeight, int aiSurface,
                             bool *apbAbove); // 38
 };
@@ -664,71 +664,71 @@ class bhkCharacterController
 {
   public:
     virtual void v000();
-    virtual void v008();
-    virtual void v010();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v018();
     virtual void v020();
-    virtual void v028();
-    virtual void v030();
-    virtual void v038();
-    virtual void v040();
-    virtual void v048();
-    virtual void v050();
-    virtual void v058();
-    virtual void v060();
-    virtual void v068();
-    virtual void v070();
-    virtual void v078();
-    virtual void v080();
-    virtual void v088();
-    virtual void v090();
-    virtual void v098();
-    virtual void v0a0();
-    virtual void v0a8();
-    virtual void v0b0();
-    virtual void v0b8();
-    virtual void v0c0();
-    virtual void v0c8();
-    virtual void v0d0();
-    virtual void v0d8();
-    virtual void v0e0();
-    virtual void v0e8();
-    virtual void v0f0();
-    virtual void v0f8();
-    virtual void v100();
-    virtual void v108();
-    virtual void v110();
-    virtual void v118();
-    virtual void v120();
-    virtual void v128();
-    virtual void v130();
-    virtual void v138();
-    virtual void v140();
-    virtual void v148();
-    virtual void v150();
-    virtual void v158();
-    virtual void v160();
-    virtual void v168();
-    virtual void v170();
-    virtual void v178();
-    virtual void v180();
-    virtual void v188();
-    virtual void v190();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void SetSceneGraphObject();
+    virtual void UpdateWorldData();
+    virtual void Initialize();
+    virtual void Convert();
+    virtual void LockMotionImpl();
+    virtual void CreateInstance();
+    virtual void AddToWorld();
+    virtual void RemoveFromWorld();
+    virtual void SetCollisionFilterInfo();
+    virtual void GetKeepDistanceImpl();
+    virtual void InitPhysicsSystemImpl();
     virtual void GetPositionImpl(hkVector4f &arPosition, bool abApplyCenterOffset) const; // 198
-    virtual void v1a0();
-    virtual void v1a8();
-    virtual void v1b0();
-    virtual void v1b8();
-    virtual void v1c0();
-    virtual void v1c8();
-    virtual void v1d0();
-    virtual void v1d8();
-    virtual void v1e0();
-    virtual void v1e8();
-    virtual void v1f0();
-    virtual void v1f8();
+    virtual void SetPositionImpl();
+    virtual void GetPredictedPositionImpl();
+    virtual void ClearPreviousStepCachedDataImpl();
+    virtual void GetTransformImpl();
+    virtual void SetTransformImpl();
+    virtual void GetLinearVelocityImpl();
+    virtual void SetLinearVelocityImpl();
+    virtual void CheckPenetrationImpl();
+    virtual void IntegrateStepImpl();
+    virtual void FinishMoveImpl();
+    virtual void CheckSupportImpl();
+    virtual void SetWorldImpl();
     virtual bhkWorld *GetWorldImpl() const; // 200
-    virtual void v208();
+    virtual void GetBodyIdImpl();
     virtual const hknpBody *GetBodyImpl() const; // 210
 
   protected:

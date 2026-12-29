@@ -189,30 +189,30 @@ class BSPathingRequest : public BSRefCountedObject
 public:
     uint64_t unk10;   // 0x10
     uint64_t unk18;   // 0x18
-    uint64_t unk20;   // 0x20
-    uint64_t unk28;   // 0x28
-    uint64_t unk30;   // 0x30
+    uint64_t Start_Location_pNavMesh;   // 0x20
+    uint64_t Start_Location_pNavMeshes;   // 0x28
+    uint64_t Start_Location_spCell_pPtr;   // 0x30
     uint64_t unk38;   // 0x38
     uint64_t unk40;   // 0x40
     uint64_t unk48;   // 0x48
     uint64_t unk50;   // 0x50
     uint64_t unk58;   // 0x58
     uint64_t unk60;   // 0x60
-    uint64_t unk68;   // 0x68
-    uint64_t unk70;   // 0x70
-    uint64_t unk78;   // 0x78
+    uint64_t Goal_Location_pNavMesh;   // 0x68
+    uint64_t Goal_Location_pNavMeshes;   // 0x70
+    uint64_t Goal_Location_spCell_pPtr;   // 0x78
     uint64_t unk80;   // 0x80
     uint64_t unk88;   // 0x88
     float fSpeed;   // 0x90
     uint32_t unk94;   // 0x94
-    uint64_t unk98;   // 0x98
+    uint64_t Restrictions_spAvoidNodeArray_m_pObject;   // 0x98
     uint64_t unka0;   // 0xa0
     uint64_t unka8;   // 0xa8
     uint64_t unkb0;   // 0xb0
     uint64_t unkb8;   // 0xb8
     uint64_t unkc0;   // 0xc0
     uint64_t unkc8;   // 0xc8
-    uint64_t unkd0;   // 0xd0
+    uint64_t ActorAttributes_spLockData_pPtr;   // 0xd0
     uint64_t unkd8;   // 0xd8
     uint64_t unke0;   // 0xe0
     uint64_t unke8;   // 0xe8
@@ -259,7 +259,7 @@ struct IMovementState
     virtual void DoSlotA8() const = 0;
     virtual void DoSlotB0() const = 0;
     virtual void DoSlotB8() const = 0;
-    virtual bool SlotC0() const = 0;
+    virtual bool DoCanRotate() const = 0;
     virtual void DoSlotC8() const = 0;
     virtual void DoSlotD0() const = 0;
     virtual void DoSlotD8() const = 0;
@@ -329,14 +329,14 @@ class IMovementQueryPathFollowing
 {
 public:
     virtual ~IMovementQueryPathFollowing();
-    virtual void Slot08();  virtual void Slot10();  virtual void Slot18();  virtual void Slot20();
-    virtual void Slot28();  virtual void Slot30();  virtual void Slot38();  virtual void Slot40();
-    virtual void Slot48();  virtual void Slot50();  virtual void Slot58();  virtual void Slot60();
-    virtual void Slot68();  virtual void Slot70();  virtual void Slot78();
+    virtual void QLastGoalReached();  virtual void QLastPathInterrupted();  virtual void QCurrentPathParameter();  virtual void IsPathing();
+    virtual void IsMoving();  virtual void GetCurrentRequest();  virtual void GetCurrentPath();  virtual void GetCurrentGoalAndRadius();
+    virtual void GetDistanceToCurrentGoal();  virtual void HasCurrentGoalAngle();  virtual void CalculateAnticipatedLocation();  virtual void CalculateAnticipatedLocationAndDirection();
+    virtual void CalculateMaximumSpeedToFollowPath();  virtual void Slot70();  virtual void Slot78();
     virtual bool FindClosestPointOnPath(const NiPoint3A& arPosition, float& arfParameter, NiPoint3A& arClosestPoint, NiPoint3A& arClosestPointAhead);   // +0x80
-    virtual void Slot88();  virtual void Slot90();  virtual void Slot98();  virtual void SlotA0();
-    virtual void SlotA8();  virtual void SlotB0();  virtual void SlotB8();  virtual void SlotC0();
-    virtual void SlotC8();  virtual void SlotD0();
+    virtual void GetDistanceToParameter();  virtual void GetDistanceToStoppingPoint();  virtual void GetStoppingPoint();  virtual void GetNextAction();
+    virtual void GetNumNodesRemaining();  virtual void GetNextNode();  virtual void GetLastNode();  virtual void GetLastNodeIndex();
+    virtual void IterateOverNextNodes();  virtual void GetCurrentPathDirection();
     virtual unsigned int GetPathingMode() const;   // +0xd8
 };
 
@@ -361,7 +361,7 @@ class IMovementControllerRegisterInterface
 {
 public:
     virtual ~IMovementControllerRegisterInterface();
-    virtual void Slot08();
+    virtual void RegisterInterface();
     virtual void Slot10();
     // Q14: the registered interface for a type descriptor; it returns the stand-in interface type,
     // so the other look-ups view the result as their interface with a reinterpret_cast
@@ -400,21 +400,21 @@ namespace MovementLargeDelta
 // src: PC_PDB_2019 (0xe0 bytes; the obstacle data before the translation is not touched here)
 struct MovementHandlerUpdateDataSmallDelta
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t MovingSphereObstacles_pScrapHeap;
+    uint64_t MovingSphereObstacles_pHead;
+    uint64_t MovingSphereObstacles_ppTail;
+    uint64_t MovingSphereObstacles_pCurr;
+    uint64_t MovingSphereObstacles_pAvail;
+    uint64_t MovingSphereObstacles_pCurrAddPos;
+    uint64_t MovingSphereObstacles_pCurrHeadPos;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t PolygonObstacles_pScrapHeap;
+    uint64_t PolygonObstacles_pHead;
+    uint64_t PolygonObstacles_ppTail;
+    uint64_t PolygonObstacles_pCurr;
+    uint64_t PolygonObstacles_pAvail;
+    uint64_t PolygonObstacles_pCurrAddPos;
+    uint64_t PolygonObstacles_pCurrHeadPos;
     uint64_t unk78;
     MovementVector Translation;            // 0x80
     NiPoint3 Angle;                        // 0xa0
@@ -454,11 +454,11 @@ struct PathFollowerStateUpdateData
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t spRequest_pPtr;
+    uint64_t spPath_pPtr;
+    uint64_t rMovementState;
+    uint64_t pRegisterInterface;
+    uint64_t rCurrentPointOnPath;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
@@ -482,7 +482,7 @@ class IMovementHandlerAgent
 {
 public:
     virtual ~IMovementHandlerAgent();
-    virtual void Slot08();
+    virtual void GetHandlerAgentType();
     virtual void UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta& arUpdateData) = 0;
 };
 
@@ -623,7 +623,7 @@ void MovementHandlerAgentStandard::PerformVectorDampening(bool abCanStrafeSidewa
     bool bUpdateOrientation = true;
     bool bDampenMovement = true;
     RegisteredInterfaceStandIn* pInterface = pRegisterInterface ? pRegisterInterface->Slot18(IMovementQueryState_TypeString) : 0;
-    const bool bInterfaceControlled = pInterface && (!pInterface->Slot10() || !pController->SlotC0());
+    const bool bInterfaceControlled = pInterface && (!pInterface->Slot10() || !pController->DoCanRotate());
 
     // Q14: the branch without the interface is written first
     if (!bInterfaceControlled)

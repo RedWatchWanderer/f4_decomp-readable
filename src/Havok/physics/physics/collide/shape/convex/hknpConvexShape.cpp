@@ -609,9 +609,9 @@ class hknpShape
 {
 public:
     virtual ~hknpShape();
-    virtual void V1(); virtual void V2(); virtual void V3(); virtual void V4(); virtual void V5();
-    virtual void V6(); virtual void V7(); virtual void V8(); virtual void V9(); virtual void V10();
-    virtual void V11(); virtual void V12();
+    virtual void V1(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void getType(); virtual void calcSize();
+    virtual void calcAabb(); virtual void getMutationSignals(); virtual void getNumberOfSupportVertices(); virtual void getSupportVertices(); virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices(); virtual void getNumberOfFaces();
     virtual int getFaceInfo(int faceId, hkVector4f& planeOut, int& minAngleOut) const; // slot 13 (+0x68)
 };
 
@@ -824,9 +824,9 @@ public:
     };
     virtual ~hknpCollisionFilter();
     virtual void unknown08();
-    virtual void unknown10();
-    virtual void unknown18();
-    virtual void unknown20();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void filterBodyPairs();
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, bool targetShapeIsB,
                                     const FilterInput& shapeInputA, const FilterInput& shapeInputB) const;
 };
@@ -867,7 +867,7 @@ class hknpCollisionQueryCollector
 public:
     virtual ~hknpCollisionQueryCollector();
     virtual void unknown08();
-    virtual void unknown10();
+    virtual void reset();
     virtual void addHit(const hknpCollisionResult& hit);
 };
 
@@ -1069,17 +1069,17 @@ class hknpConvexShape
 public:
 	virtual void unknown00();
 	virtual void unknown08();
-	virtual void unknown10();
-	virtual void unknown18();
-	virtual void unknown20();
-	virtual void unknown28();
-	virtual void unknown30();
-	virtual void unknown38();
-	virtual void unknown40();
-	virtual void unknown48();
-	virtual void unknown50();
-	virtual void unknown58();
-	virtual void unknown60();
+	virtual void getClassType();
+	virtual void deleteThisReferencedObject();
+	virtual void getType();
+	virtual void calcSize();
+	virtual void calcAabb();
+	virtual void getMutationSignals();
+	virtual void getNumberOfSupportVertices();
+	virtual void getSupportVertices();
+	virtual void getSupportingVertex();
+	virtual void convertVertexIdsToVertices();
+	virtual void getNumberOfFaces();
 	virtual void getFaceInfo(int faceId, hkVector4f& planeOut, int& minAngleOut) const;
 	virtual void getFaceVertices(int faceId, hkVector4f& planeOut, hkVector4f* vertexBuffer) const;
 };

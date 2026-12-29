@@ -907,9 +907,9 @@ class BGSQueuedTerrainUpdate {
 public:
     virtual ~BGSQueuedTerrainUpdate();
     virtual void Cancel();
-    uint64_t unk8;
-    uint32_t unk10;
-    bool unk14;
+    uint64_t pNode;
+    uint32_t eContentType;
+    bool bCancelled;
 };
 
 class BGSQueuedObjectUpgrade : public BGSQueuedTerrainUpdate {
@@ -924,7 +924,7 @@ public:
 void BGSQueuedObjectUpgrade::Cancel() {
     for (int i = 0; i < 4; ++i)
         NewBlocks[i].Release();
-    unk14 = true;
+    bCancelled = true;
 }
 }   // namespace ns_BGSQueuedObjectUpgrade_Cancel
 
@@ -979,7 +979,7 @@ class BGSQueuedObjectDowngrade
 {
 public:
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void QReady();
     virtual void Perform();
 
     Target* target;    // 0x08
@@ -2522,7 +2522,7 @@ public:
     unsigned int visibilityIndex;
     short cellX;
     short cellY;
-    float fade;
+    float fFade;
 
     BGSTerrainNode* GetChild(unsigned int index) const {
         return children ? &children[index] : 0;
@@ -2699,7 +2699,7 @@ public:
     unsigned int visibilityIndex;
     short cellX;
     short cellY;
-    float fade;
+    float fFade;
 
     BGSTerrainNode* GetChild(unsigned int index) const {
         return children ? &children[index] : 0;

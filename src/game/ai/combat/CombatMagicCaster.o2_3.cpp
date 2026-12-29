@@ -8856,10 +8856,10 @@ public:
     virtual void Placeholder();
 
     void* unk08;
-    void* unk10;
-    void* unk18;
+    void* Item_pObject;
+    void* Item_spInstanceData_pPtr;
     void* unk20;
-    void* unk28;
+    void* Slot_pEquipSlot;
     void* unk30;
     uint64_t f38;
     uint32_t f40;
@@ -9013,15 +9013,15 @@ class CombatInventoryItemMagic {
 public:
     virtual void magicVirtual();
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData_pPtr;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk30;
-    void* f38;
-    uint32_t f40;
-    uint32_t f44;
-    uint32_t f48;
+    void* pEffect;
+    uint32_t fDuration;
+    uint32_t fMagnitude;
+    uint32_t fCost;
     uint32_t f4cLo;
     uint32_t f4cHi;
 };
@@ -9044,10 +9044,10 @@ CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight>* Com
         CombatInventoryItem_ctor(mem, self);
 
         CombatInventoryItemMagic* mid = new (mem) CombatInventoryItemMagic;
-        mid->f38 = self->f38;
-        mid->f40 = self->f40;
-        mid->f44 = self->f44;
-        mid->f48 = self->f48;
+        mid->pEffect = self->pEffect;
+        mid->fDuration = self->fDuration;
+        mid->fMagnitude = self->fMagnitude;
+        mid->fCost = self->fCost;
         *(uint64_t*)&mid->f4cLo = *(uint64_t*)&self->f4cLo;
 
         return new (mem) CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight>;
@@ -10884,10 +10884,10 @@ struct DwordPair {
 struct CombatInventoryItemMagic {
     void* vtable;
     uint8_t reserved08[0x30];
-    uint64_t field38;
-    uint32_t field40;
-    uint32_t field44;
-    uint32_t field48;
+    uint64_t pEffect;
+    uint32_t fDuration;
+    uint32_t fMagnitude;
+    uint32_t fCost;
     DwordPair field4C;
 };
 
@@ -10901,10 +10901,10 @@ CombatInventoryItemMagic* CombatInventoryItemMagicT_Clone_CombatInventoryItemSta
     if (copy != nullptr) {
         CombatInventoryItem_ctor(copy, self);
         copy->vtable = CombatInventoryItemMagic_vftable;
-        copy->field38 = self->field38;
-        copy->field40 = self->field40;
-        copy->field44 = self->field44;
-        copy->field48 = self->field48;
+        copy->pEffect = self->pEffect;
+        copy->fDuration = self->fDuration;
+        copy->fMagnitude = self->fMagnitude;
+        copy->fCost = self->fCost;
         copy->field4C = self->field4C;
         copy->vtable = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterReanimate;
         return copy;
@@ -13882,10 +13882,10 @@ public:
 class __declspec(novtable) CombatMagicCaster : public CombatObjectBase
 {
 public:
-    CombatMagicCaster() : unk10(0) {}
+    CombatMagicCaster() : spMagicItem_m_pObject(0) {}
 
-    void* unk10;    // 10
-    void* unk18;    // 18
+    void* spMagicItem_m_pObject;    // 10
+    void* pMagic;    // 18
 };
 
 // src: RTTI (CombatMagicCasterReanimate)
@@ -14009,7 +14009,7 @@ public:
     }
     ~CombatMagicCasterRestore();
 
-    uint64_t unknown18;
+    uint64_t pMagic;
     Timestamp lastCastTime;
     uint8_t unknown24[0xc];
 };
@@ -14263,7 +14263,7 @@ public:
     {
     }
 
-    virtual void Slot1();
+    virtual void DeleteThis();
 
     CasterTarget target;
 };
@@ -14282,7 +14282,7 @@ public:
         return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, 0);
     }
 
-    virtual void Slot2();
+    virtual void GetObjectType();
 
     char unknown18[8];
     BSTDerivedCreator_CombatMagicCasterWard_CombatObjectBase_Create_Range range;

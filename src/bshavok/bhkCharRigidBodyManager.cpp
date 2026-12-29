@@ -437,9 +437,9 @@ struct hkMonitorStream
         unsigned int ticks;
         unsigned int pad0c;
     };
-    void* unk00;
+    void* m_start_m_storage;
     char* current; // +0x08
-    void* unk10;
+    void* m_capacity_m_storage;
     char* end;     // +0x18
 
     void Marker(const char* name)

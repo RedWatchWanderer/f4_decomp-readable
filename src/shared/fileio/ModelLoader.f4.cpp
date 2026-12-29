@@ -93,63 +93,63 @@ class TESForm
 {
 public:
     virtual void vfunc00();
-    virtual void vfunc01();
-    virtual void vfunc02();
-    virtual void vfunc03();
-    virtual void vfunc04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vfunc05();
     virtual void vfunc06();
-    virtual void vfunc07();
-    virtual void vfunc08();
-    virtual void vfunc09();
-    virtual void vfunc10();
-    virtual void vfunc11();
-    virtual void vfunc12();
-    virtual void vfunc13();
-    virtual void vfunc14();
-    virtual void vfunc15();
-    virtual void vfunc16();
-    virtual void vfunc17();
-    virtual void vfunc18();
-    virtual void vfunc19();
-    virtual void vfunc20();
-    virtual void vfunc21();
-    virtual void vfunc22();
-    virtual void vfunc23();
-    virtual void vfunc24();
-    virtual void vfunc25();
-    virtual void vfunc26();
-    virtual void vfunc27();
-    virtual void vfunc28();
-    virtual void vfunc29();
-    virtual void vfunc30();
-    virtual void vfunc31();
-    virtual void vfunc32();
-    virtual void vfunc33();
-    virtual void vfunc34();
-    virtual void vfunc35();
-    virtual void vfunc36();
-    virtual void vfunc37();
-    virtual void vfunc38();
-    virtual void vfunc39();
-    virtual void vfunc40();
-    virtual void vfunc41();
-    virtual void vfunc42();
-    virtual void vfunc43();
-    virtual void vfunc44();
-    virtual void vfunc45();
-    virtual void vfunc46();
-    virtual void vfunc47();
-    virtual void vfunc48();
-    virtual void vfunc49();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void vfunc50();
     virtual void vfunc51();
-    virtual void vfunc52();
-    virtual void vfunc53();
-    virtual void vfunc54();
-    virtual void vfunc55();
-    virtual void vfunc56();
-    virtual void vfunc57();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
     virtual const char* GetFormEditorID() const;
 
     uint64_t m_unk08;
@@ -282,12 +282,12 @@ class QueuedReference
 public:
     virtual bool GetDescription(char* apDescription, unsigned int auiBufferSize) const;
 
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
+    uint32_t iRefCount;
     uint32_t eState;
     uint64_t unk38;
     Block64 blk040;
@@ -2320,10 +2320,10 @@ struct MemoryContext {
 class IOTask {
 public:
   virtual ~IOTask();
-  virtual void v1();
+  virtual void GetDescription();
   virtual void v2();
-  virtual void v3();
-  virtual void v4();
+  virtual void Finish();
+  virtual void Cancel();
   virtual bool Run();
   char pad[0x28];
   volatile long iRefCount;
@@ -2740,8 +2740,8 @@ public:
 class TESForm {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
     uint8_t pad08[0x18];
 };
 
@@ -3779,10 +3779,10 @@ public:
 class TESModel {
 public:
   virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
+  virtual void GetFormComponentType();
+  virtual void InitializeDataComponent();
+  virtual void ClearDataComponent();
+  virtual void InitComponent();
   virtual void v5();
   virtual void v6();
   virtual const char *GetModel();
@@ -4066,10 +4066,10 @@ struct ContextScope {
 class TESForm {
 public:
     virtual ~TESForm();
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t uiFormFlags;
-    uint32_t unk14;
-    uint16_t unk18;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
     uint8_t cFormType;
     uint8_t unk1B;
     uint32_t unk1C;
@@ -4085,7 +4085,7 @@ class TESModel {
 public:
     virtual ~TESModel();
     void QueueChildData(QueuedFile* apFile, unsigned int auiArg) const;
-    uint64_t unk08;
+    uint64_t cModel_pData;
 };
 
 class TESBoundObject : public TESForm {
@@ -4364,20 +4364,20 @@ protected:
     BSPointerHandle<TESObjectREFR> GetRefHandle() const { return hRef; }
 
 public:
-    uint64_t unk008;                    // 008
-    uint64_t unk010;                    // 010
-    uint64_t unk018;                    // 018
-    uint64_t unk020;                    // 020
-    uint64_t unk028;                    // 028
+    uint64_t iKey;                    // 008
+    uint64_t pLeft;                    // 010
+    uint64_t pRight;                    // 018
+    uint64_t ppRoot;                    // 020
+    uint64_t uiParentAndBlack;                    // 028
     uint64_t unk030;                    // 030
     uint64_t unk038;                    // 038
     uint64_t unk040;                    // 040
-    uint64_t unk048;                    // 048
-    uint64_t unk050;                    // 050
+    uint64_t spParent_m_pObject;                    // 048
+    uint64_t pChildren;                    // 050
     uint64_t unk058;                    // 058
     uint64_t unk060;                    // 060
     uint64_t unk068;                    // 068
-    uint64_t unk070;                    // 070
+    uint64_t pNext;                    // 070
     uint64_t unk078;                    // 078
     uint64_t unk080;                    // 080
     uint64_t unk088;                    // 088
@@ -5136,11 +5136,11 @@ class IOTask
 {
 public:
     virtual ~IOTask();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
+    virtual void GetDescription();
+    virtual void Run();
+    virtual void Finish();
+    virtual void Cancel();
+    virtual void Process();
     virtual void PostProcess();   // 0x30
 
     unsigned int DecRef()
@@ -5291,13 +5291,13 @@ public:
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
@@ -5372,12 +5372,12 @@ class QueuedReference
 {
 public:
     virtual ~QueuedReference();                             // 00
-    virtual void Unk01();                                   // 01
-    virtual void Unk02();                                   // 02
-    virtual void Unk03();                                   // 03
-    virtual void Unk04();                                   // 04
-    virtual void Unk05();                                   // 05
-    virtual void Unk06();                                   // 06
+    virtual void GetDescription();                                   // 01
+    virtual void Run();                                   // 02
+    virtual void Finish();                                   // 03
+    virtual void Cancel();                                   // 04
+    virtual void Process();                                   // 05
+    virtual void PostProcess();                                   // 06
     virtual void SetPriority(IO_TASK_PRIORITY aePriority);  // 07
 
     long m_uiRefCount;          // 08
@@ -6049,13 +6049,13 @@ public:
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
     uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
+    uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
+    uint64_t pPendingRegistersA_pBuffer;                         // 80
     uint64_t unk88;                         // 88
     uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
+    uint64_t pPendingUnregistersA_pBuffer;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
@@ -6130,12 +6130,12 @@ class QueuedReference
 {
 public:
     virtual ~QueuedReference();                             // 00
-    virtual void Unk01();                                   // 01
-    virtual void Unk02();                                   // 02
-    virtual void Unk03();                                   // 03
-    virtual void Unk04();                                   // 04
-    virtual void Unk05();                                   // 05
-    virtual void Unk06();                                   // 06
+    virtual void GetDescription();                                   // 01
+    virtual void Run();                                   // 02
+    virtual void Finish();                                   // 03
+    virtual void Cancel();                                   // 04
+    virtual void Process();                                   // 05
+    virtual void PostProcess();                                   // 06
     virtual void SetPriority(IO_TASK_PRIORITY aePriority);  // 07
 
     long m_uiRefCount;          // 08

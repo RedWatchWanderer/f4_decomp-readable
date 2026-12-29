@@ -79,10 +79,10 @@ public:
 class TESGlobal : public TESForm {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t cFormEditorID_pString;
     uint64_t unk28;
     float value;
 };

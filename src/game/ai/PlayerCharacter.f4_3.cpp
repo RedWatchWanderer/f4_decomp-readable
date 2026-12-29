@@ -744,8 +744,8 @@ class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
     virtual bool NotifyAnimationGraph(const BSFixedString& arEventName);  // +0x08
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
     virtual bool GetAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager>& arOut) const;  // +0x20
 };
 

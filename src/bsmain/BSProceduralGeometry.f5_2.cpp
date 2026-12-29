@@ -107,16 +107,16 @@ class NiTexture : public NiRefObject
 class NiObject : public NiRefObject
 {
 public:
-    virtual void unknown010(); virtual void unknown018(); virtual void unknown020(); virtual void unknown028();
-    virtual void unknown030(); virtual void unknown038(); virtual void unknown040(); virtual void unknown048();
-    virtual void unknown050(); virtual void unknown058(); virtual void unknown060(); virtual void unknown068();
-    virtual void unknown070(); virtual void unknown078(); virtual void unknown080(); virtual void unknown088();
-    virtual void unknown090(); virtual void unknown098(); virtual void unknown0a0(); virtual void unknown0a8();
-    virtual void unknown0b0(); virtual void unknown0b8(); virtual void unknown0c0(); virtual void unknown0c8();
-    virtual void unknown0d0(); virtual void unknown0d8(); virtual void unknown0e0(); virtual void unknown0e8();
-    virtual void unknown0f0(); virtual void unknown0f8(); virtual void unknown100(); virtual void unknown108();
-    virtual void unknown110(); virtual void unknown118(); virtual void unknown120(); virtual void unknown128();
-    virtual void unknown130(); virtual void unknown138(); virtual void unknown140(); virtual void unknown148();
+    virtual void GetRTTI(); virtual void unknown018(); virtual void unknown020(); virtual void IsSwitchNode();
+    virtual void IsFadeNode(); virtual void IsMultiBoundNode(); virtual void IsGeometry(); virtual void IsTriStrips();
+    virtual void IsTriShape(); virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape(); virtual void IsParticlesGeom();
+    virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight(); virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables();
+    virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject();
+    virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup();
+    virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void unknown140(); virtual void unknown148();
 };
 
 class BSTextureSet : public NiObject
@@ -153,7 +153,7 @@ class BSShaderMaterial
 public:
     virtual ~BSShaderMaterial();
 
-    uint32_t unk08;
+    uint32_t uiRefCount;
     NiPoint2 texCoordOffset[2];   // 0x0c
     NiPoint2 texCoordScale[2];    // 0x1c
     uint32_t uiHashKey;           // 0x2c
@@ -202,8 +202,8 @@ class BSGrassShaderProperty : public BSLightingShaderProperty
 public:
     BSGrassShaderProperty();
 
-    uint64_t unk0e8;
-    uint32_t unk0f0;
+    uint64_t TextureFilename_pData;
+    uint32_t TextureClampMode;
     float fWaveRate;   // 0xf4
     uint64_t unk0f8, unk100, unk108, unk110, unk118, unk120, unk128, unk130;
 };

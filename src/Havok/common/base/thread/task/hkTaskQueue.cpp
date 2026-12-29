@@ -595,11 +595,11 @@ class hkTaskGraph { public: struct TaskIdDiscriminant {}; typedef hkHandle<unsig
 class hkTaskScheduler {
 public:
     void activateTask(hkTaskGraph::TaskId taskId, hkTask* task);
-    uint64_t unk00;
+    uint64_t m_taskInfos_m_data;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_children_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_availableTasks_m_data;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
@@ -625,9 +625,9 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t m_queue_m_contents_m_data;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_queueSpu_m_contents_m_data;
     uint64_t unk80;
     hkCriticalSection m_lock;    // 88
 };
@@ -1290,7 +1290,7 @@ namespace ns_hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1387,7 +1387,7 @@ namespace ns_hkMinHeap_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1788,9 +1788,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -1861,9 +1861,9 @@ namespace ns_hkArrayBase_hkTaskScheduler_TaskInfo_clearAndDeallocate {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
-    virtual void v3();
+    virtual void bufAlloc();
     virtual void blockFree(void* p, int32_t numBytes);
 };
 
@@ -2396,7 +2396,7 @@ namespace ns_hkArray_clearAndDeallocate_PrioritizedTask {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2434,7 +2434,7 @@ namespace ns_hkArray_clearAndDeallocate_TaskInfo {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

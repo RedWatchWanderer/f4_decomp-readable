@@ -294,13 +294,13 @@ public:
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
-    uint64_t unk068;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk0A0;
     uint64_t unk0A8;
     uint64_t unk0B0;
@@ -321,18 +321,18 @@ public:
     TESObjectCELL* GetSkyCell();
 
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk030;
-    uint64_t unk038;
+    uint64_t TextureName_pData;
     uint64_t unk040;
     uint64_t unk048;
     uint64_t unk050;
-    uint64_t unk058;
+    uint64_t CellMap_pTerminator;
     uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
+    uint64_t CellMap_pTable;
+    uint64_t pPersistentCell;
+    uint64_t pTerrainManager;
+    uint64_t pClimate;
     unsigned char cFlags;
 };
 
@@ -344,24 +344,24 @@ public:
     TESWorldSpace* GetWorldSpace() const { return IsInterior() ? 0 : pWorldSpace; }
 
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk030;
     uint64_t unk038;
     unsigned short sCellFlags;
     unsigned short sCellGameFlags;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
+    uint64_t spExtraList_pPtr;
+    uint64_t pCellDataInterior;
+    uint64_t pCellLand;
     uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
+    uint64_t pNavMeshes;
+    uint64_t ReferencesA_pBuffer;
     uint64_t unk078;
     uint64_t unk080;
-    uint64_t unk088;
+    uint64_t spAutoWater_pPtr;
     uint64_t unk090;
     uint64_t unk098;
     uint64_t unk0A0;
-    uint64_t unk0A8;
+    uint64_t WaterSet_pTerminator;
     uint64_t unk0B0;
     uint64_t WaterSet_pTable;
     uint64_t unk0C0;
@@ -377,11 +377,11 @@ extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicP
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
 
 struct UnloadedRefData {
-    UnloadedRefData() : iRefID(0), iParentSpaceID(0), unk08(0x7fff7fff) {}
+    UnloadedRefData() : iRefID(0), iParentSpaceID(0), uiCellKey(0x7fff7fff) {}
 
     unsigned int iRefID;
     unsigned int iParentSpaceID;
-    unsigned int unk08;
+    unsigned int uiCellKey;
 };
 
 class QueuedPromoteReferencesTask {
@@ -401,8 +401,8 @@ public:
     uint64_t iKey;
     uint64_t pLeft;
     uint64_t pRight;
-    uint64_t unk020;
-    uint64_t unk028;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     long iRefCount;
 };
 
@@ -414,13 +414,13 @@ public:
     static void operator delete(void* memory);
 
     uint64_t unk038;
-    uint64_t unk040;
+    uint64_t RefDataArray_pBuffer;
     uint64_t unk048;
     uint64_t unk050;
-    uint64_t unk058;
+    uint64_t PromotedRefsArray_pBuffer;
     uint64_t unk060;
     uint64_t unk068;
-    uint64_t unk070;
+    uint64_t pOwner;
 };
 
 class BGSLargeRefData {
@@ -467,7 +467,7 @@ void BGSLargeRefData::PromoteLargeRefsForCell(TESObjectCELL* apCell)
                     spref->pExtraList->AddLargeRefOwnerCell(apCell);
                 } else {
                     refdata.iRefID = uirefid;
-                    refdata.unk08 = (*data)[i].uiCellKey;
+                    refdata.uiCellKey = (*data)[i].uiCellKey;
                     ptask->AddReference(refdata);
                 }
             }

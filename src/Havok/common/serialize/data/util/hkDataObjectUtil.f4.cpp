@@ -147,15 +147,15 @@ public:
 class hkDataObjectImpl : public hkDataRefCounted
 {
 public:
-    virtual void v1();
-    virtual void v2();
+    virtual void getHandle();
+    virtual void getClass();
     virtual hkDataObject_Value accessByName(const char* name) = 0;   // slot 3 (+0x18)
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
+    virtual void hasMember();
+    virtual void getMemberIterator();
+    virtual void isValid();
+    virtual void getNextMember();
+    virtual void getMemberName();
+    virtual void getMemberValue();
     virtual hkDataArrayImpl* asArray(hkDataObject_MemberHandle handle) = 0;   // slot 10 (+0x50)
 };
 

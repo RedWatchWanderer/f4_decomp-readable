@@ -1084,9 +1084,9 @@ class hkBuiltinTypeRegistry
 public:
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getTypeInfoRegistry();
     virtual hkClassNameRegistry* getClassNameRegistry();    // 0x28
 
     static hkBuiltinTypeRegistry& getInstance() { return *s_instance; }

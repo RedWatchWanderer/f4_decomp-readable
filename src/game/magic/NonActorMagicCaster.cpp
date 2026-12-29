@@ -55,7 +55,7 @@ struct NonActorMagicCaster {
     char pad0[0x10];
     void* field_18;
     char pad1[0x40];
-    void* field_60;
+    void* pCasterObject;
 
     ~NonActorMagicCaster();
 };
@@ -63,7 +63,7 @@ struct NonActorMagicCaster {
 // src: RTTI
 NonActorMagicCaster::~NonActorMagicCaster() {
     field_18 = &NonActorMagicCaster_vftable;
-    NonActorMagicCaster_Manager_Remove(BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster, field_60);
+    NonActorMagicCaster_Manager_Remove(BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster, pCasterObject);
     ExtraMagicCaster_dtor(this);
 }
 }   // namespace ns_NonActorMagicCaster_dtor

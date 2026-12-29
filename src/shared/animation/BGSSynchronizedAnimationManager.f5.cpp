@@ -208,7 +208,7 @@ struct CharacterData {
     float fDeltaZ;             // +134
     char unknown138[0xa];
     bool bActive;              // +142
-    char unknown143;
+    char bRemovedEarly;
     bool bUnknown144;
 };
 

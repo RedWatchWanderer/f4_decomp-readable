@@ -32,7 +32,7 @@ public:
     virtual ~MovementAgent();
 
     void* unk08;
-    void* unk10;
+    void* pMovementState;
 };
 
 class MovementPlannerAgent : public MovementAgent, public IMovementPlannerAgent {
@@ -70,15 +70,15 @@ struct BSPathingFaceTarget {
         point.y = NiPoint3_INFINITY_POINT3.y;
         point.z = NiPoint3_INFINITY_POINT3.z;
         fAngle = 0.0f;
-        unk14 = FLT_MAX;
-        unk18 = FLT_MAX;
+        fAngleToleranceCCW = FLT_MAX;
+        fAngleToleranceCW = FLT_MAX;
     }
 
     uint32_t eType;
     NiPoint3 Point;
     float fAngle;
-    float unk14;
-    float unk18;
+    float fAngleToleranceCCW;
+    float fAngleToleranceCW;
     uint32_t unk1C;
 };
 
@@ -183,7 +183,7 @@ class MovementPlannerAgent : public MovementAgent, public IMovementPlannerAgent
 struct IMovementQueryState
 {
     virtual void Unk00() = 0;
-    virtual void Unk01() = 0;
+    virtual void QFaceTarget() = 0;
     virtual bool CanIgnoreFaceTarget() const = 0;
 };
 
@@ -195,7 +195,7 @@ class MovementPlannerAgentDirectControl : public MovementPlannerAgent, public IM
 public:
     virtual void UpdateSmallDelta(const MovementPlannerUpdateDataSmallDelta& arData, MovementPlannerAgentReturnDataSmallDelta& aRetData);
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void GetAgentType();
     virtual bool CanIgnoreFaceTarget() const;
 
     IMovementControllerRegisterInterface* pRegisterInterface;   // 0x28

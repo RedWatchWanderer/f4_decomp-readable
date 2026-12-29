@@ -2120,7 +2120,7 @@ namespace BShkbHkxDB
 	class ProjectDBData : public hkxDBData
 	{
 	public:
-		uint8_t unknown030[0x120];
+		uint8_t m_bindings_m_data[0x120];
 		void* unknown150;  // 150
 	};
 }
@@ -2135,8 +2135,8 @@ class hkaAnimationContainer
 {
 public:
 	uint8_t unknown000[0x30];
-	void** unknown030;  // 30
-	int unknown038;     // 38
+	void** m_bindings_m_data;  // 30
+	int m_bindings_m_size;     // 38
 };
 
 
@@ -2245,8 +2245,8 @@ void* BSResourceAssetLoader::loadAsset(const char* apRootPath, const char* apFil
 		else if (refClass.getName() == hkaAnimationBindingClass.getName())
 		{
 			hkaAnimationContainer* pAnimContainer = static_cast<hkaAnimationContainer*>(pContainer->findObjectByType(hkaAnimationContainerClass.getName(), 0));
-			if (pAnimContainer && pAnimContainer->unknown038 > 0)
-				pResult = pAnimContainer->unknown030[0];
+			if (pAnimContainer && pAnimContainer->m_bindings_m_size > 0)
+				pResult = pAnimContainer->m_bindings_m_data[0];
 			else
 				pResult = 0;
 		}

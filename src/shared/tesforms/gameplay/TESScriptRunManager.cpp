@@ -842,29 +842,29 @@ class Script;
 
 class ScriptRunner {
 public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_currentContainer;
+    uint64_t m_currentObject;
+    uint64_t m_currentVars;
+    uint64_t m_global;
     void* active;
-    uint32_t unk28;
-    uint32_t unk2C;
-    uint32_t unk30;
+    uint32_t m_error;
+    uint32_t m_expError;
+    uint32_t m_ifNested;
     uint8_t unk34[40];
-    uint8_t unk5C;
+    uint8_t m_bScriptErrorFound;
     uint8_t pad5D[3];
 
     ScriptRunner() {
-        unk2C = 0;
-        unk30 = 0;
-        unk28 = 0;
+        m_expError = 0;
+        m_ifNested = 0;
+        m_error = 0;
         memset(unk34, 0, sizeof(unk34));
-        unk00 = 0;
-        unk08 = 0;
-        unk10 = 0;
-        unk18 = 0;
+        m_currentContainer = 0;
+        m_currentObject = 0;
+        m_currentVars = 0;
+        m_global = 0;
         active = nullptr;
-        unk5C = 0;
+        m_bScriptErrorFound = 0;
     }
 
     void Endian(Script* script);

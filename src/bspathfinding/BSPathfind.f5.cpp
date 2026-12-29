@@ -427,7 +427,7 @@ template <> void BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>::Remo
 class BSPathing {
 public:
   virtual ~BSPathing();
-  virtual void Slot1();
+  virtual void GetPotentialNavMeshInfoForLocation();
   virtual void Slot2();
   // slot 3: fills the array with every loaded navmesh info (name not in the PDB facts; the call site fixes the slot)
   virtual void GetAllLoadedNavMeshInfos(BSScrapArray<const BSNavmeshInfo*>& arInfos);

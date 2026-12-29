@@ -732,7 +732,7 @@ namespace BSStorageDefs
     struct StreamBuffer
     {
         void* unk00;
-        void* unk08;
+        void* GetSize;
         float* pvCurrent;
     };
 }
@@ -742,10 +742,10 @@ class BSStorage
 {
 public:
     virtual ~BSStorage();
-    virtual int unk08();
-    virtual int unk10();
-    virtual int unk18();
-    virtual int unk20();
+    virtual int GetSize();
+    virtual int GetPosition();
+    virtual int Seek();
+    virtual int Read();
     virtual BSStorageDefs::ErrorCode Write(unsigned long long uiSize, const void* pvData);
 
     // Append one value: straight into the stream buffer when there is one, otherwise
@@ -785,10 +785,10 @@ namespace BSAudioEffects
     {
     public:
         virtual ~BSIAudioEffectParameters();
-        virtual int unk08();
-        virtual int unk10();
-        virtual int unk18();
-        virtual int unk20();
+        virtual int GetSize();
+        virtual int GetPosition();
+        virtual int Seek();
+        virtual int Read();
         virtual int unk28();
     };
 
@@ -1106,21 +1106,21 @@ extern "C" void BSStorage_dtor(BSCounterStorage* aStorage);
 class BSStorage
 {
 public:
-    BSStorage() : field08(0), field10(0), field18(0) {}
+    BSStorage() : uiRefCount(0), upStreamBuffer__Myptr(0), UseStreamBuffer(0) {}
     virtual void vf0();
 
-    uint32_t field08;
-    void* field10;
-    uint8_t field18;
+    uint32_t uiRefCount;
+    void* upStreamBuffer__Myptr;
+    uint8_t UseStreamBuffer;
 };
 
 class BSCounterStorage : public BSStorage
 {
 public:
-    BSCounterStorage() : field20(0), field28(0) {}
+    BSCounterStorage() : uiBufferSize(0), uiCurrentPos(0) {}
 
-    void* field20;
-    void* field28;
+    void* uiBufferSize;
+    void* uiCurrentPos;
 };
 
 namespace BSAudioEffects

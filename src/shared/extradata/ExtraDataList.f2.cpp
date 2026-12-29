@@ -250,7 +250,7 @@ public:
     ExtraLightData() throw() : BSExtraData(0x91)
     {
         fFOV = ExtraLightDataStruct_fDefaultFOV;
-        fFade = ExtraLightDataStruct_fDefaultFade;
+        Data_fFade = ExtraLightDataStruct_fDefaultFade;
         fEndDistanceCap = ExtraLightDataStruct_fDefaultEndDistanceCap;
         fShadowDepthBias = ExtraLightDataStruct_fDefaultShadowDepthBias;
         fNearClip = ExtraLightDataStruct_fDefaultSpotNearClip;
@@ -261,13 +261,13 @@ public:
 
     __forceinline bool IsDefault() const throw()
     {
-        return fFOV == ExtraLightDataStruct_fDefaultFOV && ExtraLightDataStruct_fDefaultFade == fFade && ExtraLightDataStruct_fDefaultEndDistanceCap == fEndDistanceCap &&
+        return fFOV == ExtraLightDataStruct_fDefaultFOV && ExtraLightDataStruct_fDefaultFade == Data_fFade && ExtraLightDataStruct_fDefaultEndDistanceCap == fEndDistanceCap &&
                ExtraLightDataStruct_fDefaultShadowDepthBias == fShadowDepthBias && ExtraLightDataStruct_fDefaultSpotNearClip == fNearClip &&
                ExtraLightDataStruct_fDefaultVolumetricLightIntensity == fVolumetricIntensity;
     }
 
     float fFOV;
-    float fFade;
+    float Data_fFade;
     float fEndDistanceCap;
     float fShadowDepthBias;
     float fNearClip;
@@ -402,7 +402,7 @@ public:
     ExtraLightData()
         : BSExtraData(0x91)
         , fFOV(ExtraLightDataStruct_fDefaultFOV)
-        , fFade(ExtraLightDataStruct_fDefaultFade)
+        , Data_fFade(ExtraLightDataStruct_fDefaultFade)
         , fEndDistanceCap(ExtraLightDataStruct_fDefaultEndDistanceCap)
         , fShadowDepthBias(ExtraLightDataStruct_fDefaultShadowDepthBias)
         , fRadius(ExtraLightDataStruct_fDefaultSpotNearClip)
@@ -420,7 +420,7 @@ public:
     bool IsDefault() const
     {
         return ExtraLightDataStruct_fDefaultFOV == fFOV &&
-               ExtraLightDataStruct_fDefaultFade == fFade &&
+               ExtraLightDataStruct_fDefaultFade == Data_fFade &&
                ExtraLightDataStruct_fDefaultEndDistanceCap == fEndDistanceCap &&
                ExtraLightDataStruct_fDefaultShadowDepthBias == fShadowDepthBias &&
                ExtraLightDataStruct_fDefaultSpotNearClip == fRadius &&
@@ -428,7 +428,7 @@ public:
     }
 
     float fFOV;
-    float fFade;
+    float Data_fFade;
     float fEndDistanceCap;
     float fShadowDepthBias;
     float fRadius;
@@ -442,7 +442,7 @@ public:
 
     void* pHead;
     void* pPresenceBitfield;
-    uint64_t unk10;
+    uint64_t pFlags;
 };
 
 class ExtraDataList : public BSIntrusiveRefCounted
@@ -465,7 +465,7 @@ void ExtraDataList::SetLightFade(float afFade)
     ExtraLightData* pLightData = static_cast<ExtraLightData*>(ExtraDataList_GetExtraData(0x91));
     if (pLightData)
     {
-        pLightData->fFade = afFade;
+        pLightData->Data_fFade = afFade;
         if (pLightData->IsDefault())
         {
             BSAutoWriteLock kLock;
@@ -479,7 +479,7 @@ void ExtraDataList::SetLightFade(float afFade)
     else if (afFade != 0.0f)
     {
         ExtraLightData* pCreated = new ExtraLightData();
-        pCreated->fFade = afFade;
+        pCreated->Data_fFade = afFade;
         AddExtra(pCreated);
     }
 
@@ -544,7 +544,7 @@ public:
     ExtraLightData() throw() : BSExtraData(0x91)
     {
         fFOV = ExtraLightDataStruct_fDefaultFOV;
-        fFade = ExtraLightDataStruct_fDefaultFade;
+        Data_fFade = ExtraLightDataStruct_fDefaultFade;
         fEndDistanceCap = ExtraLightDataStruct_fDefaultEndDistanceCap;
         fShadowDepthBias = ExtraLightDataStruct_fDefaultShadowDepthBias;
         fNearClip = ExtraLightDataStruct_fDefaultSpotNearClip;
@@ -555,13 +555,13 @@ public:
 
     __forceinline bool IsDefault() const throw()
     {
-        return ExtraLightDataStruct_fDefaultFOV == fFOV && ExtraLightDataStruct_fDefaultFade == fFade && ExtraLightDataStruct_fDefaultEndDistanceCap == fEndDistanceCap &&
+        return ExtraLightDataStruct_fDefaultFOV == fFOV && ExtraLightDataStruct_fDefaultFade == Data_fFade && ExtraLightDataStruct_fDefaultEndDistanceCap == fEndDistanceCap &&
                ExtraLightDataStruct_fDefaultShadowDepthBias == fShadowDepthBias && ExtraLightDataStruct_fDefaultSpotNearClip == fNearClip &&
                ExtraLightDataStruct_fDefaultVolumetricLightIntensity == fVolumetricIntensity;
     }
 
     float fFOV;
-    float fFade;
+    float Data_fFade;
     float fEndDistanceCap;
     float fShadowDepthBias;
     float fNearClip;
@@ -690,9 +690,9 @@ class BaseExtraList {
 public:
     BSExtraData* UnlinkExtra(uint8_t type);
 
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pHead;
+    uint64_t ppTail;
+    uint64_t pFlags;
 };
 
 class ExtraDataList {

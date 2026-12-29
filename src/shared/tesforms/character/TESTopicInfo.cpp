@@ -4827,6 +4827,7 @@ void* TESTopicInfo_CheckCondition_Object::TESTopicInfo_CheckCondition(void* a, v
 
 // @f4 0x140623150
 namespace ns_TESTopicInfo_CheckCondition_bool {
+struct ConditionCheckParams;
 class TESForm
 {
 public:

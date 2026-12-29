@@ -4598,11 +4598,11 @@ CombatRecord* CombatPathRequestGeneric_ctor_CombatBehaviorCloseMovement_3(Combat
 namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorCloseMovement_4 {
 // src: PDB 1.10.155
 struct CombatPathingGoalPolicyRetreat {
-    uint64_t field_0;
-    uint32_t field_8;
-    uint32_t field_c;
-    uint32_t field_10;
-    uint32_t field_14;
+    uint64_t pSearch;
+    uint32_t Location_x;
+    uint32_t Location_y;
+    uint32_t Location_z;
+    uint32_t fMinDistance;
 };
 
 
@@ -4625,11 +4625,11 @@ CombatPathRequestGeneric_Retreat_Standard* CombatPathRequestGeneric_ctor_CombatB
     const CombatPathingSearchPolicyStandard* arSearchPolicy)
 {
     thisPtr->spRequest.pPtr = nullptr;
-    thisPtr->GoalData.field_0 = arGoalPolicy->field_0;
-    thisPtr->GoalData.field_8 = arGoalPolicy->field_8;
-    thisPtr->GoalData.field_c = arGoalPolicy->field_c;
-    thisPtr->GoalData.field_10 = arGoalPolicy->field_10;
-    thisPtr->GoalData.field_14 = arGoalPolicy->field_14;
+    thisPtr->GoalData.pSearch = arGoalPolicy->pSearch;
+    thisPtr->GoalData.Location_x = arGoalPolicy->Location_x;
+    thisPtr->GoalData.Location_y = arGoalPolicy->Location_y;
+    thisPtr->GoalData.Location_z = arGoalPolicy->Location_z;
+    thisPtr->GoalData.fMinDistance = arGoalPolicy->fMinDistance;
     thisPtr->SearchData = *arSearchPolicy;
     return thisPtr;
 }
@@ -7814,8 +7814,8 @@ class CombatBehaviorTreeCreateContextNodeBase
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void GetName();
+    virtual void Enter();
     char pad08[0x28 - 0x8];
 };
 
@@ -8645,7 +8645,7 @@ extern uint32_t CombatPathDestinationNone_GetClassType_uiclassType;
 struct Actor
 {
     uint8_t unknown000[0xb0];
-    uint8_t unknown0b0;
+    uint8_t cNotifying;
 };
 
 uint32_t CombatObjectBase_GenerateClassType(const char* className);
@@ -8664,7 +8664,7 @@ uint8_t* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGener
         cachedTypeID = CombatPathDestinationNone_GetClassType_uiclassType;
     }
     if (cachedTypeID == typeID && object != NULL)
-        return &object->unknown0b0;
+        return &object->cNotifying;
     return NULL;
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat
@@ -9633,22 +9633,22 @@ class CombatPath
 {
 public:
     virtual ~CombatPath();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
     virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
+    virtual void Update();
+    virtual void Queue();
+    virtual void Start();
     virtual void vf08();
     virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void vf0d();
     virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
+    virtual void SetAccelerationDecelerationMult();
+    virtual void GetPathRequest();
     virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
     // src: reasoned name (slot 18, the pathing request of the path)
     virtual BSPathingRequest* GetPathingRequest() const;
@@ -9901,22 +9901,22 @@ class CombatPath
 {
 public:
     virtual ~CombatPath();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
     virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
+    virtual void Update();
+    virtual void Queue();
+    virtual void Start();
     virtual void vf08();
     virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void vf0d();
     virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
+    virtual void SetAccelerationDecelerationMult();
+    virtual void GetPathRequest();
     virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
     // src: reasoned name (slot 18, the pathing request of the path)
     virtual BSPathingRequest* GetPathingRequest() const;
@@ -10156,22 +10156,22 @@ class CombatPath
 {
 public:
     virtual ~CombatPath();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
     virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
+    virtual void Update();
+    virtual void Queue();
+    virtual void Start();
     virtual void vf08();
     virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void vf0d();
     virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
+    virtual void SetAccelerationDecelerationMult();
+    virtual void GetPathRequest();
     virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
     // src: reasoned name (slot 18, the pathing request of the path)
     virtual BSPathingRequest* GetPathingRequest() const;
@@ -10395,22 +10395,22 @@ class CombatPath
 {
 public:
     virtual ~CombatPath();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
     virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
+    virtual void Update();
+    virtual void Queue();
+    virtual void Start();
     virtual void vf08();
     virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void vf0d();
     virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
+    virtual void SetAccelerationDecelerationMult();
+    virtual void GetPathRequest();
     virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
     // src: reasoned name (slot 18, the pathing request of the path)
     virtual BSPathingRequest* GetPathingRequest() const;
@@ -11279,7 +11279,7 @@ struct BSFastNavmeshTriLocation {
 };
 
 struct BSFastNavmeshEdgeHandle {
-    uint64_t unk00;
+    uint64_t pNavMesh;
 };
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
@@ -11532,7 +11532,7 @@ struct BSFastNavmeshTriLocation {
 };
 
 struct BSFastNavmeshEdgeHandle {
-    uint64_t unk00;
+    uint64_t pNavMesh;
 };
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {

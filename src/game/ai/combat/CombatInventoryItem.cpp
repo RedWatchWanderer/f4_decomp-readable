@@ -4094,6 +4094,7 @@ void* CombatInventoryItemMagic_GetMagic(Owner* self)
 
 // @f4 0x141050540
 namespace ns_CombatInventoryItemMagic_CheckBusy {
+struct Actor;
 struct ActorHandle { unsigned iBits; };
 struct CombatHandlePtr { struct Actor* spObject; struct Actor* pObject; };
 struct ActorLookup { struct Actor* pCached; ActorHandle h; };

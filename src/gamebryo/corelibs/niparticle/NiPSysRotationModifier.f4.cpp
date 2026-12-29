@@ -9,9 +9,9 @@ namespace ns_NiPSysRotationModifier_CreateObject {
 struct NiPSysRotationModifier {
     void* vtable;
     uint64_t field_08;
-    uint64_t field_10;
+    uint64_t m_kName_pData;
     uint64_t field_18;
-    uint64_t field_20;
+    uint64_t m_pkTarget;
     uint64_t field_28;
     void* initialAxis;
     void* randomAxis;

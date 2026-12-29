@@ -394,14 +394,14 @@ struct StreamInfo {
 // src: reasoned
 class IStream {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); virtual void Read();
     virtual void GetInfo(StreamInfo* info);  // slot 4, 0x20
 };
 
 // src: reasoned
 class BSStreamParserData {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void v0(); virtual void Begin(); virtual void End();
     virtual IStream* GetStream();  // slot 3, 0x18
 };
 

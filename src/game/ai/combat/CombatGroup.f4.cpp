@@ -3772,6 +3772,7 @@ void CombatGroup::RemoveMember(unsigned int auiIndex)
 
 // @f4 0x141030850
 namespace ns_CombatGroup_CheckRemoveCombatTarget {
+class CombatGroup;
 class Actor;
 
 extern float AITimer_fTimer;

@@ -6185,7 +6185,7 @@ extern void Setting_dtor(void *);   // Setting::~Setting
 struct Setting
 {
 	virtual void Unk_00();                  // 0x00
-	virtual void Unk_01();                  // 0x08
+	virtual void IsPrefSetting();                  // 0x08
 	virtual void Remove(Setting *setting);  // 0x10
 };
 

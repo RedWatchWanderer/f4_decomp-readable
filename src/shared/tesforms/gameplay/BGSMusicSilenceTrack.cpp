@@ -431,7 +431,7 @@ public:
 class BGSMusicSilenceTrack : public BSIMusicTrack_BGSMusicTrack_ctor
 {
 public:
-    BGSMusicSilenceTrack() throw() : field18(0), field20(0), field28(0) {}
+    BGSMusicSilenceTrack() throw() : fDuration(0), uiPlayTime(0), uiPauseTime(0) {}
 
     static void* operator new(size_t size) throw()
     {
@@ -442,9 +442,9 @@ public:
 
     virtual void Dummy0();
 
-    uint32_t field18;
-    void* field20;
-    void* field28;
+    uint32_t fDuration;
+    void* uiPlayTime;
+    void* uiPauseTime;
 };
 
 template <class Derived, class Base>

@@ -74,7 +74,7 @@ struct ActorMediator
 {
     const void* const* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pCallback;
 };
 
 extern ActorMediator* BSTSingletonSDMBase_pinstanceS_ActorMediator;
@@ -86,7 +86,7 @@ ActorMediator* ActorMediator_ctor(ActorMediator* object)
         BSTSingletonSDMBase_pinstanceS_ActorMediator = (ActorMediator*)((uint8_t*)self - 8);
     else
         BSTSingletonSDMBase_pinstanceS_ActorMediator = 0;
-    object->unk10 = 0;
+    object->pCallback = 0;
     object->vtable = ActorMediator_vftable;
     return object;
 }

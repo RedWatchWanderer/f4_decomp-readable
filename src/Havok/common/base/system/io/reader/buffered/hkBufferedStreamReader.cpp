@@ -161,10 +161,10 @@ class hkStreamReader {
 public:
     virtual ~hkStreamReader();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isOk();
+    virtual void read();
     virtual int skip(int nbytes);   // 30
 };
 int refillBuffer(hkStreamReader* sr, char* buf, int nbytes);   // refillBuffer (static)
@@ -173,7 +173,7 @@ public:
     virtual int skip(int nbytes);
     uint64_t unk08;
     hkStreamReader* m_stream;   // 10
-    uint64_t unk18;
+    uint64_t m_seekStream;
     struct Buffer {
         char* begin;     // 20
         int current;     // 28
@@ -220,7 +220,7 @@ class hkStreamReader
 {
 public:
     virtual ~hkStreamReader();
-    virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void v1(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void isOk(); virtual void read(); virtual void skip();
     virtual int peek(void* buf, int nbytes);
     char pad08[8];
 };
@@ -365,14 +365,14 @@ struct hkSeekableStreamReader
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048(int offset, hkSeekableStreamReader_SeekWhence whence);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isOk();
+    virtual void read();
+    virtual void skip();
+    virtual void peek();
+    virtual void isSeekTellSupported();
+    virtual void seek(int offset, hkSeekableStreamReader_SeekWhence whence);
 };
 
 struct hkBufferedStreamReaderBuffer
@@ -386,14 +386,14 @@ struct hkBufferedStreamReader
     uint8_t unknown008[0x8];
     hkStreamReader* m_stream;
     hkSeekableStreamReader* m_seekStream;
-    uint8_t unknown020[0x8];
+    uint8_t isOk[0x8];
     hkBufferedStreamReaderBuffer unknown028;
 };
 
 hkResult hkBufferedStreamReader_seek(hkBufferedStreamReader* object, uint64_t offset, hkSeekableStreamReader_SeekWhence whence)
 {
     object->unknown028 = hkBufferedStreamReaderBuffer();
-    object->m_seekStream->unknown048((int)offset, whence);
+    object->m_seekStream->seek((int)offset, whence);
     hkResult result;
     result.result = offset;
     return result;

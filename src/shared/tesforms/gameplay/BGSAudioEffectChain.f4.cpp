@@ -85,19 +85,19 @@ public:
     bool GetChunkData(void* apData, uint32_t auiSize);
 
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t pThreadSafeParent;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t ThreadSafeFileMap_pTerminator;
     uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
+    uint64_t ThreadSafeFileMap_pTable;
+    uint64_t spPageCache_pPtr;
+    uint64_t m_pLockedFile;
+    uint64_t m_pFile;
+    uint64_t pFormUserDataBitArray;
+    uint64_t pFormVersionBitArray;
+    uint64_t pFormIDBitArray;
     uint64_t unk070;
     uint64_t unk078;
     uint64_t unk080;
@@ -163,10 +163,10 @@ public:
     uint64_t unk260;
     uint64_t unk268;
     uint64_t unk270;
-    uint64_t unk278;
+    uint64_t m_pBuffer;
     uint64_t unk280;
     uint64_t unk288;
-    uint64_t unk290;
+    uint64_t m_pCurrCell;
     uint64_t unk298;
     uint64_t unk2a0;
     uint64_t unk2a8;
@@ -285,11 +285,11 @@ class BSIAudioEffectParameters {
 public:
     virtual ~BSIAudioEffectParameters();
     virtual uint32_t GetType() const;
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
-    virtual void Unk028();
-    virtual void Unk030();
+    virtual void GetName();
+    virtual void Clone();
+    virtual void IsEqual();
+    virtual void QSerializationSize();
+    virtual void Serialize();
     virtual bool Load(BSStorage& arStorage);
 };
 
@@ -379,81 +379,81 @@ Unknown_FactoryManager& BSTSingletonImplicit_QInstance_BSIAudioEffectParameters(
 class TESForm {
 public:
     virtual void Unk000();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk028();
     virtual void Unk030();
-    virtual void Unk038();
-    virtual void Unk040();
-    virtual void Unk048();
-    virtual void Unk050();
-    virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068();
-    virtual void Unk070();
-    virtual void Unk078();
-    virtual void Unk080();
-    virtual void Unk088();
-    virtual void Unk090();
-    virtual void Unk098();
-    virtual void Unk0a0();
-    virtual void Unk0a8();
-    virtual void Unk0b0();
-    virtual void Unk0b8();
-    virtual void Unk0c0();
-    virtual void Unk0c8();
-    virtual void Unk0d0();
-    virtual void Unk0d8();
-    virtual void Unk0e0();
-    virtual void Unk0e8();
-    virtual void Unk0f0();
-    virtual void Unk0f8();
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
-    virtual void Unk128();
-    virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158(TESFile* apFile);
-    virtual void Unk160();
-    virtual void Unk168(TESFile* apFile);
-    virtual void Unk170();
-    virtual void Unk178();
-    virtual void Unk180();
-    virtual void Unk188();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound(TESFile* apFile);
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform(TESFile* apFile);
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Unk190();
     virtual void Unk198();
-    virtual void Unk1a0();
-    virtual void Unk1a8();
-    virtual void Unk1b0();
-    virtual void Unk1b8();
-    virtual void Unk1c0();
-    virtual void Unk1c8();
-    virtual void Unk1d0();
-    virtual void Unk1d8(const char* apEditorID);
-    virtual void Unk1e0();
-    virtual void Unk1e8();
-    virtual void Unk1f0();
-    virtual void Unk1f8();
-    virtual void Unk200();
-    virtual void Unk208();
-    virtual void Unk210();
-    virtual void Unk218();
-    virtual BGSMod::Template::Items* Unk220();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID(const char* apEditorID);
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* apFile);
     void SetInitialized(bool abInit);
     void LoadVMData(TESFile* apFile) const;
     void LoadSoundTagComponent(TESFile* apFile);
 
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t sInGameFormFlags;
@@ -508,14 +508,14 @@ bool BGSAudioEffectChain::Load(TESFile* apFile)
     for (CHUNK_ID eChunk = apFile->GetTESChunk(); eChunk; eChunk = apFile->GetTESChunk()) {
         switch (eChunk) {
         case CHUNK_OBND:
-            Unk158(apFile);
+            LoadObjectBound(apFile);
             break;
         case CHUNK_EDID: {
             Unknown_ContextScope editorScope(0x62);
             MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
             char* pEditorID = static_cast<char*>(buffer.pPtr);
             apFile->GetChunkData(pEditorID, apFile->m_actualChunkSize);
-            Unk1d8(pEditorID);
+            SetFormEditorID(pEditorID);
             break;
         }
         case CHUNK_VMAD:
@@ -524,7 +524,7 @@ bool BGSAudioEffectChain::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBTL:
         case CHUNK_OBML: {
-            BGSMod::Template::Items* pItems = Unk220();
+            BGSMod::Template::Items* pItems = GetObjectTemplate();
             if (pItems) {
                 pItems->Load(apFile);
             }
@@ -534,7 +534,7 @@ bool BGSAudioEffectChain::Load(TESFile* apFile)
             LoadSoundTagComponent(apFile);
             break;
         case CHUNK_PTRN:
-            Unk168(apFile);
+            LoadPreviewTransform(apFile);
             break;
         case CHUNK_KNAM:
             uitempInt = 0;

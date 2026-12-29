@@ -100,12 +100,12 @@ MeterUpdate_BSGFxDisplayObjectScopedUpdate_dtor* BSGFxDisplayObjectScopedUpdate_
 
 struct HUDActionPointMeter {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
+    virtual void AppendShaderFXInfos();
+    virtual void ProcessHUDMessage();
+    virtual void Reinitialize();
+    virtual void UpdateDisplayObject();
+    virtual void UpdateHUDMode();
+    virtual void SetColor();
     virtual uint8_t ReadMeterState();
 
     char unknown[0xc0];

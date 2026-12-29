@@ -768,9 +768,9 @@ class NiAVObject {
 public:
 	void* vtable;
 	void* unk08;
-	void* unk10;
-	void* unk18;
-	void* unk20;
+	void* m_kName_pData;
+	void* m_spControllers_m_pObject;
+	void* pExtra;
 	void* m_pkParent;
 	NiTransform m_kLocal;
 	NiTransform m_kWorld;

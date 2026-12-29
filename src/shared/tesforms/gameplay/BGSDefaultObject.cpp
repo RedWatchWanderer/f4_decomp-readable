@@ -21,7 +21,7 @@ public:
     TESFile* GetFile(int32_t index);
     static void AddCompileIndex(uint32_t& formID, TESFile* file);
 
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t flags;
     uint32_t formID;
     uint8_t unk18[2];

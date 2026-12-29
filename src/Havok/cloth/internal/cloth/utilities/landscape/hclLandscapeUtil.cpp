@@ -1347,7 +1347,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 struct hkLifoAllocator
 {
     void* vtable;
-    uint64_t unk08;
+    uint64_t m_impl;
     int m_slabSize;            // 0x10
     char* m_cur;               // 0x18
     char* m_end;               // 0x20

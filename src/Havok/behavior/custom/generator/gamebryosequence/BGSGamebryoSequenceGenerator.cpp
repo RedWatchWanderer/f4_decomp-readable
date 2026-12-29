@@ -103,11 +103,11 @@ struct Member
 class hkbGenerator : public hkbNode
 {
 public:
-    hkbGenerator(int nodeType) : hkbNode(nodeType), unk78(0) { flags |= 1; }
+    hkbGenerator(int nodeType) : hkbNode(nodeType), m_syncInfo(0) { flags |= 1; }
     virtual ~hkbGenerator();
 
     Member unk50;          // 50
-    void* unk78;                    // 78
+    void* m_syncInfo;                    // 78
 };
 
 struct SequenceData
@@ -433,7 +433,7 @@ void hkbGeneratorPartitionInfo_ctor(void*);
 struct hkbNode {
     void* vftable;
     uint8_t pad8[0x28];
-    void* m30;
+    void* m_userData;
     uint8_t pad38[0x18];
 
     hkbNode(const hkbNode& other)
@@ -453,14 +453,14 @@ struct hkbGeneratorPartitionInfo {
 
 struct hkbGenerator : hkbNode {
     hkbGeneratorPartitionInfo m_partitionInfo;
-    void* m78;
+    void* m_syncInfo;
     uint8_t pad80[0x8];
 
     hkbGenerator(const hkbGenerator& other)
         : hkbNode(other)
         , m_partitionInfo((vftable = &hkbGenerator_vftable, 0))
     {
-        m78 = 0;
+        m_syncInfo = 0;
     }
 };
 
@@ -503,7 +503,7 @@ BGSGamebryoSequenceGenerator::BGSGamebryoSequenceGenerator(const BGSGamebryoSequ
     , m_bDelayedActivate(0)
     , m_bLooping(1)
 {
-    m30 = 0;
+    m_userData = 0;
 }
 }   // namespace ns_BGSGamebryoSequenceGenerator_ctor_2
 
@@ -568,7 +568,7 @@ class hkReferencedObject
 public:
 	virtual void Unknown00();
 	virtual void Unknown01();
-	virtual void Unknown02();
+	virtual void getClassType();
 	virtual void DeleteThis() const;
 
 	union
@@ -837,9 +837,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 

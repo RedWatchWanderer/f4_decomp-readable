@@ -10369,6 +10369,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_ce0f86c7(void* obje
 
 // @f4 0x1409d91f0
 namespace ns_NiNode_ForEachChild_lambda_0c6a0be4 {
+class NiAVObject;
 // addr: 0x1409d91f0
 // src: PC_PDB_2019 0x1409d91f0
 // src: public symbol name NiNode::ForEachChild, PC_PDB_2019 0x1409d91f0

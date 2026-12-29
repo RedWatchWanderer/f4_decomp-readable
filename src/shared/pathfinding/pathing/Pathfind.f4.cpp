@@ -389,7 +389,7 @@ typedef BSTSmartPointerIntrusiveRefCount Policy;
 class BSPathing {
 public:
   virtual ~BSPathing();
-  virtual void slot1();
+  virtual void GetPotentialNavMeshInfoForLocation();
   virtual void slot2();
   virtual void GetLoadedMeshes(BSScrapArray<const BSNavmeshInfo *> &);
   bool Pathfind(const BSTSmartPointer<BSPathingRequest, Policy> &,
@@ -2054,8 +2054,8 @@ struct BSNavmesh {
 struct BSNavmeshBounds {
     NiPoint3 minPt;
     NiPoint3 maxPt;
-    uint64_t f18;
-    uint64_t f20;
+    uint64_t pTriangles;
+    uint64_t pVertices;
     uint32_t f28;
     uint32_t pad2c;
 
@@ -2096,7 +2096,7 @@ struct BSNavmeshInfo {
 
 struct BSNavmeshInfoMap {
     virtual void vf0();
-    virtual void vf1();
+    virtual void GetNavMeshInfoFixID();
     virtual const BSNavmeshInfo* GetNavmeshInfo(uint32_t id);
 };
 
@@ -2191,8 +2191,8 @@ struct BSNavmesh {
 struct BSNavmeshBounds {
     NiPoint3 minPt;
     NiPoint3 maxPt;
-    uint64_t f18;
-    uint64_t f20;
+    uint64_t pTriangles;
+    uint64_t pVertices;
     uint32_t f28;
     uint32_t pad2c;
 
@@ -2233,7 +2233,7 @@ struct BSNavmeshInfo {
 
 struct BSNavmeshInfoMap {
     virtual void vf0();
-    virtual void vf1();
+    virtual void GetNavMeshInfoFixID();
     virtual const BSNavmeshInfo* GetNavmeshInfo(uint32_t id);
 };
 
@@ -2328,8 +2328,8 @@ struct BSNavmesh {
 struct BSNavmeshBounds {
     NiPoint3 minPt;
     NiPoint3 maxPt;
-    uint64_t f18;
-    uint64_t f20;
+    uint64_t pTriangles;
+    uint64_t pVertices;
     uint32_t f28;
     uint32_t pad2c;
 
@@ -2370,7 +2370,7 @@ struct BSNavmeshInfo {
 
 struct BSNavmeshInfoMap {
     virtual void vf0();
-    virtual void vf1();
+    virtual void GetNavMeshInfoFixID();
     virtual const BSNavmeshInfo* GetNavmeshInfo(uint32_t id);
 };
 
@@ -2465,8 +2465,8 @@ struct BSNavmesh {
 struct BSNavmeshBounds {
     NiPoint3 minPt;
     NiPoint3 maxPt;
-    uint64_t f18;
-    uint64_t f20;
+    uint64_t pTriangles;
+    uint64_t pVertices;
     uint32_t f28;
     uint32_t pad2c;
 
@@ -2507,7 +2507,7 @@ struct BSNavmeshInfo {
 
 struct BSNavmeshInfoMap {
     virtual void vf0();
-    virtual void vf1();
+    virtual void GetNavMeshInfoFixID();
     virtual const BSNavmeshInfo* GetNavmeshInfo(uint32_t id);
 };
 

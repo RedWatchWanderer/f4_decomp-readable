@@ -45,10 +45,10 @@ void hkProductFeatures_initialize()
 namespace ns_bhkUtilFunctions_AddTagForMaterial {
 class hknpBSMaterial : public hkReferencedObject {
 public:
-    int m_10;
-    int m_14;
+    int m_uiFilterInfo;
+    int m_uiMaterialCRC;
 
-    hknpBSMaterial() : m_10(0), m_14(0) {}
+    hknpBSMaterial() : m_uiFilterInfo(0), m_uiMaterialCRC(0) {}
 };
 
 struct Obj {
@@ -61,14 +61,14 @@ struct Obj {
 hkUint16 Obj::bhkUtilFunctions_AddTagForMaterial(int id) {
     hkUint16 found = 0xffff;
     for (hkUint16 i = 0; found == 0xffff && i < m_materials.getSize(); ++i) {
-        if (id == m_materials[i].m_14) {
+        if (id == m_materials[i].m_uiMaterialCRC) {
             found = i;
         }
     }
     if (found == 0xffff) {
         found = (hkUint16)m_materials.getSize();
         hknpBSMaterial& mat = m_materials.expandOne();
-        mat.m_14 = id;
+        mat.m_uiMaterialCRC = id;
     }
     return found;
 }
@@ -85,22 +85,22 @@ class hknpShapeCollector;
 class hknpShape : public hkReferencedObject {
 public:
     virtual hkUint32 getType() const;
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
+    virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces();
+    virtual void getSignedDistances();
+    virtual void getSignedDistanceContacts();
+    virtual void createShapeKeyMask();
+    virtual void getShapeKeys();
     virtual void getLeafShapes(const unsigned int* keys, int numKeys, hknpShapeCollector* collector) const;
 
     hkUint16 m_flags;
@@ -226,9 +226,9 @@ public:
 
     virtual ~hknpShapeTagCodec();
     virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void overrideInitialFilterData();
     virtual void decode(hkUint16 shapeTag, int type, const void* body, const hknpShape* rootShape,
                         const hknpShape* parentShape, unsigned int shapeKey, const hknpShape* leafShape,
                         DecodeOutput* out) const;
@@ -1259,20 +1259,20 @@ class hknpShape : public hkReferencedObject {
 public:
     virtual int getType() const;
     virtual int calcSize() const;
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    virtual void vf0d();
-    virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
+    virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces();
+    virtual void getSignedDistances();
+    virtual void getSignedDistanceContacts();
+    virtual void createShapeKeyMask();
     virtual int getNextShapeKeys(hknpShapeKey *keysOut, int maxKeys, hknpShapeKey previousKey,
                                  hknpShapeKeyIteratorState *state) const;
     virtual int getLeafShapes(const hknpShapeKey *keys, int numKeys,
@@ -1944,14 +1944,14 @@ public:
   hkUint64 m_userData;
   void *m_properties;
   virtual int getType() const;
-  virtual void vf05();
-  virtual void vf06();
-  virtual void vf07();
-  virtual void vf08();
-  virtual void vf09();
-  virtual void vf0a();
-  virtual void vf0b();
-  virtual unsigned vf0c() const;
+  virtual void calcSize();
+  virtual void calcAabb();
+  virtual void getMutationSignals();
+  virtual void getNumberOfSupportVertices();
+  virtual void getSupportVertices();
+  virtual void getSupportingVertex();
+  virtual void convertVertexIdsToVertices();
+  virtual unsigned getNumberOfFaces() const;
 };
 struct hknpShapeInstance {
   hkTransformf m_transform;
@@ -2015,7 +2015,7 @@ unsigned bhkUtilFunctions::GetTriangleCountOfShape(const hknpShape &arShape) {
   case 0:
   case 1:
   case 11:
-    count = arShape.vf0c();
+    count = arShape.getNumberOfFaces();
     break;
   case 7:
   case 8: {

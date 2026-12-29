@@ -2010,7 +2010,7 @@ public:
 	static void AddCompileIndex(uint32_t& a_formID, TESFile* a_file);
 	static TESForm* GetFormByNumericID(uint32_t a_formID);
 
-	uint64_t unk08;      // 08
+	uint64_t SourceFiles_pArray;      // 08
 	uint32_t formFlags;  // 10
 	uint32_t formID;     // 14
 };
@@ -2041,14 +2041,14 @@ class TESFullName  // src: RTTI
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void Unk05();
 	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08(uint32_t a_arg);  // 40
+	virtual void GetFullNameLength();
+	virtual void GetFullName(uint32_t a_arg);  // 40
 
 	BSFixedString fullName;  // 08
 };
@@ -2094,7 +2094,7 @@ void BGSMod::Attachment::Mod::InitItemImpl()
 		SetLooseMod(looseMod);
 	}
 	if (HasNameFlag() && name.fullName.QLength())
-		name.Unk08(0);
+		name.GetFullName(0);
 	SetDwordBitAt10Mask8(reinterpret_cast<uint32_t*>(this), true);
 }
 }   // namespace ns_BGSMod_Attachment_Mod_InitItemImpl
@@ -4168,13 +4168,13 @@ public:
     void ForEachFormOfType(ENUM_FORM_ID aeType, const Unknown_Func& arFunc);
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;

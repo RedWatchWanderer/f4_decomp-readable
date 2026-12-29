@@ -12,18 +12,18 @@ namespace ns_NiPSysDragFieldModifier_IsEqual {
 struct NiPSysDragFieldModifier
 {
 	char pad00[0x50];
-	bool field50;  // +0x50
+	bool m_bUseDirection;  // +0x50
 	char pad51[0x3];
-	float field54;  // +0x54
-	float field58;  // +0x58
-	float field5C;  // +0x5C
+	float m_kDirection_x;  // +0x54
+	float m_kDirection_y;  // +0x58
+	float m_kDirection_z;  // +0x5C
 };
 
 bool NiPSysFieldModifier_IsEqual(NiPSysDragFieldModifier* self, NiPSysDragFieldModifier* other);
 
 bool NiPSysDragFieldModifier_IsEqual(NiPSysDragFieldModifier* self, NiPSysDragFieldModifier* other)
 {
-	return NiPSysFieldModifier_IsEqual(self, other) && other->field50 == self->field50 && other->field54 == self->field54 && other->field58 == self->field58 && other->field5C == self->field5C;
+	return NiPSysFieldModifier_IsEqual(self, other) && other->m_bUseDirection == self->m_bUseDirection && other->m_kDirection_x == self->m_kDirection_x && other->m_kDirection_y == self->m_kDirection_y && other->m_kDirection_z == self->m_kDirection_z;
 }
 }   // namespace ns_NiPSysDragFieldModifier_IsEqual
 

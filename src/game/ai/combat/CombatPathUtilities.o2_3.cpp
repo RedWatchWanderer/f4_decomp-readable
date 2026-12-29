@@ -1063,15 +1063,15 @@ struct CombatPathHeader {
 class CombatPath : public NiRefObject {
 public:
     CombatPath()
-        : unk30(0), unk38(0), unk40(0), unk48(NiPoint3_ZERO)
+        : spPathController_m_pObject(0), Flags_Flags(0), unk40(0), unk48(NiPoint3_ZERO)
     {
     }
     virtual ~CombatPath();
 
     CombatPathHeader unk10;
     CombatPathBounds unk20;
-    uint64_t unk30;
-    uint32_t unk38;
+    uint64_t spPathController_m_pObject;
+    uint32_t Flags_Flags;
     uint64_t unk40;
     NiPoint3 unk48;
     NiPointer<NiRefObject> unk58;
@@ -8193,17 +8193,17 @@ struct CombatNavmeshSearch
 {
     uint64_t unk000;
     uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
+    uint64_t NodeHeap_Arena_pHead;
+    uint64_t NodeHeap_Arena_ppTail;
+    uint64_t NodeHeap_Arena_pCurr;
+    uint64_t NodeHeap_Arena_pAvail;
+    uint64_t NodeHeap_Arena_pCurrAddPos;
+    uint64_t NodeHeap_Arena_pCurrHeadPos;
     uint64_t unk040;
     uint64_t unk048;
     uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
+    uint64_t AStarNodeMap_pRoot;
+    uint64_t AStarNodeMap_pAvailNodes;
     uint64_t unk068;
     uint64_t unk070;
     uint64_t unk078;
@@ -8225,29 +8225,29 @@ struct CombatNavmeshSearch
     uint64_t unk0F8;
     uint64_t unk100;
     uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
+    uint64_t pBestNodeSoFar;
+    uint64_t pLastSearchedNode;
+    uint64_t pStartAStarNode;
+    uint64_t SearchTimer_iStartTime;
+    uint64_t SearchTimer_iTargetTime;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
     uint64_t unk158;
     uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
+    uint64_t pBuilder;
+    uint64_t spRequest_pPtr;
+    uint64_t NodeArray_pBuffer;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t unk190;
+    uint64_t LinkArray_pBuffer;
     uint64_t unk198;
     uint64_t unk1A0;
-    uint64_t unk1A8;
+    uint64_t WaypointArray_pBuffer;
     uint64_t unk1B0;
     uint64_t unk1B8;
-    uint64_t unk1C0;
+    uint64_t pAlternateGoalNode;
     uint64_t unk1C8;
     void* followGoalPolicy; // +0x1d0
 };
@@ -9673,7 +9673,7 @@ public:
         return CombatPathDestinationLocations_GetClassType_uiclassType;
     }
 
-    void* unk00;
+    void* DestinationArray_pBuffer;
 };
 
 // The path parts in front of the destination (0xa0 bytes).

@@ -333,8 +333,8 @@ class BSISoundDescriptor {
 public:
   struct ExtraResolutionData;
   virtual void vfunc0();
-  virtual void vfunc1();
-  virtual void vfunc2();
+  virtual void DoResolve();
+  virtual void DoMultiResolve();
   virtual bool CanPlay(float afDistance) const;
 };
 

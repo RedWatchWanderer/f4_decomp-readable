@@ -50,9 +50,9 @@ struct hknpBody {
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint32_t unk40;
+    uint32_t m_flags_m_storage;
     uint32_t m_collisionFilterInfo;  // src: reasoned name
-    uint64_t unk48;
+    uint64_t m_shape;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
@@ -61,21 +61,21 @@ struct hknpBody {
     uint16_t unk72;
     uint32_t unk74;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t m_motionToBodyRotation_m_vec;
     uint64_t m_userData;  // src: reasoned name
 };
 
 // src: PC_PDB_2019 (class name)
 struct hknpMaterial {
-    uint64_t unk00;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_surfaceVelocity;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_userData;
     uint64_t unk48;
 };
 
@@ -85,8 +85,8 @@ class hknpShape;
 // src: PC_PDB_2019 (class name)
 struct hknpCdBodyBase {
     const hknpBody* m_body;  // src: reasoned name
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_quality;
+    uint64_t m_motion;
     const hknpShape* m_leafShape;     // src: reasoned name
     const hknpMaterial* m_material;  // src: reasoned name
     uint32_t m_shapeKey;             // src: reasoned name
@@ -117,13 +117,13 @@ public:
 // src: PC_PDB_2019 (class name)
 class hknpSimulationThreadContext {
 public:
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_world_m_storage;
+    uint64_t m_qualities_m_storage;
     uint64_t unk10;
     const hknpMaterial* m_materials;  // src: reasoned name
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_motionProperties_m_storage;
+    uint64_t m_modifierManager_m_storage;
     ShapeTagCodec* m_shapeTagCodec;  // src: reasoned name
 };
 
@@ -144,7 +144,7 @@ public:
     void fireManifoldDestroyed(const hknpSimulationThreadContext& tl, const hknpModifierSharedData& sharedData, const hknpCdBodyBase& cdBodyA, const hknpCdBodyBase& cdBodyB, hknpCollisionCacheDestructReason::Enum reason);
 
     uint64_t unk00;
-    uint8_t unk08;
+    uint8_t m_type_m_storage;
     uint8_t m_sizeInQuads;  // src: reasoned name
 };
 

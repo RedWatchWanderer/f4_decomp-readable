@@ -692,9 +692,9 @@ public:
     uint64_t unke8;
     uint64_t unkf0;
     uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t m_uFlags_Flags;
+    uint64_t uiUserData;
     uint64_t unk118;
     NiTObjectArray<NiAVObject*> m_kChildren;  // +0x120
 };
@@ -774,8 +774,8 @@ class NiObjectNET
 {
 public:
     virtual ~NiObjectNET();
-    virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk10();
     virtual NiNode* unk18();
 
@@ -1575,16 +1575,16 @@ public:
 class NiAVObject {
 public:
     virtual ~NiAVObject();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual NiNode* IsNode();
 
     uint64_t unk008;
     BSFixedString m_name;   // +0x010
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
@@ -1611,9 +1611,9 @@ public:
     uint64_t unk0E8;
     uint64_t unk0F0;
     uint64_t unk0F8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t m_uFlags_Flags;
+    uint64_t uiUserData;
     uint64_t unk118;
 };
 

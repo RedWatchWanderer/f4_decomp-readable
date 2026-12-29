@@ -268,7 +268,7 @@ namespace ns_hkbBehaviorLinkingUtils_linkSequenceVariables {
 union PackedReferenceCount{long bits;struct{unsigned short references,size;}words;struct{unsigned references:16;unsigned size:16;}fields;};
 class HavokReference{public:virtual void slot0();virtual void slot1();virtual void slot2();virtual void DeleteThis();PackedReferenceCount count;void Add(){if(count.words.size){long before,after;do{before=count.bits;PackedReferenceCount next;next.bits=before;++next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);}}void Drop(){if(count.words.size){long before,after;do{before=count.bits;PackedReferenceCount next;next.bits=before;--next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);if((unsigned short)after==0)DeleteThis();}}};
 struct MapStorage{void*data;int count,capacity;};void*hkMapBase_findKey_uint64(MapStorage*,uint64_t);void hkMapBase_remove_uint64_Dummy(MapStorage*,void*);
-class hkbSymbolIdMap:public HavokReference{public:virtual void slot4();virtual int GetGlobalId(int);int*ids;void*field18;MapStorage map;};
+class hkbSymbolIdMap:public HavokReference{public:virtual void getExternal();virtual int GetGlobalId(int);int*ids;void*field18;MapStorage map;};
 class hkbSymbolLinker{public:void*names;int size,capacity;hkbSymbolIdMap*hkbSymbolLinker_link(const char**,int);};
 class hkbSequenceStringData{public:void*f0;void*f8;void*f10;void*f18;const char**names;int size;};
 template<class T>class hkRefPtr{public:T*p;void Assign(const hkRefPtr&other){if(other.p)other.p->Add();if(p)p->Drop();p=other.p;}};
@@ -310,7 +310,7 @@ class hkReferencedObject {
 public:
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
+    virtual void getClassType();
     virtual void DeleteThis();
     uint16_t memSizeAndFlags;
     uint16_t referenceCount;
@@ -1825,9 +1825,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -2259,7 +2259,7 @@ __forceinline void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& 
 class hkbVariableValue
 {
 public:
-    int unk00;
+    int m_value;
 };
 
 // src: PC_PDB_2019 0x1418b6760

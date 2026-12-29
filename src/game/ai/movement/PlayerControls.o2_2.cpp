@@ -155,7 +155,7 @@ struct PlayerControlsData
     NiPoint2 PrevLookVec;
     NiPoint3 unk28;
     NiPoint3 unk34;
-    float unk40;
+    float RotationSpeedSpring_fSpringConstant;
     bool bAutoMove;
     bool bRunning;
     bool bTogglePOV;
@@ -206,7 +206,7 @@ public:
 
     NiPoint2 unk08;
     NiPoint3 unk10;
-    uint32_t unk1C;
+    uint32_t fZoomInput;
     void* pCameraRoot;
     void* pCurrentState;
     bool bEnabled;

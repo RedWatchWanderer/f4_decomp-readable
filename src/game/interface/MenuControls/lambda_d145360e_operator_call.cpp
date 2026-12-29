@@ -4,7 +4,7 @@ inline void* operator new(size_t size, void* address) { return address; }
 
 struct BSFixedString {
     BSFixedString(const char* text) throw();
-    void* unk00;
+    void* pData;
 };
 
 struct LocalInterface {

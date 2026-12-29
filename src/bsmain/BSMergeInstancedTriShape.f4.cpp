@@ -159,11 +159,11 @@ public:
 // src: RTTI
 class BSMergeInstancedTriShape : public BSTriShape {
 public:
-    BSMergeInstancedTriShape() : field170(0), field178(0) {}
+    BSMergeInstancedTriShape() : pShapeDataBuffer(0), pLookupTableBuffer(0) {}
     static NiObject* CreateObject();
 
-    void* field170;  // src: reasoned (+0x170)
-    void* field178;  // src: reasoned (+0x178)
+    void* pShapeDataBuffer;  // src: reasoned (+0x170)
+    void* pLookupTableBuffer;  // src: reasoned (+0x178)
     uint64_t unk180;  // src: reasoned (not set by the constructor)
     uint64_t unk188;  // src: reasoned (not set by the constructor)
     uint64_t unk190;  // src: reasoned (not set by the constructor)

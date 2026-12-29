@@ -112,25 +112,25 @@ class CombatBehaviorController { public: ~CombatBehaviorController(); };
 
 class CombatAimController {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v00(); virtual void DeleteThis(); virtual void GetObjectType(); virtual void SaveGame(); virtual void LoadGame();
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v10(); virtual void CheckExactAim(); virtual void GetTargetLocation(); virtual void Update(); virtual void ClearCombatController();
 };
 class CombatViewController {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06();
+    virtual void v00(); virtual void DeleteThis(); virtual void GetObjectType(); virtual void SaveGame(); virtual void LoadGame();
+    virtual void Update(); virtual void ClearCombatController();
 };
 class CombatArea : public NiRefObject {
 public:
-    virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06();
-    virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13();
+    virtual void GetObjectType(); virtual void SaveGame(); virtual void LoadGame(); virtual void v05(); virtual void v06();
+    virtual void v07(); virtual void CheckStraightLine(); virtual void GetWorldLocation(); virtual void SetupPathingRequest(); virtual void CalculateDistance();
+    virtual void Update(); virtual void ClearCombatController();
 };
 class CombatTargetSelector : public NiRefObject {
 public:
-    virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06();
-    virtual void v07();
+    virtual void GetObjectType(); virtual void SaveGame(); virtual void LoadGame(); virtual void Update(); virtual void SelectTarget();
+    virtual void ClearCombatController();
 };
 class CombatObject : public NiRefObject {};
 class CombatDelegateBase;
@@ -336,7 +336,7 @@ CombatController::~CombatController() {
     GameDelete(pCombatBlackboard);
 
     for (uint32_t i = 0; i < AimControllerArray.size; ++i)
-        AimControllerArray[i]->v14();
+        AimControllerArray[i]->ClearCombatController();
 
     {
         CombatArray<CombatViewController*>& rViews = this ? ViewControllerArray : ViewControllerArray;
@@ -345,14 +345,14 @@ CombatController::~CombatController() {
         Iter* pIt = &it;
         CombatViewController** end = rViews.end();
         for (; pIt->p != end; ++pIt->p)
-            (*pIt->p)->v06();
+            (*pIt->p)->ClearCombatController();
     }
 
     for (uint32_t i = 0; i < CombatAreaArray.size; ++i)
-        CombatAreaArray[i].pObject->v13();
+        CombatAreaArray[i].pObject->ClearCombatController();
 
     for (uint32_t i = 0; i < TargetSelectorArray.size; ++i)
-        TargetSelectorArray[i]->v07();
+        TargetSelectorArray[i]->ClearCombatController();
 
     if (attacker)
         Actor_ClearLookAtTarget(attacker);
@@ -534,10 +534,10 @@ class CombatState {
 public:
     void Update();
 
-    uint64_t unk00;
+    uint64_t UnreachableTargetArray_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pCombatController;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
@@ -547,8 +547,8 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint32_t unk68;
-    bool unk6c;
+    uint32_t fPathStartedTimeStamp_fTimeStamp;
+    bool bInitializing;
 };
 
 class CombatInventory {
@@ -572,9 +572,9 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t Map_pTerminator;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t Map_pTable;
     BSSpinLock lock;  // +0x30
     uint64_t unk38;
 };
@@ -643,7 +643,7 @@ void CombatController::Update()
             bFirstUpdate = true;
         }
         pCombatState->Update();
-        if (!bStopCombat && !bPaused && !bWasFirstUpdate && !pCombatState->unk6c) {
+        if (!bStopCombat && !bPaused && !bWasFirstUpdate && !pCombatState->bInitializing) {
             UpdateCombatArea();
             pCombatInventory->Update();
             pBehaviorController->Update();
@@ -2438,7 +2438,7 @@ public:
     unsigned long long unk58;
     unsigned long long unk60;
     ActorHandle hAttacker;
-    unsigned int unk6c;
+    unsigned int hTarget_iBits;
     unsigned long long unk70;
     unsigned long long unk78;
     TESCombatStyle* pCurrentCombatStyle;
@@ -4299,7 +4299,7 @@ class Actor
 {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     BSHandleRefObject handleRefObject;
@@ -4310,17 +4310,17 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t pParentCell;
     uint64_t unkC0;
     uint64_t unkC8;
     NiPoint3 kLocation;
@@ -4421,7 +4421,7 @@ public:
     }
 
     uint64_t unk00[13];
-    uint32_t unk68;
+    uint32_t hAttacker_iBits;
     uint32_t hTarget;
     uint64_t unk70[34];
     Actor* pCachedTarget;
@@ -4737,7 +4737,7 @@ class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadMana
 // src: RTTI
 class CombatArea : public CombatObject {
 public:
-    uint64_t unk10;
+    uint64_t pCombatController;
     TESPackage* package;  // 18  src: reasoned name
 };
 
@@ -4760,7 +4760,7 @@ public:
 
         uint64_t unk00;
         uint64_t unk08;
-        uint64_t unk10;
+        uint64_t pCombatController;
         uint64_t unk18;
         uint64_t unk20;
         uint64_t unk28;
@@ -4807,10 +4807,10 @@ public:
     uint64_t unkB8;
     uint64_t unkC0;
     uint64_t unkC8;
-    uint64_t unkD0;
+    uint64_t pSpace;
     uint64_t unkD8;
     uint64_t unkE0;
-    uint64_t unkE8;
+    uint64_t HoldAreaArray_pBuffer;
     uint64_t unkF0;
     uint64_t unkF8;
     uint64_t unk100;
@@ -4828,31 +4828,31 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t Map_pTerminator;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t Map_pTable;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pCombatGroup;
+    uint64_t pCombatState;
+    uint64_t pCombatInventory;
+    uint64_t pCombatBlackboard;
+    uint64_t pBehaviorController;
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pCurrentCombatStyle;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t AimControllerArray_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
+    uint64_t pActiveAimController;
+    uint64_t pCurrentAimController;
+    uint64_t ViewControllerArray_pBuffer;
     uint64_t unkC8;
     uint64_t unkD0;
-    uint64_t unkD8;
+    uint64_t pActiveViewController;
     BSTArray<NiPointer<CombatAreaHoldPosition>, BSTArrayHeapAllocator> holdPositionAreas;  // E0  src: reasoned name
 };
 
@@ -5333,10 +5333,10 @@ class CombatArea
 {
 public:
     virtual ~CombatArea();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Unknown28();
     virtual bool CanReachLocation(const BGSWorldLocation& arLocation, float afRadius);   // slot 6
 };

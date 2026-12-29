@@ -105,14 +105,14 @@ public:
 class IMovementMessageInterface {
 public:
   virtual ~IMovementMessageInterface();
-  virtual void Unk_01();
-  virtual void Unk_02();
+  virtual void PostWarpToMessage();
+  virtual void PostMessageA();
   virtual void SendMessage(const MovementMessageFreezeDirection &arMessage);
 };
 class IMovementControllerRegisterInterface {
 public:
   virtual ~IMovementControllerRegisterInterface();
-  virtual void Unk_01();
+  virtual void RegisterInterface();
   virtual void Unk_02();
   virtual void *Query(const void *apId);
 };

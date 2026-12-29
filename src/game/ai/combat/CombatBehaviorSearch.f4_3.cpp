@@ -208,28 +208,28 @@ public:
     char data0[0x34 - 0x10];
     CombatFlagsT<int> Flags;
     AITimer UpdateTimer;
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
+    virtual void CheckExactAim();
+    virtual void GetTargetLocation();
+    virtual void Update();
     CombatAimController(void *, unsigned, const Point3 *);
 };
 
 class CombatPath : public NiRefObject {
 public:
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Update();
+    virtual void Queue();
 };
 class CombatPathingGoalPolicyFindCover {
 public:
@@ -288,7 +288,7 @@ void CombatBehaviorSearchTakeCover::Enter() {
             spPath = CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFindCover(attacker, goal, CombatFlagsT<__int64>(0x407));
         }
         CombatPath_SetSearchRadius(spPath.ptr, fCombatSearchTakeCoverSearchDistance_uValue_str);
-        spPath.ptr->vf6();
+        spPath.ptr->Queue();
         CombatAimController *aim = 0;
         void *mem = AllocateObject<CombatAimController>();
         if (mem) {
@@ -301,7 +301,7 @@ void CombatBehaviorSearchTakeCover::Enter() {
         spAimController = aim;
         CombatAimController *a = spAimController.ptr;
         if (AITimer_fTimer - a->UpdateTimer.fStartTime >= a->UpdateTimer.fTargetTime && a->Flags.IsClear(1))
-            a->vf13();
+            a->Update();
     } else {
         CombatBehaviorThread *thread = CombatBehaviorController_pCurrentThread;
         CombatBehaviorThread_SetFailed(thread, true);

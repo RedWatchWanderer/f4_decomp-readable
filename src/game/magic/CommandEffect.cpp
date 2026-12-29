@@ -281,7 +281,7 @@ struct Object5;
 struct CommandEffect
 {
     uint8_t pad0[0x38];
-    int m38; // +0x38
+    int hCaster_iBits; // +0x38
     uint8_t pad3c[0x5c];
     unsigned char m98; // +0x98
 };
@@ -325,7 +325,7 @@ void CommandEffect_FinishLoadGame(CommandEffect* apThis, void* apLoadGameBuffer)
     int tmp3;
     tmp = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&apThis->m98, &tmp);
-    tmp3 = apThis->m38;
+    tmp3 = apThis->hCaster_iBits;
     tmp2 = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp3, &tmp2);
     void* value7 = tmp;

@@ -301,10 +301,10 @@ protected:
     void TransformVertices(BSScrapArray<NiPoint3>& vertices, const NiPoint3& position, const NiMatrix3& rotation);
 
 public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t TriShapeConstructor_spParentNode_m_pObject;
+    uint64_t TriShapeConstructor_pVertexArray;
+    uint64_t TriShapeConstructor_pColorArray;
+    uint64_t TriShapeConstructor_pIndicesArray;
     uint64_t unk20;
     BSNiLinesConstructor lines;  // src: reasoned name
 };

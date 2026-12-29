@@ -9,4 +9,12 @@ public:
     unsigned char* pBuffer;
     ScrapHeap* pScrapHeap;
     unsigned int uiAllocationSize;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetBufferSize(unsigned int);
+    char *QBufferPtr() const;
+    void AllocateBuffer(unsigned int);
+    void DeleteBuffer();
+    unsigned int QSize() const;
 };

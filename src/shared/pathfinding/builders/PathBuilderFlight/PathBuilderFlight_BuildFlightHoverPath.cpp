@@ -35,7 +35,7 @@ class BSPathingSpace : public BSIntrusiveRefCounted
 {
 public:
     virtual void GetType();
-    virtual void Unk08();
+    virtual void IsEqual();
     virtual bool GetMinHeight(const NiPoint3& arPos, float afRadius, float& arfMinHeight) const;
     virtual ~BSPathingSpace();
 };
@@ -44,7 +44,7 @@ class BSPathingCell : public BSIntrusiveRefCounted
 {
 public:
     virtual ~BSPathingCell();
-    virtual void Unk08();
+    virtual void GetType();
     virtual void Write();
     virtual void Read();
     virtual void FixupNumericID();

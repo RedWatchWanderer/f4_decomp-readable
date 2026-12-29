@@ -129,8 +129,8 @@ public:
         uint64_t unk08;
         uint64_t unk10;
         uint64_t unk18;
-        uint64_t unk20;
-        uint64_t unk28;
+        uint64_t m_pkInterpArray;
+        uint64_t m_pkSingleInterpolator;
         uint64_t unk30;
         uint64_t unk38;
         uint64_t unk40;
@@ -146,8 +146,8 @@ public:
 protected:
     virtual bool ReallocateArrays();
 
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_pkInterpArray;
+    uint64_t m_pkSingleInterpolator;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;

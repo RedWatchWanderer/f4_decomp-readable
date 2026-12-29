@@ -208,7 +208,7 @@ public:
     }
 
     unsigned int uiWaterFlags;
-    unsigned int unk74;
+    unsigned int iStencilMask;
     NiPlane kWaterPlane;
 };
 
@@ -225,13 +225,13 @@ class BSFadeNode : public NiNode
 public:
     uint64_t unk140;
     uint64_t unk148;
-    uint64_t unk150;
+    uint64_t kLightData_lLightList_pBuffer;
     uint64_t unk158;
     uint64_t unk160;
-    uint64_t unk168;
+    uint64_t kGeomArray_pBuffer;
     uint64_t unk170;
     uint64_t unk178;
-    uint64_t unk180;
+    uint64_t MergedGeomBounds_pBuffer;
     uint64_t unk188;
     uint64_t unk190;
     uint64_t unk198;
@@ -251,9 +251,9 @@ public:
     uint64_t unk28;
     uint64_t unk30;
     NiPointer<NiTexture> spReflectionTexture;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
+    uint64_t spNormalMap01_m_pObject;
+    uint64_t spNormalMap02_m_pObject;
+    uint64_t spNormalMap03_m_pObject;
     uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
@@ -298,11 +298,11 @@ public:
     void SetWaterMaterial(BSWaterShaderMaterial* apMaterial);
 
     void* vtable;
-    uint64_t unk008;
+    uint64_t SourceFiles_pArray;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
@@ -311,14 +311,14 @@ public:
     uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
-    uint64_t unk070;
+    uint64_t NoiseTexture0_TextureName_pData;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t NoiseTexture1_TextureName_pData;
     uint64_t unk088;
-    uint64_t unk090;
+    uint64_t NoiseTexture2_TextureName_pData;
     uint64_t unk098;
-    uint64_t unk0a0;
-    uint64_t unk0a8;
+    uint64_t pMaterialType;
+    uint64_t pWaterSound;
     uint64_t unk0b0;
     uint64_t unk0b8;
     uint64_t unk0c0;
@@ -384,9 +384,9 @@ public:
     unsigned short usFlags;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t spCubeMapCamera_m_pObject;
+    uint64_t spSorter_m_pObject;
+    uint64_t pCullingProcess;
     TESWaterReflectionTarget* pRenderTarget;
     uint64_t unk048;
     uint64_t unk050;
@@ -407,10 +407,10 @@ public:
     uint64_t unk10;
     TESWaterForm* pWaterForm;
     uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
+    uint64_t spWaterMaterial_pPtr;
+    uint64_t hNormalMap01_pEntry;
+    uint64_t hNormalMap02_pEntry;
+    uint64_t hNormalMap03_pEntry;
 };
 
 class TESWaterDisplacement : public NiRefObject
@@ -418,8 +418,8 @@ class TESWaterDisplacement : public NiRefObject
 public:
     TESWaterDisplacement(float afHeight, TESWaterForm* apWaterForm, BSWaterShaderMaterial* apMaterial);
 
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t spWaterMaterial_pPtr;
+    uint64_t pWaterType;
     uint64_t unk20;
     uint64_t unk28;
     NiPointer<NiAVObject> spDisplacementGeometry;
@@ -486,11 +486,11 @@ class TESObjectCELL
 {
 public:
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t SourceFiles_pArray;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
@@ -501,78 +501,78 @@ class TESWorldSpace
 {
 public:
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t SourceFiles_pArray;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk030;
-    uint64_t unk038;
+    uint64_t TextureName_pData;
     uint64_t unk040;
     uint64_t unk048;
     uint64_t unk050;
-    uint64_t unk058;
+    uint64_t CellMap_pTerminator;
     uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
+    uint64_t CellMap_pTable;
+    uint64_t pPersistentCell;
+    uint64_t pTerrainManager;
+    uint64_t pClimate;
     uint64_t unk088;
     uint64_t unk090;
     uint64_t unk098;
     uint64_t unk0a0;
     uint64_t unk0a8;
-    uint64_t unk0b0;
+    uint64_t FixedPersistentRefMap_pTerminator;
     uint64_t unk0b8;
-    uint64_t unk0c0;
-    uint64_t unk0c8;
+    uint64_t FixedPersistentRefMap_pTable;
+    uint64_t MobilePersistentRefs_pBuffer;
     uint64_t unk0d0;
     uint64_t unk0d8;
     uint64_t unk0e0;
     uint64_t unk0e8;
     uint64_t unk0f0;
-    uint64_t unk0f8;
+    uint64_t OverlappedMultiboundMap_pTerminator;
     uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t OverlappedMultiboundMap_pTable;
+    uint64_t pSkyCell;
     uint64_t unk118;
     uint64_t unk120;
     uint64_t unk128;
-    uint64_t unk130;
+    uint64_t LocationMap_pTerminator;
     uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
+    uint64_t LocationMap_pTable;
+    uint64_t TeleportDoorCache_pBuffer;
     uint64_t unk150;
     uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t unk190;
-    uint64_t unk198;
-    uint64_t unk1a0;
+    uint64_t spPortalGraph_m_pObject;
+    uint64_t pMultiboundRefMap;
+    uint64_t pRefMultiboundMap;
+    uint64_t spMultiboundNode_m_pObject;
+    uint64_t spPortalSharedNode_m_pObject;
+    uint64_t pParentWorld;
+    uint64_t pLightingTemplate;
+    uint64_t pWorldWater;
+    uint64_t pLODWater;
     uint64_t unk1a8;
     uint64_t unk1b0;
     uint64_t unk1b8;
     uint64_t unk1c0;
     uint64_t unk1c8;
-    uint64_t unk1d0;
+    uint64_t pMusicType;
     uint64_t unk1d8;
     uint64_t unk1e0;
     uint64_t unk1e8;
     uint64_t unk1f0;
-    uint64_t unk1f8;
+    uint64_t OffsetDataMap_m_ppkHashTable;
     uint64_t unk200;
-    uint64_t unk208;
+    uint64_t cEditorID_pString;
     uint64_t unk210;
     uint64_t unk218;
     uint64_t unk220;
-    uint64_t unk228;
-    uint64_t unk230;
+    uint64_t pEncounterZone;
+    uint64_t pLocation;
     uint64_t unk238;
-    uint64_t unk240;
+    uint64_t CanopyShadowTexture_TextureName_pData;
     uint64_t unk248;
     BSFixedString WaterEnvMap;
 };
@@ -584,13 +584,13 @@ public:
 
     uint64_t unk000;
     uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
+    uint64_t pGridDistantA;
+    uint64_t pGridCellA;
+    uint64_t pObjRoot;
+    uint64_t pLODLandRoot;
+    uint64_t pObjLODWaterRoot;
+    uint64_t pObjLight;
+    uint64_t pObjFog;
     uint64_t unk048;
     uint64_t unk050;
     TESObjectCELL* pInteriorCell;

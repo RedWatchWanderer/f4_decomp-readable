@@ -88,14 +88,14 @@ struct hknpBodyId {
 struct hknpConstraint {
     hknpBodyId m_bodyIdA;
     hknpBodyId m_bodyIdB;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint16_t unk14;
+    uint64_t m_data_m_pntr;
+    uint32_t m_id_m_value;
+    uint16_t m_immediateId_m_value;
     uint16_t m_flags;
-    uint64_t unk18;
+    uint64_t m_atoms;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_runtime;
+    uint64_t m_userData;
 };
 
 class hknpConstraintManager {
@@ -120,8 +120,8 @@ public:
         uint32_t m_index;
     };
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_world;
+    uint64_t m_constraintBuffer;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -153,7 +153,7 @@ public:
 
 class hknpConstraintCollisionFilter : public hknpPairCollisionFilter {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28;
+    uint64_t m_world, unk08, unk10, unk18, unk20, unk28;
     hknpWorld* m_subscribedWorld;
 
     void updateFromWorld(hknpWorld* world);

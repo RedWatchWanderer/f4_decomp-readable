@@ -251,9 +251,9 @@ public:
 
     virtual ~ActionInput();
 
-    TESObjectREFR* unknown008;
-    TESObjectREFR* unknown010;
-    BGSAction* unknown018;
+    TESObjectREFR* spRef_m_pObject;
+    TESObjectREFR* spTargetRef_m_pObject;
+    BGSAction* pAction;
     ACTIONPRIORITY unknown020;
     Data unknown024;
 
@@ -272,18 +272,18 @@ class BGSActionData : public ActionInput, public BGSActionDataStrings
 {
 public:
     __forceinline BGSActionData(ACTIONPRIORITY priority, TESObjectREFR* refr1, BGSAction* action, TESObjectREFR* refr2, Data data)
-        : ActionInput(priority, refr1, action, refr2, data), unknown038(0), unknown040(0), unknown048(0), unknown050(0), unknown058(0)
+        : ActionInput(priority, refr1, action, refr2, data), iResult(0), pSequence(0), pAnimObjIdle(0), uiSequenceIndex(0), uiFlags(0)
     {
     }
     virtual ~BGSActionData() {}
 
-    unsigned int unknown038;
+    unsigned int iResult;
     unsigned int unknown03c;
-    void* unknown040;
-    void* unknown048;
-    unsigned int unknown050;
+    void* pSequence;
+    void* pAnimObjIdle;
+    unsigned int uiSequenceIndex;
     unsigned int unknown054;
-    unsigned int unknown058;
+    unsigned int uiFlags;
     unsigned int unknown05c;
 };
 
@@ -509,7 +509,7 @@ void BGSProcedurePlayIdle::ProcessHigh(BGSProcessContext& arContext) const
                     TESActionData actionData(&rActor, static_cast<BGSAction*>(pForm));
                     if (BGSAnimationSystemUtils::RunActionOnActor(rActor, actionData, false))
                     {
-                        rExecState.unknown018 = actionData.unknown048;
+                        rExecState.unknown018 = actionData.pAnimObjIdle;
                         break;
                     }
                     pProcess->StopCurrentIdle(rActor, false, true);

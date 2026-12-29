@@ -588,13 +588,13 @@ struct Object7;
 struct SummonCreatureEffect
 {
     uint8_t pad0[0x58];
-    void* m58; // +0x58
+    void* pTarget; // +0x58
     uint8_t pad60[0x50];
-    int mb0; // +0xb0
+    int hSummonedCreature_iBits; // +0xb0
     uint8_t padb4[0x4];
-    Object2* mb8; // +0xb8
+    Object2* spSummonVisual_m_pObject; // +0xb8
     uint8_t padc0[0x2];
-    unsigned char mc2; // +0xc2
+    unsigned char bSummonVisualPlaced; // +0xc2
 };
 
 struct Object2
@@ -716,27 +716,27 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, void* apL
     void* result10;
     result = ActiveEffect_FinishLoadGame(apThis, apLoadGameBuffer);
     Object4* value4;
-    if (apThis->m58 != 0)
+    if (apThis->pTarget != 0)
     {
-        result2 = (Object4*)MagicTarget_GetTargetAsActor(apThis->m58);
+        result2 = (Object4*)MagicTarget_GetTargetAsActor(apThis->pTarget);
         value4 = result2;
     }
     else
     {
         value4 = 0;
     }
-    tmp2 = apThis->mb0;
-    value5 = apThis->mb0;
+    tmp2 = apThis->hSummonedCreature_iBits;
+    value5 = apThis->hSummonedCreature_iBits;
     tmp = 0;
     result3 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &tmp);
     void* value17;
-    if (apThis->mb8 != 0)
+    if (apThis->spSummonVisual_m_pObject != 0)
     {
-        result4 = apThis->mb8->vf50(apLoadGameBuffer);
-        result5 = ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apThis->mb8);
+        result4 = apThis->spSummonVisual_m_pObject->vf50(apLoadGameBuffer);
+        result5 = ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apThis->spSummonVisual_m_pObject);
         if (value4 != 0)
         {
-            apThis->mc2 = 0;
+            apThis->bSummonVisualPlaced = 0;
         }
         if (tmp == 0)
         {
@@ -950,9 +950,9 @@ struct SummonPlacementEffect
     uint8_t pad49[0x17];
     void* m60; // +0x60
     uint8_t pad68[0x18];
-    Object3* m80; // +0x80
+    Object3* spArtObject3D_m_pObject; // +0x80
     uint8_t pad88[0x8];
-    Object4* m90; // +0x90
+    Object4* spCloneTask_m_pObject; // +0x90
 };
 
 struct Object2
@@ -998,16 +998,16 @@ void SummonPlacementEffect_dtor(SummonPlacementEffect* apThis)
     sub->m0 = SummonPlacementEffect_vftable_SimpleAnimationGraphManagerHolder;
     sub->m18 = SummonPlacementEffect_vftable_BSTEventSink;
     IAnimationGraphManagerHolder_ClearAnimationGraphManager(sub);
-    if (apThis->m80 != 0)
+    if (apThis->spArtObject3D_m_pObject != 0)
     {
-        if (apThis->m80->m28 != 0)
+        if (apThis->spArtObject3D_m_pObject->m28 != 0)
         {
-            TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, apThis->m80);
+            TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, apThis->spArtObject3D_m_pObject);
         }
-        if (apThis->m80 != 0)
+        if (apThis->spArtObject3D_m_pObject != 0)
         {
-            Object3* value4 = apThis->m80;
-            apThis->m80 = 0;
+            Object3* value4 = apThis->spArtObject3D_m_pObject;
+            apThis->spArtObject3D_m_pObject = 0;
             long count0 = _InterlockedDecrement((long*)&value4->m8);
             if (count0 == 0)
             {
@@ -1015,31 +1015,31 @@ void SummonPlacementEffect_dtor(SummonPlacementEffect* apThis)
             }
         }
     }
-    if (apThis->m90 != 0)
+    if (apThis->spCloneTask_m_pObject != 0)
     {
-        IOManager_TryCancelTask(pIOManager_2, apThis->m90, 0);
+        IOManager_TryCancelTask(pIOManager_2, apThis->spCloneTask_m_pObject, 0);
     }
-    if (apThis->m90 != 0)
+    if (apThis->spCloneTask_m_pObject != 0)
     {
-        Object4* value7 = apThis->m90;
-        apThis->m90 = 0;
+        Object4* value7 = apThis->spCloneTask_m_pObject;
+        apThis->spCloneTask_m_pObject = 0;
         if (_InterlockedDecrement((long*)&value7->m30) == 0)
         {
             value7->vf0(1);
         }
     }
-    if (apThis->m90 != 0)
+    if (apThis->spCloneTask_m_pObject != 0)
     {
-        Object4* value9 = apThis->m90;
-        if (_InterlockedDecrement((long*)&apThis->m90->m30) == 0)
+        Object4* value9 = apThis->spCloneTask_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spCloneTask_m_pObject->m30) == 0)
         {
             value9->vf0(1);
         }
     }
-    if (apThis->m80 != 0)
+    if (apThis->spArtObject3D_m_pObject != 0)
     {
-        Object3* value11 = apThis->m80;
-        if (_InterlockedDecrement((long*)&apThis->m80->m8) == 0)
+        Object3* value11 = apThis->spArtObject3D_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spArtObject3D_m_pObject->m8) == 0)
         {
             value11->vf1();
         }
@@ -1507,10 +1507,10 @@ class BGSArtObjectCloneTask {};
 class TESModel {
 public:
     virtual void v0() throw() {}
-    virtual void v1() throw() {}
-    virtual void v2() throw() {}
-    virtual void v3() throw() {}
-    virtual void v4() throw() {}
+    virtual void GetFormComponentType() throw() {}
+    virtual void InitializeDataComponent() throw() {}
+    virtual void ClearDataComponent() throw() {}
+    virtual void InitComponent() throw() {}
     virtual void v5() throw() {}
     virtual void v6() throw() {}
     virtual const char* GetModel() const throw();
@@ -1690,14 +1690,14 @@ struct SummonPlacementEffect
     uint8_t pad0[0x48];
     unsigned char m48;
     uint8_t pad49[0x27];
-    int m70;
-    int m74;
-    int m78;
+    int FixedLocation_x;
+    int FixedLocation_y;
+    int FixedLocation_z;
     uint8_t pad7c[0x4];
-    Object3* m80;
+    Object3* spArtObject3D_m_pObject;
     unsigned char m88;
     uint8_t pad89[0x7];
-    void* m90;
+    void* spCloneTask_m_pObject;
 };
 
 struct Object2
@@ -1760,13 +1760,13 @@ void SummonPlacementEffect_FinishLoadGame(SummonPlacementEffect* apThis, void* a
         loadStream.m8 = &lfb;
         if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager((uint8_t*)apThis + 0x48, &loadStream))
         {
-            Object3* artObject3D = apThis->m80;
+            Object3* artObject3D = apThis->spArtObject3D_m_pObject;
             if (artObject3D != 0)
             {
-                artObject3D->m60 = apThis->m70;
-                artObject3D->m64 = apThis->m74;
-                artObject3D->m68 = apThis->m78;
-                void* controllerManager = NiControllerManager_GetNiControllerManager(apThis->m80);
+                artObject3D->m60 = apThis->FixedLocation_x;
+                artObject3D->m64 = apThis->FixedLocation_y;
+                artObject3D->m68 = apThis->FixedLocation_z;
+                void* controllerManager = NiControllerManager_GetNiControllerManager(apThis->spArtObject3D_m_pObject);
                 if (controllerManager != 0)
                 {
                     TESObjectREFR_LoadControllerManager(controllerManager, &lfb, real_bf800000);

@@ -110,7 +110,7 @@ struct CSArray
 
 struct FffTriMorphS
 {
-    uint64_t unk00;
+    uint64_t label_pData;
     uint64_t unk08;
 };
 

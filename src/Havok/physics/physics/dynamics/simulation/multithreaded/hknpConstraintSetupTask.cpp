@@ -247,10 +247,10 @@ class hknpSolverData;
 class hkTask
 {
 public:
-    hkTask() : unk08((uint32_t)0xffff0001) {}
+    hkTask() : m_memSizeAndRefCount((uint32_t)0xffff0001) {}
     virtual ~hkTask();
 
-    uint32_t unk08;   // 08
+    uint32_t m_memSizeAndRefCount;   // 08
     uint8_t pad0C[0x4];
 };
 

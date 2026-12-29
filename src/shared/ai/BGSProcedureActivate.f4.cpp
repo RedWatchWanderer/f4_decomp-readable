@@ -43,29 +43,29 @@ public:
 class IAIWorldLocation {
 public:
     virtual void v00();
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
-    virtual void v38();
-    virtual void v40();
-    virtual void v48();
-    virtual void v50();
-    virtual void v58();
-    virtual void v60();
-    virtual void v68();
-    virtual void v70();
-    virtual void v78();
-    virtual void v80();
-    virtual void v88();
-    virtual void v90();
-    virtual void v98();
-    virtual void va0();
-    virtual void va8();
-    virtual void vb0();
-    virtual const uint64_t& vb8(); // +0xb8
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
+    virtual void GetOrientation();
+    virtual void GetLocationCoord();
+    virtual void GetParentCell();
+    virtual void GetWorldSpace();
+    virtual void GetOuterBoundRadius();
+    virtual void GetRadius();
+    virtual void IsMobile();
+    virtual void GetPathingShouldOrientAtEnd();
+    virtual void GetPreferSoftPathing();
+    virtual void GetPathingOrientAtEndTolerance();
+    virtual void GetWorldLocation();
+    virtual void IsSpherical();
+    virtual void GetAsRef();
+    virtual void IsValid();
+    virtual void IsAirborne();
+    virtual void GetHeight();
+    virtual void SetRadius();
+    virtual const uint64_t& QType(); // +0xb8
 };
 
 
@@ -92,13 +92,13 @@ public:
     uint64_t unk08; // +0x08
     uint64_t unk10; // +0x10
     uint8_t unk18[0x18];
-    uint64_t unk30; // +0x30
-    uint64_t unk38; // +0x38
-    IAIWorldLocation* unk40; // +0x40
-    uint64_t unk48; // +0x48
-    void* unk50;    // +0x50
+    uint64_t pActivateItem; // +0x30
+    uint64_t pActivateObject; // +0x38
+    IAIWorldLocation* pLocation; // +0x40
+    uint64_t spRequest_pPtr; // +0x48
+    void* pCompletionInfo;    // +0x50
     uint8_t unk58[0x0c];
-    uint8_t unk64;  // +0x64
+    uint8_t bFailedPathingToFurniture;  // +0x64
 
     virtual void RecycleChildren();
 };
@@ -115,26 +115,26 @@ void BGSProcedureActivateExecState::RecycleChildren()
     TESObjectREFR_Events_UnregisterForFurniture(this ? &unk10 : 0);
     {
         ScopedMemCtx memCtx(0x70);
-        void* p = unk50;
+        void* p = pCompletionInfo;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         }
         reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->Deallocate(p, false);
     }
-    IAIWorldLocation* loc = unk40;
-    unk30 = 0;
-    unk38 = 0;
-    unk50 = 0;
+    IAIWorldLocation* loc = pLocation;
+    pActivateItem = 0;
+    pActivateObject = 0;
+    pCompletionInfo = 0;
     if (loc) {
-        const uint64_t& key = loc->vb8();
+        const uint64_t& key = loc->QType();
         typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> FactoryMgrT;
         BGSProcedureActivateExecState_Factory* fac = BSTFactoryManager_GetFactory_IAIWorldLocation(&BSTSingletonImplicit<FactoryMgrT>::QInstance(), key);
         if (fac) {
             fac->v10(loc);
         }
     }
-    unk40 = 0;
-    unk64 = 0;
+    pLocation = 0;
+    bFailedPathingToFurniture = 0;
 }
 }   // namespace ns_BGSProcedureActivateExecState_RecycleChildren
 
@@ -407,13 +407,13 @@ public:
 class IAITarget {
 public:
     virtual ~IAITarget();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void AllocateLocation();
+    virtual void GetAsPackageLocation();
+    virtual void IsRefAtLocation();
     virtual ObjectRefHandle GetTargetRef(const TargetContext& arContext) const;
     virtual TESBoundObject* GetTargetObject(const TargetContext& arContext) const;
     virtual int GetTargetType() const;
-    virtual void unk38();
+    virtual void IsValidTarget();
     virtual bool CanFindNewTarget() const;
     virtual void FindNewTarget();
 };
@@ -421,10 +421,10 @@ public:
 class IAIWorldLocation {
 public:
     virtual ~IAIWorldLocation();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
     virtual bool IsActorAtLocation(Actor* apActor) const;
 };
 
@@ -437,8 +437,8 @@ static __forceinline ObjectRefHandle GetTarget(const IAITarget* apTarget, const 
 
 class BGSDeferredPathHelper {
 public:
-    void* unk00;
-    void* unk08;
+    void* spMessageQueue_pPtr;
+    void* spRequest_pPtr;
     void* unk10;
 };
 
@@ -606,28 +606,28 @@ public:
 class IAIWorldLocation {
 public:
   virtual ~IAIWorldLocation();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
-  virtual void v8();
-  virtual void v9();
-  virtual void v10();
-  virtual void v11();
-  virtual void v12();
-  virtual void v13();
-  virtual void v14();
-  virtual void v15();
-  virtual void v16();
-  virtual void v17();
-  virtual void v18();
-  virtual void v19();
-  virtual void v20();
-  virtual void v21();
-  virtual void v22();
+  virtual void Clone();
+  virtual void RecycleChildren();
+  virtual void IsInSameSpaceAs();
+  virtual void GetRefDistanceSqFrom();
+  virtual void IsRefAt();
+  virtual void GetOrientation();
+  virtual void GetLocationCoord();
+  virtual void GetParentCell();
+  virtual void GetWorldSpace();
+  virtual void GetOuterBoundRadius();
+  virtual void GetRadius();
+  virtual void IsMobile();
+  virtual void GetPathingShouldOrientAtEnd();
+  virtual void GetPreferSoftPathing();
+  virtual void GetPathingOrientAtEndTolerance();
+  virtual void GetWorldLocation();
+  virtual void IsSpherical();
+  virtual void GetAsRef();
+  virtual void IsValid();
+  virtual void IsAirborne();
+  virtual void GetHeight();
+  virtual void SetRadius();
   virtual const BSFixedString &GetFactoryName() const;
 };
 
@@ -667,14 +667,14 @@ public:
 class IAITarget {
 public:
   virtual ~IAITarget();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
+  virtual void AllocateLocation();
+  virtual void GetAsPackageLocation();
+  virtual void IsRefAtLocation();
   virtual BSPointerHandle<TESObjectREFR>
   GetTargetRef(const BGSProcessContextData &arContext) const;
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
+  virtual void GetObjectA();
+  virtual void GetAcquireType();
+  virtual void IsValidTarget();
   virtual bool HasNextTarget() const;
   virtual void NextTarget();
 };
@@ -1476,12 +1476,12 @@ public:
     }
     void operator delete(void* memory);
 
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     UnkList unk08;
-    uint32_t unk28;
-    uint64_t unk30;
+    uint32_t uiFlags;
+    uint64_t pFlagOverrides;
 };
 
 class BGSProcedureActivate : public BGSProcedureBase

@@ -2862,8 +2862,8 @@ struct ColObj {
 };
 struct NiAVObject {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v3();
     virtual NiNode* IsNode();
     uint8_t pad08[0xf8];

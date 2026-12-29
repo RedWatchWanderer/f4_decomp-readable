@@ -182,7 +182,7 @@ public:
     virtual ~BSBoneLODExtraData();
 
     void* unk08;
-    void* unk10;
+    void* m_kName_pData;
     BoneLODEntry* entries;   // 18 (array storage)
     uint32_t entryCapacity;  // 20
     uint32_t unk24;

@@ -145,25 +145,25 @@ public:
     };
 
     virtual int getType() const;                                           // 0x20
-    virtual void unknown028();                                             // 0x28
-    virtual void unknown030();                                             // 0x30
-    virtual void unknown038();                                             // 0x38
-    virtual void unknown040();                                             // 0x40
-    virtual void unknown048();                                             // 0x48
-    virtual void unknown050();                                             // 0x50
-    virtual void unknown058();                                             // 0x58
-    virtual void unknown060();                                             // 0x60
-    virtual void unknown068();                                             // 0x68
-    virtual void unknown070();                                             // 0x70
-    virtual void unknown078();                                             // 0x78
-    virtual void unknown080();                                             // 0x80
-    virtual void unknown088();                                             // 0x88
-    virtual void unknown090();                                             // 0x90
-    virtual void unknown098();                                             // 0x98
-    virtual void unknown0a0();                                             // 0xa0
-    virtual void unknown0a8();                                             // 0xa8
-    virtual void unknown0b0();                                             // 0xb0
-    virtual void unknown0b8();                                             // 0xb8
+    virtual void getConstraintInfo();                                             // 0x28
+    virtual void isValid();                                             // 0x30
+    virtual void setMaximumLinearImpulse();                                             // 0x38
+    virtual void setMaximumAngularImpulse();                                             // 0x40
+    virtual void setBreachImpulse();                                             // 0x48
+    virtual void getMaximumLinearImpulse();                                             // 0x50
+    virtual void getMaximumAngularImpulse();                                             // 0x58
+    virtual void getBreachImpulse();                                             // 0x60
+    virtual void setBodyToNotify();                                             // 0x68
+    virtual void getNotifiedBodyIndex();                                             // 0x70
+    virtual void setSolvingMethod();                                             // 0x78
+    virtual void setInertiaStabilizationFactor();                                             // 0x80
+    virtual void getInertiaStabilizationFactor();                                             // 0x88
+    virtual void getRuntimeInfo();                                             // 0x90
+    virtual void getSolverResults();                                             // 0x98
+    virtual void addInstance();                                             // 0xa0
+    virtual void buildJacobian();                                             // 0xa8
+    virtual void isBuildJacobianCallbackRequired();                                             // 0xb0
+    virtual void buildJacobianCallback();                                             // 0xb8
     virtual void unknown0c0();                                             // 0xc0
 
     hkUint64 m_userData;                                                   // 0x10

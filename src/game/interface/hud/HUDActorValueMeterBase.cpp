@@ -267,10 +267,10 @@ class HUDDataBase { public: void* vtbl; char unk08[0x10]; const void* MessageTyp
 class HUDMeter
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
+    virtual void v00(); virtual void AppendShaderFXInfos(); virtual void v02(); virtual void Reinitialize(); virtual void UpdateDisplayObject();
+    virtual void UpdateHUDMode(); virtual void SetColor(); virtual void CanBeVisible(); virtual void IsValidHUDMode();
     virtual void SetFlag(bool b);
-    virtual void v0a(); virtual void v0b(); virtual void v0c(); virtual void v0d();
+    virtual void SetForceVisible(); virtual void CalculatePercent(); virtual void v0c(); virtual void v0d();
     virtual FormLike* GetForm();
 protected:
     virtual bool ProcessHUDMessage(const HUDDataBase& d);

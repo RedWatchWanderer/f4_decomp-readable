@@ -379,7 +379,7 @@ struct bhkCollisionQueryRequest
     __m128 m10; // +0x10
     uint8_t pad20[0x10];
     void* CustomCollideLayers; // +0x30
-    void* m38; // +0x38
+    void* spShape_m_pntr; // +0x38
     unsigned int uiFilter; // +0x40
     unsigned int uiFlags; // +0x44
     unsigned int uiResultIdx; // +0x48
@@ -394,7 +394,7 @@ bhkCollisionQueryRequest::bhkCollisionQueryRequest()
     this->m0 = g_vectorfConstants_2_m128_f32_0;
     (&this->m10)[0] = g_vectorfConstants_2_m128_f32_0;
     this->CustomCollideLayers = 0;
-    this->m38 = 0;
+    this->spShape_m_pntr = 0;
     this->uiFilter = 0;
     this->uiResultIdx = 0xffffffff;
     this->uiFlags = 7;
@@ -3002,9 +3002,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -3183,7 +3183,7 @@ class hknpBSCustomCollisionFilter : public hknpCollisionFilter
 public:
     virtual ~hknpBSCustomCollisionFilter();
 
-    uint64_t unk18;
+    uint64_t CollideAgainstLayers;
     uint64_t unk20;
 };
 
@@ -3564,7 +3564,7 @@ class hknpBSCustomCollisionFilter : public hknpCollisionFilter
 public:
     virtual ~hknpBSCustomCollisionFilter();
 
-    uint64_t unk18;
+    uint64_t CollideAgainstLayers;
     uint64_t unk20;
 };
 
@@ -3844,7 +3844,7 @@ public:
     virtual ~hknpBSCustomCollisionFilter();
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t CollideAgainstLayers;
     uint64_t unk20;
 };
 

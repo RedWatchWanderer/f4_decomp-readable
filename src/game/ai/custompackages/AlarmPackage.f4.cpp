@@ -132,20 +132,20 @@ public:
     void RemoveActorKnowList(BSPointerHandle<Actor> actor);
 
     uint32_t knowCount;  // src: reasoned name
-    uint32_t unk04;
+    uint32_t ecrime;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pObjectStolen;
     uint64_t unk20;
     BSTArray<BSPointerHandle<Actor> > actorKnowList;  // src: reasoned name
-    uint64_t unk40;
+    uint64_t pOwnership;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pCrimeFaction;
     uint64_t unk68;
     uint64_t unk70;
-    uint32_t unk78;
+    uint32_t iCrimeDay;
     BSReadWriteLock lock;  // src: reasoned name
 };
 

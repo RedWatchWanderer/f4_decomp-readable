@@ -27,16 +27,16 @@ struct NiUpdateData
 {
     float fTime;
     uint32_t pad04;
-    uint64_t unk08;
+    uint64_t pCamera;
     uint64_t unk10;
-    uint32_t unk18;
+    uint32_t FadeNodeDepth;
     uint32_t pad1C;
 
     inline void Init()
     {
-        unk08 = 0;
+        pCamera = 0;
         unk10 = 0;
-        unk18 = 0;
+        FadeNodeDepth = 0;
         fTime = 0.0f;
     }
 };
@@ -71,32 +71,32 @@ class NiNode
 public:
     NiNode(unsigned int auiNumChildren);
     virtual ~NiNode();
-    virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04();
-    virtual void Slot05(); virtual void Slot06(); virtual void Slot07(); virtual void Slot08();
-    virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B(); virtual void Slot0C();
-    virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F(); virtual void Slot10();
-    virtual void Slot11(); virtual void Slot12(); virtual void Slot13(); virtual void Slot14();
-    virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18();
-    virtual void Slot19(); virtual void Slot1A(); virtual void Slot1B(); virtual void Slot1C();
-    virtual void Slot1D(); virtual void Slot1E(); virtual void Slot1F(); virtual void Slot20();
-    virtual void Slot21(); virtual void Slot22(); virtual void Slot23(); virtual void Slot24();
-    virtual void Slot25(); virtual void Slot26(); virtual void Slot27(); virtual void Slot28();
-    virtual void Slot29(); virtual void Slot2A(); virtual void Slot2B(); virtual void Slot2C();
-    virtual void Slot2D(); virtual void Slot2E(); virtual void Slot2F(); virtual void Slot30();
-    virtual void Slot31(); virtual void Slot32(); virtual void Slot33(); virtual void Slot34();
-    virtual void Slot35(); virtual void Slot36(); virtual void Slot37(); virtual void Slot38();
-    virtual void Slot39();
+    virtual void DeleteThis(); virtual void GetRTTI(); virtual void Slot03(); virtual void Slot04();
+    virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode(); virtual void IsGeometry();
+    virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape();
+    virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight();
+    virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject();
+    virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone();
+    virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize();
+    virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void UpdateControllers();
+    virtual void PerformOp(); virtual void AttachProperty(); virtual void SetMaterialNeedsUpdate(); virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled(); virtual void GetObjectByName(); virtual void SetSelectiveUpdateFlags(); virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass(); virtual void UpdateRigidDownwardPass(); virtual void UpdateWorldBound(); virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds(); virtual void UpdateTransforms(); virtual void PreAttachUpdate(); virtual void PostAttachUpdate();
+    virtual void OnVisible();
     virtual void AttachChild(NiAVObject* apChild, bool abFirstAvail);
 
     uint64_t unk008; uint64_t unk010; uint64_t unk018;
-    uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038;
+    uint64_t pExtra; uint64_t unk028; uint64_t unk030; uint64_t unk038;
     uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058;
     uint64_t unk060; uint64_t unk068; uint64_t unk070; uint64_t unk078;
     uint64_t unk080; uint64_t unk088; uint64_t unk090; uint64_t unk098;
     uint64_t unk0a0; uint64_t unk0a8; uint64_t unk0b0; uint64_t unk0b8;
     uint64_t unk0c0; uint64_t unk0c8; uint64_t unk0d0; uint64_t unk0d8;
     uint64_t unk0e0; uint64_t unk0e8; uint64_t unk0f0; uint64_t unk0f8;
-    uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118;
+    uint64_t m_spCollisionObject_m_pObject; uint64_t unk108; uint64_t unk110; uint64_t unk118;
     uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t unk138;
 };
 

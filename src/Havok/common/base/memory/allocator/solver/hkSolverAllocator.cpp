@@ -197,16 +197,16 @@ namespace ns_hkSolverAllocator_blockFree {
 struct hkSolverAllocator
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020(void* address, int size);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* address, int size);
 };
 
 void hkSolverAllocator_blockFree(hkSolverAllocator* allocator, void* address, int size)
 {
     if (address != nullptr && size != 0)
-        allocator->unknown020(address, (size + 0x7f) & 0xffffff80);
+        allocator->bufFree(address, (size + 0x7f) & 0xffffff80);
 }
 }   // namespace ns_hkSolverAllocator_blockFree
 

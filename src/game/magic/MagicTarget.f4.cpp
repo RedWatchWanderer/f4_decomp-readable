@@ -320,8 +320,8 @@ public:
     virtual void AddTarget();
     virtual TESObjectREFR* GetTargetStatsObject();
     virtual bool IsActor();
-    virtual void Unk4();
-    virtual void Unk5();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
     virtual bool CanAddActiveEffect();
     virtual ActiveEffectList* GetActiveEffectList();
     SpellDispelData* pPostUpdateDispelList;
@@ -400,9 +400,9 @@ class ActiveEffect {
 
 public:
     virtual ~ActiveEffect();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
+    virtual void AdjustForPerks();
+    virtual void OnAdd();
+    virtual void OnRemove();
 
     void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
     bool IsInactive() const { return ((uiFlags >> 16) & 1) != 0; }
@@ -794,16 +794,16 @@ public:
 class MagicTarget {
 public:
     virtual ~MagicTarget();
-    virtual void Unk08();
-    virtual Unknown_Ref* Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual ActiveEffectList* Unk38();
-    virtual void Unk40();
-    virtual void Unk48();
-    virtual void Unk50(ActiveEffect* apEffect);
+    virtual void AddTarget();
+    virtual Unknown_Ref* GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
+    virtual ActiveEffectList* GetActiveEffectList();
+    virtual void CheckResistance();
+    virtual void EffectAdded();
+    virtual void EffectRemoved(ActiveEffect* apEffect);
 
     void StartSpell(MagicItem* apSpell);
 
@@ -887,12 +887,12 @@ struct Unknown_Settings {
 // src: PC_PDB_2019 0x140c6c9c0
 void MagicTarget::StartSpell(MagicItem* apSpell)
 {
-    Unknown_Ref* pTarget = Unk10();
+    Unknown_Ref* pTarget = GetTargetStatsObject();
     if (pTarget) {
         Unknown_Ref* pActor = pTarget->formType == 0x41 ? pTarget : nullptr;
         if ((!pActor || pActor->currentProcess) && pTarget->Unk460() && pTarget->parentCell && pTarget->parentCell->Get3D()) {
             Unknown_SpellEffectGatherFunctor gatherSpellEffects(apSpell);
-            ActiveEffectList* pList = Unk38();
+            ActiveEffectList* pList = GetActiveEffectList();
             if (pList) {
                 ++pList->ucIterating;
                 for (auto& effect : pList->DataA) {
@@ -914,7 +914,7 @@ void MagicTarget::StartSpell(MagicItem* apSpell)
             }
             if (pTarget == TESObjectREFR_pPlayerRefr && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unk1e0 > 0) {
                 Unknown_DoneEffectGatherFunctor gatherDoneEffects;
-                ActiveEffectList* pDoneList = Unk38();
+                ActiveEffectList* pDoneList = GetActiveEffectList();
                 if (pDoneList) {
                     ++pDoneList->ucIterating;
                     pDoneList->DataA.BSTArray_ForEach_DoneEffectGatherFunctor(gatherDoneEffects);
@@ -923,10 +923,10 @@ void MagicTarget::StartSpell(MagicItem* apSpell)
                 for (uint32_t i = 0; i < gatherDoneEffects.Effects.size; ++i) {
                     ActiveEffect* pEffect = gatherDoneEffects.Effects.Data()[i].pObject;
                     if (pEffect) {
-                        ActiveEffectList* pEffectList = Unk38();
+                        ActiveEffectList* pEffectList = GetActiveEffectList();
                         if (pEffectList) {
-                            Unk50(pEffect);
-                            pEffect->Unk18();
+                            EffectRemoved(pEffect);
+                            pEffect->OnRemove();
                             pEffectList->Remove(*pEffect);
                         }
                     }
@@ -1059,12 +1059,12 @@ class MagicTarget
 {
 public:
     virtual ~MagicTarget();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual ActiveEffectList* GetActiveEffectList();   // +0x38
 
     ActiveEffect* FindActiveEffectByID(unsigned short ausID);
@@ -1180,34 +1180,34 @@ public:
 class EffectSetting {
 public:
     unsigned __int64 unknown000;
-    unsigned __int64 unknown008;
+    unsigned __int64 SourceFiles_pArray;
     unsigned __int64 unknown010;
     unsigned __int64 unknown018;
     unsigned __int64 unknown020;
-    unsigned __int64 unknown028;
+    unsigned __int64 strFullName_StringData_pData;
     unsigned __int64 unknown030;
-    unsigned __int64 unknown038;
+    unsigned __int64 pMenuDispObject;
     BGSKeywordForm unknown040;
-    unsigned int unknown070;
-    unsigned int unknown074;
-    unsigned __int64 unknown078;
-    unsigned __int64 unknown080;
-    unsigned __int64 unknown088;
+    unsigned int data_iFlags;
+    unsigned int data_fBaseCost;
+    unsigned __int64 data_pAssociatedForm;
+    unsigned __int64 data_pAssociatedSkill;
+    unsigned __int64 data_pResistVariable;
     unsigned __int64 unknown090;
-    unsigned __int64 unknown098;
+    unsigned __int64 data_pLight;
     unsigned __int64 unknown0a0;
-    unsigned __int64 unknown0a8;
-    unsigned __int64 unknown0b0;
+    unsigned __int64 data_pEffectShader;
+    unsigned __int64 data_pEnchantEffect;
     unsigned __int64 unknown0b8;
     unsigned __int64 unknown0c0;
     unsigned __int64 unknown0c8;
     EffectArchetypes::ArchetypeID unknown0d0;
     unsigned int unknown0d4;
-    unsigned __int64 unknown0d8;
-    unsigned __int64 unknown0e0;
-    unsigned __int64 unknown0e8;
-    unsigned int unknown0f0;
-    unsigned int unknown0f4;
+    unsigned __int64 data_pPrimaryAV;
+    unsigned __int64 data_pProjectileBase;
+    unsigned __int64 data_pExplosion;
+    unsigned int data_eCastingType;
+    unsigned int data_eDelivery;
 };
 
 class EffectItem {
@@ -1216,10 +1216,10 @@ public:
     unsigned __int64 unknown008;
     EffectSetting* pEffectSetting;
     // Q14: invented accessors (tested pointer, then field), giving the repeated null test of the setting pointer
-    bool Check0f0() const { return pEffectSetting && pEffectSetting->unknown0f0 == 0; }
-    bool Check0f4() const { return pEffectSetting && pEffectSetting->unknown0f4 == 0; }
+    bool Check0f0() const { return pEffectSetting && pEffectSetting->data_eCastingType == 0; }
+    bool Check0f4() const { return pEffectSetting && pEffectSetting->data_eDelivery == 0; }
     unsigned __int64 unknown018;
-    unsigned __int64 unknown020;
+    unsigned __int64 Conditions_pHead;
     float GetFullDuration() const;
     bool Compare(const EffectItem* other) const;
     bool IsHostile();
@@ -1265,105 +1265,105 @@ public:
     virtual void vfunc_slot0e8();
     virtual void vfunc_slot0f0();
     virtual void vfunc_slot0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void unknown190();
     virtual void unknown198();
-    virtual void unknown1a0();
-    virtual void unknown1a8();
-    virtual void unknown1b0();
-    virtual void unknown1b8();
-    virtual void unknown1c0();
-    virtual void unknown1c8();
-    virtual void unknown1d0();
-    virtual void unknown1d8();
-    virtual void unknown1e0();
-    virtual void unknown1e8();
-    virtual void unknown1f0();
-    virtual void unknown1f8();
-    virtual void unknown200();
-    virtual void unknown208();
-    virtual void unknown210();
-    virtual void unknown218();
-    virtual void unknown220();
-    virtual void unknown228();
-    virtual void unknown230();
-    virtual void unknown238();
-    virtual void unknown240();
-    virtual void unknown248();
-    virtual void unknown250();
-    virtual void unknown258();
-    virtual void unknown260();
-    virtual void unknown268();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void IsBoundAnimObject();
+    virtual void GetWaterType();
+    virtual void IsAutoCalc();
+    virtual void SetAutoCalc();
     virtual void unknown270();
-    virtual void unknown278();
-    virtual void unknown280();
-    virtual void unknown288();
+    virtual void UnClone3D();
+    virtual void IsMarker();
+    virtual void IsOcclusionMarker();
     virtual void unknown290();
-    virtual void unknown298();
-    virtual void unknown2a0();
-    virtual void unknown2a8();
-    virtual void unknown2b0();
-    virtual void unknown2b8();
-    virtual void unknown2c0();
-    virtual void unknown2c8();
-    virtual void unknown2d0();
-    virtual void unknown2d8();
-    virtual void unknown2e0();
-    virtual void unknown2e8();
+    virtual void IncRef();
+    virtual void DecRef();
+    virtual void LoadGraphics();
+    virtual void CreateInstanceData();
+    virtual void GetBaseInstanceData();
+    virtual void GetAttachedMarkersVisible();
+    virtual void SetAttachedMarkersVisible();
+    virtual void QSupportsCountPerInstance();
+    virtual void SetObjectVoiceType();
+    virtual void GetObjectVoiceType();
+    virtual void GetSoundForTag();
     virtual void unknown2f0();
     virtual void unknown2f8();
-    virtual void unknown300();
-    virtual void unknown308();
-    virtual void unknown310();
-    virtual void unknown318();
-    virtual void unknown320();
-    virtual void unknown328();
-    virtual void unknown330();
+    virtual void GetActivateText();
+    virtual void CalculateDoFavor();
+    virtual void HandleRemoveItemFromContainer();
+    virtual void OnRemove3D();
+    virtual void OnCheckModels();
+    virtual void OnCopyReference();
+    virtual void OnFinishScale();
     virtual MagicSystem::SpellType GetSpellType() const;
     virtual void SetCastingType(MagicSystem::CastingType castingType);
     virtual MagicSystem::CastingType GetCastingType() const;
-    virtual void unknown350();
-    virtual void unknown358();
-    virtual void unknown360();
-    virtual void unknown368();
-    virtual void unknown370();
-    virtual void unknown378();
-    virtual void unknown380();
-    virtual void unknown388();
-    virtual void unknown390();
-    virtual void unknown398();
-    virtual void unknown3a0();
-    virtual void unknown3a8();
-    virtual void unknown3b0();
-    virtual void unknown3b8();
-    virtual void unknown3c0();
-    virtual void unknown3c8();
-    virtual void unknown3d0();
-    virtual void unknown3d8();
-    virtual void unknown3e0();
-    virtual void unknown3e8();
-    virtual void unknown3f0();
-    virtual void unknown3f8();
+    virtual void SetDelivery();
+    virtual void GetDelivery();
+    virtual void IsValidDelivery();
+    virtual void GetFixedCastDuration();
+    virtual void GetRange();
+    virtual void IgnoreResistance();
+    virtual void IgnoreLOS();
+    virtual void IsFood();
+    virtual void GetNoAbsorb();
+    virtual void GetNoDualCastModifications();
+    virtual void GetSkillUsageData();
+    virtual void IsPoison();
+    virtual void IsMedicine();
+    virtual void AdjustCost();
+    virtual void GetChargeTime();
+    virtual void GetMaxEffectCount();
+    virtual void GetAssociatedSkill();
+    virtual void IsTwoHanded();
+    virtual void GetChunkID();
+    virtual void CopyMagicItemData();
+    virtual void LoadMagicItemChunk();
+    virtual void LoadChunkDataPostProcess();
     virtual const Data* GetData() const;
     virtual Data* GetData();
-    virtual unsigned __int64 unknown410();
+    virtual unsigned __int64 GetDataSize();
     bool ShouldAdjustEffects() const;
     EffectItem* GetUsageMonitorEffect();
 };
@@ -1374,21 +1374,21 @@ class AlchemyItem : public MagicItem {
 class TESBoundObject {
 public:
     unsigned __int64 unknown000;
-    unsigned __int64 unknown008;
+    unsigned __int64 SourceFiles_pArray;
     unsigned __int64 unknown010;
-    unsigned short unknown018;
-    unsigned char unknown01a;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
     unsigned char unknown01b;
     unsigned int unknown01c;
     unsigned __int64 unknown020;
     unsigned __int64 unknown028;
     unsigned __int64 unknown030;
-    unsigned __int64 unknown038;
+    unsigned __int64 ObjectTemplate_ItemA_pBuffer;
     unsigned __int64 unknown040;
     unsigned __int64 unknown048;
     unsigned __int64 unknown050;
-    unsigned __int64 unknown058;
-    unsigned __int64 unknown060;
+    unsigned __int64 PreviewTransform_pTransform;
+    unsigned __int64 SoundTagComponent;
 };
 
 class TESObjectREFR {
@@ -1396,7 +1396,7 @@ public:
     virtual ~TESObjectREFR();
     bool WearingObject(TESBoundObject* boundObject, unsigned int* flags) const;
     TESObjectREFRHandle GetHandle();
-    unsigned __int64 unknown008;
+    unsigned __int64 SourceFiles_pArray;
     unsigned __int64 unknown010;
     unsigned __int64 unknown018;
     unsigned __int64 unknown020;
@@ -1408,26 +1408,26 @@ public:
     unsigned __int64 unknown050;
     unsigned __int64 unknown058;
     unsigned __int64 unknown060;
-    unsigned __int64 unknown068;
+    unsigned __int64 pSinksA_pBuffer;
     unsigned __int64 unknown070;
     unsigned __int64 unknown078;
-    unsigned __int64 unknown080;
+    unsigned __int64 pPendingRegistersA_pBuffer;
     unsigned __int64 unknown088;
     unsigned __int64 unknown090;
-    unsigned __int64 unknown098;
+    unsigned __int64 pPendingUnregistersA_pBuffer;
     unsigned __int64 unknown0a0;
     unsigned __int64 unknown0a8;
     unsigned __int64 unknown0b0;
-    unsigned __int64 unknown0b8;
+    unsigned __int64 pParentCell;
     unsigned __int64 unknown0c0;
     unsigned __int64 unknown0c8;
     unsigned __int64 unknown0d0;
     unsigned __int64 unknown0d8;
-    unsigned __int64 unknown0e0;
+    unsigned __int64 data_pObjectReference;
     unsigned __int64 unknown0e8;
-    unsigned __int64 unknown0f0;
-    unsigned __int64 unknown0f8;
-    unsigned __int64 unknown100;
+    unsigned __int64 pLoadedData;
+    unsigned __int64 pInventoryList;
+    unsigned __int64 spExtraList_pPtr;
     unsigned __int64 unknown108;
 };
 
@@ -1530,18 +1530,18 @@ public:
     virtual bool vfunc_slot0a0();
     unsigned int unknown00c;
     unsigned __int64 unknown010;
-    unsigned __int64 unknown018;
+    unsigned __int64 HitEffectController_pEffect;
     unsigned __int64 unknown020;
     unsigned __int64 unknown028;
     unsigned __int64 unknown030;
     unsigned __int64 unknown038;
-    unsigned __int64 unknown040;
+    unsigned __int64 spSourceNode_m_pObject;
     const MagicItem* pSpell;
     EffectItem* pEffect;
     MagicTarget* pTarget;
     TESBoundObject* pSource;
-    unsigned __int64 unknown068;
-    unsigned __int64 unknown070;
+    unsigned __int64 pHitEffects;
+    unsigned __int64 pDisplacementSpell;
     float fElapsedSeconds;
     float fDuration;
     float fMagnitude;
@@ -1611,15 +1611,15 @@ public:
 
 class ActiveEffectList : public BSTArray<ActiveEffectPtr, BSTArrayHeapAllocator> {
 public:
-    unsigned char unknown018;
+    unsigned char ucIterating;
 };
 
 class TaskQueueInterface {
 public:
     void QueueAddActiveEffect(TESObjectREFRHandle handle, ActiveEffect& effect);
-    unsigned __int64 unknown000;
-    unsigned __int64 unknown008;
-    unsigned __int64 unknown010;
+    unsigned __int64 pQueue;
+    unsigned __int64 pSecondaryQueue;
+    unsigned __int64 pActiveQueue;
 };
 
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
@@ -1634,9 +1634,9 @@ public:
             pKeyword = apKeyword;
             ActiveEffectList* pList = spEffect->pTarget->GetActiveEffectList();
             if (pList) {
-                ++pList->unknown018;
+                ++pList->ucIterating;
                 pList->ForEach(*this);
-                --pList->unknown018;
+                --pList->ucIterating;
             }
         }
     }
@@ -1694,7 +1694,7 @@ namespace {
                     if (!pData->pEffectItem->Compare(arEffect->pEffect)) {
                         arEffect->Restart();
                         bFound = true;
-                        if ((arEffect->QEffectSetting()->unknown070 >> 5) & 1)
+                        if ((arEffect->QEffectSetting()->data_iFlags >> 5) & 1)
                             arEffect->ResetMagnitude(fMagnitude, pData->pCaster, pData->pCallback);
                     }
                 }
@@ -1735,9 +1735,9 @@ bool MagicTarget::CheckAddEffect(const AddTargetData& arData)
         HasSameUsageEffect visitor(pUsageEffect);
         ActiveEffectList* pList = GetActiveEffectList();
         if (pList) {
-            ++pList->unknown018;
+            ++pList->ucIterating;
             pList->ForEach(visitor);
-            --pList->unknown018;
+            --pList->ucIterating;
             if (visitor.found) {
                 visitor.found->fMagnitude = visitor.found->GetMagnitude() + CalcEffectiveMagnitude(arData.pEffectItem);
                 visitor.found->fElapsedSeconds = 0.0f;
@@ -1762,7 +1762,7 @@ bool MagicTarget::CheckAddEffect(const AddTargetData& arData)
     bool bDispel = arData.pEffectItem ? !EffectArchetypes::IsFlagSet(arData.pEffectItem->pEffectSetting->unknown0d0, 0x10) : false;
 
     bool bWorn;
-    if (arData.pSource && arData.pEffectItem && eSpellType == (MagicSystem::SpellType)6 && arData.pEffectItem->Check0f0() && arData.pEffectItem->Check0f4() && (arData.pSource->unknown01a == 0x2d || GetTargetStatsObject()->WearingObject(arData.pSource, 0)))
+    if (arData.pSource && arData.pEffectItem && eSpellType == (MagicSystem::SpellType)6 && arData.pEffectItem->Check0f0() && arData.pEffectItem->Check0f4() && (arData.pSource->cFormType == 0x2d || GetTargetStatsObject()->WearingObject(arData.pSource, 0)))
         bWorn = true;
     else
         bWorn = false;
@@ -1774,9 +1774,9 @@ bool MagicTarget::CheckAddEffect(const AddTargetData& arData)
         visitor.bFound = false;
         ActiveEffectList* pList = GetActiveEffectList();
         if (pList) {
-            ++pList->unknown018;
+            ++pList->ucIterating;
             pList->ForEach(visitor);
-            --pList->unknown018;
+            --pList->ucIterating;
         }
         if (visitor.bFound) {
             bResult = true;
@@ -1808,7 +1808,7 @@ bool MagicTarget::CheckAddEffect(const AddTargetData& arData)
     pEffect->AdjustForPerks(arData.pCaster, this);
 
     EffectSetting* pEffectSetting = pEffect->QEffectSetting();
-    bool bFlag = ((pEffectSetting->unknown070 >> 8) & 1) != 0;
+    bool bFlag = ((pEffectSetting->data_iFlags >> 8) & 1) != 0;
     if (bFlag) {
         KeywordDispelFunctor dispelEffects(pEffect);
         pEffect->QEffectSetting()->unknown040.ForEachKeyword(dispelEffects);

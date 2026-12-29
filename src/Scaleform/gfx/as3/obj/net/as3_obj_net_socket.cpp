@@ -23113,19 +23113,19 @@ namespace ns_Scaleform_HashSetBase_setRawCapacity_fl_Object {
 class MemoryHeap {
 public:
     virtual void v00() = 0;
-    virtual void v08() = 0;
-    virtual void v10() = 0;
-    virtual void v18() = 0;
-    virtual void v20() = 0;
-    virtual void v28() = 0;
-    virtual void v30() = 0;
-    virtual void v38() = 0;
-    virtual void v40() = 0;
-    virtual void v48() = 0;
+    virtual void Size() = 0;
+    virtual void GetMemoryStats() = 0;
+    virtual void ContainsBlockImpl() = 0;
+    virtual void AllocateAlignImpl() = 0;
+    virtual void DeallocateAlignImpl() = 0;
+    virtual void TryAllocateImpl() = 0;
+    virtual void GetName() = 0;
+    virtual void Allocate() = 0;
+    virtual void Deallocate() = 0;
     virtual void* Alloc(size_t size, const AllocInfo* info) = 0; // +0x50
-    virtual void v58() = 0;
+    virtual void TotalSize() = 0;
     virtual void Free(void* ptr) = 0; // +0x60
-    virtual void v68() = 0;
+    virtual void ShouldTrySmallBlockPools() = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, size_t size, const AllocInfo* info) = 0; // +0x70
 };
 

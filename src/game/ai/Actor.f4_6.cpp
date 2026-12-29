@@ -858,7 +858,7 @@ class AnimationSpeedContour
 {
 public:
     virtual ~AnimationSpeedContour();
-    virtual void Unk08();
+    virtual void GetGraphSpeedForRequestedSpeedAndDirectionImpl();
     // the speeds the contour gives for a movement angle (name reasoned)
     virtual bool GetSpeedsForAngle(float afAngle, BSTArray<float, BSScrapArrayAllocator>& arSpeeds) const;   // 0x10
 

@@ -33,28 +33,28 @@ class hkbBehaviorGraph : public hkReferencedObject
 public:
     void setRootGenerator(hkbGenerator* rootGenerator);
 
-    uint64_t unk010;
-    uint64_t unk018;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t m_nodeInfo;
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
     uint64_t unk070;
-    uint64_t unk078;
+    uint64_t m_syncInfo;
     uint64_t unk080;
     uint64_t unk088;
-    uint64_t unk090;
+    uint64_t m_uniqueIdPool_m_data;
     uint64_t unk098;
-    uint64_t unk0A0;
-    uint64_t unk0A8;
+    uint64_t m_idToStateMachineTemplateMap;
+    uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unk0B0;
-    uint64_t unk0B8;
+    uint64_t m_pseudoRandomGenerator;
     hkRefPtr<hkbGenerator> m_rootGenerator;
 };
 
@@ -172,29 +172,29 @@ class hkbBehaviorGraph : public hkReferencedObject
 public:
     void setData(hkbBehaviorGraphData* data);
 
-    uint64_t unk010;
-    uint64_t unk018;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t m_nodeInfo;
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
     uint64_t unk070;
-    uint64_t unk078;
+    uint64_t m_syncInfo;
     uint64_t unk080;
     uint64_t unk088;
-    uint64_t unk090;
+    uint64_t m_uniqueIdPool_m_data;
     uint64_t unk098;
-    uint64_t unk0A0;
-    uint64_t unk0A8;
+    uint64_t m_idToStateMachineTemplateMap;
+    uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unk0B0;
-    uint64_t unk0B8;
-    uint64_t unk0C0;
+    uint64_t m_pseudoRandomGenerator;
+    uint64_t m_rootGenerator_m_pntr;
     hkRefPtr<hkbBehaviorGraphData> m_data;
 };
 
@@ -293,34 +293,34 @@ class hkbBehaviorGraph : public hkReferencedObject
 public:
     void setEventIdMap(hkbSymbolIdMap* eventIdMap);
 
-    uint64_t unk010;
-    uint64_t unk018;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t m_nodeInfo;
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
     uint64_t unk070;
-    uint64_t unk078;
+    uint64_t m_syncInfo;
     uint64_t unk080;
     uint64_t unk088;
-    uint64_t unk090;
+    uint64_t m_uniqueIdPool_m_data;
     uint64_t unk098;
-    uint64_t unk0A0;
-    uint64_t unk0A8;
+    uint64_t m_idToStateMachineTemplateMap;
+    uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unk0B0;
-    uint64_t unk0B8;
-    uint64_t unk0C0;
-    uint64_t unk0C8;
-    uint64_t unk0D0;
-    uint64_t unk0D8;
-    uint64_t unk0E0;
-    uint64_t unk0E8;
+    uint64_t m_pseudoRandomGenerator;
+    uint64_t m_rootGenerator_m_pntr;
+    uint64_t m_data_m_pntr;
+    uint64_t m_template_m_pntr;
+    uint64_t m_rootGeneratorClone;
+    uint64_t m_activeNodes;
+    uint64_t m_globalTransitionData_m_pntr;
     hkRefPtr<hkbSymbolIdMap> m_eventIdMap;
 };
 
@@ -347,35 +347,35 @@ class hkbBehaviorGraph : public hkReferencedObject
 public:
     void setAttributeIdMap(hkbSymbolIdMap* attributeIdMap);
 
-    uint64_t unk010;
-    uint64_t unk018;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t m_nodeInfo;
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
     uint64_t unk070;
-    uint64_t unk078;
+    uint64_t m_syncInfo;
     uint64_t unk080;
     uint64_t unk088;
-    uint64_t unk090;
+    uint64_t m_uniqueIdPool_m_data;
     uint64_t unk098;
-    uint64_t unk0A0;
-    uint64_t unk0A8;
+    uint64_t m_idToStateMachineTemplateMap;
+    uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unk0B0;
-    uint64_t unk0B8;
-    uint64_t unk0C0;
-    uint64_t unk0C8;
-    uint64_t unk0D0;
-    uint64_t unk0D8;
-    uint64_t unk0E0;
-    uint64_t unk0E8;
-    uint64_t unk0F0;
+    uint64_t m_pseudoRandomGenerator;
+    uint64_t m_rootGenerator_m_pntr;
+    uint64_t m_data_m_pntr;
+    uint64_t m_template_m_pntr;
+    uint64_t m_rootGeneratorClone;
+    uint64_t m_activeNodes;
+    uint64_t m_globalTransitionData_m_pntr;
+    uint64_t m_eventIdMap_m_pntr;
     hkRefPtr<hkbSymbolIdMap> m_attributeIdMap;
 };
 
@@ -398,36 +398,36 @@ public:
     void setVariableIdMap(hkbSymbolIdMap* variableIdMap);
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_syncInfo;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t m_uniqueIdPool_m_data;
     uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
+    uint64_t m_idToStateMachineTemplateMap;
+    uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
+    uint64_t m_pseudoRandomGenerator;
+    uint64_t m_rootGenerator_m_pntr;
+    uint64_t m_data_m_pntr;
+    uint64_t m_template_m_pntr;
+    uint64_t m_rootGeneratorClone;
+    uint64_t m_activeNodes;
+    uint64_t m_globalTransitionData_m_pntr;
+    uint64_t m_eventIdMap_m_pntr;
+    uint64_t m_attributeIdMap_m_pntr;
     hkRefPtr<hkbSymbolIdMap> m_variableIdMap;   // 100
 };
 
@@ -453,37 +453,37 @@ class hkbBehaviorGraph : public hkReferencedObject
 public:
     void setCharacterPropertyIdMap(hkbSymbolIdMap* characterPropertyIdMap);
 
-    uint64_t unk010;
-    uint64_t unk018;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t m_nodeInfo;
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
     uint64_t unk070;
-    uint64_t unk078;
+    uint64_t m_syncInfo;
     uint64_t unk080;
     uint64_t unk088;
-    uint64_t unk090;
+    uint64_t m_uniqueIdPool_m_data;
     uint64_t unk098;
-    uint64_t unk0A0;
-    uint64_t unk0A8;
+    uint64_t m_idToStateMachineTemplateMap;
+    uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unk0B0;
-    uint64_t unk0B8;
-    uint64_t unk0C0;
-    uint64_t unk0C8;
-    uint64_t unk0D0;
-    uint64_t unk0D8;
-    uint64_t unk0E0;
-    uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
-    uint64_t unk100;
+    uint64_t m_pseudoRandomGenerator;
+    uint64_t m_rootGenerator_m_pntr;
+    uint64_t m_data_m_pntr;
+    uint64_t m_template_m_pntr;
+    uint64_t m_rootGeneratorClone;
+    uint64_t m_activeNodes;
+    uint64_t m_globalTransitionData_m_pntr;
+    uint64_t m_eventIdMap_m_pntr;
+    uint64_t m_attributeIdMap_m_pntr;
+    uint64_t m_variableIdMap_m_pntr;
     hkRefPtr<hkbSymbolIdMap> m_characterPropertyIdMap;
 };
 
@@ -815,9 +815,9 @@ class hkbBindable : public hkReferencedObject {
 };
 class hkbNode : public hkbBindable {
 public:
-  virtual void v20();
-  virtual void v28(); virtual void v30(); virtual void v38(); virtual void v40(); virtual void v48();
-  virtual void v50(); virtual void v58(); virtual void v60(); virtual void v68(); virtual void v70();
+  virtual void collectBindables();
+  virtual void copyVariablesToMembers(); virtual void copyVariableToEnable(); virtual void activate(); virtual void update(); virtual void handleEvent();
+  virtual void deactivate(); virtual void getMaxNumChildren(); virtual void getChildren(); virtual void isValid(); virtual void precompute();
   virtual hkbNode *cloneNode(hkbBehaviorGraph *behavior) const;
   hkUint64 m_userData;
   hkStringPtr m_name;
@@ -1081,12 +1081,12 @@ class hkbBehaviorGraph;
 struct hkbNode
 {
     uint8_t unknown000[0x40];
-    uint16_t unknown040;
+    uint16_t m_id;
 };
 
 uint16_t hkbBehaviorGraph_getDynamicChildNodeId(const hkbBehaviorGraph* object, const hkbNode* parentNode)
 {
-    uint16_t value = parentNode->unknown040;
+    uint16_t value = parentNode->m_id;
     return 0xfbff - ++value;
 }
 }   // namespace ns_hkbBehaviorGraph_getDynamicChildNodeId
@@ -1096,7 +1096,7 @@ namespace ns_hkArrayBase_hkRefVariant_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -1275,7 +1275,7 @@ namespace ns_hkArray_hkbNode_hkContainerHeapAllocator_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1375,7 +1375,7 @@ namespace ns_hkArray_void_hkContainerHeapAllocator_clearAndDeallocate_hkbBehavio
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

@@ -1452,7 +1452,7 @@ class NiObject
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void DeleteThis();
     virtual void Unk02();
     virtual const NiRTTI* GetRTTI() const;
 };

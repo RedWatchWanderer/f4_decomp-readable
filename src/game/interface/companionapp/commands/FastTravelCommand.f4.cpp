@@ -162,18 +162,18 @@ public:
     FastTravelCommandResult* DoExecute();
 
     void* vtable;
-    uint32_t unk08;
+    uint32_t uiId;
     uint32_t unk0C;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pValidationResult;
+    uint64_t pExecutionResult;
     uint64_t unk20;
-    uint32_t unk28;
+    uint32_t uiMarkerId;
 };
 
 FastTravelCommandResult* CheckHardcoreFastTravelCommand::DoExecute()
 {
     BSStringT message;
-    bool allowed = nsPipboyMenu_CheckHardcoreFastTravel(unk28);
+    bool allowed = nsPipboyMenu_CheckHardcoreFastTravel(uiMarkerId);
     if (!allowed)
         message.Set(sNoFastTravelSurvivalModeOfferToPlaceMarker_uValue_str, 0);
     FastTravelCommandResult* result = 0;
@@ -181,7 +181,7 @@ FastTravelCommandResult* CheckHardcoreFastTravelCommand::DoExecute()
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
     if (memory)
-        result = static_cast<FastTravelCommandResult*>(memory)->FastTravelCommandResult_ctor(unk08, true, allowed, message);
+        result = static_cast<FastTravelCommandResult*>(memory)->FastTravelCommandResult_ctor(uiId, true, allowed, message);
     return result;
 }
 }   // namespace ns_CheckHardcoreFastTravelCommand_DoExecute

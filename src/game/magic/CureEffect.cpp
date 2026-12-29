@@ -200,16 +200,16 @@ public:
     void Start();
 
     unsigned char unknown060[0x38];
-    int32_t unknown098;   // 098
-    int32_t unknown09C;   // 09C
+    int32_t eSpellType;   // 098
+    int32_t eArchetypeID;   // 09C
 };
 
 void CureEffect::Start()
 {
-    if (unknown09C == -1)
-        target->Dispel(unknown098);
+    if (eArchetypeID == -1)
+        target->Dispel(eSpellType);
     else
-        target->Dispel(unknown09C, false);
+        target->Dispel(eArchetypeID, false);
 }
 }   // namespace ns_CureEffect_Start
 

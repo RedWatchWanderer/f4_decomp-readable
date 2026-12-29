@@ -181,9 +181,9 @@ protected:
 public:
     virtual ~NiPSysModifier();
 
-    uint64_t unk10;
+    uint64_t m_kName_pData;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_pkTarget;
     uint64_t unk28;
 };
 

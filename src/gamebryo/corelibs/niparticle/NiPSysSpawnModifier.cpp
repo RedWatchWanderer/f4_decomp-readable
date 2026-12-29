@@ -63,9 +63,9 @@ struct NiBinaryStream
 {
 	virtual void v00();
 	virtual void v01();
-	virtual void v02();
-	virtual void v03();
-	virtual void v04();
+	virtual void Seek();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
 	size_t absolutePos;
 };
@@ -279,15 +279,15 @@ extern "C" void NiPSysModifier_ctor(void* object);
 struct NiPSysSpawnModifier {
     void* vtable;      // 0x00
     uint64_t unk08;    // 0x08
-    uint64_t unk10;    // 0x10
+    uint64_t m_kName_pData;    // 0x10
     uint64_t unk18;    // 0x18
-    uint64_t unk20;    // 0x20
+    uint64_t m_pkTarget;    // 0x20
     uint64_t unk28;    // 0x28
-    uint16_t unk30;    // 0x30
-    float unk34;       // 0x34
+    uint16_t m_usNumSpawnGenerations;    // 0x30
+    float m_fPercentageSpawned;       // 0x34
     uint64_t unk38;    // 0x38
     uint64_t unk40;    // 0x40
-    uint32_t unk48;    // 0x48
+    uint32_t m_fLifeSpanVar;    // 0x48
     uint32_t unk4C;    // 0x4C
 };
 
@@ -301,12 +301,12 @@ void* NiPSysSpawnModifier_CreateObject()
     if (memory) {
         NiPSysModifier_ctor(memory);
         NiPSysSpawnModifier* object = (NiPSysSpawnModifier*)memory;
-        object->unk34 = 1.0f;
+        object->m_fPercentageSpawned = 1.0f;
         object->vtable = &NiPSysSpawnModifier_vftable;
         object->unk38 = 0x10001;
-        object->unk30 = 1;
+        object->m_usNumSpawnGenerations = 1;
         object->unk40 = 0;
-        object->unk48 = 0;
+        object->m_fLifeSpanVar = 0;
     }
     context.Leave();
     return memory;
@@ -377,29 +377,29 @@ extern "C" void* NiPSysSpawnModifier_vftable;
 struct NiPSysSpawnModifier {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName_pData;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_pkTarget;
     uint64_t unk28;
-    uint16_t unk30;
+    uint16_t m_usNumSpawnGenerations;
     uint16_t unk32;
-    float unk34;
+    float m_fPercentageSpawned;
     uint32_t unk38;
-    uint32_t unk3c;
+    uint32_t m_fSpawnSpeedChaos;
     uint64_t unk40;
-    uint32_t unk48;
+    uint32_t m_fLifeSpanVar;
 };
 
 extern "C" NiPSysSpawnModifier* NiPSysSpawnModifier_ctor(NiPSysSpawnModifier* self)
 {
     NiPSysModifier_ctor(self);
     self->vtable = &NiPSysSpawnModifier_vftable;
-    self->unk30 = 1;
-    self->unk34 = 1.0f;
+    self->m_usNumSpawnGenerations = 1;
+    self->m_fPercentageSpawned = 1.0f;
     self->unk38 = 0x00010001;
-    self->unk3c = 0;
+    self->m_fSpawnSpeedChaos = 0;
     self->unk40 = 0;
-    self->unk48 = 0;
+    self->m_fLifeSpanVar = 0;
     return self;
 }
 }   // namespace ns_NiPSysSpawnModifier_ctor

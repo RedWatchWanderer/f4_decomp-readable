@@ -11458,9 +11458,9 @@ public:
 
 class CombatPathingGoalPolicyInvestigateLocation {
 public:
-    CombatPathingGoalPolicyInvestigateLocation() : m0(0), m8(0) {}
-    void* m0;
-    void* m8;
+    CombatPathingGoalPolicyInvestigateLocation() : pSearch(0), spCoverSearch_m_pObject(0) {}
+    void* pSearch;
+    void* spCoverSearch_m_pObject;
     char pad10[0x28];
 };
 template <class Goal, class Search>
@@ -11841,9 +11841,9 @@ public:
 
 class CombatPathingGoalPolicyInvestigateLocation {
 public:
-    CombatPathingGoalPolicyInvestigateLocation() : m0(0), m8(0) {}
-    void* m0;
-    void* m8;
+    CombatPathingGoalPolicyInvestigateLocation() : pSearch(0), spCoverSearch_m_pObject(0) {}
+    void* pSearch;
+    void* spCoverSearch_m_pObject;
     char pad10[0x28];
 };
 template <class Goal, class Search>
@@ -13051,15 +13051,15 @@ struct AITimer
 // src: PC_PDB_2019 0x1411a3930
 struct CombatSearchLocation
 {
-    CombatSearchLocation() : location(NiPoint3_ZERO), unk48(0), unk50(-3.402823466e+38f), unk58(0) {}
+    CombatSearchLocation() : location(NiPoint3_ZERO), hActor_iBits(0), fTimeStamp_fTimeStamp(-3.402823466e+38f), Flags_Flags(0) {}
     Point location;     // 30
     unsigned int unk3C;           // 3C
     NiPointer<Unknown_Object> unk40; // 40
-    unsigned int unk48;           // 48
-    unsigned int unk4C;           // 4C
-    float unk50;                  // 50
-    unsigned int unk54;           // 54
-    unsigned int unk58;           // 58
+    unsigned int hActor_iBits;           // 48
+    unsigned int eType;           // 4C
+    float fTimeStamp_fTimeStamp;                  // 50
+    unsigned int fRadius;           // 54
+    unsigned int Flags_Flags;           // 58
     unsigned int unk5C;           // 5C
 };
 

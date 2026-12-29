@@ -66,10 +66,10 @@ public:
     NiPoint3 GetWorldRightVector() const { const NiPoint4& kRow = m_kWorld.m_Rotate.m_pEntry[2]; return NiPoint3(kRow.m_pt[0], kRow.m_pt[1], kRow.m_pt[2]); }
     const NiFrustum& GetViewFrustum() const { return m_kViewFrustum; }
 
-    uint64_t unk10;                  // 0x10
-    uint64_t unk18;                  // 0x18
-    uint64_t unk20;                  // 0x20
-    uint64_t unk28;                  // 0x28
+    uint64_t m_kName_pData;                  // 0x10
+    uint64_t m_spControllers_m_pObject;                  // 0x18
+    uint64_t pExtra;                  // 0x20
+    uint64_t m_pkParent;                  // 0x28
     uint64_t unk30;                  // 0x30
     uint64_t unk38;                  // 0x38
     uint64_t unk40;                  // 0x40

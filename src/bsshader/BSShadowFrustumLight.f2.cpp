@@ -506,11 +506,11 @@ public:
 class NiNode {
 public:
   virtual void v0();
-  virtual void v1();
-  virtual void v2();
+  virtual void DeleteThis();
+  virtual void GetRTTI();
   virtual void v3();
   virtual void v4();
-  virtual void v5();
+  virtual void IsSwitchNode();
   virtual BSFadeNode *AsFadeNode();
   char pad[0x108 - 8];
   unsigned long long flags;

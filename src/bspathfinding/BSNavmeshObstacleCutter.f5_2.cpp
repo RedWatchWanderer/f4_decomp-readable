@@ -164,9 +164,9 @@ class BSNavmeshObstacleUndoData : public NiRefObject
 {
 public:
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t spObstacle_m_pObject;
     uint64_t unk20;
-    unsigned int unk28;   // the navmesh's triangle count before the cut
+    unsigned int iFirstAddedTriangleIndex;   // the navmesh's triangle count before the cut
 };
 
 class BSNavmeshObstacleCutter
@@ -432,7 +432,7 @@ void BSNavmeshObstacleCutter::CreateCoverEdges(BSNavmesh& arNavmesh)
         bboxSegmentValid[i] = GetSegmentLengthSqr(boxSegments[i]) >= fMinSegmentLengthSqr;
 
     float fObstacleHeight = spObstacle->BoxMax.z - spObstacle->BoxMin.z;
-    unsigned int uiTriangleCount = arNavmesh.Triangles.GetSize() - pUndoData->unk28 + OverlappedTriangles.GetSize();
+    unsigned int uiTriangleCount = arNavmesh.Triangles.GetSize() - pUndoData->iFirstAddedTriangleIndex + OverlappedTriangles.GetSize();
     unsigned short usCoverEdgeIndex = 0;
 
     for (int i = 0; i < 4; ++i)
@@ -445,7 +445,7 @@ void BSNavmeshObstacleCutter::CreateCoverEdges(BSNavmesh& arNavmesh)
         {
             unsigned short usTriangle = j < OverlappedTriangles.GetSize()
                                             ? OverlappedTriangles[j]
-                                            : static_cast<unsigned short>(pUndoData->unk28 - OverlappedTriangles.GetSize() + j);
+                                            : static_cast<unsigned short>(pUndoData->iFirstAddedTriangleIndex - OverlappedTriangles.GetSize() + j);
             const BSNavmeshTriangle* pTriangle = &arNavmesh.Triangles[usTriangle];
             if (!pTriangle || pTriangle->QFlag(5))
                 continue;

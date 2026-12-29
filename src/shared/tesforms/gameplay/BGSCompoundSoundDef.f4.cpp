@@ -126,7 +126,7 @@ public:
     virtual ~BGSSoundDescriptor();
     virtual void InitItem(TESForm* form);
 
-    uint64_t unk08;
+    uint64_t pCategory;
     uint64_t unk10;
     uint64_t unk18;
 };

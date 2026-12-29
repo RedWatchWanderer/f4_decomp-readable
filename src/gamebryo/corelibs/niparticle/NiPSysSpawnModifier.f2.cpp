@@ -13,29 +13,29 @@ namespace ns_NiPSysSpawnModifier_IsEqual {
 struct NiPSysSpawnModifier
 {
 	char pad00[0x30];
-	uint16_t field30;  // +0x30
+	uint16_t m_usNumSpawnGenerations;  // +0x30
 	char pad32[0x2];
-	float field34;  // +0x34
-	uint16_t field38;  // +0x38
-	uint16_t field3A;  // +0x3A
-	float field3C;  // +0x3C
-	float field40;  // +0x40
-	float field44;  // +0x44
-	float field48;  // +0x48
+	float m_fPercentageSpawned;  // +0x34
+	uint16_t m_usMinNumToSpawn;  // +0x38
+	uint16_t m_usMaxNumToSpawn;  // +0x3A
+	float m_fSpawnSpeedChaos;  // +0x3C
+	float m_fSpawnDirChaos;  // +0x40
+	float m_fLifeSpan;  // +0x44
+	float m_fLifeSpanVar;  // +0x48
 };
 
 bool NiPSysModifier_IsEqual(NiPSysSpawnModifier* self, NiPSysSpawnModifier* other);
 
 bool NiPSysSpawnModifier_IsEqual(NiPSysSpawnModifier* self, NiPSysSpawnModifier* other)
 {
-	return NiPSysModifier_IsEqual(self, other) && other->field30 == self->field30
-		&& other->field34 == self->field34
-		&& other->field38 == self->field38
-		&& other->field3A == self->field3A
-		&& other->field3C == self->field3C
-		&& other->field40 == self->field40
-		&& other->field44 == self->field44
-		&& other->field48 == self->field48;
+	return NiPSysModifier_IsEqual(self, other) && other->m_usNumSpawnGenerations == self->m_usNumSpawnGenerations
+		&& other->m_fPercentageSpawned == self->m_fPercentageSpawned
+		&& other->m_usMinNumToSpawn == self->m_usMinNumToSpawn
+		&& other->m_usMaxNumToSpawn == self->m_usMaxNumToSpawn
+		&& other->m_fSpawnSpeedChaos == self->m_fSpawnSpeedChaos
+		&& other->m_fSpawnDirChaos == self->m_fSpawnDirChaos
+		&& other->m_fLifeSpan == self->m_fLifeSpan
+		&& other->m_fLifeSpanVar == self->m_fLifeSpanVar;
 }
 }   // namespace ns_NiPSysSpawnModifier_IsEqual
 

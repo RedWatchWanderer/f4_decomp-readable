@@ -148,13 +148,13 @@ public:
     void SaveGame(BGSSaveFormBuffer* buffer) const;   // SaveGame
 
     unsigned char unknown008[0x90];
-    uint32_t unknown098;   // 098
+    uint32_t eState;   // 098
 };
 
 void DisguiseEffect::SaveGame(BGSSaveFormBuffer* buffer) const
 {
     ActiveEffect::SaveGame(buffer);
-    buffer->BGSSaveGameBuffer_SaveDataEndian(&unknown098, 4, 4, 0);
+    buffer->BGSSaveGameBuffer_SaveDataEndian(&eState, 4, 4, 0);
 }
 }   // namespace ns_DisguiseEffect_SaveGame
 

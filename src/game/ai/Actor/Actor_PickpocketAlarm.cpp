@@ -374,7 +374,7 @@ public:
     virtual bool SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspAnimGraphMgr);
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspAnimGraphMgr) const;
 
-    uint8_t unknown060[0x58];
+    uint8_t CreateMaterialSwapArray[0x58];
     TESObjectCELL* pParentCell;  // b8
     OBJ_REFR data;               // c0
     LOADED_REF_DATA* pLoadedData; // f0
@@ -527,7 +527,7 @@ public:
 class NiObjectNET : public NiObject
 {
 public:
-    uint8_t unknown010[0x18];
+    uint8_t DeleteKeywordData[0x18];
 };
 
 // src: PDB 1.10.155 (base, the TOP_FADENODE flag constant, QTopFadeNode and SetTopFadeNode, members m_kLocal at 0x30 and m_uFlags at 0x108, virtual slots 2 to 6, the size, 0x120)
@@ -686,7 +686,7 @@ class BSPathingNode
 {
 public:
     BSPathingLocation Location;  // 00
-    uint8_t unknown030[0x18];
+    uint8_t CreateBlockBashData[0x18];
 };
 
 // src: PDB 1.10.155 (base, member CurrentPathingNodes at 0x90, the destructor, the size, 0xb0)
@@ -844,7 +844,7 @@ class TESFaction : public TESForm
 public:
     void SetPCAnEnemy(bool abVal, bool abClearCrime);
 
-    uint8_t unknown020[0x40];
+    uint8_t GetBlockBashData[0x40];
     FACTION_CRIME_DATA CrimeData; // 60
     uint8_t unknown0a8[0x58];
 };
@@ -874,17 +874,17 @@ class TBO_InstanceData
 public:
     virtual ~TBO_InstanceData();
     virtual void unknownVirtual008();
-    virtual void unknown010();
+    virtual void DeleteKeywordData();
     virtual void CreateKeywordData();
-    virtual void unknown020();
+    virtual void GetBlockBashData();
     virtual void DeleteBlockBashData();
-    virtual void unknown030();
+    virtual void CreateBlockBashData();
     virtual void GetEnchantmentArray();
     virtual void DeleteEnchantmentArray();
     virtual void CreateEnchantmentArray();
     virtual void GetMaterialSwapArray();
-    virtual void unknown058();
-    virtual void unknown060();
+    virtual void DeleteMaterialSwapArray();
+    virtual void CreateMaterialSwapArray();
     virtual void GetWeight();
     virtual int GetValue() const;
 
@@ -999,7 +999,7 @@ public:
 
     uint8_t unknown008[0x38];
     BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> HighActorHandleArray;  // 40
-    uint8_t unknown058[0x1c0];
+    uint8_t DeleteMaterialSwapArray[0x1c0];
 };
 
 // src: PDB 1.10.155 (bases TESObjectREFR at 0, MagicTarget at 0x110 and ActorState at 0x128, m_uFlags at 0x2d0, pCurrentProcess at 0x300, uiFlags at 0x43c, GetHeight, GetActorRotation, the size, 0x490)

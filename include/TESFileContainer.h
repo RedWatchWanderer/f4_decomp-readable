@@ -11,8 +11,17 @@
 class TESFileArray;
 
 // shared/formcomponents/tesfilecontainer.h:103  (size 0x8)
+class TESFile;
 class TESFileContainer
 {
 public:
     const TESFileArray* pArray;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int GetFileCount() const;
+    void Add(TESFile *);
+    void Remove(TESFile *);
+    void RemoveLast();
+    void RemoveNonMasters();
 };

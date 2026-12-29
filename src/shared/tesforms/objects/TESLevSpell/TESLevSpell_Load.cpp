@@ -155,7 +155,7 @@ struct LEVELED_OBJECT
 {
     TESForm* pForm;
     ContainerItemExtra* pItemExtra;
-    uint8_t unknown010[0x8];
+    uint8_t InitializeDataComponent[0x8];
 };
 
 // src: PDB 1.10.155 (members)
@@ -199,9 +199,9 @@ class TESForm
 public:
     virtual ~TESForm();
     virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unknown028();
     virtual void unknown030();
     virtual void InitializeData();
@@ -280,7 +280,7 @@ private:
 class TESBoundObject : public TESForm
 {
 private:
-    uint8_t unknown020[0x48];
+    uint8_t InitComponent[0x48];
 };
 
 // src: PDB 1.10.155 (slot 0, members, SetChanceNone, SetSpecialGlobal, AllocateNewLeveledListArray, AddLeveledObject);
@@ -299,7 +299,7 @@ protected:
 
     TESGlobal* pChanceGlobal;
     BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>* pKeywordChanceA;
-    uint8_t unknown018[0x13];
+    uint8_t ClearDataComponent[0x13];
     unsigned char cLLFlags;
     unsigned char cMaxUseAllCount;
 };

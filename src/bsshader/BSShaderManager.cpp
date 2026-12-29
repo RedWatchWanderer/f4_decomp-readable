@@ -1415,7 +1415,7 @@ public:
 
     uint32_t refCount;
     char unk0c[0xbc - 0x0c];
-    float unkbc;
+    float m_kWorldBound_m_iRadiusAsInt;
     char unkc0[0x108 - 0xc0];
     uint64_t flags;
 };
@@ -1521,7 +1521,7 @@ uint32_t Unknown_Visitor::BSShaderManager_lambda_76939555_operator_call(void* pa
         BSShaderManager_InstanceGroups[index] = new (Unknown_Allocate(MemoryManager_Instance_cbuffer, kBSInstanceGroupSize, 16, true)) BSInstanceGroup;
         BSInstanceGroup* created = BSShaderManager_InstanceGroups[index].object;
         created->flags |= 0x800;
-        created->unkbc = 1.0f;
+        created->m_kWorldBound_m_iRadiusAsInt = 1.0f;
         BSInstanceGroup* group = BSShaderManager_InstanceGroups[index].object;
         for (int64_t i = 0; i < count; ++i) {
             group->Add((*apGArray)[i]);
@@ -2748,7 +2748,7 @@ class BSShaderProperty
 {
 public:
     virtual void v0();
-    virtual void v1();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetRTTI();    // 0x10
 
     void SetFlag(uint32_t flag, bool value);

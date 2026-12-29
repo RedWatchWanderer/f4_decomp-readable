@@ -319,21 +319,21 @@ class TESForm
 public:
     virtual ~TESForm();
     virtual void unknownVirtual008();
-    virtual void unknown010();
+    virtual void InitializeDataComponent();
     virtual void unknownVirtual018();
-    virtual void unknown020();
+    virtual void InitComponent();
     virtual void unknown028();
     virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 
     uint8_t unknown008[0xC];
@@ -931,9 +931,9 @@ class ActorPackageData
 public:
     virtual ~ActorPackageData();
     virtual PTYPE GetPackageType() = 0;
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void GetProcedureExecState();
+    virtual void SetProcedureExecState();
+    virtual void ClearProcedureExecState();
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) = 0;
 };
 
@@ -1009,21 +1009,21 @@ class MagicCaster
 public:
     virtual ~MagicCaster();
     virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
+    virtual void CastSpellImmediate();
+    virtual void FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual void StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl();
+    virtual void SpellCast();
+    virtual void CheckCast();
+    virtual void GetCasterStatsObject();
+    virtual void GetCasterAsActor();
+    virtual void GetCasterObjectReference();
+    virtual void GetMagicNode();
+    virtual void ClearMagicNode();
     virtual void SetCurrentSpellImpl();
     virtual void SelectSpellImpl();
     virtual void DeselectSpellImpl();

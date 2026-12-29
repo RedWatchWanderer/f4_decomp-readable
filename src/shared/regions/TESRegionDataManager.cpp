@@ -12,8 +12,8 @@ namespace ns_TESRegionDataManager_ctor {
 class TESRegionDataManager {
 public:
     virtual void dummy() {}
-    uint64_t f08;
-    TESRegionDataManager() : f08(0) {}
+    uint64_t pLastLoadedRegion;
+    TESRegionDataManager() : pLastLoadedRegion(0) {}
 };
 
 TESRegionDataManager* TESRegionDataManager_ctor(TESRegionDataManager* self)
@@ -106,7 +106,7 @@ class TESRegionDataManager
 {
 public:
     virtual ~TESRegionDataManager();
-    virtual void vf01();
+    virtual void GetLastLoadedRegion();
     virtual TESRegionData* CreateData(uint32_t type);                         // slot 2  src: reasoned name
     virtual TESRegionDataObjects* GetObjectsData(TESRegionData* data);       // slot 3  src: reasoned name
     virtual TESRegionDataWeather* GetWeatherData(TESRegionData* data);       // slot 4  src: reasoned name
@@ -370,12 +370,12 @@ class TESRegionData
 public:
     virtual ~TESRegionData();
     virtual bool LoadHeader(const RegionDataHeader* header);      // slot 1  src: reasoned name
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
+    virtual void Initialize();
+    virtual void GetID();
+    virtual void Copy();
+    virtual void Blend();
+    virtual void BlendInto();
+    virtual void Validate();
 };
 
 class TESRegionDataSound : public TESRegionData
@@ -455,7 +455,7 @@ class TESRegionDataManager
 {
 public:
     virtual ~TESRegionDataManager();
-    virtual void vf01();
+    virtual void GetLastLoadedRegion();
     virtual TESRegionData* CreateData(uint32_t type);                         // slot 2  src: reasoned name
     virtual TESRegionDataObjects* GetObjectsData(TESRegionData* data);       // slot 3  src: reasoned name
     virtual TESRegionDataWeather* GetWeatherData(TESRegionData* data);       // slot 4  src: reasoned name

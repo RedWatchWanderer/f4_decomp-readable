@@ -31,12 +31,12 @@ class NiBinaryStream
 public:
     virtual void unk00();
     virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t Read(void* buffer, uint32_t size);
 
-    uint64_t unk08;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStreamLocal
@@ -67,16 +67,16 @@ void BSLagBoneController::LoadBinary(NiStream& arStream)
     NiTimeController::LoadBinary(arStream);
 
     NiBinaryStream* stream = ((NiStreamLocal*)&arStream)->stream;
-    stream->unk08 += stream->Read(&fLinVelocity, 4);
+    stream->m_uiAbsoluteCurrentPos += stream->Read(&fLinVelocity, 4);
 
     stream = ((NiStreamLocal*)&arStream)->stream;
-    stream->unk08 += stream->Read(&fRotVelocity, 4);
+    stream->m_uiAbsoluteCurrentPos += stream->Read(&fRotVelocity, 4);
 
     float minimum = real_3fc8f5c3;
     fRotVelocity = fRotVelocity > minimum ? minimum : fRotVelocity;
 
     stream = ((NiStreamLocal*)&arStream)->stream;
-    stream->unk08 += stream->Read(&fMaxDistance, 4);
+    stream->m_uiAbsoluteCurrentPos += stream->Read(&fMaxDistance, 4);
 
     etMemContextS = saved.previousState;
 }

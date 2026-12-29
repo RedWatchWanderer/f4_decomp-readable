@@ -49,8 +49,8 @@ class CombatBehaviorTree
 {
 public:
     void* unk00;                    // 0x00
-    void* unk08;                    // 0x08
-    void* unk10;                    // 0x10
+    void* Name_pData;                    // 0x08
+    void* pRoot;                    // 0x10
     CombatBehaviorTreeNode** unk18; // 0x18
     unsigned int unk20;             // 0x20
 
@@ -61,7 +61,7 @@ public:
 class CombatBehaviorThread
 {
 public:
-    void* unk000;                 // 0x000
+    void* Stack_pBuffer;                 // 0x000
     void* unk008;                 // 0x008
     void* unk010;                 // 0x010
     void* unk018;                 // 0x018
@@ -98,9 +98,9 @@ public:
     void* unk110;                 // 0x110
     void* unk118;                 // 0x118
     void* unk120;                 // 0x120
-    void* unk128;                 // 0x128
+    void* ContextPtr_pThread;                 // 0x128
     void* unk130;                 // 0x130
-    CombatBehaviorTree* unk138;     // 0x138
+    CombatBehaviorTree* pCurrentNode;     // 0x138
 };
 
 // The behaviour thread that is updating on this thread; set for the duration of an update.
@@ -138,7 +138,7 @@ inline const BSFixedString& BSShaderDataEmptyPath()
 // src: PC_PDB_2019 0x1410c3700
 void CombatBehaviorSequence::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 {
-    const CombatBehaviorTreeNode* pNode = uiCurrentChild < 0xFFFFFFFFu ? CombatBehaviorController_pCurrentThread->unk138->GetNode(uiCurrentChild) : nullptr;
+    const CombatBehaviorTreeNode* pNode = uiCurrentChild < 0xFFFFFFFFu ? CombatBehaviorController_pCurrentThread->pCurrentNode->GetNode(uiCurrentChild) : nullptr;
     const BSFixedString* pName = pNode ? &pNode->name : &BSShaderDataEmptyPath();
     apSaveGameBuffer->SaveString(pName->QString(), 0);
 }
@@ -161,15 +161,15 @@ struct Unknown_String {
 class CombatBehaviorTreeNode {
 public:
     virtual ~CombatBehaviorTreeNode();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual void Unk40();
-    virtual void Unk48();
+    virtual void GetName();
+    virtual void Enter();
+    virtual void Exit();
+    virtual void Update();
+    virtual void Abort();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Validate();
+    virtual void GetType();
     virtual float Unk50();
 
     Unknown_String Name;

@@ -112,9 +112,9 @@ struct ManagerPtr {
 class IAnimationGraphManagerHolder {
 public:
   virtual void vf0();
-  virtual void vf1();
-  virtual void vf2();
-  virtual void vf3();
+  virtual void NotifyAnimationGraphImpl();
+  virtual void EventSuccessfullyProcessed();
+  virtual void ModifyInitialAnimationStateImpl();
   virtual bool GetAnimationGraphManager(ManagerPtr &arManager);
   bool HasAnimationGraphManager() const throw();
   bool GetManager(ManagerPtr &m) throw() { return GetAnimationGraphManager(m); }

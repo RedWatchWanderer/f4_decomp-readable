@@ -10367,6 +10367,7 @@ int QueueRef(RefHandle aHandle, const RunAnimationsParams& arParams)
 // @f4 0x1403c8140
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CELLJobs_FlickerngLightJob {
+struct REFR_LIGHT;
 #define BSTARRAY_SPECIAL_MEMBERS
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)

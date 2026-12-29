@@ -10,12 +10,12 @@ extern const float real_40000000;   // 2.0f
 struct hkbBlenderGeneratorChild {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_generator;
+    uint64_t m_boneWeights_m_pntr;
     float m_weight;   // 40
 };
 class hkbBlenderGenerator {
@@ -23,30 +23,30 @@ public:
     enum { FLAG_SMOOTH_GENERATOR_WEIGHTS = 4, FLAG_PARAMETRIC_BLEND = 16 };
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_syncInfo;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
-    uint16_t unk98;
+    uint16_t m_indexOfSyncMasterChild;
     uint16_t m_flags;                                   // 9a
     uint32_t unk9c;
     hkArrayBase<hkbBlenderGeneratorChild*> m_children;   // a0
-    uint64_t unkb0;
+    uint64_t m_childrenInternalStates_m_data;
     uint64_t unkb8;
-    uint64_t unkc0;
+    uint64_t m_sortedChildren_m_data;
     uint64_t unkc8;
     float m_endIntervalWeight;                          // d0
     int m_numActiveChildren;

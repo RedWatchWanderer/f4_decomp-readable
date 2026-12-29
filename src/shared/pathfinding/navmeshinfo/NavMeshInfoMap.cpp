@@ -151,7 +151,7 @@ public:
     TESFile* GetFile(int index);
     static void AddCompileIndex(uint32_t& formID, TESFile* file);
 
-    void* unk08;
+    void* SourceFiles_pArray;
     void* unk10;
     void* unk18;
 };
@@ -173,9 +173,9 @@ public:
     void* unk18;
     void* unk20;
     void* unk28;
-    void* unk30;
+    void* InfoToIndexMap_pTerminator;
     void* unk38;
-    void* unk40;
+    void* InfoToIndexMap_pTable;
 };
 
 struct NavInfoEntry {
@@ -327,26 +327,26 @@ struct ReadLockScope {
 
 struct NavMeshInfoMap {
     const void* const* vtable;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t AllPaths_pBuffer;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t InfoToIndexMap_pTerminator;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t InfoToIndexMap_pTable;
     uint64_t unk78;
     NavMeshInfoTable infoMap;
     uint64_t unkA8;
-    uint64_t unkB0;
+    uint64_t InfoMap_pTerminator;
     uint64_t unkB8;
-    uint64_t unkC0;
+    uint64_t InfoMap_pTable;
     uint64_t unkC8;
     uint64_t unkD0;
     BSReadWriteLock lock;

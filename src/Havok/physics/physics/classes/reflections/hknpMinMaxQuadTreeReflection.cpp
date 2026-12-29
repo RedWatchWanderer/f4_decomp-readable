@@ -40,9 +40,9 @@ class hkMemoryAllocator
 {
 public:
     virtual void slot00();
-    virtual void slot08();
+    virtual void blockAlloc();
     virtual void slot10();
-    virtual void slot18();
+    virtual void bufAlloc();
     virtual void blockFree(void* p, int numBytes);
 };
 

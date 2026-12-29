@@ -353,16 +353,16 @@ class hkDataWorld {
 public:
     virtual ~hkDataWorld();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void newClass(const ClassCinfo& cinfo);
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
+    virtual void newObject();
+    virtual void newArray();
+    virtual void getType();
+    virtual void getContents();
+    virtual void findAllClasses();
     virtual void* findClass(const char* name) const;
-    virtual void v11();
+    virtual void findObject();
     virtual hkTypeManager* getTypeManager();
 };
 
@@ -499,21 +499,21 @@ struct _hkDataObject_MemberHandle;
 class hkDataObjectImpl : public hkDataRefCounted
 {
 public:
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void getHandle();
+    virtual void getClass();
     virtual hkDataObject_Value accessByName(const char* name);
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
+    virtual void hasMember();
+    virtual void getMemberIterator();
+    virtual void isValid();
+    virtual void getNextMember();
+    virtual void getMemberName();
+    virtual void getMemberValue();
     virtual hkDataArrayImpl* asArray(const _hkDataObject_MemberHandle* handle);
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
+    virtual void asString();
+    virtual void asInt();
+    virtual void asObject();
+    virtual void asVec();
+    virtual void asReal();
     virtual void assign(const _hkDataObject_MemberHandle* handle, const hkDataObject_Value& value);
     virtual void assign(const _hkDataObject_MemberHandle* handle, hkDataObjectImpl* value);
     virtual void assign(const _hkDataObject_MemberHandle* handle, hkDataArrayImpl* value);
@@ -529,9 +529,9 @@ public:
 class hkDataArrayImpl : public hkDataRefCounted
 {
 public:
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
     virtual void setSize(int size);
 };
 
@@ -542,14 +542,14 @@ class hkDataWorld
 public:
     virtual ~hkDataWorld();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void newClass();
+    virtual void newObject();
     virtual hkDataArrayImpl* newArray(hkDataObject& obj, const _hkDataObject_MemberHandle* handle, const hkDataClass_MemberInfo& minfo) const;
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
+    virtual void getType();
+    virtual void getContents();
+    virtual void findAllClasses();
     virtual hkDataClassImpl* findClass(const char* name) const;
 };
 

@@ -304,10 +304,10 @@ class CombatArea
 {
 public:
     virtual ~CombatArea();
-    virtual void VFunc01();
-    virtual void VFunc02();
-    virtual void VFunc03();
-    virtual void VFunc04();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void VFunc05();
     virtual void VFunc06();
     virtual bool CheckLocation(const NiPoint3& arLocation, float afBufferRadius) const;
@@ -389,10 +389,10 @@ class CombatArea
 {
 public:
     virtual ~CombatArea();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual bool CheckLocation(const BSPathingLocation& arPathingLocation, float afBufferRadius) const;
     virtual void Slot6();
     virtual bool Slot7(const BSPathingLocation& arPathingLocation, float afBufferRadius) const;
@@ -1033,11 +1033,11 @@ struct CombatAreaHoldPosition
     ~CombatAreaHoldPosition();
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* pCombatController; // +0x10
     uint8_t pad18[0xd0];
-    void* me8; // +0xe8
+    void* HoldAreaArray_pBuffer; // +0xe8
     uint8_t padf0[0x8];
-    int mf8; // +0xf8
+    int HoldAreaArray_iSize; // +0xf8
 };
 
 extern int CombatEventT_CombatHoldPositionAreaInvalidatedEvent_uiEventID;
@@ -1058,23 +1058,23 @@ CombatAreaHoldPosition::~CombatAreaHoldPosition()
     this->m0 = CombatAreaHoldPosition_vftable;
     {
         unsigned char tmp[16];
-        if (this->m10 != 0)
+        if (this->pCombatController != 0)
         {
             CombatPtr_ctor(tmp, this);
-            CombatEventSource_Unregister(this->m10, CombatEventT_CombatHoldPositionAreaInvalidatedEvent_uiEventID, tmp);
+            CombatEventSource_Unregister(this->pCombatController, CombatEventT_CombatHoldPositionAreaInvalidatedEvent_uiEventID, tmp);
             CombatPtr_ctor(tmp, this);
-            CombatEventSource_Unregister(this->m10, CombatEventT_CombatActorKilledEvent_uiEventID, tmp);
+            CombatEventSource_Unregister(this->pCombatController, CombatEventT_CombatActorKilledEvent_uiEventID, tmp);
             CombatPtr_ctor(tmp, this);
-            CombatEventSource_Unregister(this->m10, CombatEventT_CombatGroupMergedEvent_uiEventID, tmp);
+            CombatEventSource_Unregister(this->pCombatController, CombatEventT_CombatGroupMergedEvent_uiEventID, tmp);
         }
     }
-    if (this->me8 != 0)
+    if (this->HoldAreaArray_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&this->me8);
-        this->mf8 = 0;
+        BSTArrayHeapAllocator_Deallocate(&this->HoldAreaArray_pBuffer);
+        this->HoldAreaArray_iSize = 0;
     }
-    BSTArrayBase_dtor(&this->mf8);
-    BSTArrayHeapAllocator_dtor(&this->me8);
+    BSTArrayBase_dtor(&this->HoldAreaArray_iSize);
+    BSTArrayHeapAllocator_dtor(&this->HoldAreaArray_pBuffer);
     this->m0 = CombatArea_vftable;
     CombatObjectBase_dtor(this);
 }
@@ -1992,8 +1992,8 @@ class CombatAreaHoldPosition
 {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
     virtual void SaveGame(void* apBuffer);
     virtual void LoadGame(void* apBuffer);
     virtual void Unk28();

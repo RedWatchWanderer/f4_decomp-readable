@@ -136,7 +136,7 @@ public:
     unsigned int iAllocSize;
     unsigned int unknown00c;
     unsigned int iSize;
-    unsigned int unknown014;
+    unsigned int Start_Location_Location_y;
 };
 
 
@@ -162,11 +162,11 @@ public:
 
     unsigned int unknown000;
     unsigned int unknown004;
-    unsigned int unknown008;
+    unsigned int uiRefCount;
     unsigned int unknown00c;
-    unsigned int unknown010;
-    unsigned int unknown014;
-    unsigned int unknown018;
+    unsigned int Start_Location_Location_x;
+    unsigned int Start_Location_Location_y;
+    unsigned int Start_Location_Location_z;
     unsigned int unknown01c;
     unsigned int unknown020;
     unsigned int unknown024;
@@ -176,7 +176,7 @@ public:
     unsigned int unknown034;
     unsigned int unknown038;
     unsigned int unknown03c;
-    unsigned int unknown040;
+    unsigned int Start_Tangent;
     unsigned int unknown044;
     unsigned int unknown048;
     unsigned int unknown04c;
@@ -209,7 +209,7 @@ public:
         return CurrentPathingNodes.QSize() == 0 ? 0 : &CurrentPathingNodes[CurrentPathingNodes.QSize() - 1];
     }
 
-    unsigned int unknown000;
+    unsigned int uiRefCount;
     unsigned int unknown004;
     BSTSmallArray<BSVirtualPathingNode> VirtualPathingNodes;
     int iFirstLoadedVirtualNodeIndex;
@@ -239,11 +239,11 @@ class BSPathingRequest
 public:
     unsigned int unknown000;
     unsigned int unknown004;
-    unsigned int unknown008;
+    unsigned int uiRefCount;
     unsigned int unknown00c;
-    unsigned int unknown010;
-    unsigned int unknown014;
-    unsigned int unknown018;
+    unsigned int Start_Location_Location_x;
+    unsigned int Start_Location_Location_y;
+    unsigned int Start_Location_Location_z;
     unsigned int unknown01c;
     unsigned int unknown020;
     unsigned int unknown024;
@@ -253,48 +253,48 @@ public:
     unsigned int unknown034;
     unsigned int unknown038;
     unsigned int unknown03c;
-    unsigned int unknown040;
+    unsigned int Start_Tangent;
     unsigned int unknown044;
     BSPathingGoal Goal;
     unsigned int unknown098;
     unsigned int unknown09c;
-    unsigned int unknown0a0;
-    unsigned int unknown0a4;
-    unsigned int unknown0a8;
-    unsigned int unknown0ac;
-    unsigned int unknown0b0;
-    unsigned int unknown0b4;
+    unsigned int Restrictions_AreaRestrictions_Center_x;
+    unsigned int Restrictions_AreaRestrictions_Center_y;
+    unsigned int Restrictions_AreaRestrictions_Center_z;
+    unsigned int Restrictions_AreaRestrictions_fRadius;
+    unsigned int SearchParameters_fPreferredCostFactor;
+    unsigned int SearchParameters_fTangentSmoothingFactor;
     unsigned int unknown0b8;
     unsigned int unknown0bc;
-    unsigned int unknown0c0;
-    unsigned int unknown0c4;
-    unsigned int unknown0c8;
+    unsigned int ActorAttributes_fRadius;
+    unsigned int ActorAttributes_fHeight;
+    unsigned int ActorAttributes_fFloatHeight;
     unsigned int unknown0cc;
     unsigned int unknown0d0;
     unsigned int unknown0d4;
-    unsigned int unknown0d8;
+    unsigned int ActorAttributes_uiData;
     unsigned int unknown0dc;
     unsigned int unknown0e0;
     unsigned int unknown0e4;
     unsigned int unknown0e8;
     unsigned int unknown0ec;
-    unsigned int unknown0f0;
+    unsigned int ActorAvoidanceParameters_Actors_iSize;
     unsigned int unknown0f4;
-    unsigned int unknown0f8;
+    unsigned int ActorAvoidanceParameters_uiFlags;
     unsigned int unknown0fc;
     unsigned int unknown100;
     unsigned int unknown104;
-    unsigned int unknown108;
-    unsigned int unknown10c;
-    unsigned int unknown110;
-    unsigned int unknown114;
-    unsigned int unknown118;
+    unsigned int MeanderSettings_eType;
+    unsigned int MeanderSettings_AmplitudeRange_x;
+    unsigned int MeanderSettings_AmplitudeRange_y;
+    unsigned int MeanderSettings_WavelengthRange_x;
+    unsigned int MeanderSettings_WavelengthRange_y;
     unsigned int unknown11c;
     unsigned int unknown120;
     unsigned int unknown124;
-    unsigned int unknown128;
+    unsigned int OptionalStartArray_iAllocSize;
     unsigned int unknown12c;
-    unsigned int unknown130;
+    unsigned int OptionalStartArray_iSize;
     unsigned int unknown134;
     unsigned int unknown138;
     unsigned int unknown13c;

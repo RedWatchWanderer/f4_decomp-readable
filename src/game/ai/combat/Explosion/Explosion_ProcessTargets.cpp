@@ -110,7 +110,7 @@ class TESForm
 {
 public:
     virtual ~TESForm();
-    uint64_t unknown008;
+    uint64_t SourceFiles_pArray;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -152,7 +152,7 @@ class MagicCaster
 {
 public:
     virtual ~MagicCaster();
-    virtual void unknown008();
+    virtual void Update();
     virtual void CastSpellImmediate(SpellItem* pSpell, bool bNoHitEffectArt, TESObjectREFR* pTarget, float fEffectiveness, bool bHostileEffectivenessOnly, float fMagnitudeOverride, Actor* pBlameActor);
 };
 
@@ -602,9 +602,9 @@ public:
     };
     virtual ~hknpClosestUniqueBodyIdHitCollector();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void reset();
+    virtual void addHit();
+    virtual void hasHit();
     virtual int GetNumHits();
     virtual const Hit* GetHits() const;
     unsigned char unknown038[0x408];

@@ -104,7 +104,7 @@ class TESQuest
 {
 public:
     uint8_t unknown000[0xf7];
-    unsigned char unknown0F7;    // f7
+    unsigned char data_ucQuestType;    // f7
 };
 
 class BGSQuestObjective
@@ -119,7 +119,7 @@ class BGSInstancedQuestObjective
 public:
     BGSQuestObjective* pObjective;  // 00
     uint32_t uiInstanceID;          // 08
-    uint32_t unknown00C;            // 0c
+    uint32_t eInstanceState;            // 0c
 };
 
 template <class TFirst, class TSecond>
@@ -230,7 +230,7 @@ void PipboyQuestData::Populate(bool)
         TESQuest* pQuest = objInst.pObjective->pOwnerQuest;  // Q14: the objective's owner quest, kept for the bytes (the PDB lists no such local); 472 B with it, 476 B reading it through the objective at each use
         if (QuestMenuUtils::IsValidForJournal(objInst))
         {
-            if (pQuest && pQuest->unknown0F7 == 6)
+            if (pQuest && pQuest->data_ucQuestType == 6)
             {
                 bHasMisc = true;
             }
@@ -1909,38 +1909,38 @@ struct BSString {
 
 struct TESQuest {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t strFullName_StringData_pData;
+    uint64_t InstanceDataA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t FileOffsetA_pBuffer;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t pAliasesA_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
     uint64_t unk98;
-    uint64_t unkA0;
+    uint64_t pAliasedLocMap_pTerminator;
     uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t pAliasedLocMap_pTable;
+    uint64_t hAliasedHandlesA_pBuffer;
     uint64_t unkC0;
     uint64_t unkC8;
     uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint32_t unkF0;
+    uint64_t pNonDormantLocation;
+    uint64_t pQuestCompleteXPGlobal;
+    uint64_t cSWFFile_pData;
+    uint32_t data_fQuestDelayTime;
     uint16_t flags;
-    uint8_t unkF6;
+    uint8_t data_ucPriority;
     uint8_t questType;
 
     bool IsCompleted() const {

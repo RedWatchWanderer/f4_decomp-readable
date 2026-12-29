@@ -272,7 +272,7 @@ public:
 class MessageBoxData {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Menu_pData;
     uint64_t unk10;
     BSString strHeaderText;
     BSString strBodyText;

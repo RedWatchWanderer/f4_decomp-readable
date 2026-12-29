@@ -192,11 +192,11 @@ extern TESObjectREFR *Actor_FindClosestLandingZone(Actor *, const NiPoint3 &, bo
 extern bool TESObjectREFR_IsDragonCrashMarker(const TESObjectREFR *);
 class CombatPath : public NiRefObject {
 public:
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
+  virtual void Update();
+  virtual void Queue();
   virtual void Start();
 };
 class CombatDisableActionController : public NiRefObject {

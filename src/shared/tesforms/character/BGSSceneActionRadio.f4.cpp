@@ -135,13 +135,13 @@ class ExtraSayToTopicInfo : public BSExtraData
 {
 public:
     TESTopic* pTopic;           // 18
-    uint64_t unk20;             // 20
-    uint64_t unk28;             // 28
+    uint64_t pItem;             // 20
+    uint64_t pExclusiveBranch;             // 28
     uint64_t unk30;             // 30
-    uint64_t unk38;             // 38
-    uint64_t unk40;             // 40
+    uint64_t pSoundOutput;             // 38
+    uint64_t pCategory;             // 40
     uint64_t unk48;             // 48
-    uint8_t unk50;              // 50
+    uint8_t bVoicePaused;              // 50
     bool bDone;                 // 51
     uint16_t unk52;             // 52
     unsigned int uiSoundID;     // 54
@@ -165,7 +165,7 @@ public:
 class BGSScene : public TESForm
 {
 public:
-    uint64_t unk20[(0xa8 - 0x20) / 8];
+    uint64_t pItem[(0xa8 - 0x20) / 8];
     TESQuest* pParentQuest;     // a8
 };
 
@@ -175,7 +175,7 @@ class BGSSceneAction
 {
 public:
     virtual ~BGSSceneAction();
-    virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04(); virtual void Unk05();
+    virtual void Load(); virtual void InitItem(); virtual void OnDelete(); virtual void ClearData(); virtual void Copy();
     virtual bool QKeepsRunning();
 
     unsigned int iActorID;          // 08

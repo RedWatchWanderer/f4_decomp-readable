@@ -197,7 +197,7 @@ public:
     PathTarget target;
     FloatPair unk20;
     FloatPair unk28;
-    void* unk30;
+    void* spPathController_m_pObject;
     uint32_t flags;
 
     CombatPath* CombatPath_ctor(TESObjectREFR* ref, CombatPathParams params);
@@ -212,7 +212,7 @@ CombatPath* CombatPath::CombatPath_ctor(TESObjectREFR* ref, CombatPathParams par
     vtable = CombatPath_vftable;
     target.Init();
     unk20.Init();
-    unk30 = 0;
+    spPathController_m_pObject = 0;
     unk28.Init();
     flags = params.flags & 0xFFF8;
     target.target = ref->Actor_GetActorHandle();
@@ -257,27 +257,27 @@ public:
     };
 
     virtual ~CombatPath();
-    virtual void Unknown008();
-    virtual void Unknown010();
-    virtual void Unknown018();
-    virtual void Unknown020();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Unknown028();
-    virtual void Unknown030();
-    virtual void Unknown038();
+    virtual void Queue();
+    virtual void Start();
     virtual void Unknown040();
     virtual void Unknown048();
-    virtual void Unknown050();
-    virtual void Unknown058();
-    virtual void Unknown060();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void Unknown068();
     virtual void Unknown070();
-    virtual void Unknown078();
-    virtual void Unknown080();
-    virtual void Unknown088();
-    virtual void Unknown090();
-    virtual void Unknown098();
-    virtual void Unknown0a0();
-    virtual void Unknown0a8();
+    virtual void SetAccelerationDecelerationMult();
+    virtual void GetPathRequest();
+    virtual void GetRequest();
+    virtual void GetPathingRequest();
+    virtual void GetPathType();
+    virtual void GetRequestType();
+    virtual void BuildRequest();
     virtual void UpdateMovement();   // slot 22 (+0xb0, name assumed)
 
     virtual void Update();
@@ -641,14 +641,14 @@ bool CombatEventSource_NotifyInternal_CombatPathStateChangeEvent(void*, void*);
 struct CombatPathController
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void* vf8(CombatPath*);
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Init();
+    virtual void Start();
+    virtual void Update();
+    virtual void* Finish(CombatPath*);
     uint8_t pad8[0x8];
     CombatPathController* next;
 };
@@ -680,10 +680,10 @@ struct __declspec(align(16)) NiPointerActor
 
 struct CombatPathStateChangeEvent
 {
-    Actor* m0;
-    CombatPath* m8;
-    int m10;
-    int m14;
+    Actor* pAttacker;
+    CombatPath* pPath;
+    int uiOldState;
+    int uiNewState;
 };
 
 extern float real_bf800000;
@@ -702,7 +702,7 @@ void CombatPath::Stop()
         while (controller != 0)
         {
             CombatPathController* next = controller->next;
-            controller->vf8(this);
+            controller->Finish(this);
             controller = next;
         }
         int hpref = this->hActor;
@@ -716,10 +716,10 @@ void CombatPath::Stop()
                 if ((((uint8_t)(this->Flags >> 4) & 1)) == 0)
                 {
                     CombatPathStateChangeEvent ev;
-                    ev.m0 = raw;
-                    ev.m8 = this;
-                    ev.m10 = eLastState;
-                    ev.m14 = this->eState;
+                    ev.pAttacker = raw;
+                    ev.pPath = this;
+                    ev.uiOldState = eLastState;
+                    ev.uiNewState = this->eState;
                     CombatEventSource_NotifyInternal_CombatPathStateChangeEvent(raw->pCombatController, &ev);
                 }
             }
@@ -806,13 +806,13 @@ protected:
 class CombatPathController {
 public:
     virtual void v0() {}
-    virtual void v1() {}
-    virtual void v2() {}
-    virtual void v3() {}
-    virtual void v4() {}
-    virtual void v5() {}
-    virtual void v6() {}
-    virtual void v7() {}
+    virtual void DeleteThis() {}
+    virtual void GetObjectType() {}
+    virtual void SaveGame() {}
+    virtual void LoadGame() {}
+    virtual void Init() {}
+    virtual void Start() {}
+    virtual void Update() {}
     virtual void stop(void* path);
     unsigned char pad_[8];
     CombatPathController* spNextController;
@@ -1013,7 +1013,7 @@ class TESObjectREFR
 {
 public:
 	uint64_t          unk00;      // 00
-	uint64_t          unk08;      // 08
+	uint64_t          SourceFiles_pArray;      // 08
 	uint64_t          unk10;      // 10
 	uint64_t          unk18;      // 18
 	BSHandleRefObject handleRef;  // 20
@@ -1726,9 +1726,9 @@ class CombatPath;
 
 class CombatPathController : public CombatObject {
 public:
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void SetCombatPath(CombatPath* apCombatPath);
     virtual void OnStateChanged(CombatPath* apCombatPath);
 
@@ -3269,13 +3269,13 @@ namespace ns_CombatPathRequestStraightPath_Build {
 struct BSPathingRequest
 {
     virtual void vf0(int);
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
@@ -4442,7 +4442,7 @@ void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t newSize)
 struct BGSWorldLocation {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pSpace;
 };
 
 
@@ -4455,7 +4455,7 @@ struct BSHandleRefObject {
 class TESObjectREFR {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     BSHandleRefObject handleRef;
@@ -4958,7 +4958,7 @@ extern "C" void* CombatPathDestinationActor_vftable;
 struct CombatPathDestinationActor {
     void* vtable;
     uint64_t unk08[6];
-    float unk38;
+    float fHeight;
 };
 
 extern "C" CombatPathDestinationActor* CombatPathDestinationActor_ctor(CombatPathDestinationActor* self, void* arg)
@@ -4966,7 +4966,7 @@ extern "C" CombatPathDestinationActor* CombatPathDestinationActor_ctor(CombatPat
     CombatPathDestinationRef_ctor(self, arg);
     self->vtable = &CombatPathDestinationActor_vftable;
     float value = Actor_GetHeight(arg);
-    self->unk38 = value;
+    self->fHeight = value;
     return self;
 }
 }   // namespace ns_CombatPathDestinationActor_ctor
@@ -5229,9 +5229,9 @@ extern "C" void* CombatPathDestinationFollowActor_vftable;
 struct CombatPathDestinationFollowActor {
     void* vtable;
     uint8_t unk08[0x30];
-    float f38;
+    float fHeight;
     uint8_t unk3c[0x4];
-    float f40;
+    float fAimHeading;
 };
 
 extern "C" CombatPathDestinationFollowActor* CombatPathDestinationFollowActor_ctor_Actor(CombatPathDestinationFollowActor* self, void* arg)
@@ -5240,9 +5240,9 @@ extern "C" CombatPathDestinationFollowActor* CombatPathDestinationFollowActor_ct
     self->vtable = &CombatPathDestinationActor_vftable;
     float a = Actor_GetHeight(arg);
     self->vtable = &CombatPathDestinationFollowActor_vftable;
-    self->f38 = a;
+    self->fHeight = a;
     float b = Actor_GetAimHeading(arg);
-    self->f40 = b;
+    self->fAimHeading = b;
     return self;
 }
 }   // namespace ns_CombatPathDestinationFollowActor_ctor_Actor
@@ -5348,7 +5348,7 @@ struct Form
 class CombatPathDestinationFollowActor
 {
 public:
-    virtual void v00();
+    virtual void CalculateRefLocation();
     virtual bool CombatPathDestinationFollowActor_UpdateRef(void* unused, Form* form);    // slot 1
 
     bool CombatPathDestinationRef_UpdateRef();
@@ -6344,18 +6344,18 @@ extern "C" void* CombatAnimatedPath_vftable;
 struct CombatAnimatedPath {
     void* vtable;
     uint64_t unk08[7];
-    uint32_t unk40;
-    uint32_t unk44;
-    uint32_t unk48;
+    uint32_t Destination_x;
+    uint32_t Destination_y;
+    uint32_t Destination_z;
 };
 
 extern "C" CombatAnimatedPath* CombatAnimatedPath_ctor(CombatAnimatedPath* self, void* apActor, uint32_t* arDestination, void* aParameters)
 {
     CombatPath_ctor(self, apActor, aParameters);
     self->vtable = &CombatAnimatedPath_vftable;
-    self->unk40 = arDestination[0];
-    self->unk44 = arDestination[1];
-    self->unk48 = arDestination[2];
+    self->Destination_x = arDestination[0];
+    self->Destination_y = arDestination[1];
+    self->Destination_z = arDestination[2];
     return self;
 }
 }   // namespace ns_CombatAnimatedPath_ctor

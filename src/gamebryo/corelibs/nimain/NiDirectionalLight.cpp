@@ -87,9 +87,9 @@ struct NiDirectionalLight {
     const void* vtable;
     uint8_t unk08[0x170 - 0x08];
     uint64_t unk170;
-    uint32_t unk178;
+    uint32_t m_kWorldDir_z;
     uint8_t unk17c[0x184 - 0x17c];
-    uint32_t unk184;
+    uint32_t kEffectColor_b;
 };
 
 NiDirectionalLight* NiDirectionalLight_ctor(NiDirectionalLight* light)
@@ -97,8 +97,8 @@ NiDirectionalLight* NiDirectionalLight_ctor(NiDirectionalLight* light)
     NiLight_ctor(light);
     light->vtable = &NiDirectionalLight_vftable;
     *(uint64_t*)&light->unk17c[0] = 0;
-    light->unk184 = 0;
-    light->unk178 = 0;
+    light->kEffectColor_b = 0;
+    light->m_kWorldDir_z = 0;
     light->unk170 = 0x3f800000;
     return light;
 }

@@ -95,10 +95,10 @@ class BaseFormComponent
 {
 public:
     virtual ~BaseFormComponent();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v5();
     virtual void v6();
     virtual const char* GetModel();

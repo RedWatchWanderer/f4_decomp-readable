@@ -43,7 +43,7 @@ public:
     };
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_name_m_start;
     uint32_t unk10;
     uint32_t unk14;
     int m_dimension;                          // src: reasoned name

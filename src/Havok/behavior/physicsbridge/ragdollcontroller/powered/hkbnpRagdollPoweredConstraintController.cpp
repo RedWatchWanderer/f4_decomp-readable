@@ -122,21 +122,21 @@ struct hkbRagdollControllerData {
 struct hkaSkeleton {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_parentIndices_m_data;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_bones_m_data;
     int m_numBones;
 };
 
 struct hknpRagdoll {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_data_m_pntr;
+    uint64_t m_world_m_pntr;
+    uint64_t m_bodyIds_m_data;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_constraintIds_m_data;
     uint64_t unk38;
     const hkaSkeleton* m_skeleton;
 };
@@ -164,8 +164,8 @@ class hknpRagdollMotorController {
 public:
     virtual ~hknpRagdollMotorController();
     virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void driveToPose();
 
     uint64_t unk08;
@@ -185,8 +185,8 @@ public:
 class hkbnpRagdollPoweredConstraintController : public hkbRagdollController {
 public:
     virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void driveToPose(const hkbRagdollControllerData& data, float deltaTime);
 
 protected:

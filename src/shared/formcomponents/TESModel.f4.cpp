@@ -49,10 +49,10 @@ class BaseFormComponent
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v5();
     virtual void v6();
     virtual void v7();
@@ -330,10 +330,10 @@ namespace BSTextureDB {
             }
         }
 
-        uint64_t unk08;
+        uint64_t cModel_pData;
         uint64_t unk10;
-        uint64_t unk18;
-        uint64_t unk20;
+        uint64_t pMaterialsA;
+        uint64_t pAddonsA;
         uint64_t unk28;
         long refCount;
         uint64_t unk38;
@@ -384,10 +384,10 @@ public:
     void QueueTextures(BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles>& arQueuedTask, uint32_t auiLoadLevel) const;
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t cModel_pData;
     BSResource::ID* pTextures;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint8_t ucNumTextures;
     uint8_t ucNumSRGBTextures;
 };

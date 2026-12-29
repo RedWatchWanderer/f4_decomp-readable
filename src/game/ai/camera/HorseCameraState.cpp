@@ -586,7 +586,7 @@ struct HorseCameraState {
     uint64_t field_0;
     uint64_t field_8;
     uint64_t field_10;
-    uint64_t field_18;
+    uint64_t rCamera;
     uint64_t field_20;
     uint64_t field_28;
     uint64_t field_30;
@@ -608,10 +608,10 @@ struct HorseCameraState {
     uint64_t field_b0;
     uint64_t field_b8;
     uint64_t field_c0;
-    uint64_t field_c8;
-    uint64_t field_d0;
-    uint64_t field_d8;
-    uint64_t field_e0;
+    uint64_t AnimatedBoneName_pData;
+    uint64_t p3rdPersonCameraObj;
+    uint64_t p3rdPersonFOVControl;
+    uint64_t spAnimatedBone_m_pObject;
     uint64_t field_e8;
     uint64_t field_f0;
     uint64_t field_f8;
@@ -623,8 +623,8 @@ struct HorseCameraState {
     uint64_t field_128;
     uint64_t field_130;
     BSUntypedPointerHandle target;
-    uint32_t field_13c;
-    uint8_t field_140;
+    uint32_t fLastHorseHeading;
+    uint8_t bAtMaxHorseAngle;
 };
 
 // src: modding community (F4SE) - g_invalidRefHandle
@@ -635,9 +635,9 @@ void ThirdPersonState_Revert(HorseCameraState* state);
 // with a zeroed companion field.
 void HorseCameraState_Revert(HorseCameraState* state) {
     ThirdPersonState_Revert(state);
-    state->field_140 = 0;
+    state->bAtMaxHorseAngle = 0;
     state->target = BSUntypedPointerHandle_21_5_hNull;
-    state->field_13c = 0;
+    state->fLastHorseHeading = 0;
 }
 }   // namespace ns_HorseCameraState_Revert
 
@@ -967,15 +967,15 @@ struct RefCounted {
 struct ThirdPersonState {
     void* vtable;
     uint8_t unk08[0xC0];
-    void* unkC8;
+    void* AnimatedBoneName_pData;
     uint8_t unkD0[0x10];
-    RefCounted* unkE0;
+    RefCounted* spAnimatedBone_m_pObject;
 };
 
 extern "C" void HorseCameraState_dtor(ThirdPersonState* self)
 {
     self->vtable = &ThirdPersonState_vftable;
-    RefCounted* ref = self->unkE0;
+    RefCounted* ref = self->spAnimatedBone_m_pObject;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
             reinterpret_cast<void(*)(RefCounted*)>(ref->vtable[1])(ref);

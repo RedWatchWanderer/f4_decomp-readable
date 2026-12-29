@@ -658,7 +658,7 @@ namespace ns_EyeTrackingService_ChangeEyeTarget {
 
 struct NiAVObject {
     virtual void V0();
-    virtual void V1();
+    virtual void DeleteThis();
     uint32_t refCount;
 };
 
@@ -673,7 +673,7 @@ struct NiPointerAV {
             }
             ptr = rhs;
             if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->refCount)) == 0) {
-                old->V1();
+                old->DeleteThis();
             }
         }
         return *this;
@@ -733,13 +733,13 @@ void ChangeEyeTarget(uint32_t auiHandle, const NiPointerAV& aspTarget) {
                 HeadTrackTargets[i].ptr = nullptr;
                 long count79 = _InterlockedDecrement(reinterpret_cast<long*>(&cur->refCount));
                 if (count79 == 0) {
-                    cur->V1();
+                    cur->DeleteThis();
                 }
                 NiAVObject* other = spEyeTrackingDebugSphere[i].ptr;
                 if (other) {
                     spEyeTrackingDebugSphere[i].ptr = nullptr;
                     if (_InterlockedDecrement(reinterpret_cast<long*>(&other->refCount)) == 0) {
-                        other->V1();
+                        other->DeleteThis();
                     }
                 }
                 WorldSaccadeTargets[i] = NiPoint3_ZERO;

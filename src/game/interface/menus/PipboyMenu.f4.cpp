@@ -126,7 +126,7 @@ struct Viewport
 struct Movie
 {
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void ProcessEvent();
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();

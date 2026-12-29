@@ -705,9 +705,9 @@ public:
 class BGSActionData : public ActionInput, public ActionOutput {
 public:
     BGSActionData(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget, Data aData)
-        : ActionInput(aePriority, apSource, apAction, apTarget, aData), unk58(0) {}
+        : ActionInput(aePriority, apSource, apAction, apTarget, aData), uiFlags(0) {}
     virtual ~BGSActionData() {}
-    unsigned int unk58;          // 0x58
+    unsigned int uiFlags;          // 0x58
 };
 class TESActionData : public BGSActionData {
 public:

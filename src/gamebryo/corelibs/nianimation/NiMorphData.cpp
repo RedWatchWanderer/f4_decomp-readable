@@ -52,7 +52,7 @@ public:
 
     void* unk08;
     uint32_t morphCount;    // 10
-    uint32_t unk14;
+    uint32_t m_uiNumVertsPerTarget;
     NiMorphTarget* morphs;  // 18
 };
 
@@ -301,13 +301,13 @@ struct NiMorphData {
     void* vtable;
     uint64_t unk08;
     uint64_t unk10;
-    void* unk18;
+    void* m_aMorphTargets;
 };
 
 extern "C" void NiMorphData_dtor(NiMorphData* self)
 {
     self->vtable = &NiMorphData_vftable;
-    void* p = self->unk18;
+    void* p = self->m_aMorphTargets;
     if (p != nullptr) {
         NiMorphData_MorphTarget_vector_deleting_dtor(p, 3);
     }

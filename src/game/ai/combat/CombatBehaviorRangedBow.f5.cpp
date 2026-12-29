@@ -83,7 +83,7 @@ struct CombatController
     uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;
     uint64_t unk040, unk048, unk050, unk058, unk060;
     BSPointerHandle<Actor> hAttacker;
-    uint32_t unk06c;
+    uint32_t hTarget_iBits;
     uint64_t unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8;
     uint64_t unk0b0, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8;
     uint64_t unk0f0, unk0f8, unk100, unk108, unk110, unk118, unk120, unk128;
@@ -94,7 +94,7 @@ struct CombatController
 
 struct CombatBehaviorController
 {
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, uiOwnerID, unk38;
     uint64_t unk40, unk48, unk50, unk58, unk60;
     CombatController* pCombatController;
 };
@@ -130,7 +130,7 @@ class CombatAnimation
 {
 public:
     enum ANIM { ANIM_BOW_RELEASE = 10 };
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, uiOwnerID, unk38;
     uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
     uint64_t unk80, unk88;
     CombatAnimation(Actor* apActor, ANIM aeAnim, ActionInput::Data aData);
@@ -143,12 +143,12 @@ class CombatProjectileAimController
 {
 public:
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28;
-    uint32_t unk30;
+    uint32_t uiOwnerID;
     uint32_t uiFlags;
     uint64_t unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70;
     uint64_t unk78, unk80, unk88, unk90, unk98, unkA0;
     float fReleaseTime;
-    uint32_t unkAC;
+    uint32_t Range_fMinRange;
     void SetBowDrawn() { uiFlags |= 0x100; }
     float GetReleaseTime() const { return fReleaseTime; }
     void SetReleaseTime(float f) { fReleaseTime = f; }

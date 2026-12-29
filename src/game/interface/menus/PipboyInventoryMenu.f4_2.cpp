@@ -375,10 +375,10 @@ class TESBoundObject {
 public:
     virtual ~TESBoundObject();
 
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t formFlags;
     uint32_t formID;
-    uint16_t unk18;
+    uint16_t sInGameFormFlags;
     uint8_t formType;
 };
 
@@ -421,8 +421,8 @@ public:
     void UpdateItem3D(int aiSelectedIndex);
     void DropCurrentItem(int aiSelectedIndex, uint32_t auiCount);
 
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t rDataObj;
+    uint64_t rMenuObj;
 };
 
 // Drops auiCount of the selected inventory entry, from all of its stacks, and updates the shown model when the

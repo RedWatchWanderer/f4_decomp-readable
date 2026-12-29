@@ -364,12 +364,12 @@ class MovementHandlerAgentPlayerControls
 {
 public:
     virtual void v00();
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
+    virtual void GetAgentType();
+    virtual void GetAgentSaveType();
+    virtual void GetPipelineStageInterface();
+    virtual void RegisterWithController();
+    virtual void GetDebugRenderingInterface();
+    virtual void Activate();
     virtual void Init(Stream* stream);     // 0x38
 
     void CheckIdleState();
@@ -767,7 +767,7 @@ class IMovementControllerRegisterInterface
 {
 public:
     virtual ~IMovementControllerRegisterInterface();
-    virtual void Unk_01();
+    virtual void RegisterInterface();
     virtual void Unk_02();
     virtual IMovementIdleAnimation* QueryInterface(const void* id);   // 0x18
 };

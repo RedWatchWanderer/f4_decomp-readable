@@ -72,11 +72,11 @@ struct BSAttachRefController {
     uint64_t unk08;
     uint16_t flags10;
     uint8_t unk12[0x36];
-    uint16_t field48;
+    uint16_t m_uFlags_Flags;
     uint8_t unk4a[0x42];
-    float field8c;
-    void* field90;
-    void* field98;
+    float Offset_m_fScale;
+    void* spParentRef_m_pObject;
+    void* spParentNode_m_pObject;
 };
 
 extern "C" BSAttachRefController* BSAttachRefController_ctor(BSAttachRefController* self)
@@ -84,17 +84,17 @@ extern "C" BSAttachRefController* BSAttachRefController_ctor(BSAttachRefControll
     void* vtable = &BSAttachRefController_vftable;
     uint16_t zero = 0;
     NiTimeController_ctor(self);
-    uint16_t* pfield48 = &self->field48;
-    void** pfield90 = &self->field90;
-    void** pfield98 = &self->field98;
-    float* pfield8c = &self->field8c;
+    uint16_t* pfield48 = &self->m_uFlags_Flags;
+    void** pfield90 = &self->spParentRef_m_pObject;
+    void** pfield98 = &self->spParentNode_m_pObject;
+    float* pfield8c = &self->Offset_m_fScale;
     self->vtable = vtable;
     *pfield48 = zero;
     *pfield90 = nullptr;
     *pfield98 = nullptr;
     *pfield8c = 1.0f;
-    NiTransform_MakeIdentity(&self->field48 + 4);
-    self->field48 = zero;
+    NiTransform_MakeIdentity(&self->m_uFlags_Flags + 4);
+    self->m_uFlags_Flags = zero;
     self->flags10 &= 0xffbf;
     return self;
 }

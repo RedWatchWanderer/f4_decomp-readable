@@ -55,13 +55,13 @@ struct PipboyLogData
     uint8_t pad0[0x98];
     unsigned char m98;
     uint8_t pad99[0x7];
-    void* ma0;
+    void* rStatTypeArray;
     uint8_t pada8[0xc];
-    int mb4;
-    int mb8;
-    int mbc;
+    int StatMap_uiSize;
+    int StatMap_uiFree;
+    int StatMap_uiLastFree;
     uint8_t padc0[0x10];
-    void* md0;
+    void* StatMap_pTable;
 };
 
 struct Object2
@@ -139,16 +139,16 @@ void PipboyLogData_Populate(PipboyLogData* apThis)
         value = 0;
     }
     result = TESObjectREFR_Events_RegisterForTrackedStatsEvent(value);
-    result2 = PipboyArray_Clear(apThis->ma0);
+    result2 = PipboyArray_Clear(apThis->rStatTypeArray);
     Object2* value11;
-    if (apThis->md0 != 0)
+    if (apThis->StatMap_pTable != 0)
     {
-        if (apThis->mb4 == 0)
+        if (apThis->StatMap_uiSize == 0)
         {
             goto L_91;
         }
-        value4 = apThis->md0;
-        value5 = apThis->mb4;
+        value4 = apThis->StatMap_pTable;
+        value5 = apThis->StatMap_uiSize;
         cur = (Object2*)value4;
         cur2 = value5;
         do
@@ -166,19 +166,19 @@ void PipboyLogData_Populate(PipboyLogData* apThis)
     }
     else
     {
-        value10 = apThis->md0;
-        apThis->mb4 = 0;
+        value10 = apThis->StatMap_pTable;
+        apThis->StatMap_uiSize = 0;
         value11 = (Object2*)value10;
     }
 L_91:
-    value13 = apThis->mb4;
+    value13 = apThis->StatMap_uiSize;
     cur4 = (Object3*)&PipboyLogData_VisibleStatTypes;
     count = 5;
-    apThis->mb8 = value13;
-    apThis->mbc = value13;
+    apThis->StatMap_uiFree = value13;
+    apThis->StatMap_uiLastFree = value13;
     do
     {
-        value16 = apThis->ma0;
+        value16 = apThis->rStatTypeArray;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             result5 = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -248,7 +248,7 @@ struct PipboyLogData {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t freeOffset;
-    uint64_t unkc0;
+    uint64_t StatMap_pTerminator;
     uint64_t unkc8;
     LogEntry* entries;
 };

@@ -146,9 +146,9 @@ public:
 
     void* unk00;
     void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
+    void* pNavMesh;
+    void* pNavMeshes;
+    void* spCell_pPtr;
     void* unk28;
 };
 
@@ -158,9 +158,9 @@ public:
 
     void* unk00;
     void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
+    void* Location_pNavMesh;
+    void* Location_pNavMeshes;
+    void* Location_spCell_pPtr;
     void* unk28;
     void* spActionAtNode_pPtr;
     void* unk38;
@@ -180,7 +180,7 @@ struct BSRayCastPathRequest {
 struct BSRayCastPath {
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
-    int32_t unk00;
+    int32_t eType;
     int32_t eResult;
     BSTArray<BSPathingNode> Nodes;
 };

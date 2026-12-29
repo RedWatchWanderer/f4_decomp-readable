@@ -314,7 +314,7 @@ struct NiAVObject {
     void *collision;
     uint64_t flags;
     void *userData;
-    float fade;
+    float fFadeAmount;
     unsigned char multType, meshLOD, currentLOD, previousLOD;
 };
 struct ShaderVector {
@@ -1763,8 +1763,8 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
         }
     }
     if (apCurrentPass->eAccumulationHint == 10) {
-        const float fade = (apCurrentPass->ucLODMode & 0x80) > 0 ? property->fadeNode->meshLODFade : property->fadeNode->currentFade;
-        SetStencil(11, static_cast<uint8_t>(static_cast<unsigned>(fade * 31.0f)));
+        const float fFadeAmount = (apCurrentPass->ucLODMode & 0x80) > 0 ? property->fadeNode->meshLODFade : property->fadeNode->currentFade;
+        SetStencil(11, static_cast<uint8_t>(static_cast<unsigned>(fFadeAmount * 31.0f)));
     } else {
         unsigned int stencilRef = property->stencilRef;
         if (stencilRef) {

@@ -133,13 +133,13 @@ class ImageSpaceEffect {
 public:
     virtual ~ImageSpaceEffect();
     virtual void Render(BSTriShape* apGeometry, ImageSpaceEffectParam* apParam);
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void Dispatch();
+    virtual void Setup();
+    virtual void Shutdown();
+    virtual void BorrowTextures();
+    virtual void ReturnTextures();
+    virtual void UpdateComputeShaderParam();
+    virtual void IsActive();
     virtual bool UpdateParams(ImageSpaceEffectParam* apParam);
 
     void SetTexture(int aiIndex, ImageSpaceTexture* apTex, BSGraphics::TextureFilterMode aiFilterMode);

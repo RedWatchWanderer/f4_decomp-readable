@@ -233,14 +233,14 @@ class hkpRagdollLimitsData
 {
 public:
     uint8_t unknown000[0xb6];
-    uint8_t unknown0b6;
+    uint8_t m_atoms_m_coneLimit_m_memOffsetToAngleOffset;
 };
 
 void hkpRagdollLimitsData_setConeLimitStabilization(hkpRagdollLimitsData* object, uint8_t enabled)
 {
     uint8_t value = (enabled != 0);
     value <<= 4;
-    object->unknown0b6 = value;
+    object->m_atoms_m_coneLimit_m_memOffsetToAngleOffset = value;
 }
 }   // namespace ns_hkpRagdollLimitsData_setConeLimitStabilization
 

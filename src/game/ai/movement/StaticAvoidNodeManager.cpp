@@ -95,9 +95,9 @@ struct SubObject {};
 
 struct StaticAvoidNodeManager {
     virtual void vf0() {}
-    virtual void vf1() {}
-    virtual void vf2() {}
-    virtual void vf3() {}
+    virtual void AddAvoidNode() {}
+    virtual void RemoveAvoidNode() {}
+    virtual void GetAvoidNodesForNavmesh() {}
     virtual void vf4() {}
     virtual void vf5() {}
 
@@ -699,8 +699,8 @@ struct NavPoint
 struct StaticAvoidNode
 {
     NavPoint kPoint;
-    uint32_t unk0C;
-    uint32_t unk10;
+    uint32_t fRadius;
+    uint32_t uiFlags;
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>

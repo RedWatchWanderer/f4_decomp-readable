@@ -223,7 +223,7 @@ extern "C" void* NiFloatsExtraDataController_vftable;
 struct NiFloatsExtraDataController {
     void* vtable;
     uint8_t unk08[0x58];
-    uint32_t unk60;
+    uint32_t m_iFloatsExtraDataIndex;
     uint8_t unk64[0x4];
     uint8_t unk68[0x10];
 };
@@ -232,7 +232,7 @@ extern "C" NiFloatsExtraDataController* NiFloatsExtraDataController_ctor_BSFixed
 {
     NiExtraDataController_ctor_BSFixedString(self);
     self->vtable = &NiFloatsExtraDataController_vftable;
-    self->unk60 = iFloatsExtraDataIndex;
+    self->m_iFloatsExtraDataIndex = iFloatsExtraDataIndex;
     BSFixedString_ctor_char(&self->unk68, 0);
     return self;
 }
@@ -441,17 +441,17 @@ extern "C" void* NiFloatsExtraDataController_vftable;
 struct NiFloatsExtraDataController {
     void* vtable;
     uint8_t unk08[0x58];
-    uint32_t unk60;
+    uint32_t m_iFloatsExtraDataIndex;
     uint8_t unk64[4];
-    uint64_t unk68;
+    uint64_t m_kCtlrID_pData;
 };
 
 extern "C" NiFloatsExtraDataController* NiFloatsExtraDataController_ctor(NiFloatsExtraDataController* self)
 {
     NiExtraDataController_ctor(self);
-    self->unk60 = 0xFFFFFFFF;
+    self->m_iFloatsExtraDataIndex = 0xFFFFFFFF;
     self->vtable = &NiFloatsExtraDataController_vftable;
-    BSFixedString_ctor_char(&self->unk68, 0);
+    BSFixedString_ctor_char(&self->m_kCtlrID_pData, 0);
     return self;
 }
 }   // namespace ns_NiFloatsExtraDataController_ctor

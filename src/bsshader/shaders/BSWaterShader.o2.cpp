@@ -74,17 +74,17 @@ struct ID3D11DeviceContext
     virtual long QueryInterface(const struct _GUID& riid, void** object);
     virtual unsigned long AddRef();
     virtual unsigned long Release();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
+    virtual void GetDevice();
+    virtual void GetPrivateData();
+    virtual void SetPrivateData();
+    virtual void SetPrivateDataInterface();
     virtual void VSSetConstantBuffers(unsigned int startSlot, unsigned int bufferCount, ID3D11Buffer* const* buffers);
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
+    virtual void PSSetShaderResources();
+    virtual void PSSetShader();
+    virtual void PSSetSamplers();
+    virtual void VSSetShader();
+    virtual void DrawIndexed();
+    virtual void Draw();
     virtual long Map(ID3D11Resource* resource, unsigned int subresource, D3D11_MAP mapType, unsigned int mapFlags,
                      D3D11_MAPPED_SUBRESOURCE* mapped);
     virtual void Unmap(ID3D11Resource* resource, unsigned int subresource);

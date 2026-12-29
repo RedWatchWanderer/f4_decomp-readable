@@ -364,9 +364,9 @@ class hkTrackerLayoutHandler {
 public:
     virtual void v0() = 0;
     virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
+    virtual void getReferences() = 0;
     virtual hk_size_t getSize(const hkTrackerTypeTreeNode* type, hkTrackerLayoutCalculator* calc) = 0;
 };
 
@@ -924,16 +924,16 @@ public:
 
     static hkMemoryTracker& __cdecl getInstance() throw();
 
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
+    virtual void onNewReferencedObject();
+    virtual void onDeleteReferencedObject();
+    virtual void onNewObject();
+    virtual void onDeleteObject();
+    virtual void onNewRaw();
+    virtual void onDeleteRaw();
+    virtual void addTypeDefinition();
+    virtual void clearTypeDefinitions();
+    virtual void findTypeDefinition();
+    virtual void getClassType();
     virtual hk_size_t getAllTypeDefinitions(const TypeDefinition** out) throw();
 };
 
@@ -1281,7 +1281,7 @@ namespace ns_hkArray_hkTrackerTypeLayout_Member_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2540,7 +2540,7 @@ namespace ns_hkArrayBase_hkTrackerTypeLayout_Member_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2859,7 +2859,7 @@ namespace ns_hkArray_clearAndDeallocate_hkTrackerTypeLayout {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

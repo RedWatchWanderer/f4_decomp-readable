@@ -123,9 +123,9 @@ struct BSStringInit {
 
 struct SavefileMetadata {
   char fileID[MAX_PATH];
-  unsigned unk104;
-  unsigned unk108;
-  unsigned __int64 unk110;
+  unsigned CreationTimestamp_dwLowDateTime;
+  unsigned CreationTimestamp_dwHighDateTime;
+  unsigned __int64 PlayerLevel;
   unsigned __int64 unk118;
   unsigned __int64 playerID;
   BSStringInit playerName;
@@ -136,8 +136,8 @@ struct SavefileMetadata {
     unsigned all;
     bool flag[4];
   } unk158;
-  bool unk15c;
-  SavefileMetadata() : unk110(0), unk118(0), playerID(0), unk15c(false) {
+  bool Survival;
+  SavefileMetadata() : PlayerLevel(0), unk118(0), playerID(0), Survival(false) {
     memset(fileID, 0, sizeof(fileID));
   }
   ~SavefileMetadata() { SavefileMetadata_dtor(this); }

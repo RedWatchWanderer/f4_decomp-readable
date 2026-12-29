@@ -265,7 +265,7 @@ bool BSDistantTreeShaderProperty_SetupGeometry(const BSDistantTreeShaderProperty
 namespace ns_BSDistantTreeShaderProperty_GetRenderPasses {
 struct BSRenderPass {
     uint8_t unk00[0x4c];
-    uint8_t unk4C;
+    uint8_t eAccumulationHint;
 };
 
 struct RenderPassList {
@@ -294,7 +294,7 @@ RenderPassList* BSDistantTreeShaderProperty::GetRenderPasses(void* geometry, uin
     if (renderMode - 22 <= 1)
         return BSShaderProperty_GetSilhouetteRenderPass(geometry);
     if (renderPasses.head == 0)
-        renderPasses.BSShaderProperty_RenderPassArray_Add(BSDistantTreeShader_pInstance, this, geometry, 0, false, 0, 0, 0, 0)->unk4C = 8;
+        renderPasses.BSShaderProperty_RenderPassArray_Add(BSDistantTreeShader_pInstance, this, geometry, 0, false, 0, 0, 0, 0)->eAccumulationHint = 8;
     return &renderPasses;
 }
 }   // namespace ns_BSDistantTreeShaderProperty_GetRenderPasses
@@ -311,8 +311,8 @@ public:
     void* GetRenderDepthPass(void* param);
 
     void* unk00; void* unk08; void* unk10; void* unk18;
-    void* unk20; void* unk28; void* unk30; void* unk38;
-    void* unk40; void* unk48; void* unk50; void* unk58;
+    void* pExtra; void* unk28; void* unk30; void* unk38;
+    void* kDebugRenderPassList_pPassList; void* unk48; void* unk50; void* unk58;
     void* unk60; void* unk68; void* unk70; void* unk78;
     void* property;
 };

@@ -171,7 +171,7 @@ public:
     unsigned __int64 unk20;
     unsigned int m_uFlags;       // 0x28 (NiTFlags<unsigned int,BGSScene>::Flags)
     unsigned int unk2C;
-    unsigned __int64 unk30;
+    unsigned __int64 PhasesA_pBuffer;
     unsigned __int64 unk38;
     unsigned __int64 unk40;
     unsigned __int64 ActorsA_pBuffer;

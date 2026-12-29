@@ -1104,17 +1104,17 @@ struct ListItem
 class BGSEntryPointPerkEntry
 {
 public:
-    virtual void Unk00();
-    virtual void Unk08();
+    virtual void CheckConditionFilters();
+    virtual void GetFunction();
     virtual PerkEffect* GetEffect();                       // 0x10
     virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual void Unk40();
-    virtual void Unk48();
-    virtual void Unk50();
+    virtual void GetType();
+    virtual void ClearData();
+    virtual void InitItem();
+    virtual void Load();
+    virtual void SetConditionParams();
+    virtual void SetParent();
+    virtual void GetID();
     virtual void Unk58();
     void ApplyPerkEntry(Context* context);
 };
@@ -1528,7 +1528,7 @@ class NiObject {
 public:
     virtual void v00();
     virtual void v01();
-    virtual void v02();
+    virtual void GetRTTI();
     virtual void DeleteThis(uint32_t flags);
 };
 
@@ -1603,13 +1603,13 @@ struct Object3;
 struct BGSPerk
 {
     uint8_t pad0[0x10];
-    unsigned int m10; // +0x10
+    unsigned int iFormFlags; // +0x10
     uint8_t pad14[0x4c];
     unsigned char m60; // +0x60
     uint8_t pad61[0x7];
-    void* m68; // +0x68
+    void* PerkEntries_pBuffer; // +0x68
     uint8_t pad70[0x8];
-    int m78; // +0x78
+    int PerkEntries_iSize; // +0x78
     uint8_t pad7c[0x4];
     int m80; // +0x80
     uint8_t pad84[0x4];
@@ -1645,26 +1645,26 @@ void* RTDynamicCast(void*, int, void*, void*, int);
 void BGSPerk_InitItemImpl(BGSPerk* apThis)
 {
     int tmp;
-    if ((((uint8_t)(apThis->m10 >> 3) & 1)) == 0)
+    if ((((uint8_t)(apThis->iFormFlags >> 3) & 1)) == 0)
     {
         TESCondition_InitItem(&apThis->m60, apThis);
         void* value2;
-        if (apThis->m78 == 0)
+        if (apThis->PerkEntries_iSize == 0)
         {
             value2 = 0;
         }
         else
         {
-            value2 = apThis->m68;
+            value2 = apThis->PerkEntries_pBuffer;
         }
         void* value4;
-        if (apThis->m78 == 0)
+        if (apThis->PerkEntries_iSize == 0)
         {
             value4 = 0;
         }
         else
         {
-            value4 = (uint8_t*)apThis->m68 + ((unsigned __int64)(unsigned int)apThis->m78) * 8;
+            value4 = (uint8_t*)apThis->PerkEntries_pBuffer + ((unsigned __int64)(unsigned int)apThis->PerkEntries_iSize) * 8;
         }
         Object2* value7 = (Object2*)value2;
         if ((void*)value2 != (void*)value4)
@@ -2299,17 +2299,17 @@ extern "C" BSTEventSource<PerkAdded::Event>* PerkAdded_QEventSource();
 class BGSPerkEntry
 {
 public:
-    virtual void vf00();
-    virtual void vf08();
-    virtual void vf10();
+    virtual void CheckConditionFilters();
+    virtual void GetFunction();
+    virtual void GetFunctionData();
     virtual void vf18();
-    virtual void vf20();
-    virtual void vf28();
-    virtual void vf30();
-    virtual void vf38();
-    virtual void vf40();
-    virtual void vf48();
-    virtual void vf50();
+    virtual void GetType();
+    virtual void ClearData();
+    virtual void InitItem();
+    virtual void Load();
+    virtual void SetConditionParams();
+    virtual void SetParent();
+    virtual void GetID();
     virtual void ApplyPerkEntry(Actor* apActor);
     virtual void RemovePerkEntry(Actor* apActor);
 
@@ -2340,12 +2340,12 @@ public:
     void ApplyPerk(Actor* apActor, unsigned char acOldRank, unsigned char acNewRank);
 
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t TextureName_pData;
     uint64_t kData;
     void* pPerkConditions;
     BSTArray<BGSPerkEntry*> PerkEntries;
@@ -2451,16 +2451,16 @@ namespace ns_BGSPerk_AddPerkEntryPoints {
 class BGSPerkEntry {
 public:
     virtual ~BGSPerkEntry();
-    virtual void Slot1();
-    virtual void Slot2();
+    virtual void GetFunction();
+    virtual void GetFunctionData();
     virtual void Slot3();
     virtual int GetType();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
+    virtual void ClearData();
+    virtual void InitItem();
+    virtual void Load();
+    virtual void SetConditionParams();
+    virtual void SetParent();
+    virtual void GetID();
     virtual void ApplyToActor(Actor* apActor);
     uint8_t cRank;
 };
@@ -3203,9 +3203,9 @@ namespace ns_BSTArray_ForEach_BGSPerkEntry_ArrayElementDeleter {
 class BGSPerkEntry
 {
 public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void CheckConditionFilters();
+    virtual void GetFunction();
+    virtual void GetFunctionData();
     virtual void DeleteThis(uint32_t auiFlags);
 };
 
@@ -3510,15 +3510,15 @@ public:
     bool IsDeletedFlagSet() const { return (static_cast<uint8_t>(iFormFlags >> 5) & 1) != 0; }
 
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t TextureName_pData;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t PerkConditions_pHead;
+    uint64_t PerkEntries_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
     BGSPerk* pNextPerk;

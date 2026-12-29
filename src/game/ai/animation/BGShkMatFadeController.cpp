@@ -356,8 +356,8 @@ public:
 
 class BGShkMatFadeController : public BShkNonTransformController {
 public:
-    float fFade;
-    BGShkMatFadeController() : fFade(3.402820018375656e+38f) {}
+    float fLastFade;
+    BGShkMatFadeController() : fLastFade(3.402820018375656e+38f) {}
     virtual ~BGShkMatFadeController();
     static void* operator new(size_t size) { return GetMemoryManager().Allocate(size, 0, false); }
 };

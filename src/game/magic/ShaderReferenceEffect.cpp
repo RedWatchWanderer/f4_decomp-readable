@@ -91,11 +91,11 @@ struct ShaderReferenceEffect
     uint8_t pada9[0x7];
     unsigned char mb0; // +0xb0
     uint8_t padb1[0x1f];
-    Object5* md0; // +0xd0
-    Object4* md8; // +0xd8
-    Object3* me0; // +0xe0
+    Object5* spTextureShaderTexture_m_pObject; // +0xd0
+    Object4* spTextureBlockOutTexture_m_pObject; // +0xd8
+    Object3* spTexturePaletteTexture_m_pObject; // +0xe0
     uint8_t pade8[0x18];
-    Object2* m100; // +0x100
+    Object2* spLastRootNode_m_pObject; // +0x100
 };
 
 struct Object2
@@ -141,35 +141,35 @@ void ShaderReferenceEffect_dtor(ShaderReferenceEffect* apThis)
 {
     apThis->m0 = ShaderReferenceEffect_vftable;
     ReferenceEffect_Detach(apThis);
-    if (apThis->m100 != 0)
+    if (apThis->spLastRootNode_m_pObject != 0)
     {
-        Object2* value2 = apThis->m100;
-        long count0 = _InterlockedDecrement((long*)&apThis->m100->m8);
+        Object2* value2 = apThis->spLastRootNode_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apThis->spLastRootNode_m_pObject->m8);
         if (count0 == 0)
         {
             value2->vf1();
         }
     }
-    if (apThis->me0 != 0)
+    if (apThis->spTexturePaletteTexture_m_pObject != 0)
     {
-        Object3* value4 = apThis->me0;
-        if (_InterlockedDecrement((long*)&apThis->me0->m8) == 0)
+        Object3* value4 = apThis->spTexturePaletteTexture_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spTexturePaletteTexture_m_pObject->m8) == 0)
         {
             value4->vf1();
         }
     }
-    if (apThis->md8 != 0)
+    if (apThis->spTextureBlockOutTexture_m_pObject != 0)
     {
-        Object4* value6 = apThis->md8;
-        if (_InterlockedDecrement((long*)&apThis->md8->m8) == 0)
+        Object4* value6 = apThis->spTextureBlockOutTexture_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spTextureBlockOutTexture_m_pObject->m8) == 0)
         {
             value6->vf1();
         }
     }
-    if (apThis->md0 != 0)
+    if (apThis->spTextureShaderTexture_m_pObject != 0)
     {
-        Object5* value8 = apThis->md0;
-        if (_InterlockedDecrement((long*)&apThis->md0->m8) == 0)
+        Object5* value8 = apThis->spTextureShaderTexture_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spTextureShaderTexture_m_pObject->m8) == 0)
         {
             value8->vf1();
         }
@@ -400,77 +400,77 @@ struct Object4;
 struct ShaderReferenceEffect
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void vf52();
-    virtual void vf53();
-    virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
-    virtual void vf59();
-    virtual void vf60();
-    virtual void vf61();
-    virtual void vf62();
-    virtual void vf63();
-    virtual void vf64();
-    virtual void* vf65();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void Initialize();
+    virtual void Attach();
+    virtual void Detach();
+    virtual void Update();
+    virtual void Get3D();
+    virtual void GetManagerHandlesSaveLoad();
+    virtual void GetClearWhenCellIsUnloaded();
+    virtual void GetType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void FinishLoadGame();
+    virtual void IsInterfaceEffect();
+    virtual void SetInterfaceEffect();
+    virtual void GetStackable();
+    virtual void GetStackableMatch();
+    virtual void Push();
+    virtual void Pop();
+    virtual void HandleDeferredDeleteImpl();
+    virtual void Init();
+    virtual void Suspend();
+    virtual void Resume();
+    virtual void Update3D();
+    virtual void ClearTarget();
+    virtual void UpdateParentCell();
+    virtual void UpdatePosition();
+    virtual void* GetAttachRoot();
     uint8_t pad8[0x30];
-    int m38; // +0x38
+    int hTarget_iBits; // +0x38
     uint8_t pad3c[0xc];
     unsigned char m48; // +0x48
     uint8_t pad49[0xf];
-    unsigned char m58; // +0x58
+    unsigned char Particles_bHasData; // +0x58
     uint8_t pad59[0x97];
     void* pEffectData; // +0xf0
     void* pEffectShaderData; // +0xf8
@@ -511,7 +511,7 @@ void ShaderReferenceEffect_Suspend(ShaderReferenceEffect* apThis)
         apThis->uiFlags = apThis->uiFlags | 0x20;
         if (apThis->pEffectData != 0 && apThis->pEffectShaderData != 0)
         {
-            int value2 = apThis->m38;
+            int value2 = apThis->hTarget_iBits;
             tmp = 0;
             tmp2 = value2;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &tmp);
@@ -525,7 +525,7 @@ void ShaderReferenceEffect_Suspend(ShaderReferenceEffect* apThis)
                     if ((((uint8_t)(tmp->m10 >> 5) & 1)) == 0)
                     {
                         void* value4 = tmp;
-                        void* result2 = apThis->vf65();
+                        void* result2 = apThis->GetAttachRoot();
                         TESEffectShader_StopEffectShader(apThis->pEffectData, result2, apThis->pEffectShaderData);
                         value7 = value4;
                     }
@@ -533,7 +533,7 @@ void ShaderReferenceEffect_Suspend(ShaderReferenceEffect* apThis)
                 }
                 value9 = (Object3*)value8;
             }
-            if (apThis->m58 != 0)
+            if (apThis->Particles_bHasData != 0)
             {
                 BSMagicShaderParticles_Remove(&apThis->m48);
             }
@@ -885,53 +885,53 @@ class ReferenceEffect
 {
 public:
     virtual ~ReferenceEffect();
-    virtual void vf01();
-    virtual void vf02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf03();
     virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void Initialize();
+    virtual void Attach();
+    virtual void Detach();
+    virtual void Update();
+    virtual void Get3D();
+    virtual void GetManagerHandlesSaveLoad();
+    virtual void GetClearWhenCellIsUnloaded();
+    virtual void GetType();
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);    // slot 48
 
     uint8_t pad08[0x48 - 0x08];
@@ -1023,15 +1023,15 @@ public:
     void Push();
 
     unsigned char unknown010[0xE8];
-    void* unknown0F8;   // 0F8
+    void* pEffectShaderData;   // 0F8
     unsigned char unknown100[0x1C];
-    uint32_t unknown11C;   // 11C
+    uint32_t uiPushCount;   // 11C
 };
 
 void ShaderReferenceEffect::Push()
 {
-    if (unknown0F8)
-        ++unknown11C;
+    if (pEffectShaderData)
+        ++uiPushCount;
 }
 }   // namespace ns_ShaderReferenceEffect_Push
 
@@ -1599,8 +1599,8 @@ __declspec(noalias) void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWo
 
 struct NiNode {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual NiNode* unk20();
 };
@@ -1677,37 +1677,37 @@ extern GlobalObj* pPlayer_2;
 
 struct BSEffectShaderData {
     void* unk00;
-    void* unk08;
+    void* pNodeFilterFunction;
 };
 
 struct TESEffectShader {
     uint8_t unk00[0xe8];
-    uint32_t unkE8;
+    uint32_t Data_uiFlags;
     uint8_t unkEC[8];
-    uint8_t unkF4;
+    uint8_t Data_ucBoneDepth;
     BSEffectShaderData* CreateEffectShaderData(RootNode* obj, NiTexture* a, NiTexture* b, NiTexture* c);
     unsigned int TESEffectShader_StartEffectShader(RootNode* obj, BSEffectShaderData* data, bool flag);
 };
 
 struct ShaderReferenceEffect {
-    virtual void unk00(); virtual void unk08(); virtual void unk10(); virtual void unk18();
-    virtual void unk20(); virtual void unk28(); virtual void unk30(); virtual void unk38();
-    virtual void unk40(); virtual void unk48(); virtual void unk50(); virtual void unk58();
-    virtual void unk60(); virtual void unk68(); virtual void unk70(); virtual void unk78();
-    virtual void unk80(); virtual void unk88(); virtual void unk90(); virtual void unk98();
-    virtual void unkA0(); virtual void unkA8(); virtual void unkB0(); virtual void unkB8();
-    virtual void unkC0(); virtual void unkC8(); virtual void unkD0(); virtual void unkD8();
-    virtual void unkE0(); virtual void unkE8(); virtual void unkF0(); virtual void unkF8();
-    virtual void unk100(); virtual void unk108(); virtual void unk110(); virtual void unk118();
-    virtual void unk120(); virtual void unk128(); virtual void unk130(); virtual void unk138();
-    virtual void unk140(); virtual void unk148(); virtual void unk150(); virtual void unk158();
-    virtual void unk160(); virtual void unk168(); virtual void unk170(); virtual void unk178();
-    virtual void unk180(); virtual void unk188(); virtual void unk190(); virtual void unk198();
-    virtual void unk1A0(); virtual void unk1A8(); virtual void unk1B0(); virtual void unk1B8();
-    virtual void unk1C0(); virtual void unk1C8(); virtual void unk1D0(); virtual void unk1D8();
-    virtual void unk1E0(); virtual void unk1E8(); virtual void unk1F0(); virtual void unk1F8();
-    virtual void unk200();
-    virtual RootNode* unk208();
+    virtual void unk00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void unk18();
+    virtual void unk20(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
+    virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
+    virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary();
+    virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
+    virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
+    virtual void Initialize(); virtual void Attach(); virtual void Detach(); virtual void Update();
+    virtual void Get3D(); virtual void GetManagerHandlesSaveLoad(); virtual void GetClearWhenCellIsUnloaded(); virtual void GetType();
+    virtual void SaveGame(); virtual void LoadGame(); virtual void FinishLoadGame(); virtual void IsInterfaceEffect();
+    virtual void SetInterfaceEffect(); virtual void GetStackable(); virtual void GetStackableMatch(); virtual void Push();
+    virtual void Pop(); virtual void HandleDeferredDeleteImpl(); virtual void Init(); virtual void Suspend();
+    virtual void Resume(); virtual void Update3D(); virtual void ClearTarget(); virtual void UpdateParentCell();
+    virtual void UpdatePosition();
+    virtual RootNode* GetAttachRoot();
 
     uint8_t pad08[0x28];
     Unk30Obj* targetObj;
@@ -1738,12 +1738,12 @@ void ShaderReferenceEffect::StartParticleShaders()
     TargetPointer sptarget;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(targetHandle, sptarget);
 
-    RootNode* root = unk208();
+    RootNode* root = GetAttachRoot();
     target = sptarget.ptr;
 
     if (Particles.unk10 && root)
     {
-        uint32_t applyFlags = effectShader->unkF4;
+        uint32_t applyFlags = effectShader->Data_ucBoneDepth;
         NiNode* node = root->unk20();
         Particles.BSMagicShaderParticles_Apply_NiNode(node, applyFlags);
         if (target && target->pParentCell)
@@ -1769,14 +1769,14 @@ void ShaderReferenceEffect::StartParticleShaders()
         }
     }
 
-    if (!(effectShader->unkE8 & 1))
+    if (!(effectShader->Data_uiFlags & 1))
     {
         if (!shaderData)
             shaderData = effectShader->CreateEffectShaderData(root, shaderTexture, blockOutTexture, paletteTexture);
         if (flag)
         {
-            uint8_t selector = static_cast<uint8_t>(effectShader->unkE8 >> 10) & 1;
-            shaderData->unk08 = selector
+            uint8_t selector = static_cast<uint8_t>(effectShader->Data_uiFlags >> 10) & 1;
+            shaderData->pNodeFilterFunction = selector
                 ? reinterpret_cast<void*>(&CombinedNodeFilterFunction) : reinterpret_cast<void*>(&MagicNodeFilterFunction_address);
         }
         effectShader->TESEffectShader_StartEffectShader(root, shaderData, false);

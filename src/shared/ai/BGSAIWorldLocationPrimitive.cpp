@@ -35,9 +35,9 @@ public:
     BGSAIWorldLocationPrimitive();
     virtual ~BGSAIWorldLocationPrimitive() {}
 
-    uint32_t unk08;
+    uint32_t hRef_iBits;
     uint32_t unk0c;
-    uint64_t unk10;
+    uint64_t pPrim;
     float radiusInner;
     float radiusOuter;
     float radiusFallback;
@@ -59,8 +59,8 @@ public:
 
 BGSAIWorldLocationPrimitive::BGSAIWorldLocationPrimitive()
 {
-    unk08 = 0;
-    unk10 = 0;
+    hRef_iBits = 0;
+    pPrim = 0;
     radiusInner = NiPoint3_INFINITY_POINT3;
     radiusOuter = NiPoint3_INFINITY_POINT3_y;
     radiusFallback = NiPoint3_INFINITY_POINT3_z;

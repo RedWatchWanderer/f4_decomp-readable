@@ -349,15 +349,15 @@ struct MovementSpeedData {
 
 struct IMovementState {
     virtual void VFunc00();
-    virtual void VFunc08();
-    virtual void VFunc10();
-    virtual void VFunc18();
-    virtual void VFunc20();
-    virtual void VFunc28();
-    virtual void VFunc30();
-    virtual void VFunc38();
-    virtual void VFunc40();
-    virtual void VFunc48();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
     virtual bool DoGetMovementSpeeds(MovementSpeedData& outData) const;
 
     float GetMinSpeed() const;

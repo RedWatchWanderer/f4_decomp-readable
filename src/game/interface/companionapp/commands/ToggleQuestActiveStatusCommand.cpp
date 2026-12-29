@@ -146,7 +146,7 @@ public:
 	uint32_t id;       // 0x08
 	uint8_t unk0C[0x1c];
 	uint32_t questID;  // 0x28
-	uint32_t unk2C;
+	uint32_t uiInstanceId;
 	int32_t valueType;  // 0x30
 
 	PipboyCommandResult* DoValidate();

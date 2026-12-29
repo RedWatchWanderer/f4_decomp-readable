@@ -217,17 +217,17 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
-    CombatPathDestinationActor() : unk78(0) {}
+    CombatPathDestinationActor() : fHeight(0) {}
     virtual ~CombatPathDestinationActor();
-    int unk78;
+    int fHeight;
 };
 
 template <class Base, class Request, class Destination>
@@ -2433,9 +2433,9 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
@@ -3327,7 +3327,7 @@ class CombatPathRequestFlight
 public:
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 
-    void* unk00;   // +00
+    void* spRequest_pPtr;   // +00
 };
 
 // src: RTTI (CombatPathDestinationLocation)
@@ -3810,9 +3810,9 @@ public:
 class CombatPathDestinationLocations  // src: RTTI
 {
 public:
-	CombatPathDestinationLocations() : unk00(0) {}
+	CombatPathDestinationLocations() : DestinationArray_pBuffer(0) {}
 
-	void*      unk00;      // 00
+	void*      DestinationArray_pBuffer;      // 00
 	LocationArray locations;  // 08
 };
 
@@ -4277,17 +4277,17 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
-    CombatPathDestinationActor() : unk78(0) {}
+    CombatPathDestinationActor() : fHeight(0) {}
     virtual ~CombatPathDestinationActor();
-    int unk78;
+    int fHeight;
 };
 
 template <class Base, class Request, class Destination>
@@ -4435,9 +4435,9 @@ public:
 
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    CombatPathDestinationRef() : unk68(0) {}
+    CombatPathDestinationRef() : hRef_iBits(0) {}
     virtual ~CombatPathDestinationRef();
-    int unk68;
+    int hRef_iBits;
     Range2_b range6c;
 };
 
@@ -6181,7 +6181,7 @@ public:
 class CombatObjectBase : public NiRefObject
 {
 public:
-    virtual void Unk_01();
+    virtual void DeleteThis();
 };
 
 class CombatObjectSaveLoadManager;
@@ -6197,7 +6197,7 @@ public:
 class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>
 {
 public:
-    virtual void Unk_03();
+    virtual void SaveGame();
 };
 
 class CombatPath : public CombatObject
@@ -6210,18 +6210,18 @@ public:
         bounds[1] = -FLT_MAX;
         bounds[2] = -FLT_MAX;
         bounds[3] = -FLT_MAX;
-        unk30 = 0;
-        unk38 = 0;
+        spPathController_m_pObject = 0;
+        Flags_Flags = 0;
     }
 
-    virtual void Unk_04();
+    virtual void LoadGame();
 
     AtomicFlags unk10;
-    uint32_t unk14;
+    uint32_t eState;
     uint64_t unk18;
     float bounds[4];
-    void* unk30;
-    uint32_t unk38;
+    void* spPathController_m_pObject;
+    uint32_t Flags_Flags;
 };
 
 class CombatPathRequestStandard
@@ -6253,23 +6253,23 @@ public:
 class CombatPathDestinationRef : public CombatPathDestinationLocation
 {
 public:
-    CombatPathDestinationRef() : unk68(0), unk6C(-FLT_MAX), unk70(-FLT_MAX) {}
+    CombatPathDestinationRef() : hRef_iBits(0), UpdateRefTimer_fStartTime(-FLT_MAX), UpdateRefTimer_fTargetTime(-FLT_MAX) {}
 
-    virtual void Unk_00();
+    virtual void CalculateRefLocation();
 
-    uint32_t unk68;
-    float unk6C;
-    float unk70;
+    uint32_t hRef_iBits;
+    float UpdateRefTimer_fStartTime;
+    float UpdateRefTimer_fTargetTime;
 };
 
 class CombatPathDestinationActor : public CombatPathDestinationRef
 {
 public:
-    CombatPathDestinationActor() : unk78(0) {}
+    CombatPathDestinationActor() : fHeight(0) {}
 
-    virtual void Unk_01();
+    virtual void UpdateRef();
 
-    uint32_t unk78;
+    uint32_t fHeight;
 };
 
 // A combat path assembled from a path type, a pathing request and a destination type.
@@ -7041,20 +7041,20 @@ extern "C" void* CombatPathDestinationFollowActor_vftable;
 
 struct CombatPathDestinationFollowActor {
     void* vtable;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
+    uint32_t Destination_Point_x;
+    uint32_t Destination_Point_y;
+    uint32_t Destination_Point_z;
     uint32_t unk14;
-    uint64_t unk18;
-    uint32_t unk20;
+    uint64_t Destination_pSpace;
+    uint32_t fRadius;
     uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
+    uint32_t hRef_iBits;
+    uint32_t UpdateRefTimer_fStartTime;
+    uint32_t UpdateRefTimer_fTargetTime;
     uint32_t unk34;
-    uint32_t unk38;
+    uint32_t fHeight;
     uint32_t unk3c;
-    uint32_t unk40;
+    uint32_t fAimHeading;
 };
 
 extern "C" CombatPathDestinationFollowActor* CombatPathDestinationFollowActor_ctor_CombatPathUtilities(CombatPathDestinationFollowActor* self, void* src)
@@ -7130,16 +7130,16 @@ class CombatPathDestinationFollowActor : public CombatPathDestinationVtbl, publi
 public:
     CombatPathDestinationFollowActor();
 
-    uint32_t unk38;
+    uint32_t fHeight;
     uint32_t pad3C;
-    uint32_t unk40;
+    uint32_t fAimHeading;
 };
 
 CombatPathDestinationFollowActor::CombatPathDestinationFollowActor()
 {
     vtable = &CombatPathDestinationFollowActor_vftable;
-    unk38 = 0;
-    unk40 = 0;
+    fHeight = 0;
+    fAimHeading = 0;
 }
 }   // namespace ns_CombatPathDestinationFollowActor_ctor_CombatPathUtilities_2
 
@@ -10101,19 +10101,19 @@ struct CombatCoveredPath
 {
     const void* const* dispatch;
     uint64_t field08;
-    uint32_t field10;
+    uint32_t hActor_iBits;
     uint32_t state;
     uint64_t field18;
     uint64_t field20;
     uint64_t field28;
-    uint64_t field30;
+    uint64_t spPathController_m_pObject;
     uint64_t field38;
     uint64_t field40;
-    uint64_t field48;
-    uint64_t field50;
-    uint64_t field58;
-    uint64_t field60;
-    uint64_t field68;
+    uint64_t spCoveredPath_m_pObject;
+    uint64_t spCoverLocation_m_pObject;
+    uint64_t spCoverSearchResult_m_pObject;
+    uint64_t spAimController_m_pObject;
+    uint64_t spSuppressiveFireBehavior_m_pObject;
     uint64_t field70;
     const void* const* requestDispatch;
     uint64_t field80;
@@ -10493,12 +10493,12 @@ public:
     virtual ~CombatPath() throw() { CombatPath_dtor(this); }
 
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t hActor_iBits;
     uint32_t state;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t spPathController_m_pObject;
     uint64_t unk38;
 };
 

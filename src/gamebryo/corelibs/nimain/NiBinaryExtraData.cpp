@@ -60,7 +60,7 @@ struct NiBinaryExtraData;
 struct NiStream
 {
     uint8_t unknown000[0x398];
-    Entry* unknown398;
+    Entry* m_pkIstr;
 };
 
 struct Entry
@@ -80,7 +80,7 @@ struct NiBinaryExtraData
     void LoadBinary(NiStream*);
 
     uint8_t unknown000[0x18];
-    void* unknown018;
+    void* m_pcBinaryData;
     uint32_t m_uiSize;
 };
 
@@ -95,14 +95,14 @@ void NiBinaryExtraData::LoadBinary(NiStream* stream)
     void* object;
 
     NiExtraData_LoadBinary(this, stream);
-    entry = stream->unknown398;
+    entry = stream->m_pkIstr;
     value = entry->unknown028(&this->m_uiSize, 4);
     entry->unknown008 = entry->unknown008 + value;
     if (this->m_uiSize != 0)
     {
         object = NiMalloc_uint64((uint64_t)this->m_uiSize);
-        this->unknown018 = object;
-        entry = stream->unknown398;
+        this->m_pcBinaryData = object;
+        entry = stream->m_pkIstr;
         value = entry->unknown028(object, this->m_uiSize);
         entry->unknown008 = entry->unknown008 + value;
     }

@@ -26,7 +26,7 @@ struct MovementStateTweener {
     const void* const* vtable;
     uint8_t unk08[0x10];
     const void* const* interfaceVtable;
-    void* unk20;
+    void* pRegisterInterface;
 };
 
 // vtables of MovementStateTweener and of its MovementStateTransformOverride subobject (src: RTTI)
@@ -41,7 +41,7 @@ MovementStateTweener* ConstructMovementStateTweener(MovementStateTweener* object
     MovementAgent_ctor(object);
     object->vtable = MovementStateTweener_vftable_MovementAgent;
     object->interfaceVtable = MovementStateTweener_vftable_MovementStateTransformOverride;
-    object->unk20 = nullptr;
+    object->pRegisterInterface = nullptr;
     return object;
 }
 }   // namespace ns_MovementStateTweener_ctor
@@ -1129,7 +1129,7 @@ struct MovementStateTweener {
     const void* const* vtable;
     char unknown08[0x10];
     const void* const* vtableMovementStateTransformOverride;
-    uint64_t field20;
+    uint64_t pRegisterInterface;
 };
 
 // base class constructor
@@ -1143,7 +1143,7 @@ MovementStateTweener* CreateMovementStateTweener()
     MovementStateTweener* object = static_cast<MovementStateTweener*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MovementStateTweener), 0, false));
     if (object) {
         MovementAgent_ctor(object);
-        object->field20 = 0;
+        object->pRegisterInterface = 0;
         object->vtable = MovementStateTweener_vftable_MovementAgent;
         object->vtableMovementStateTransformOverride = MovementStateTweener_vftable_MovementStateTransformOverride;
         return object;

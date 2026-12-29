@@ -348,18 +348,18 @@ public:
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t ImpactData_spColObj_m_pObject;
     uint64_t unk38;
     BSPointerHandle<TESObjectREFR> hAggressor;  // +0x40
     BSPointerHandle<TESObjectREFR> hTarget;     // +0x44
     BSPointerHandle<TESObjectREFR> hSource;     // +0x48
     void* pAttackData;                          // +0x50
     BGSObjectInstanceT<TESObjectWEAP> SourceWeapon;  // +0x58
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
+    uint64_t pCriticalEffect;
+    uint64_t pHitEffect;
+    uint64_t spVATSCommand_pPtr;
+    uint64_t pAmmo;
+    uint64_t pDamageTypesA;
     uint64_t unk90;
     uint64_t unk98;
     uint64_t unka0;

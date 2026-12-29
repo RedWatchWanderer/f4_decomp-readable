@@ -1115,8 +1115,8 @@ class CombatObject
 {
 public:
     virtual ~CombatObject();
-    virtual void vf01();
-    virtual void vf02();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
 
     uint32_t uiRefCount;        // 08
@@ -1324,9 +1324,9 @@ private:
 class CombatAimController : public NiRefObject {
 public:
     CombatAimController(const CombatAimController& other)
-        : NiRefObject(other), owner(other.owner), unknown18(other.unknown18), unknown1c(other.unknown1c),
-          unknown20(other.unknown20), unknown24(other.unknown24), unknown28(other.unknown28),
-          unknown2c(other.unknown2c), unknown30(other.unknown30), unknown34(other.unknown34),
+        : NiRefObject(other), owner(other.owner), AimLocation_x(other.AimLocation_x), AimLocation_y(other.AimLocation_y),
+          AimLocation_z(other.AimLocation_z), hTarget_iBits(other.hTarget_iBits), ePriority(other.ePriority),
+          eCurrentPriority(other.eCurrentPriority), uiOwnerID(other.uiOwnerID), Flags_Flags(other.Flags_Flags),
           unknown38(other.unknown38)
     {}
 
@@ -1334,28 +1334,28 @@ protected:
     AimControllerOwner* owner;
 
 private:
-    uint32_t unknown18;
-    uint32_t unknown1c;
-    uint32_t unknown20;
-    uint32_t unknown24;
-    uint32_t unknown28;
-    uint32_t unknown2c;
-    uint32_t unknown30;
-    uint32_t unknown34;
+    uint32_t AimLocation_x;
+    uint32_t AimLocation_y;
+    uint32_t AimLocation_z;
+    uint32_t hTarget_iBits;
+    uint32_t ePriority;
+    uint32_t eCurrentPriority;
+    uint32_t uiOwnerID;
+    uint32_t Flags_Flags;
     const void* unknown38;
 };
 
 class CombatTrackTargetAimController : public CombatAimController {
 public:
     CombatTrackTargetAimController(const CombatTrackTargetAimController& other)
-        : CombatAimController(other), unknown40(other.unknown40), unknown44(other.unknown44)
+        : CombatAimController(other), fMaxDistance(other.fMaxDistance), bTrackLastSeen(other.bTrackLastSeen)
     {}
 
     virtual CombatTrackTargetAimController* Clone();
 
 private:
-    uint32_t unknown40;
-    bool unknown44;
+    uint32_t fMaxDistance;
+    bool bTrackLastSeen;
 };
 
 // src: RTTI (owning class); reasoned name from copying the controller and registering the result.
@@ -2068,18 +2068,18 @@ class CombatAimController
 {
 public:
     virtual ~CombatAimController();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Slot5();
     virtual void Slot6();
     virtual void Slot7();
     virtual void Slot8();
     virtual void Slot9();
     virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
+    virtual void CheckExactAim();
+    virtual void GetTargetLocation();
     virtual void UpdateAim();               // 0x68
 
     char pad08[8];
@@ -2234,10 +2234,10 @@ namespace ns_CombatProjectileAimController_CheckAim_ActorStance_NiPoint3_CombatA
 class CombatProjectileAimController {
 public:
     virtual ~CombatProjectileAimController();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
@@ -2247,13 +2247,13 @@ public:
     virtual void AimAt(void* a, void* b, const NiPoint3& limits, const NiPoint3& target);
 
     void* unk08;
-    void* unk10;
+    void* pCombatController;
     void* unk18;
     void* unk20;
     void* unk28;
     void* unk30;
     void* unk38;
-    void* unk40;
+    void* pProjectile;
     void* unk48;
     void* unk50;
     void* unk58;
@@ -2262,7 +2262,7 @@ public:
     void* unk70;
     void* unk78;
     void* unk80;
-    uint32_t unk88;
+    uint32_t TargetLocation_z;
     NiPoint3 aimOffset;  // 8C
 };
 
@@ -2974,50 +2974,50 @@ public:
     uint64_t unk0;                      // 0
     uint64_t unk8;                      // 8
     uint64_t unk10;                     // 10
-    uint64_t unk18;                     // 18
+    uint64_t Map_pTerminator;                     // 18
     uint64_t unk20;                     // 20
-    uint64_t unk28;                     // 28
+    uint64_t Map_pTable;                     // 28
     uint64_t unk30;                     // 30
     uint64_t unk38;                     // 38
-    uint64_t unk40;                     // 40
-    uint64_t unk48;                     // 48
-    uint64_t unk50;                     // 50
-    uint64_t unk58;                     // 58
-    uint64_t unk60;                     // 60
+    uint64_t pCombatGroup;                     // 40
+    uint64_t pCombatState;                     // 48
+    uint64_t pCombatInventory;                     // 50
+    uint64_t pCombatBlackboard;                     // 58
+    uint64_t pBehaviorController;                     // 60
     BSPointerHandle<Actor> hAttacker;   // 68
-    uint32_t unk6c;                     // 6c
+    uint32_t hTarget_iBits;                     // 6c
     uint64_t unk70;                     // 70
     uint64_t unk78;                     // 78
-    uint64_t unk80;                     // 80
+    uint64_t pCurrentCombatStyle;                     // 80
     uint64_t unk88;                     // 88
     uint64_t unk90;                     // 90
-    uint64_t unk98;                     // 98
+    uint64_t AimControllerArray_pBuffer;                     // 98
     uint64_t unka0;                     // a0
     uint64_t unka8;                     // a8
-    uint64_t unkb0;                     // b0
-    uint64_t unkb8;                     // b8
-    uint64_t unkc0;                     // c0
+    uint64_t pActiveAimController;                     // b0
+    uint64_t pCurrentAimController;                     // b8
+    uint64_t ViewControllerArray_pBuffer;                     // c0
     uint64_t unkc8;                     // c8
     uint64_t unkd0;                     // d0
-    uint64_t unkd8;                     // d8
-    uint64_t unke0;                     // e0
+    uint64_t pActiveViewController;                     // d8
+    uint64_t CombatAreaArray_pBuffer;                     // e0
     uint64_t unke8;                     // e8
     uint64_t unkf0;                     // f0
-    uint64_t unkf8;                     // f8
-    uint64_t unk100;                    // 100
+    uint64_t pActiveCombatArea;                     // f8
+    uint64_t TargetSelectorArray_pBuffer;                    // 100
     uint64_t unk108;                    // 108
     uint64_t unk110;                    // 110
-    uint64_t unk118;                    // 118
-    uint64_t unk120;                    // 120
-    uint64_t unk128;                    // 128
+    uint64_t spDefaultTargetSelector_m_pObject;                    // 118
+    uint64_t pActiveTargetSelector;                    // 120
+    uint64_t CombatObjectArray_pBuffer;                    // 128
     uint64_t unk130;                    // 130
     uint64_t unk138;                    // 138
     uint64_t unk140;                    // 140
     uint64_t unk148;                    // 148
     uint64_t unk150;                    // 150
-    uint64_t unk158;                    // 158
+    uint64_t BehaviorTreeMap_pTerminator;                    // 158
     uint64_t unk160;                    // 160
-    uint64_t unk168;                    // 168
+    uint64_t BehaviorTreeMap_pTable;                    // 168
     uint64_t unk170;                    // 170
     Actor* pAttacker;                   // 178
 };
@@ -3057,7 +3057,7 @@ public:
 
     uint32_t uiDisabledState;           // 28
     uint32_t uiCurrentState;            // 2c
-    uint32_t unk30;                     // 30
+    uint32_t uiOwnerID;                     // 30
     uint32_t uiFlags;                   // 34
     AITimer Timer;                      // 38
 };
@@ -5214,12 +5214,12 @@ public:
 class __declspec(novtable) CombatAimController : public NiRefObject
 {
 public:
-    CombatAimController() : unk24(0), unk34(0) {}
+    CombatAimController() : hTarget_iBits(0), Flags_Flags(0) {}
 
     char unk10[0x24 - 0x10];
-    uint32_t unk24;          // 24
+    uint32_t hTarget_iBits;          // 24
     char unk28[0x34 - 0x28];
-    uint32_t unk34;          // 34
+    uint32_t Flags_Flags;          // 34
     struct AngleRange
     {
         AngleRange() : minAngle(-3.402823466e+38f), maxAngle(-3.402823466e+38f) {}
@@ -5237,7 +5237,7 @@ public:
 
     char unk40[0xac - 0x40];
     struct Pair { Pair() : a(0), b(0) {} uint32_t a; uint32_t b; } unkac;   // ac
-    uint32_t unkb4;          // b4
+    uint32_t fAimVariance;          // b4
     struct Ptr { Ptr() : p(0) {} void* p; } unkb8;                         // b8
     struct Angle { Angle() : v(-3.402823466e+38f) {} float v; } unkc0;     // c0
     BSFixedString name;      // c8
@@ -7193,16 +7193,16 @@ extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct CombatAimController {
     void* vtable;
-    uint32_t unk08;
+    uint32_t m_uiRefCount;
     uint32_t unk0c;
-    void* unk10;
+    void* pCombatController;
 };
 
 extern "C" CombatAimController* CombatAimController_scalar_deleting_dtor(CombatAimController* self, uint32_t flags)
 {
     self->vtable = &CombatAimController_vftable;
-    if (self->unk10 != nullptr) {
-        CombatController_RemoveAimController(self->unk10, self);
+    if (self->pCombatController != nullptr) {
+        CombatController_RemoveAimController(self->pCombatController, self);
     }
     self->vtable = &CombatAimControllerBase_vftable;
     CombatObjectBase_dtor(self);
@@ -7375,16 +7375,16 @@ extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct CombatAimController {
     void* vtable;
-    uint32_t unk08;
+    uint32_t m_uiRefCount;
     uint32_t unk0c;
-    void* unk10;
+    void* pCombatController;
 };
 
 extern "C" CombatAimController* CombatMeleeAimController_scalar_deleting_dtor(CombatAimController* self, uint32_t flags)
 {
     self->vtable = &CombatAimController_vftable;
-    if (self->unk10 != nullptr) {
-        CombatController_RemoveAimController(self->unk10, self);
+    if (self->pCombatController != nullptr) {
+        CombatController_RemoveAimController(self->pCombatController, self);
     }
     self->vtable = &CombatAimControllerBase_vftable;
     CombatObjectBase_dtor(self);

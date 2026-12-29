@@ -31,16 +31,16 @@ class ButtonEvent
 {
 public:
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void HasIDCode();
     virtual const BSFixedString* GetUserEvent() const;
 
     unsigned int device;            // 0x08
-    unsigned int unk0C;             // 0x0C
+    unsigned int _DeviceID;             // 0x0C
     void* unk10;                    // 0x10
-    void* unk18;                    // 0x18
-    unsigned int unk20;             // 0x20
-    unsigned int unk24;             // 0x24
-    void* unk28;                    // 0x28
+    void* pNext;                    // 0x18
+    unsigned int uiTimeCode;             // 0x20
+    unsigned int eHandled;             // 0x24
+    void* strUserEvent_pData;                    // 0x28
     unsigned int id;                // 0x30
     unsigned int unk34;             // 0x34
     float fValue;                   // 0x38
@@ -91,29 +91,29 @@ public:
     void* unk08;                    // 0x08
     void* unk10;                    // 0x10
     void* unk18;                    // 0x18
-    void* unk20;                    // 0x20
+    void* MenuObj_pObjectInterface;                    // 0x20
     void* unk28;                    // 0x28
-    void* unk30;                    // 0x30
-    void* unk38;                    // 0x38
-    void* unk40;                    // 0x40
-    void* unk48;                    // 0x48
-    void* unk50;                    // 0x50
+    void* MenuObj_mValue;                    // 0x30
+    void* MenuObj_DataAux;                    // 0x38
+    void* pUIMovie_pObject;                    // 0x40
+    void* CustomRendererName_pData;                    // 0x48
+    void* MenuName_pData;                    // 0x50
     void* unk58;                    // 0x58
     void* unk60;                    // 0x60
     void* unk68;                    // 0x68
-    void* unk70;                    // 0x70
+    void* ShaderFXObjectsA_pBuffer;                    // 0x70
     void* unk78;                    // 0x78
     void* unk80;                    // 0x80
-    void* unk88;                    // 0x88
-    void* unk90;                    // 0x90
-    void* unk98;                    // 0x98
+    void* pFilterHolder__Myptr;                    // 0x88
+    void* pButtonHintBar_mc__Myptr;                    // 0x90
+    void* CachedColorFXInfosA_pBuffer;                    // 0x98
     void* unkA0;                    // 0xA0
     void* unkA8;                    // 0xA8
-    void* unkB0;                    // 0xB0
+    void* CachedBackgroundFXInfosA_pBuffer;                    // 0xB0
     void* unkB8;                    // 0xB8
     void* unkC0;                    // 0xC0
     void* unkC8;                    // 0xC8
-    void* unkD0;                    // 0xD0
+    void* MenuHUDMode_AlignedBuffer;                    // 0xD0
     void* unkD8;                    // 0xD8
     void* unkE0;                    // 0xE0
     void* unkE8;                    // 0xE8
@@ -205,7 +205,7 @@ void LoadingMenu::HandleEvent(const ButtonEvent* apEvent)
         if ((apEvent->device == 0 && apEvent->id == 9) || (apEvent->device == 2 && apEvent->id == 0x2000))
             LoadingMenu_bTestingLoadingMenu_S = false;
     }
-    const_cast<ButtonEvent*>(apEvent)->unk24 = 2;
+    const_cast<ButtonEvent*>(apEvent)->eHandled = 2;
 }
 }   // namespace ns_LoadingMenu_HandleEvent_ButtonEvent
 
@@ -337,25 +337,25 @@ public:
     void* unk10;                          // 0x10
     void* unk18;                          // 0x18
     Scaleform::GFx::Value movie;          // 0x20
-    void* unk40;                          // 0x40
-    void* unk48;                          // 0x48
-    void* unk50;                          // 0x50
+    void* pUIMovie_pObject;                          // 0x40
+    void* CustomRendererName_pData;                          // 0x48
+    void* MenuName_pData;                          // 0x50
     void* unk58;                          // 0x58
     void* unk60;                          // 0x60
     void* unk68;                          // 0x68
-    void* unk70;                          // 0x70
+    void* ShaderFXObjectsA_pBuffer;                          // 0x70
     void* unk78;                          // 0x78
     void* unk80;                          // 0x80
-    void* unk88;                          // 0x88
-    void* unk90;                          // 0x90
-    void* unk98;                          // 0x98
+    void* pFilterHolder__Myptr;                          // 0x88
+    void* pButtonHintBar_mc__Myptr;                          // 0x90
+    void* CachedColorFXInfosA_pBuffer;                          // 0x98
     void* unkA0;                          // 0xA0
     void* unkA8;                          // 0xA8
-    void* unkB0;                          // 0xB0
+    void* CachedBackgroundFXInfosA_pBuffer;                          // 0xB0
     void* unkB8;                          // 0xB8
     void* unkC0;                          // 0xC0
     void* unkC8;                          // 0xC8
-    void* unkD0;                          // 0xD0
+    void* MenuHUDMode_AlignedBuffer;                          // 0xD0
     void* unkD8;                          // 0xD8
 };
 
@@ -563,14 +563,14 @@ struct NiBound {
 
 class NiAVObject : public NiRefObject {
 public:
-  virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-  virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b(); virtual void v0c(); virtual void v0d();
-  virtual void v0e(); virtual void v0f(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-  virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-  virtual void v1a(); virtual void v1b(); virtual void v1c(); virtual void v1d(); virtual void v1e(); virtual void v1f();
-  virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
-  virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v2a(); virtual void v2b();
-  virtual void v2c(); virtual void v2d();
+  virtual void GetRTTI(); virtual void v03(); virtual void v04(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
+  virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape();
+  virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
+  virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject();
+  virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
+  virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup();
+  virtual void SetGroup(); virtual void IsNiControllerManager(); virtual void UpdateControllers(); virtual void PerformOp(); virtual void AttachProperty(); virtual void SetMaterialNeedsUpdate();
+  virtual void SetDefaultMaterialNeedsUpdateFlag(); virtual void SetAppCulled();
   virtual NiAVObject *GetObjectByName(const BSFixedString &arName);
   unsigned char pad10[0x20];
   NiTransform Local;

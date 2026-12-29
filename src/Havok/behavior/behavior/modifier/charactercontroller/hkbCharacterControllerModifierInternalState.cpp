@@ -17,7 +17,7 @@ struct hkReferencedObject
 
 struct hkbCharacterControllerModifierInternalState : hkReferencedObject
 {
-    uint32_t unknown008;
+    uint32_t m_memSizeAndRefCount;
 };
 
 struct hkbCharacterControllerModifier
@@ -43,7 +43,7 @@ hkReferencedObject* hkbCharacterControllerModifier_createInternalState(hkbCharac
     if (memory != NULL)
     {
         hkbCharacterControllerModifierInternalState* state = (hkbCharacterControllerModifierInternalState*)memory;
-        state->unknown008 = 0xffff0001;
+        state->m_memSizeAndRefCount = 0xffff0001;
         new (state) hkbCharacterControllerModifierInternalState;
         return state;
     }

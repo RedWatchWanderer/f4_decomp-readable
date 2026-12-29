@@ -38,9 +38,9 @@ public:
 
     void* unk008;   // 0x008
     void* unk010;   // 0x010
-    void* unk018;   // 0x018
-    unsigned int unk20;            // 0x20
-    unsigned int unk24;            // 0x24
+    void* pNext;   // 0x018
+    unsigned int uiTimeCode;            // 0x20
+    unsigned int eHandled;            // 0x24
     BSFixedString userEvent;       // 0x28
     unsigned int id;               // 0x30
     unsigned int unk34;            // 0x34
@@ -98,7 +98,7 @@ public:
     void HandleEvent(const ThumbstickEvent* apEvent);   // 0x20, src: PC_PDB_2019 0x14128b8b0
     void RotateModel(const NiPoint2& a_rotate);   // src: PC_PDB_2019 0x14128bf60
 
-    bool unk08;                        // 0x008
+    bool InputEventHandlingEnabled;                        // 0x008
     unsigned char unk09;               // 0x009
     unsigned char unk0A;               // 0x00A
     unsigned char unk0B;               // 0x00B
@@ -110,12 +110,12 @@ public:
     unsigned char unk11;               // 0x011
     unsigned char unk12;               // 0x012
     unsigned char unk13;               // 0x013
-    float unk14;                       // 0x014
-    float unk18;                       // 0x018
-    float unk1C;                       // 0x01C
-    float unk20;                       // 0x020
+    float ModelPosition_x;                       // 0x014
+    float ModelPosition_y;                       // 0x018
+    float ModelPosition_z;                       // 0x01C
+    float ModelScale;                       // 0x020
     void* unk28;                       // 0x028
-    void* unk30;                       // 0x030
+    void* LoadedModelsA_pBuffer;                       // 0x030
     void* unk38;                       // 0x038
     void* unk40;                       // 0x040
     void* unk48;                       // 0x048
@@ -167,7 +167,7 @@ void Inventory3DManager::HandleEvent(const ThumbstickEvent* apEvent)
         const float fRotateX = bX ? -(apEvent->fX * fSpeed) : 0.0f;
         const float fRotateY = bX ? 0.0f : -(apEvent->fY * fSpeed);
         RotateModel(NiPoint2(fRotateX, fRotateY));
-        const_cast<ThumbstickEvent*>(apEvent)->unk24 = 2;
+        const_cast<ThumbstickEvent*>(apEvent)->eHandled = 2;
     }
 }
 }   // namespace ns_Inventory3DManager_HandleEvent_ThumbstickEvent

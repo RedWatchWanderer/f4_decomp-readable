@@ -2022,12 +2022,12 @@ public:
 class hkbRagdollInterface : public hkReferencedObject
 {
 public:
-    virtual void vf20();
-    virtual void vf28();
-    virtual void vf30();
-    virtual void vf38();
-    virtual void vf40();
-    virtual void vf48();
+    virtual void isInWorld();
+    virtual void clone();
+    virtual void scaleBy();
+    virtual void getRigidBodyOfBone();
+    virtual void getConstraintOfBone();
+    virtual void updateConstraints();
     virtual const hkaSkeleton* getSkeleton() const;
 };
 
@@ -2112,23 +2112,23 @@ struct hkaBoneAttachment;
 class hkbCharacterStringData : public hkReferencedObject
 {
 public:
-	uint64_t unk10;
+	uint64_t m_skinNames_m_data;
 	uint64_t unk18;
-	uint64_t unk20;
+	uint64_t m_boneAttachmentNames_m_data;
 	uint64_t unk28;
-	uint64_t unk30;
+	uint64_t m_animationBundleNameData_m_data;
 	uint64_t unk38;
-	uint64_t unk40;
+	uint64_t m_animationBundleFilenameData_m_data;
 	uint64_t unk48;
-	uint64_t unk50;
+	uint64_t m_characterPropertyNames_m_data;
 	uint64_t unk58;
-	uint64_t unk60;
+	uint64_t m_retargetingSkeletonMapperFilenames_m_data;
 	uint64_t unk68;
-	uint64_t unk70;
+	uint64_t m_lodNames_m_data;
 	uint64_t unk78;
-	uint64_t unk80;
+	uint64_t m_mirroredSyncPointSubstringsA_m_data;
 	uint64_t unk88;
-	uint64_t unk90;
+	uint64_t m_mirroredSyncPointSubstringsB_m_data;
 	uint64_t unk98;
 	hkStringPtr m_name;
 	hkStringPtr m_rigName;
@@ -2137,13 +2137,13 @@ public:
 class hkbProjectStringData : public hkReferencedObject
 {
 public:
-	uint64_t unk10;
+	uint64_t m_animationFilenames_m_data;
 	uint64_t unk18;
-	uint64_t unk20;
+	uint64_t m_behaviorFilenames_m_data;
 	uint64_t unk28;
-	uint64_t unk30;
+	uint64_t m_characterFilenames_m_data;
 	uint64_t unk38;
-	uint64_t unk40;
+	uint64_t m_eventNames_m_data;
 	uint64_t unk48;
 	hkStringPtr m_animationPath;
 	hkStringPtr m_behaviorPath;
@@ -2155,9 +2155,9 @@ class hkbCharacterData : public hkReferencedObject
 public:
 	uint64_t unk10;
 	uint64_t unk18;
-	uint64_t unk20;
+	uint64_t m_characterControllerSetup_m_rigidBodySetup_m_shapeSetup_m_fileName_m_stringAndFlag;
 	uint64_t unk28;
-	uint64_t unk30;
+	uint64_t m_characterControllerSetup_m_controllerCinfo_m_pntr;
 	uint64_t unk38;
 	uint64_t unk40;
 	uint64_t unk48;
@@ -2165,26 +2165,26 @@ public:
 	uint64_t unk58;
 	uint64_t unk60;
 	uint64_t unk68;
-	uint64_t unk70;
+	uint64_t m_characterPropertyInfos_m_data;
 	uint64_t unk78;
-	uint64_t unk80;
+	uint64_t m_numBonesPerLod_m_data;
 	uint64_t unk88;
-	uint64_t unk90;
-	uint64_t unk98;
-	uint64_t unkA0;
-	uint64_t unkA8;
+	uint64_t m_characterPropertyValues_m_pntr;
+	uint64_t m_footIkDriverInfo_m_pntr;
+	uint64_t m_handIkDriverInfo_m_pntr;
+	uint64_t m_aiControlDriverInfo_m_pntr;
 	hkRefPtr<hkbCharacterStringData> m_stringData;
 };
 
 class hkbCharacterSetup : public hkReferencedObject
 {
 public:
-	uint64_t unk10;
+	uint64_t m_retargetingSkeletonMappers_m_data;
 	uint64_t unk18;
 	hkRefPtr<const hkaSkeleton> m_animationSkeleton;
-	uint64_t unk28;
-	uint64_t unk30;
-	uint64_t unk38;
+	uint64_t m_ragdollToAnimationSkeletonMapper_m_pntr;
+	uint64_t m_animationToRagdollSkeletonMapper_m_pntr;
+	uint64_t m_animationBindingSet_m_pntr;
 	hkRefPtr<hkbCharacterData> m_data;
 };
 
@@ -3630,13 +3630,13 @@ public:
 
 class hkbGenerator : public hkbNode
 {
-    uint64_t unknown48;
+    uint64_t m_nodeInfo;
     uint64_t unknown50;
     uint64_t unknown58;
     uint64_t unknown60;
     uint64_t unknown68;
     uint64_t unknown70;
-    uint64_t unknown78;
+    uint64_t m_syncInfo;
     uint64_t unknown80;
 };
 

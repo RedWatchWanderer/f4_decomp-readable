@@ -374,21 +374,21 @@ public:
     if (!count)
       DeleteThis();
   }
-  virtual void v2() throw();
-  virtual void v3() throw();
-  virtual void v4() throw();
-  virtual void v5() throw();
-  virtual void v6() throw();
+  virtual void GetObjectType() throw();
+  virtual void SaveGame() throw();
+  virtual void LoadGame() throw();
+  virtual void Update() throw();
+  virtual void Queue() throw();
   virtual void Start() throw();
   virtual void v8() throw();
   virtual void v9() throw();
-  virtual void v10() throw();
-  virtual void v11() throw();
-  virtual void v12() throw();
+  virtual void GetPathDistance() throw();
+  virtual void CheckFinalPathSegment() throw();
+  virtual void CalculatePathLocation() throw();
   virtual void v13() throw();
   virtual void v14() throw();
-  virtual void v15() throw();
-  virtual void v16() throw();
+  virtual void SetAccelerationDecelerationMult() throw();
+  virtual void GetPathRequest() throw();
   virtual CombatPathRequest *GetRequest() throw();
 };
 template <class T> class CombatFlagsT {
@@ -722,8 +722,8 @@ struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
 	BSFixedString m_name;         // 08
-	void* unk10;                  // 10
-	void* unk18;                  // 18
+	void* pParent;                  // 10
+	void* pChildArray;                  // 18
 	void* unk20;                  // 20
 
 	CombatBehaviorTreeNode() { CombatBehaviorTreeNode_ctor(this); }

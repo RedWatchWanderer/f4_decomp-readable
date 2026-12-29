@@ -157,7 +157,7 @@ class TESRegionDataLandscape {
 public:
     void* unk00;    // +0x00
     void* unk08;    // +0x08
-    char* unk10;    // +0x10
+    char* pCanopyShadowTexture;    // +0x10
 
     bool TESRegionDataLandscape_SetCanopyShadowTexture(const char** arg);
 };
@@ -170,13 +170,13 @@ extern "C" __declspec(thread) int etMemContextS;
 
 bool TESRegionDataLandscape::TESRegionDataLandscape_SetCanopyShadowTexture(const char** arg)
 {
-    if (!this->unk10
-        || (BSFixedString_QLength(this->unk10 + 8)
-            && _stricmp(BSFixedString_QString(this->unk10 + 8), *arg ? *arg : "") == 0))
+    if (!this->pCanopyShadowTexture
+        || (BSFixedString_QLength(this->pCanopyShadowTexture + 8)
+            && _stricmp(BSFixedString_QString(this->pCanopyShadowTexture + 8), *arg ? *arg : "") == 0))
         return false;
 
     const char* name = *arg ? *arg : "";
-    char* lock = this->unk10;
+    char* lock = this->pCanopyShadowTexture;
     int saved = etMemContextS;
     etMemContextS = 0x62;
     BSFixedString_operator_shl(lock + 8, name);
@@ -218,12 +218,12 @@ class TESRegionData
 {
 public:
     virtual ~TESRegionData();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual TESRegionData* unknown020();
-    virtual TESRegionData* unknown028(TESRegionData* source);
-    virtual void unknown030(TESRegionData* source, uint32_t option);
+    virtual void LoadRegionData();
+    virtual void Initialize();
+    virtual void GetID();
+    virtual TESRegionData* Copy();
+    virtual TESRegionData* Blend(TESRegionData* source);
+    virtual void BlendInto(TESRegionData* source, uint32_t option);
 };
 
 // src: RTTI (TESRegionDataLandscape)
@@ -235,8 +235,8 @@ public:
 
 TESRegionData* TESRegionDataLandscape::Blend(TESRegionData* source)
 {
-    TESRegionData* copy = unknown020();
-    copy->unknown030(source, 2);
+    TESRegionData* copy = Copy();
+    copy->BlendInto(source, 2);
     return copy;
 }
 }   // namespace ns_TESRegionDataLandscape_Blend
@@ -267,12 +267,12 @@ public:
     bool Validate() const;   // TESRegionData slot 07 of the symbol map's TESRegionDataLandscape vtable
 
     unsigned char unknown008[0x8];
-    TESTexture* unknown010;   // 010
+    TESTexture* pCanopyShadowTexture;   // 010
 };
 
 bool TESRegionDataLandscape::Validate() const
 {
-    if (unknown010 && unknown010->textureName.QLength())
+    if (pCanopyShadowTexture && pCanopyShadowTexture->textureName.QLength())
         return true;
     return false;
 }

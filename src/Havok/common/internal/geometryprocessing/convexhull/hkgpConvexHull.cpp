@@ -299,9 +299,9 @@ struct hkgpConvexHull
 {
     Object3* clone() const;
     uint8_t pad0[0x10];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    Object6* m20; // +0x20
+    void* m_data; // +0x10
+    void* m_userData; // +0x18
+    Object6* m_userObject; // +0x20
 };
 
 struct Object5
@@ -347,13 +347,13 @@ Object3* hkgpConvexHull::clone() const
         value10 = value6;
     }
     value5->m10 = 0;
-    Object5* result7 = (Object5*)hkgpConvexHullImpl_clone(this->m10);
+    Object5* result7 = (Object5*)hkgpConvexHullImpl_clone(this->m_data);
     value5->m10 = result7;
     result7->m10 = value5;
-    value5->m18 = this->m18;
-    if (this->m20 != 0)
+    value5->m18 = this->m_userData;
+    if (this->m_userObject != 0)
     {
-        void* result8 = this->m20->vf1();
+        void* result8 = this->m_userObject->vf1();
         value5->m20 = result8;
         return value5;
     }
@@ -1024,7 +1024,7 @@ extern char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
 struct hkErrStream {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_writer_m_pntr;
     uint64_t unk18;
 };
 
@@ -3379,8 +3379,8 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
+	virtual void blockAlloc();
+	virtual void blockFree();
 	virtual void* bufAlloc(int& reqNumBytesInOut);  // 18
 
 	template <class TYPE> TYPE* _bufAlloc(int& reqNumInOut);
@@ -3414,8 +3414,8 @@ class hkMemoryAllocator
 {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* Alloc(int* pBytes); // slot 3
 };
 
@@ -5235,10 +5235,10 @@ StackSlot* hkAllocateStack_VertexInfo(int count, char const* name);
 struct hkLifoAllocator
 {
     uint8_t unknown000[0x10];
-    int32_t unknown010;
+    int32_t m_slabSize;
     uint8_t unknown014[4];
-    uint64_t unknown018;
-    uint64_t unknown020;
+    uint64_t m_cur;
+    uint64_t m_end;
 
 protected:
     void* allocateFromNewSlab(int size);
@@ -5253,11 +5253,11 @@ StackSlot* hkAllocateStack_VertexInfo(int count, char const* name)
     hkLifoAllocator* allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int size = (count * 3) * 16;
     size = (size + 0x7f) & 0xffffff80;
-    uint64_t oldPointer = allocator->unknown018;
+    uint64_t oldPointer = allocator->m_cur;
     uint64_t newPointer = oldPointer + size;
-    if ((size > allocator->unknown010) || (newPointer > allocator->unknown020))
+    if ((size > allocator->m_slabSize) || (newPointer > allocator->m_end))
         return (StackSlot*)allocator->allocateFromNewSlab(size);
-    allocator->unknown018 = newPointer;
+    allocator->m_cur = newPointer;
     return (StackSlot*)oldPointer;
 }
 }   // namespace ns_hkAllocateStack_VertexInfo
@@ -5893,8 +5893,8 @@ namespace ns_hkArray_EdgeCollapseData_hkContainerTempAllocator_ctor {
 class hkMemoryAllocator {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* bufAlloc(int& reqNumBytesInOut);
 };
 
@@ -6041,8 +6041,8 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
+	virtual void blockAlloc();
+	virtual void blockFree();
 	virtual void* bufAlloc(int& reqNumBytesInOut);  // 18
 
 	template <class T> T* _bufAlloc(int& reqNumInOut)
@@ -6105,8 +6105,8 @@ namespace ns_hkArray_hkSphere_hkContainerTempAllocator_ctor {
 class hkMemoryAllocator {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* bufAlloc(int& reqNumBytesInOut);
 };
 
@@ -6374,7 +6374,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void blockAlloc();
     virtual void Free(void* block, int numBytes) throw();   // 0x10
 };
 
@@ -6675,7 +6675,7 @@ namespace ns_hkArray_hkgpConvexHullImpl_SortedEdge_hkContainerHeapAllocator_dtor
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -6744,7 +6744,7 @@ namespace ns_hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_dtor_2 {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -7913,7 +7913,7 @@ namespace ns_hkArrayBase_hkgpConvexHullImpl_Edge_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -7948,7 +7948,7 @@ namespace ns_hkArrayBase_EdgeCollapseData_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -7983,7 +7983,7 @@ namespace ns_hkArrayBase_EdgeData_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -8017,9 +8017,9 @@ namespace ns_hkArrayBase_hkgpConvexHullImpl_SortedEdge_clearAndDeallocate {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
-    virtual void v3();
+    virtual void bufAlloc();
     virtual void blockFree(void* p, int32_t numBytes);
 };
 
@@ -8046,7 +8046,7 @@ namespace ns_hkArrayBase_hkgpConvexHullImpl_SortedTriangle_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -8127,9 +8127,9 @@ namespace ns_hkArrayBase_VertexInfo_clearAndDeallocate {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
-    virtual void v3();
+    virtual void bufAlloc();
     virtual void blockFree(void* p, int32_t numBytes);
 };
 
@@ -8253,9 +8253,9 @@ namespace ns_hkArrayBase_hkFourTransposedPointsf_clearAndDeallocate {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
-    virtual void v3();
+    virtual void bufAlloc();
     virtual void blockFree(void* p, int32_t numBytes);
 };
 
@@ -8282,7 +8282,7 @@ namespace ns_hkArrayBase_hkSphere_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -9612,7 +9612,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void vf0() = 0;
-    virtual void* vf1(int size) = 0;
+    virtual void* blockAlloc(int size) = 0;
     virtual void deallocate(void* p, int size) = 0;   // vtable slot 2
 };
 
@@ -9840,7 +9840,7 @@ namespace ns_hkArray_clearAndDeallocate_hkgpConvexHullImpl_Edge {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -9940,7 +9940,7 @@ namespace ns_hkArray_clearAndDeallocate_SortedEdge {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -10009,7 +10009,7 @@ namespace ns_hkArray_clearAndDeallocate_hkgpConvexHull_2 {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

@@ -134,8 +134,8 @@ public:
     virtual void RemoveChange();
     virtual void FindInFileFast();
     virtual void CheckSaveGame();
-    virtual void Unk_017();
-    virtual void Unk_018();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void InitLoadGame();
     virtual void FinishLoadGame();
     virtual void Revert();
@@ -317,7 +317,7 @@ public:
     virtual void Unk_197();
     virtual void Unk_198();
 
-    uint64_t unk008;
+    uint64_t SourceFiles_pArray;
     uint64_t unk010;
     uint64_t unk018;
 };
@@ -337,14 +337,14 @@ public:
     uint64_t pSinksA_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk0a0;
     uint64_t unk0a8;
     uint64_t unk0b0;
-    uint64_t unk0b8;
+    uint64_t pParentCell;
     uint64_t unk0c0;
     uint64_t unk0c8;
     NiPoint3 Position;                   // +0x0d0  the reference's own location
@@ -356,7 +356,7 @@ class MagicTarget
 public:
     virtual ~MagicTarget();
 
-    uint64_t unk008;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk010;
 };
 
@@ -677,30 +677,30 @@ public:
     uint64_t unk000;
     uint64_t unk008;
     uint64_t unk010;
-    uint64_t unk018;
+    uint64_t Map_pTerminator;
     uint64_t unk020;
     uint64_t Map_pTable;
     uint64_t unk030;
     uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
+    uint64_t pCombatGroup;
+    uint64_t pCombatState;
     CombatInventory* pCombatInventory;               // +0x050
-    uint64_t unk058;
+    uint64_t pCombatBlackboard;
     CombatBehaviorController* pBehaviorController;   // +0x060
     ActorHandle hAttacker;                           // +0x068
     ActorHandle hTarget;                             // +0x06c
     ActorHandle hLastTarget;                         // +0x070
     unsigned int eCurrentStance;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t pCurrentCombatStyle;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t AimControllerArray_pBuffer;
     uint64_t unk0a0;
     uint64_t unk0a8;
-    uint64_t unk0b0;
-    uint64_t unk0b8;
-    uint64_t unk0c0;
+    uint64_t pActiveAimController;
+    uint64_t pCurrentAimController;
+    uint64_t ViewControllerArray_pBuffer;
     uint64_t unk0c8;
     uint64_t unk0d0;
     uint64_t pActiveViewController;

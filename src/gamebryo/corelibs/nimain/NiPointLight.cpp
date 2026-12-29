@@ -50,10 +50,10 @@ struct NiPointLight
 {
     uint64_t unk000;
     uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
@@ -80,9 +80,9 @@ struct NiPointLight
     uint64_t unk0E8;
     uint64_t unk0F0;
     uint64_t unk0F8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t m_uFlags_Flags;
+    uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
     uint64_t unk128;
@@ -92,11 +92,11 @@ struct NiPointLight
     uint64_t unk148;
     uint64_t unk150;
     uint64_t unk158;
-    uint64_t unk160;
+    uint64_t m_pvRendererData;
     uint64_t unk168;
-    uint32_t field170;
-    uint32_t field174;
-    uint32_t field178;
+    uint32_t m_fAtten0;
+    uint32_t m_fAtten1;
+    uint32_t m_fAtten2;
 };
 
 // The lighting context passed by the caller.  src: reasoned name (member at +0x398)
@@ -228,15 +228,15 @@ void NiPointLight_AppendParameters(NiPointLight* self, LightingContext* context)
     NiLight_LoadBinary(self, context);
     {
         LightCollector* collector = context->collector;
-        collector->count += collector->Add(&self->field170, 4);
+        collector->count += collector->Add(&self->m_fAtten0, 4);
     }
     {
         LightCollector* collector = context->collector;
-        collector->count += collector->Add(&self->field174, 4);
+        collector->count += collector->Add(&self->m_fAtten1, 4);
     }
     {
         LightCollector* collector = context->collector;
-        collector->count += collector->Add(&self->field178, 4);
+        collector->count += collector->Add(&self->m_fAtten2, 4);
     }
 }
 }   // namespace ns_NiPointLight_LoadBinary
@@ -438,11 +438,11 @@ class NiPointLight : public NiLight_ctor_ {
 public:
     static void* operator new(size_t size) { return HeapAllocate(size, 0x10); }
     static void operator delete(void*) {}
-    NiPointLight() : unk170(0), unk174(1.0f), unk178(2.0f) {}
+    NiPointLight() : m_fAtten0(0), m_fAtten1(1.0f), m_fAtten2(2.0f) {}
     virtual ~NiPointLight() {}
-    float unk170;
-    float unk174;
-    float unk178;
+    float m_fAtten0;
+    float m_fAtten1;
+    float m_fAtten2;
     uint32_t unk17c;
     void* unk180;
     void* unk188;

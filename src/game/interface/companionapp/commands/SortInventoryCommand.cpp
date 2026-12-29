@@ -111,11 +111,11 @@ public:
 class PipboyCommand {
 public:
     virtual ~PipboyCommand();
-    virtual void Unk08();
+    virtual void Init();
     uint32_t CommandId;
     uint32_t field0c;
-    uint64_t field10;
-    uint64_t field18;
+    uint64_t pValidationResult;
+    uint64_t pExecutionResult;
     uint64_t field20;
 };
 

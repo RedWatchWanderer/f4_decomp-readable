@@ -84,32 +84,32 @@ union KeywordSlot
 struct BGSIdleMarker
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t flags10;
-    uint32_t unk14;
+    uint32_t iFormID;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t pKeywordsA;
     uint64_t unk80;
     ModelNode node88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
+    uint64_t cModel_pData;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unkB0;
     uint64_t unkB8;
     uint64_t unkC0;
-    uint64_t unkC8;
+    uint64_t pIdleArray;
     uint64_t unkD0;
     KeywordSlot keyword1;
     KeywordSlot keyword2;
@@ -138,7 +138,7 @@ void BGSIdleMarker::InitItemImpl()
 
     if (bLoadMarkers_uValue_str)
     {
-        if (!BSFixedString_QLength(&this->unk90))
+        if (!BSFixedString_QLength(&this->cModel_pData))
             ((void (*)(ModelNode*, const char*))this->node88.vtable[8])(&this->node88, "marker_idle.nif");
     }
 
@@ -447,27 +447,27 @@ class BGSIdleMarker {
 public:
     virtual uint32_t GetIgnoredBySandbox();  // vtable slot 39
 
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t pKeywordsA;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
+    uint64_t cModel_pData;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unkB0;
     uint64_t unkB8;
     uint8_t flags;  // C0

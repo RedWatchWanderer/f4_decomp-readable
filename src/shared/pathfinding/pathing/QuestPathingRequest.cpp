@@ -164,7 +164,7 @@ struct QuestPathingRequest {
     uint64_t unk128;
     uint32_t uiCount;
     uint32_t unk134;
-    bool unk138;
+    bool bShouldMotionCorrectStartIdle;
     bool bFlag139;
     uint8_t unk13a[0x4e];
     bool bResult;
@@ -276,16 +276,16 @@ public:
 class BSPathingCell {
 public:
     virtual void V0();
-    virtual void V1();
-    virtual void V2();
-    virtual void V3();
-    virtual void V4();
-    virtual void V5();
-    virtual void V6();
-    virtual void V7();
-    virtual void V8();
-    virtual void V9();
-    virtual void V10();
+    virtual void GetType();
+    virtual void Write();
+    virtual void Read();
+    virtual void FixupNumericID();
+    virtual void IsEqual();
+    virtual void GetSpace();
+    virtual void GetBhkWorld();
+    virtual void QValid();
+    virtual void QAttached();
+    virtual void QLoaded();
     virtual bool CanPathTo(BSPathingCellPtr const&);
 };
 

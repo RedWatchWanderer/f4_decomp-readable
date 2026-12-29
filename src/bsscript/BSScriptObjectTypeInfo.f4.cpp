@@ -1116,7 +1116,7 @@ public:
     // src: PC_PDB_2019
     BSFixedString();
 
-    uint64_t unk00;
+    uint64_t pData;
 };
 
 // src: PC_PDB_2019 0x1426fab10

@@ -126,7 +126,7 @@ class TESObjectCELL;
 class NiAVObject {
 public:
   virtual void slot0();
-  virtual void slot1();
+  virtual void DeleteThis();
   virtual void GetRTTI();
   virtual void slot3();
   virtual void slot4();

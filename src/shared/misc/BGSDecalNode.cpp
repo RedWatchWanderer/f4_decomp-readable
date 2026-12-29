@@ -115,56 +115,56 @@ struct BGSDecalNode
     uint8_t pad141[0x17];
     unsigned char m158;
     uint8_t pad159[0x17];
-    unsigned char m170;
+    unsigned char bSkinnedNode;
 };
 
 struct BSTempEffect
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void* vf44();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void Initialize();
+    virtual void Attach();
+    virtual void Detach();
+    virtual void Update();
+    virtual void* Get3D();
 };
 
 struct Object4
@@ -189,10 +189,10 @@ void BGSDecalNode_DetachChildEffect(BGSDecalNode* apThis, BSTempEffect* apDecal)
         _InterlockedIncrement((long*)&result->m8);
         result->m108 &= -0x40000001;
     }
-    int value2 = apThis->m170;
+    int value2 = apThis->bSkinnedNode;
     tmp2 = apDecal;
     RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&apThis->m140, &apThis->m158, &tmp2, value2);
-    void* result3 = apDecal->vf44();
+    void* result3 = apDecal->Get3D();
     NiNode_DetachChild_NiPointer(apThis, result3, &spobject);
     if (result != 0)
     {
@@ -725,12 +725,12 @@ class BSTempEffectGeometryDecal : public BSTempEffect
 public:
     void DetachFromWorld();
 
-    void* unk30;                // +0x30 unused placeholder
-    void* unk38;                // +0x38 unused placeholder
+    void* pCSData;                // +0x30 unused placeholder
+    void* hBaseTexture_pEntry;                // +0x38 unused placeholder
     NiAVObject* pGeometry;      // +0x40 (guess: detached from pNode by DetachFromWorld)
     void* pTarget;              // +0x48 (guess: the object the decal was made for)
-    void* unk50;                // +0x50 unused placeholder
-    void* unk58;                // +0x58 unused placeholder
+    void* pOldIndex;                // +0x50 unused placeholder
+    void* spParent_m_pObject;                // +0x58 unused placeholder
     NiNode* pNode;              // +0x60 (guess)
 };
 

@@ -224,9 +224,9 @@ struct BSLightingShaderProperty {
     uint32_t lastRenderState;
     uint64_t flags;
     RenderPassList passes;
-    uint64_t unknown40;
+    uint64_t kDebugRenderPassList_pPassList;
     FadeNode* fadeNode;
-    uint64_t unknown50;
+    uint64_t pEffectData;
     LightingMaterial* material;
 };
 
@@ -398,9 +398,9 @@ public:
 
     uint64_t unk0;
     uint64_t unk8;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
     uint16_t usFlags;  // 28
 };
 
@@ -409,10 +409,10 @@ class BSGeometry
 public:
     uint64_t unk0;
     uint64_t unk8;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -439,9 +439,9 @@ public:
     uint64_t unke8;
     uint64_t unkf0;
     uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t m_uFlags_Flags;
+    uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
     uint64_t unk128;
@@ -454,9 +454,9 @@ public:
     virtual ~BSShaderProperty();
 
     uint64_t unk8;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
     uint64_t unk28;
     uint64_t Flags;  // 30
 };

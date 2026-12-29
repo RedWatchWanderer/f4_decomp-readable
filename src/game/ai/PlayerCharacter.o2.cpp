@@ -2639,12 +2639,12 @@ struct BSAnimationGraphChannelData {
 // src: RTTI
 class BSAnimationGraphChannel : public BSAnimationGraphChannelData {
 public:
-    BSAnimationGraphChannel(const BSFixedString& name) : name(name), field18(0) {}
+    BSAnimationGraphChannel(const BSFixedString& name) : name(name), iValue(0) {}
     virtual void ChannelVirtual() {}
     virtual void SmoothedVirtual() {}
 
     BSFixedString name;
-    uint32_t field18;
+    uint32_t iValue;
 };
 
 // src: RTTI
@@ -2675,7 +2675,7 @@ BSTAnimationGraphDataChannel<T1, T2, Channel>::BSTAnimationGraphDataChannel(
       Channel<T1, T2>(),
       field40(a_field40)
 {
-    this->field18 = *a_value;
+    this->iValue = *a_value;
 }
 
 template class BSTAnimationGraphDataChannel<Actor, float, PlayerPitchDeltaSmoothedChannel>;
@@ -3275,9 +3275,9 @@ namespace ns_BSTArray_ctor_BSTEventSource {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
 class BSScrapArrayAllocator {
 public:
-    void* field_00;
-    void* field_08;
-    uint32_t field_10;
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 struct ScrapArray {
@@ -3291,9 +3291,9 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 // Constructs an empty scratch array and reserves room for the requested number of eight byte items.
 ScrapArray* BSTArray_ctor_BSTEventSource(ScrapArray* array, uint32_t capacity)
 {
-    array->allocator.field_00 = 0;
-    array->allocator.field_08 = 0;
-    array->allocator.field_10 = 0;
+    array->allocator.pScrapHeap = 0;
+    array->allocator.pBuffer = 0;
+    array->allocator.uiAllocSize = 0;
     BSTArrayBase_ctor(&array->base);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
     BSTArrayBase_InitialReserve(&array->base, functor, capacity, 8);
@@ -3376,9 +3376,9 @@ namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_ctor {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
 class BSScrapArrayAllocator {
 public:
-    void* field_00;
-    void* field_08;
-    uint32_t field_10;
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 struct ScrapArray {
@@ -3392,9 +3392,9 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 // Constructs an empty scratch array and reserves room for the requested number of eight byte items.
 ScrapArray* BSTArray_TESQuestTarget_BSScrapArrayAllocator_ctor(ScrapArray* array, uint32_t capacity)
 {
-    array->allocator.field_00 = 0;
-    array->allocator.field_08 = 0;
-    array->allocator.field_10 = 0;
+    array->allocator.pScrapHeap = 0;
+    array->allocator.pBuffer = 0;
+    array->allocator.uiAllocSize = 0;
     BSTArrayBase_ctor(&array->base);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
     BSTArrayBase_InitialReserve(&array->base, functor, capacity, 8);
@@ -10517,7 +10517,7 @@ public:
     // src: PC_PDB_2019 (base sub-objects: MagicTarget at 110, ActorState at 128, six event sinks from 138,
     // IPostAnimationChannelUpdateFunctor at 168 and four event sources of 0x58 bytes each from 170)
     void* magicTarget;                      // 110  MagicTarget (its virtual table pointer)
-    uint64_t unk118;                        // 118
+    uint64_t pPostUpdateDispelList;                        // 118
     uint64_t unk120;                        // 120
     void* actorState;                       // 128  ActorState (its virtual table pointer)
     uint64_t unk130;                        // 130
@@ -10536,7 +10536,7 @@ public:
     uint64_t unk190;                        // 190
     uint64_t unk198;                        // 198
     uint64_t unk1a0;                        // 1a0
-    uint64_t unk1a8;                        // 1a8
+    uint64_t pPendingUnregistersA_pBuffer;                        // 1a8
     uint64_t unk1b0;                        // 1b0
     uint64_t unk1b8;                        // 1b8
     uint64_t unk1c0;                        // 1c0
@@ -10566,10 +10566,10 @@ public:
     uint64_t unk270;                        // 270
     // BSTEventSource<ActorCPMEvent>, 278 to 2d0
     uint64_t unk278;                        // 278
-    uint64_t unk280;                        // 280
+    uint64_t pSinksA_pBuffer;                        // 280
     uint64_t unk288;                        // 288
     uint64_t unk290;                        // 290
-    uint64_t unk298;                        // 298
+    uint64_t pPendingRegistersA_pBuffer;                        // 298
     uint64_t unk2a0;                        // 2a0
     uint64_t unk2a8;                        // 2a8
     uint64_t unk2b0;                        // 2b0
@@ -10651,9 +10651,9 @@ public:
     BSPointerHandle<Actor> GetActorHandle() const { return hActor; }
 
     BSPointerHandle<Actor> hActor;          // 00
-    uint32_t unk04;                         // 04
+    uint32_t fWeightedDPS;                         // 04
     uint64_t unk08;                         // 08
-    uint64_t unk10;                         // 10
+    uint64_t spCluster_m_pObject;                         // 10
 };
 
 // src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator>: the heap block at 00, then the count at 10)
@@ -10864,7 +10864,7 @@ extern "C" int MemoryManager_Instance_cbuffer;
 struct BSAnimationGraphChannel {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t ChannelName_pData;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -11078,7 +11078,7 @@ extern "C" int MemoryManager_Instance_cbuffer;
 struct BSAnimationGraphChannel {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t ChannelName_pData;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -11114,7 +11114,7 @@ extern "C" int MemoryManager_Instance_cbuffer;
 struct BSAnimationGraphChannel {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t ChannelName_pData;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;

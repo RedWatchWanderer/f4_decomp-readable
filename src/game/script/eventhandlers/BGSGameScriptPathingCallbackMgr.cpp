@@ -47,10 +47,10 @@ struct StreamBuffer {
 // src: PDB 1.10.155  BSStorage, stream buffer at 0x10, UseStreamBuffer at 0x18
 struct BSStorage {
     virtual ~BSStorage();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual unsigned int Write(unsigned __int64 aSize, const void* aData);
     unsigned int uiRefCount;
     StreamBuffer* pStreamBuffer;

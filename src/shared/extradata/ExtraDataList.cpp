@@ -12045,10 +12045,10 @@ extern "C" {
 
 class BSExtraData {
 public:
-    BSExtraData() : next(0), field10(0), type(0x9e) {}
+    BSExtraData() : next(0), usFlags(0), type(0x9e) {}
     virtual ~BSExtraData() {}
     void* next;
-    unsigned short field10;
+    unsigned short usFlags;
     unsigned char type;
     char pad14[5];
 };
@@ -12788,7 +12788,7 @@ namespace ns_ExtraDataList_GetExtraFlag {
 struct BSExtraData {
     void* vtable;
     BSExtraData* next;
-    uint16_t unk10;
+    uint16_t usFlags;
     uint8_t type;
     uint8_t pad13[5];
     uint32_t flags;
@@ -13673,7 +13673,7 @@ public:
 
     ObjectRefHandle handle; // 0x18
     int32_t index;          // 0x1c
-    uint64_t unknown20;     // 0x20
+    uint64_t pArmorRace;     // 0x20
     bool flag28;            // 0x28
     bool flag29;            // 0x29
 };
@@ -13688,7 +13688,7 @@ void ExtraDataList_CreatePowerArmorExtraData(ExtraDataList* list)
     {
         extra->handle = BSUntypedPointerHandle_21_5_hNull;
         extra->index = -1;
-        extra->unknown20 = 0;
+        extra->pArmorRace = 0;
         extra->flag28 = false;
         extra->flag29 = true;
     }

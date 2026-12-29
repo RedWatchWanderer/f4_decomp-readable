@@ -8023,9 +8023,9 @@ class hkbSymbolIdMap
 public:
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getExternal();
     virtual int internalIdFromExternalId(int externalId) const;   // 0x28
 };
 
@@ -8098,9 +8098,9 @@ class hkbSymbolIdMap
 public:
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getExternal();
     virtual int internalIdFromExternalId(int externalId) const;   // 0x28
 };
 
@@ -8171,9 +8171,9 @@ namespace ns_hkbBehaviorGraph_setVariableValueWord_int {
 struct hkbSymbolIdMap {
 	virtual void v0();
 	virtual void v1();
-	virtual void v2();
-	virtual void v3();
-	virtual void v4();
+	virtual void getClassType();
+	virtual void deleteThisReferencedObject();
+	virtual void getExternal();
 	virtual int getInternal(int external) const;
 };
 struct hkbBehaviorGraphData {
@@ -8215,9 +8215,9 @@ namespace ns_hkbBehaviorGraph_setVariableValueWord_float {
 struct hkbSymbolIdMap {
 	virtual void v0();
 	virtual void v1();
-	virtual void v2();
-	virtual void v3();
-	virtual void v4();
+	virtual void getClassType();
+	virtual void deleteThisReferencedObject();
+	virtual void getExternal();
 	virtual int getInternal(int external) const;
 };
 struct hkbVariableValue {

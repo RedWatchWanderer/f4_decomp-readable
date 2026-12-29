@@ -161,8 +161,8 @@ hkResult savePackfile(const void* object, const hkClass& klass, hkStreamWriter* 
 
 class NiBinaryStream {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05();
+    virtual void v00(); virtual void v01(); virtual void Seek(); virtual void GetPosition();
+    virtual void GetBufferInfo(); virtual void DoRead();
     virtual unsigned __int64 DoWrite(const void* apBuffer, unsigned __int64 auiBytes);
     unsigned __int64 uiAbsoluteCurrentPos;
     void Write(const void* apBuffer, unsigned int auiBytes) { uiAbsoluteCurrentPos += DoWrite(apBuffer, auiBytes); }
@@ -606,8 +606,8 @@ hkResult savePackfile(const void* object, const hkClass& klass, hkStreamWriter* 
 
 class NiBinaryStream {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05();
+    virtual void v00(); virtual void v01(); virtual void Seek(); virtual void GetPosition();
+    virtual void GetBufferInfo(); virtual void DoRead();
     virtual unsigned __int64 DoWrite(const void* apBuffer, unsigned __int64 auiBytes);
     unsigned __int64 uiAbsoluteCurrentPos;
     void Write(const void* apBuffer, unsigned int auiBytes) { uiAbsoluteCurrentPos += DoWrite(apBuffer, auiBytes); }

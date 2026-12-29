@@ -147,7 +147,7 @@ public:
     virtual void addBodies(const hknpBodyId* ids, int numIds, hknpBody* bodies);
     virtual void removeBodies(const hknpBodyId* ids, int numIds, hknpBody* bodies);
     virtual void updateBodyLayers(const hknpBodyId* ids, int numIds);   // src: reasoned name
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void update(); virtual void optimize(); virtual void buildTaskGraph(); virtual void getExtents(); virtual void findAllPairs(); virtual void findNewPairs();
     virtual void queryAabb(const AabbQuery& query, hkArray<hknpBodyId>& hitsOut) const;
 };
 

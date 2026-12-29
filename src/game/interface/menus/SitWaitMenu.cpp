@@ -308,9 +308,9 @@ public:
     uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
     uint64_t unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
     uint64_t unk180, unk188, unk190, unk198, unk1A0, unk1A8, unk1B0, unk1B8;
-    uint32_t unk1C0;
+    uint32_t InspectRequestStack;
     uint16_t unk1C4;
-    bool unk1C6;
+    bool bPipboyOpening;
 };
 
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -345,7 +345,7 @@ private:
 // src: PC_PDB_2019 0x1412b0310
 void SitWaitMenu::UpdateSitWaitVisibility()
 {
-    bool visible = !(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->GetMenuOpen(OverridingMenusA) || BSTSingletonSDMBase_pinstanceS_UIMessageQueue->HasMessage(OverridingMenusA, UI_MESSAGE_SHOW) || BSTSingletonSDMBase_pinstanceS_PipboyManager->unk1C6);
+    bool visible = !(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->GetMenuOpen(OverridingMenusA) || BSTSingletonSDMBase_pinstanceS_UIMessageQueue->HasMessage(OverridingMenusA, UI_MESSAGE_SHOW) || BSTSingletonSDMBase_pinstanceS_PipboyManager->bPipboyOpening);
     SetMenuCanBeVisible(visible);
 }
 }   // namespace ns_SitWaitMenu_UpdateSitWaitVisibility

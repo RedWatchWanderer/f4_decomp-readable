@@ -439,10 +439,10 @@ public:
     virtual void Unk00();
     virtual bool IsRunning();
     virtual void OnTimeout();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
+    virtual void RegisterOnDisconnect();
+    virtual void UnregisterOnDisconnect();
+    virtual void SendCore();
+    virtual void ReceiveCore();
     virtual bool IsConnected();
 
     void ReceiveRoutine();
@@ -513,11 +513,11 @@ class BSCompanionConnection {
 public:
     virtual ~BSCompanionConnection();
     virtual bool HasWork();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
+    virtual void Disconnect();
+    virtual void RegisterOnDisconnect();
+    virtual void UnregisterOnDisconnect();
     virtual void Post(unsigned char* data, uint64_t size);
-    virtual void Unk30();
+    virtual void ReceiveCore();
     virtual bool Ready();
     void SendRoutine() throw();
 

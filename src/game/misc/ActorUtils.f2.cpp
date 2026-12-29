@@ -195,7 +195,7 @@ class ActorValue : public Base
 {
 public:
     char pad[0x38];
-    void* unk38;
+    void* pARMOR_PERKS;
 };
 
 
@@ -235,7 +235,7 @@ ActorUtils::ArmorRatingVisitorBase::ArmorRatingVisitorBase(Actor* a, bool c)
     rating = 0.0f;
     check = c;
     ActorValue& av = BSTSingletonImplicit<ActorValue>::QInstance();
-    float r = ((FloatFn)a->b58.vtable[1])(&a->b58, av.unk38);
+    float r = ((FloatFn)a->b58.vtable[1])(&a->b58, av.pARMOR_PERKS);
     rating = r;
     if (r == 0.0f)
         rating = 1.0f;

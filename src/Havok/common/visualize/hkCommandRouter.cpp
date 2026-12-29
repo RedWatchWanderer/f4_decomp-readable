@@ -65,8 +65,8 @@ struct hkMultiMap {
 class hkProcess {
 public:
     virtual void unk0() = 0;
-    virtual void unk1() = 0;
-    virtual void unk2() = 0;
+    virtual void getProcessTag() = 0;
+    virtual void getType() = 0;
     virtual void getCommands(const unsigned char*& commands, int& numCommands) = 0;
 };
 

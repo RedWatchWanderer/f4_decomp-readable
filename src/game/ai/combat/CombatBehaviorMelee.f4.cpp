@@ -362,18 +362,18 @@ public:
 		PRIORITY_3 = 3
 	};
 
-	virtual void vf02();
-	virtual void vf03();
-	virtual void vf04();
+	virtual void GetObjectType();
+	virtual void SaveGame();
+	virtual void LoadGame();
 	virtual void vf05();
 	virtual void vf06();
 	virtual void vf07();
 	virtual void vf08();
 	virtual void vf09();
 	virtual void vf0a();
-	virtual void vf0b();
-	virtual void vf0c();
-	virtual void vf0d();   // +0x68
+	virtual void CheckExactAim();
+	virtual void GetTargetLocation();
+	virtual void Update();   // +0x68
 
 	bool IsNotFlag1() const { return !((uiFlags >> 1) & 1); }
 
@@ -419,10 +419,10 @@ class CombatFormObject
 {
 public:
 	virtual ~CombatFormObject();
-	virtual void vf01();
-	virtual void vf02();
-	virtual void vf03();
-	virtual void vf04();
+	virtual void DeleteThis();
+	virtual void GetObjectType();
+	virtual void SaveGame();
+	virtual void LoadGame();
 	virtual void vf05();
 	virtual float GetReach() const;   // +0x30
 	uint8_t pad08[0x10 - 0x8];
@@ -521,7 +521,7 @@ CombatBehaviorContextMelee::CombatBehaviorContextMelee(const CombatInventoryItem
 	{
 		spAimController = new CombatMeleeAimController(CombatBehaviorController_pCurrentThread->GetCombatController(), CombatAimController::PRIORITY_3, fReach + fCombatMeleeTrackTargetDistanceMin_uValue_str, fReach + fCombatMeleeTrackTargetDistanceMax_uValue_str);
 		if (spAimController->Timer.IsExpired() && spAimController->IsNotFlag1())
-			spAimController->vf0d();
+			spAimController->Update();
 	}
 }
 }   // namespace ns_CombatBehaviorContextMelee_ctor_CombatInventoryItem

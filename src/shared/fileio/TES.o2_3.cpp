@@ -152,7 +152,7 @@ struct TES
 	int iCenterY;				// 0x4C
 	int iCenterX2;				// 0x50
 	int iCenterY2;				// 0x54
-	TESObjectCELL* unk58;	// 0x58
+	TESObjectCELL* pInteriorCell;	// 0x58
 	uint8_t pad60[0xD8 - 0x60];
 	uintptr_t unkD8;			// 0xD8
 	bool IsCellInLoadedArea(TESObjectCELL* apCell, bool abIncludeQueued);
@@ -162,8 +162,8 @@ bool TES::IsCellInLoadedArea(TESObjectCELL* apCell, bool abIncludeQueued)
 {
 	if (!apCell)
 		return false;
-	if (this->unk58)
-		return apCell == this->unk58 ? true : false;
+	if (this->pInteriorCell)
+		return apCell == this->pInteriorCell ? true : false;
 	TESObjectCELL* cellLand;
 	if (apCell->flags & 1)
 		cellLand = 0;
@@ -367,7 +367,7 @@ struct BGSEncounterZone;
 struct GridCellArray
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DetachAll();
 };
 
 extern unsigned char bPreemptivelyUnloadCells_uValue_str;
@@ -540,7 +540,7 @@ void TES::SetWorldSpace(TESWorldSpace* apWorldSpace, bool abInitPositionVars)
         {
             GridCellArray* grid = this->pGridCellA;
             GridCellArray_EnableQueuedCellAttachDetach(grid, false);
-            this->pGridCellA->vf1();
+            this->pGridCellA->DetachAll();
             TESObjectLAND_ClearLandShaderBuffers();
             GridCellArray_EnableQueuedCellAttachDetach(grid, true);
         }

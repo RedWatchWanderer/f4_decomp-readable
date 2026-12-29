@@ -504,7 +504,7 @@ public:
     // src: PC_PDB_2019
     BSFixedString(const BSFixedString& other);
 
-    uint64_t unk00;
+    uint64_t pData;
 };
 
 // src: PC_PDB_2019

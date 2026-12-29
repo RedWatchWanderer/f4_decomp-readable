@@ -1058,9 +1058,9 @@ struct QueryTarget {
 struct hknpShapeTagCodec {
     virtual void vf00();
     virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void overrideInitialFilterData();
     virtual void decode(uint16_t shapeTag, int context, const void* body, const hknpShape* rootShape,
         const hknpShape* parentShape, uint32_t shapeKey, const hknpShape* shape, hknpQueryFilterData* filterData);
 };
@@ -1928,28 +1928,28 @@ class hknpShape
 public:
     virtual void v00() = 0;
     virtual void v01() = 0;
-    virtual void v02() = 0;
-    virtual void v03() = 0;
-    virtual void v04() = 0;
-    virtual void v05() = 0;
-    virtual void v06() = 0;
-    virtual void v07() = 0;
-    virtual void v08() = 0;
-    virtual void v09() = 0;
-    virtual void v10() = 0;
-    virtual void v11() = 0;
-    virtual void v12() = 0;
-    virtual void v13() = 0;
-    virtual void v14() = 0;
-    virtual void v15() = 0;
-    virtual void v16() = 0;
-    virtual void v17() = 0;
-    virtual void v18() = 0;
-    virtual void v19() = 0;
-    virtual void v20() = 0;
-    virtual void v21() = 0;
-    virtual void v22() = 0;
-    virtual void v23() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
+    virtual void getType() = 0;
+    virtual void calcSize() = 0;
+    virtual void calcAabb() = 0;
+    virtual void getMutationSignals() = 0;
+    virtual void getNumberOfSupportVertices() = 0;
+    virtual void getSupportVertices() = 0;
+    virtual void getSupportingVertex() = 0;
+    virtual void convertVertexIdsToVertices() = 0;
+    virtual void getNumberOfFaces() = 0;
+    virtual void getFaceInfo() = 0;
+    virtual void getFaceVertices() = 0;
+    virtual void getSupportingFace() = 0;
+    virtual void calcMinAngleBetweenFaces() = 0;
+    virtual void getSignedDistances() = 0;
+    virtual void getSignedDistanceContacts() = 0;
+    virtual void createShapeKeyMask() = 0;
+    virtual void getShapeKeys() = 0;
+    virtual void getLeafShapes() = 0;
+    virtual void castRayImpl() = 0;
+    virtual void queryPointImpl() = 0;
     virtual void queryAabbImpl(hknpCollisionQueryContext* queryContext,
         const hknpAabbQuery& query,
         const hknpShapeQueryInfo& queryShapeInfo,

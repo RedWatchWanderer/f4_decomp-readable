@@ -1005,8 +1005,8 @@ inline BSScaleformManager* BSScaleformManager::GetSingleton() {
 class LocalMapCamera {
 public:
     virtual ~LocalMapCamera();
-    virtual void Slot1();
-    virtual void Slot2();
+    virtual void SetCameraRoot();
+    virtual void SetEnabled();
     NiCamera* GetCamera() const { return spCamera.get(); }
     const NiPoint3& GetMinExtent() const { return MinExtent; }
     const NiPoint3& GetMaxExtent() const { return MaxExtent; }

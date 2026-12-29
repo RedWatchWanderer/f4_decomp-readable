@@ -22,30 +22,30 @@ namespace ns_NiPSysPlanarCollider_IsEqual {
 struct NiPSysPlanarCollider
 {
 	char pad00[0x40];
-	NiObject* field40;  // +0x40
-	float field48;  // +0x48
-	float field4C;  // +0x4C
-	float field50;  // +0x50
-	float field54;  // +0x54
-	float field58;  // +0x58
-	float field5C;  // +0x5C
-	float field60;  // +0x60
-	float field64;  // +0x64
+	NiObject* m_pkColliderObj;  // +0x40
+	float m_fWidth;  // +0x48
+	float m_fHeight;  // +0x4C
+	float m_kXAxis_x;  // +0x50
+	float m_kXAxis_y;  // +0x54
+	float m_kXAxis_z;  // +0x58
+	float m_kYAxis_x;  // +0x5C
+	float m_kYAxis_y;  // +0x60
+	float m_kYAxis_z;  // +0x64
 };
 
 bool NiPSysCollider_IsEqual(NiPSysPlanarCollider* self, NiPSysPlanarCollider* other);
 
 bool NiPSysPlanarCollider_IsEqual(NiPSysPlanarCollider* self, NiPSysPlanarCollider* other)
 {
-	return NiPSysCollider_IsEqual(self, other) && !(self->field40 && !other->field40 || !self->field40 && other->field40) && (!self->field40 || !other->field40 || self->field40->IsEqual(other->field40))
-		&& self->field48 == other->field48
-		&& self->field4C == other->field4C
-		&& self->field50 == other->field50
-		&& self->field54 == other->field54
-		&& self->field58 == other->field58
-		&& self->field5C == other->field5C
-		&& self->field60 == other->field60
-		&& self->field64 == other->field64;
+	return NiPSysCollider_IsEqual(self, other) && !(self->m_pkColliderObj && !other->m_pkColliderObj || !self->m_pkColliderObj && other->m_pkColliderObj) && (!self->m_pkColliderObj || !other->m_pkColliderObj || self->m_pkColliderObj->IsEqual(other->m_pkColliderObj))
+		&& self->m_fWidth == other->m_fWidth
+		&& self->m_fHeight == other->m_fHeight
+		&& self->m_kXAxis_x == other->m_kXAxis_x
+		&& self->m_kXAxis_y == other->m_kXAxis_y
+		&& self->m_kXAxis_z == other->m_kXAxis_z
+		&& self->m_kYAxis_x == other->m_kYAxis_x
+		&& self->m_kYAxis_y == other->m_kYAxis_y
+		&& self->m_kYAxis_z == other->m_kYAxis_z;
 }
 }   // namespace ns_NiPSysPlanarCollider_IsEqual
 
@@ -446,44 +446,44 @@ public:
     NiPSysCollider* m_spNext;
 
     // Slots 2 through 41 precede the collider chain update.
-    virtual void Slot02();
+    virtual void GetRTTI();
     virtual void Slot03();
     virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
     virtual NiPSysCollider* Resolve(float start, float& hitTime, NiPSysData* data,
                                     unsigned short particle, const NiPoint3& position);
     virtual void Update(float time, NiPSysData* data, unsigned short particle,

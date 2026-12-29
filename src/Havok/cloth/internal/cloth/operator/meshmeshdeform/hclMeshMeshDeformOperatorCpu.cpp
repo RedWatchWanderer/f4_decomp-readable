@@ -131,7 +131,7 @@ public:
     int secondIndex;
     uint16_t rangeStart;
     uint16_t rangeEnd;
-    uint32_t unk5c;
+    uint32_t m_scaleNormalBehaviour_m_storage;
     uint8_t secondPass;
 
     void getBufferUsage(Context* context);

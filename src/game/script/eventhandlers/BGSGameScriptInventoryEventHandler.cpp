@@ -524,13 +524,13 @@ class TESObjectMISC : public TESForm
 public:
     uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038;
     uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058;
-    uint64_t unk060; uint64_t unk068; uint64_t unk070; uint64_t unk078;
-    uint64_t unk080; uint64_t unk088; uint64_t unk090; uint64_t unk098;
+    uint64_t SoundTagComponent; uint64_t unk068; uint64_t unk070; uint64_t unk078;
+    uint64_t cModel_pData; uint64_t unk088; uint64_t unk090; uint64_t unk098;
     uint64_t unk0a0; uint64_t unk0a8; uint64_t unk0b0; uint64_t unk0b8;
-    uint64_t unk0c0; uint64_t unk0c8; uint64_t unk0d0; uint64_t unk0d8;
+    uint64_t TextureName_pData; uint64_t unk0c8; uint64_t unk0d0; uint64_t unk0d8;
     uint64_t unk0e0; uint64_t unk0e8; uint64_t unk0f0; uint64_t unk0f8;
     uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118;
-    uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t unk138;
+    uint64_t pPutdownSound; uint64_t unk128; uint64_t unk130; uint64_t unk138;
     uint64_t unk140; uint64_t unk148; uint64_t unk150;
     FormValueArray* pFormValues;
 };
@@ -1444,10 +1444,10 @@ namespace BSStorageDefs {
 class BSStorage {
 public:
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
+    virtual void GetSize() = 0;
+    virtual void GetPosition() = 0;
+    virtual void Seek() = 0;
+    virtual void Read() = 0;
     virtual BSStorageDefs::ErrorCode Write(uint32_t auiSize, const void* apData) = 0;
 
     template <typename T>

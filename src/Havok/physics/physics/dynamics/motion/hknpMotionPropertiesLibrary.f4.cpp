@@ -509,21 +509,21 @@ public:
     struct FreeListArrayOperations {
         static void setEmpty(hknpMotionProperties& properties, uint32_t next)
         {
-            properties.unk38 = 0xFF;
+            properties.m_numDeactivationFrequencyPasses = 0xFF;
             properties.m_isExclusive = next;
         }
     };
 
     uint32_t m_isExclusive;  // src: Havok
-    uint32_t unk04;
+    uint32_t m_flags_m_storage;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint8_t unk38;
-    uint8_t unk39;
+    uint8_t m_numDeactivationFrequencyPasses;
+    uint8_t m_deactivationVelocityScaleSquare;
     uint16_t unk3A;
     uint32_t unk3C;
 };

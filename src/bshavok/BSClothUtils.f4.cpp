@@ -782,18 +782,18 @@ class hclBuffer : public hkReferencedObject {
 public:
     // src: PC_PDB_2019 0x141e18b50
     virtual ~hclBuffer();
-    uint64_t unk010;
+    uint64_t m_positions_m_bufferStart;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t m_triangles_m_bufferStart;
     uint64_t unk030;
-    uint64_t unk038;
+    uint64_t m_normals_m_bufferStart;
     uint64_t unk040;
     uint64_t unk048;
-    uint64_t unk050;
+    uint64_t m_tangents_m_bufferStart;
     uint64_t unk058;
     uint64_t unk060;
-    uint64_t unk068;
+    uint64_t m_biTangents_m_bufferStart;
     uint64_t unk070;
     uint64_t unk078;
     uint64_t unk080;

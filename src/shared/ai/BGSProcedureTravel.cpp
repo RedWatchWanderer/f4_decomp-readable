@@ -343,24 +343,24 @@ class IAIWorldLocation
 {
 public:
     virtual ~IAIWorldLocation();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
+    virtual void GetOrientation();
+    virtual void GetLocationCoord();
+    virtual void GetParentCell();
+    virtual void GetWorldSpace();
+    virtual void GetOuterBoundRadius();
     virtual float GetRadius() const;                // 11
-    virtual void Unk12();
-    virtual void Unk13();
+    virtual void IsMobile();
+    virtual void GetPathingShouldOrientAtEnd();
     virtual bool IsArea() const;                    // 14
-    virtual void Unk15();
-    virtual void Unk16();
+    virtual void GetPathingOrientAtEndTolerance();
+    virtual void GetWorldLocation();
     virtual bool UsesRadius() const;                // 17
-    virtual void Unk18();
+    virtual void GetAsRef();
     virtual bool IsValid() const;                   // 19
 };
 
@@ -419,14 +419,14 @@ class BGSProcedureBase
 {
 public:
     virtual ~BGSProcedureBase();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
     virtual void InitExecState(BGSProcessContext& arContext) const;                                             // 09
     virtual void InitActorLocation(BGSProcessContext& arContext, BGSVisitProceduresInitActorLocation& arVisitor) const;   // 10
 };
@@ -463,12 +463,12 @@ void BGSProcedureTravel::InitActorLocation(BGSProcessContext& arContext, BGSVisi
 namespace ns_BGSProcedureTravel_InitActorAnimPose {
 struct Actor
 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17();
-    virtual void v18(); virtual bool v19();
+    virtual void v0(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
+    virtual void InitComponent(); virtual void v5(); virtual void v6(); virtual void InitializeData();
+    virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
+    virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
+    virtual void CheckSaveGame(); virtual void SaveGame();
+    virtual void LoadGame(); virtual bool InitLoadGame();
 };
 
 struct Target { int pad; };
@@ -505,11 +505,11 @@ void Actor_FindHorsetoRideOnLoad(Target* t);
 class BGSProcedureTravel
 {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8();
-    virtual void v9(Context* context);
-    virtual void v10();
+    virtual void v0(); virtual void Copy(); virtual void Compare(); virtual void Save();
+    virtual void Load(); virtual void InitItem(); virtual void Validate(); virtual void ValidateExecState();
+    virtual void CreateExecState();
+    virtual void InitExecState(Context* context);
+    virtual void InitActorLocation();
     virtual void InitActorAnimPose(Context* context);
 
     uint8_t array[0x20];            // 0x08
@@ -525,8 +525,8 @@ inline bool HasFlag(void* array, void* key)
 void BGSProcedureTravel::InitActorAnimPose(Context* context)
 {
     Actor* actor = context->holder->actor;
-    if (!actor || !actor->v19())
-        v9(context);
+    if (!actor || !actor->InitLoadGame())
+        InitExecState(context);
     if (HasFlag(array, context->entity->key))
     {
         Target* target = context->entity->target;
@@ -679,16 +679,16 @@ extern "C" void BGSProcedureTravelExecState_RecycleChildren(void* self);
 
 struct BGSProcedureTravelExecState {
     void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    RefCounted* unk18;
+    uint64_t pDestination;
+    uint64_t pPackLocData;
+    RefCounted* spRequest_pPtr;
 };
 
 extern "C" void BGSProcedureTravelExecState_dtor(BGSProcedureTravelExecState* self)
 {
     self->vtable = &BGSProcedureTravelExecState_vftable;
     BGSProcedureTravelExecState_RecycleChildren(self);
-    RefCounted* p = self->unk18;
+    RefCounted* p = self->spRequest_pPtr;
     if (p != nullptr) {
         if (_InterlockedDecrement(&p->refCount) == 0) {
             void** vt = *reinterpret_cast<void***>(p);
@@ -949,7 +949,7 @@ public:
     virtual void vf08();
     virtual void vf09();
     virtual void vf0a();
-    virtual void vf0b();
+    virtual void DoWriteNumericID();
     // src: reasoned name (slot 12, writes a pathing request smart pointer)
     virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
 };
@@ -971,28 +971,28 @@ class IAIWorldLocation
 {
 public:
     virtual ~IAIWorldLocation();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    virtual void vf0d();
-    virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
+    virtual void GetOrientation();
+    virtual void GetLocationCoord();
+    virtual void GetParentCell();
+    virtual void GetWorldSpace();
+    virtual void GetOuterBoundRadius();
+    virtual void GetRadius();
+    virtual void IsMobile();
+    virtual void GetPathingShouldOrientAtEnd();
+    virtual void GetPreferSoftPathing();
+    virtual void GetPathingOrientAtEndTolerance();
+    virtual void GetWorldLocation();
+    virtual void IsSpherical();
+    virtual void GetAsRef();
+    virtual void IsValid();
+    virtual void IsAirborne();
+    virtual void GetHeight();
+    virtual void SetRadius();
     // src: reasoned name (slot 23, the type name saved before the location)
     virtual const BSFixedString& GetSaveTypeName() const;
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
@@ -1154,30 +1154,30 @@ class IAIWorldLocation
 {
 public:
     virtual ~IAIWorldLocation();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    virtual void vf0d();
-    virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
+    virtual void GetOrientation();
+    virtual void GetLocationCoord();
+    virtual void GetParentCell();
+    virtual void GetWorldSpace();
+    virtual void GetOuterBoundRadius();
+    virtual void GetRadius();
+    virtual void IsMobile();
+    virtual void GetPathingShouldOrientAtEnd();
+    virtual void GetPreferSoftPathing();
+    virtual void GetPathingOrientAtEndTolerance();
+    virtual void GetWorldLocation();
+    virtual void IsSpherical();
+    virtual void GetAsRef();
+    virtual void IsValid();
+    virtual void IsAirborne();
+    virtual void GetHeight();
+    virtual void SetRadius();
+    virtual void QType();
+    virtual void SaveGame();
     // src: reasoned name (slot 25, reads the location back)
     virtual void LoadGame(BGSLoadFormBuffer* buffer);
 };
@@ -2110,12 +2110,12 @@ struct ParamList {
 // The base of every AI procedure.  src: RTTI
 class BGSProcedureBase {
 public:
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     ParamList  params;  // 08
-    uint32_t             unk28;   // 28
-    uint64_t             unk30;   // 30
+    uint32_t             uiFlags;   // 28
+    uint64_t             pFlagOverrides;   // 30
 };
 
 // A procedure with a fixed table of parameter types.  src: RTTI
@@ -2166,13 +2166,13 @@ struct BGSProcedureBaseUnknown28
 class BGSProcedureBase
 {
 public:
-    BGSProcedureBase() : unknown20(false)
+    BGSProcedureBase() : Parameters_bPointerMode(false)
     {
     }
     virtual ~BGSProcedureBase();
 
     BGSProcedureBaseArray unknown08;
-    bool unknown20;
+    bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
 

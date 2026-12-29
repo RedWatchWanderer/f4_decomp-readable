@@ -32,7 +32,7 @@ enum hkbNodeType
 class hkbNode
 {
 public:
-    unsigned char unknown000[0x74];
+    unsigned char m_jobSubType[0x74];
     unsigned short unknown074;
     short unknown076;
 };
@@ -64,38 +64,38 @@ class hkbCharacterData
 public:
     struct MirroredInfo
     {
-        unsigned char unknown000[0x28];
+        unsigned char m_jobSubType[0x28];
         int unknown028;
     };
 
-    unsigned char unknown000[0x40];
+    unsigned char m_jobSubType[0x40];
     hkVector4f unknown040;
     hkVector4f unknown050;
     hkVector4f unknown060;
     unsigned char unknown070[0x48];
-    MirroredInfo* unknown0b8;
+    MirroredInfo* m_mirroredSkeletonInfo_m_pntr;
     unsigned char unknown0c0[0x20];
-    float unknown0e0;
+    float m_scale;
 };
 
 class hkbProjectData
 {
 public:
-    unsigned char unknown000[0x10];
+    unsigned char m_jobSubType[0x10];
     hkVector4f unknown010;
 };
 
 class hkaSkeleton
 {
 public:
-    unsigned char unknown000[0x30];
+    unsigned char m_jobSubType[0x30];
     unsigned short unknown030;
 };
 
 class hkbCharacterSetup
 {
 public:
-    unsigned char unknown000[0x10];
+    unsigned char m_jobSubType[0x10];
     hkArray<hkRefPtr<const hkaSkeletonMapper>, hkContainerHeapAllocator> m_retargetingSkeletonMappers;
     hkRefPtr<const hkaSkeleton> m_animationSkeleton;
     hkRefPtr<const hkaSkeletonMapper> m_ragdollToAnimationSkeletonMapper;
@@ -114,7 +114,7 @@ public:
 class hkbCharacter
 {
 public:
-    unsigned char unknown000[0x78];
+    unsigned char m_jobSubType[0x78];
     hkRefPtr<hkbCharacterSetup> m_setup;
     unsigned char unknown080[8];
     hkRefPtr<hkbProjectData> m_projectData;
@@ -179,14 +179,14 @@ struct hkbGenerateNodesJobNodeSetup
 
 struct hkbBehaviorJob
 {
-    unsigned char unknown000;
-    unsigned char unknown001;
-    unsigned char unknown002;
+    unsigned char m_jobSubType;
+    unsigned char m_jobType_m_storage;
+    unsigned char m_jobSpuType_m_storage;
     unsigned char unknown003;
-    unsigned short unknown004;
-    short unknown006;
+    unsigned short m_size;
+    short m_threadAffinity;
     unsigned char unknown008[8];
-    void* unknown010;
+    void* m_behaviorGenerateData;
     unsigned char unknown018[8];
 };
 
@@ -218,12 +218,12 @@ public:
 
     hkbGenerateNodesJob()
     {
-        unknown000 = 1;
-        unknown001 = 7;
-        unknown002 = 1;
-        unknown004 = static_cast<unsigned short>(sizeof(hkbGenerateNodesJob));
-        unknown010 = HK_NULL;
-        unknown006 = -1;
+        m_jobSubType = 1;
+        m_jobType_m_storage = 7;
+        m_jobSpuType_m_storage = 1;
+        m_size = static_cast<unsigned short>(sizeof(hkbGenerateNodesJob));
+        m_behaviorGenerateData = HK_NULL;
+        m_threadAffinity = -1;
     }
 
     CharacterInfo* m_characterInfo;
@@ -273,12 +273,12 @@ public:
         VARIABLE_MODE_0 = 0
     };
 
-    unsigned char unknown000[0x88];
+    unsigned char m_jobSubType[0x88];
     hkEnum<VariableMode, signed char> m_variableMode;
     hkArray<unsigned short, hkContainerHeapAllocator> m_uniqueIdPool;
     hkPointerMap<unsigned short, hkbStateMachine*, hkContainerHeapAllocator>* m_idToStateMachineTemplateMap;
     hkArray<int, hkContainerHeapAllocator> m_mirroredExternalIdMap;
-    unsigned char unknown0b8[0x28];
+    unsigned char m_mirroredSkeletonInfo_m_pntr[0x28];
     hkArray<hkbNodeInfo*, hkContainerHeapAllocator>* m_activeNodes;
     unsigned char unknown0e8[0x50];
     hkbNodePartitionInfo* m_nodePartitionInfo;
@@ -381,9 +381,9 @@ void hkbCpuBehaviorJob::initSpuJob(hkbBehaviorGraph::GenerateWorkingData& data, 
     job->m_characterInfo->m_modelForwardMS = characterData->unknown050;
     job->m_characterInfo->m_modelRightMS = characterData->unknown060;
     job->m_characterInfo->m_worldUpWS = data.m_context.m_character->m_projectData->unknown010;
-    job->m_characterInfo->m_scale = characterData->unknown0e0;
+    job->m_characterInfo->m_scale = characterData->m_scale;
     job->m_characterInfo->m_animationSkeleton = const_cast<hkaSkeleton*>(data.m_context.m_character->m_setup->m_animationSkeleton.val());
-    if (characterData->unknown0b8 && characterData->unknown0b8->unknown028 > 0)
+    if (characterData->m_mirroredSkeletonInfo_m_pntr && characterData->m_mirroredSkeletonInfo_m_pntr->unknown028 > 0)
         job->m_characterInfo->m_mirroredSkeleton = const_cast<hkaMirroredSkeleton*>(data.m_context.m_character->m_setup->getMirroredSkeleton());
     else
         job->m_characterInfo->m_mirroredSkeleton = HK_NULL;

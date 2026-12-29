@@ -4461,7 +4461,7 @@ struct hknpBodyId {
 struct hknpBody {
     uint64_t f00[8];
     uint32_t m_flags;
-    uint32_t f44;
+    uint32_t m_collisionFilterInfo;
     uint64_t f48[9];
 };
 
@@ -5662,8 +5662,8 @@ class hkBlockStreamCommandWriter {
 public:
   virtual ~hkBlockStreamCommandWriter();
   virtual void slot1();
-  virtual void slot2();
-  virtual void slot3();
+  virtual void getClassType();
+  virtual void deleteThisReferencedObject();
   virtual void exec(const hknpBodyActivationEvent &);
 };
 class hknpSimulationThreadContext {
@@ -6800,16 +6800,16 @@ public:
 class hknpDeactivationManager {
 public:
     void sortIslandsMarkedForActivation();
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_world;
+    uint64_t m_deactivationStates_m_data;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_deactivatedIslands_m_data;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_freeIslandIds_m_data;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_bodyLinks_m_map_m_elem;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_bodiesMarkedForDeactivation_m_data;
     uint64_t unk50;
     hkArray<hknpIslandId> m_islandsMarkedForActivation;   // 58
 };
@@ -9753,7 +9753,7 @@ namespace ns_hkArray_hknpDeactivatedIsland_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -10320,9 +10320,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -10366,7 +10366,7 @@ namespace ns_hkArrayBase_hknpDeactivatedIsland_ActivationInfo_clearAndDeallocate
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -10401,7 +10401,7 @@ namespace ns_hkArrayBase_hknpDeactivationState_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -10436,7 +10436,7 @@ namespace ns_hkArrayBase_hknpCollisionCacheRange_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -10673,7 +10673,7 @@ namespace ns_hkArray_clearAndDeallocate_hknpDeactivatedIsland_hkContainerHeapAll
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -10826,7 +10826,7 @@ namespace ns_hkArray_clearAndDeallocate_hknpDeactivationState {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -10864,7 +10864,7 @@ namespace ns_hkArray_clearAndDeallocate_hknpCollisionCacheRange {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

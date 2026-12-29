@@ -24,21 +24,21 @@ public:
     virtual ~NiMemStream() = 0;
 
     uint64_t reserved8;
-    void* field10;
-    uint64_t field18;
-    uint64_t field20;
-    uint64_t field28;
-    bool field30;
-    bool field31;
+    void* m_pBuffer;
+    uint64_t m_uiPos;
+    uint64_t m_uiEnd;
+    uint64_t m_uiAllocSize;
+    bool m_bUserMemory;
+    bool m_bFreeze;
 };
 
 NiMemStream::NiMemStream(void* buffer, uint64_t size) : NiBinaryStream((void*)this) {
-    this->field10 = buffer;
-    this->field18 = 0;
-    this->field28 = size;
-    this->field20 = size;
-    this->field30 = true;
-    this->field31 = false;
+    this->m_pBuffer = buffer;
+    this->m_uiPos = 0;
+    this->m_uiAllocSize = size;
+    this->m_uiEnd = size;
+    this->m_bUserMemory = true;
+    this->m_bFreeze = false;
 }
 }   // namespace ns_NiMemStream_ctor_uint64
 
@@ -71,19 +71,19 @@ extern "C" void NiBinaryStream_dtor(void* self);
 
 struct NiMemStream {
     void* vtable;
-    uint64_t unk08;
+    uint64_t m_uiAbsoluteCurrentPos;
     void* buffer;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint8_t unk30;
-    uint8_t unk31;
+    uint64_t m_uiPos;
+    uint64_t m_uiEnd;
+    uint64_t m_uiAllocSize;
+    uint8_t m_bUserMemory;
+    uint8_t m_bFreeze;
 };
 
 extern "C" void NiMemStream_dtor(NiMemStream* self)
 {
     self->vtable = &NiMemStream_vftable;
-    if (self->unk30 == 0 && self->unk31 == 0) {
+    if (self->m_bUserMemory == 0 && self->m_bFreeze == 0) {
         NiFree_NiMemoryDefines(self->buffer);
     }
     NiBinaryStream_dtor(self);

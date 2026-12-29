@@ -793,9 +793,9 @@ struct NiTexture {
 class BSLight {
 public:
     virtual void Unknown0();
-    virtual void Unknown1();
-    virtual void Unknown2();
-    virtual void Unknown3();
+    virtual void DeleteThis();
+    virtual void SetLight();
+    virtual void GetIsShadowLight();
     virtual void GetProjection(unsigned int auiIndex, XMFLOAT4X4A &aProjection) const;
     char refData[0x8];
     float fLODDimmer;

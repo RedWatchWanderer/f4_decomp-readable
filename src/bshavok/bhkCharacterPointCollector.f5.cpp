@@ -96,23 +96,23 @@ public:
 
 class hknpShape : public hkReferencedObject {
 public:
-  virtual void vf04();
-  virtual void vf05();
-  virtual void vf06();
-  virtual void vf07();
-  virtual void vf08();
-  virtual void vf09();
-  virtual void vf0a();
-  virtual void vf0b();
-  virtual void vf0c();
-  virtual void vf0d();
-  virtual void vf0e();
-  virtual void vf0f();
-  virtual void vf10();
-  virtual void vf11();
-  virtual void vf12();
-  virtual void vf13();
-  virtual void vf14();
+  virtual void getType();
+  virtual void calcSize();
+  virtual void calcAabb();
+  virtual void getMutationSignals();
+  virtual void getNumberOfSupportVertices();
+  virtual void getSupportVertices();
+  virtual void getSupportingVertex();
+  virtual void convertVertexIdsToVertices();
+  virtual void getNumberOfFaces();
+  virtual void getFaceInfo();
+  virtual void getFaceVertices();
+  virtual void getSupportingFace();
+  virtual void calcMinAngleBetweenFaces();
+  virtual void getSignedDistances();
+  virtual void getSignedDistanceContacts();
+  virtual void createShapeKeyMask();
+  virtual void getShapeKeys();
   virtual int getLeafShapes(const hkUint32 *keys, int numKeys, hknpShapeCollector *collector) const;
 
   hkUint16 m_flags;

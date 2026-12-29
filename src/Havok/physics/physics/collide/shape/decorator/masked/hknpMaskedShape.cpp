@@ -280,24 +280,24 @@ public:
 
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
+    virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces();
+    virtual void getSignedDistances();
+    virtual void getSignedDistanceContacts();
+    virtual void createShapeKeyMask();
     virtual int getShapeKeys(unsigned int* shapeKeysOut, int capacity, unsigned int previousKey, const GetShapeKeysConfig& config) const;
     unsigned char pad08[0x28];
 };
@@ -753,11 +753,11 @@ class hknpShape
 {
 public:
     virtual ~hknpShape();
-    virtual void V1(); virtual void V2(); virtual void V3(); virtual void V4(); virtual void V5();
-    virtual void V6(); virtual void V7(); virtual void V8(); virtual void V9(); virtual void V10();
-    virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
-    virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19(); virtual void V20();
-    virtual void V21();
+    virtual void V1(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void getType(); virtual void calcSize();
+    virtual void calcAabb(); virtual void getMutationSignals(); virtual void getNumberOfSupportVertices(); virtual void getSupportVertices(); virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices(); virtual void getNumberOfFaces(); virtual void getFaceInfo(); virtual void getFaceVertices(); virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces(); virtual void getSignedDistances(); virtual void getSignedDistanceContacts(); virtual void createShapeKeyMask(); virtual void getShapeKeys();
+    virtual void getLeafShapes();
     virtual void castRayImpl(hknpCollisionQueryContext* queryContext, const hknpRayCastQuery& query, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo, hknpCollisionQueryCollector* collector) const; // slot 22 (+0xb0)
 };
 
@@ -853,7 +853,7 @@ struct BuildSurfaceGeometryConfig {
 struct hkGeometry {
     uint64_t unknown000;
     uint64_t unknown008;
-    uint64_t unknown010;
+    uint64_t m_vertices_m_data;
 };
 
 struct hkResult {
@@ -863,48 +863,48 @@ struct hkResult {
 struct hknpShape {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
+    virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces();
+    virtual void getSignedDistances();
+    virtual void getSignedDistanceContacts();
+    virtual void createShapeKeyMask();
+    virtual void getShapeKeys();
+    virtual void getLeafShapes();
+    virtual void castRayImpl();
+    virtual void queryPointImpl();
     virtual void unknown0c0();
     virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0(const BuildSurfaceGeometryConfig& config, hkGeometry* geometry);
+    virtual void selectLevelOfDetail();
+    virtual void buildMassProperties();
+    virtual void buildSurfaceGeometry(const BuildSurfaceGeometryConfig& config, hkGeometry* geometry);
 };
 
 struct hknpMaskedShape {
     uint8_t unknown000[0x30];
-    hknpShape* unknown030;
-    uint8_t unknown038[0x8];
-    uint64_t unknown040;
+    hknpShape* m_coreShape;
+    uint8_t getMutationSignals[0x8];
+    uint64_t m_mask;
 };
 
 hkResult hknpMaskedShape_buildSurfaceGeometry(const hknpMaskedShape* object, const BuildSurfaceGeometryConfig& config, hkGeometry* geometry)
 {
     hkGeometry localGeometry = *geometry;
     hkResult result = { &config };
-    localGeometry.unknown008 = object->unknown040;
-    object->unknown030->unknown0e0(config, &localGeometry);
+    localGeometry.unknown008 = object->m_mask;
+    object->m_coreShape->buildSurfaceGeometry(config, &localGeometry);
     return result;
 }
 }   // namespace ns_hknpMaskedShape_buildSurfaceGeometry

@@ -428,95 +428,95 @@ public:
 
     void* vtbl;                        // +0x00
     ActorValueInfo* ActionPoints;      // +0x08
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t pAGGRESSION;
+    uint64_t pAGILITY;
+    uint64_t pAIM_STABILITY;
+    uint64_t pALCHEMY;
+    uint64_t pANIMATION_MULT;
+    uint64_t pARMOR_PERKS;
+    uint64_t pASSISTANCE;
+    uint64_t pATTACK_DAMAGE_MULT;
+    uint64_t pBLINDNESS;
+    uint64_t pBLOCK;
+    uint64_t pBLOODY_MESS;
+    uint64_t pBOW_SPEED_BONUS;
+    uint64_t pBOW_STAGGER_BONUS;
+    uint64_t pBRAIN_CONDITION;
+    uint64_t pCARRY_WEIGHT;
+    uint64_t pCHARISMA;
+    uint64_t pCOMBAT_HEALTH_REGEN_MULT;
+    uint64_t pCONFIDENCE;
+    uint64_t pCRITICAL_CHANCE;
+    uint64_t pDAMAGE_RESISTANCE;
+    uint64_t pDEAFNESS;
+    uint64_t pENCHANTING;
+    uint64_t pENDURANCE;
+    uint64_t pENDURANCE_CONDITION;
+    uint64_t pEXPERIENCE;
     ActorValueInfo* Health;            // +0xd8
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t unk190;
-    uint64_t unk198;
-    uint64_t unk1a0;
-    uint64_t unk1a8;
-    uint64_t unk1b0;
-    uint64_t unk1b8;
-    uint64_t unk1c0;
-    uint64_t unk1c8;
+    uint64_t pHEAL_RATE_MULT;
+    uint64_t pIDLE_CHATTER_TIME_MIN;
+    uint64_t pIDLE_CHATTER_TIME_MAX;
+    uint64_t pIGNORE_CRIPPLED_LIMBS;
+    uint64_t pINTELLIGENCE;
+    uint64_t pINVISIBILITY;
+    uint64_t pKARMA;
+    uint64_t pLEFT_ATTACK_CONDITION;
+    uint64_t pLEFT_ITEM_CHARGE;
+    uint64_t pLEFT_MOBILITY_CONDITION;
+    uint64_t pLEFT_WEAPON_SPEED_MULT;
+    uint64_t pLOCKPICKING;
+    uint64_t pLUCK;
+    uint64_t pMASS;
+    uint64_t pMELEE_DAMAGE;
+    uint64_t pMORALITY;
+    uint64_t pMOVEMENT_NOISE_MULT;
+    uint64_t pNIGHT_EYE_BONUS;
+    uint64_t pPERCEPTION;
+    uint64_t pPERCEPTION_CONDITION;
+    uint64_t pPICKPOCKET;
+    uint64_t pPOISON_RESISTANCE;
+    uint64_t pPOWER_ARMOR_BATTERY;
+    uint64_t pPOWER_ARMOR_HEAD_CONDITION;
+    uint64_t pPOWER_ARMOR_TORSO_CONDITION;
+    uint64_t pPOWER_ARMOR_LEFT_ARM_CONDITION;
+    uint64_t pPOWER_ARMOR_RIGHT_ARM_CONDITION;
+    uint64_t pPOWER_ARMOR_LEFT_LEG_CONDITION;
+    uint64_t pPOWER_ARMOR_RIGHT_LEG_CONDITION;
+    uint64_t pRAD_HEALTH_MAX;
     ActorValueInfo* Rads;              // +0x1d0
-    uint64_t unk1d8;
-    uint64_t unk1e0;
-    uint64_t unk1e8;
-    uint64_t unk1f0;
-    uint64_t unk1f8;
-    uint64_t unk200;
-    uint64_t unk208;
-    uint64_t unk210;
-    uint64_t unk218;
-    uint64_t unk220;
-    uint64_t unk228;
-    uint64_t unk230;
-    uint64_t unk238;
+    uint64_t pFATIGUE_AP_MAX;
+    uint64_t pFATIGUE;
+    uint64_t pREFLECT_DAMAGE;
+    uint64_t pRESTORE_CONDITION_RATE;
+    uint64_t pRIGHT_ATTACK_CONDITION;
+    uint64_t pRIGHT_ITEM_CHARGE;
+    uint64_t pRIGHT_MOBILITY_CONDITION;
+    uint64_t pROTATION_SPEED_CONDITION;
+    uint64_t pSHIELD_PERKS;
+    uint64_t pSHOUT_RECOVERY_MULT;
+    uint64_t pSNEAK;
+    uint64_t pSPEECHCRAFT;
+    uint64_t pSPEED_MULT;
     ActorValueInfo* Stamina;           // +0x240
 };
 
 class ActorValueInfo {
 public:
     uint64_t unk0;
-    uint64_t unk8;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pModifiedCallback__Impl;
+    uint64_t cFormEditorID_pString;
     uint64_t unk70;
     uint64_t unk78;
     uint64_t unk80;
@@ -536,7 +536,7 @@ public:
     uint64_t unkf0;
     uint64_t unkf8;
     uint64_t unk100;
-    uint64_t unk108;
+    uint64_t pDerivationFunction__Impl;
     uint64_t unk110;
     uint64_t unk118;
     uint64_t unk120;
@@ -547,15 +547,15 @@ public:
     uint64_t unk148;
     uint64_t unk150;
     uint64_t unk158;
-    uint64_t unk160;
+    uint64_t strAbbreviation_StringData_pData;
     uint64_t unk168;
     ActorValue::AVType eAVType;        // +0x170
 };
 
 class HighProcessData {
 public:
-    uint64_t unk0;
-    uint64_t unk8;
+    uint64_t NonMorphChannelsInstance_pInstanceData;
+    uint64_t GunState_CollisionRequest_ullData;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -563,9 +563,9 @@ public:
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t pCurrentShout;
     uint64_t unk50;
-    uint32_t unk58;
+    uint32_t fVoiceRecoveryTime;
     float fHealthRegenDelay;           // +0x5c
     float fConditionRegenDelay;        // +0x60
     float fStaminaRegenDelay;          // +0x64
@@ -1802,7 +1802,7 @@ namespace ns_AIProcess_High_lambda_53ba5a99_operator_call {
 class Projectile : public TESObjectREFR
 {
 public:
-    void* unk110;   // 0x110
+    void* ImpactsA_pBuffer;   // 0x110
     void* unk118;   // 0x118
     void* unk120;   // 0x120
     void* unk128;   // 0x128
@@ -1814,13 +1814,13 @@ public:
     void* unk158;   // 0x158
     void* unk160;   // 0x160
     void* unk168;   // 0x168
-    void* unk170;   // 0x170
-    void* unk178;   // 0x178
+    void* spCollisionObject_m_pObject;   // 0x170
+    void* spDroppedRefr_m_pObject;   // 0x178
     void* unk180;   // 0x180
     void* unk188;   // 0x188
     void* unk190;   // 0x190
-    void* unk198;   // 0x198
-    void* unk1a0;   // 0x1a0
+    void* spLight_m_pObject;   // 0x198
+    void* spActorCause_m_pObject;   // 0x1a0
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hShooter;   // 0x1a8
 };
 

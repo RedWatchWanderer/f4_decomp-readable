@@ -396,7 +396,7 @@ int atexit_atonexit(void (*function)());
 // An input event; slot 2 returns its user-event name.
 struct InputEvent {
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void HasIDCode();
     virtual const FixedString* GetUserEvent();
     char pad08[8];
     uint32_t eventType;  // 10

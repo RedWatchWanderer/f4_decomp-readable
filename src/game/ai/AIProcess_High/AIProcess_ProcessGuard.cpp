@@ -177,7 +177,7 @@ public:
     void* pPackData;
     PackageLocation* pPackLoc;
     PackageTarget* pPackTarg;
-    uint8_t unknown048[0x28];
+    uint8_t GetWorldSpace[0x28];
     TESQuest* pOwnerQuest;
     uint8_t unknown078[0x50];
 };
@@ -230,10 +230,10 @@ public:
 class DetectionState : public NiRefObject
 {
 public:
-    uint8_t unknown010[0x30];
+    uint8_t RecycleChildren[0x30];
     AITimeStamp fLast360LOSTimeStamp;
     AITimeStamp fLastDetectedTimeStamp;
-    uint8_t unknown048[0x10];
+    uint8_t GetWorldSpace[0x10];
 };
 
 // src: PDB 1.10.155 (interface, virtual slots)
@@ -242,14 +242,14 @@ class IAIWorldLocation
 public:
     virtual ~IAIWorldLocation();
     virtual void Clone();
-    virtual void unknown010();
-    virtual void unknown018();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
     virtual void GetRefDistanceSqFrom();
     virtual bool IsRefAt(TESObjectREFR* apRef) const;
-    virtual void unknown030();
+    virtual void GetOrientation();
     virtual void GetLocationCoord();
     virtual void GetParentCell();
-    virtual void unknown048();
+    virtual void GetWorldSpace();
     virtual void GetOuterBoundRadius();
     virtual float GetRadius() const;
 };
@@ -385,7 +385,7 @@ public:
     virtual void unknown628();
     float GetDistanceSqFromReference(const TESObjectREFR* apOther, bool abPathing, bool abVertical, bool abUsePathing) const;
 
-    uint8_t unknown030[0xd0];
+    uint8_t GetOrientation[0xd0];
     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
     uint8_t unknown108[0x8];
 };
@@ -474,7 +474,7 @@ class ActorPackage
 public:
     uint8_t unknown000[0x10];
     ActorPackageData* pData;
-    uint8_t unknown018[0x18];
+    uint8_t IsInSameSpaceAs[0x18];
 };
 
 // src: PDB 1.10.155 (class, members)
@@ -498,7 +498,7 @@ public:
     uint8_t unknown000[0x10];
     HighProcessData* pHigh;
     ActorPackage CurrentPackage;
-    uint8_t unknown048[0x74];
+    uint8_t GetWorldSpace[0x74];
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
     uint8_t unknown0c0[0x28];
 

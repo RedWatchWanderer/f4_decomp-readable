@@ -328,6 +328,8 @@ void RegisterProcedureFleeFactory() // src: RTTI
 
 // @f4 0x1406d3f00
 namespace ns_BGSProcedureFlee_UpdateExecState {
+class IPackageDataAIWorldLocationHandle;
+class pdateExecState;
 class TESPackage;
 class ObjectListIterInterface;
 

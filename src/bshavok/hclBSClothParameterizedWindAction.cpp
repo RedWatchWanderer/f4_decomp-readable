@@ -62,10 +62,10 @@ struct hclBSClothParameterizedWindAction {
     char pad0[0x10];
     float vec[4];
     float f20, f24;
-    float f28;
+    float m_windFrequency;
     char pad2[4];
     float out[4];
-    float f40;
+    float m_currentTime;
     char pad1[0xc];
     float (*cb)(float);
 
@@ -76,7 +76,7 @@ protected:
 // src: PC_PDB_2019 0x141dd6ed0
 void hclBSClothParameterizedWindAction::_updateAirVelocity() {
     float b = f20;
-    float r = (real_3f800000 + cb(f40 * f28)) * real_3f000000 * (f24 - b) + b;
+    float r = (real_3f800000 + cb(m_currentTime * m_windFrequency)) * real_3f000000 * (f24 - b) + b;
     _mm_store_ps(out, _mm_mul_ps(_mm_load_ps(vec), _mm_set1_ps(r)));
 }
 }   // namespace ns_hclBSClothParameterizedWindAction_updateAirVelocity

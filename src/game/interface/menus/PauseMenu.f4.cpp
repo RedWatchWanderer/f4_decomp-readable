@@ -1345,11 +1345,11 @@ public:
 
 class BSUIMessageData : public UIMessageBase_UIMessage_ctor {
 public:
-    BSUIMessageData() : unk18(0), unk28(0) {}
+    BSUIMessageData() : pString(0), unk28(0) {}
     void* operator new(size_t, void* where) { return where; }
     void operator delete(void*, void*) {}
     virtual ~BSUIMessageData();
-    uint64_t unk18;
+    uint64_t pString;
     FixedString_BSFixedString_ctor name;
     uint32_t unk28;
 };

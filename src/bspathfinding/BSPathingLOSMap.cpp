@@ -54,16 +54,16 @@ public:
     LOSMapHash map;
     LOSArray navMeshes;
     uint64_t unk50;
-    uint32_t unk58;
+    uint32_t iTotalTrianglesUnseen;
     uint16_t unk5c;
     NiPoint3 center;
     float radius;
-    uint32_t unk70;
+    uint32_t iRefCount;
 };
 
 // src: PC_PDB_2019 0x14251f740
 BSPathingLOSMap::BSPathingLOSMap(NiPoint3 aCenter, float afRadius)
-    : unk50(0), unk58(0), unk5c(0), center(aCenter), radius(afRadius), unk70(0)
+    : unk50(0), iTotalTrianglesUnseen(0), unk5c(0), center(aCenter), radius(afRadius), iRefCount(0)
 {
 }
 }   // namespace ns_BSPathingLOSMap_ctor

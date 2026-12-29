@@ -388,28 +388,28 @@ public:
 class IProcedureTreeItem {
 public:
     virtual ~IProcedureTreeItem();
-    virtual void vf01();
+    virtual void Copy();
     virtual void InitItem(TESForm* apOwner);
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
+    virtual void Load();
+    virtual void Process();
+    virtual void SetParameterListToPointerMode();
+    virtual void QType();
+    virtual void CreateExecState();
+    virtual void GetSuccessCompletesPackage();
+    virtual void GetCombatProcedure();
+    virtual void Validate();
+    virtual void GetCanSucceed();
+    virtual void GetAllowPreferredSpeed();
     virtual void Visit(IProcedureTreeVisitor& arVisitor) const;
 };
 
 // src: RTTI
 class IProcedureTreeVisitor {
 public:
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
+    virtual void VisitTreeNode();
+    virtual void EndVisitTreeNode();
+    virtual void VisitProcedure();
+    virtual void IsDone();
 };
 
 namespace CustomUtils {
@@ -417,9 +417,9 @@ namespace CustomUtils {
     class HasForceGreetVisitor : public IProcedureTreeVisitor {
     public:
         HasForceGreetVisitor() : bHasForceGreet(false) {}
-        virtual void vf00();
+        virtual void VisitTreeNode();
         virtual void vf01();
-        virtual void vf02();
+        virtual void VisitProcedure();
         virtual void vf03();
 
         bool bHasForceGreet;
@@ -774,23 +774,23 @@ public:
 class BGSProcedureTreeBranch : public IProcedureTreeItem
 {
 public:
-    virtual void vb01();
-    virtual void vb02();
-    virtual void vb03();
-    virtual void vb04();
-    virtual void vb05();
-    virtual void vb06();
-    virtual void vb07();
-    virtual void vb08();
-    virtual void vb09();
-    virtual void vb0a();
-    virtual void vb0b();
-    virtual void vb0c();
-    virtual void vb0d();
-    virtual void vb0e();
-    virtual void vb0f();
-    virtual void vb10();
-    virtual void vb11();
+    virtual void Copy();
+    virtual void InitItem();
+    virtual void Load();
+    virtual void Process();
+    virtual void SetParameterListToPointerMode();
+    virtual void QType();
+    virtual void CreateExecState();
+    virtual void GetSuccessCompletesPackage();
+    virtual void GetCombatProcedure();
+    virtual void Validate();
+    virtual void GetCanSucceed();
+    virtual void GetAllowPreferredSpeed();
+    virtual void ReceiveVisitor();
+    virtual void GetFlagOverrides();
+    virtual void SetFlagOverrides();
+    virtual void CanHaveFlagOverrides();
+    virtual void ValidateExecState();
     virtual void AddChild(IProcedureTreeItem* apChild);    // slot 18
 };
 
@@ -1003,23 +1003,23 @@ public:
 class BGSProcedureTreeBranch : public IProcedureTreeItem
 {
 public:
-    virtual void vb01();
-    virtual void vb02();
-    virtual void vb03();
-    virtual void vb04();
-    virtual void vb05();
-    virtual void vb06();
-    virtual void vb07();
-    virtual void vb08();
-    virtual void vb09();
-    virtual void vb0a();
-    virtual void vb0b();
-    virtual void vb0c();
-    virtual void vb0d();
-    virtual void vb0e();
-    virtual void vb0f();
-    virtual void vb10();
-    virtual void vb11();
+    virtual void Copy();
+    virtual void InitItem();
+    virtual void Load();
+    virtual void Process();
+    virtual void SetParameterListToPointerMode();
+    virtual void QType();
+    virtual void CreateExecState();
+    virtual void GetSuccessCompletesPackage();
+    virtual void GetCombatProcedure();
+    virtual void Validate();
+    virtual void GetCanSucceed();
+    virtual void GetAllowPreferredSpeed();
+    virtual void ReceiveVisitor();
+    virtual void GetFlagOverrides();
+    virtual void SetFlagOverrides();
+    virtual void CanHaveFlagOverrides();
+    virtual void ValidateExecState();
     virtual void AddChild(IProcedureTreeItem* apChild);    // slot 18
 };
 
@@ -1453,23 +1453,23 @@ public:
 class BGSProcedureTreeBranch : public IProcedureTreeItem
 {
 public:
-    virtual void vb01();
-    virtual void vb02();
-    virtual void vb03();
-    virtual void vb04();
-    virtual void vb05();
-    virtual void vb06();
-    virtual void vb07();
-    virtual void vb08();
-    virtual void vb09();
-    virtual void vb0a();
-    virtual void vb0b();
-    virtual void vb0c();
-    virtual void vb0d();
-    virtual void vb0e();
-    virtual void vb0f();
-    virtual void vb10();
-    virtual void vb11();
+    virtual void Copy();
+    virtual void InitItem();
+    virtual void Load();
+    virtual void Process();
+    virtual void SetParameterListToPointerMode();
+    virtual void QType();
+    virtual void CreateExecState();
+    virtual void GetSuccessCompletesPackage();
+    virtual void GetCombatProcedure();
+    virtual void Validate();
+    virtual void GetCanSucceed();
+    virtual void GetAllowPreferredSpeed();
+    virtual void ReceiveVisitor();
+    virtual void GetFlagOverrides();
+    virtual void SetFlagOverrides();
+    virtual void CanHaveFlagOverrides();
+    virtual void ValidateExecState();
     virtual void AddChild(IProcedureTreeItem* apChild);    // slot 18
 };
 

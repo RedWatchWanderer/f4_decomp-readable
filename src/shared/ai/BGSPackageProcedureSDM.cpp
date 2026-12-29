@@ -4314,22 +4314,22 @@ extern "C" void BGSTopicSubtypeUnion_ctor(void* self);
 
 struct BGSProcedureDialogueExecState {
     void* vtable;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint8_t unk1c;
+    uint32_t fEventWaitTimer;
+    uint32_t hInitiatingActor_iBits;
+    uint32_t hTargetActor_iBits;
+    uint32_t TopicSelection_eMode;
+    uint32_t TopicSelection_uiSpecificTopicID;
+    uint8_t bCompleted;
 };
 
 extern "C" BGSProcedureDialogueExecState* BGSProcedureDialogueExecState_ctor(BGSProcedureDialogueExecState* self)
 {
-    self->unk08 = 0;
+    self->fEventWaitTimer = 0;
     self->vtable = &BGSProcedureDialogueExecState_vftable;
-    self->unk0c = BSUntypedPointerHandle_21_5_hNull;
-    self->unk10 = BSUntypedPointerHandle_21_5_hNull;
-    BGSTopicSubtypeUnion_ctor(&self->unk14);
-    self->unk1c = 0;
+    self->hInitiatingActor_iBits = BSUntypedPointerHandle_21_5_hNull;
+    self->hTargetActor_iBits = BSUntypedPointerHandle_21_5_hNull;
+    BGSTopicSubtypeUnion_ctor(&self->TopicSelection_eMode);
+    self->bCompleted = 0;
     return self;
 }
 }   // namespace ns_BGSProcedureDialogueExecState_ctor
@@ -4462,7 +4462,7 @@ class BGSProcedureTreeBranch : public BGSProcedureTreeConditionalItem
 {
 public:
     BGSProcedureTreeBranch() {}
-    virtual void Unk01();
+    virtual void Copy();
 
 private:
     BSTArray<void*> m_kChildren; // +0x10
@@ -4472,7 +4472,7 @@ class BGSProcedureTreeRandom : public BGSProcedureTreeBranch
 {
 public:
     BGSProcedureTreeRandom();
-    virtual void Unk02();
+    virtual void InitItem();
 
 private:
     int32_t m_iUnk28;               // +0x28
@@ -4638,12 +4638,12 @@ public:
     BGSProcedureTreeStacked();
     virtual ~BGSProcedureTreeStacked();
 
-    uint32_t unknown028;
+    uint32_t uiFlags;
 };
 
 // src: PC_PDB_2019 0x1406b88d0
 BGSProcedureTreeStacked::BGSProcedureTreeStacked()
-    : unknown028(0)
+    : uiFlags(0)
 {
 }
 }   // namespace ns_BGSProcedureTreeStacked_ctor
@@ -10332,26 +10332,26 @@ class BGSProcedureTreeBranch
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
+    virtual void Copy();
+    virtual void InitItem();
+    virtual void Load();
+    virtual void Process();
+    virtual void SetParameterListToPointerMode();
+    virtual void QType();
+    virtual void CreateExecState();
+    virtual void GetSuccessCompletesPackage();
+    virtual void GetCombatProcedure();
+    virtual void Validate();
+    virtual void GetCanSucceed();
+    virtual void GetAllowPreferredSpeed();
+    virtual void ReceiveVisitor();
+    virtual void GetFlagOverrides();
+    virtual void SetFlagOverrides();
+    virtual void CanHaveFlagOverrides();
+    virtual void ValidateExecState();
     virtual void AddChild(IProcedureTreeItem* child);
 
-    void* unk08;                    // 08
+    void* Condition_pHead;                    // 08
     ChildArray children;   // 10
 };
 
@@ -10958,12 +10958,12 @@ inline MemoryManager& MemoryManager::GetSingleton()
 class BGSProcedureFindExecState : public IProcedureTreeExecState
 {
 public:
-    BGSProcedureFindExecState() throw() : unk08(NULL), unk10(0), unk14(true) {}
+    BGSProcedureFindExecState() throw() : pLocation(NULL), fRepeatSearchDelay(0), bInitializing(true) {}
     virtual ~BGSProcedureFindExecState();
 
-    void*    unk08; // 0x08
-    uint32_t unk10; // 0x10
-    bool     unk14; // 0x14
+    void*    pLocation; // 0x08
+    uint32_t fRepeatSearchDelay; // 0x10
+    bool     bInitializing; // 0x14
 };
 
 // src: RTTI (BSTDerivedCreator<BGSProcedureFindExecState, IProcedureTreeExecState>)
@@ -11189,9 +11189,9 @@ __int64 MemoryManager_Allocate(__int64 cbuffer, int size, int alignment, int zer
 struct BGSProcedureHoldPositionExecState // src: PDB 1.10.155
 {
     const void* vftable;
-    void* field_8;
-    void* field_10;
-    void* field_18;
+    void* pHoldLocation;
+    void* pHoldPreferredLocation;
+    void* pHoldUntilEngagedLocation;
 
     static void* operator new(size_t size);
     BGSProcedureHoldPositionExecState();
@@ -11205,7 +11205,7 @@ void* BGSProcedureHoldPositionExecState::operator new(size_t size)
 }
 
 BGSProcedureHoldPositionExecState::BGSProcedureHoldPositionExecState()
-    : vftable(BGSProcedureHoldPositionExecState_vftable), field_8(nullptr), field_10(nullptr), field_18(nullptr) {}
+    : vftable(BGSProcedureHoldPositionExecState_vftable), pHoldLocation(nullptr), pHoldPreferredLocation(nullptr), pHoldUntilEngagedLocation(nullptr) {}
 
 // BSTDerivedCreator<BGSProcedureHoldPositionExecState,IProcedureTreeExecState>::Create  // src: PDB 1.10.155
 __int64 BSTDerivedCreator_Create_BGSProcedureHoldPositionExecState(__int64 creator)
@@ -11503,9 +11503,9 @@ IProcedureTreeExecState* SandboxExecStateCreator::BSTDerivedCreator_Create_BGSPr
 namespace ns_BSTDerivedCreator_Create_BGSProcedureSayExecState {
 class BGSProcedureSayExecState {
 public:
-    BGSProcedureSayExecState() : unk08(false) {}
+    BGSProcedureSayExecState() : bBeganSpeaking(false) {}
     virtual ~BGSProcedureSayExecState() {}
-    bool unk08;
+    bool bBeganSpeaking;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -12075,10 +12075,10 @@ namespace ns_BSTDerivedCreator_Create_BGSProcedureWaitExecState {
 
 class BGSProcedureWaitExecState {
 public:
-    BGSProcedureWaitExecState() : unk08(-1.0f) {}
+    BGSProcedureWaitExecState() : fDelayTimer(-1.0f) {}
     virtual ~BGSProcedureWaitExecState() {}
 
-    float unk08;
+    float fDelayTimer;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;

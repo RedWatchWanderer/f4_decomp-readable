@@ -844,8 +844,8 @@ public:
 class IProcedureTreeExecState
 {
 public:
-    virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();
-    virtual void vf04(); virtual void vf05(); virtual void vf06(); virtual void vf07();
+    virtual void vf00(); virtual void CleanUp(); virtual void RecycleChildren(); virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation(); virtual void QType(); virtual void SaveGame(); virtual void LoadGame();
     virtual void vf08(); virtual void vf09(); virtual void vf10(); virtual void vf11();
     virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15();
     virtual void vf16(); virtual void vf17(); virtual void vf18(); virtual void vf19();
@@ -920,12 +920,12 @@ public:
     }
     void operator delete(void* memory);
 
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     UnkList unk08;
-    uint32_t unk28;
-    uint64_t unk30;
+    uint32_t uiFlags;
+    uint64_t pFlagOverrides;
 };
 
 class BGSProcedureHover : public BGSProcedureBase

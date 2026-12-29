@@ -50,8 +50,8 @@ public:
 class BSPathingSpace
 {
 public:
-    virtual void Unk00();
-    virtual void Unk08();
+    virtual void GetType();
+    virtual void IsEqual();
     virtual bool GetMinHeight(const NiPoint3& kPosition, float fRadius, float& fMinHeight) const;
     virtual ~BSPathingSpace();
 

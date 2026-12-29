@@ -483,7 +483,7 @@ void* MovementMessageSetStaticPath::MovementMessageSetStaticPath_scalar_deleting
 namespace ns_BSTDerivedCreator_MovementMessageSetStaticPath_MovementMessage_Create {
 struct MovementMessageSetStaticPath {
     void* vtable;
-    uint32_t field08;
+    uint32_t uiRefCount;
     uint8_t pad0C[12];
 };
 
@@ -502,7 +502,7 @@ MovementMessageSetStaticPath* BSTDerivedCreator_MovementMessageSetStaticPath_Mov
     MovementMessageSetStaticPath* message =
         (MovementMessageSetStaticPath*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
     if (message != nullptr) {
-        message->field08 = 0;
+        message->uiRefCount = 0;
         message->vtable = &MovementMessageSetStaticPath_vftable;
         return message;
     }

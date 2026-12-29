@@ -188,7 +188,7 @@ class HUDRadiationMeter {
 public:
     uint64_t unk00[0xe8 / 8];
     float m_unkE8;
-    uint32_t unkEC;
+    uint32_t eFadeState;
     uint64_t unkF0[(0x330 - 0xf0) / 8];
     BSTOptional<float> m_rad;
     bool m_flag;

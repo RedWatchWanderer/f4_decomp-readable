@@ -500,18 +500,18 @@ class MagicCaster
 public:
     virtual ~MagicCaster();
     virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void CastSpellImmediate();
+    virtual void FindTouchTarget();
+    virtual void RequestCastImpl();
     virtual void unknownVirtual028();
     virtual void unknownVirtual030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void* unknown068();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl();
+    virtual void SpellCast();
+    virtual void CheckCast();
+    virtual void GetCasterStatsObject();
+    virtual void* GetCasterAsActor();
 
     float GetCurrentSpellCost();
 
@@ -529,7 +529,7 @@ float MagicCaster::GetCurrentSpellCost()
     if (cost == real_3f800000) {
         MagicItem* current = item;
         if (current) {
-            return MagicItem_GetCost(current, unknown068());
+            return MagicItem_GetCost(current, GetCasterAsActor());
         }
     }
     return cost;
@@ -647,18 +647,18 @@ class MagicCaster
 {
 public:
     virtual void V00();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
-    virtual void V05();
-    virtual void V06();
-    virtual void V07();
-    virtual void V08();
-    virtual void V09();
-    virtual void V0A();
-    virtual void V0B();
-    virtual void V0C();
+    virtual void Update();
+    virtual void CastSpellImmediate();
+    virtual void FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual void StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl();
+    virtual void SpellCast();
+    virtual void CheckCast();
+    virtual void GetCasterStatsObject();
     virtual Actor* GetCasterAsActor() const;
 
     void MagicCaster_FindExplosionTargets(BSScrapArray<NiPointer<TESObjectREFR> >& arActorList,
@@ -833,7 +833,7 @@ public:
     uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
     uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
     uint64_t unkC0, unkC8, unkD0;
-    ActorValueInfo* unkD8;
+    ActorValueInfo* pHEALTH;
 };
 
 
@@ -844,7 +844,7 @@ public:
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40;
     MagicItem* spell;
     uint64_t unk50, unk58, unk60, unk68, unk70;
-    uint32_t unk78;
+    uint32_t fElapsedSeconds;
     float duration;
 };
 
@@ -860,7 +860,7 @@ int lambda_6aec5a6bf2d22970d151ad3a3efaefd2::operator()(ActiveEffect* const& ars
 {
     if (arspEffect && arspEffect->spell == spell) {
         ActorValueInfo* actorValue = arspEffect->QEffectSetting()->actorValue;
-        if (BSTSingletonImplicit<ActorValue>::QInstance().unkD8 != actorValue ||
+        if (BSTSingletonImplicit<ActorValue>::QInstance().pHEALTH != actorValue ||
             !(static_cast<uint8_t>(arspEffect->QEffectSetting()->flags >> 2) & 1) ||
             (static_cast<uint8_t>(arspEffect->QEffectSetting()->flags >> 1) & 1))
             return 1;

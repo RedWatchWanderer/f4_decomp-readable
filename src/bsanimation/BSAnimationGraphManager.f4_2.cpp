@@ -351,8 +351,8 @@ class BSAnimationGraphChannel
 {
 public:
     virtual ~BSAnimationGraphChannel();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void PollChannelUpdateImpl();
+    virtual void ResetImpl();
 
     volatile long uiRefCount;
 };
@@ -510,7 +510,7 @@ bool BSAnimationGraphManager::RemoveDependentManagerHelper(const BSTSmartPointer
             ChannelScrapArray restoredChannelA(arChannelsToUnlink.size);
             aspGraphManager->UnregisterChannels(arChannelsToUnlink, restoredChannelA);
             for (BSTSmartPointer<BSAnimationGraphChannel>& spChannel : restoredChannelA) {
-                spChannel->Unk02();
+                spChannel->ResetImpl();
             }
         }
         bResult = true;

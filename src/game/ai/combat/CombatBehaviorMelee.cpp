@@ -284,7 +284,7 @@ public:
 };
 
 struct CombatAttackData {
-    uint64_t unk00;
+    uint64_t pAttackData;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -738,8 +738,8 @@ class CombatObject
 {
 public:
     virtual ~CombatObject();
-    virtual void vf01();
-    virtual void vf02();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
 
     uint32_t uiRefCount;        // 08

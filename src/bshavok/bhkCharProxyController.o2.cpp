@@ -116,13 +116,13 @@ public:
 
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030() = 0;
-    virtual void unknown038() = 0;
-    virtual void unknown040() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
+    virtual void getType() = 0;
+    virtual void update() = 0;
+    virtual void change() = 0;
+    virtual void enterState() = 0;
+    virtual void leaveState() = 0;
 };
 
 class bhkCharacterState : public hknpCharacterState
@@ -181,16 +181,16 @@ class bhkICharOrientationController
 {
 public:
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
+    virtual void SetSizeImpl() = 0;
     virtual void UpdateSupportQueryLocationsImpl(bhkCharacterController& controller) = 0;
-    virtual void unknown018() = 0;
-    virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030() = 0;
-    virtual void unknown038() = 0;
-    virtual void unknown040() = 0;
-    virtual void unknown048() = 0;
-    virtual void unknown050() = 0;
+    virtual void AddToClosestSupportImpl() = 0;
+    virtual void AdjustCastBasedOnSupportImpl() = 0;
+    virtual void AdjustMovingBumpedObjectImpl() = 0;
+    virtual void ApplyRotationForBumpedCharacterImpl() = 0;
+    virtual void IsContactPointTooHighImpl() = 0;
+    virtual void CalculatePitchAndRollImpl() = 0;
+    virtual void ResetSupportImpl() = 0;
+    virtual void IsReleasableImpl() = 0;
     virtual void UpdateSupportedImpl(bool& supported) = 0;
 };
 
@@ -200,54 +200,54 @@ class bhkNPCollisionObject
 {
 public:
     virtual void unknown000() = 0;
-    virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void GetRTTI() = 0;
     virtual void unknown018() = 0;
     virtual void unknown020() = 0;
-    virtual void unknown028() = 0;
-    virtual void unknown030() = 0;
-    virtual void unknown038() = 0;
-    virtual void unknown040() = 0;
-    virtual void unknown048() = 0;
-    virtual void unknown050() = 0;
-    virtual void unknown058() = 0;
-    virtual void unknown060() = 0;
-    virtual void unknown068() = 0;
-    virtual void unknown070() = 0;
-    virtual void unknown078() = 0;
-    virtual void unknown080() = 0;
-    virtual void unknown088() = 0;
-    virtual void unknown090() = 0;
-    virtual void unknown098() = 0;
-    virtual void unknown0a0() = 0;
-    virtual void unknown0a8() = 0;
-    virtual void unknown0b0() = 0;
-    virtual void unknown0b8() = 0;
-    virtual void unknown0c0() = 0;
-    virtual void unknown0c8() = 0;
-    virtual void unknown0d0() = 0;
-    virtual void unknown0d8() = 0;
-    virtual void unknown0e0() = 0;
-    virtual void unknown0e8() = 0;
-    virtual void unknown0f0() = 0;
-    virtual void unknown0f8() = 0;
-    virtual void unknown100() = 0;
-    virtual void unknown108() = 0;
-    virtual void unknown110() = 0;
-    virtual void unknown118() = 0;
-    virtual void unknown120() = 0;
-    virtual void unknown128() = 0;
-    virtual void unknown130() = 0;
-    virtual void unknown138() = 0;
-    virtual void unknown140() = 0;
-    virtual void unknown148() = 0;
-    virtual void unknown150() = 0;
-    virtual void unknown158() = 0;
-    virtual void unknown160() = 0;
-    virtual void unknown168() = 0;
-    virtual void unknown170() = 0;
-    virtual void unknown178() = 0;
-    virtual void unknown180() = 0;
+    virtual void IsSwitchNode() = 0;
+    virtual void IsFadeNode() = 0;
+    virtual void IsMultiBoundNode() = 0;
+    virtual void IsGeometry() = 0;
+    virtual void IsTriStrips() = 0;
+    virtual void IsTriShape() = 0;
+    virtual void IsDynamicTriShape() = 0;
+    virtual void IsSegmentedTriShape() = 0;
+    virtual void IsSubIndexTriShape() = 0;
+    virtual void IsNiGeometry() = 0;
+    virtual void IsNiTriBasedGeom() = 0;
+    virtual void IsNiTriShape() = 0;
+    virtual void IsParticlesGeom() = 0;
+    virtual void IsParticleSystem() = 0;
+    virtual void IsLinesGeom() = 0;
+    virtual void IsLight() = 0;
+    virtual void IsBhkNiCollisionObject() = 0;
+    virtual void IsBhkBlendCollisionObject() = 0;
+    virtual void IsBhkRigidBody() = 0;
+    virtual void IsBhkLimitedHingeConstraint() = 0;
+    virtual void IsbhkNPCollisionObject() = 0;
+    virtual void CreateClone() = 0;
+    virtual void LoadBinary() = 0;
+    virtual void LinkObject() = 0;
+    virtual void RegisterStreamables() = 0;
+    virtual void SaveBinary() = 0;
+    virtual void IsEqual() = 0;
+    virtual void ProcessClone() = 0;
+    virtual void PostLinkObject() = 0;
+    virtual void StreamCanSkip() = 0;
+    virtual void GetStreamableRTTI() = 0;
+    virtual void GetBlockAllocationSize() = 0;
+    virtual void GetGroup() = 0;
+    virtual void SetGroup() = 0;
+    virtual void IsNiControllerManager() = 0;
+    virtual void SetSceneGraphObject() = 0;
+    virtual void UpdateWorldData() = 0;
+    virtual void Initialize() = 0;
+    virtual void Convert() = 0;
+    virtual void LockMotionImpl() = 0;
+    virtual void CreateInstance() = 0;
+    virtual void AddToWorld() = 0;
+    virtual void RemoveFromWorld() = 0;
+    virtual void SetCollisionFilterInfo() = 0;
 
     unsigned int m_uiRefCount;          // 0x8 (NiRefObject)
     NiAVObject* m_pkSceneObject;        // 0x10 (NiCollisionObject)
@@ -308,27 +308,27 @@ class bhkCharacterController : public bhkNPCollisionObject,
                                public BSTEventSource<bhkCharacterStateChangeEvent>
 {
 public:
-    virtual float unknown188() = 0;
-    virtual void unknown190() = 0;
+    virtual float GetKeepDistanceImpl() = 0;
+    virtual void InitPhysicsSystemImpl() = 0;
     virtual void GetPositionImpl(hkVector4f& position, bool a2) const = 0;
-    virtual void unknown1a0() = 0;
+    virtual void SetPositionImpl() = 0;
     virtual void GetPredictedPositionImpl(hkVector4f& position, bool a2) const = 0;
-    virtual void unknown1b0() = 0;
-    virtual void unknown1b8() = 0;
-    virtual void unknown1c0() = 0;
+    virtual void ClearPreviousStepCachedDataImpl() = 0;
+    virtual void GetTransformImpl() = 0;
+    virtual void SetTransformImpl() = 0;
     virtual void GetLinearVelocityImpl(hkVector4f& velocity) const = 0;
-    virtual void unknown1d0() = 0;
-    virtual void unknown1d8() = 0;
-    virtual void unknown1e0() = 0;
-    virtual void unknown1e8() = 0;
+    virtual void SetLinearVelocityImpl() = 0;
+    virtual void CheckPenetrationImpl() = 0;
+    virtual void IntegrateStepImpl() = 0;
+    virtual void FinishMoveImpl() = 0;
     virtual void CheckSupportImpl() = 0;
-    virtual void unknown1f8() = 0;
-    virtual void unknown200() = 0;
-    virtual void unknown208() = 0;
-    virtual void unknown210() = 0;
-    virtual void unknown218() = 0;
-    virtual void unknown220() = 0;
-    virtual void unknown228() = 0;
+    virtual void SetWorldImpl() = 0;
+    virtual void GetWorldImpl() = 0;
+    virtual void GetBodyIdImpl() = 0;
+    virtual void GetBodyImpl() = 0;
+    virtual void SetShapeImpl() = 0;
+    virtual void GetVDBAlpha() = 0;
+    virtual void GetCurrentCollisionsImpl() = 0;
     virtual bool HasPhysicsStepSubscriptionsImpl() const = 0;
 
     void GetLinearVelocity(hkVector4f& velocity) const { GetLinearVelocityImpl(velocity); }

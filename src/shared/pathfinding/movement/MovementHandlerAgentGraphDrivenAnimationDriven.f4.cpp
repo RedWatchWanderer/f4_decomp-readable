@@ -77,7 +77,7 @@ public:
 class IMovementControllerRegisterInterface {
 public:
 	virtual void V0();
-	virtual void V1();
+	virtual void RegisterInterface();
 	virtual void V2();
 	virtual AnimationGraphControl* QueryInterface(MovementInterfaceId& arId);
 };
@@ -99,14 +99,14 @@ public:
 class MovementAgent {
 public:
 	virtual void V0();
-	unsigned int unk08;
+	unsigned int uiRefCount;
 	MovementDriver* driver;
 };
 
 class IMovementHandlerAgent {
 public:
 	virtual void V0();
-	virtual void V1();
+	virtual void GetHandlerAgentType();
 	virtual void UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta& arUpdateData);
 };
 

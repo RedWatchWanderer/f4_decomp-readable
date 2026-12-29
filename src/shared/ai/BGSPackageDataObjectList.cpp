@@ -359,9 +359,9 @@ class ObjectListItem
 {
 public:
     virtual ~ObjectListItem();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void AllocateLocation();
+    virtual void GetAsPackageLocation();
+    virtual void IsRefAtLocation();
     virtual const ObjectRefHandle& GetTargetHandle(ObjectRefHandle& a_handleOut, void* a_context);
     virtual TESForm* GetTargetBaseObject(void* a_context);
 
@@ -1904,7 +1904,7 @@ public:
     uint64_t unk18;
     uint32_t unk20;
     uint32_t unk24;
-    uint32_t unk28;
+    uint32_t fSortDist;
     uint32_t unk2C;
 };
 
@@ -2767,14 +2767,14 @@ namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert {
 struct ObjectListItem : public IAIWorldLocationHandle, public IPackageData
 {
     ObjectListItem(const ObjectListItem& other)
-        : f10(other.f10), f18(other.f18), f20(other.f20), f24(other.f24), f28(other.f28), f2c(other.f2c) {}
+        : hRef_iBits(other.hRef_iBits), pObject(other.pObject), iAmount(other.iAmount), uiAcquireType(other.uiAcquireType), fSortDist(other.fSortDist), fRadius(other.fRadius) {}
 
-    uint32_t f10;
-    uint64_t f18;
-    uint32_t f20;
-    uint32_t f24;
-    uint32_t f28;
-    uint32_t f2c;
+    uint32_t hRef_iBits;
+    uint64_t pObject;
+    uint32_t iAmount;
+    uint32_t uiAcquireType;
+    uint32_t fSortDist;
+    uint32_t fRadius;
 };
 
 struct ObjectList : public BSTArrayHeapAllocator

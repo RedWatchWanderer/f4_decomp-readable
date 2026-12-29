@@ -18,12 +18,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;          // uiinitFence
 class NiAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
+    virtual void Allocate();
+    virtual void Deallocate();
+    virtual void Reallocate();
+    virtual void AllocateExternal();
+    virtual void DeallocateExternal();
+    virtual void ReallocateExternal();
     virtual void Initialize();
 };
 

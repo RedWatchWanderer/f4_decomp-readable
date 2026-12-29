@@ -189,7 +189,7 @@ public:
     // the materials-applied bit of the flags (bit 23), as the game's own copy of SetMaterialsApplied shows
     void SetMaterialsApplied(bool abVal) { m_uFlags.SetBit(abVal, 0x800000); }
 
-    uint8_t unknown028[0xE0];
+    uint8_t CreateSubIndexTriShape[0xE0];
     NiTFlags<unsigned __int64, NiAVObject> m_uFlags;  // 108
     uint8_t unknown110[0x10];
 };
@@ -302,7 +302,7 @@ public:
     virtual void unknown010();
     virtual void unknown018();
     virtual void CreateTriShapeRendererData();
-    virtual void unknown028();
+    virtual void CreateSubIndexTriShape();
     virtual void IncRefTriShape();
     virtual void DecRefTriShape();
     virtual void unknown040();

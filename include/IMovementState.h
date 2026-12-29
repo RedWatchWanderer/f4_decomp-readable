@@ -6,6 +6,10 @@
 #include "IMovementInterface.h"
 
 // bspathfinding/imovementstate.h:56  (size 0x8)
+class BSPathingLocation;
+class NiMatrix3;
+class NiPoint3;
+class NiTransform;
 struct IMovementState : public IMovementInterface
 {
     // virtual functions in vftable order (the overrides and new slots of this class)
@@ -42,4 +46,47 @@ struct IMovementState : public IMovementInterface
     virtual void unresolved_vfunc_30();   // unresolved: slot 30 (+0xf0) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
     virtual void unresolved_vfunc_31();   // unresolved: slot 31 (+0xf8) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
     virtual void unresolved_vfunc_32();   // unresolved: slot 32 (+0x100) holds __atonexitinit (folded code or pure; name and signature are not in the facts)
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float GetMovementRadius() const;
+    float GetMovementWidth() const;
+    float GetMovementLength() const;
+    float GetMovementHeight() const;
+    float GetLookingHeight() const;
+    float GetPathingRadius() const;
+    bool GetUseVelocityObstacles() const;
+    unsigned int GetCollisionFilter() const;
+    void GetPathingLocation(BSPathingLocation &) const;
+    void GetLocation(NiPoint3 &) const;
+    void GetEulerAngles(NiPoint3 &) const;
+    float GetMovementSpeed() const;
+    float GetAnimationSpeed() const;
+    float GetCurrentSpeed() const;
+    void GetRotationSpeed(NiPoint3 &) const;
+    void GetMovementRotation(NiPoint3 &) const;
+    int GetCharacterState() const;
+    bool CanRotate() const;
+    bool ShouldDecelerateToStop(const float, float &) const;
+    bool GetSprinting() const;
+    bool IsHovering() const;
+    void GetDirectionVector(NiPoint3 &, bool) const;
+    void GetDirectionAngles(NiPoint3 &, bool) const;
+    float GetMovementHeading() const;
+    void GetRotation(NiMatrix3 &) const;
+    void GetTransform(NiTransform &) const;
+    void GetCCRotation(NiMatrix3 &) const;
+    void GetCCTransform(NiTransform &) const;
+    float GetMinSpeed() const;
+    float GetMaxSpeed() const;
+    bool CanStrafe() const;
+    bool RequestedMoving() const;
+    bool CurrentlyMoving() const;
+    bool CanMoveBackwards() const;
+    bool IsCharacterStateGroundBased() const;
+    bool CanMoveVertical() const;
+    float NormalizeSpeed(float) const;
+    float DenormalizeSpeed(float) const;
+    float DenormalizeAcceleration(float) const;
+    float DenormalizeAngleAcceleration(float) const;
 };

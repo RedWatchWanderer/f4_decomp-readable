@@ -158,13 +158,13 @@ class BGSProcedureFollowExecState : public IProcedureTreeExecState {
 public:
     BSPointerHandle<TESObjectREFR> hTarget;
     uint32_t unk0C;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pEndWhenFollowerAtLocation;
+    uint64_t pEndWhenLeaderAtLocation;
+    uint64_t pEndWhenLeaderLeavesLocation;
+    uint64_t spRequest_pPtr;
+    uint64_t spTargetNotFollowingPathBuildingQueue_pPtr;
+    uint64_t spTargetNotFollowingPathRequest_pPtr;
+    uint64_t spTargetNotFollowingPathNextPath_pPtr;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
@@ -336,14 +336,14 @@ class BGSProcedureBase
 {
 public:
     virtual ~BGSProcedureBase();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual void Unk40();
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
     virtual void InitExecState(BGSProcessContext& arContext) const;   // 48
 
     template <class T> const T* GetParamL(unsigned int auiIndex, BGSPackageDataList* apList) const
@@ -755,12 +755,12 @@ public:
     }
     void operator delete(void* memory);
 
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     UnkList unk08;
-    uint32_t unk28;
-    uint64_t unk30;
+    uint32_t uiFlags;
+    uint64_t pFlagOverrides;
 };
 
 class BGSProcedureFollow : public BGSProcedureBase

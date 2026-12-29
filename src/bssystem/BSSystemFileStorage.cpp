@@ -197,8 +197,8 @@ class BSStorage
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void GetSize();
+    virtual void GetPosition();
     virtual BSStorageDefs::ErrorCode Seek(__int64 aOffset, BSStorageDefs::SeekMode aSeekMode) const;   // slot 3
 
     char pad08[0x18];

@@ -11,11 +11,11 @@ namespace ns_BGSForcedLocRefType_ctor {
 class BGSForcedLocRefType {
 public:
     virtual ~BGSForcedLocRefType() {}
-    uint64_t unk08;
+    uint64_t pForcedType;
     BGSForcedLocRefType();
 };
 
-BGSForcedLocRefType::BGSForcedLocRefType() : unk08(0) {}
+BGSForcedLocRefType::BGSForcedLocRefType() : pForcedType(0) {}
 
 BGSForcedLocRefType* BGSForcedLocRefType_ctor(BGSForcedLocRefType* self)
 {

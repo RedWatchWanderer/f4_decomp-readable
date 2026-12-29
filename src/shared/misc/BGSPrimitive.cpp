@@ -391,7 +391,7 @@ class BGSPrimitiveBox
 public:
 	virtual BSOcclusionBox* MakeOcclusionBox(const NiPoint3& akAngle) const;
 
-	uint32_t unk08;    // 08
+	uint32_t eType;    // 08
 	NiPoint3 extents;  // 0C
 };
 
@@ -481,7 +481,7 @@ namespace ns_BGSPrimitiveSphere_MakeMultiBoundShape {
 struct BGSPrimitiveSphere
 {
     char pad0[0xc];
-    float mc;
+    float Radii_x;
 };
 
 struct Object2
@@ -518,7 +518,7 @@ Object2* BGSPrimitiveSphere_MakeMultiBoundShape(BGSPrimitiveSphere* apThis)
     result = (Object2*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
     if (result != nullptr)
     {
-        float radius = apThis->mc;
+        float radius = apThis->Radii_x;
         BSMultiBoundShape_ctor(result);
         auto t1 = (void**)result;
         (t1)[0] = (void*)BSMultiBoundSphere_vftable;
@@ -547,7 +547,7 @@ public:
 	virtual ~BSMultiBoundShape();
 
 	uint64_t unk08;  // 08
-	uint32_t unk10;  // 10
+	uint32_t kCullResult;  // 10
 	uint32_t unk14;  // 14
 };
 
@@ -618,7 +618,7 @@ public:
     virtual ~BSOcclusionShape() throw();
 
     char unk08[0x50 - 0x08];
-    uint32_t unk50;          // 50
+    uint32_t kCullResult;          // 50
     bool enabled;            // 54
     char unk55[0x130 - 0x55];
 };
@@ -638,7 +638,7 @@ public:
 BSPortal::BSPortal()
 {
     enabled = true;
-    unk50 = 0;
+    kCullResult = 0;
     unk138 = 0;
     unk130 = 0;
     node = 0;

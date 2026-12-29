@@ -281,7 +281,7 @@ class Actor
 public:
     uint8_t unk00[0x20];
     BSHandleRefObject handleRef; // 0x20
-    uint8_t unk30[0x300 - 0x30];
+    uint8_t pDialogueExecState[0x300 - 0x30];
     void* currentProcess; // 0x300
 };
 
@@ -302,7 +302,7 @@ class IPackageDataAIWorldLocationHandle;
 struct BGSProcessParams
 {
     Actor* actor;        // 0x00
-    uint64_t unk08;      // 0x08
+    uint64_t pQuest;      // 0x08
     TESPackage* package; // 0x10
 };
 
@@ -323,11 +323,11 @@ struct BGSProcedureDialogueActivateExecState : IProcedureTreeExecState
 {
     const IAIWorldLocation* loc1; // 0x08
     const IAIWorldLocation* loc2; // 0x10
-    uint64_t unk18;               // 0x18
+    uint64_t spPathRequest_pPtr;               // 0x18
     uint32_t targetHandle;        // 0x20
     uint32_t pad24;
     void* topic;                  // 0x28
-    uint64_t unk30;               // 0x30
+    uint64_t pDialogueExecState;               // 0x30
     bool active;                  // 0x38
 
     void Process(BGSProcessContext& arContext);
@@ -356,14 +356,14 @@ class BGSProcedureBase
 {
 public:
     virtual ~BGSProcedureBase();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
     virtual void InitExecState(BGSProcessContext& arContext) const;
 
     IPackageDataAIWorldLocationHandle* AllocateLocation(
@@ -513,14 +513,14 @@ class BGSProcedureForceGreet
 {
 public:
     virtual void V0();
-    virtual void V1();
-    virtual void V2();
-    virtual void V3();
-    virtual void V4();
-    virtual void V5();
-    virtual void V6();
-    virtual void V7();
-    virtual void V8();
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
     virtual void Prepare(BGSProcessContext& arContext);
     void BGSProcedureForceGreet_Process(BGSProcessContext& arContext);
 };
@@ -1042,12 +1042,12 @@ struct ParamList {
 // The base of every AI procedure.  src: RTTI
 class BGSProcedureBase {
 public:
-    BGSProcedureBase() : unk28(0), unk30(0) {}
+    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
     ParamList  params;  // 08
-    uint32_t             unk28;   // 28
-    uint64_t             unk30;   // 30
+    uint32_t             uiFlags;   // 28
+    uint64_t             pFlagOverrides;   // 30
 };
 
 // A procedure with a fixed table of parameter types.  src: RTTI
@@ -1103,13 +1103,13 @@ struct BGSProcedureBaseUnknown28
 class BGSProcedureBase
 {
 public:
-    BGSProcedureBase() : unknown20(false)
+    BGSProcedureBase() : Parameters_bPointerMode(false)
     {
     }
     virtual ~BGSProcedureBase();
 
     BGSProcedureBaseArray unknown08;
-    bool unknown20;
+    bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
 

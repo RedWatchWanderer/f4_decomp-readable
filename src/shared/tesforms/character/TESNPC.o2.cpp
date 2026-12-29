@@ -1135,7 +1135,7 @@ namespace ns_BSTScatterTableKernel_ConstructEntry_BODY_MORPH_REGION {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct BSFixedString {
-    void* unk00;
+    void* pData;
     uint32_t unk08;
     uint32_t pad0c;
     void* unk10;
@@ -5882,7 +5882,7 @@ public:
 
     uint32_t unk00; // +0x00
     uint32_t unk04; // +0x04
-    uint32_t unk08; // +0x08
+    uint32_t m_uiRefCount; // +0x08
     uint32_t unk0c; // +0x0c
     uint32_t unk10; // +0x10
     uint32_t unk14; // +0x14

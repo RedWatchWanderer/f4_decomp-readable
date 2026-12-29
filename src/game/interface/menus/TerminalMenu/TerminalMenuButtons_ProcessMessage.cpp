@@ -131,7 +131,7 @@ class TESFullName
 {
 public:
     virtual ~TESFullName();
-    virtual void Unk01();
+    virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     virtual void InitComponent();

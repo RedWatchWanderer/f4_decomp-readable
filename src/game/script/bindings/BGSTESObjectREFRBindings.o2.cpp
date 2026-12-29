@@ -6779,7 +6779,7 @@ public:
     TESObjectREFR* GetLinkedRef(BGSKeyword* keyword);
 
     void** vtable;
-    void* field08;
+    void* SourceFiles_pArray;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFlags;

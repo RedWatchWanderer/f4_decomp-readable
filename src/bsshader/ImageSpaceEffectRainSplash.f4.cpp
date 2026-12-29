@@ -201,13 +201,13 @@ public:
     NiTPrimitiveArray<ImageSpaceEffectParam*> m_EffectParamList; // src: modding community
     NiTPrimitiveArray<ImageSpaceTexture*> m_Textures;          // src: modding community
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pVSTextures_m_pBase;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t pEffectInputs_m_pBase;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t pEffectOutput_m_pBase;
     uint64_t unk98;
     uint64_t unkA0;
     uint64_t unkA8;

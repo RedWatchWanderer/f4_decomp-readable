@@ -428,15 +428,15 @@ class BGSSceneAction
 public:
     virtual ~BGSSceneAction();
     virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy();
+    virtual void QIsLooping();
+    virtual void QFaceHeadTrackTarget();
+    virtual void GetActionType();
+    virtual void QActionCanEnd();
+    virtual void IsPackageActive();
     virtual void LoadGame(BGSScene* apScene, BGSLoadFormBuffer* apLoadGameBuffer);
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 
@@ -574,11 +574,11 @@ class BGSSceneAction
 public:
     virtual ~BGSSceneAction();
     virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual bool unknown030();
+    virtual void InitItem();
+    virtual void OnDelete();
+    virtual void ClearData();
+    virtual void Copy();
+    virtual bool QIsLooping();
 
     void EndAction();
 
@@ -589,7 +589,7 @@ public:
 void BGSSceneAction::EndAction()
 {
     unknown014 &= ~1;
-    if (!unknown030())
+    if (!QIsLooping())
         unknown014 |= 2;
 }
 }   // namespace ns_BGSSceneAction_EndAction
@@ -855,15 +855,15 @@ class BGSSceneAction {
 public:
     virtual void* DeleteThis(uint32_t flags);
 
-    BGSSceneAction() : unk08(0xFFFFFFFF), unk0C(0), unk10(0) {
+    BGSSceneAction() : iActorID(0xFFFFFFFF), unk0C(0), iFlags(0) {
         unk14a = 0;
         unk14b = 0;
         unk18a = 0;
     }
 
-    uint32_t unk08;     // +0x08
+    uint32_t iActorID;     // +0x08
     uint32_t unk0C;  // +0x0C
-    uint32_t unk10;    // +0x10
+    uint32_t iFlags;    // +0x10
     uint8_t unk14a : 1;  // +0x14
     uint8_t unk14b : 1;
     uint8_t unk14c : 6;
@@ -876,20 +876,20 @@ class BGSSceneActionDialogue : public BGSSceneAction {
 public:
     BGSSceneActionDialogue();
 
-    void* unk20;               // +0x20
-    float unk28;          // +0x28
-    float unk2C;          // +0x2C
+    void* pTopic;               // +0x20
+    float fMaxLoopTime;          // +0x28
+    float fMinLoopTime;          // +0x2C
     PointerArray unk30;   // +0x30
-    uint32_t unk48;     // +0x48
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
+    uint32_t fCurrentLoopTimer;     // +0x48
+    void* pAnimFaceArchType;
+    void* pSubtypeKeyword;
+    void* pOutputModel;
+    void* pInputLayer_pPtr;
     void* unk70;
 };
 
 BGSSceneActionDialogue::BGSSceneActionDialogue()
-    : unk20(0), unk28(10.0f), unk2C(1.0f), unk48(0), unk50(0), unk58(0), unk60(0), unk68(0), unk70(0) {
+    : pTopic(0), fMaxLoopTime(10.0f), fMinLoopTime(1.0f), fCurrentLoopTimer(0), pAnimFaceArchType(0), pSubtypeKeyword(0), pOutputModel(0), pInputLayer_pPtr(0), unk70(0) {
 }
 }   // namespace ns_BGSSceneActionDialogue_ctor
 

@@ -88,9 +88,9 @@ namespace ns_hkArray_dtor_hclObjectSpaceDeformer_LocalBlockUnpackedPNTB {
 class hkMemoryAllocator {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void bufFree(void* memory, int32_t numBytes);
 };
 

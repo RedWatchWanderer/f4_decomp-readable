@@ -209,11 +209,11 @@ namespace ns_BSGameDataSystemUtility_Destroy {
 class BSGameDataSystemUtility {
 public:
     virtual ~BSGameDataSystemUtility();
-    virtual void VFunc1();
-    virtual void VFunc2();
-    virtual void VFunc3();
-    virtual void VFunc4();
-    virtual void VFunc5();
+    virtual void DoMessage();
+    virtual void FindAndRegisterDLC();
+    virtual void EnumerateDLCPackages();
+    virtual void UnregisterDLC();
+    virtual void DoInitialize();
     virtual void DoDestroy();
     void Destroy();
 };

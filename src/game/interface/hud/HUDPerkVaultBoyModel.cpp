@@ -1405,7 +1405,7 @@ namespace ns_BSTOptional_HUDPerkVaultBoyData_ctor_HUDPerkVaultBoyModel {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct BSFixedString {
-    void* unk00;
+    void* pData;
     uint64_t unk08;
     uint8_t unk10;
     uint8_t unk11;
@@ -1433,7 +1433,7 @@ namespace ns_BSTValueEvent_HUDPerkVaultBoyData_ctor {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct BSFixedString {
-    void* unk00;
+    void* pData;
     uint64_t unk08;
     uint8_t unk10;
     uint8_t unk11;
@@ -1720,7 +1720,7 @@ namespace ns_HUDPerkVaultBoySwfDisplayEvent_ctor {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct BSFixedString {
-    void* unk00;
+    void* pData;
     uint64_t unk08;
     uint8_t unk10;
     uint8_t unk11;

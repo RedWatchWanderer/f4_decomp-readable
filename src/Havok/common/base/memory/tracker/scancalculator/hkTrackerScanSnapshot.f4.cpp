@@ -28,17 +28,17 @@ class hkMemorySnapshot
 public:
     hkMemorySnapshot(hkMemoryAllocator* allocator);
 
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_mem;
+    uint64_t m_allocations_m_data;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_providers_m_data;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_callTree_m_nodes_m_data;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_callTree_m_allocator;
     uint64_t unk58;
 };
 
@@ -47,20 +47,20 @@ class hkFreeList
 public:
     hkFreeList(uint64_t elementSize, uint64_t alignment, uint64_t blockSize, hkMemoryAllocator* elementAllocator, hkMemoryAllocator* blockAllocator);
 
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t m_free;
+    uint64_t m_elementSize;
+    uint64_t m_lastIncrementalBlock;
+    uint64_t m_activeBlocks;
+    uint64_t m_freeBlocks;
+    uint64_t m_blockSize;
+    uint64_t m_align;
+    uint64_t m_numBlockElements;
+    uint64_t m_top;
+    uint64_t m_blockEnd;
+    uint64_t m_elementAllocator;
+    uint64_t m_blockAllocator;
+    uint64_t m_totalNumElements;
+    uint64_t m_numFreeElements;
 };
 
 class hkTrackerLayoutCalculator;

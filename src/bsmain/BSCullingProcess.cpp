@@ -3512,8 +3512,8 @@ struct BSCullingProcess
 {
     const void* const* vtable; // 0x000
     uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
+    uint64_t m_pkVisibleSet;
+    uint64_t m_pkCamera;
     uint64_t unk020;
     uint64_t unk028;
     uint64_t unk030;
@@ -3548,15 +3548,15 @@ struct BSCullingProcess
     uint64_t unk118;
     uint64_t unk120;
     CullingSubobject unk128;   // 0x128
-    DeletingMember* unk150;    // 0x150
+    DeletingMember* pPortalGraphEntry;    // 0x150
     uint64_t unk158;
     uint64_t unk160;
     uint64_t unk168;
     uint64_t unk170;
     uint64_t unk178;
     uint64_t unk180;
-    uint64_t unk188;
-    RefCountedHandle* unk190;  // 0x190
+    uint64_t pCompoundFrustum;
+    RefCountedHandle* spAccumulator_m_pObject;  // 0x190
 };
 
 struct RefCountedHandle
@@ -3576,10 +3576,10 @@ void* BSCullingProcess_scalar_deleting_dtor(BSCullingProcess* object, uint32_t f
 {
     object->vtable = BSCullingProcess_vftable;
 
-    if (object->unk150)
-        delete object->unk150;
+    if (object->pPortalGraphEntry)
+        delete object->pPortalGraphEntry;
 
-    RefCountedHandle* handle = object->unk190;
+    RefCountedHandle* handle = object->spAccumulator_m_pObject;
     if (handle && _InterlockedDecrement(&handle->refCount) == 0)
         handle->DeleteThis();
 

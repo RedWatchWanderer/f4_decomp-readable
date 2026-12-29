@@ -22,13 +22,13 @@ struct ImageSpaceEffectBokehDepthOfField
     ~ImageSpaceEffectBokehDepthOfField();
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    Object2* m30; // +0x30
+    Object2* pEffectParamList_m_pBase; // +0x30
     uint8_t pad38[0x2];
-    unsigned short m3a; // +0x3a
-    unsigned short m3c; // +0x3c
+    unsigned short pEffectParamList_m_usSize; // +0x3a
+    unsigned short pEffectParamList_m_usESize; // +0x3c
     uint8_t pad3e[0x72];
     void* mb0; // +0xb0
-    void* mb8; // +0xb8
+    void* pEffectOn_m_pBase; // +0xb8
 };
 
 struct Object2
@@ -74,87 +74,87 @@ void ImageSpaceEffect_dtor(void*);
 ImageSpaceEffectBokehDepthOfField::~ImageSpaceEffectBokehDepthOfField()
 {
     this->m0 = ImageSpaceEffectBokehDepthOfField_vftable;
-    if (this->m30->m0 != 0)
+    if (this->pEffectParamList_m_pBase->m0 != 0)
     {
-        this->m30->m0->vf0(1);
-        if (0 >= this->m3a)
+        this->pEffectParamList_m_pBase->m0->vf0(1);
+        if (0 >= this->pEffectParamList_m_usSize)
         {
-            this->m3a = 1;
+            this->pEffectParamList_m_usSize = 1;
         }
         else
         {
-            if (this->m30->m0 != 0)
+            if (this->pEffectParamList_m_pBase->m0 != 0)
             {
-                this->m3c += 0xffff;
+                this->pEffectParamList_m_usESize += 0xffff;
             }
         }
-        this->m30->m0 = 0;
+        this->pEffectParamList_m_pBase->m0 = 0;
     }
-    if (this->m30->m8 != 0)
+    if (this->pEffectParamList_m_pBase->m8 != 0)
     {
-        this->m30->m8->vf0(1);
-        if (1 >= this->m3a)
+        this->pEffectParamList_m_pBase->m8->vf0(1);
+        if (1 >= this->pEffectParamList_m_usSize)
         {
-            this->m3a = 2;
+            this->pEffectParamList_m_usSize = 2;
         }
         else
         {
-            if (this->m30->m8 != 0)
+            if (this->pEffectParamList_m_pBase->m8 != 0)
             {
-                this->m3c += 0xffff;
+                this->pEffectParamList_m_usESize += 0xffff;
             }
         }
-        this->m30->m8 = 0;
+        this->pEffectParamList_m_pBase->m8 = 0;
     }
-    if (this->m30->m10 != 0)
+    if (this->pEffectParamList_m_pBase->m10 != 0)
     {
-        this->m30->m10->vf0(1);
-        if (2 >= this->m3a)
+        this->pEffectParamList_m_pBase->m10->vf0(1);
+        if (2 >= this->pEffectParamList_m_usSize)
         {
-            this->m3a = 3;
+            this->pEffectParamList_m_usSize = 3;
         }
         else
         {
-            if (this->m30->m10 != 0)
+            if (this->pEffectParamList_m_pBase->m10 != 0)
             {
-                this->m3c += 0xffff;
+                this->pEffectParamList_m_usESize += 0xffff;
             }
         }
-        this->m30->m10 = 0;
+        this->pEffectParamList_m_pBase->m10 = 0;
     }
-    if (this->m30->m18 != 0)
+    if (this->pEffectParamList_m_pBase->m18 != 0)
     {
-        this->m30->m18->vf0(1);
-        if (3 >= this->m3a)
+        this->pEffectParamList_m_pBase->m18->vf0(1);
+        if (3 >= this->pEffectParamList_m_usSize)
         {
-            this->m3a = 4;
+            this->pEffectParamList_m_usSize = 4;
         }
         else
         {
-            if (this->m30->m18 != 0)
+            if (this->pEffectParamList_m_pBase->m18 != 0)
             {
-                this->m3c += 0xffff;
+                this->pEffectParamList_m_usESize += 0xffff;
             }
         }
-        this->m30->m18 = 0;
+        this->pEffectParamList_m_pBase->m18 = 0;
     }
-    if (this->m30->m20 != 0)
+    if (this->pEffectParamList_m_pBase->m20 != 0)
     {
-        this->m30->m20->vf0(1);
-        if (4 >= this->m3a)
+        this->pEffectParamList_m_pBase->m20->vf0(1);
+        if (4 >= this->pEffectParamList_m_usSize)
         {
-            this->m3a = 5;
+            this->pEffectParamList_m_usSize = 5;
         }
         else
         {
-            if (this->m30->m20 != 0)
+            if (this->pEffectParamList_m_pBase->m20 != 0)
             {
-                this->m3c += 0xffff;
+                this->pEffectParamList_m_usESize += 0xffff;
             }
         }
-        this->m30->m20 = 0;
+        this->pEffectParamList_m_pBase->m20 = 0;
     }
-    void* value11 = this->mb8;
+    void* value11 = this->pEffectOn_m_pBase;
     this->mb0 = NiTArray_bool_NiTMallocInterface_bool_vftable;
     NiFree_NiMemoryDefines(value11);
     ImageSpaceEffect_dtor(this);

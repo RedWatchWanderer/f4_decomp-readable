@@ -712,14 +712,14 @@ namespace ns_AnimationStreamSaveGame_WriteImpl_hkQuaternionf {
 class AnimationStreamSaveGame {
 public:
     void* unk00;
-    void* unk08;
+    void* apSaveGameBuffer;
 };
 
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(void* a1, void* a2, unsigned int a3, unsigned int a4, unsigned int a5);
 
 bool AnimationStreamSaveGame_WriteImpl_hkQuaternionf(AnimationStreamSaveGame* self, void* arg)
 {
-    BGSSaveGameBuffer_SaveDataEndian(self->unk08, arg, 16u, 4u, 0u);
+    BGSSaveGameBuffer_SaveDataEndian(self->apSaveGameBuffer, arg, 16u, 4u, 0u);
     return true;
 }
 }   // namespace ns_AnimationStreamSaveGame_WriteImpl_hkQuaternionf

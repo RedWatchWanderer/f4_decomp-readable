@@ -113,7 +113,7 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    uint64_t unk008;
+    uint64_t SourceFiles_pArray;
     unsigned int uiFormFlags;               // +0x10
     unsigned int uiFormID;                  // +0x14
     uint64_t unk018;
@@ -166,31 +166,31 @@ public:
     uint64_t unk020;
     uint64_t unk028;
     uint64_t unk030;
-    uint64_t unk038;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk040;
     uint64_t unk048;
     uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     uint64_t unk068;
-    uint64_t unk070;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
+    uint64_t cModel_pData;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
     uint64_t pAddonsA;
     uint64_t unk0a0;
-    uint64_t unk0a8;
+    uint64_t pSwapForm;
     uint64_t unk0b0;
     uint64_t unk0b8;
-    uint64_t unk0c0;
+    uint64_t TextureName_pData;
     uint64_t unk0c8;
     uint64_t pFormEnchanting;
     uint64_t unk0d8;
     uint64_t unk0e0;
     uint64_t pData;
     uint64_t unk0f0;
-    uint64_t unk0f8;
+    uint64_t pEquipSlot;
     uint64_t unk100;
     uint64_t unk108;
     uint64_t unk110;
@@ -199,7 +199,7 @@ public:
     uint64_t pPickupSound;
     uint64_t pPutdownSound;
     uint64_t unk138;
-    uint64_t unk140;
+    uint64_t pBlockBashImpactDataSet;
     uint64_t pAltBlockMaterialType;
     uint64_t unk150;
     uint64_t unk158;
@@ -576,8 +576,8 @@ public:
     unsigned int uiStackPosition;                                           // +0x120
     unsigned int unk124;
     uint64_t ContextPtr[2];                                                 // +0x128
-    uint64_t unk138;
-    uint64_t unk140;
+    uint64_t pCurrentNode;
+    uint64_t pPreviousNode;
     int eStatus;                                                            // +0x148
     int eState;                                                             // +0x14c
     CombatFlagsT<int> Flags;                                                // +0x150

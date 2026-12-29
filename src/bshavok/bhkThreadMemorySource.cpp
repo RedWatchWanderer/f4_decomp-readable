@@ -183,14 +183,14 @@ class bhkThreadMemorySource
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree();
+    virtual void bufRealloc();
+    virtual void blockAllocBatch();
+    virtual void blockFreeBatch();
+    virtual void getMemoryStatistics();
     virtual uint32_t getAllocatedSize(void* ptr, uint32_t size);
 
     char pad08[0x70];
@@ -454,15 +454,15 @@ class bhkThreadMemorySource
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree();
+    virtual void bufRealloc();
+    virtual void blockAllocBatch();
+    virtual void blockFreeBatch();
+    virtual void getMemoryStatistics();
+    virtual void getAllocatedSize();
     virtual bool Owns(void* ptr);
 
     char pad08[0x68];

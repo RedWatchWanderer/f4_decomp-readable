@@ -126,7 +126,7 @@ class TESWaterReflections {
 public:
     unsigned int unk00;
     unsigned int unk04;
-    unsigned int unk08;
+    unsigned int m_uiRefCount;
     unsigned int unk0C;
     unsigned int unk10;
     NiPlane plane;
@@ -141,9 +141,9 @@ public:
 class TESWaterSystem {
 public:
     void* unk00;
-    void* unk08;
+    void* pTag;
     void* unk10;
-    void* unk18;
+    void* WaterObjects_pBuffer;
     void* unk20;
     void* unk28;
     BSTArray<TESWaterReflections*, BSTArrayHeapAllocator> reflections;
@@ -174,7 +174,7 @@ class TESWaterDisplacement {
 public:
     const void* const* vtable;       // +0x00
     uint32_t refCount;               // +0x08
-    void* unk10;                     // +0x10
+    void* spWaterMaterial_pPtr;                     // +0x10
     const TESWaterForm* pWaterType;  // +0x18
     float fHeight;                   // +0x20
 };

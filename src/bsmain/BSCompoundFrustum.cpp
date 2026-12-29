@@ -1110,8 +1110,8 @@ struct BSCompoundFrustum {
     uint32_t unk14;         // +0x14
     FrustumOpArray ops;     // +0x18
     uint8_t unk30[0x80];    // +0x30..+0xaf
-    void* unkB0;            // +0xb0
-    uint64_t unkB8;         // +0xb8
+    void* pCamera;            // +0xb0
+    uint64_t pCPUFeatures;         // +0xb8
     uint32_t numPlanes;     // +0xc0
     uint32_t numOps;        // +0xc4
     bool BSCompoundFrustum_AddOcclusionBox(BSOcclusionBox* box);
@@ -1141,7 +1141,7 @@ bool BSCompoundFrustum::BSCompoundFrustum_AddOcclusionBox(BSOcclusionBox* box) {
     if ((int)numPlanes + 2 >= planesCapacity) {
         BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize(this, planesCapacity + 4);
     }
-    bool ok = BSOcclusionBox_GetFrustumPlanes(box, unkB0, &planes[numPlanes], &planes[numPlanes + 1]);
+    bool ok = BSOcclusionBox_GetFrustumPlanes(box, pCamera, &planes[numPlanes], &planes[numPlanes + 1]);
     if (ok) {
         if ((int)numOps + 6 >= ops.capacity) {
             BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize(&ops, ops.capacity + 10);

@@ -1,0 +1,16 @@
+// BGSAwakeSoundData: struct
+// src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
+#pragma once
+#include "f4_common.h"
+#include "BSSoundHandle.h"
+
+struct BGSAwakeSoundData
+{
+public:
+    bool ShouldSave() const;
+
+    BSSoundHandle hSound;   // 0x0
+    unsigned int uiSoundFormID;   // 0x8
+    float fVolume;   // 0xc
+    int eState;   // 0x10
+};   // 0x14

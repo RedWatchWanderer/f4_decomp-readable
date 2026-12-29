@@ -100,11 +100,11 @@ struct hkbGeneratorOutput::Tracks
 class hkbPhysicsInterface : public hkReferencedObject
 {
 public:
-    virtual void unknown4();
-    virtual void unknown5();
-    virtual void unknown6();
-    virtual void unknown7();
-    virtual void unknown8();
+    virtual void createRagdollInterface();
+    virtual void createCharacterController();
+    virtual void createRagdollController();
+    virtual void isRigidBodyInWorld();
+    virtual void isCollisionEnabled();
     virtual void getGravity(hkVector4f& gravityOut) const;
 };
 
@@ -166,10 +166,10 @@ class hkbCharacterController : public hkReferencedObject
 {
 public:
     virtual void unknown4();
-    virtual void unknown5();
-    virtual void unknown6();
-    virtual void unknown7();
-    virtual void unknown8();
+    virtual void integrate();
+    virtual void isIntegratedWithPhysics();
+    virtual void getPosition();
+    virtual void setPosition();
     virtual void getLinearVelocity(hkVector4f& velocityOut) const;
     virtual void applyVelocityModifiers(const hkbContext& context, const hkbGeneratorOutput& currentOutput,
                                         const hkVector4f& desiredVelocity, hkBinaryReal gravityBlendFactor, float timestep,

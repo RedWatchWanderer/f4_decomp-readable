@@ -30,9 +30,9 @@ class TESForm
 {
 public:
     virtual ~TESForm();
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
-    uint16_t unk18;
+    uint16_t sInGameFormFlags;
     uint8_t formType;
 };
 
@@ -147,7 +147,7 @@ public:
 
     struct ImpactData
     {
-        uint64_t unk00, unk08, unk10, unk18;
+        uint64_t unk00, SourceFiles_pArray, unk10, unk18;
         BSPointerHandle<TESObjectREFR> Collidee;
         uint32_t unk24;
         uint64_t unk28, unk30, unk38, unk40, unk48, unk50, unk58;

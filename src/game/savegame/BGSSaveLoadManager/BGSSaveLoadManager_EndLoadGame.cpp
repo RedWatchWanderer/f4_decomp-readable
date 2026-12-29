@@ -77,11 +77,11 @@ public:
     bool IsAttached() const { return cCellState == 8; }
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk30;
     uint64_t unk38;
     uint8_t cCellFlags;          // 0x40
@@ -146,13 +146,13 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pGridDistantA;
     GridCellArray* pGridCells;       // 0x18
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pObjRoot;
+    uint64_t pLODLandRoot;
+    uint64_t pObjLODWaterRoot;
+    uint64_t pObjLight;
+    uint64_t pObjFog;
     uint64_t unk48;
     uint64_t unk50;
     TESObjectCELL* pInteriorCell;    // 0x58
@@ -295,9 +295,9 @@ class hknpBSWorld : public hknpWorld {
 
 struct hknpEventHandlerInput {
     hknpWorld* m_world;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_solverData;
+    uint64_t m_commandWriter;
+    uint64_t m_simulationThreadContext;
     uint64_t unk20;
 };
 
@@ -348,18 +348,18 @@ public:
     virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary();
     virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
     virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
-    virtual void Unk140(bool abUnk);
+    virtual void Update(bool abUnk);
 
     static void SetDeltaTime(float afDelta, bool abUnk, bool abUnk2);
 
     hknpBSWorld* GetWorld() const { return pWorld; }
 
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t spTaskQueue_m_pntr;
+    uint64_t StepListenerA_pBuffer;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t spBehaviorInterface_m_pntr;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
@@ -482,7 +482,7 @@ public:
         return &BSPathManager_QInstance_instance;
     }
 
-    uint64_t unk00;
+    uint64_t pImpl;
 };
 
 class CombatManager {
@@ -524,13 +524,13 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t ImmediateEventsA_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t StoryEventQueueA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t QueuedStartQuestsA_pBuffer;
     uint64_t unk48;
     uint64_t unk50;
     BSTArray<TESQuest*, BSTArrayHeapAllocator> QuestsA;    // 0x58
@@ -894,7 +894,7 @@ void BGSSaveLoadManager::EndLoadGame()
         }
 
         bhkWorld::SetDeltaTime(1.0f / 30.0f, false, false);
-        pHavokWorld->Unk140(false);
+        pHavokWorld->Update(false);
 
         hknpWorld* pWorld = pHavokWorld->GetWorld();
         hknpEventHandlerInput eventInput;

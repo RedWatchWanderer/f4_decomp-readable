@@ -238,7 +238,7 @@ class IMovementParameters
 {
 public:
     virtual ~IMovementParameters();
-    virtual float unknown008() const;
+    virtual float GetMaxSpeed() const;
     void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
     void DecRefCount()
     {
@@ -277,7 +277,7 @@ class IMovementAvoidanceManager
 {
 public:
     virtual ~IMovementAvoidanceManager();
-    virtual unsigned int unknown008(const NiPoint3& arPoint, float afRange, void* apData, unsigned int auiCount) const;
+    virtual unsigned int GetNClosestActorsWithinRangeOfPoint(const NiPoint3& arPoint, float afRange, void* apData, unsigned int auiCount) const;
     virtual void GetAvoidancePriority(unsigned int auiID, float afHeight, float afSpeed, MovementAvoidancePriority& arPriority) const;
 };
 
@@ -318,20 +318,20 @@ class IMovementQueryPathingState
 {
 public:
     virtual ~IMovementQueryPathingState();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual unsigned int unknown038() const;
+    virtual void GetCurrentRequest();
+    virtual void GetCurrentPath();
+    virtual void DidRequestComplete();
+    virtual void DidRequestFail();
+    virtual void IsRequestProcessing();
+    virtual void IsRequestBuilding();
+    virtual unsigned int GetCurrentPathingState() const;
 };
 
 class IMovementControllerRegisterInterface
 {
 public:
     virtual ~IMovementControllerRegisterInterface();
-    virtual void unknown008();
+    virtual void RegisterInterface();
     virtual void unknown010();
     virtual IMovementQueryPathingState* unknown018(const void* apID);
 };
@@ -360,9 +360,9 @@ class IMovementPathManagerAgent
 {
 public:
     virtual ~IMovementPathManagerAgent();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
+    virtual void GetPathManagerAgentType();
+    virtual void SetNewPath();
+    virtual void PathManagerUpdate();
     virtual void AddRestrictionsForRepath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest) = 0;
 };
 
@@ -398,7 +398,7 @@ void MovementAgentActorAvoider::AddRestrictionsForRepath(
     const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest)
 {
     IMovementQueryPathingState* pPathingState = pRegisterInterface ? pRegisterInterface->unknown018(IMovementQueryPathingState_TypeString) : 0;
-    if (!pPathingState || pPathingState->unknown038() != 2)
+    if (!pPathingState || pPathingState->GetCurrentPathingState() != 2)
         UpdateAvoidActors(0.0f);
 
     if (AvoidActorsA.size == 0)
@@ -414,7 +414,7 @@ void MovementAgentActorAvoider::AddRestrictionsForRepath(
     // Keep the default movement parameters alive while the request is updated.
     MovementAvoidancePriority pathPriority;
     BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> spParameters(aspRequest->spDefaultParameters);
-    float fSpeed = spParameters ? spParameters->unknown008() : real_3f800000;
+    float fSpeed = spParameters ? spParameters->GetMaxSpeed() : real_3f800000;
     const IMovementState* pState = pMovementState;
     IMovementAvoidanceManager* pManager = BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS;
     float fHeight = pState->GetMovementHeight();
@@ -583,7 +583,7 @@ struct AvoidActorInfo {
     MovementAvoidancePriority Priority;
     unsigned int uiID;
     float fRadius;
-    uint32_t unk34;
+    uint32_t fTimeSinceLastCheck;
     float fSpeed;
     uint32_t unk3c;
 };
@@ -615,7 +615,7 @@ public:
 class IMovementQueryActorAvoidance {
 public:
     virtual ~IMovementQueryActorAvoidance();
-    virtual bool v1() const;
+    virtual bool AreActorsToAvoidCloseBy() const;
     virtual bool GetSphereObstacles(BSTObjectArena<VelocityObstacle::ObstacleMovingSphere, BSTObjectArenaScrapAlloc, 32>& arMovingSphereObstacles) const = 0;
 };
 

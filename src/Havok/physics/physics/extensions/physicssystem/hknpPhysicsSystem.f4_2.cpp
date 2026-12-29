@@ -214,7 +214,7 @@ class hknpPhysicsSystemData : public hkReferencedObject
 {
 public:
     void addBodies(const hknpWorld* world, const hknpBodyId* bodyIds, int numBodyIds);
-    virtual void v4();
+    virtual void checkConsistency();
 
     hkArray<hknpMaterial, hkContainerHeapAllocator> m_materials;
     hkArray<hknpMotionProperties, hkContainerHeapAllocator> m_motionProperties;
@@ -334,7 +334,7 @@ void hknpPhysicsSystemData::addBodies(const hknpWorld* world, const hknpBodyId* 
             cinfo.m_bodyB = hknpBodyId(bodyB);
         }
     }
-    v4();
+    checkConsistency();
 }
 }   // namespace ns_hknpPhysicsSystemData_addBodies
 #pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")

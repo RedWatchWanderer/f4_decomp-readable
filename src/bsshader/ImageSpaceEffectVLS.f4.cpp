@@ -71,7 +71,7 @@ struct ClearColor {
 class ImageSpaceEffectParam { public: virtual ~ImageSpaceEffectParam(); };
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
-    uint32_t unknown08;
+    uint32_t iFiltermode;
     bool clearTarget;
     ClearColor clearColor;
 };

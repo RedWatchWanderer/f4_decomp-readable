@@ -112,7 +112,7 @@ struct HUDCompassDirectionMarker
     uint8_t pad8[0x48];
     void* m50;
     uint8_t pad58[0x58];
-    unsigned char mb0;
+    unsigned char bShowHUDWarningColor;
     uint8_t padb1[0x7];
     unsigned char mb8;
     uint8_t padb9[0x7];
@@ -180,7 +180,7 @@ HUDCompassDirectionMarker* HUDCompassDirectionMarker_ctor(HUDCompassDirectionMar
     BSGFxShaderFXTarget_ctor_BSGFxDisplayObject(apThis, arParentObject, pInit);
     apThis->m0 = HUDCompassMarkerBase_vftable_BSGFxDisplayObject;
     apThis->m50 = HUDCompassMarkerBase_vftable_BSTEventSink;
-    apThis->mb0 = 0;
+    apThis->bShowHUDWarningColor = 0;
     BSGFxShaderFXTarget_SetToHUDColor(apThis, 0);
     Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(init.mf8, (void*)(init.m100));
     if (init.mf8 != 0)

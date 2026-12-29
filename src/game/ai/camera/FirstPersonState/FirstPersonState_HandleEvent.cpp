@@ -14,7 +14,7 @@ public:
     BSFixedString(BSFixedString const& other) throw();
     ~BSFixedString() throw();
 
-    void* unk00;
+    void* pData;
 };
 
 class ButtonEvent
@@ -24,7 +24,7 @@ public:
     virtual void HasIDCode();
     virtual BSFixedString const* getName() const;
 
-    uint8_t unk08[0x1c];
+    uint8_t pAssocMsg[0x1c];
     mutable uint32_t result;
     uint8_t unk28[0x10];
     float fValue;
@@ -66,10 +66,10 @@ extern void atexit_UserEvents_QTogglePOV_TogglePOVStr();
 class TutorialEvent
 {
 public:
-    TutorialEvent(BSFixedString const& eventName) throw() : name(eventName), unk08(0) {}
+    TutorialEvent(BSFixedString const& eventName) throw() : name(eventName), pAssocMsg(0) {}
 
     BSFixedString name;
-    uint64_t unk08;
+    uint64_t pAssocMsg;
 };
 
 template <class T>
@@ -134,7 +134,7 @@ void FirstPersonState::HandleEvent(ButtonEvent const* event) throw()
             new (&UserEvents_QZoomOut_ZoomOutStr) BSFixedString(str_ZoomOut);
             atexit(&atexit_UserEvents_QZoomOut_ZoomOutStr);
         }
-        if (event->getName()->unk00 == UserEvents_QZoomOut_ZoomOutStr.unk00)
+        if (event->getName()->pData == UserEvents_QZoomOut_ZoomOutStr.pData)
         {
             camera->Force3rdPerson();
             Set3rdPersonSittingValues();
@@ -149,7 +149,7 @@ void FirstPersonState::HandleEvent(ButtonEvent const* event) throw()
         new (&UserEvents_QTogglePOV_TogglePOVStr) BSFixedString(str_TogglePOV);
         atexit(&atexit_UserEvents_QTogglePOV_TogglePOVStr);
     }
-    if (event->getName()->unk00 != UserEvents_QTogglePOV_TogglePOVStr.unk00)
+    if (event->getName()->pData != UserEvents_QTogglePOV_TogglePOVStr.pData)
         goto done;
 
     if (!BSTSingletonSDMBase_pinstanceS_PlayerControls->Data_bVanityModeEnabled)

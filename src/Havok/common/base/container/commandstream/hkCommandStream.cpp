@@ -20,10 +20,10 @@ namespace ns_hkBlockStreamCommandWriter_ctor {
 class hkSecondaryCommandDispatcher
 {
 public:
-    hkSecondaryCommandDispatcher() : unk08((uint32_t)0xffff0001) {}
+    hkSecondaryCommandDispatcher() : m_memSizeAndRefCount((uint32_t)0xffff0001) {}
     virtual ~hkSecondaryCommandDispatcher();
 
-    uint32_t unk08;   // 08
+    uint32_t m_memSizeAndRefCount;   // 08
     uint8_t pad0C[0x4];
 };
 

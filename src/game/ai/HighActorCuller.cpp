@@ -58,24 +58,24 @@ extern "C" void NiCullingProcess_ctor(void* self, uint32_t value);
 
 struct HighActorCuller {
     void* vtable;
-    uint32_t unk08;
+    uint32_t eType;
     uint32_t pad0c;
     void* vtable10;
     uint8_t unk18[0x118];
-    void* unk130;
-    void* unk138;
-    void* unk140;
+    void* spMBNode_m_pObject;
+    void* spMB_m_pObject;
+    void* spMBSphere_m_pObject;
 };
 
 extern "C" HighActorCuller* HighActorCuller_ctor(HighActorCuller* self)
 {
     self->vtable = &HighActorCuller_vftable;
-    self->unk08 = 0;
+    self->eType = 0;
     NiCullingProcess_ctor(&self->vtable10, 0);
     self->vtable10 = &BSFadeNodeCuller_vftable;
-    self->unk130 = nullptr;
-    self->unk138 = nullptr;
-    self->unk140 = nullptr;
+    self->spMBNode_m_pObject = nullptr;
+    self->spMB_m_pObject = nullptr;
+    self->spMBSphere_m_pObject = nullptr;
     return self;
 }
 }   // namespace ns_HighActorCuller_ctor

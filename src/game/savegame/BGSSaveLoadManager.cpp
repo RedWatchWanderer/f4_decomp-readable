@@ -321,10 +321,10 @@ void MemoryManager_Deallocate(void*, void*, bool);
 struct BSSaveDataSystemUtility
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void Initialize();
+    virtual void Destroy();
+    virtual void FillPlayerIDNameMap();
+    virtual void CreateUtilFile();
     virtual int GetSaveDataEntries(const char*, void*, int);
 };
 BSSaveDataSystemUtility* BSSaveDataSystemUtility_QInstance(void);

@@ -1024,11 +1024,11 @@ public:
     // src: PC_PDB_2019 0x141ba5220
     static NiTexture* CreateEmpty(const BSFixedString& name, bool unk2, bool unk3);
 
-    uint64_t unk10;
+    uint64_t m_kName_pData;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_pkPrev;
+    uint64_t m_pkNext;
+    uint64_t spStream_pPtr;
     BSGraphics::Texture* rendererTexture;
 };
 

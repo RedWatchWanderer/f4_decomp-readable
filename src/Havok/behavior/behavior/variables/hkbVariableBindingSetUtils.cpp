@@ -799,16 +799,16 @@ struct hkRefVariant
 struct hkbVariableValueSet
 {
     uint8_t unknown000[0x10];
-    int32_t* unknown010;
+    int32_t* m_wordVariableValues_m_data;
     uint8_t unknown018[0x18];
-    hkRefVariant* unknown030;
+    hkRefVariant* m_variantVariableValues_m_data;
 };
 
 hkRefVariant& hkbVariableValueSet_accessObject(hkbVariableValueSet* object, int index)
 {
-    int32_t* values = object->unknown010;
+    int32_t* values = object->m_wordVariableValues_m_data;
     uint64_t offset = (uint64_t)(int64_t)values[index];
-    return object->unknown030[offset];
+    return object->m_variantVariableValues_m_data[offset];
 }
 }   // namespace ns_hkbVariableValueSet_accessObject
 
@@ -1681,18 +1681,18 @@ struct VariableRange
 struct hkbSyncVariableSetup
 {
     uint8_t unknown000[0x30];
-    VariableRange* unknown030;
+    VariableRange* m_variableBounds;
     uint8_t unknown038[0x8];
-    int unknown040;
+    int m_numMinMaxVariableValues;
 };
 
 void hkbVariableBindingSetUtils_VariableToMemberCopier_int_int_copy(hkbSyncVariableSetup& syncVariableSetup, hkbVariableValue& value, int variableIndex, int* memberDataPtr, const bool reverse)
 {
     if (reverse)
     {
-        VariableRange* range = syncVariableSetup.unknown030;
+        VariableRange* range = syncVariableSetup.m_variableBounds;
         int memberValue = *memberDataPtr;
-        if (range != nullptr && variableIndex < syncVariableSetup.unknown040)
+        if (range != nullptr && variableIndex < syncVariableSetup.m_numMinMaxVariableValues)
         {
             int lower = range[variableIndex].unknown000;
             int upper = range[variableIndex].unknown004;

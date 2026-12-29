@@ -376,7 +376,7 @@ public:
 class IMovementControllerRegisterInterface {
 public:
     virtual ~IMovementControllerRegisterInterface();
-    virtual void Unknown08();
+    virtual void RegisterInterface();
     virtual void Unknown10();
     virtual Unknown_Interface* QueryInterface(const Unknown_InterfaceID& arID);
 };
@@ -1392,7 +1392,7 @@ extern "C" char MemoryManager_Instance_cbuffer[];
 struct MovementHandlerAgentAnimationDriven {
     void* vtable0;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
     void* vtable18;
     uint64_t unk20;
     uint64_t unk28;
@@ -1401,7 +1401,7 @@ struct MovementHandlerAgentAnimationDriven {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    void* unk58;
+    void* pRegisterInterface;
 };
 
 extern "C" MovementHandlerAgentAnimationDriven* MovementHandlerAgentAnimationDriven_scalar_deleting_dtor(MovementHandlerAgentAnimationDriven* self, uint32_t flags)
@@ -1412,8 +1412,8 @@ extern "C" MovementHandlerAgentAnimationDriven* MovementHandlerAgentAnimationDri
     MovementHandlerAgentAnimationDriven* obj = self;
     self->vtable0 = vt0;
     self->vtable18 = vt18;
-    if (self->unk58 != nullptr) {
-        self->unk58 = nullptr;
+    if (self->pRegisterInterface != nullptr) {
+        self->pRegisterInterface = nullptr;
     }
     MovementHandlerAgent_dtor(self);
     if (f & 1) {

@@ -107,7 +107,7 @@ public:
 class TESRegionGrassObject {
 public:
   virtual ~TESRegionGrassObject();
-  virtual void Unk01();
+  virtual void GetID();
   virtual TESForm *GetObject() const;
   virtual TESForm *GetParent() const;
 };

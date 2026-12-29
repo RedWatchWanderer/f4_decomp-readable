@@ -139,14 +139,14 @@ public:
     LocalBSTArray<void*> b;    // 0x28
     String s1;            // 0x40
     String s2;            // 0x48
-    int32_t v50;
-    uint32_t v54;
+    int32_t iStateToSet;
+    uint32_t fMoveStopDistanceSpeedFactor;
 };
 
 AnimationSpeedContour::AnimationSpeedContour() throw()
 {
-    v50 = -1;
-    v54 = 0;
+    iStateToSet = -1;
+    fMoveStopDistanceSpeedFactor = 0;
 }
 }   // namespace ns_AnimationSpeedContour_ctor
 

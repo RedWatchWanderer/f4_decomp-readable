@@ -1743,13 +1743,13 @@ class RefrInteraction
 {
 public:
     virtual ~RefrInteraction();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void QueuedSync();
+    virtual void GetTargetActorHandle();
+    virtual void QInteractMethod();
+    virtual void CanInteractionTeleport();
+    virtual void InitHavok();
+    virtual void GetFurnMarkerIndex();
+    virtual void AssignInteractionImpl();
     virtual bool CanInitiatorInteract(Actor* apInitiator) const;  // 08: true unless a subclass says otherwise
 
     bool CanBeginInteraction(Actor* apInitiator) const throw();

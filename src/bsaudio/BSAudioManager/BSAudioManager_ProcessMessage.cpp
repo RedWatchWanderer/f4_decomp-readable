@@ -523,11 +523,11 @@ class BSISoundOutputModel
 {
 public:
     virtual ~BSISoundOutputModel();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
-    virtual void V05();
+    virtual void DoGetUsesHRTF();
+    virtual void DoGetHasSpeakerBias();
+    virtual void DoGetSpeakerBias();
+    virtual void DoGetAttenuatesWithDistance();
+    virtual void DoGetUseDoppler();
     virtual bool DoGetUseSoSDelay() const;   // +0x30
 };
 
@@ -540,19 +540,19 @@ class BSISoundCategory
 {
 public:
     virtual ~BSISoundCategory();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
-    virtual void V05();
+    virtual void Matches();
+    virtual void GetCategoryVolume();
+    virtual void SetCategoryVolume();
+    virtual void GetCategoryFrequency();
+    virtual void SetCategoryFrequency();
     virtual uint16_t GetCategoryAttenuation(BSISoundCategoryUtils::FadeType aeType) const;   // +0x30
-    virtual void V07();
-    virtual void V08();
+    virtual void SetCategoryAttenuation();
+    virtual void CategoryPaused();
     virtual void SetCategoryPaused();
-    virtual void V10();
+    virtual void CategoryMute();
     virtual void SetCategoryMute();
     virtual void GetMinFrequencyMult();
-    virtual void V13();
+    virtual void GetBlockSpeedChange();
     virtual bool QKeepsOutputModel() const;   // +0x70
 };
 
@@ -698,18 +698,18 @@ class BSGameSound
 public:
     virtual ~BSGameSound();
     virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
-    virtual void V05();
+    virtual void IsSeeking();
+    virtual void GetCurrentPlaybackPosition();
+    virtual void PriorityTest();
+    virtual void SyncOpen();
     virtual bool StartAsyncOpen();                                // +0x30
-    virtual void V07();
-    virtual void V08();
+    virtual void TestAsyncOpenReady();
+    virtual void FinishAsyncOpen();
     virtual bool HandleExternalOpen();                            // +0x48
-    virtual void V10();
+    virtual void Prepare();
     virtual void Copy(BSGameSound* apOther, bool abKeepState);    // +0x58
     virtual void UpdateLooping();                                 // +0x60
-    virtual void V13();
+    virtual void Update();
     virtual void DoApplyFrequency();
     virtual void Seek();
     virtual void WaitForSyncedSeek();
@@ -770,7 +770,7 @@ public:
         }
     }
 
-    uint64_t unk08[5];
+    uint64_t uiDuration[5];
     NiPoint3 vBeamEnd;                       // 0x30
     uint32_t BackupPosition_x;
     uint64_t unk40;
@@ -812,7 +812,7 @@ public:
     virtual void SetPosition(const NiPoint3& arPosition);
     virtual void SetOrientation(const NiPoint3& arFront, const NiPoint3& arTop);
 
-    uint32_t unk08[3];
+    uint32_t uiDuration[3];
     NiPoint3 Front;   // 0x14
     NiPoint3 Top;     // 0x20
 };
@@ -830,7 +830,7 @@ public:
     virtual void Shutdown();                                              // +0x10
     virtual BSGameSound* CreateSound(const BSResource::ID& arFile);       // +0x18
     virtual void DestroySound(BSGameSound* apSound);                      // +0x20
-    virtual void V05();
+    virtual void GetSystemName();
     virtual void ApplyReverbType();
     virtual void SetTime(float afTime);                                   // +0x38
 
@@ -874,7 +874,7 @@ public:
 struct BSSoundInfo
 {
     BSSoundInfo* pNext;   // 0x0
-    uint64_t unk08;
+    uint64_t uiDuration;
     uint64_t unk10;
     uint32_t uiFlags;     // 0x18
 };
@@ -1122,7 +1122,7 @@ protected:
     float fInvSpeedInUnitsPerMS;                                              // 0x218
     struct {
         bool (*pResolveDescriptor)(uint32_t auiID, const BSISoundOutputModel*& arpDescriptor);
-        void* unk08[2];
+        void* uiDuration[2];
     } AudioCallbacks;                                                         // 0x220
 };
 

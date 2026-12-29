@@ -3369,8 +3369,8 @@ extern RendererData* BSGraphics_pDefaultContext;
 class BSShader {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
+    virtual void DeleteThis();
+    virtual void SetupTechnique();
     virtual void RestoreTechnique(uint32_t);
 protected:
     void EndTechnique() const throw();

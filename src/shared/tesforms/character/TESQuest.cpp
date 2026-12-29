@@ -9100,6 +9100,7 @@ void TESQuest_ClearAliasArray(E0600Object* object)
 
 // @f4 0x1405e0740
 namespace ns_TESQuest_CollectInstanceData {
+class TESQuest;
 class BGSQuestInstanceText
 {
 public:

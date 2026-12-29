@@ -149,11 +149,11 @@ namespace ns_ConditionCheckParams_InitFromForm {
 struct TESForm
 {
     void* vtable;
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
     uint16_t unk14;
     uint16_t unk16;
-    uint16_t unk18;
+    uint16_t sInGameFormFlags;
     uint8_t formType;
     uint8_t unk1B;
     uint32_t unk1C;
@@ -163,52 +163,52 @@ struct TESQuest : TESForm
 {
     uint64_t unk020;
     uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
+    uint64_t strFullName_StringData_pData;
+    uint64_t InstanceDataA_pBuffer;
     uint64_t unk040;
     uint64_t unk048;
     uint64_t unk050;
-    uint64_t unk058;
+    uint64_t FileOffsetA_pBuffer;
     uint64_t unk060;
     uint64_t unk068;
-    uint64_t unk070;
+    uint64_t pAliasesA_pBuffer;
     uint64_t unk078;
     uint64_t unk080;
     uint64_t unk088;
     uint64_t unk090;
     uint64_t unk098;
-    uint64_t unk0A0;
+    uint64_t pAliasedLocMap_pTerminator;
     uint64_t unk0A8;
-    uint64_t unk0B0;
-    uint64_t unk0B8;
+    uint64_t pAliasedLocMap_pTable;
+    uint64_t hAliasedHandlesA_pBuffer;
     uint64_t unk0C0;
     uint64_t unk0C8;
     uint64_t unk0D0;
-    uint64_t unk0D8;
-    uint64_t unk0E0;
-    uint64_t unk0E8;
+    uint64_t pNonDormantLocation;
+    uint64_t pQuestCompleteXPGlobal;
+    uint64_t cSWFFile_pData;
     uint64_t unk0F0;
     uint64_t unk0F8;
-    uint64_t unk100;
+    uint64_t m_listStages_pBuffer;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t m_listObjectives_pBuffer;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
-    uint64_t unk138;
+    uint64_t StageTable_pTableA;
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
-    uint64_t unk158;
+    uint64_t ObjectiveTable_pTableA;
     uint64_t unk160;
     uint64_t unk168;
     uint64_t unk170;
-    uint64_t unk178;
+    uint64_t AliasesTable_pTableA;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t unk190;
-    uint64_t unk198;
+    uint64_t objConditions_pHead;
+    uint64_t StoryManagerConditions_pHead;
     uint64_t unk1A0;
     uint64_t unk1A8;
     uint64_t unk1B0;
@@ -239,22 +239,22 @@ struct TESQuest : TESForm
     uint64_t unk278;
     uint64_t unk280;
     uint64_t unk288;
-    uint64_t unk290;
+    uint64_t ScenesA_pBuffer;
     uint64_t unk298;
     uint64_t unk2A0;
-    uint64_t unk2A8;
+    uint64_t pTextGlobalA;
     uint64_t unk2B0;
-    uint64_t unk2B8;
+    uint64_t cFormEditorID_pString;
     uint64_t unk2C0;
-    uint64_t unk2C8;
+    uint64_t pStartEventData;
 };
 
 struct TESTopic : TESForm
 {
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pOwnerBranch;
     TESQuest* ownerQuest;
 };
 
@@ -267,7 +267,7 @@ class TESCustomPackageData
 {
 public:
     void* vtable;
-    uint64_t unk08;
+    uint64_t Data_pDataA;
 };
 
 struct TESPackage : TESForm
@@ -277,14 +277,14 @@ struct TESPackage : TESForm
 
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t pPackData;
+    uint64_t pPackLoc;
+    uint64_t pPackTarg;
+    uint64_t pIdleCollection;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t packConditions_pHead;
+    uint64_t pCombatStyle;
     TESQuest* ownerQuest;
 };
 
@@ -292,19 +292,19 @@ struct BGSScene : TESForm
 {
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t PhasesA_pBuffer;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t ActorsA_pBuffer;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t ActorFlagsA_pBuffer;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t ActorProgressionFlagsA_pBuffer;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t ActionsA_pBuffer;
     uint64_t unk98;
     uint64_t unkA0;
     TESQuest* parentQuest;
@@ -339,7 +339,7 @@ void ConditionCheckParams_InitFromForm(UnkQuestContext* self, TESForm* form)
             TESCustomPackageData* data = package->GetCustomPackageData();
             self->quest = package->ownerQuest;
             if (data)
-                self->customData = &data->unk08;
+                self->customData = &data->Data_pDataA;
         }
         break;
     case 0x7E:
@@ -347,7 +347,7 @@ void ConditionCheckParams_InitFromForm(UnkQuestContext* self, TESForm* form)
         break;
     }
 
-    self->questValue = self->quest ? self->quest->unk2C8 : 0;
+    self->questValue = self->quest ? self->quest->pStartEventData : 0;
 }
 }   // namespace ns_ConditionCheckParams_InitFromForm
 

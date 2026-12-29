@@ -393,12 +393,12 @@ struct MemoryStatistics
 class hkFixedBlockStreamAllocator
 {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5();
+    virtual void v0(); virtual void v1(); virtual void getClassType(); virtual void deleteThisReferencedObject();
+    virtual void blockAllocBatch(); virtual void blockFreeBatch();
     virtual int getSize6() const;
     virtual int getSize7() const;
     virtual int getSize8() const;
-    virtual void v9();
+    virtual void freeAllRemainingAllocations();
     virtual void getMemoryStatistics(hkMemoryAllocator::MemoryStatistics& statsOut) const;
 };
 

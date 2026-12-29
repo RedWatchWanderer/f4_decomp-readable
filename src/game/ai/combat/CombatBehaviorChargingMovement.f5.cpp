@@ -2221,17 +2221,17 @@ public:
     virtual bool GetPathDistance(float& arfDistance) const;
     virtual bool CalculatePathLocation(float afDistance, NiPoint3& arLocation) const;
     virtual void Update();
-    virtual void Unk_006();
-    virtual void Unk_007();
+    virtual void Queue();
+    virtual void Start();
     virtual void Unk_008();
     virtual void Unk_009();
     virtual void Unk_010();
-    virtual void Unk_011();
+    virtual void CheckFinalPathSegment();
     virtual void Unk_012();
     virtual void Unk_013();
     virtual void Unk_014();
-    virtual void Unk_015();
-    virtual void Unk_016();
+    virtual void SetAccelerationDecelerationMult();
+    virtual void GetPathRequest();
     virtual const BSPathingRequest* QPathingRequest() const;
 
     unsigned int uiRequestID;                                // +0x010

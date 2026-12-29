@@ -292,7 +292,7 @@ struct Actor3DQueue : public IGCQueue
 class IDDQueueCollection
 {
 public:
-    virtual bool v0();
+    virtual bool IsDeletingDefferred();
     template <class Q> void AddToQueue(const NiPointer<NiAVObject>& aObject, Q& aQueue);
 };
 
@@ -300,7 +300,7 @@ public:
 template <>
 void IDDQueueCollection::AddToQueue<Actor3DQueue>(const NiPointer<NiAVObject>& aObject, Actor3DQueue& aQueue)
 {
-    if (v0())
+    if (IsDeletingDefferred())
     {
         ScopedMemoryContext scope(0x56);
         aQueue.ItemQueue.Push(aObject);

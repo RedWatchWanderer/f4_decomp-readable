@@ -161,9 +161,9 @@ public:
     uint32_t unk0C;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t Start_Location_pNavMesh;
+    uint64_t Start_Location_pNavMeshes;
+    uint64_t Start_Location_spCell_pPtr;
     uint64_t unk38;
     uint64_t unk40;
     NiPoint3 GoalTargetPoint;
@@ -172,7 +172,7 @@ public:
     float fGoalZDelta;
     float fGoalRadius;
     float fGoalNormalizedSpeed;
-    uint64_t unk98;
+    uint64_t Restrictions_spAvoidNodeArray_m_pObject;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
@@ -180,17 +180,17 @@ public:
     float fActorRadius;
     float fActorHeight;
     uint64_t unkC8;
-    uint64_t unkD0;
+    uint64_t ActorAttributes_spLockData_pPtr;
     uint64_t unkD8;
     uint64_t unkE0;
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t spDefaultParameters_pPtr;
     uint64_t unk108;
     uint64_t unk110;
     uint64_t unk118;
-    uint64_t unk120;
+    uint64_t OptionalStartArray_pBuffer;
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;
@@ -201,7 +201,7 @@ class CombatPathingRequest : public BSPathingRequest
 public:
     virtual ~CombatPathingRequest();
 
-    uint32_t unk140;
+    uint32_t hActor_iBits;
     unsigned int Flags;
     float fTargetHeight;
 };

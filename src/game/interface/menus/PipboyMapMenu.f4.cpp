@@ -381,7 +381,7 @@ public:
     unsigned char GetFormType() const { return cFormType; }
 
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles_pArray;
     unsigned int iFormFlags;   // 0x10
     unsigned int iFormID;   // 0x14
     unsigned short sInGameFormFlags;   // 0x18
@@ -2500,15 +2500,15 @@ static inline TESObjectREFR* ResolveMarkerReference(ObjectRefHandle handle)
 class BGSLocation : public TESForm {
 public:
     uint64_t unknown20;
-    uint64_t unknown28;
+    uint64_t strFullName_StringData_pData;
     uint64_t unknown30;
     uint64_t unknown38;
-    uint64_t unknown40;
+    uint64_t pKeywordsA;
     uint64_t unknown48;
-    uint64_t unknown50;
-    uint64_t unknown58;
-    uint64_t unknown60;
-    uint64_t unknown68;
+    uint64_t pParentLoc;
+    uint64_t pUnreportedCrimeFaction;
+    uint64_t pMusicType;
+    uint64_t pZone;
     ObjectRefHandle worldLocationMarker;
 };
 

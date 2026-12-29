@@ -21,9 +21,9 @@ extern "C" void* BGSLightingTemplate_vftable;
 struct BGSLightingTemplate {
     void* vtable;
     uint8_t unk08[0x12];
-    uint8_t unk1a;
+    uint8_t cFormType;
     uint8_t unk1b[0x95];
-    uint64_t unk_b0;
+    uint64_t pGodRays;
     uint8_t unk_b8[0x8];
 };
 
@@ -33,8 +33,8 @@ extern "C" BGSLightingTemplate* BGSLightingTemplate_ctor(BGSLightingTemplate* se
     self->vtable = &BGSLightingTemplate_vftable;
     INTERIOR_DATA_ctor(reinterpret_cast<uint8_t*>(self) + 0x20);
     BGSDirectionalAmbientLightingColors_ctor(reinterpret_cast<uint8_t*>(self) + 0xB8);
-    self->unk1a = 0x70;
-    self->unk_b0 = 0;
+    self->cFormType = 0x70;
+    self->pGodRays = 0;
     return self;
 }
 }   // namespace ns_BGSLightingTemplate_ctor

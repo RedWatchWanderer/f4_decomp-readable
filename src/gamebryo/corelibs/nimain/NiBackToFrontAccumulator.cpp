@@ -22,14 +22,14 @@ class NiBackToFrontAccumulator
 public:
     const void* const* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-    void* unk20;
-    uint32_t unk28;
+    uint64_t m_pkCamera;
+    void* m_kItems_m_pkHead;
+    void* m_kItems_m_pkTail;
+    uint32_t m_kItems_m_kAllocator_m_uiCount;
     uint64_t unk30;
-    void* unk38;
-    void* unk40;
-    uint32_t unk48;
+    void* m_ppkItems;
+    void* m_pfDepths;
+    uint32_t m_iCurrItem;
 
     void NiAccumulator_ctor();
     void NiAccumulator_CopyMembers(NiBackToFrontAccumulator* clone, NiCloningProcess& process);
@@ -37,13 +37,13 @@ public:
     {
         NiAccumulator_ctor();
         vtable = NiBackToFrontAccumulator_vftable;
-        unk28 = 0;
-        unk18 = 0;
-        unk20 = 0;
+        m_kItems_m_kAllocator_m_uiCount = 0;
+        m_kItems_m_pkHead = 0;
+        m_kItems_m_pkTail = 0;
         unk30 = 0;
-        unk38 = 0;
-        unk40 = 0;
-        unk48 = 0;
+        m_ppkItems = 0;
+        m_pfDepths = 0;
+        m_iCurrItem = 0;
         return this;
     }
 
@@ -159,7 +159,7 @@ public:
     NiBackToFrontAccumulator() throw()
         : m_iNumItems(0), m_iMaxItems(0),
           m_ppkItems(0), m_pfDepths(0), m_iCurrItem(0) {}
-    virtual void Slot0();
+    virtual void StartAccumulating();
 
     static NiObject* CreateObject();
 
@@ -249,7 +249,7 @@ public:
     virtual ~NiBackToFrontAccumulator();
 
     void* unk08;
-    void* unk10;
+    void* m_pkCamera;
     NiTListItem* head;                // 18
     NiTListItem* tail;                // 20
     NiTPointerAllocator allocator;    // 28

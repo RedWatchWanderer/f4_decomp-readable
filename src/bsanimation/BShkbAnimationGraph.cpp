@@ -1554,11 +1554,11 @@ class BShkbAnimationGraph
 {
 public:
     virtual ~BShkbAnimationGraph();           // slot 0
-    virtual void vf01(); virtual void vf02(); virtual void vf03(); virtual void vf04();
-    virtual void vf05(); virtual void vf06(); virtual void vf07(); virtual void vf08();
-    virtual void vf09(); virtual void vf10(); virtual void vf11(); virtual void vf12();
-    virtual void vf13(); virtual void vf14(); virtual void vf15(); virtual void vf16();
-    virtual void vf17(); virtual void vf18();
+    virtual void HasRagdollImpl(); virtual void GetWroteTransformToCharacterImpl(); virtual void AddRagdollToPhysicsWorldImpl(); virtual void RemoveRagdollFromPhysicsWorldImpl();
+    virtual void SetPhysicsWorldImpl(); virtual void ResetRagdollImpl(); virtual void InitRagdollImpl(); virtual void UpdateRagdollConstraintsImpl();
+    virtual void ChangeMotionOnAttachmentsImpl(); virtual void RemoveAttachmentsFromWorldImpl(); virtual void RestoreOriginalMassInRagdollImpl(); virtual void SetRagdollTargetSyncImpl();
+    virtual void EaseInConstraintsImpl(); virtual void SetConstraintsEnabledForUnlockedBonesImpl(); virtual void UpdateRagdollConstraintStateImpl(); virtual void GetRagdollPoseAABBImpl();
+    virtual void GetRagdollPhysicsWorldImpl(); virtual void RagdollInstanceCreatedImpl();
     virtual bool IsPhysicsDrivenImpl() const;  // slot 19 -> 0x98
 
     uint8_t pad008[0x1C8 - 0x08];
@@ -3009,26 +3009,26 @@ struct hkbPhysicsInterface
 {
     virtual void vf0() = 0;
     virtual void vf1() = 0;
-    virtual void vf2() = 0;
-    virtual void vf3() = 0;
-    virtual void vf4() = 0;
-    virtual void vf5() = 0;
-    virtual void vf6() = 0;
-    virtual void vf7() = 0;
-    virtual void vf8() = 0;
-    virtual void vf9() = 0;
-    virtual void vf10() = 0;
-    virtual void vf11() = 0;
-    virtual void vf12() = 0;
-    virtual void vf13() = 0;
-    virtual void vf14() = 0;
-    virtual void vf15() = 0;
-    virtual void vf16() = 0;
-    virtual void vf17() = 0;
-    virtual void vf18() = 0;
-    virtual void vf19() = 0;
-    virtual void vf20() = 0;
-    virtual void vf21() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
+    virtual void createRagdollInterface() = 0;
+    virtual void createCharacterController() = 0;
+    virtual void createRagdollController() = 0;
+    virtual void isRigidBodyInWorld() = 0;
+    virtual void isCollisionEnabled() = 0;
+    virtual void getGravity() = 0;
+    virtual void step() = 0;
+    virtual void endFrame() = 0;
+    virtual void getRigidBodyCenterOfMassImpl() = 0;
+    virtual void setRigidBodyTransformImpl() = 0;
+    virtual void getRigidBodyTransformImpl() = 0;
+    virtual void getRigidBodyFutureTransformImpl() = 0;
+    virtual void getRigidBodyLocalFrameImpl() = 0;
+    virtual void setRigidBodyLinearVelocityImpl() = 0;
+    virtual void getRigidBodyLinearVelocityImpl() = 0;
+    virtual void setRigidBodyAngularVelocityImpl() = 0;
+    virtual void getRigidBodyAngularVelocityImpl() = 0;
+    virtual void getRigidBodyTypeImpl() = 0;
     virtual void RestoreOriginalMass(void*, int, void*) = 0;
 };
 
@@ -4135,7 +4135,7 @@ class NiObject
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
+	virtual void DeleteThis();
 	virtual const NiRTTI* GetRTTI();  // 10
 };
 
@@ -7265,7 +7265,7 @@ public:
 class IAnimationStreamRead {
 public:
   virtual ~IAnimationStreamRead();
-  virtual void v1();
+  virtual void DoGetVersion();
   virtual void v2();
   virtual void v3();
   virtual void v4();
@@ -14837,7 +14837,7 @@ class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject();
 
     void addReference()
@@ -14953,7 +14953,7 @@ class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject();
 
     void addReference()

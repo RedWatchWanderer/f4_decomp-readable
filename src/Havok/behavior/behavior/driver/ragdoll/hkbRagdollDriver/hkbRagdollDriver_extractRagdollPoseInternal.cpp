@@ -84,7 +84,7 @@ public:
 class hkbRagdollInterface : public hkReferencedObject
 {
 public:
-    virtual void slot2() = 0;
+    virtual void isInWorld() = 0;
     virtual void clone() = 0;
     virtual void scaleBy() = 0;
     virtual void* getRigidBody(int idx) const = 0;       // +0x38

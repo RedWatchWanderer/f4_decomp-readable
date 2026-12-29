@@ -90,8 +90,8 @@ class hkLocalFrame
 public:
     virtual void slot0();
     virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void getTransform(hkTransformf& transform) const;    // slot 4 (0x20)
     virtual void getLocalPosition(hkVector4f& position) const;
 };

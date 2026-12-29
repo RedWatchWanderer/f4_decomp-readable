@@ -160,22 +160,22 @@ public:
   enum SPEED { SPEED_5 = 5 };
   enum DIRECTION { DIRECTION_2 = 2, DIRECTION_3 = 3 };
   virtual ~CombatPath();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
+  virtual void DeleteThis();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
+  virtual void Update();
+  virtual void Queue();
   virtual void Start();
   virtual void v8();
   virtual void v9();
-  virtual void v10();
-  virtual void v11();
-  virtual void v12();
+  virtual void GetPathDistance();
+  virtual void CheckFinalPathSegment();
+  virtual void CalculatePathLocation();
   virtual void v13();
   virtual void v14();
   virtual void SetSpeeds(float, float);
-  virtual void v16();
+  virtual void GetPathRequest();
   virtual CombatPathData *GetData();
   static float CalculateSpeed(Actor *apActor, SPEED aeSpeed, DIRECTION aeDirection);
   static float GetNormalizedSpeed(SPEED aeSpeed);
@@ -320,7 +320,7 @@ public:
 class MovementControllerNPC {
 public:
   virtual void v0();
-  virtual void v1();
+  virtual void RegisterInterface();
   virtual void v2();
   virtual IMovementQuery *GetInterface(const BSFixedString &arName);
 };

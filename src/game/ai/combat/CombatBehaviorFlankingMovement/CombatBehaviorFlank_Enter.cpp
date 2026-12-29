@@ -278,7 +278,7 @@ class CombatApproachTargetPathController : public CombatPathController
 {
 public:
 	CombatApproachTargetPathController(BSPointerHandle<Actor> ahTarget, float afDistance, float afTolerance)
-		: hTarget(ahTarget), fInnerRadius(afDistance), fOuterRadius(afDistance + afTolerance), fPathingDistance(FLT_MAX), eSpeed(5), unknown02c(-FLT_MAX), unknown030(-FLT_MAX), Flags_Flags(0)
+		: hTarget(ahTarget), fInnerRadius(afDistance), fOuterRadius(afDistance + afTolerance), fPathingDistance(FLT_MAX), eSpeed(5), UpdateTimer_fStartTime(-FLT_MAX), UpdateTimer_fTargetTime(-FLT_MAX), Flags_Flags(0)
 	{
 	}
 
@@ -290,8 +290,8 @@ public:
 	float fOuterRadius;
 	float fPathingDistance;
 	int eSpeed;
-	float unknown02c;
-	float unknown030;
+	float UpdateTimer_fStartTime;
+	float UpdateTimer_fTargetTime;
 	uint32_t Flags_Flags;
 };
 
@@ -435,12 +435,12 @@ public:
 	void SetUpdateTimer(float afTime, float afInterval)
 	{
 		UpdateTimer_fStartTime = afTime;
-		unknown03c = afInterval;
+		UpdateTimer_fTargetTime = afInterval;
 	}
 
 	void CheckUpdate()
 	{
-		if (AITimer_fTimer - UpdateTimer_fStartTime >= unknown03c && QUpdateAllowed())
+		if (AITimer_fTimer - UpdateTimer_fStartTime >= UpdateTimer_fTargetTime && QUpdateAllowed())
 			Update();
 	}
 
@@ -450,7 +450,7 @@ public:
 	uint8_t unknown010[0x34 - 0x10];
 	uint32_t Flags_Flags;
 	float UpdateTimer_fStartTime;
-	float unknown03c;
+	float UpdateTimer_fTargetTime;
 };
 
 class CombatDisableAimController : public CombatAimController

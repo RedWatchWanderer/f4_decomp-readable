@@ -64,11 +64,11 @@ class hkLocalFrame {
 public:
   virtual ~hkLocalFrame();
   virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
+  virtual void getClassType();
+  virtual void deleteThisReferencedObject();
+  virtual void getLocalTransform();
+  virtual void setLocalTransform();
+  virtual void getLocalPosition();
   virtual void getNearbyFrames(const hkVector4f &target, float maxDistance, hkLocalFrameCollector &collector) const;
   __forceinline void getNearby(const hkVector4f &target, float maxDistance, hkLocalFrameCollector &collector) const throw() {
     getNearbyFrames(target, maxDistance, collector);

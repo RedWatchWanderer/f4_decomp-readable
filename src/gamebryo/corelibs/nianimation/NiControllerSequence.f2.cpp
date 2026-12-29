@@ -236,19 +236,19 @@ public:
     void* unk20;
     void* unk28;
     void* unk30;
-    void* unk38;
-    void* unk40;
+    void* m_pkTarget;
+    void* m_spNext_m_pObject;
     void* unk48;
-    void* unk50;
+    void* m_kSequenceArray_m_pBase;
     void* unk58;
-    void* unk60;
+    void* m_kActiveSequences_m_pBase;
     void* unk68;
     void* unk70;
     void* unk78;
     void* unk80;
-    void* unk88;
+    void* m_kStringMap_pTerminator;
     void* unk90;
-    void* unk98;
+    void* m_kStringMap_pTable;
     BSAnimNoteListener* pListener;
 
 protected:

@@ -50,16 +50,16 @@ public:
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t Parts_SegmentDeltas_pTerminator;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t Parts_SegmentDeltas_pTable;
+    uint64_t Parts_BaseBoneName_pData;
+    uint64_t SavedSegmentStates_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t QueryResults;
     uint64_t unkA0;
 };
 
@@ -132,7 +132,7 @@ public:
 class NiAVObject : public NiObjectNET
 {
 public:
-    uint64_t unk28;
+    uint64_t m_pkParent;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;

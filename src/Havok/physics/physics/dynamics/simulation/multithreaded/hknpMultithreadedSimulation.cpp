@@ -825,7 +825,7 @@ namespace ns_hkArray_hkBlockStreamBase_Range_hkContainerHeapAllocator_dtor_hknpM
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -863,7 +863,7 @@ namespace ns_hkArray_hknpCsContactJacRange_hkContainerHeapAllocator_dtor_hknpMul
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -901,7 +901,7 @@ namespace ns_hkArray_dtor_ConstraintGroup {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -939,7 +939,7 @@ namespace ns_hkArray_dtor_hknpConstraintAtomSolverSetup_ConstraintState_hkContai
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -977,7 +977,7 @@ namespace ns_hkArray_dtor_hknpNarrowPhaseTask {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1015,7 +1015,7 @@ namespace ns_hkArray_hknpNarrowPhaseTask_NewPairSubTask_hkContainerHeapAllocator
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1300,7 +1300,7 @@ class hknpPrepareNarrowPhaseTask {
 public:
     virtual void Slot0() {}
     virtual void Slot1() {}
-    virtual void Slot2() {}
+    virtual void getClassType() {}
     // Called when the last reference is dropped.
     virtual void OnLastRelease() {}
 
@@ -1374,7 +1374,7 @@ namespace ns_hknpConstraintAtomSolverSetup_ConstraintGroups_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1412,7 +1412,7 @@ namespace ns_hknpConstraintAtomSolverSetup_ConstraintStates_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1859,47 +1859,47 @@ class hknpNarrowPhaseTask : public hkTask {
 public:
     virtual ~hknpNarrowPhaseTask();
     void* hknpNarrowPhaseTask_scalar_deleting_dtor(unsigned int flags);
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_sharedData_m_lastFrameContactData_m_storage;
+    uint64_t m_sharedData_m_spaceSplitter_m_storage;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_sharedData_m_solverInfo_m_storage;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t m_sharedData_m_bodies_m_storage;
+    uint64_t m_sharedData_m_motions_m_storage;
+    uint64_t m_sharedData_m_intSpaceUtil_m_storage;
+    uint64_t m_sharedData_m_cacheStreamInPpu_m_storage;
+    uint64_t m_sharedData_m_cacheStreamIn2Ppu_m_storage;
+    uint64_t m_sharedData_m_childCacheStreamInPpu_m_storage;
+    uint64_t m_sharedData_m_childCacheStreamIn2Ppu_m_storage;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t m_sharedData_m_qualities_m_storage;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t m_sharedData_m_materials_m_storage;
     uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t m_sharedData_m_heapAllocator_m_storage;
+    uint64_t m_sharedData_m_tempAllocator_m_storage;
+    uint64_t m_sharedData_m_simulationContext_m_storage;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
+    uint64_t m_existingPairsSubTasks_m_data;
     uint64_t unkd0;
-    uint64_t unkd8;
+    uint64_t m_newPairSubTasks_m_data;
     uint64_t unke0;
     uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
+    uint64_t m_currentSubTaskIndexPpu_m_storage;
+    uint64_t m_threadOutputs_m_data;
     uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
+    uint64_t m_solverData_m_storage;
+    uint64_t m_cacheStreamIn_m_storage;
+    uint64_t m_childCacheStreamIn_m_storage;
     uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
+    uint64_t m_cacheGridIn_m_entries_m_storage;
+    uint64_t m_cacheGridIn2_m_entries_m_storage;
+    uint64_t m_cacheStreamIn2_m_storage;
+    uint64_t m_childCacheStreamIn2_m_storage;
+    uint64_t m_cacheGridOut_m_entries_m_storage;
+    uint64_t m_inactiveCacheGridOut_m_entries_m_storage;
     uint64_t unk158;
 };
 
@@ -1974,9 +1974,9 @@ namespace ns_hkArrayBase_clearAndDeallocate_ConstraintGroup {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
-    virtual void v3();
+    virtual void bufAlloc();
     virtual void blockFree(void* p, int32_t numBytes);
 };
 
@@ -2031,7 +2031,7 @@ namespace ns_hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask_clearAndDeallo
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2066,7 +2066,7 @@ namespace ns_hkArrayBase_hknpNarrowPhaseTask_NewPairSubTask_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2101,9 +2101,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void Free(void* p, int numBytes);
 };
 
@@ -2568,7 +2568,7 @@ namespace ns_hkArray_clearAndDeallocate_hkBlockStreamBase_hknpMultithreadedSimul
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2606,7 +2606,7 @@ namespace ns_hkArray_clearAndDeallocate_hknpCsContactJacRange_hknpMultithreadedS
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2644,7 +2644,7 @@ namespace ns_hkArray_clearAndDeallocate_ConstraintGroup {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2682,7 +2682,7 @@ namespace ns_hkArray_clearAndDeallocate_hknpConstraintAtomSolverSetup_Constraint
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2720,7 +2720,7 @@ namespace ns_hkArray_clearAndDeallocate_ExistingPairsSubTask {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2758,7 +2758,7 @@ namespace ns_hkArray_clearAndDeallocate_NewPairSubTask {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

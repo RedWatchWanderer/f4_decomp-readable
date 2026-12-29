@@ -72,7 +72,7 @@ class CellHfCollision : public NiRefObject
 {
 public:
     CellHfCollision();
-    virtual void Unknown01();
+    virtual void DeleteThis();
     CollisionArray CollisionA;   // 0x10
 };
 
@@ -176,18 +176,18 @@ bool CellHfCollision::Add(bhkWorld* apWorld)
 namespace ns_CellHfCollision_Remove {
 class bhkNPCollisionObject {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11();
-    virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
-    virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
-    virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27();
-    virtual void V28(); virtual void V29(); virtual void V30(); virtual void V31();
-    virtual void V32(); virtual void V33(); virtual void V34(); virtual void V35();
-    virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
-    virtual void V40(); virtual void V41(); virtual void V42(); virtual void V43();
-    virtual void V44(); virtual void V45(); virtual void V46();
+    virtual void V00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void V03();
+    virtual void V04(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
+    virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
+    virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary();
+    virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
+    virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
+    virtual void SetSceneGraphObject(); virtual void UpdateWorldData(); virtual void Initialize(); virtual void Convert();
+    virtual void LockMotionImpl(); virtual void CreateInstance(); virtual void AddToWorld();
     virtual void RemoveFromWorld();
 };
 
@@ -1017,51 +1017,51 @@ class bhkNPCollisionObject
 {
 public:
     virtual void V00();
-    virtual void V01();
-    virtual void V02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void V03();
     virtual void V04();
-    virtual void V05();
-    virtual void V06();
-    virtual void V07();
-    virtual void V08();
-    virtual void V09();
-    virtual void V0a();
-    virtual void V0b();
-    virtual void V0c();
-    virtual void V0d();
-    virtual void V0e();
-    virtual void V0f();
-    virtual void V10();
-    virtual void V11();
-    virtual void V12();
-    virtual void V13();
-    virtual void V14();
-    virtual void V15();
-    virtual void V16();
-    virtual void V17();
-    virtual void V18();
-    virtual void V19();
-    virtual void V1a();
-    virtual void V1b();
-    virtual void V1c();
-    virtual void V1d();
-    virtual void V1e();
-    virtual void V1f();
-    virtual void V20();
-    virtual void V21();
-    virtual void V22();
-    virtual void V23();
-    virtual void V24();
-    virtual void V25();
-    virtual void V26();
-    virtual void V27();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
     virtual void SetSceneObject(NiAVObject* apObj);
-    virtual void V29();
-    virtual void V2a();
-    virtual void V2b();
-    virtual void V2c();
-    virtual void V2d();
+    virtual void UpdateWorldData();
+    virtual void Initialize();
+    virtual void Convert();
+    virtual void LockMotionImpl();
+    virtual void CreateInstance();
     virtual void SetWorld(void* apWorld);
 
     unsigned int m_uiRefCount;
@@ -2040,9 +2040,9 @@ namespace ns_hkArray_hknpMaterial_hkContainerHeapAllocator_dtor {
 class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void*, int) throw();
 };
 
@@ -3420,10 +3420,10 @@ class hkMemoryAllocator
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020(void* buffer, int32_t numBytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* buffer, int32_t numBytes);
 };
 
 class hkArrayBase
@@ -3443,7 +3443,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& allocator)
     if (capacityAndFlags >= 0)
     {
         int32_t byteCount = (capacityAndFlags & 0x3FFFFFFF) * sizeof(uint16_t);
-        allocator.unknown020(_data, byteCount);
+        allocator.bufFree(_data, byteCount);
         _data = 0;
         _capacityAndFlags = 0x80000000;
     }
@@ -3462,7 +3462,7 @@ namespace ns_hkArrayBase_unsigned_int_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -3546,10 +3546,10 @@ class hkMemoryAllocator
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020(void* buffer, int32_t numBytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* buffer, int32_t numBytes);
 };
 
 struct hknpMotionCinfo
@@ -3579,7 +3579,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& allocator)
     _size = 0;
     if (capacity >= 0)
     {
-        allocator.unknown020(_data, (capacity & kCapacityMask) * sizeof(hknpMotionCinfo));
+        allocator.bufFree(_data, (capacity & kCapacityMask) * sizeof(hknpMotionCinfo));
         _data = 0;
         _capacityAndFlags = kDontDeallocate;
     }
@@ -3596,7 +3596,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_clearAndDeallocate_CellHfCo
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -3759,7 +3759,7 @@ namespace ns_hkArrayBase_hknpMotionProperties_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -4023,7 +4023,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_clear_CellHfCollision {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;

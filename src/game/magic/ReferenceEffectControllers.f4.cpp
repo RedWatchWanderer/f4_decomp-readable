@@ -320,16 +320,16 @@ class ReferenceEffectController
 {
 public:
     virtual ~ReferenceEffectController();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v0a();
+    virtual void HandleEvent();
+    virtual void GetElapsedTime();
+    virtual void GetScale();
+    virtual void SwitchAttachedRoot();
+    virtual void GetSourcePosition();
+    virtual void GetUseSourcePosition();
+    virtual void GetNoInitialFlare();
+    virtual void GetEffectPersists();
+    virtual void GetGoryVisuals();
+    virtual void RemoveHitEffect();
     virtual TESObjectREFR* GetTargetReference();   // 0x58
 };
 

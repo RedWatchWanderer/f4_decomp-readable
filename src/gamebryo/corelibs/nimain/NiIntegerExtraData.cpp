@@ -109,9 +109,9 @@ class NiBinaryStream {
 public:
     virtual void Slot00() throw();
     virtual void Slot01() throw();
-    virtual void Slot02() throw();
-    virtual void Slot03() throw();
-    virtual void Slot04() throw();
+    virtual void Seek() throw();
+    virtual void GetPosition() throw();
+    virtual void GetBufferInfo() throw();
     virtual size_t Read(void* buffer, size_t size) throw();
 
     uint64_t bytesRead;
@@ -217,21 +217,21 @@ public:
     uint64_t unk2F8;
     uint64_t unk300;
     uint64_t unk308;
-    uint64_t unk310;
+    uint64_t m_pkSearchPath;
     uint64_t unk318;
-    uint64_t unk320;
+    uint64_t m_kObjects_m_pBase;
     uint64_t unk328;
     uint64_t unk330;
     uint64_t unk338;
-    uint64_t unk340;
+    uint64_t m_kObjectSizes_m_pBase;
     uint64_t unk348;
     uint64_t unk350;
     uint64_t unk358;
-    uint64_t unk360;
+    uint64_t m_kTopObjects_m_pBase;
     uint64_t unk368;
     uint64_t unk370;
     uint64_t unk378;
-    uint64_t unk380;
+    uint64_t m_kFixedStrings_m_pBase;
     uint64_t unk388;
     uint64_t unk390;
     NiBinaryStream* binary;

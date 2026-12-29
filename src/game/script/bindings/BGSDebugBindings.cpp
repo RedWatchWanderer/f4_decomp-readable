@@ -604,7 +604,7 @@ class Main
 {
 public:
     uint64_t unk00, unk08, unk10, unk18;
-    unsigned int unk20;
+    unsigned int uiLocalMapRenderDelay;
     bool bQuitGame;   // 0x24
 };
 extern Main* appMain;   // the main program object
@@ -1898,10 +1898,10 @@ namespace ns_BGSDebugBindings_lambda_e515f5b9_operator_call {
 struct TESForm
 {
     uint64_t vtable;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint16_t unk18;
+    uint64_t SourceFiles_pArray;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
     uint8_t formType;
 };
 

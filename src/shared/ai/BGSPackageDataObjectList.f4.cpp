@@ -420,8 +420,8 @@ class AIWorldLocationContext;
 class ObjectListItem {
 public:
     virtual ~ObjectListItem();
-    virtual void v1();
-    virtual void v2();
+    virtual void AllocateLocation();
+    virtual void GetAsPackageLocation();
     virtual bool IsRefAtLocation(AIWorldLocationContext& arContext, TESObjectREFR* apThatRef) const;
 };
 
@@ -436,8 +436,8 @@ public:
 class BGSPackageDataObjectList {
 public:
     virtual ~BGSPackageDataObjectList();
-    virtual void v1();
-    virtual void v2();
+    virtual void AllocateLocation();
+    virtual void GetAsPackageLocation();
     virtual bool IsRefAtLocation(AIWorldLocationContext& arContext, TESObjectREFR* apThatRef) const;
 
     uint8_t pad08[0x18];

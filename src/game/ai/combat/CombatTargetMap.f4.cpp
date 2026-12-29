@@ -1002,54 +1002,54 @@ public:
     static void* operator new(size_t size) { return MemoryManager::Get().Allocate(size, 0, false); }
     static void operator delete(void* block);
     virtual ~CombatPathingRequest();
-    virtual void Unk08();
-    virtual void Unk10(CombatPathingRequest* request);
+    virtual void GetType();
+    virtual void CopyTo(CombatPathingRequest* request);
 
     long refCount;
     uint32_t unk0C;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t Start_Location_pNavMesh;
+    uint64_t Start_Location_pNavMeshes;
+    uint64_t Start_Location_spCell_pPtr;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
+    uint64_t Goal_Location_pNavMesh;
+    uint64_t Goal_Location_pNavMeshes;
+    uint64_t Goal_Location_spCell_pPtr;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t Restrictions_spAvoidNodeArray_m_pObject;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
     uint64_t unkB8;
     uint64_t unkC0;
     uint64_t unkC8;
-    uint64_t unkD0;
+    uint64_t ActorAttributes_spLockData_pPtr;
     uint64_t unkD8;
     uint64_t unkE0;
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t spDefaultParameters_pPtr;
     uint64_t unk108;
     uint64_t unk110;
     uint64_t unk118;
-    uint64_t unk120;
+    uint64_t OptionalStartArray_pBuffer;
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
+    uint64_t spSearchArea_m_pObject;
+    uint64_t spUpdatingPath_pPtr;
 };
 
 // Part of the find-target-location request.
@@ -1106,7 +1106,7 @@ public:
 CombatPathingRequest* CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFindTargetLocation(BSTSmartPointer<CombatPathingRequest>& current)
 {
     CombatPathingRequest* request = new CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>();
-    current->Unk10(request);
+    current->CopyTo(request);
     current = request;
     return current.get();
 }
@@ -1340,7 +1340,7 @@ public:
   virtual void Slot10();
   virtual void Slot11();
   virtual void Slot12();
-  virtual void Slot13();
+  virtual void DoReadPathingRequest();
   virtual void ReadPathingSolution(BSTSmartPointer<BSPathingSolution> &arSolution);
 };
 
@@ -1368,22 +1368,22 @@ public:
 
 class CombatPath : public CombatObject {
 public:
-  virtual void Slot2();
-  virtual void Slot3();
-  virtual void Slot4();
-  virtual void Slot5();
-  virtual void Slot6();
-  virtual void Slot7();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
+  virtual void Update();
+  virtual void Queue();
+  virtual void Start();
   virtual void Slot8();
   virtual void Slot9();
-  virtual void Slot10();
-  virtual void Slot11();
-  virtual void Slot12();
+  virtual void GetPathDistance();
+  virtual void CheckFinalPathSegment();
+  virtual void CalculatePathLocation();
   virtual void Slot13();
   virtual void Slot14();
-  virtual void Slot15();
-  virtual void Slot16();
-  virtual void Slot17();
+  virtual void SetAccelerationDecelerationMult();
+  virtual void GetPathRequest();
+  virtual void GetRequest();
   virtual BSPathingRequest *GetPathingRequest() const;
   char pad10[0xb8 - 0x10];
   int eState;
@@ -1526,7 +1526,7 @@ public:
   virtual void Slot10();
   virtual void Slot11();
   virtual void Slot12();
-  virtual void Slot13();
+  virtual void DoReadPathingRequest();
   virtual void ReadPathingSolution(BSTSmartPointer<BSPathingSolution> &arSolution) throw();
 };
 
@@ -1540,21 +1540,21 @@ public:
 class CombatPath : public CombatObject {
 public:
   virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
-  virtual void Slot4();
+  virtual void SaveGame();
   virtual void Slot5();
-  virtual void Slot6();
-  virtual void Slot7();
-  virtual void Slot8();
+  virtual void Update();
+  virtual void Queue();
+  virtual void Start();
   virtual void Slot9();
   virtual void Slot10();
-  virtual void Slot11();
-  virtual void Slot12();
-  virtual void Slot13();
+  virtual void GetPathDistance();
+  virtual void CheckFinalPathSegment();
+  virtual void CalculatePathLocation();
   virtual void Slot14();
   virtual void Slot15();
-  virtual void Slot16();
-  virtual void Slot17();
-  virtual void Slot18();
+  virtual void SetAccelerationDecelerationMult();
+  virtual void GetPathRequest();
+  virtual void GetRequest();
   virtual BSPathingRequest *GetPathingRequest() throw();
   char pathData[0x40 - 0x10];
 };
@@ -1709,7 +1709,7 @@ public:
   virtual void Slot10();
   virtual void Slot11();
   virtual void Slot12();
-  virtual void Slot13();
+  virtual void DoReadPathingRequest();
   virtual void ReadPathingSolution(BSTSmartPointer<BSPathingSolution> &arSolution);
 };
 
@@ -1737,22 +1737,22 @@ public:
 
 class CombatPath : public CombatObject {
 public:
-  virtual void Slot2();
-  virtual void Slot3();
-  virtual void Slot4();
-  virtual void Slot5();
-  virtual void Slot6();
-  virtual void Slot7();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
+  virtual void Update();
+  virtual void Queue();
+  virtual void Start();
   virtual void Slot8();
   virtual void Slot9();
-  virtual void Slot10();
-  virtual void Slot11();
-  virtual void Slot12();
+  virtual void GetPathDistance();
+  virtual void CheckFinalPathSegment();
+  virtual void CalculatePathLocation();
   virtual void Slot13();
   virtual void Slot14();
-  virtual void Slot15();
-  virtual void Slot16();
-  virtual void Slot17();
+  virtual void SetAccelerationDecelerationMult();
+  virtual void GetPathRequest();
+  virtual void GetRequest();
   virtual BSPathingRequest *GetPathingRequest() const;
   char pad10[0x40 - 0x10];
   int eState;
@@ -1892,7 +1892,7 @@ public:
   virtual void Slot10();
   virtual void Slot11();
   virtual void Slot12();
-  virtual void Slot13();
+  virtual void DoReadPathingRequest();
   virtual void ReadPathingSolution(BSTSmartPointer<BSPathingSolution> &arSolution) throw();
 };
 
@@ -1906,21 +1906,21 @@ public:
 class CombatPath : public CombatObject {
 public:
   virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
-  virtual void Slot4();
+  virtual void SaveGame();
   virtual void Slot5();
-  virtual void Slot6();
-  virtual void Slot7();
-  virtual void Slot8();
+  virtual void Update();
+  virtual void Queue();
+  virtual void Start();
   virtual void Slot9();
   virtual void Slot10();
-  virtual void Slot11();
-  virtual void Slot12();
-  virtual void Slot13();
+  virtual void GetPathDistance();
+  virtual void CheckFinalPathSegment();
+  virtual void CalculatePathLocation();
   virtual void Slot14();
   virtual void Slot15();
-  virtual void Slot16();
-  virtual void Slot17();
-  virtual void Slot18();
+  virtual void SetAccelerationDecelerationMult();
+  virtual void GetPathRequest();
+  virtual void GetRequest();
   virtual BSPathingRequest *GetPathingRequest() throw();
   char pathData10[0x14 - 0x10];
   int eInternalState;

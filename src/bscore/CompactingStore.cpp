@@ -1151,12 +1151,12 @@ namespace ns_CompactingStore_Store_GetMemoryStats {
 struct MemoryStats
 {
     const char* name;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
+    uint64_t uiUsedSize;
+    uint64_t uiCommittedSize;
+    uint64_t uiReservedSize;
+    uint32_t uiOverhead;
     uint32_t unk24;
-    uint64_t unk28;
+    uint64_t uiFreeSize;
 };
 
 struct CompactingStore
@@ -1187,16 +1187,16 @@ void CompactingStore_Store_GetMemoryStats(CompactingStore* store, MemoryStats* s
     used = (used + 0xffff) & 0xffff0000;
     used += store->unk20;
     used -= store->unk10;
-    stats->unk10 = used;
+    stats->uiCommittedSize = used;
 
-    stats->unk28 = store->unk288;
+    stats->uiFreeSize = store->unk288;
 
     uint32_t total = (store->unk280 << 4) + store->unk278;
-    stats->unk08 = total;
+    stats->uiUsedSize = total;
 
-    stats->unk18 = store->unk28 - store->unk10;
+    stats->uiReservedSize = store->unk28 - store->unk10;
 
-    stats->unk20 = 0x2a0;
+    stats->uiOverhead = 0x2a0;
 }
 }   // namespace ns_CompactingStore_Store_GetMemoryStats
 

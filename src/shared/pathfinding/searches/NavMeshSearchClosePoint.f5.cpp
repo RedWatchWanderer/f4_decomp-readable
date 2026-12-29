@@ -131,7 +131,7 @@ public:
     uint64_t unk60, unk68, unk70, unk78, unk80, unk88, unk90;
     BSPathingAvoidNodeArray* pAvoidNodes;  // +0x98
     uint64_t unkA0, unkA8, unkB0, unkB8, unkC0, unkC8, unkD0;
-    uint32_t unkD8;
+    uint32_t ActorAttributes_uiData;
     uint8_t ucFlags;                       // +0xDC
     uint64_t unkE0, unkE8, unkF0, unkF8, unk100, unk108, unk110, unk118;
     uint64_t unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158;
@@ -149,7 +149,7 @@ public:
     uint16_t Vertices[3];
     uint16_t Triangles[3];
     float fHeight;
-    uint32_t unk10;
+    uint32_t TriangleFlags;
     uint16_t usFlags;                      // +0x14
     uint16_t usCoverFlags;
 };
@@ -220,7 +220,7 @@ public:
 class BSPathing {
 public:
     virtual ~BSPathing();
-    virtual void Unk01();
+    virtual void GetPotentialNavMeshInfoForLocation();
     virtual void Unk02();
     virtual void GetAllLoadedInfos(BSScrapArray<const BSNavmeshInfo*>& infos);
 };
@@ -237,7 +237,7 @@ class NavmeshSearchClosePointFilters {
 public:
     NavmeshSearchClosePointFilters(const BSPathingRequest& request, const BSScrapArray<const BSNavmeshInfo*>& infos);
 
-    void* unk00;
+    void* HighLevelSolutionFilter_rHighLevelSolution;
     BSTArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<256> > Navmeshes;   // +0x08
     BSTArray<void*, BSTSmallArrayHeapAllocator<64> > unk118;   // +0x118
     void* unk168;
@@ -257,10 +257,10 @@ public:
     bool Search(BSTArray<NODE, Allocator>& nodes, BSTArray<LINK, Allocator>& links, bool flag);
     AStarNode<NODE, LINK>* AddNode(unsigned __int64 key, const NODE& node, float cost, float heuristic);
 
-    uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40;
+    uint64_t unk08, TriangleFlags, unk18, unk20, unk28, unk30, unk38, unk40;
     uint64_t unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80;
     uint64_t unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unkC0;
-    uint64_t unkC8, unkD0, unkD8, unkE0, unkE8, unkF0, unkF8, unk100;
+    uint64_t unkC8, unkD0, ActorAttributes_uiData, unkE0, unkE8, unkF0, unkF8, unk100;
     uint64_t unk108, unk110, unk118;
     AStarNode<NODE, LINK>* pStartNode;     // +0x120
     uint64_t unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160;

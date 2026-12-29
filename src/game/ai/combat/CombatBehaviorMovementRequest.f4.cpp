@@ -433,10 +433,10 @@ class CombatPath
 {
 public:
     virtual ~CombatPath();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Update();   // slot 5
 
     char cData08[0x14 - 0x08];

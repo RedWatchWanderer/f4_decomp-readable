@@ -409,9 +409,9 @@ public:
 class hkLocalFrame : public hkReferencedObject
 {
 public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void getLocalTransform();
+    virtual void setLocalTransform();
+    virtual void getLocalPosition();
     virtual void getNearbyFrames(const hkVector4f& target, float maxDistance, hkLocalFrameCollector& collector) const;
 };
 

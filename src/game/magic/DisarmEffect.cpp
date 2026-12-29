@@ -408,8 +408,8 @@ public:
     unsigned char unknown008[0x50];
     MagicTarget* target;      // 058
     unsigned char unknown060[0x1C];
-    float unknown07C;         // 07C
-    float unknown080;         // 080
+    float fDuration;         // 07C
+    float fMagnitude;         // 080
     uint32_t flags;           // 084
 };
 
@@ -433,9 +433,9 @@ void DisarmEffect::Start()
     Actor* actor = target->MagicTarget_GetTargetAsActor();
     if (actor && actor->CanBeDisarmed())
     {
-        unknown080 = 1.0f;
+        fMagnitude = 1.0f;
         StaggerEffect::Start();
-        unknown07C = 10.0f;
+        fDuration = 10.0f;
     }
 }
 }   // namespace ns_DisarmEffect_Start

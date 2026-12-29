@@ -178,9 +178,9 @@ struct hkVisualDebugger
 {
     void shutdown();
     uint8_t pad0[0x10];
-    Object3* m10; // +0x10
+    Object3* m_server; // +0x10
     uint8_t pad18[0x10];
-    int m28; // +0x28
+    int m_clients_m_size; // +0x28
 };
 
 struct Object3
@@ -200,13 +200,13 @@ void* hkVisualDebugger_writeStep(void*, int, float);
 void hkVisualDebugger::shutdown()
 {
     hkSingleton_hkError_s_instance->vf10(0x1293adef, "Shutting down Visual Debugger..");
-    int value10 = this->m28 - 1;
+    int value10 = this->m_clients_m_size - 1;
     {
         unsigned char tmp[512];
         unsigned char tmp2[32];
-        if (((int)(this->m28 - 1)) >= 0)
+        if (((int)(this->m_clients_m_size - 1)) >= 0)
         {
-            int value2 = this->m28 - 1;
+            int value2 = this->m_clients_m_size - 1;
             int cur = value2;
             do
             {
@@ -220,10 +220,10 @@ void hkVisualDebugger::shutdown()
             } while ((cur) >= 0);
             value10 = cur;
         }
-        if (this->m10 != 0)
+        if (this->m_server != 0)
         {
-            this->m10->vf0(1);
-            this->m10 = 0;
+            this->m_server->vf0(1);
+            this->m_server = 0;
             hkErrStream_ctor(tmp2, tmp, 0x200);
             hkOstream_operator_shl_char_2(tmp2, "Server deleted.");
             hkError_messageReport(-1, tmp, "hkVisualDebugger.cpp", 0x5d);
@@ -243,19 +243,19 @@ public:
     void clearDefaultAndRequiredProcesses();
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_server;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_clients_m_data;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_contexts_m_data;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_trackedObjects_m_data;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_trackCallbacks_m_data;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t m_trackCallbackHandles_m_data;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t m_classReg;
     hkArray<hkStringPtr> m_defaultProcesses;    // 78
     hkArray<hkStringPtr> m_requiredProcesses;   // 88
 };
@@ -766,7 +766,7 @@ namespace ns_hkArray_dtor_hkClass {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -804,7 +804,7 @@ namespace ns_hkArray_hkProcess_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -884,7 +884,7 @@ namespace ns_hkArray_hkVisualDebuggerClient_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -922,7 +922,7 @@ namespace ns_hkArray_hkVisualDebuggerTrackedObject_hkContainerHeapAllocator_dtor
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1118,7 +1118,7 @@ namespace ns_hkArrayBase_hkVisualDebuggerClient_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1152,9 +1152,9 @@ namespace ns_hkArrayBase_hkVisualDebuggerTrackedObject_clearAndDeallocate {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
-    virtual void v3();
+    virtual void bufAlloc();
     virtual void blockFree(void* p, int32_t numBytes);
 };
 
@@ -1682,7 +1682,7 @@ namespace ns_hkArray_clearAndDeallocate_hkVisualDebuggerClient {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1720,7 +1720,7 @@ namespace ns_hkArray_clearAndDeallocate_hkVisualDebuggerTrackedObject {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1812,8 +1812,8 @@ public:
 
 struct hkVisualDebuggerClient
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_socket;
+    uint64_t m_processHandler;
 };
 
 struct hkContainerHeapAllocator

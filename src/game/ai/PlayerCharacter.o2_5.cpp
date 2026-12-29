@@ -4984,8 +4984,8 @@ class NiNode;
 class NiAVObject {
 public:
     virtual void V00();
-    virtual void V01();
-    virtual void V02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void V03();
     virtual NiNode* IsNode(); // 0x20
 };
@@ -5023,8 +5023,8 @@ class NiAVObject
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual NiAVObject* GetAudioObject();
 };

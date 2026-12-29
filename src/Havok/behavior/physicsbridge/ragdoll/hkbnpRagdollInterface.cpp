@@ -25,7 +25,7 @@ namespace ns_hkbnpRagdollInterface_ctor_hknpRagdoll {
 // src: PC_PDB_2019 0x1417360a0
 class hkReferencedObject {
 public:
-    virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void deleteThisInternal();
+    virtual void Slot0(); virtual void Slot1(); virtual void getClassType(); virtual void deleteThisInternal();
     long m_refDword;
     hkReferencedObject() : m_refDword(0xffff0001) {}
     void addReference()
@@ -318,13 +318,13 @@ public:
 
 private:
     void* unk08;
-    void* unk10;
+    void* m_physicsInterface_m_pntr;
     hkbRagdoll* m_ragdoll;
-    void* unk20;
+    void* m_scaledObjects_m_data;
     void* unk28;
-    void* unk30;
+    void* m_rigidBodyHandles_m_data;
     void* unk38;
-    void* unk40;
+    void* m_disabledRigidBodies_m_storage_m_words_m_data;
     void* unk48;
     void* unk50;
     mutable bool m_addedToWorld;
@@ -596,10 +596,10 @@ public:
 class hkbnpRagdollInterface : public hkbRagdollInterface
 {
 public:
-    virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
-    virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10();
-    virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17();
+    virtual void v1(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void isInWorld(); virtual void clone();
+    virtual void scaleBy(); virtual void getRigidBodyOfBone(); virtual void getConstraintOfBone(); virtual void updateConstraints(); virtual void getSkeleton();
+    virtual void setSkeleton(); virtual void getPoseWorldSpace(); virtual void setPoseWorldSpace(); virtual void addToWorld(); virtual void removeFromWorld();
+    virtual void setRigidBodyDisabled(); virtual void isRigidBodyDisabled();
     virtual bool isAnyRigidBodyDisabled() const;
 
     void* m_physicsInterface;

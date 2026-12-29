@@ -42,11 +42,11 @@ public:
 
     virtual ~hkMemorySystem();
     virtual hkMemoryRouter* mainInit(const FrameInfo& arInfo, Flags aFlags = FLAG_ALL);
-    virtual void Unk_10();
+    virtual void mainQuit();
     virtual void threadInit();
-    virtual void Unk_20();
-    virtual void Unk_28();
-    virtual void Unk_30();
+    virtual void threadQuit();
+    virtual void setHeapSoftLimit();
+    virtual void getHeapSoftLimit();
     virtual void solverCanAllocSingleBlock();
     virtual void heapCanAllocTotal();
     virtual void printStatistics();
@@ -111,7 +111,7 @@ class hknpShapeCodec : public hkReferencedObject {
 class hknpBSShapeCodec : public hknpShapeCodec {
 public:
     hknpBSShapeCodec() : cType(3) {}
-    virtual void Unk_10();
+    virtual void overrideInitialFilterData();
 
     uint8_t cType;
 };
@@ -137,9 +137,9 @@ public:
 class hclBSClothParameterizedWindAction : public hkReferencedObject {
 public:
     hclBSClothParameterizedWindAction(const hkVector4f& arDirection);
-    virtual void Unk_20();
-    virtual void Unk_28();
-    virtual void Unk_30();
+    virtual void apply();
+    virtual void getSpuDispatchId();
+    virtual void isActive();
     virtual void SetWeight(float afWeight);
 
     char cData[0x50];

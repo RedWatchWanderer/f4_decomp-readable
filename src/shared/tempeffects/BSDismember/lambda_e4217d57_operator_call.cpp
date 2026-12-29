@@ -123,10 +123,10 @@ class BSGeometrySegmentData : public NiRefObject {
 public:
     uint32_t unk10;
     uint32_t unk14;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pSegments;
+    uint64_t pSegmentDrawData;
     uint64_t unk28;
-    uint32_t unk30;
+    uint32_t uiTotalNumSegments;
     unsigned segmentCount;   // 0x34
 };
 class BSShaderProperty : public NiRefObject {
@@ -169,8 +169,8 @@ public:
     virtual void GetGroup();
     virtual void SetGroup();
     virtual void IsNiControllerManager();
-    virtual void Vfunc140();
-    virtual void Vfunc148();
+    virtual void Type();
+    virtual void Update();
     virtual void SetupGeometry(BSSubIndexTriShape *geometry);
 };
 struct BoneNode : NiRefObject {
@@ -194,8 +194,8 @@ public:
     const BSFixedString &GetName() const { return name; }
 
     BSFixedString name;   // 0x10
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
 };
 class BSGeometry : public NiObjectNET {
 public:
@@ -237,8 +237,8 @@ public:
     virtual void GetGroup();
     virtual void SetGroup();
     virtual void IsNiControllerManager();
-    virtual void Vfunc140();
-    virtual void Vfunc148();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
     virtual void AttachProperty(void *property);
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();

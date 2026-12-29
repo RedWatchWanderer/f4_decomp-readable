@@ -29,7 +29,7 @@ struct hclConvexHeightFieldShape {
     uint64_t unk20;
     uint64_t unk28;
     void* block;             // 0x30
-    uint32_t field38;        // 0x38
+    uint32_t m_heights_m_size;        // 0x38
     volatile uint32_t flags; // 0x3c
 };
 
@@ -39,7 +39,7 @@ void hclConvexHeightFieldShape_dtor(hclConvexHeightFieldShape* self)
     uint64_t base_vt = (uint64_t)&hkBaseObject_vftable;
     self->vtable.ordered = (uint64_t)&hclConvexHeightFieldShape_vftable;
     uint32_t f = self->flags;
-    self->field38 = 0;
+    self->m_heights_m_size = 0;
     if ((int32_t)f >= 0) {
         void* b = self->block;
         DeallocateFn* vt = (DeallocateFn*)hkContainerHeapAllocator_s_alloc;

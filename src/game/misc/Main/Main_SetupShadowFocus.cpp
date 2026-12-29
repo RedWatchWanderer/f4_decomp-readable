@@ -55,9 +55,9 @@ public:
     virtual void IsSwitchNode();
     virtual BSFadeNode* IsFadeNode();
     bool GetAppCulled() const { return (uFlags & 1) != 0; }
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
     uint64_t m_pkParent;
     uint64_t unk30;
     uint64_t unk38;
@@ -85,7 +85,7 @@ public:
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t m_spCollisionObject_m_pObject;
     uint64_t uFlags;
 };
 
@@ -170,21 +170,21 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t pParentCell;
     OBJ_REFR data;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList_pPtr;
     uint64_t unk108;
 };
 
@@ -199,24 +199,24 @@ public:
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
     uint64_t unk048;
-    uint64_t unk050;
+    uint64_t pSpellData;
     uint64_t unk058;
-    uint64_t unk060;
+    uint64_t pFormSkin;
     uint64_t unk068;
     uint64_t unk070;
     uint64_t unk078;
     uint64_t unk080;
-    uint64_t unk088;
+    uint64_t pKeywordsA;
     uint64_t unk090;
     uint64_t unk098;
-    uint64_t unk0A0;
+    uint64_t spAttackDataMap_m_pObject;
     uint64_t unk0A8;
-    uint64_t unk0B0;
+    uint64_t pProperties;
     uint64_t unk0B8;
     uint64_t unk0C0;
     uint64_t unk0C8;
@@ -242,7 +242,7 @@ public:
     uint64_t unk168;
     uint64_t unk170;
     uint64_t unk178;
-    uint64_t unk180;
+    uint64_t Data_fHeight;
     uint64_t unk188;
     uint64_t unk190;
     uint64_t unk198;
@@ -260,7 +260,7 @@ class Actor : public TESObjectREFR
 {
 public:
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     IMovementState MovementState;
     uint64_t unk130;
@@ -272,10 +272,10 @@ public:
     uint64_t unk160;
     uint64_t unk168;
     uint64_t unk170;
-    uint64_t unk178;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t unk190;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk198;
     uint64_t unk1A0;
     uint64_t pPendingUnregistersA_pBuffer;
@@ -576,10 +576,10 @@ public:
     uint64_t unk0B0;
     uint64_t unk0B8;
     uint64_t unk0C0;
-    uint64_t unk0C8;
-    uint64_t unk0D0;
-    uint64_t unk0D8;
-    uint64_t unk0E0;
+    uint64_t AnimatedBoneName_pData;
+    uint64_t p3rdPersonCameraObj;
+    uint64_t p3rdPersonFOVControl;
+    uint64_t spAnimatedBone_m_pObject;
     uint64_t unk0E8;
     uint64_t unk0F0;
     uint64_t unk0F8;
@@ -591,15 +591,15 @@ public:
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
+    uint64_t pCameraList;
+    uint64_t pCamera;
     uint64_t unk150;
     uint64_t unk158;
     uint64_t unk160;
     uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
+    uint64_t pImagespaceMod;
+    uint64_t spDialoguePlayer_m_pObject;
+    uint64_t spDialogueTarget_m_pObject;
     TESObjectREFR* pSpeaker;
     TESObjectREFR* pTarget;
 };
@@ -630,7 +630,7 @@ public:
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t spCameraRoot_m_pObject;
     BSTSmartPointer<TESCameraState> spCurrentState;
 };
 

@@ -157,11 +157,11 @@ public:
     bool GetAcquireRadius(Actor* apActor, float& afRadius);
     int GetInitialTargetCount();
 
-    bool TestFlag(unsigned int auiBit) const { return ((unknown020 >> auiBit) & 1) != 0; }
-    unsigned int unknown020;
+    bool TestFlag(unsigned int auiBit) const { return ((PackData_iPackFlags >> auiBit) & 1) != 0; }
+    unsigned int PackData_iPackFlags;
     signed char PackData_cPackType;
     uint8_t unknown025[0x1B];
-    PackageTarget* unknown040;
+    PackageTarget* pPackTarg;
 };
 
 // A dialogue package (its conversation target accessor is the placeholder below).
@@ -222,7 +222,7 @@ struct ObjectstoAcquire
 {
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > unknown000;
     uint8_t unknown004[0x1C];
-    int unknown020;
+    int eType;
 };
 
 template <class T, class BlockAllocator>
@@ -393,11 +393,11 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
         {
             bool bSame = false;
             {
-                BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(apPackage->unknown040->GetTargReference());
+                BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(apPackage->pPackTarg->GetTargReference());
                 bSame = (static_cast<TESObjectREFR*>(spref) == apActor);
             }
             if (!bSame)
-                aspTarget = SetTargetData(apActor, apPackage, apPackage->unknown040);
+                aspTarget = SetTargetData(apActor, apPackage, apPackage->pPackTarg);
             else
                 aspTarget = apActor;
             break;
@@ -436,7 +436,7 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
         }
         default:
         {
-            aspTarget = SetTargetData(apActor, apPackage, apPackage->unknown040);
+            aspTarget = SetTargetData(apActor, apPackage, apPackage->pPackTarg);
             break;
         }
         }
@@ -447,7 +447,7 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
     if (apPackage == CurrentPackage.pPackage)
         bIsCurrentPackage = true;
 
-    PackageTarget* pTarg = apPackage->unknown040;
+    PackageTarget* pTarg = apPackage->pPackTarg;
     if (pTarg)
     {
         if (pTarg->GetTargType() == 0)
@@ -541,7 +541,7 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
                     pointB.x = apActor->data.Location.x;
                     pointB.y = apActor->data.Location.y;
                     pointB.z = apActor->data.Location.z;
-                    PackageTarget* pTarget = apPackage->unknown040;
+                    PackageTarget* pTarget = apPackage->pPackTarg;
                     PACK_TARG_TYPE eTargType = pTarget->GetTargType();
                     EvaluateForAcquire_Results results;
                     results.pActor = apActor;
@@ -602,7 +602,7 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
 
                     EvaluateOrderAcquireList_MiddleHigh(results);
 
-                    if (apPackage->unknown040 && apPackage->unknown040->GetTargType() != 0)
+                    if (apPackage->pPackTarg && apPackage->pPackTarg->GetTargType() != 0)
                         iNumberItemsActivate = apPackage->GetInitialTargetCount();
                     break;
                 }
@@ -616,7 +616,7 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
                 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pAcquireObject->unknown000, spref);
 
-                if (pAcquireObject->unknown020 == 3)
+                if (pAcquireObject->eType == 3)
                 {
                     if (static_cast<TESObjectREFR*>(spref) && AsActor(static_cast<TESObjectREFR*>(spref)))
                     {

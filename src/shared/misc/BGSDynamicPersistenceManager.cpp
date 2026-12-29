@@ -957,11 +957,11 @@ public:
     void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
 
     void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
+    void* iKey;
+    void* pLeft;
+    void* pRight;
+    void* ppRoot;
+    void* uiParentAndBlack;
     uint32_t refCount;
 };
 
@@ -2563,7 +2563,7 @@ class BSScrapArrayAllocator
 public:
     void Deallocate();
 
-    uint64_t unk00;
+    uint64_t pScrapHeap;
     void* data;
     uint32_t capacity;
 };

@@ -980,10 +980,10 @@ public:
 class CombatProjectileAimController {
 public:
   virtual ~CombatProjectileAimController();
-  virtual void Slot1();
-  virtual void Slot2();
-  virtual void Slot3();
-  virtual void Slot4();
+  virtual void DeleteThis();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
   virtual void Slot5();
   virtual void Slot6();
   virtual void Slot7();
@@ -1238,10 +1238,10 @@ public:
 class CombatProjectileAimController {
 public:
   virtual ~CombatProjectileAimController() throw();
-  virtual void Slot01() throw();
-  virtual void Slot02() throw();
-  virtual void Slot03() throw();
-  virtual void Slot04() throw();
+  virtual void DeleteThis() throw();
+  virtual void GetObjectType() throw();
+  virtual void SaveGame() throw();
+  virtual void LoadGame() throw();
   virtual void Slot05() throw();
   virtual void Slot06() throw();
   virtual void Slot07() throw();
@@ -1482,10 +1482,10 @@ public:
 class CombatProjectileAimController {
 public:
   virtual ~CombatProjectileAimController();
-  virtual void Slot01();
-  virtual void Slot02();
-  virtual void Slot03();
-  virtual void Slot04();
+  virtual void DeleteThis();
+  virtual void GetObjectType();
+  virtual void SaveGame();
+  virtual void LoadGame();
   virtual void Slot05();
   virtual void Slot06();
   virtual void Slot07();
@@ -1743,8 +1743,8 @@ struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
 	BSFixedString m_name;         // 08
-	void* unk10;                  // 10
-	void* unk18;                  // 18
+	void* pParent;                  // 10
+	void* pChildArray;                  // 18
 	void* unk20;                  // 20
 };
 

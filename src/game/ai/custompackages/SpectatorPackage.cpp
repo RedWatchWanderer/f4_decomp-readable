@@ -248,11 +248,11 @@ struct Object
 
 struct SpectatorThreatInfo
 {
-    int m0;
-    int m4;
+    int hSource_iBits;
+    int hTarget_iBits;
     uint8_t pad8[0x2c];
-    unsigned char m34;
-    unsigned char m35;
+    unsigned char bHasSource;
+    unsigned char bHasTarget;
 };
 
 struct Object3
@@ -303,14 +303,14 @@ void SpectatorThreatInfo_SetupThreatFromActorToCombatTarget(SpectatorThreatInfo*
         BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&tmp, aSource);
         value2 = tmp;
     }
-    apThis->m0 = value2;
-    apThis->m4 = aSource->m380;
+    apThis->hSource_iBits = value2;
+    apThis->hTarget_iBits = aSource->m380;
     tmp2 = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(apThis, &tmp2);
     tmp3 = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&apThis->m4, &tmp3);
-    apThis->m34 = (tmp2 != 0);
-    apThis->m35 = (tmp3 != 0);
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&apThis->hTarget_iBits, &tmp3);
+    apThis->bHasSource = (tmp2 != 0);
+    apThis->bHasTarget = (tmp3 != 0);
     Object3* value9 = (Object3*)tmp3;
     void* value10 = tmp2;
     if (tmp2 != 0)
@@ -1325,11 +1325,11 @@ private:
 };
 
 class BSPathingAvoidNode {
-    uint32_t unk00;
+    uint32_t Point1_x;
     NiPoint3 unk04;
     NiPoint3 unk10;
-    float unk1C;
-    float unk20;
+    float fCost;
+    float eType;
 };
 
 class BSPathingAvoidNodeArray : public BSTArrayRefCounted<BSPathingAvoidNode> {
@@ -1349,37 +1349,37 @@ class SpectatorThreatInfo {
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t iLastPerceivedTime;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t spDebugGeometry_m_pObject;
 };
 
 class TESPackage {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t pPackData;
+    uint64_t pPackLoc;
+    uint64_t pPackTarg;
+    uint64_t pIdleCollection;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
+    uint64_t packConditions_pHead;
+    uint64_t pCombatStyle;
+    uint64_t pOwnerQuest;
+    uint64_t OnBegin_pIdle;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t OnEnd_pIdle;
     uint64_t unk98;
     uint64_t unkA0;
-    uint64_t unkA8;
+    uint64_t OnChange_pIdle;
     uint64_t unkB0;
     uint64_t unkB8;
     uint64_t unkC0;

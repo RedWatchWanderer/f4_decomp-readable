@@ -410,7 +410,7 @@ class ShadowSceneNode
 public:
 	uint8_t unk000[0x1F8];
 	BSLight* pSunLight;        // 1F8
-	uint64_t unk200;           // 200
+	uint64_t pCloudSunLight;           // 200
 	BSLight* pShadowDirLight;  // 208
 };
 

@@ -75,9 +75,9 @@ class NiBlendColorInterpolator {
 public:
     virtual ~NiBlendColorInterpolator();
 
-    uint32_t unk8;
+    uint32_t m_uiRefCount;
     uint32_t unkC;
-    uint32_t unk10;
+    uint32_t m_fLastTime;
     uint32_t unk14;
     uint32_t unk18;
     uint32_t unk1C;
@@ -85,11 +85,11 @@ public:
     uint32_t unk24;
     uint32_t unk28;
     uint32_t unk2C;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint32_t unk38;
-    uint32_t unk3C;
-    uint32_t unk40;
+    uint32_t m_fWeightThreshold;
+    uint32_t m_fSingleTime;
+    uint32_t m_fHighSumOfWeights;
+    uint32_t m_fNextHighSumOfWeights;
+    uint32_t m_fHighEaseSpinner;
     uint32_t unk44;
     float value48;  // 48
     float value4C;  // 4C
@@ -143,44 +143,44 @@ class NiInterpolator
 public:
     virtual ~NiInterpolator();
     virtual void unknownVirtual008();
-    virtual void unknown010();
+    virtual void GetRTTI();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
     virtual void unknown140();
     virtual bool Update(float fTime, NiObjectNET* pkInterpTarget, NiColorA& kValue);
 
@@ -215,9 +215,9 @@ protected:
     NiTFlags<unsigned char, NiBlendInterpolator> m_uFlags;
     uint8_t unknown019[0xF];
     NiInterpolator* m_pkSingleInterpolator;
-    uint8_t unknown030[0x4];
+    uint8_t IsFadeNode[0x4];
     float m_fSingleTime;
-    uint8_t unknown038[0x10];
+    uint8_t IsMultiBoundNode[0x10];
 };
 
 // src: PDB 1.10.155 (base, members, StoreSingleValue and its parameters)

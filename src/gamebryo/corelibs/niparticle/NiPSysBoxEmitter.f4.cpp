@@ -120,12 +120,12 @@ protected:
 // src: RTTI
 class NiPSysBoxEmitter : public NiPSysVolumeEmitter {
 public:
-    NiPSysBoxEmitter() : field078(0), field07c(0), field080(0.0f) {}
+    NiPSysBoxEmitter() : m_fEmitterWidth(0), m_fEmitterHeight(0), m_fEmitterDepth(0.0f) {}
     static NiObject* CreateObject();
 
-    uint32_t field078;  // src: reasoned (+0x78)
-    uint32_t field07c;  // src: reasoned (+0x7c)
-    float field080;  // src: reasoned (+0x80)
+    uint32_t m_fEmitterWidth;  // src: reasoned (+0x78)
+    uint32_t m_fEmitterHeight;  // src: reasoned (+0x7c)
+    float m_fEmitterDepth;  // src: reasoned (+0x80)
     uint32_t unk084;  // src: reasoned (not set by the constructor)
 };
 

@@ -260,14 +260,14 @@ class CombatArea
 {
 public:
 	virtual ~CombatArea();
-	virtual void vf01();
+	virtual void DeleteThis();
 	virtual uint32_t GetClassType() const;   // +0x10
-	virtual void vf03();
-	virtual void vf04();
+	virtual void SaveGame();
+	virtual void LoadGame();
 	virtual void vf05();
 	virtual void vf06();
 	virtual void vf07();
-	virtual void vf08();
+	virtual void CheckStraightLine();
 	virtual BGSWorldLocation GetWorldLocation() const;   // +0x48
 };
 
@@ -412,13 +412,13 @@ class CombatPath
 public:
 	enum SPEED { SPEED_3 = 3 };
 	virtual void vf00();
-	virtual void vf01();
-	virtual void vf02();
-	virtual void vf03();
-	virtual void vf04();
-	virtual void vf05();
-	virtual void vf06();
-	virtual void vf07();   // +0x38
+	virtual void DeleteThis();
+	virtual void GetObjectType();
+	virtual void SaveGame();
+	virtual void LoadGame();
+	virtual void Update();
+	virtual void Queue();
+	virtual void Start();   // +0x38
 
 	static float CalculateSpeed(Actor* apActor, SPEED aeSpeed) throw();
 };
@@ -484,7 +484,7 @@ void CombatBehaviorFindHoldPositionAttackLocation::Enter()
 					&& pSearch->vf07(ActorStance(0, false, false), holdPositionWorldLoc.kLocation))
 				{
 					spPath.NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(CombatPathUtilities::CreatePath(spattacker.pPointer, holdPositionWorldLoc, CombatPath_DEFAULT_RADIUS, CombatFlagsT<__int64>(3)));
-					spPath->vf07();
+					spPath->Start();
 					CheckLOSTimer.Start(fCombatFindAttackLocationCheckLOSInitialTime_uValue_str);
 				}
 			}

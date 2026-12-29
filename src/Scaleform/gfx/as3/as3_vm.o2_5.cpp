@@ -14806,11 +14806,11 @@ namespace ns_Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_OnFreeSegment {
 
 struct MemoryHeap {
     virtual void vf00() {}
-    virtual void vf01() {}
-    virtual void vf02() {}
-    virtual void vf03() {}
-    virtual void vf04() {}
-    virtual void vf05() {}
+    virtual void Size() {}
+    virtual void GetMemoryStats() {}
+    virtual void ContainsBlockImpl() {}
+    virtual void AllocateAlignImpl() {}
+    virtual void DeallocateAlignImpl() {}
     virtual void OnFreeSegmentNotify(unsigned __int64 newLimit) {}
 };
 

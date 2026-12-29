@@ -75,9 +75,9 @@ extern "C" const __m128 DirectX_g_XMInfinity;   // g_XMInfinity
 class NiAVObject : public NiRefObject
 {
 public:
-    void* unk10;
-    void* unk18;
-    void* unk20;
+    void* m_kName_pData;
+    void* m_spControllers_m_pObject;
+    void* pExtra;
     void* m_pkParent;
     NiTransform local;   // 0x30
     NiTransform world;   // 0x70
@@ -616,7 +616,7 @@ public:
     bool QApplyCritical() const { return bApplyCritical; }
     bool QShowFourLeafClip() const { return bShowFourLeafClip; }
     BSFixedString strName;   // 0x0
-    void* unk08;
+    void* pSoundForm;
     bool bApplyCritical;   // 0x10
     bool bShowFourLeafClip;   // 0x11
     bool DialogueSpeechChallengeAnim;

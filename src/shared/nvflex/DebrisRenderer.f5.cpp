@@ -51,18 +51,18 @@ class NiAVObject : public NiObject
 public:
     void Update(NiUpdateData& arData);
 
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName_pData;
+    uint64_t m_spControllers_m_pObject;
+    uint64_t pExtra;
     NiNode* m_pkParent;
     NiTransform m_kLocal;
     NiTransform m_kWorld;
     NiTransform m_kPreviousWorld;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t m_spCollisionObject_m_pObject;
     uint64_t m_uFlags;
-    uint64_t unk110;
+    uint64_t uiUserData;
     uint64_t unk118;
 };
 
@@ -403,7 +403,7 @@ public:
     NiPointer<NiAVObject> AddDebris(TESObjectCELL* cell, const NiPoint3& position, const NiQuaternion& orientation,
         const DebrisTemplate& debris);
 
-    uint64_t unk10;
+    uint64_t m_kName_pData;
     DebrisNodeTable m_debrisNodes;
     Simulation* m_sim;
 };

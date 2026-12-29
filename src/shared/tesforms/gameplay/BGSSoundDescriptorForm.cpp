@@ -21,10 +21,10 @@ struct BGSSoundDescriptorForm
 {
     void* vtable;                 // 0x00
     unsigned char unknown08[0x12]; // 0x08
-    unsigned char field1a;        // 0x1a
+    unsigned char cFormType;        // 0x1a
     unsigned char unknown1b[5];   // 0x1b
     void* field20;                // 0x20
-    void* field28;                // 0x28
+    void* pImpl;                // 0x28
 
     BGSSoundDescriptorForm();
 };
@@ -41,8 +41,8 @@ BGSSoundDescriptorForm::BGSSoundDescriptorForm()
     TESForm_ctor(this);
     this->vtable = BGSSoundDescriptorForm_vftable_TESForm;
     this->field20 = BGSSoundDescriptorForm_vftable_BSISoundDescriptor;
-    this->field28 = 0;
-    this->field1a = 0x84;
+    this->pImpl = 0;
+    this->cFormType = 0x84;
 }
 }   // namespace ns_BGSSoundDescriptorForm_ctor
 
@@ -113,12 +113,12 @@ class BGSSoundDescriptor
 {
 public:
     virtual ~BGSSoundDescriptor();
-    virtual void Vf08();
-    virtual void Vf10();
-    virtual void Vf18();
-    virtual void Vf20();
-    virtual void Vf28();
-    virtual void Vf30();
+    virtual void DoResolve();
+    virtual void DoMultiResolve();
+    virtual void DoAudibilityTest();
+    virtual void DoGetMultiResolves();
+    virtual void InitItem();
+    virtual void Load();
     virtual unsigned int GetType() const;
 };
 
@@ -215,8 +215,8 @@ struct TESFile
 {
     uint64_t unk000[86];
     uint16_t version;            // +0x2b0
-    uint16_t unk2b2;
-    uint32_t unk2b4;
+    uint16_t m_currentform_sVCVersion;
+    uint32_t m_currentchunkID;
     uint32_t chunkSize;          // +0x2b8
 };
 
@@ -1142,10 +1142,10 @@ extern const void* BGSSoundDescriptorForm_vftable_BSISoundDescriptor[];
 class BGSSoundDescriptorForm {
 public:
     const void* const* vtable;
-    void* unk08;
-    uint32_t unk10;
+    void* SourceFiles_pArray;
+    uint32_t iFormFlags;
     uint32_t formID;
-    uint16_t unk18;
+    uint16_t sInGameFormFlags;
     uint8_t formType;
     uint8_t unk1B;
     uint32_t unk1C;

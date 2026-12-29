@@ -82,13 +82,13 @@ public:
     void PathingRequestSafeStraightLine_CopyTo(PathingRequestSafeStraightLine& destination) const;
 
     unsigned char unknown008[0x180];
-    uint64_t unknown188;   // 188
+    uint64_t pTarget;   // 188
 };
 
 void PathingRequestSafeStraightLine::PathingRequestSafeStraightLine_CopyTo(PathingRequestSafeStraightLine& destination) const
 {
     PathingRequest::BSPathingRequest_CopyTo(destination);
-    destination.unknown188 = unknown188;
+    destination.pTarget = pTarget;
 }
 }   // namespace ns_PathingRequestSafeStraightLine_CopyTo
 

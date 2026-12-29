@@ -41,8 +41,8 @@ struct hknpVehicleSteering {
     };
     virtual void slot0() = 0;
     virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
 };
 
 struct hknpVehicleInstance {

@@ -207,8 +207,8 @@ class hkMeshVertexBuffer : public hkReferencedObject
 {
 public:
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void isSharable();
+    virtual void getVertexFormat();
     virtual hkMeshVertexBuffer* clone();
 };
 

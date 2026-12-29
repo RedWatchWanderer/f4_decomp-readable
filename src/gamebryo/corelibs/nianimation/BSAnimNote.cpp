@@ -202,19 +202,19 @@ public:
     bool ParseTextKey(uint32_t* value);
 
     void* unk00;
-    uint32_t unk08;
+    uint32_t m_uiRefCount;
     uint32_t unk0C;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint32_t eType;
+    uint32_t fTime;
 };
 
-static_assert(offsetof(BSAnimNote, unk14) == 0x14, "field offset");
+static_assert(offsetof(BSAnimNote, fTime) == 0x14, "field offset");
 
 // Copies a 32-bit value from the caller's buffer into the note and
 // reports success.
 bool BSAnimNote::ParseTextKey(uint32_t* value)
 {
-    unk14 = *value;
+    fTime = *value;
     return true;
 }
 }   // namespace ns_BSAnimNote_ParseTextKey

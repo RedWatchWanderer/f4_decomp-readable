@@ -269,20 +269,20 @@ class hkbCharacter {
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_nearbyCharacters_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_userData;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_generatorOutput;
+    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_ragdollDriver_m_pntr;
+    uint64_t m_ragdollInterface_m_pntr;
+    uint64_t m_characterControllerDriver_m_pntr;
+    uint64_t m_footIkDriver_m_pntr;
+    uint64_t m_handIkDriver_m_pntr;
+    uint64_t m_dockingDriver_m_pntr;
+    uint64_t m_aiControlDriver_m_pntr;
+    uint64_t m_setup_m_pntr;
     hkbBehaviorGraph* m_behaviorGraph;  // src: Havok
 
     // src: reasoned name
@@ -310,47 +310,47 @@ class hkbNode {
 public:
     virtual ~hkbNode();
     virtual void vfunc08();
-    virtual void vfunc10();
-    virtual void vfunc18();
-    virtual void vfunc20();
-    virtual void vfunc28();
-    virtual void vfunc30();
-    virtual void vfunc38();
-    virtual void vfunc40();
-    virtual void vfunc48();
-    virtual void vfunc50();
-    virtual void vfunc58();
-    virtual void vfunc60();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
+    virtual void activate();
+    virtual void update();
+    virtual void handleEvent();
+    virtual void deactivate();
+    virtual void getMaxNumChildren();
+    virtual void getChildren();
     // src: PC_PDB_2019 0x1418bb680
     virtual bool isValid(const hkbCharacter* character, hkStringPtr& errorString) const;
-    virtual void vfunc70();
+    virtual void precompute();
     virtual hkbNode* cloneNode(hkbBehaviorGraph& rootBehavior) const;
 
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     short m_id;  // src: Havok
 };
 
 // src: Havok (class name)
 class hkbTransitionEffect : public hkbNode {
 public:
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_syncInfo;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
+    uint64_t m_patchedBindingInfo_m_pntr;
+    uint64_t m_fromGenerator;
+    uint64_t m_toGenerator;
 };
 
 // src: Havok (class name)
@@ -369,60 +369,60 @@ public:
 
     uint64_t unk000;
     uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
+    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
+    uint64_t m_userData;
+    uint64_t m_name_m_stringAndFlag;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t m_nodeInfo;
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
     uint64_t unk070;
-    uint64_t unk078;
+    uint64_t m_syncInfo;
     uint64_t unk080;
     uint64_t unk088;
-    uint64_t unk090;
+    uint64_t m_uniqueIdPool_m_data;
     uint64_t unk098;
-    uint64_t unk0a0;
-    uint64_t unk0a8;
+    uint64_t m_idToStateMachineTemplateMap;
+    uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unk0b0;
-    uint64_t unk0b8;
-    uint64_t unk0c0;
-    uint64_t unk0c8;
-    uint64_t unk0d0;
-    uint64_t unk0d8;
-    uint64_t unk0e0;
-    uint64_t unk0e8;
-    uint64_t unk0f0;
-    uint64_t unk0f8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
+    uint64_t m_pseudoRandomGenerator;
+    uint64_t m_rootGenerator_m_pntr;
+    uint64_t m_data_m_pntr;
+    uint64_t m_template_m_pntr;
+    uint64_t m_rootGeneratorClone;
+    uint64_t m_activeNodes;
+    uint64_t m_globalTransitionData_m_pntr;
+    uint64_t m_eventIdMap_m_pntr;
+    uint64_t m_attributeIdMap_m_pntr;
+    uint64_t m_variableIdMap_m_pntr;
+    uint64_t m_characterPropertyIdMap_m_pntr;
+    uint64_t m_variableValueSet;
+    uint64_t m_nodeTemplateToCloneMap;
+    uint64_t m_stateListenerTemplateToCloneMap;
+    uint64_t m_recentlyCreatedClones_m_data;
     uint64_t unk130;
-    uint64_t unk138;
+    uint64_t m_nodePartitionInfo;
     uint64_t unk140;
-    uint64_t unk148;
+    uint64_t m_intermediateOutputSizes_m_data;
     uint64_t unk150;
-    uint64_t unk158;
+    uint64_t m_jobs_m_data;
     uint64_t unk160;
-    uint64_t unk168;
+    uint64_t m_allPartitionMemory_m_data;
     uint64_t unk170;
-    uint64_t unk178;
+    uint64_t m_internalToRootVariableIdMap_m_data;
     uint64_t unk180;
-    uint64_t unk188;
+    uint64_t m_internalToCharacterCharacterPropertyIdMap_m_data;
     uint64_t unk190;
-    uint64_t unk198;
+    uint64_t m_internalToRootAttributeIdMap_m_data;
     uint64_t unk1a0;
     uint32_t unk1a8;
     bool m_isActive;  // src: reasoned name
-    uint8_t unk1ad;
+    uint8_t m_updateActiveNodesForEnable_m_bool;
     bool m_isLinked;  // src: reasoned name
 };
 

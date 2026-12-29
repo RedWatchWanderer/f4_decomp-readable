@@ -666,9 +666,9 @@ extern uint64_t MemoryManager_Instance_cbuffer;
 struct RefHandleUIData
 {
     const void* const* vtable;
-    uint64_t unk08;
+    uint64_t Menu_pData;
     uint64_t unk10;
-    int unk18;
+    int hRef_iBits;
 };
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
@@ -686,7 +686,7 @@ RefHandleUIData** UIMessageDataFactory_CreateT_RefHandleUIData(RefHandleUIData**
         UIMessage_ctor((ConstructedObject*)data);
         *out = data;
         data->vtable = RefHandleUIData_vftable;
-        data->unk18 = 0;
+        data->hRef_iBits = 0;
     }
     else
     {
@@ -707,9 +707,9 @@ extern uint64_t MemoryManager_Instance_cbuffer;
 struct TESFormUIData
 {
     const void* const* vtable;
-    uint64_t unk08;
+    uint64_t Menu_pData;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pForm;
 };
 struct ConstructedObject;
 

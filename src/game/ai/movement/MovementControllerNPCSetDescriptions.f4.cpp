@@ -3377,7 +3377,7 @@ public:
     // src: PC_PDB_2019
     BSFixedString(const BSFixedString& other);
 
-    uint64_t unk00;
+    uint64_t pData;
 };
 
 // src: PC_PDB_2019 0x140f370e0
@@ -3435,7 +3435,7 @@ public:
     // src: PC_PDB_2019
     BSFixedString(const BSFixedString& other);
 
-    uint64_t unk00;
+    uint64_t pData;
 };
 
 // src: PC_PDB_2019 0x140f37320

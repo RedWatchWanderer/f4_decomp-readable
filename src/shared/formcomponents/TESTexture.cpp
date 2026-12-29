@@ -295,7 +295,7 @@ struct AutoScrapBuffer
 struct TESFile
 {
     uint8_t pad0[0x2b8];
-    uint32_t m2b8;
+    uint32_t m_actualChunkSize;
 };
 
 struct TESTexture
@@ -322,7 +322,7 @@ void TESTexture_LoadTextureChunk(TESTexture* apTexture, TESFile* apFile)
     {
         if (apTexture != 0)
         {
-            uint32_t size = apFile->m2b8;
+            uint32_t size = apFile->m_actualChunkSize;
             if (size != 0)
             {
                 AutoScrapBuffer buff(size, 8);

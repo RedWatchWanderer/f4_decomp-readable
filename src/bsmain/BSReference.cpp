@@ -256,7 +256,7 @@ class NiObject;
 class NiBinaryStream {
 public:
     virtual ~NiBinaryStream();
-    virtual void V08(); virtual void V10(); virtual void V18(); virtual void V20(); virtual void V28();
+    virtual void V08(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo(); virtual void DoRead();
     virtual uint64_t Write(const void* apBuffer, uint32_t auiBytes);
 
     uint64_t uiAbsoluteCurrentPos;
@@ -266,7 +266,7 @@ class NiStream {
 public:
     virtual ~NiStream();
     virtual void V08(); virtual void V10(); virtual void V18(); virtual void V20(); virtual void V28();
-    virtual void V30(); virtual void V38(); virtual void V40(); virtual void V48(); virtual void V50();
+    virtual void V30(); virtual void RegisterFixedString(); virtual void RegisterSaveObject(); virtual void ChangeObject(); virtual void GetLinkIDFromObject();
     virtual void SaveLinkID(const NiObject* apObject);
 
     unsigned char pad008[0x398];

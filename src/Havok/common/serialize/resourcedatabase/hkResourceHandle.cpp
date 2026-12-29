@@ -288,13 +288,13 @@ class hkMemoryResourceHandle
 {
 public:
     uint8_t unknown008[0x10];
-    uint64_t unknown018;
+    uint64_t m_name_m_stringAndFlag;
     virtual char const* getName(hkStringBuf& string) const;
 };
 
 char const* hkMemoryResourceHandle_getName(hkMemoryResourceHandle const* object, hkStringBuf& string)
 {
-    uint64_t name = object->unknown018 & 0xfffffffffffffffeull;
+    uint64_t name = object->m_name_m_stringAndFlag & 0xfffffffffffffffeull;
     if (name != 0)
         return (char const*)name;
     return "null";
@@ -752,7 +752,7 @@ namespace ns_hkArray_hkResourceHandle_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -790,7 +790,7 @@ namespace ns_hkArray_hkResourceHandle_Link_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1547,7 +1547,7 @@ namespace ns_hkArrayBase_hkResourceHandle_Link_clearAndDeallocate {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -1580,7 +1580,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -1612,9 +1612,9 @@ struct hkRefPtr {
 
 struct hkMemoryAllocator {
     virtual void f00() = 0;
-    virtual void f08() = 0;
-    virtual void f10() = 0;
-    virtual void f18() = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual void bufAlloc() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
 
@@ -1646,7 +1646,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceHandle_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -1678,9 +1678,9 @@ struct hkRefPtr {
 
 struct hkMemoryAllocator {
     virtual void f00() = 0;
-    virtual void f08() = 0;
-    virtual void f10() = 0;
-    virtual void f18() = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree() = 0;
+    virtual void bufAlloc() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
 
@@ -2063,7 +2063,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -2126,7 +2126,7 @@ class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject() const;   // 18
     void removeReference() const {
         if (m_memSizeAndFlags != 0) {
@@ -2190,7 +2190,7 @@ namespace ns_hkArray_hkResourceHandle_hkContainerHeapAllocator_clearAndDeallocat
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2228,7 +2228,7 @@ namespace ns_hkArray_clearAndDeallocate_hkResourceHandle {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2280,7 +2280,7 @@ class hkReferencedObject
 public:
     virtual ~hkReferencedObject();
     virtual void Slot1();
-    virtual void Slot2();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject();   // 0x18
 
     void removeReference()
@@ -2385,7 +2385,7 @@ class hkReferencedObject
 public:
     virtual ~hkReferencedObject();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject() const;
 
     void removeReference() const

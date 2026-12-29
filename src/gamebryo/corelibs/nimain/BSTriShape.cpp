@@ -78,9 +78,9 @@ class NiBinaryStream
 public:
     virtual ~NiBinaryStream();
     virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual unsigned __int64 Read(void* apBuffer, unsigned __int64 auiBytes);
     virtual unsigned __int64 Write(const void* apBuffer, unsigned __int64 auiBytes);   // slot 6
 

@@ -550,7 +550,7 @@ extern "C" void MoviePlayer_Stop(void* player);
 struct Movie
 {
     uint8_t pad[0x30];
-    int field30;
+    int ePlayingState;
 };
 
 class MoviePlayer
@@ -592,7 +592,7 @@ bool MoviePlayer::Update()
     bool result = false;
 
     Movie* movie = this->pCurrentMovie;
-    if (movie != 0 && movie->field30 != 0)
+    if (movie != 0 && movie->ePlayingState != 0)
     {
         result = Movie_Update(movie, this->Loop, this->bLetterBoxedSequence);
         if (!result)

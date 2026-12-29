@@ -149,13 +149,13 @@ public:
 class TESFullName : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t strFullName_StringData_pData;
 };
 
 class TESRaceForm : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t pFormRace;
 };
 
 class TESEnchantableForm : public BaseFormComponent
@@ -167,7 +167,7 @@ public:
 class BGSDestructibleObjectForm : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t pData;
 };
 
 class BGSPickupPutdownSounds : public BaseFormComponent
@@ -188,7 +188,7 @@ public:
 class BGSEquipType : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t pEquipSlot;
 };
 
 class BGSBipedObjectForm : public BaseFormComponent
@@ -218,7 +218,7 @@ public:
 class BGSInstanceNamingRulesForm : public BaseFormComponent
 {
 public:
-    uint64_t unk08;
+    uint64_t pInstanceNamingRules;
 };
 
 // The first part of the class: up to the components this function returns.
@@ -1493,70 +1493,70 @@ public:
 class TESForm : public BaseFormComponent
 {
 public:
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
-    virtual void Unk2B();
-    virtual void Unk2C();
-    virtual void Unk2D();
-    virtual void Unk2E();
-    virtual void Unk2F();
-    virtual void Unk30();
-    virtual void Unk31();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Unk32();
     virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
-    virtual void Unk3A();
-    virtual void Unk3B();
-    virtual void Unk3C();
-    virtual void Unk3D();
-    virtual void Unk3E();
-    virtual void Unk3F();
-    virtual void Unk40();
-    virtual void Unk41();
-    virtual void Unk42();
-    virtual void Unk43();
-    virtual BGSMod::Template::Items* Unk44();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles_pArray;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
 };
@@ -1572,14 +1572,14 @@ public:
     uint64_t unk28;                         // 28
     BGSMod::Template::Items templateItems;  // 30
     uint64_t unk50;                         // 50
-    uint64_t unk58;                         // 58
-    uint64_t unk60;                         // 60
+    uint64_t PreviewTransform_pTransform;                         // 58
+    uint64_t SoundTagComponent;                         // 60
 };
 
 class TESFullName : public BaseFormComponent
 {
 public:
-    uint64_t unk08;  // 08
+    uint64_t strFullName_StringData_pData;  // 08
 };
 
 class TESRaceForm : public BaseFormComponent
@@ -1587,13 +1587,13 @@ class TESRaceForm : public BaseFormComponent
 public:
     virtual void CopyComponent(BaseFormComponent* component);
 
-    uint64_t unk08;  // 08
+    uint64_t pFormRace;  // 08
 };
 
 class TESEnchantableForm : public BaseFormComponent
 {
 public:
-    uint64_t unk08;  // 08
+    uint64_t pFormEnchanting;  // 08
     uint64_t unk10;  // 10
 };
 
@@ -1602,7 +1602,7 @@ class BGSDestructibleObjectForm : public BaseFormComponent
 public:
     virtual void CopyComponent(BaseFormComponent* component);
 
-    uint64_t unk08;  // 08
+    uint64_t pData;  // 08
 };
 
 class BGSPickupPutdownSounds : public BaseFormComponent
@@ -1610,8 +1610,8 @@ class BGSPickupPutdownSounds : public BaseFormComponent
 public:
     virtual void CopyComponent(BaseFormComponent* component);
 
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t pPickupSound;  // 08
+    uint64_t pPutdownSound;  // 10
 };
 
 class TESBipedModelForm : public BaseFormComponent
@@ -1642,7 +1642,7 @@ class BGSEquipType : public BaseFormComponent
 public:
     virtual void CopyComponent(BaseFormComponent* component);
 
-    uint64_t unk08;  // 08
+    uint64_t pEquipSlot;  // 08
 };
 
 class BGSBipedObjectForm : public BaseFormComponent
@@ -1658,8 +1658,8 @@ class BGSBlockBashData : public BaseFormComponent
 public:
     virtual void CopyComponent(BaseFormComponent* component);
 
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t pBlockBashImpactDataSet;  // 08
+    uint64_t pAltBlockMaterialType;  // 10
 };
 
 
@@ -1668,7 +1668,7 @@ class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 public:
     virtual void CopyComponent(BaseFormComponent* component);
 
-    uint64_t unk10;  // 10
+    uint64_t pKeywordsA;  // 10
     uint64_t unk18;  // 18
 };
 
@@ -1686,7 +1686,7 @@ class BGSInstanceNamingRulesForm : public BaseFormComponent
 public:
     virtual void CopyComponent(BaseFormComponent* component);
 
-    uint64_t unk08;  // 08
+    uint64_t pInstanceNamingRules;  // 08
 };
 
 class TESObjectARMO :
@@ -1710,16 +1710,16 @@ public:
 
     uint64_t unk250;                // 250
     uint64_t unk258;                // 258
-    uint64_t unk260;                // 260
-    uint64_t unk268;                // 268
-    uint64_t unk270;                // 270
-    uint64_t unk278;                // 278
-    uint64_t unk280;                // 280
-    uint64_t unk288;                // 288
+    uint64_t data_pEnchantments;                // 260
+    uint64_t data_pMaterialSwapA;                // 268
+    uint64_t data_pBlockBashData;                // 270
+    uint64_t data_pKeywords;                // 278
+    uint64_t data_pDamageTypesA;                // 280
+    uint64_t data_pActorValuesA;                // 288
     uint64_t unk290;                // 290
     uint64_t unk298;                // 298
     uint64_t unk2A0;                // 2A0
-    uint64_t unk2A8;                // 2A8
+    uint64_t ModelArray_pBuffer;                // 2A8
     uint64_t unk2B0;                // 2B0
     uint64_t unk2B8;                // 2B8
     TESObjectARMO* armorTemplate;   // 2C0
@@ -1740,7 +1740,7 @@ void TESObjectARMO::CopyFromTemplate()
         BGSKeywordForm::CopyComponent(static_cast<BGSKeywordForm*>(armorTemplate));
         TESDescription::CopyComponent(static_cast<TESDescription*>(armorTemplate));
         BGSInstanceNamingRulesForm::CopyComponent(static_cast<BGSInstanceNamingRulesForm*>(armorTemplate));
-        templateItems.CopyComponent(armorTemplate->Unk44(), this);
+        templateItems.CopyComponent(armorTemplate->GetObjectTemplate(), this);
         CopyHelper(armorTemplate);
     }
 }
@@ -1763,7 +1763,7 @@ public:
 
     bool IsInitialized() const { return (formFlags >> 3) & 1; }
 
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t formFlags;
     uint32_t formID;
 };
@@ -1819,24 +1819,24 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pFormRace;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t pFormEnchanting;
     uint64_t unk98;
     uint64_t unkA0;
-    uint64_t unkA8;
+    uint64_t pData;
     uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
+    uint64_t pPickupSound;
+    uint64_t pPutdownSound;
     uint64_t unkC8;
     uint64_t unkD0;
     uint64_t unkD8;
@@ -1865,33 +1865,33 @@ public:
     uint64_t unk190;
     uint64_t unk198;
     uint64_t unk1A0;
-    uint64_t unk1A8;
-    uint64_t unk1B0;
-    uint64_t unk1B8;
-    uint64_t unk1C0;
+    uint64_t ConstraintTemplate_cModel_pData;
+    uint64_t ConstraintTemplate_pTexturesA;
+    uint64_t ConstraintTemplate_pMaterialsA;
+    uint64_t ConstraintTemplate_pAddonsA;
     uint64_t unk1C8;
     uint64_t unk1D0;
-    uint64_t unk1D8;
+    uint64_t pEquipSlot;
     uint64_t unk1E0;
     uint64_t unk1E8;
     uint64_t unk1F0;
-    uint64_t unk1F8;
-    uint64_t unk200;
+    uint64_t pBlockBashImpactDataSet;
+    uint64_t pAltBlockMaterialType;
     uint64_t unk208;
     uint64_t unk210;
-    uint64_t unk218;
+    uint64_t pKeywordsA;
     uint64_t unk220;
     uint64_t unk228;
     uint64_t unk230;
     uint64_t unk238;
     uint64_t unk240;
-    uint64_t unk248;
+    uint64_t pInstanceNamingRules;
     uint64_t unk250;
     uint64_t unk258;
-    uint64_t unk260;
-    uint64_t unk268;
-    uint64_t unk270;
-    uint64_t unk278;
+    uint64_t data_pEnchantments;
+    uint64_t data_pMaterialSwapA;
+    uint64_t data_pBlockBashData;
+    uint64_t data_pKeywords;
     Unknown_Component unk280;
     Unknown_Component unk288;
     uint64_t unk290;
@@ -2559,10 +2559,10 @@ class BGSBipedObjectForm
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v5();
     virtual void v6();
     virtual bool HasPartOf(uint32_t aiSlot) const;

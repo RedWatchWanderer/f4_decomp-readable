@@ -350,9 +350,9 @@ struct ManagerPtr {
 class IAnimationGraphManagerHolder {
   public:
     virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
     virtual bool GetAnimationGraphManagerImpl(ManagerPtr &) const throw();
     bool GetAnimationGraphManager(ManagerPtr &out) const throw() { return GetAnimationGraphManagerImpl(out); }
 };
@@ -1389,7 +1389,7 @@ public:
     LocalBSTArray<BGSSynchronizedAnimationInstance*, BSTArrayHeapAllocator> CurrentSynchAnimA;
     BSReadWriteLock SynchAnimALock;
     int AtomicSyncLock;
-    uint32_t unk3C;
+    uint32_t InternalsLock_OwningThread;
     uint64_t InternalsLock;
 };
 

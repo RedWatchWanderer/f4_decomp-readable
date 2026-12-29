@@ -211,7 +211,7 @@ class BSQueuedResourceCollectionBase : public QueuedFile, public BSResource::IEn
 public:
     BSQueuedResourceCollectionBase(IO_TASK_PRIORITY aePriority, QueuedFile* apParent, bool abFlag);
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t pNext;
     uint64_t unk78;
     uint64_t unk80;
 };

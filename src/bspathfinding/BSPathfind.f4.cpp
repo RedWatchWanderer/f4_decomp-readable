@@ -1095,7 +1095,7 @@ class MovementMessage : public BSIntrusiveRefCounted
 {
   public:
     virtual ~MovementMessage();
-    virtual void Unknown01();
+    virtual void GetMessageType();
     virtual unsigned GetType() const;
 };
 

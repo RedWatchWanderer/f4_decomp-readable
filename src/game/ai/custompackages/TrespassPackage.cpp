@@ -99,19 +99,19 @@ struct TrespassPackage {
     void* vtable;
     uint64_t unk08[0x18];
     uint64_t unkC8;
-    uint64_t unkD0;
-    uint32_t unkD8;
-    uint32_t unkDC;
+    uint64_t pOwner;
+    uint32_t iCrimeNumber;
+    uint32_t iwarninglevel;
 };
 
 extern "C" TrespassPackage* TrespassPackage_ctor(TrespassPackage* self)
 {
     TESPackage_ctor(self);
     self->vtable = &TrespassPackage_vftable;
-    self->unkD8 = 0xFFFFFFFF;
+    self->iCrimeNumber = 0xFFFFFFFF;
     self->unkC8 = 0;
-    self->unkD0 = 0;
-    self->unkDC = 3;
+    self->pOwner = 0;
+    self->iwarninglevel = 3;
     return self;
 }
 }   // namespace ns_TrespassPackage_ctor

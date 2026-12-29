@@ -185,10 +185,10 @@ public:
 class bhkTrapListener
 {
 public:
-    bhkTrapListener() : unk08(0) {}
+    bhkTrapListener() : pWorld(0) {}
     virtual ~bhkTrapListener();
 
-    uint64_t unk08;   // 08
+    uint64_t pWorld;   // 08
 };
 
 class TESTrapListener : public BGSZoneTargetListener, public bhkTrapListener
@@ -793,7 +793,7 @@ struct hknpBody
     unsigned long long unk28;
     unsigned long long unk30;
     unsigned long long unk38;
-    unsigned int unk40;
+    unsigned int m_flags_m_storage;
     unsigned int m_collisionFilterInfo;
     unsigned long long unk48;
     unsigned long long unk50;
@@ -1734,7 +1734,7 @@ class TESObjectREFR
 {
 public:
     void* unk00;
-    void* unk08;
+    void* SourceFiles_pArray;
     void* unk10;
     void* unk18;
     RefCounted refCounted;

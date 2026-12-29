@@ -2810,12 +2810,12 @@ public:
     void ForEachFormOfType(int32_t formType);
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pSinksA_pBuffer;
     BSTFormArray unk10;
     BSTFormArray unk28;
     BSTFormArray unk40;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pObjectList;
     BSTFormArray formArrays[159];
 };
 
@@ -6097,7 +6097,7 @@ class BSFixedString
 {
 public:
     ~BSFixedString();
-    void* unk00;
+    void* pData;
 };
 
 extern "C" uint32_t SyncPointEventNames;

@@ -21,34 +21,34 @@ bool NiColorA_operator_ne(const NiColorA* left, const NiColorA* right);
 struct NiPSysEmitter
 {
 	char pad00[0x34];
-	float field34;  // +0x34
-	float field38;  // +0x38
-	float field3C;  // +0x3C
-	float field40;  // +0x40
-	float field44;  // +0x44
-	float field48;  // +0x48
+	float m_fSpeed;  // +0x34
+	float m_fSpeedVar;  // +0x38
+	float m_fDeclination;  // +0x3C
+	float m_fDeclinationVar;  // +0x40
+	float m_fPlanarAngle;  // +0x44
+	float m_fPlanarAngleVar;  // +0x48
 	NiColorA field4C;  // +0x4C
-	float field5C;  // +0x5C
-	float field60;  // +0x60
-	float field64;  // +0x64
-	float field68;  // +0x68
+	float m_fInitialRadius;  // +0x5C
+	float m_fRadiusVar;  // +0x60
+	float m_fLifeSpan;  // +0x64
+	float m_fLifeSpanVar;  // +0x68
 };
 
 bool NiPSysModifier_IsEqual(NiPSysEmitter* self, NiPSysEmitter* other);
 
 bool NiPSysEmitter_IsEqual(NiPSysEmitter* self, NiPSysEmitter* other)
 {
-	return NiPSysModifier_IsEqual(self, other) && other->field34 == self->field34
-		&& other->field38 == self->field38
-		&& other->field3C == self->field3C
-		&& other->field40 == self->field40
-		&& other->field44 == self->field44
-		&& other->field48 == self->field48
+	return NiPSysModifier_IsEqual(self, other) && other->m_fSpeed == self->m_fSpeed
+		&& other->m_fSpeedVar == self->m_fSpeedVar
+		&& other->m_fDeclination == self->m_fDeclination
+		&& other->m_fDeclinationVar == self->m_fDeclinationVar
+		&& other->m_fPlanarAngle == self->m_fPlanarAngle
+		&& other->m_fPlanarAngleVar == self->m_fPlanarAngleVar
 		&& !NiColorA_operator_ne(&other->field4C, &self->field4C)
-		&& other->field5C == self->field5C
-		&& other->field60 == self->field60
-		&& other->field64 == self->field64
-		&& other->field68 == self->field68;
+		&& other->m_fInitialRadius == self->m_fInitialRadius
+		&& other->m_fRadiusVar == self->m_fRadiusVar
+		&& other->m_fLifeSpan == self->m_fLifeSpan
+		&& other->m_fLifeSpanVar == self->m_fLifeSpanVar;
 }
 }   // namespace ns_NiPSysEmitter_IsEqual
 
@@ -90,44 +90,44 @@ inline float NiFastCos(float fAngle)
 class NiObject : public NiRefObject
 {
 public:
-    virtual void Slot2();
+    virtual void GetRTTI();
     virtual void Slot3();
     virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
     virtual void Slot40();
     virtual void Slot41();
     virtual void Slot42();
@@ -143,8 +143,8 @@ struct NiParticleInfo
     float m_fLastUpdate;
     unsigned short m_usGeneration;
     unsigned short m_usCode;
-    short field_1c;
-    unsigned short field_1e;
+    short sSubTexFrame;
+    unsigned short sSubTexFrameCount;
 };
 
 class NiParticlesData : public NiObject
@@ -186,7 +186,7 @@ public:
 class NiPSysModifier : public NiObject
 {
 public:
-    virtual void Slot44();
+    virtual void SetSystemPointer();
 
     BSFixedString m_kName;
     unsigned int m_uiOrder;
@@ -199,8 +199,8 @@ class NiPSysEmitter : public NiPSysModifier
 public:
     virtual void EmitParticles(float fTime, unsigned int uiNumParticles, const float* pfAges);
     virtual void ComputeInitialPositionAndVelocity(NiPoint3& kPosition, NiPoint3& kVelocity);
-    virtual float Slot47();
-    virtual float Slot48();
+    virtual float QEmitRateMultiplier();
+    virtual float QRadiusMultiplier();
 
     float fEmissionRemainder;
     float m_fSpeed;
@@ -228,8 +228,8 @@ void NiPSysEmitter::EmitParticles(float fTime, unsigned int uiNumParticles, cons
     unsigned char* pucTextureIndex = pkData->m_pucTextureIndices;
     unsigned int uiSubTexCount = pkData->m_uiSubTextureOffsetCount;
 
-    float fCountScale = Slot47();
-    float fRadiusScale = Slot48();
+    float fCountScale = QEmitRateMultiplier();
+    float fRadiusScale = QRadiusMultiplier();
 
     float fNumParticles = (float)uiNumParticles * NiParticles_fGlobalEmissionScaleS * fCountScale + fEmissionRemainder;
     unsigned int uiNewParticles = (unsigned int)fNumParticles;
@@ -270,7 +270,7 @@ void NiPSysEmitter::EmitParticles(float fTime, unsigned int uiNumParticles, cons
         pkNewParticle->m_fAge = fAge;
         pkNewParticle->m_fLifeSpan = fLifeSpan;
         pkNewParticle->m_usGeneration = 0;
-        pkNewParticle->field_1c = -1;
+        pkNewParticle->sSubTexFrame = -1;
 
         pkVertex[usNewIndex] = m_pkTarget->m_kWorld.m_Translate;
         ComputeInitialPositionAndVelocity(pkVertex[usNewIndex], pkNewParticle->m_kVelocity);

@@ -7,6 +7,7 @@
 #include "shared/CombatPathSmartPointer.h"
 
 // src: RTTI (CombatPathRequestCovered)
+class BGSSaveGameBuffer;
 class CombatPathRequestCovered {
 public:
     CombatPathSmartPointer request;
@@ -16,4 +17,8 @@ public:
     float y;
     float z;
     float radius;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveGame(BGSSaveGameBuffer *) const;
 };

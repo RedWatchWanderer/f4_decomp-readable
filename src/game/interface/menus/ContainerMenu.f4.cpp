@@ -326,19 +326,19 @@ struct ContainerMenu {
     uint8_t unk40[0x18];
     uint32_t flags;
     uint8_t unk5C[0x11c];
-    void* unk178;
+    void* pContainerList_mc__Myptr;
     uint8_t unk180[0x260];
     ItemSet playerItems;
     ItemSet containerItems;
     uint32_t mode;
     uint8_t unk414[0x14];
     ObjectHandle containerHandle;
-    uint8_t unk42C;
-    bool unk42D;
+    uint8_t Suppressed;
+    bool bMenuOpening;
     uint8_t unk42E[0xa];
-    uint32_t unk438;
+    uint32_t uiValueStolenFromContainer;
     uint8_t unk43C[3];
-    bool unk43F;
+    bool ContainerIsAnimatingOpen;
 };
 
 struct FadeParams {
@@ -452,15 +452,15 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, MenuMessage* message)
 
     switch (message->type) {
     case 0:
-        if (menu->unk43F) {
+        if (menu->ContainerIsAnimatingOpen) {
             ReferencePtr container(Lookup(&menu->containerHandle.id));
             if (!container.ref || BGSOpenCloseForm_GetOpenState(container.ref) != 2) {
                 Interface* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
                 UI_UpdateMenuMode(ui, InterfaceStrings_QContainerMenu(), true);
-                menu->unk43F = false;
+                menu->ContainerIsAnimatingOpen = false;
             }
         }
-        if (!(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unk1E0 > 0) && !menu->unk42D) {
+        if (!(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unk1E0 > 0) && !menu->bMenuOpening) {
             void* target = (*(void* (**)(PlayerObject*, bool))(*(uint8_t**)pPlayer_2 + 0x458))(pPlayer_2, true);
             if (target) {
                 FadeParams params;
@@ -481,7 +481,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, MenuMessage* message)
         ContainerMenuBase_SetContainerMenuMode(menu, data->mode);
         if (data->flag) {
             menu->flags &= ~1u;
-            menu->unk43F = true;
+            menu->ContainerIsAnimatingOpen = true;
         }
         ReferencePtr container(Lookup(&menu->containerHandle.id));
         if (container.ref && container.ref->keywords.HasKeyword(PowerArmor_GetFurnitureKeyword(), 0))
@@ -515,7 +515,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, MenuMessage* message)
             }
         }
 
-        BSGFxShaderFXTarget_SetToHUDColor(menu->unk178, menu->mode - 1 <= 1);
+        BSGFxShaderFXTarget_SetToHUDColor(menu->pContainerList_mc__Myptr, menu->mode - 1 <= 1);
         SetVisible(menu, false);
         SetVisible(menu, true);
         menu->menuObject.Invoke("InvalidateLists", 0, 0, 0);
@@ -536,9 +536,9 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, MenuMessage* message)
             if (BGSOpenCloseForm_GetOpenState(container.ref) == 1)
                 BGSOpenCloseForm_HandleActivate(container.ref, pPlayer_2);
             value = menu->mode;
-            if ((value == 1 || value == 8) && menu->unk438 > 0) {
+            if ((value == 1 || value == 8) && menu->uiValueStolenFromContainer > 0) {
                 PlayerObject* player = pPlayer_2;
-                Actor_StealAlarm(player, container.ref, 0, 0, menu->unk438, TESObjectREFR_GetOwner(container.ref), true);
+                Actor_StealAlarm(player, container.ref, 0, 0, menu->uiValueStolenFromContainer, TESObjectREFR_GetOwner(container.ref), true);
             } else if (value == 5 || value == 7) {
                 PlayerCharacter_UpdateLoadedAmmoRefCount(pPlayer_2);
             }
@@ -575,7 +575,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, MenuMessage* message)
         break;
 
     default:
-        if (!menu->unk42D)
+        if (!menu->bMenuOpening)
             result = IMenu_ProcessMessage(menu);
         break;
     }

@@ -233,21 +233,21 @@ public:
     uint64_t unk2F8;
     uint64_t unk300;
     uint64_t unk308;
-    uint64_t unk310;
+    uint64_t m_pkSearchPath;
     uint64_t unk318;
-    uint64_t unk320;
+    uint64_t m_kObjects_m_pBase;
     uint64_t unk328;
     uint64_t unk330;
     uint64_t unk338;
-    uint64_t unk340;
+    uint64_t m_kObjectSizes_m_pBase;
     uint64_t unk348;
     uint64_t unk350;
     uint64_t unk358;
-    uint64_t unk360;
+    uint64_t m_kTopObjects_m_pBase;
     uint64_t unk368;
     uint64_t unk370;
     uint64_t unk378;
-    uint64_t unk380;
+    uint64_t m_kFixedStrings_m_pBase;
     uint64_t unk388;
     uint64_t unk390;
 
@@ -351,12 +351,12 @@ public:
 // src: RTTI
 class NiTextKeyExtraData : public NiExtraData {
 public:
-    NiTextKeyExtraData() : field018(0), field020(0) {}
+    NiTextKeyExtraData() : m_uiNumKeys(0), m_pKeys(0) {}
     static NiObject* CreateObject();
 
-    uint32_t field018;  // src: reasoned (+0x18)
+    uint32_t m_uiNumKeys;  // src: reasoned (+0x18)
     uint32_t unk01c;  // src: reasoned (not set by the constructor)
-    void* field020;  // src: reasoned (+0x20)
+    void* m_pKeys;  // src: reasoned (+0x20)
 };
 
 // Makes an empty object for the stream loader.  src: PC_PDB_2019 0x141c46c90

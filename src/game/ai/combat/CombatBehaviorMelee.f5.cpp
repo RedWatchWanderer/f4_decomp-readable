@@ -172,9 +172,9 @@ class BoundAnimationData
 public:
 	uint64_t unk00;
 	BSTInterpolatorData<NiPoint3> TranslationData;
-	uint64_t unk18;
+	uint64_t Rotation_InterpolatorDataA;
 	uint64_t unk20;
-	uint64_t unk28;
+	uint64_t AnimationFilepath_pData;
 	float fDuration;
 };
 

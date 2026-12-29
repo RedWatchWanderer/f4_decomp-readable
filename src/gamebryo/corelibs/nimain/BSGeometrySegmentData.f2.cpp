@@ -14,7 +14,7 @@ namespace ns_BSGeometrySegmentData_FindFirstEmptyCutOffsetEntry {
 // src: PC_PDB_2019 0x141b9dd10
 extern float real_7f7fffff;
 struct BSGeometrySegmentSharedData {
-    unsigned int unk00; unsigned int unk04; unsigned int unk08; unsigned int unk0c; unsigned int unk10; unsigned int unk14;
+    unsigned int uiRefCount; unsigned int unk04; unsigned int unk08; unsigned int unk0c; unsigned int unk10; unsigned int unk14;
     unsigned int* piSegmentStarts; // +0x18
     float* pfCutOffsets;           // +0x20
     volatile long refCount;

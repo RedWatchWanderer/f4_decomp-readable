@@ -1254,10 +1254,10 @@ extern PlayerCharacter* TESObjectREFR_pPlayerRefr;
 class BGSBehaviorGraphModel {
 public:
     virtual ~BGSBehaviorGraphModel();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk28();
     virtual void Unk30();
     virtual const char* GetModel() const;
@@ -1277,28 +1277,28 @@ public:
 class TESRace {
 public:
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t SourceFiles_pArray;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t strFullName_StringData_pData;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
     uint64_t unk048;
-    uint64_t unk050;
+    uint64_t pSpellData;
     uint64_t unk058;
-    uint64_t unk060;
+    uint64_t pFormSkin;
     uint64_t unk068;
     uint64_t unk070;
     uint64_t unk078;
     uint64_t unk080;
-    uint64_t unk088;
+    uint64_t pKeywordsA;
     uint64_t unk090;
     uint64_t unk098;
-    uint64_t unk0a0;
+    uint64_t spAttackDataMap_m_pObject;
     uint64_t unk0a8;
-    uint64_t unk0b0;
+    uint64_t pProperties;
     uint64_t unk0b8;
     uint64_t unk0c0;
     uint64_t unk0c8;
@@ -1324,7 +1324,7 @@ public:
     uint64_t unk168;
     uint64_t unk170;
     uint64_t unk178;
-    uint64_t unk180;
+    uint64_t Data_fHeight;
     uint64_t unk188;
     uint64_t unk190;
     uint64_t unk198;
@@ -1341,19 +1341,19 @@ public:
     uint64_t unk1f0;
     uint64_t unk1f8;
     uint64_t unk200;
-    uint64_t unk208;
-    uint64_t unk210;
-    uint64_t unk218;
+    uint64_t Data_pOnCrippleExplosion;
+    uint64_t Data_pOnCrippleGenericDebris;
+    uint64_t Data_pOnCrippleImpactDataSet;
     uint64_t unk220;
-    uint64_t unk228;
-    uint64_t unk230;
-    uint64_t unk238;
+    uint64_t Data_pDismemberExplosion;
+    uint64_t Data_pDismemberGenericDebris;
+    uint64_t Data_pDismemberImpactDataSet;
     uint64_t unk240;
-    uint64_t unk248;
-    uint64_t unk250;
-    uint64_t unk258;
+    uint64_t Data_pExplosion;
+    uint64_t Data_pExplosionGenericDebris;
+    uint64_t Data_pExplosionImpactDataSet;
     uint64_t unk260;
-    uint64_t unk268;
+    uint64_t Data_pSubsegmentExplosion;
     uint64_t unk270;
     uint64_t unk278;
     uint64_t unk280;
@@ -1399,29 +1399,29 @@ class ExtraAnimGraphPreload : public BSExtraData, public SimpleAnimationGraphMan
 public:
     bool LoadAnimGraphs(Actor& arActor, TESObjectREFR* apFurniture);
 
-    uint64_t unk030;
+    uint64_t SubGraphHandleA_pBuffer;
     uint64_t unk038;
     uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
+    uint64_t DefaultIdleManagerRootsA_pHead;
+    uint64_t DefaultIdleManagerRootsA_ppTail;
+    uint64_t DefaultIdleManagerRootsA_pCurr;
+    uint64_t DefaultIdleManagerRootsA_pAvail;
+    uint64_t DefaultIdleManagerRootsA_pCurrAddPos;
+    uint64_t DefaultIdleManagerRootsA_pCurrHeadPos;
     uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0a0;
-    uint64_t unk0a8;
+    uint64_t WeaponIdleManagerRootsA_pHead;
+    uint64_t WeaponIdleManagerRootsA_ppTail;
+    uint64_t WeaponIdleManagerRootsA_pCurr;
+    uint64_t WeaponIdleManagerRootsA_pAvail;
+    uint64_t WeaponIdleManagerRootsA_pCurrAddPos;
+    uint64_t WeaponIdleManagerRootsA_pCurrHeadPos;
     uint64_t unk0b0;
-    uint64_t unk0b8;
-    uint64_t unk0c0;
-    uint64_t unk0c8;
-    uint64_t unk0d0;
-    uint64_t unk0d8;
-    uint64_t unk0e0;
+    uint64_t FurnitureIdleManagerRootsA_pHead;
+    uint64_t FurnitureIdleManagerRootsA_ppTail;
+    uint64_t FurnitureIdleManagerRootsA_pCurr;
+    uint64_t FurnitureIdleManagerRootsA_pAvail;
+    uint64_t FurnitureIdleManagerRootsA_pCurrAddPos;
+    uint64_t FurnitureIdleManagerRootsA_pCurrHeadPos;
     uint64_t unk0e8;
     uint64_t unk0f0;
     uint64_t unk0f8;
@@ -1597,12 +1597,12 @@ class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, publ
 
 // src: PC_PDB_2019 (class name)
 struct SubgraphHandle {
-    uint64_t unk00;
+    uint64_t ulHandle;
 };
 
 // src: PC_PDB_2019 (class name)
 struct SubgraphIdentifier {
-    uint64_t unk00;
+    uint64_t ulIdentifier;
 };
 
 class TESRace;
@@ -1620,8 +1620,8 @@ template <class T, class Allocator, uint32_t PAGE_COUNT>
 class BSTObjectArena {
 public:
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t spAnimationGraphManager_pPtr;
+    uint64_t spLoadingTask_m_pObject;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -1667,9 +1667,9 @@ namespace BGSAnimationSystemUtils {
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
     // src: modding community
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspManager) const;
 };
@@ -1677,8 +1677,8 @@ public:
 // src: PC_PDB_2019 (class name)
 class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder {
 public:
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t spAnimationGraphManager_pPtr;
+    uint64_t spLoadingTask_m_pObject;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -1687,20 +1687,20 @@ public:
     void ReloadWeaponGraph(Actor& arActor);
 
     BSTArray<BSTSmallArray<SubgraphHandle, 2>, BSTArrayHeapAllocator> subgraphHandles;  // 30
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t DefaultIdleManagerRootsA_pHead;
+    uint64_t DefaultIdleManagerRootsA_ppTail;
+    uint64_t DefaultIdleManagerRootsA_pCurr;
+    uint64_t DefaultIdleManagerRootsA_pAvail;
+    uint64_t DefaultIdleManagerRootsA_pCurrAddPos;
+    uint64_t DefaultIdleManagerRootsA_pCurrHeadPos;
     uint64_t unk78;
     IdleManagerRootArena idleManagerRoots;  // 80
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
+    uint64_t FurnitureIdleManagerRootsA_pHead;
+    uint64_t FurnitureIdleManagerRootsA_ppTail;
+    uint64_t FurnitureIdleManagerRootsA_pCurr;
+    uint64_t FurnitureIdleManagerRootsA_pAvail;
+    uint64_t FurnitureIdleManagerRootsA_pCurrAddPos;
+    uint64_t FurnitureIdleManagerRootsA_pCurrHeadPos;
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
@@ -1713,7 +1713,7 @@ public:
     uint64_t unk148;
     uint64_t unk150;
     TESRace* race;  // 158
-    uint32_t unk160;
+    uint32_t hActor_iBits;
     bool weaponGraphLoaded;  // 164
 };
 

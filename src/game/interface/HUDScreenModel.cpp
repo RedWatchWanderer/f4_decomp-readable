@@ -106,7 +106,7 @@ struct HUDScreenModel
     uint8_t pad0[0x10];
     unsigned char m10;
     uint8_t pad11[0x7];
-    Object2* m18;
+    Object2* hModel_pEntry;
 };
 
 struct Object2
@@ -171,7 +171,7 @@ extern "C" void NiAVObject_Update(Object4*, void*);
 void HUDScreenModel_InitModel(HUDScreenModel* apThis)
 {
     StackObj20 data;
-    Object4* result = (Object4*)apThis->m18->m20->vf4();
+    Object4* result = (Object4*)apThis->hModel_pEntry->m20->vf4();
     if (result != 0)
     {
         _InterlockedIncrement((long*)&result->m8);

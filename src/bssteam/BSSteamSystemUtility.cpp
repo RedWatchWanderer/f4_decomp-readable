@@ -163,12 +163,12 @@ namespace ns_BSSteamSystemUtility_OnUserAuthenticated {
 class ISteamUser
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20();
+    virtual void GetHSteamUser(); virtual void BLoggedOn(); virtual void GetSteamID(); virtual void InitiateGameConnection();
+    virtual void TerminateGameConnection(); virtual void TrackAppUsageEvent(); virtual void GetUserDataFolder(); virtual void StartVoiceRecording();
+    virtual void StopVoiceRecording(); virtual void GetAvailableVoice(); virtual void GetVoice(); virtual void DecompressVoice();
+    virtual void GetVoiceOptimalSampleRate(); virtual void GetAuthSessionTicket(); virtual void BeginAuthSession(); virtual void EndAuthSession();
+    virtual void CancelAuthTicket(); virtual void UserHasLicenseForApp(); virtual void BIsBehindNAT(); virtual void AdvertiseGame();
+    virtual void RequestEncryptedAppTicket();
     virtual bool GetEncryptedAppTicket(void* pTicket, int cbMaxTicket, uint32_t* pcbTicket);
 };
 
@@ -322,9 +322,9 @@ namespace ns_BSSteamSystemUtility_DoDisplayMarketplaceDialog {
 // src: Steamworks SDK (ISteamApps: slot 6 BIsDlcInstalled, slot 11 BGetDLCDataByIndex)
 class ISteamApps {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void BIsSubscribed(); virtual void BIsLowViolence(); virtual void BIsCybercafe(); virtual void BIsVACBanned(); virtual void GetCurrentGameLanguage(); virtual void GetAvailableGameLanguages();
     virtual bool BIsDlcInstalled(uint32_t appID);
-    virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10();
+    virtual void v07(); virtual void GetEarliestPurchaseUnixTime(); virtual void BIsSubscribedFromFreeWeekend(); virtual void GetDLCCount();
     virtual bool BGetDLCDataByIndex(int32_t index, uint32_t* appID, bool* available, char* name, int32_t nameSize);
 };
 
@@ -333,37 +333,37 @@ extern "C" __declspec(dllimport) ISteamApps* __cdecl SteamApps();   // Steamwork
 // src: Steamworks SDK (ISteamFriends: slot 31 ActivateGameOverlayToStore)
 class ISteamFriends {
 public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
+    virtual void GetPersonaName();
+    virtual void SetPersonaName();
+    virtual void GetPersonaState();
+    virtual void GetFriendCount();
+    virtual void GetFriendByIndex();
+    virtual void GetFriendRelationship();
+    virtual void GetFriendPersonaState();
+    virtual void GetFriendPersonaName();
+    virtual void GetFriendGamePlayed();
+    virtual void GetFriendPersonaNameHistory();
+    virtual void GetFriendSteamLevel();
+    virtual void GetPlayerNickname();
+    virtual void GetFriendsGroupCount();
+    virtual void GetFriendsGroupIDByIndex();
+    virtual void GetFriendsGroupName();
+    virtual void GetFriendsGroupMembersCount();
+    virtual void GetFriendsGroupMembersList();
+    virtual void HasFriend();
+    virtual void GetClanCount();
+    virtual void GetClanByIndex();
+    virtual void GetClanName();
+    virtual void GetClanTag();
+    virtual void GetClanActivityCounts();
+    virtual void DownloadClanActivityCounts();
+    virtual void GetFriendCountFromSource();
+    virtual void GetFriendFromSourceByIndex();
+    virtual void IsUserInSource();
+    virtual void SetInGameVoiceSpeaking();
+    virtual void ActivateGameOverlay();
+    virtual void ActivateGameOverlayToUser();
+    virtual void ActivateGameOverlayToWebPage();
     virtual void ActivateGameOverlayToStore(uint32_t appID, int32_t flag);
 };
 
@@ -498,9 +498,9 @@ namespace ns_BSSteamSystemUtility_DoGetAdditionalContentIsAvailable {
 // src: Steamworks SDK (ISteamApps: slot 6 BIsDlcInstalled, slot 11 BGetDLCDataByIndex)
 class ISteamApps {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void BIsSubscribed(); virtual void BIsLowViolence(); virtual void BIsCybercafe(); virtual void BIsVACBanned(); virtual void GetCurrentGameLanguage(); virtual void GetAvailableGameLanguages();
     virtual bool BIsDlcInstalled(uint32_t appID);
-    virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10();
+    virtual void v07(); virtual void GetEarliestPurchaseUnixTime(); virtual void BIsSubscribedFromFreeWeekend(); virtual void GetDLCCount();
     virtual bool BGetDLCDataByIndex(int32_t index, uint32_t* appID, bool* available, char* name, int32_t nameSize);
 };
 

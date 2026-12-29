@@ -449,11 +449,11 @@ public:
         return count;
     }
 
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     volatile long iRefCount;
 };
 
@@ -1593,12 +1593,12 @@ class ExteriorCellLoader;
 class IOTask {
 public:
     virtual ~IOTask() {}
-    virtual void vf01() {}
-    virtual void vf02() {}
-    virtual void vf03() {}
-    virtual void vf04() {}
-    virtual void vf05() {}
-    virtual void vf06() {}
+    virtual void GetDescription() {}
+    virtual void Run() {}
+    virtual void Finish() {}
+    virtual void Cancel() {}
+    virtual void Process() {}
+    virtual void PostProcess() {}
 
     void IncRefCount() {
         _InterlockedIncrement(&iRefCount);
@@ -1831,7 +1831,7 @@ void ExteriorCellLoader::PostProcessCompletedTasks() {
         switch (uiPrev) {
         case 2:
         case 3:
-            spTask->vf06();
+            spTask->PostProcess();
             QueuedCellMap.RemoveAt(iter);
             break;
         default:
@@ -2012,11 +2012,11 @@ public:
         return count;
     }
 
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     volatile long iRefCount;
 };
 
@@ -2051,7 +2051,7 @@ namespace BSCRC32 {
 
 
 class CellLoaderTask {
-    void *unk08, *unk10, *unk18, *unk20, *unk28;
+    void *unk08, *unk10, *unk18, *unk20, *uiParentAndBlack;
     long refCount;
 public:
     virtual ~CellLoaderTask();

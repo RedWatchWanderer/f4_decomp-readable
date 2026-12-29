@@ -176,7 +176,7 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_pkSceneObject;
 };
 
 class BSPistonController : public NiCollisionObject

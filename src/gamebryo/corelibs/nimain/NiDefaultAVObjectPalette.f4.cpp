@@ -91,12 +91,12 @@ public:
 
         void* dat = BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject;
         f28 = cap;
-        f32 = cap;
-        f40 = dat;
-        f36 = cap;
+        m_kHash_uiFree = cap;
+        m_kHash_pTerminator = dat;
+        m_kHash_uiLastFree = cap;
 
         void* table = MemoryManager::Instance().Allocate(((size_t)cap * 3) << 3, 0, false);
-        f56 = table;
+        m_kHash_pTable = table;
         if (table)
         {
             unsigned n = f28;
@@ -119,11 +119,11 @@ public:
 private:
     char pad16[12];
     unsigned f28;
-    unsigned f32;
-    unsigned f36;
-    void* f40;
+    unsigned m_kHash_uiFree;
+    unsigned m_kHash_uiLastFree;
+    void* m_kHash_pTerminator;
     char pad48[8];
-    void* f56;
+    void* m_kHash_pTable;
     void* m_pkScene;
 };
 
@@ -929,36 +929,36 @@ class NiObject
 {
 public:
     virtual ~NiObject();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Slot03();
     virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
     virtual bool IsEqual(NiObject* pObject);
 
     unsigned __int64 uiRefCount;
@@ -968,14 +968,14 @@ class NiAVObjectPalette : public NiObject
 {
 public:
     virtual bool IsEqual(NiObject* pObject);
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
     virtual NiAVObject* GetAVObject(const BSFixedString& kName);
 };
 

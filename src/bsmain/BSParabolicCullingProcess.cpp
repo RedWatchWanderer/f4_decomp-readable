@@ -97,7 +97,7 @@ struct ZeroPair {
 class BSParabolicCullingProcess : public CullingProcessBase_BSCullingProcess_ctor {
 public:
     BSParabolicCullingProcess();
-    virtual void Slot0();
+    virtual void GetRTTI();
     ZeroPtr field1a8;
     CullingBounds_NiPlane_ctor bounds;
     ScaleSet scale;
@@ -434,7 +434,7 @@ public:
     unsigned long long unk88;
     unsigned long long unk90;
     unsigned int unk98;
-    unsigned int unk9c;
+    unsigned int m_kPlanes_m_uiActivePlanes;
     unsigned long long unkA0;
     unsigned long long unkA8;
     unsigned long long unkB0;
@@ -490,7 +490,7 @@ void BSParabolicCullingProcess::SetCamera(NiCamera* apCamera, float afRadius, bo
     kCameraBound.m_kCenter = apCamera->m_kWorld.m_kTranslate;
     (&kCameraBound.m_fRadius)[0] = afRadius;
     fCameraRadius = afRadius;
-    unk9c = 0;
+    m_kPlanes_m_uiActivePlanes = 0;
     (void)apCamera->m_kWorld.m_kRotate.m_pfEntries[0][3];
 }
 }   // namespace ns_BSParabolicCullingProcess_SetCamera
@@ -587,8 +587,8 @@ public:
     virtual ~BSParabolicCullingProcess();
 
     void* unk008;
-    void* unk010;
-    void* unk018;
+    void* m_pkVisibleSet;
+    void* m_pkCamera;
     void* unk020;
     void* unk028;
     void* unk030;
@@ -624,17 +624,17 @@ public:
     void* unk120;
     void* unk128;
     void* unk130;
-    void* unk138;
+    void* kRoomSharedMap_pTerminator;
     void* unk140;
-    void* unk148;
-    void* unk150;
+    void* kRoomSharedMap_pTable;
+    void* pPortalGraphEntry;
     void* unk158;
     void* unk160;
     void* unk168;
     void* unk170;
     void* unk178;
     void* unk180;
-    void* unk188;
+    void* pCompoundFrustum;
     ParabolicHemisphereCuller* frontCuller;   // 190
     void* unk198;
     void* unk1A0;

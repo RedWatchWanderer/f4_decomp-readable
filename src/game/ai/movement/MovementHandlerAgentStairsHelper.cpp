@@ -101,7 +101,7 @@ struct MovementHandlerAgentStairsHelper {
     const void* const* vtable;
     uint8_t unk08[0x10];
     const void* const* interfaceVtable;
-    void* unk20;
+    void* pActor;
 };
 
 // vtables of MovementHandlerAgentStairsHelper and of its IMovementHandlerAgent subobject (src: RTTI)
@@ -116,7 +116,7 @@ MovementHandlerAgentStairsHelper* ConstructMovementHandlerAgentStairsHelper(Move
     MovementHandlerAgent_ctor(object);
     object->vtable = MovementHandlerAgentStairsHelper_vftable_MovementAgent;
     object->interfaceVtable = MovementHandlerAgentStairsHelper_vftable_IMovementHandlerAgent;
-    object->unk20 = nullptr;
+    object->pActor = nullptr;
     return object;
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_ctor
@@ -291,7 +291,7 @@ class MovementHandlerAgentStairsHelper
 {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void GetAgentType();
     virtual void UpdateSmallDelta(Data** data);
 
     bool IsActive()
@@ -912,7 +912,7 @@ public:
     uint8_t unk08[0x10];
     void*   settings; // 0x18
     void*   stairs;   // 0x20
-    uint64_t unk28;
+    uint64_t pRegisterInterface;
 };
 
 // src: RTTI (BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>)

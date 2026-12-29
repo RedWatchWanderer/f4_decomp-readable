@@ -104,10 +104,10 @@ class NiBinaryStream
 public:
     virtual void     Unk00();
     virtual void     Unk01();
-    virtual void     Unk02();
-    virtual void     Unk03();
-    virtual void     Unk04();
-    virtual void     Unk05();
+    virtual void     Seek();
+    virtual void     GetPosition();
+    virtual void     GetBufferInfo();
+    virtual void     DoRead();
     virtual uint64_t Write(const void* buffer, uint32_t bytes); // slot 6
 
     uint64_t absolutePosition; // 0x08

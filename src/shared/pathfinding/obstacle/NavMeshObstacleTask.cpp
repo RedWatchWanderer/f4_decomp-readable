@@ -77,11 +77,11 @@ enum OBSTACLE_TASK_TYPE {
 class IDebugText {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void Reset();
+    virtual void SkipLine();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();
+    virtual void VAPrintX();
     // src: reasoned name
     virtual void Printf(DEBUGTEXT_LOCATION location, uint32_t lineCount, const char* format, ...);
 };
@@ -91,8 +91,8 @@ class BSNavmeshObstacleData {
 public:
     uint64_t unk000;
     uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
+    uint64_t pColObj_m_pObject;
+    uint64_t spCoverData_m_pObject;
     uint64_t unk020;
     uint64_t unk028;
     uint64_t unk030;
@@ -123,7 +123,7 @@ public:
     uint64_t unk0F8;
     uint64_t unk100;
     uint64_t unk108;
-    uint64_t unk110;
+    uint64_t iLastUpdateTime;
     uint32_t id;  // 118 // src: reasoned name
 };
 

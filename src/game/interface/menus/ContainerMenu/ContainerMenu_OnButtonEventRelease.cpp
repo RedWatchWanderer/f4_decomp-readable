@@ -171,7 +171,7 @@ class InventoryUserUIInterface
 public:
 
     void* unk000;                   // 0x000
-    void* unk008;                   // 0x008
+    void* pSinksA_pBuffer;                   // 0x008
     void* unk010;                   // 0x010
     void* unk018;                   // 0x018
     void* pPendingRegistersA_pBuffer;                   // 0x020
@@ -198,9 +198,9 @@ public:
     void* unk018;                   // 0x018
     Scaleform::GFx::Value MenuObj;  // 0x020
 
-    void* unk040;                   // 0x040
-    void* unk048;                   // 0x048
-    void* unk050;                   // 0x050
+    void* pUIMovie_pObject;                   // 0x040
+    void* CustomRendererName_pData;                   // 0x048
+    void* MenuName_pData;                   // 0x050
     void* unk058;                   // 0x058
     void* unk060;                   // 0x060
     void* unk068;                   // 0x068

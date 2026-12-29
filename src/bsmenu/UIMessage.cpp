@@ -10,15 +10,15 @@ extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct UIMessage {
     void* vtable;
-    void* unk08;
-    uint32_t unk10;
+    void* Menu_pData;
+    uint32_t eType;
 };
 
 extern "C" UIMessage* UIMessage_ctor_BSFixedString(UIMessage* self, const void* other, uint32_t value)
 {
     self->vtable = &UIMessage_vftable;
-    BSFixedString_ctor_2(&self->unk08, other);
-    self->unk10 = value;
+    BSFixedString_ctor_2(&self->Menu_pData, other);
+    self->eType = value;
     return self;
 }
 }   // namespace ns_UIMessage_ctor_BSFixedString

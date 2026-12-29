@@ -56,16 +56,16 @@ struct PipboySubMenu
 {
     virtual ~PipboySubMenu();
 
-    void* field08;
-    void* field10;
+    void* rDataObj;
+    void* rMenuObj;
 
     PipboySubMenu(void* a, void* b) throw();
 };
 
 PipboySubMenu::PipboySubMenu(void* a, void* b) throw()
 {
-    field08 = a;
-    field10 = b;
+    rDataObj = a;
+    rMenuObj = b;
 }
 }   // namespace ns_PipboySubMenu_ctor
 

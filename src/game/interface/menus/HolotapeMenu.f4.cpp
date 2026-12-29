@@ -130,7 +130,7 @@ class BGSLoadGameBuffer {
 public:
     virtual void Unk00();
     // The version of the saved game.
-    virtual uint8_t Unk08();
+    virtual uint8_t GetVersion();
 
     void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
     // Reads a string.  src: PC_PDB_2019 0x140d06d40 (BGSLoadGameBuffer::LoadString)
@@ -191,7 +191,7 @@ public:
 // or is added.  src: PC_PDB_2019 0x140b82070
 void HolotapeDataManager::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    if (apLoadGameBuffer->Unk08() >= 0x35) {
+    if (apLoadGameBuffer->GetVersion() >= 0x35) {
         uint32_t numSaveData = 0;
         apLoadGameBuffer->LoadDataEndian(&numSaveData, 4, 4);
         BSFixedString arSaveDataKey;
@@ -1374,58 +1374,58 @@ class TESForm
 {
 public:
     virtual void VFunc00() const;
-    virtual void VFunc01() const;
-    virtual void VFunc02() const;
-    virtual void VFunc03() const;
-    virtual void VFunc04() const;
+    virtual void GetFormComponentType() const;
+    virtual void InitializeDataComponent() const;
+    virtual void ClearDataComponent() const;
+    virtual void InitComponent() const;
     virtual void VFunc05() const;
     virtual void VFunc06() const;
-    virtual void VFunc07() const;
-    virtual void VFunc08() const;
-    virtual void VFunc09() const;
-    virtual void VFunc10() const;
-    virtual void VFunc11() const;
-    virtual void VFunc12() const;
-    virtual void VFunc13() const;
-    virtual void VFunc14() const;
-    virtual void VFunc15() const;
-    virtual void VFunc16() const;
-    virtual void VFunc17() const;
-    virtual void VFunc18() const;
-    virtual void VFunc19() const;
-    virtual void VFunc20() const;
-    virtual void VFunc21() const;
-    virtual void VFunc22() const;
-    virtual void VFunc23() const;
-    virtual void VFunc24() const;
-    virtual void VFunc25() const;
-    virtual void VFunc26() const;
-    virtual void VFunc27() const;
-    virtual void VFunc28() const;
-    virtual void VFunc29() const;
-    virtual void VFunc30() const;
-    virtual void VFunc31() const;
-    virtual void VFunc32() const;
-    virtual void VFunc33() const;
-    virtual void VFunc34() const;
-    virtual void VFunc35() const;
-    virtual void VFunc36() const;
-    virtual void VFunc37() const;
-    virtual void VFunc38() const;
-    virtual void VFunc39() const;
-    virtual void VFunc40() const;
-    virtual void VFunc41() const;
-    virtual void VFunc42() const;
-    virtual void VFunc43() const;
-    virtual void VFunc44() const;
-    virtual void VFunc45() const;
-    virtual void VFunc46() const;
-    virtual void VFunc47() const;
-    virtual void VFunc48() const;
-    virtual void VFunc49() const;
+    virtual void InitializeData() const;
+    virtual void ClearData() const;
+    virtual void Load() const;
+    virtual void LoadPartial() const;
+    virtual void LoadEdit() const;
+    virtual void CreateDuplicateForm() const;
+    virtual void AddChange() const;
+    virtual void RemoveChange() const;
+    virtual void FindInFileFast() const;
+    virtual void CheckSaveGame() const;
+    virtual void SaveGame() const;
+    virtual void LoadGame() const;
+    virtual void InitLoadGame() const;
+    virtual void FinishLoadGame() const;
+    virtual void Revert() const;
+    virtual void InitItemImpl() const;
+    virtual void GetRevertFile() const;
+    virtual void GetDescriptionOwnerFile() const;
+    virtual void GetSavedFormType() const;
+    virtual void GetFormDetailedString() const;
+    virtual void GetKnown() const;
+    virtual void GetRandomAnim() const;
+    virtual void GetPlayable() const;
+    virtual void IsHeadingMarker() const;
+    virtual void IsHeadtrackMarker() const;
+    virtual void GetDangerous() const;
+    virtual void QHasCurrents() const;
+    virtual void GetObstacle() const;
+    virtual void QIsLODLandObject() const;
+    virtual void GetOnLocalMap() const;
+    virtual void GetMustUpdate() const;
+    virtual void SetOnLocalMap() const;
+    virtual void GetIgnoredBySandbox() const;
+    virtual void SetDelete() const;
+    virtual void SetAltered() const;
+    virtual void SaveObjectBound() const;
+    virtual void LoadObjectBound() const;
+    virtual void SavePreviewTransform() const;
+    virtual void LoadPreviewTransform() const;
+    virtual void IsBoundObject() const;
+    virtual void IsObject() const;
+    virtual void IsMagicItem() const;
+    virtual void IsWater() const;
     virtual void VFunc50() const;
     virtual void VFunc51() const;
-    virtual void VFunc52() const;
+    virtual void GetRefCount() const;
     virtual const char* GetTextReplaceString(const BSFixedString& arKey) const;
 
     uint8_t aPad08[0x12];
@@ -1723,26 +1723,26 @@ class HolotapeMenu
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
+    virtual void PassesRenderConditionText();
+    virtual void SetIsTopButtonBar();
+    virtual void OnMenuStackChanged();
+    virtual void OnMenuDisplayStateChanged();
+    virtual void OnAddedToMenuStack();
+    virtual void OnRemovedFromMenuStack();
+    virtual void CanAdvanceMovie();
+    virtual void CanHandleWhenDisabled();
+    virtual void OnButtonEventRelease();
+    virtual void CacheShaderFXQuadsForRenderer_Impl();
+    virtual void TransferCachedShaderFXQuadsForRenderer();
+    virtual void SetViewportRect();
+    virtual void AppendShaderFXInfos();
+    virtual void ProcessCancel();
     virtual void ProcessChatterImpl(const Scaleform::GFx::FunctionHandler::Params& arParams) const;
 };
 

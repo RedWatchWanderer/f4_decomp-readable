@@ -396,13 +396,13 @@ public:
 class hkbWorldListener {
 public:
     virtual void f0();
-    virtual void f1();
-    virtual void f2();
-    virtual void f3();
-    virtual void f4();
-    virtual void f5();
-    virtual void f6();
-    virtual void f7();
+    virtual void characterAddedCallback();
+    virtual void characterRemovedCallback();
+    virtual void characterBehaviorChangedCallback();
+    virtual void activeNodesChangedCallback();
+    virtual void characterActivatedCallback();
+    virtual void characterDeactivatedCallback();
+    virtual void eventRaisedCallback();
     virtual void postGenerateCallback(hkbCharacter *character, float deltaTime);
 };
 
@@ -410,15 +410,15 @@ class hkbPhysicsInterface {
 public:
     virtual void f0();
     virtual void f1();
-    virtual void f2();
-    virtual void f3();
-    virtual void f4();
-    virtual void f5();
-    virtual void f6();
-    virtual void f7();
-    virtual void f8();
-    virtual void f9();
-    virtual void f10();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void createRagdollInterface();
+    virtual void createCharacterController();
+    virtual void createRagdollController();
+    virtual void isRigidBodyInWorld();
+    virtual void isCollisionEnabled();
+    virtual void getGravity();
+    virtual void step();
     virtual void postStep();
 };
 
@@ -1046,15 +1046,15 @@ public:
 class hkbWorld : public hkReferencedObject {
 public:
     int getVariableId(const char* name) const;
-    uint64_t unk10;
+    uint64_t m_sceneModifiers_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_characters_m_data;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_listeners_m_data;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_eventLinker_m_idToNameMap_m_data;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_eventLinker_m_nameToIdMap_m_map_m_elem;
     uint64_t unk58;
     uint64_t unk60;
     hkbSymbolLinker m_variableLinker;   // 68
@@ -2087,7 +2087,7 @@ namespace ns_hkArray_hkbSharedEventQueue_QueueEntry_hkContainerHeapAllocator_dto
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -3462,7 +3462,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkbSceneModifier_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -3674,7 +3674,7 @@ namespace ns_hkArrayBase_hkRefPtr_hkbSceneModifier_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
-    virtual void f10() = 0;
+    virtual void getClassType() = 0;
     virtual void deleteThis() const = 0;
     union {
         long m_refCountAndSize;
@@ -3791,7 +3791,7 @@ namespace ns_hkArray_clearAndDeallocate_hkbSharedEventQueue {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -3850,7 +3850,7 @@ class hkReferencedObject
 public:
     virtual ~hkReferencedObject();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void deleteThisReferencedObject() const;
 
     void removeReference() const

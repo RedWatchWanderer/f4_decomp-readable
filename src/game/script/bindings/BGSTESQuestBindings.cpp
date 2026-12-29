@@ -451,13 +451,13 @@ void mem_Quest_SetObjectiveCompleted(BSScript::IVirtualMachine* apVM, unsigned i
 namespace ns_GameScript_mem_Quest_SetObjectiveDisplayed {
 // src: PC_PDB_2019 0x1414492b0
 struct BGSQuestObjective {
-    uint64_t unk00; uint64_t unk08; uint64_t unk10;
-    uint32_t unk18; uint16_t unk1C; uint8_t unk1E; uint8_t eType;
+    uint64_t strDisplayText_StringData_pData; uint64_t unk08; uint64_t unk10;
+    uint32_t uiNumTargets; uint16_t unk1C; uint8_t unk1E; uint8_t eType;
 };
 struct IVirtualMachine;
 struct TESQuest {
     uint64_t unk00; uint64_t unk08; uint32_t unk10; uint32_t formID14;
-    uint8_t unk18[0xf4 - 0x18];
+    uint8_t uiNumTargets[0xf4 - 0x18];
     volatile uint8_t flagsF4;
 };
 extern "C" {
@@ -505,13 +505,13 @@ void GameScript_mem_Quest_SetObjectiveDisplayed(IVirtualMachine* apVM, uint32_t 
 namespace ns_GameScript_mem_Quest_SetObjectiveFailed {
 // src: PC_PDB_2019 0x141449400
 struct BGSQuestObjective {
-    uint64_t unk00; uint64_t unk08; uint64_t unk10;
-    uint32_t unk18; uint16_t unk1C; uint8_t unk1E; uint8_t state1F;
+    uint64_t strDisplayText_StringData_pData; uint64_t unk08; uint64_t unk10;
+    uint32_t uiNumTargets; uint16_t unk1C; uint8_t unk1E; uint8_t state1F;
 };
 struct IVirtualMachine;
 struct TESQuest {
     uint64_t unk00; uint64_t unk08; uint32_t unk10; uint32_t formID14;
-    uint8_t unk18[0xf4 - 0x18];
+    uint8_t uiNumTargets[0xf4 - 0x18];
     volatile uint8_t flagsF4;
 };
 extern "C" {
@@ -1047,7 +1047,7 @@ public:
     uint64_t unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98;
     uint64_t unka0, unka8, unkb0, unkb8, unkc0, unkc8, unkd0, unkd8;
     uint64_t unke0, unke8;
-    unsigned int unkF0;
+    unsigned int data_fQuestDelayTime;
     unsigned short usQuestFlags;   // 0xf4
 
     bool QEnabled() const { return (usQuestFlags & 0x1) != 0; }
@@ -1086,7 +1086,7 @@ public:
     uint64_t unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98;
     uint64_t unka0, unka8, unkb0, unkb8, unkc0, unkc8, unkd0, unkd8;
     uint64_t unke0, unke8;
-    unsigned int unkF0;
+    unsigned int data_fQuestDelayTime;
     unsigned short usQuestFlags;   // 0xf4
 
     bool QEnabled() const { return (usQuestFlags & 0x1) != 0; }
@@ -1125,7 +1125,7 @@ public:
     uint64_t unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98;
     uint64_t unka0, unka8, unkb0, unkb8, unkc0, unkc8, unkd0, unkd8;
     uint64_t unke0, unke8;
-    unsigned int unkF0;
+    unsigned int data_fQuestDelayTime;
     unsigned short usQuestFlags;   // 0xf4
 
     bool QEnabled() const { return (usQuestFlags & 0x1) != 0; }
@@ -1164,7 +1164,7 @@ public:
     uint64_t unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98;
     uint64_t unka0, unka8, unkb0, unkb8, unkc0, unkc8, unkd0, unkd8;
     uint64_t unke0, unke8;
-    unsigned int unkF0;
+    unsigned int data_fQuestDelayTime;
     unsigned short usQuestFlags;   // 0xf4
 
     bool QEnabled() const { return (usQuestFlags & 0x1) != 0; }

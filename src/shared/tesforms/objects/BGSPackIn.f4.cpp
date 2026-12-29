@@ -10,19 +10,19 @@ extern __declspec(thread) uint32_t etMemContextS;
 
 struct TESFile {
     int64_t field_0000;
-    int64_t field_0008;
+    int64_t pThreadSafeParent;
     int64_t field_0010;
     int64_t field_0018;
     int64_t field_0020;
-    int64_t field_0028;
+    int64_t ThreadSafeFileMap_pTerminator;
     int64_t field_0030;
-    int64_t field_0038;
-    int64_t field_0040;
-    int64_t field_0048;
-    int64_t field_0050;
-    int64_t field_0058;
-    int64_t field_0060;
-    int64_t field_0068;
+    int64_t ThreadSafeFileMap_pTable;
+    int64_t spPageCache_pPtr;
+    int64_t m_pLockedFile;
+    int64_t m_pFile;
+    int64_t pFormUserDataBitArray;
+    int64_t pFormVersionBitArray;
+    int64_t pFormIDBitArray;
     int64_t field_0070;
     int64_t field_0078;
     int64_t field_0080;
@@ -88,15 +88,15 @@ struct TESFile {
     int64_t field_0260;
     int64_t field_0268;
     int64_t field_0270;
-    int64_t field_0278;
+    int64_t m_pBuffer;
     int64_t field_0280;
     int64_t field_0288;
-    int64_t field_0290;
+    int64_t m_pCurrCell;
     int64_t field_0298;
     int64_t field_02a0;
     int64_t field_02a8;
     int64_t field_02b0;
-    uint32_t field_02b8;
+    uint32_t m_actualChunkSize;
 };
 
 struct ScrapBufferHolder {
@@ -215,9 +215,9 @@ bool BGSPackIn_Load(ChunkHandler* object, TESFile* file)
         case 0x44494445: {
             ScopedTag tag;
             ScrapBufferHolder holder;
-            MemoryManager_AutoScrapBuffer_ctor_uint64(&holder, file->field_02b8, 8);
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&holder, file->m_actualChunkSize, 8);
             void* buffer = holder.buffer;
-            TESFile_GetChunkData_uint(file, buffer, file->field_02b8);
+            TESFile_GetChunkData_uint(file, buffer, file->m_actualChunkSize);
             object->Slot59(buffer);
             MemoryManager_AutoScrapBuffer_dtor(&holder);
             break;

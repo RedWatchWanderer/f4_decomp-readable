@@ -446,7 +446,7 @@ public:
     virtual ~MovementAgent();
     virtual void LoadGame(BSPathingStreamRead& arStream);
     void* unk08;
-    void* unk10;
+    void* pMovementState;
     void* unk18;
 };
 

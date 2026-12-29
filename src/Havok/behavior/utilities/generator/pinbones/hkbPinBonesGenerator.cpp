@@ -274,9 +274,9 @@ struct hkbPinBonesGenerator
 {
     void updateSync(Object* context);
     uint8_t pad0[0x78];
-    Object7* m78; // +0x78
+    Object7* m_syncInfo; // +0x78
     uint8_t pad80[0x10];
-    void* m90; // +0x90
+    void* m_pinnedGenerator_m_pntr; // +0x90
 };
 
 struct Object4
@@ -317,7 +317,7 @@ void hkbPinBonesGenerator::updateSync(Object* context)
     {
         value = context->m0->m80;
     }
-    if (this->m78 == 0)
+    if (this->m_syncInfo == 0)
     {
         Object4* result = (Object4*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* result2 = result->m58->vf1(0xa8);
@@ -327,10 +327,10 @@ void hkbPinBonesGenerator::updateSync(Object* context)
             void* result3 = hkbGeneratorSyncInfo_ctor(result2);
             value5 = result3;
         }
-        this->m78 = (Object7*)value5;
+        this->m_syncInfo = (Object7*)value5;
     }
-    Object7* value6 = this->m78;
-    Object6* result4 = (Object6*)(hkbBehaviorGraph_getNodeClone(value, this->m90));
+    Object7* value6 = this->m_syncInfo;
+    Object6* result4 = (Object6*)(hkbBehaviorGraph_getNodeClone(value, this->m_pinnedGenerator_m_pntr));
     hkString_memCpy(value6, result4->m78, 0xa8);
     value6->m8e = 0;
 }

@@ -143,11 +143,11 @@ virtual void ClearDataComponent();
 virtual void InitComponent();
 virtual void unknown028();
 virtual void unknown030();
-virtual void unknown038();
-virtual void unknown040();
+virtual void InitializeData();
+virtual void ClearData();
 virtual void Load();
 virtual void LoadPartial();
-virtual void unknown058();
+virtual void LoadEdit();
 virtual void CreateDuplicateForm();
 virtual void AddChange();
 virtual void RemoveChange();
@@ -160,7 +160,7 @@ virtual void FinishLoadGame();
 virtual void Revert();
 virtual void InitItemImpl();
 virtual void GetRevertFile();
-virtual void unknown0c0();
+virtual void GetDescriptionOwnerFile();
 virtual void GetSavedFormType();
 virtual void GetFormDetailedString();
 virtual void GetKnown();
@@ -367,13 +367,13 @@ virtual void unknown800();
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
-    uint64_t unk068;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk0a0;
     uint64_t unk0a8;
     uint64_t unk0b0;
@@ -561,8 +561,8 @@ virtual void GetSoundTagComponent();
 virtual void GetFilledSlots();
 virtual void GetFilledSlotsImpl();
 virtual void GetDesirability();
-virtual bool unknown250(Actor* apActor, bool abArg, float afArg, bool abArg2);
-virtual bool unknown258(TESObjectREFR* apReference, Actor* apActor, bool abArg, float afArg, bool abArg2);
+virtual bool IsActorAtLocation(Actor* apActor, bool abArg, float afArg, bool abArg2);
+virtual bool IsActorAtSecondLocation(TESObjectREFR* apReference, Actor* apActor, bool abArg, float afArg, bool abArg2);
     int GetInitialTargetCount();
     TESWorldSpace* GetLocationWorld(Actor* apActor);
     const NiPoint3 GetLocationCoord(Actor* apActor);
@@ -581,26 +581,26 @@ virtual bool unknown258(TESObjectREFR* apReference, Actor* apActor, bool abArg, 
     uint8_t PackData_cInterruptOverrideType;
     uint16_t unk026;
     uint64_t unk028;
-    uint64_t unk030;
-    PackageLocation* unknown038;
-    PackageTarget* unknown040;
-    uint64_t unk048;
+    uint64_t pPackData;
+    PackageLocation* pPackLoc;
+    PackageTarget* pPackTarg;
+    uint64_t pIdleCollection;
     uint64_t unk050;
-    int unknown058;
+    int packSched_PSData_iDuration;
     uint32_t unk05c;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
+    uint64_t packConditions_pHead;
+    uint64_t pCombatStyle;
+    uint64_t pOwnerQuest;
+    uint64_t OnBegin_pIdle;
     uint64_t unk080;
     uint64_t unk088;
-    uint64_t unk090;
+    uint64_t OnEnd_pIdle;
     uint64_t unk098;
     uint64_t unk0a0;
-    uint64_t unk0a8;
+    uint64_t OnChange_pIdle;
     uint64_t unk0b0;
     uint64_t unk0b8;
-    int unknown0c0;
+    int ePROCEDURE_TYPE;
 };
 
 // src: PDB 1.10.155 (the classifiers and loaders this function calls)
@@ -809,7 +809,7 @@ void AIProcess::UpdateLow(Actor* apActor)
         pPackage = CurrentPackage.pPackage;
         if (pPackage)
         {
-            PackageTarget* pPkgTarget = pPackage->unknown040;
+            PackageTarget* pPkgTarget = pPackage->pPackTarg;
             if (pPkgTarget && (int)pPkgTarget->GetTargType() != 0 && (int)pPkgTarget->GetTargType() != 3)
                 iNumberItemsActivate = pPackage->GetInitialTargetCount();
         }
@@ -817,7 +817,7 @@ void AIProcess::UpdateLow(Actor* apActor)
 
     bool bPathingFailed = bSkippedTimeStampForPathing && Actor_DidPathingFail(apActor);
 
-    if (pPackage && pPackage->unknown0c0 != -1 && (pPackage->unknown022 & 1) == 0)
+    if (pPackage && pPackage->ePROCEDURE_TYPE != -1 && (pPackage->unknown022 & 1) == 0)
     {
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptargetRef;
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref;
@@ -832,12 +832,12 @@ void AIProcess::UpdateLow(Actor* apActor)
         TESObjectREFR* pTarget = sptarget;
         if (CanProcessPackage(apActor, CurrentPackage.pPackage))
         {
-            int iProcType = CurrentPackage.pPackage->unknown0c0;
+            int iProcType = CurrentPackage.pPackage->ePROCEDURE_TYPE;
             switch (Procedure_Action[iProcType][GetProcedureIndexRunning()])
             {
             case 0:
                 sptargetRef = spref;
-                if (!CurrentPackage.pPackage->unknown250(apActor, false, -1.0f, false))
+                if (!CurrentPackage.pPackage->IsActorAtLocation(apActor, false, -1.0f, false))
                 {
                     if (!Actor_IsPathing(apActor))
                     {
@@ -846,11 +846,11 @@ void AIProcess::UpdateLow(Actor* apActor)
                     }
                     if (Actor_GetProcessLevel(apActor) != 3)
                         break;
-                    if (!CurrentPackage.pPackage->unknown250(apActor, false, -1.0f, false))
+                    if (!CurrentPackage.pPackage->IsActorAtLocation(apActor, false, -1.0f, false))
                         break;
                     AddToProcedureIndexRunning(apActor, 1);
                     if ((sptargetRef && sptargetRef->data.pObjectReference->IsHeadingMarker()) ||
-                        (CurrentPackage.pPackage->unknown038 && (int)CurrentPackage.pPackage->unknown038->GetLocType() == 3))
+                        (CurrentPackage.pPackage->pPackLoc && (int)CurrentPackage.pPackage->pPackLoc->GetLocType() == 3))
                     {
                         apActor->SetHeading(sptargetRef ? sptargetRef->data.Angle.z : apActor->unknown348().z);
                     }
@@ -859,7 +859,7 @@ void AIProcess::UpdateLow(Actor* apActor)
                 else
                 {
                     if ((sptargetRef && sptargetRef->data.pObjectReference->IsHeadingMarker()) ||
-                        (CurrentPackage.pPackage->unknown038 && (int)CurrentPackage.pPackage->unknown038->GetLocType() == 3))
+                        (CurrentPackage.pPackage->pPackLoc && (int)CurrentPackage.pPackage->pPackLoc->GetLocType() == 3))
                     {
                         apActor->SetHeading(sptargetRef ? sptargetRef->data.Angle.z : apActor->unknown348().z);
                     }
@@ -920,7 +920,7 @@ void AIProcess::UpdateLow(Actor* apActor)
                     if (pReference)
                     {
                         NiPointer<TESObjectREFR> spReference(pReference);
-                        if (!CurrentPackage.pPackage->GetPackageSecondLocation() || CurrentPackage.pPackage->unknown258(pReference, apActor, false, -1.0f, true))
+                        if (!CurrentPackage.pPackage->GetPackageSecondLocation() || CurrentPackage.pPackage->IsActorAtSecondLocation(pReference, apActor, false, -1.0f, true))
                             ProcessActivate_Low(apActor, true);
                     }
                 }
@@ -938,7 +938,7 @@ void AIProcess::UpdateLow(Actor* apActor)
                 ProcessActivate_Low(apActor, true);
                 break;
             case 1:
-                if (CurrentPackage.pPackage->unknown0c0 == 0x18)
+                if (CurrentPackage.pPackage->ePROCEDURE_TYPE == 0x18)
                     AddToProcedureIndexRunning(apActor, -1);
                 break;
             case 50:
@@ -972,12 +972,12 @@ void AIProcess::UpdateLow(Actor* apActor)
                     break;
                 if (pPackage->PackData_cPackType == 1)
                 {
-                    int iValue = pPackage->unknown040->GetTargValue();
+                    int iValue = pPackage->pPackTarg->GetTargValue();
                     if (!(apActor->GetDistanceSqFromReference(pTarget, false, false, true) > (float)iValue * (float)iValue))
                         AddToProcedureIndexRunning(apActor, 1);
                     break;
                 }
-                pPackage->unknown040->GetTargValue();
+                pPackage->pPackTarg->GetTargValue();
                 AddToProcedureIndexRunning(apActor, 1);
                 break;
             case 7:
@@ -998,7 +998,7 @@ void AIProcess::UpdateLow(Actor* apActor)
 
         if ((int)apActor->GetCurrentProcessType() == 3 && CurrentPackage.pPackage)
         {
-            int iDoneProcType = CurrentPackage.pPackage->unknown0c0;
+            int iDoneProcType = CurrentPackage.pPackage->ePROCEDURE_TYPE;
             if (Procedure_Action[iDoneProcType][GetProcedureIndexRunning()] == 55)
         {
             if ((ucLowProcessFlags & 0x20) == 0)
@@ -1007,7 +1007,7 @@ void AIProcess::UpdateLow(Actor* apActor)
                 ucLowProcessFlags |= 0x20;
             }
             ucLowProcessFlags &= ~4;
-            if (CurrentPackage.pPackage && CurrentPackage.pPackage->unknown0c0 == 0 && !CurrentPackage.pPackage->unknown250(apActor, false, -1.0f, false))
+            if (CurrentPackage.pPackage && CurrentPackage.pPackage->ePROCEDURE_TYPE == 0 && !CurrentPackage.pPackage->IsActorAtLocation(apActor, false, -1.0f, false))
             {
                 AddToProcedureIndexRunning(apActor, -1);
                 return;
@@ -1030,7 +1030,7 @@ void AIProcess::UpdateLow(Actor* apActor)
                     ReleaseOwner((Owner*)pobj, 1);
                 ObjectList.Remove(pobj, 0, 0);
             }
-            if (CurrentPackage.pPackage && CurrentPackage.pPackage->unknown058 == 0)
+            if (CurrentPackage.pPackage && CurrentPackage.pPackage->packSched_PSData_iDuration == 0)
             {
                 TESPackage* pSavedPackage = CurrentPackage.pPackage;
                 CheckforNewPackage(apActor, true);

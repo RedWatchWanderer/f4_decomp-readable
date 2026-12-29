@@ -58,41 +58,41 @@ public:
     virtual const NiRTTI* GetRTTI() const;
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
 };
 
 class NiObjectNET : public NiObject
@@ -108,15 +108,15 @@ class NiProperty : public NiObjectNET
 class NiAVObject : public NiObjectNET
 {
 public:
-    virtual void unknown140();
-    virtual void unknown148();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
     virtual void AttachProperty(NiProperty* property);
-    virtual void unknown158();
-    virtual void unknown160();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
     virtual void SetAppCulled(bool culled);
-    virtual void unknown170();
+    virtual void GetObjectByName();
 
-    uint8_t unknown028[0x8];
+    uint8_t IsSwitchNode[0x8];
     NiTransform m_kLocal;
     // Q14: component-wise translation setter.
     void SetTranslate(const NiPoint3& v)
@@ -125,10 +125,10 @@ public:
         m_kLocal.m_Translate.y = v.y;
         m_kLocal.m_Translate.z = v.z;
     }
-    uint8_t unknown070[0x90];
-    uint8_t unknown100[0x8];
+    uint8_t IsNiGeometry[0x90];
+    uint8_t ProcessClone[0x8];
     uint64_t m_uFlags;
-    uint8_t unknown110[0x10];
+    uint8_t StreamCanSkip[0x10];
 };
 
 class NiNode : public NiAVObject
@@ -150,7 +150,7 @@ class BSShaderProperty : public NiProperty
 class BSSkyShaderProperty : public BSShaderProperty
 {
 public:
-    uint8_t unknown028[0x48];
+    uint8_t IsSwitchNode[0x48];
     NiColorA kBlendColor;
     NiPointer<NiTexture> spBaseTexture;
 };
@@ -158,7 +158,7 @@ public:
 class BSGeometry : public NiAVObject
 {
 public:
-    uint8_t unknown120[0x18];
+    uint8_t GetBlockAllocationSize[0x18];
     NiPointer<BSSkyShaderProperty> spShaderProperty;
 };
 
@@ -240,9 +240,9 @@ public:
 
     uint8_t unknown008[0x38];
     TESClimate* pCurrentClimate;
-    uint8_t unknown048[0x30];
+    uint8_t IsTriStrips[0x30];
     Stars* pStars;
-    uint8_t unknown080[0x28];
+    uint8_t IsNiTriShape[0x28];
     NiColor SkyColor[19];
     uint8_t unknown18c[0x1cc];
     float fCurrentGameHour;

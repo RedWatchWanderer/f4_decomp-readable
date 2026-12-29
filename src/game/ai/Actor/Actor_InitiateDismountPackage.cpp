@@ -115,25 +115,25 @@ public:
     };
 
     virtual void vfunc000();   // slot 0
-    virtual void vfunc008();   // slot 1
-    virtual void vfunc010();   // slot 2
+    virtual void DeleteThis();   // slot 1
+    virtual void GetRTTI();   // slot 2
     virtual void vfunc018();   // slot 3
     virtual void vfunc020();   // slot 4
-    virtual void vfunc028();   // slot 5
-    virtual void vfunc030();   // slot 6
-    virtual void vfunc038();   // slot 7
-    virtual void vfunc040();   // slot 8
-    virtual void vfunc048();   // slot 9
-    virtual void vfunc050();   // slot 10
-    virtual void vfunc058();   // slot 11
-    virtual void vfunc060();   // slot 12
-    virtual void vfunc068();   // slot 13
-    virtual void vfunc070();   // slot 14
-    virtual void vfunc078();   // slot 15
-    virtual void vfunc080();   // slot 16
-    virtual void vfunc088();   // slot 17
-    virtual void vfunc090();   // slot 18
-    virtual void vfunc098();   // slot 19
+    virtual void IsSwitchNode();   // slot 5
+    virtual void IsFadeNode();   // slot 6
+    virtual void IsMultiBoundNode();   // slot 7
+    virtual void IsGeometry();   // slot 8
+    virtual void IsTriStrips();   // slot 9
+    virtual void IsTriShape();   // slot 10
+    virtual void IsDynamicTriShape();   // slot 11
+    virtual void IsSegmentedTriShape();   // slot 12
+    virtual void IsSubIndexTriShape();   // slot 13
+    virtual void IsNiGeometry();   // slot 14
+    virtual void IsNiTriBasedGeom();   // slot 15
+    virtual void IsNiTriShape();   // slot 16
+    virtual void IsParticlesGeom();   // slot 17
+    virtual void IsParticleSystem();   // slot 18
+    virtual void IsLinesGeom();   // slot 19
     virtual void IsLight();   // slot 20
     virtual void IsBhkNiCollisionObject();   // slot 21
     virtual void IsBhkBlendCollisionObject();   // slot 22
@@ -207,7 +207,7 @@ public:
     void CopyAllFlags(TESPackage* apPackage);
 
     uint64_t unknown00;   // 0x0
-    uint64_t unknown08;   // 0x8
+    uint64_t SourceFiles_pArray;   // 0x8
     uint64_t unknown10;   // 0x10
     uint64_t unknown18;   // 0x18
     unsigned int uiPackFlags;   // 0x20
@@ -217,19 +217,19 @@ public:
     uint64_t pPackLoc;   // 0x38
     PackageTarget* pPackTarget;   // 0x40
     PackageTarget* GetPackTarget() const { return pPackTarget; }   // stand-in accessor (the target is read before the handle is built)
-    uint64_t unknown048;   // 0x48
+    uint64_t pIdleCollection;   // 0x48
     uint64_t unknown050;   // 0x50
     uint64_t unknown058;   // 0x58
-    uint64_t unknown060;   // 0x60
-    uint64_t unknown068;   // 0x68
-    uint64_t unknown070;   // 0x70
-    uint64_t unknown078;   // 0x78
+    uint64_t packConditions_pHead;   // 0x60
+    uint64_t pCombatStyle;   // 0x68
+    uint64_t pOwnerQuest;   // 0x70
+    uint64_t OnBegin_pIdle;   // 0x78
     uint64_t unknown080;   // 0x80
     uint64_t unknown088;   // 0x88
-    uint64_t unknown090;   // 0x90
+    uint64_t OnEnd_pIdle;   // 0x90
     uint64_t unknown098;   // 0x98
     uint64_t unknown0a0;   // 0xa0
-    uint64_t unknown0a8;   // 0xa8
+    uint64_t OnChange_pIdle;   // 0xa8
     uint64_t unknown0b0;   // 0xb0
     uint64_t unknown0b8;   // 0xb8
     int eProcedureType;   // 0xc0
@@ -243,24 +243,24 @@ public:
     uint64_t unknown010;   // 0x10
     uint64_t unknown018;   // 0x18
     uint64_t unknown020;   // 0x20
-    uint64_t unknown028;   // 0x28
+    uint64_t strFullName_StringData_pData;   // 0x28
     uint64_t unknown030;   // 0x30
     uint64_t unknown038;   // 0x38
     uint64_t unknown040;   // 0x40
     uint64_t unknown048;   // 0x48
-    uint64_t unknown050;   // 0x50
+    uint64_t pSpellData;   // 0x50
     uint64_t unknown058;   // 0x58
-    uint64_t unknown060;   // 0x60
+    uint64_t pFormSkin;   // 0x60
     uint64_t unknown068;   // 0x68
     uint64_t unknown070;   // 0x70
     uint64_t unknown078;   // 0x78
     uint64_t unknown080;   // 0x80
-    uint64_t unknown088;   // 0x88
+    uint64_t pKeywordsA;   // 0x88
     uint64_t unknown090;   // 0x90
     uint64_t unknown098;   // 0x98
-    uint64_t unknown0a0;   // 0xa0
+    uint64_t spAttackDataMap_m_pObject;   // 0xa0
     uint64_t unknown0a8;   // 0xa8
-    uint64_t unknown0b0;   // 0xb0
+    uint64_t pProperties;   // 0xb0
     uint64_t unknown0b8;   // 0xb8
     uint64_t unknown0c0;   // 0xc0
     uint64_t unknown0c8;   // 0xc8
@@ -286,7 +286,7 @@ public:
     uint64_t unknown168;   // 0x168
     uint64_t unknown170;   // 0x170
     uint64_t unknown178;   // 0x178
-    uint64_t unknown180;   // 0x180
+    uint64_t Data_fHeight;   // 0x180
     uint64_t unknown188;   // 0x188
     uint64_t unknown190;   // 0x190
     uint64_t unknown198;   // 0x198
@@ -312,32 +312,32 @@ public:
     void StartMountDismountTimer();
     int QProcessLevel() const { return ucProcessLevel; }
 
-    uint64_t unknown00;   // 0x0
-    uint64_t unknown08;   // 0x8
-    uint64_t unknown10;   // 0x10
+    uint64_t pMiddleLow;   // 0x0
+    uint64_t pMiddleHigh;   // 0x8
+    uint64_t pHigh;   // 0x10
     uint64_t unknown18;   // 0x18
     TESPackage* pCurrentPackage;   // 0x20
-    uint64_t unknown028;   // 0x28
+    uint64_t CurrentPackage_pData;   // 0x28
     uint64_t unknown030;   // 0x30
     uint64_t unknown038;   // 0x38
     uint64_t unknown040;   // 0x40
     uint64_t unknown048;   // 0x48
     uint64_t unknown050;   // 0x50
-    uint64_t unknown058;   // 0x58
+    uint64_t pCachedValues;   // 0x58
     uint64_t unknown060;   // 0x60
-    uint64_t unknown068;   // 0x68
-    uint64_t unknown070;   // 0x70
-    uint64_t unknown078;   // 0x78
-    uint64_t unknown080;   // 0x80
-    uint64_t unknown088;   // 0x88
-    uint64_t unknown090;   // 0x90
+    uint64_t ObjectList_m_item;   // 0x68
+    uint64_t ObjectList_m_pkNext;   // 0x70
+    uint64_t GenericLocationsList_m_item;   // 0x78
+    uint64_t GenericLocationsList_m_pkNext;   // 0x80
+    uint64_t pAcquireObject;   // 0x88
+    uint64_t pSavedAcquireObject;   // 0x90
     uint64_t unknown098;   // 0x98
     uint64_t unknown0a0;   // 0xa0
-    uint64_t unknown0a8;   // 0xa8
+    uint64_t pItemBeingUsed;   // 0xa8
     uint64_t unknown0b0;   // 0xb0
     uint64_t unknown0b8;   // 0xb8
     uint64_t unknown0c0;   // 0xc0
-    uint64_t unknown0c8;   // 0xc8
+    uint64_t pTargetFormList;   // 0xc8
     uint64_t unknown0d0;   // 0xd0
     unsigned int hIdleTarget_iBits;   // 0xd8
     short sFormListNumb;   // 0xdc
@@ -384,26 +384,26 @@ public:
     uint64_t unknown050;   // 0x50
     uint64_t unknown058;   // 0x58
     uint64_t unknown060;   // 0x60
-    uint64_t unknown068;   // 0x68
+    uint64_t pSinksA_pBuffer;   // 0x68
     uint64_t unknown070;   // 0x70
     uint64_t unknown078;   // 0x78
-    uint64_t unknown080;   // 0x80
+    uint64_t pPendingRegistersA_pBuffer;   // 0x80
     uint64_t unknown088;   // 0x88
     uint64_t unknown090;   // 0x90
-    uint64_t unknown098;   // 0x98
+    uint64_t pPendingUnregistersA_pBuffer;   // 0x98
     uint64_t unknown0a0;   // 0xa0
     uint64_t unknown0a8;   // 0xa8
     uint64_t unknown0b0;   // 0xb0
-    uint64_t unknown0b8;   // 0xb8
+    uint64_t pParentCell;   // 0xb8
     uint64_t unknown0c0;   // 0xc0
     uint64_t unknown0c8;   // 0xc8
     uint64_t unknown0d0;   // 0xd0
     uint64_t unknown0d8;   // 0xd8
-    uint64_t unknown0e0;   // 0xe0
+    uint64_t data_pObjectReference;   // 0xe0
     uint64_t unknown0e8;   // 0xe8
-    uint64_t unknown0f0;   // 0xf0
-    uint64_t unknown0f8;   // 0xf8
-    uint64_t unknown100;   // 0x100
+    uint64_t pLoadedData;   // 0xf0
+    uint64_t pInventoryList;   // 0xf8
+    uint64_t spExtraList_pPtr;   // 0x100
     uint64_t unknown108;   // 0x108
 
 private:
@@ -603,7 +603,7 @@ public:
     int GetProcessLevel() const { return pCurrentProcess ? pCurrentProcess->QProcessLevel() : -1; }
 
     uint64_t unknown110;   // 0x110
-    uint64_t unknown118;   // 0x118
+    uint64_t pPostUpdateDispelList;   // 0x118
     uint64_t unknown120;   // 0x120
     uint64_t unknown128;   // 0x128
     uint64_t unknown130;   // 0x130
@@ -637,7 +637,7 @@ public:
     uint64_t unknown210;   // 0x210
     uint64_t unknown218;   // 0x218
     uint64_t unknown220;   // 0x220
-    uint64_t unknown228;   // 0x228
+    uint64_t pSinksA_pBuffer;   // 0x228
     uint64_t unknown230;   // 0x230
     uint64_t unknown238;   // 0x238
     uint64_t unknown240;   // 0x240

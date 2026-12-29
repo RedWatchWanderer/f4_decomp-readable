@@ -177,7 +177,7 @@ class BSPathingSpace
 public:
     virtual unsigned int QType() const;
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void GetFlightMaximumHeightAtPosition();
     virtual ~BSPathingSpace();
     virtual bool IsEqual(const BSTSmartPointer<BSPathingSpace>& aspSpace) const = 0;
     volatile long uiRefCount;

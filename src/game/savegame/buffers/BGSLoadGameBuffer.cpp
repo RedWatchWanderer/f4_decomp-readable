@@ -434,7 +434,7 @@ class BGSLoadGameBuffer {
 public:
     virtual ~BGSLoadGameBuffer();
     BGSSaveLoadScrapBuffer Buffer;
-    uint64_t unk10;
+    uint64_t Buffer_pScrapHeap;
     uint64_t unk18;
     uint32_t iBufferSize;
     uint32_t iBufferPosition;

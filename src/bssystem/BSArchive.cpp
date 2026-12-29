@@ -2832,7 +2832,7 @@ public:
 	static void Create(const char* apString, const char* apExtension, BSHash& arHash);
 
 	uint32_t unk00;
-	uint32_t unk04;
+	uint32_t iCRC;
 	uint32_t unk08;
 };
 

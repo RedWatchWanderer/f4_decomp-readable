@@ -17,12 +17,12 @@ class BGSOverridePackCollection {
 public:
     void LoadOverridePack(TESFile* apFile);
     unsigned __int64 base;
-    unsigned __int64 f08;
-    unsigned __int64 f10;
-    unsigned __int64 f18;
-    unsigned __int64 f20;
-    unsigned __int64 f28;
-    unsigned __int64 f30;
+    unsigned __int64 pSpectatorOverRidePackList;
+    unsigned __int64 pObserveCorpseOverRidePackList;
+    unsigned __int64 pGuardWarnOverRidePackList;
+    unsigned __int64 pEnterCombatOverRidePackList;
+    unsigned __int64 pFollowerCommandPackList;
+    unsigned __int64 pElevatorOverRidePackList;
 };
 
 int TESFile_GetTESChunk(TESFile* apFile);
@@ -42,12 +42,12 @@ void BGSOverridePackCollection::LoadOverridePack(TESFile* apFile)
         return;
     unsigned int uitempint;
     switch (TESFile_GetTESChunk(apFile)) {
-    case 0x524f434f: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); f10 = uitempint; break;
-    case 0x524f4345: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); f20 = uitempint; break;
-    case 0x4c504346: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); f28 = uitempint; break;
-    case 0x524c4352: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); f30 = uitempint; break;
-    case 0x524f5053: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); f08 = uitempint; break;
-    case 0x524f5747: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); f18 = uitempint; break;
+    case 0x524f434f: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); pObserveCorpseOverRidePackList = uitempint; break;
+    case 0x524f4345: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); pEnterCombatOverRidePackList = uitempint; break;
+    case 0x4c504346: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); pFollowerCommandPackList = uitempint; break;
+    case 0x524c4352: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); pElevatorOverRidePackList = uitempint; break;
+    case 0x524f5053: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); pSpectatorOverRidePackList = uitempint; break;
+    case 0x524f5747: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); pGuardWarnOverRidePackList = uitempint; break;
     }
 }
 }   // namespace ns_BGSOverridePackCollection_LoadOverridePack

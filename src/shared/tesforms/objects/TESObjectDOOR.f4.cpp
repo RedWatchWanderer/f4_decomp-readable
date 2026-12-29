@@ -1738,6 +1738,7 @@ void TESObjectDOOR::PlayerPullFollower() {
 // @f4 0x14033e510
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_TESObjectDOOR_AttachTransitionCell {
+class NiPoint3A;
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 class BSGeometry;

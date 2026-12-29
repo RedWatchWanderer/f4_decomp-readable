@@ -144,32 +144,32 @@ extern "C" float fWarningTimer_uValue_str;
 
 struct GuardActorPackageData {
     void* vtable;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    float unk14;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint32_t eState;
+    uint32_t hGuardWarnedActor_iBits;
+    uint32_t iWarningCount;
+    float fGuardTimer;
+    uint64_t pWarnOnlyArea;
+    uint64_t pWarnAndAttackArea;
+    uint64_t pAttackImmediatelyArea;
+    uint64_t pSuspiciousOf;
+    uint64_t pWarnFromLoc;
     uint16_t unk40;
 };
 
 extern "C" GuardActorPackageData* GuardActorPackageData_ctor(GuardActorPackageData* self)
 {
     self->vtable = &GuardActorPackageData_vftable;
-    self->unk08 = 0;
-    self->unk0c = BSUntypedPointerHandle_21_5_hNull;
-    self->unk10 = 0;
+    self->eState = 0;
+    self->hGuardWarnedActor_iBits = BSUntypedPointerHandle_21_5_hNull;
+    self->iWarningCount = 0;
     GuardActorPackageData* result = self;
     float f = fWarningTimer_uValue_str;
-    self->unk18 = 0;
-    self->unk20 = 0;
-    self->unk28 = 0;
-    self->unk14 = f;
-    self->unk30 = 0;
-    self->unk38 = 0;
+    self->pWarnOnlyArea = 0;
+    self->pWarnAndAttackArea = 0;
+    self->pAttackImmediatelyArea = 0;
+    self->fGuardTimer = f;
+    self->pSuspiciousOf = 0;
+    self->pWarnFromLoc = 0;
     self->unk40 = 0;
     return result;
 }

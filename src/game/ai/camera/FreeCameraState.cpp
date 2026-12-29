@@ -532,11 +532,11 @@ public:
     virtual void unknown030();
     virtual void unknown038();
     virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
+    virtual void Begin();
+    virtual void End();
+    virtual void Update();
+    virtual void GetRotation();
+    virtual void GetTranslation();
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);

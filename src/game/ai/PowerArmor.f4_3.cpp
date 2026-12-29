@@ -266,9 +266,9 @@ public:
     bool RemoveExtra(uint8_t aeType);
     BSExtraData* GetExtraData(uint8_t aeType) const;
 
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pHead;
+    uint64_t ppTail;
+    uint64_t pFlags;
 };
 
 class TBO_InstanceData {
@@ -436,7 +436,7 @@ public:
 
 class BGSInventoryList {
 public:
-    uint64_t unk00[11];
+    uint64_t pHead[11];
     BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> data; // 0x58
     uint64_t unk70;
     BSReadWriteLock rwLock; // 0x78
@@ -447,14 +447,14 @@ class ActorValueInfo;
 class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();
-    virtual void vfunc1();
-    virtual void vfunc2();
-    virtual void vfunc3();
-    virtual void vfunc4();
-    virtual void vfunc5();
-    virtual void vfunc6();
-    virtual void vfunc7();
-    virtual void vfunc8();
+    virtual void GetActorValue();
+    virtual void GetPermanentActorValue();
+    virtual void GetBaseActorValue();
+    virtual void SetBaseActorValue();
+    virtual void ModBaseActorValue();
+    virtual void ModActorValue();
+    virtual void GetModifier();
+    virtual void RestoreActorValue();
     virtual void SetActorValue(const ActorValueInfo& arInfo, float afValue);
 };
 
@@ -462,21 +462,21 @@ public:
 class TESForm {
 public:
     virtual ~TESForm();
-    virtual void vfunc1();
-    virtual void vfunc2();
-    virtual void vfunc3();
-    virtual void vfunc4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vfunc5();
     virtual void vfunc6();
-    virtual void vfunc7();
-    virtual void vfunc8();
-    virtual void vfunc9();
-    virtual void vfunc10();
-    virtual void vfunc11();
-    virtual void vfunc12();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
     virtual bool AddChange(int aiChangeFlags); // +0x68
 
-    uint64_t unk08;
+    uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -511,10 +511,10 @@ public:
 
 class BGSBodyPart {
 public:
-    void* QPartObject() const { return unk100; }
+    void* QPartObject() const { return Data_pActorValue; }
 
     uint8_t pad00[0x100];
-    void* unk100;
+    void* Data_pActorValue;
 };
 
 class BGSBodyPartData {
@@ -806,7 +806,7 @@ extern bool ImageSpaceEffectModMenu_UsePowerArmorColor;
 inline void* GetBodyPartObject(BGSBodyPart* apPart)
 {
     if (apPart)
-        return apPart->unk100;
+        return apPart->Data_pActorValue;
     return 0;
 }
 

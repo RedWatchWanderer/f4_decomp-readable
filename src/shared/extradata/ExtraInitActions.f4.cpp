@@ -124,8 +124,8 @@ public:
     BSExtraData* GetExtraData(uint8_t aeType) const;
     BSExtraData* AddExtra(BSExtraData* apExtra);
     BSExtraData* pHead;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t ppTail;
+    uint64_t pFlags;
 };
 
 class ExtraDataList {
@@ -163,25 +163,25 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
-    uint64_t unkb8;
+    uint64_t pParentCell;
     uint64_t unkc0;
     uint64_t unkc8;
     uint64_t unkd0;
     uint64_t unkd8;
-    uint64_t unke0;
+    uint64_t data_pObjectReference;
     uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
     BSTSmartPointer<ExtraDataList> spExtraList;   // 100
 };
 

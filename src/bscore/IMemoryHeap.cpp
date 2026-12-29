@@ -72,20 +72,20 @@ namespace ns_IMemoryHeap_ContainsBlockImpl {
 class IMemoryStore
 {
     virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
+    virtual void Size() = 0;
+    virtual void GetMemoryStats() = 0;
     virtual bool ContainsBlockImpl(void const* apBlock) const = 0;
 };
 
 class IMemoryHeap : public IMemoryStore
 {
     virtual bool ContainsBlockImpl(void const* apBlock) const override;
-    virtual void Slot4() = 0;
-    virtual void Slot5() = 0;
-    virtual void Slot6() = 0;
-    virtual void Slot7() = 0;
-    virtual void Slot8() = 0;
-    virtual void Slot9() = 0;
+    virtual void AllocateAlignImpl() = 0;
+    virtual void DeallocateAlignImpl() = 0;
+    virtual void TryAllocateImpl() = 0;
+    virtual void GetName() = 0;
+    virtual void Allocate() = 0;
+    virtual void Deallocate() = 0;
 
     // src: reasoned from the heap membership query
     virtual bool PointerInHeap(void const* apBlock) const = 0;

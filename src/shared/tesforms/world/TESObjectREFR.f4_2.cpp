@@ -1480,6 +1480,7 @@ TESBoundObject* TESObjectREFR::RemoveMostValuableItem(TESObjectREFR* apOtherCont
 
 // @f4 0x140428930
 namespace ns_InventoryScoringFunctor_operator_call {
+class BGSInventoryItem;
 // src: PC_PDB_2019 0x140428930
 // BSContainer::ForEachResult InventoryScoringFunctor::operator()(const BGSInventoryItem& arItem)
 // (Shared/TESForms/World/TESObjectREFR.cpp): gathers the item's instance data from its stacks, then scores each

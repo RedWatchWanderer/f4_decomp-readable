@@ -41,7 +41,7 @@ public:
     BSNavmeshObstacleCutter();
 
     void* navmesh;
-    uint64_t unknown08;
+    uint64_t pUndoData;
     BSTArray obstacles;
 };
 
@@ -869,7 +869,7 @@ public:
     int unk00;          // 0x00
     int unk04;          // 0x04
     int unk08;          // 0x08
-    int unk0c;          // 0x0c
+    int fHeight;          // 0x0c
     uint32_t flags;     // 0x10
     int unk14;          // 0x14
 };
@@ -916,15 +916,15 @@ public:
     void* vtable;           // 0x00
     int refCount;           // 0x08
     int unk0c;              // 0x0c
-    int unk10;              // 0x10
+    int eState;              // 0x10
     int unk14;              // 0x14
     void* spObstacle;       // 0x18
     int vertexCount;        // 0x20
-    int unk24;              // 0x24
+    int iAddedVertexCount;              // 0x24
     int triangleCount;      // 0x28
-    int unk2c;              // 0x2c
+    int iAddedTriangleCount;              // 0x2c
     int coverEdgeCount;     // 0x30
-    int unk34;              // 0x34
+    int iAddedCoverEdgeCount;              // 0x34
     BSTArray<unsigned short, BSTArrayHeapAllocator> OverlappedTriangles;    // 0x38
 };
 
@@ -1227,9 +1227,9 @@ public:
     uint64_t unk68;                                                    // 0x68: RemovedTriangleToObstacleMap
     uint64_t unk70;                                                    // 0x70
     uint64_t unk78;                                                    // 0x78
-    uint64_t unk80;                                                    // 0x80
+    uint64_t RemovedTriangleToObstacleMap_pTerminator;                                                    // 0x80
     uint64_t unk88;                                                    // 0x88
-    uint64_t unk90;                                                    // 0x90
+    uint64_t RemovedTriangleToObstacleMap_pTable;                                                    // 0x90
     uint64_t unk98;                                                    // 0x98: PreviousEdgeMap base
     EdgeHandleTable PreviousEdgeMap;                                   // 0xa0
 };
@@ -2912,7 +2912,7 @@ public:
     };
 
     BSNavmeshObstacleUndoData();
-    virtual void Unk_08();
+    virtual void DeleteThis();
 
     OBSTACLE_UNDO_STATE eState;                 // 0x10
     NiPointer<BSNavmeshObstacleData> spObstacle; // 0x18

@@ -83,12 +83,12 @@ public:
     virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables();
     virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip();
     virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
-    virtual void Unk40(); virtual void Unk41(); virtual void Unk42(); virtual void Unk43();
+    virtual void Type(); virtual void Update(); virtual void SetupGeometry(); virtual void GetRenderPasses();
     virtual RenderPassArray* GetRenderPasses_ShadowMapOrMask(BSGeometry* apGeom, uint32_t auiRenderMode, BSShaderAccumulator* apAccumulator); // slot 44 (+0x160)
-    virtual void Unk45(); virtual void Unk46(); virtual void Unk47(); virtual void Unk48(); virtual void Unk49();
-    virtual void Unk50(); virtual void Unk51(); virtual void Unk52(); virtual void Unk53(); virtual void Unk54();
-    virtual void Unk55(); virtual void Unk56(); virtual void Unk57(); virtual void Unk58(); virtual void Unk59();
-    virtual void Unk60();
+    virtual void GetRenderPasses_LocalMap(); virtual void CreateVatsMaskRenderPass(); virtual void GetNumberofPasses(); virtual void GetRenderDepthPass(); virtual void CanMerge();
+    virtual void SetMaterialAlpha(); virtual void QMaterialAlpha(); virtual void GetRootName(); virtual void ForEachTexture(); virtual void QShader();
+    virtual void ClearUnusedMaterialValues(); virtual void ClarifyShader(); virtual void GetBaseTexture(); virtual void GetWaterFogPassList(); virtual void AcceptsEffectData();
+    virtual void PrecacheTextures();
     virtual uint32_t DetermineUtilityShaderDecl() const; // slot 61 (+0x1e8)
 
     char pad_0008[0x20];                    // NiShadeProperty body
@@ -147,11 +147,11 @@ public:
     virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary(); virtual void LinkObject(); virtual void RegisterStreamables();
     virtual void SaveBinary(); virtual void IsEqual(); virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip();
     virtual void GetStreamableRTTI(); virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
-    virtual void Unk40(); virtual void Unk41(); virtual void Unk42(); virtual void Unk43(); virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void Unk45(); virtual void Unk46(); virtual void Unk47(); virtual void Unk48(); virtual void Unk49();
-    virtual void Unk50(); virtual void Unk51(); virtual void Unk52(); virtual void Unk53(); virtual void Unk54();
-    virtual void Unk55(); virtual void Unk56(); virtual void Unk57(); virtual void Unk58(); virtual void Unk59();
-    virtual void Unk60(); virtual void GetCustomIndexBuffer(); virtual void IsBSCombinedTriShape();
+    virtual void UpdateControllers(); virtual void PerformOp(); virtual void AttachProperty(); virtual void SetMaterialNeedsUpdate(); virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled(); virtual void GetObjectByName(); virtual void SetSelectiveUpdateFlags(); virtual void UpdateDownwardPass(); virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass(); virtual void UpdateWorldBound(); virtual void UpdateWorldData(); virtual void UpdateTransformAndBounds(); virtual void UpdateTransforms();
+    virtual void PreAttachUpdate(); virtual void PostAttachUpdate(); virtual void OnVisible(); virtual void UpdatePropertyControllers(); virtual void GetSegmentData();
+    virtual void SetSegmentData(); virtual void GetCustomIndexBuffer(); virtual void IsBSCombinedTriShape();
     virtual BSMergeInstancedTriShape* IsBSMergeInstancedTriShape(); // slot 63 (+0x1f8)
 
     char pad_0008[0x100];          // 0x08..0x108

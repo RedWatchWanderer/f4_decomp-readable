@@ -48,18 +48,18 @@ extern "C" void* hclShape_vftable;
 
 struct hclShape {
     void* vftable;
-    uint32_t unk08;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0c;
-    uint32_t unk10;
+    uint32_t m_type_m_storage;
 };
 
 extern "C" hclShape* hclShape_ctor_hclShapeType(hclShape* self, uint32_t arg)
 {
     void* vt = &hclShape_vftable;
-    self->unk08 = 0xffff0001U;
+    self->m_memSizeAndRefCount = 0xffff0001U;
     self->vftable = vt;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->unk10 = arg;
+    self->m_type_m_storage = arg;
     return self;
 }
 }   // namespace ns_hclShape_ctor_hclShapeType

@@ -13,8 +13,8 @@ namespace ns_hclPlaneShape_getClosestPoint4 {
 class hclShape : public hkReferencedObject
 {
 public:
-    virtual void vfunc01();
-    virtual void vfunc02();
+    virtual void createTransformedShapeVirtual();
+    virtual void getClosestPointVirtual();
     virtual void vfunc03();
     virtual void vfunc04();
     virtual void vfunc05();
@@ -94,8 +94,8 @@ namespace ns_hclPlaneShape_getClosestPoint4Virtual {
 class hclShape : public hkReferencedObject
 {
 public:
-    virtual void vfunc01();
-    virtual void vfunc02();
+    virtual void createTransformedShapeVirtual();
+    virtual void getClosestPointVirtual();
     virtual void vfunc03();
     virtual void vfunc04();
     virtual void vfunc05();

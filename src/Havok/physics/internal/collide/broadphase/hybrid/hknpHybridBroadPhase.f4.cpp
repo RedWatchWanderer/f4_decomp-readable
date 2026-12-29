@@ -2070,7 +2070,7 @@ class hknpCollisionFilter : public hkReferencedObject
 {
 public:
     virtual ~hknpCollisionFilter();
-    virtual void unknown020();
+    virtual void filterBodyPairs();
     virtual void unknown028();
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, unsigned char layerIndex) const;
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, const hknpQueryFilterData& queryFilterData, const hknpBody& body) const;
@@ -2824,9 +2824,9 @@ class hknpCollisionFilter
 public:
     virtual ~hknpCollisionFilter();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void filterBodyPairs();
     virtual void unknown028();
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, unsigned char layerIndex) const;
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, const hknpQueryFilterData& queryFilterData, const hknpBody& body) const;
@@ -2839,8 +2839,8 @@ class hknpShapeTagCodec
 public:
     virtual ~hknpShapeTagCodec();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void overrideInitialFilterData(hknpCollisionQueryType::Enum queryType, const hknpBody* body, const hknpShape* targetShape, hknpQueryFilterData* targetShapeFilterData) const;
 };
 
@@ -2934,7 +2934,7 @@ public:
 // src: PDB 1.10.155 (the triangle shape: its size; the rest is a gap named by its offset)
 struct hknpTriangleShape : public hkReferencedObject
 {
-    uint8_t unknown010[0xe0];
+    uint8_t getClassType[0xe0];
 };
 
 // src: PDB 1.10.155 (the in-place triangle shape: its buffer and constructor)
@@ -3025,7 +3025,7 @@ __forceinline hknpCollisionQueryContext::~hknpCollisionQueryContext()
 class hknpWorld : public hkReferencedObject
 {
 public:
-    uint8_t unknown010[0x1f0];
+    uint8_t getClassType[0x1f0];
     hknpCollisionQueryDispatcherBase* m_collisionQueryDispatcher;
     uint8_t unknown208[0x430];
     hkRefPtr<hknpShapeTagCodec> m_shapeTagCodec;
@@ -7439,7 +7439,7 @@ class hknpShape
 public:
     uint8_t unknown000[0x14];
     float m_convexRadius;
-    uint8_t unknown018[0x18];
+    uint8_t deleteThisReferencedObject[0x18];
 };
 
 // src: PDB 1.10.155 (the body: its members at their offsets)
@@ -7472,9 +7472,9 @@ class hknpCollisionFilter
 public:
     virtual ~hknpCollisionFilter();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void filterBodyPairs();
     virtual void unknown028();
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, const hknpQueryFilterData& queryFilterData, const hknpBody& body) const;
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, hknpBodyId queryBodyId, hknpBodyId targetBodyId) const;
@@ -7486,8 +7486,8 @@ class hknpShapeTagCodec
 public:
     virtual ~hknpShapeTagCodec();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void overrideInitialFilterData(hknpCollisionQueryType::Enum queryType, const hknpBody* body, const hknpShape* targetShape, hknpQueryFilterData* targetShapeFilterData) const;
 };
 
@@ -8016,12 +8016,12 @@ class hknpShape
 {
 public:
     virtual ~hknpShape();
-    virtual void unknown008(); virtual void unknown010(); virtual void unknown018(); virtual void unknown020();
-    virtual void unknown028(); virtual void unknown030(); virtual void unknown038(); virtual void unknown040();
-    virtual void unknown048(); virtual void unknown050(); virtual void unknown058(); virtual void unknown060();
-    virtual void unknown068(); virtual void unknown070(); virtual void unknown078(); virtual void unknown080();
-    virtual void unknown088(); virtual void unknown090(); virtual void unknown098(); virtual void unknown0a0();
-    virtual void unknown0a8(); virtual void unknown0b0();
+    virtual void unknown008(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void getType();
+    virtual void calcSize(); virtual void calcAabb(); virtual void getMutationSignals(); virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices(); virtual void getSupportingVertex(); virtual void convertVertexIdsToVertices(); virtual void getNumberOfFaces();
+    virtual void getFaceInfo(); virtual void getFaceVertices(); virtual void getSupportingFace(); virtual void calcMinAngleBetweenFaces();
+    virtual void getSignedDistances(); virtual void getSignedDistanceContacts(); virtual void createShapeKeyMask(); virtual void getShapeKeys();
+    virtual void getLeafShapes(); virtual void castRayImpl();
     virtual void queryPointImpl(struct hknpCollisionQueryContext* queryContext, const struct hknpPointQuery& query, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo, class hknpCollisionQueryCollector* collector) const;
 
     uint8_t unknownData008[0xc];
@@ -8034,10 +8034,10 @@ class hknpBody
 {
 public:
     hkTransformf m_transform;
-    uint8_t unknown040[4];
+    uint8_t getNumberOfSupportVertices[4];
     hkPadSpu<unsigned int> m_collisionFilterInfo;
     const hknpShape* m_shape;
-    uint8_t unknown050[0x10];
+    uint8_t getSupportingVertex[0x10];
     hknpBodyId m_id;
     uint8_t unknown064[0xc];
     hknpMaterialId m_materialId;
@@ -8059,9 +8059,9 @@ class hknpCollisionFilter
 public:
     virtual ~hknpCollisionFilter();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void filterBodyPairs();
     virtual void unknown028();
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, const hknpQueryFilterData& queryFilterData, const hknpBody& body) const;
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, hknpBodyId queryBodyId, hknpBodyId targetBodyId) const;
@@ -8073,8 +8073,8 @@ class hknpShapeTagCodec
 public:
     virtual ~hknpShapeTagCodec();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void overrideInitialFilterData(hknpCollisionQueryType::Enum queryType, const hknpBody* body, const hknpShape* targetShape, hknpQueryFilterData* targetShapeFilterData) const;
 };
 
@@ -8222,7 +8222,7 @@ namespace
     struct PointQueryVisitor
     {
         hkSimdFloat32 m_maxDistSquared;
-        uint8_t unknown010[0x1e0];
+        uint8_t getClassType[0x1e0];
         hknpCollisionQueryContext m_queryContext;
         const hknpPointQuery& m_query;
         const hknpBody* m_bodies;
@@ -8500,9 +8500,9 @@ class hkMemoryAllocator
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
 	virtual void bufFree(void* p, int numBytes);  // 20
 };
 
@@ -8584,7 +8584,7 @@ class hkLifoAllocator
 
 public:
     void* unk00;
-    void* unk08;
+    void* m_impl;
     int m_slabSize;
     void* m_cur;
     void* m_end;

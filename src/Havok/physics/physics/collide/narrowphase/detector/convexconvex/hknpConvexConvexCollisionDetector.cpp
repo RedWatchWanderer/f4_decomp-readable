@@ -49,7 +49,7 @@ void hknpContactJacobianUtil_setManifoldCollisionCache(hknpContactSolverType::En
 struct hknpCollisionDetector
 {
     virtual void unknown0();
-    virtual void unknown1();
+    virtual void collide();
 };
 
 struct hknpConvexConvexCollisionDetector : hknpCollisionDetector

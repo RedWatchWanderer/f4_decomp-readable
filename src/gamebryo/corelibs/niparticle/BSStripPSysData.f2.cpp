@@ -20,26 +20,26 @@ public:
     void* unk18;
     void* unk20;
     void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
+    void* m_pkRotations;
+    void* pPositions;
+    void* pColors;
+    void* m_pfRadii;
+    void* m_pfSizes;
+    void* m_pfRotationAngles;
+    void* m_pkRotationAxes;
+    void* m_pkSubTextureOffsets;
+    void* m_pucTextureIndices;
     void* unk78;
     void* unk80;
     void* unk88;
-    void* unk90;
-    void* unk98;
+    void* m_pkParticleInfo;
+    void* m_pfRotationSpeeds;
     void* unkA0;
     void* unkA8;
-    void* unkB0;
+    void* pStripList;
     float startCapSize;      // B8
     float endCapSize;        // BC
-    uint32_t unkC0;
+    uint32_t fPointAge;
     uint16_t maxPointCount;  // C4
     bool doZPrepass;         // C6
 };

@@ -378,7 +378,7 @@ struct BSDynamicLines
     uint8_t unknown000[0x170];
     uint32_t uiDynamicDataSize;
     uint8_t unknown174[0xc];
-    void* unknown180;
+    void* pDynamicData;
 };
 
 void* NiMalloc_uint64(uint64_t);  // _NiMalloc (src: PDB 1.10.155)
@@ -391,10 +391,10 @@ void BSDynamicLines::SetDynamicDataSize(uint32_t dynamicDataSize)
 
     if (dynamicDataSize != this->uiDynamicDataSize)
     {
-        NiFree_NiMemoryDefines(this->unknown180);
+        NiFree_NiMemoryDefines(this->pDynamicData);
         object = NiMalloc_uint64((uint64_t)dynamicDataSize);
         this->uiDynamicDataSize = dynamicDataSize;
-        this->unknown180 = object;
+        this->pDynamicData = object;
         return;
     }
     this->uiDynamicDataSize = dynamicDataSize;
@@ -519,10 +519,10 @@ struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(v
 // src: RTTI BSDynamicLines. Explicit ABI storage view; component headers remain unknown.
 struct BSDynamicLines {const void* vtable;
 void* field8;
-void* field10;
-void* field18;
-void* field20;
-void* field28;
+void* m_kName_pData;
+void* m_spControllers_m_pObject;
+void* pExtra;
+void* m_pkParent;
 void* field30;
 void* field38;
 void* field40;
@@ -549,17 +549,17 @@ void* fielde0;
 void* fielde8;
 void* fieldf0;
 void* fieldf8;
-void* field100;
-void* field108;
-void* field110;
+void* m_spCollisionObject_m_pObject;
+void* m_uFlags_Flags;
+void* uiUserData;
 void* field118;
 void* field120;
 void* field128;
 void* field130;
 void* field138;
-void* field140;
+void* spSkinInstance_m_pObject;
 void* resource;
-void* field150;
+void* uiVertexDesc;
 void* field158;
 void* field160;
 void* field168;

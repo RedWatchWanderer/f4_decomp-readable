@@ -241,8 +241,8 @@ class hkMemoryAllocator
 {
 public:
     virtual ~hkMemoryAllocator();
-    virtual void* v1();
-    virtual void* v2();
+    virtual void* blockAlloc();
+    virtual void* blockFree();
     virtual void* bufAlloc(int& reqNumBytesInOut);
 };
 
@@ -599,9 +599,9 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkLifoAllocator {
 
 struct hkMemoryAllocator {
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void v2();
-    virtual void v3();
+    virtual void bufAlloc();
     virtual void blockFree(void* p, int32_t numBytes);
 };
 

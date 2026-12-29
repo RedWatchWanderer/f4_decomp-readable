@@ -120,7 +120,7 @@ public:
     void* projectedTexture;
     unsigned char unk160[0x11];
     bool specialList, field172, portalStrict;
-    unsigned char unk174;
+    unsigned char bShowDebugTexture;
     bool field175, affectWater, field177, specular, attenuationOnly, zeroRoughness, suppressRim;
     unsigned char unk17C[2];
     bool excludeFromPointLuminance;

@@ -1075,9 +1075,9 @@ struct CombatInventory
     Arr18 InventoryArray[7];
     unsigned char mb0;
     uint8_t padb1[0x17];
-    void* mc8;
+    void* SecondaryItemArray_pBuffer;
     uint8_t padd0[0x8];
-    int md8;
+    int SecondaryItemArray_iSize;
     uint8_t paddc[0x14];
     unsigned char mf0;
     uint8_t padf1[0x27];
@@ -2339,13 +2339,13 @@ class CombatController;
 class CombatInventoryItem : public NiRefObject
 {
 public:
-    virtual void Unk02() = 0;
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void GetObjectType() = 0;
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual void GetEquipRange();
     virtual float CalculateScore(CombatController* apController) = 0;  // +0x48
 
     void* pUnk10;
@@ -3437,10 +3437,10 @@ class CombatInventoryItem
 {
 public:
     virtual ~CombatInventoryItem();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Unk05();
     virtual float GetMinRange() const;      // +0x30
     virtual float GetOptimalRange() const;  // +0x38
@@ -7295,9 +7295,9 @@ namespace ns_BSScrapArray_CombatInventoryItem_ctor {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
 class BSScrapArrayAllocator {
 public:
-    void* field_00;
-    void* field_08;
-    uint32_t field_10;
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 struct ScrapArray {
@@ -7311,9 +7311,9 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 // Constructs an empty scratch array and reserves room for the requested number of eight byte items.
 ScrapArray* BSScrapArray_CombatInventoryItem_ctor(ScrapArray* array, uint32_t capacity)
 {
-    array->allocator.field_00 = 0;
-    array->allocator.field_08 = 0;
-    array->allocator.field_10 = 0;
+    array->allocator.pScrapHeap = 0;
+    array->allocator.pBuffer = 0;
+    array->allocator.uiAllocSize = 0;
     BSTArrayBase_ctor(&array->base);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
     BSTArrayBase_InitialReserve(&array->base, functor, capacity, 8);

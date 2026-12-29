@@ -18,23 +18,23 @@ struct BSThread {
     uint32_t unk08;
     uint32_t unk0c;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t CriticalSection_CriticalSection_OwningThread;
+    uint64_t CriticalSection_CriticalSection_LockSemaphore;
+    uint64_t CriticalSection_CriticalSection_SpinCount;
+    uint64_t m_ThreadHandle;
+    uint64_t m_ParentHandle;
     uint64_t unk40;
-    uint8_t unk48;
+    uint8_t bThreadIsActive;
 };
 
 extern "C" BSThread* BSThread_ctor(BSThread* self)
 {
     self->vtable = &BSThread_vftable;
     InitializeCriticalSection(&self->unk08);
-    self->unk30 = 0;
-    self->unk38 = 0;
+    self->m_ThreadHandle = 0;
+    self->m_ParentHandle = 0;
     self->unk40 = 0;
-    self->unk48 = 0;
+    self->bThreadIsActive = 0;
     return self;
 }
 }   // namespace ns_BSThread_ctor

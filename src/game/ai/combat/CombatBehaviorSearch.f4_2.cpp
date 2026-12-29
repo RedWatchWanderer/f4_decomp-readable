@@ -322,8 +322,8 @@ class CombatPath : public CombatObject
 {
 public:
 	virtual void Start();                                      // slot 7
-	virtual void vf08(); virtual void vf09(); virtual void vf10(); virtual void vf11();
-	virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15(); virtual void vf16();
+	virtual void vf08(); virtual void vf09(); virtual void GetPathDistance(); virtual void CheckFinalPathSegment();
+	virtual void CalculatePathLocation(); virtual void vf13(); virtual void vf14(); virtual void SetAccelerationDecelerationMult(); virtual void GetPathRequest();
 	virtual BSPathingRequest* GetPathingRequest();             // slot 17
 	enum SPEED {};
 };

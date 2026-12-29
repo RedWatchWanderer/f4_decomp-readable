@@ -130,10 +130,10 @@ class NiBinaryStream {
 public:
     virtual ~NiBinaryStream();
     virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual size_t WriteBytes(const void* pvBuffer, unsigned int uiBytes);  // +0x30
 
     size_t m_uiAbsoluteCurrentPos;  // +0x08
@@ -656,18 +656,18 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_pkUOffsetKeys;
     uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
+    uint64_t m_pkVOffsetKeys;
+    uint32_t m_eVOffsetType;
     unsigned int m_uiNumUTilingKeys;          // 34
     NiFloatKey* m_pkUTilingKeys;              // 38
     NiAnimationKey::KeyType m_eUTilingType;   // 40
-    uint32_t unk44;
-    uint64_t unk48;
+    uint32_t m_uiNumVTilingKeys;
+    uint64_t m_pkVTilingKeys;
     uint64_t unk50;
     uint64_t unk58;
-    uint32_t unk60;
+    uint32_t m_fLastVTiling;
     uint16_t unk64;
     unsigned char m_ucUTilingSize;            // 66
 };

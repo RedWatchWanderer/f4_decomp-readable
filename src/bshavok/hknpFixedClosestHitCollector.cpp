@@ -97,22 +97,22 @@ extern __m128 g_vectorfConstants_34_m128_f32_0;
 struct hknpFixedClosestHitCollector
 {
     uint64_t unknown000;
-    uint32_t unknown008;
+    uint32_t m_hints;
     uint32_t unknown00c;
     __m128 unknown010;
-    uint64_t unknown020;
-    uint32_t unknown028;
-    uint32_t unknown02c;
-    uint32_t unknown030;
+    uint64_t Results_m_data;
+    uint32_t Results_m_size;
+    uint32_t Results_m_capacityAndFlags;
+    uint32_t iLargestFractionIdx;
     uint32_t unknown034;
 };
 
 void hknpFixedClosestHitCollector_reset(hknpFixedClosestHitCollector* object)
 {
-    object->unknown028 = 0;
+    object->Results_m_size = 0;
     __m128 value = g_vectorfConstants_34_m128_f32_0;
-    object->unknown008 = 0;
-    object->unknown030 = 0x7fffffff;
+    object->m_hints = 0;
+    object->iLargestFractionIdx = 0x7fffffff;
     object->unknown010 = value;
 }
 }   // namespace ns_hknpFixedClosestHitCollector_reset

@@ -148,14 +148,14 @@ public:
     virtual hkResult v0() = 0;
     virtual hkResult v1() = 0;
     virtual hkResult v2() = 0;
-    virtual hkResult v3() = 0;
-    virtual hkResult v4() = 0;
-    virtual hkResult v5() = 0;
-    virtual hkResult v6() = 0;
-    virtual hkResult v7() = 0;
+    virtual hkResult addGeometryInstance() = 0;
+    virtual hkResult setGeometryPickable() = 0;
+    virtual hkResult setGeometryVisibility() = 0;
+    virtual hkResult setGeometryColor() = 0;
+    virtual hkResult setGeometryTransparency() = 0;
     virtual hkResult v8() = 0;
     virtual hkResult v9() = 0;
-    virtual hkResult v10() = 0;
+    virtual hkResult updateGeometries() = 0;
     virtual hkResult skinGeometry(hkUint64* ids, int numIds, const hkMatrix4f* poseModel, int numPoseModel, const hkMatrix4f& worldFromModel, int tag) = 0;
 
     hkResult skinGeometry(hkUint64* ids, int numIds, const hkQsTransformf* poseModel, int numPoseModel, const hkQsTransformf& worldFromModel, int tag);

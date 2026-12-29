@@ -134,7 +134,7 @@ public:
         }
     }
     virtual void v08() {}
-    virtual void v10() {}
+    virtual void getClassType() {}
     virtual void deleteThis() const { delete this; }
 };
 

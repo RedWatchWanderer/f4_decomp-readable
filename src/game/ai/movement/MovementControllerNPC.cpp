@@ -97,7 +97,7 @@ struct MovementControllerNPC
     uint8_t pad159[0x17];
     unsigned char m170; // +0x170
     uint8_t pad171[0x17];
-    Object2* m188; // +0x188
+    Object2* spIdleMessage_pPtr; // +0x188
 };
 
 struct Object2
@@ -166,10 +166,10 @@ MovementControllerNPC::~MovementControllerNPC()
     MovementControllerAI_UnregisterInterface(this, IMovementMessageInterface_TypeString);
     MovementControllerAI_UnregisterInterface(this, IMovementQueryAnimDeltas_TypeString);
     etMemContextS = value;
-    if (this->m188 != 0)
+    if (this->spIdleMessage_pPtr != 0)
     {
-        Object2* value10 = this->m188;
-        if (_InterlockedDecrement((long*)&this->m188->m8) == 0)
+        Object2* value10 = this->spIdleMessage_pPtr;
+        if (_InterlockedDecrement((long*)&this->spIdleMessage_pPtr->m8) == 0)
         {
             value10->vf0(1);
         }
@@ -1211,12 +1211,12 @@ class MovementControllerNPC
 {
 public:
     virtual ~MovementControllerNPC();
-    virtual void Slot1();
+    virtual void RegisterInterface();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
+    virtual void UnregisterInterface();
+    virtual void QCurrentState();
+    virtual void Init();
     virtual bool GetGraphDriven();
 
     char pad08[0x68 - 0x08];
@@ -1306,18 +1306,18 @@ namespace ns_MovementControllerNPC_FinishLoadGame {
 class MovementAgent {
 public:
     virtual ~MovementAgent();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0a();
-    virtual void Unk0b();
-    virtual void Unk0c();
+    virtual void GetAgentType();
+    virtual void GetAgentSaveType();
+    virtual void GetPipelineStageInterface();
+    virtual void RegisterWithController();
+    virtual void GetDebugRenderingInterface();
+    virtual void Activate();
+    virtual void Init();
+    virtual void Kill();
+    virtual void Deactivate();
+    virtual void UnregisterWithController();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void FinishLoadGame();
 };
 
@@ -2208,7 +2208,7 @@ class MovementControllerAI
 {
 public:
     virtual void unk00();
-    virtual void unk08();
+    virtual void RegisterInterface();
     virtual void unk10();
     virtual IMovementSetState* GetRegisteredState(const BSFixedString& name);
     bool ActivateSet(const MovementControllerActiveSetDescription& aSet);
@@ -2224,7 +2224,7 @@ private:
 
     int unk150[0x12];
     int eMovementType;
-    int unk19c;
+    int eQueuedChange;
     bool bFlying;
     bool bControlsDriven;
 };
@@ -4265,9 +4265,9 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pNavMesh;
+    uint64_t pNavMeshes;
+    uint64_t spCell_pPtr;
     uint64_t unk28;
 };
 
@@ -4290,7 +4290,7 @@ struct OptWarpToMessage
 {
     BSPathingLocation kLocation;
     OptWarpPoint kPoint;
-    uint32_t unk3C;
+    uint32_t uiMessageCount;
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -5983,18 +5983,18 @@ class MovementAgent
 {
 public:
     virtual void* vf0(int);
-    virtual void vf8();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
-    virtual void vf28();
-    virtual void vf30();
-    virtual void vf38();
-    virtual void vf40();
-    virtual void vf48();
-    virtual void vf50();
-    virtual void vf58();
-    virtual void vf60(void*);
+    virtual void GetAgentType();
+    virtual void GetAgentSaveType();
+    virtual void GetPipelineStageInterface();
+    virtual void RegisterWithController();
+    virtual void GetDebugRenderingInterface();
+    virtual void Activate();
+    virtual void Init();
+    virtual void Kill();
+    virtual void Deactivate();
+    virtual void UnregisterWithController();
+    virtual void SaveGame();
+    virtual void LoadGame(void*);
     int refCount;
 };
 
@@ -6142,7 +6142,7 @@ int LoadAgent::operator()(BSPathingStreamRead& arReadBuffer)
 
     if (spagent.ptr != 0)
     {
-        spagent.ptr->vf60(&arReadBuffer);
+        spagent.ptr->LoadGame(&arReadBuffer);
     }
     else
     {
@@ -9190,7 +9190,7 @@ public:
 class MovementMessage
 {
 public:
-    virtual void v00(); virtual void v01();
+    virtual void v00(); virtual void GetMessageType();
     virtual uint32_t GetType() const;
     virtual void Write(BSPathingStreamWrite& arStream) const;
 };

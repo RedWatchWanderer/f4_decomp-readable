@@ -2626,12 +2626,12 @@ public:
 };
 
 struct RADIO_DATA {
-    RADIO_DATA() : fFrequency(0), fUnk04(0), fRange(0), unk0C(false) {}
+    RADIO_DATA() : fFrequency(0), fUnk04(0), fRange(0), bIgnoreDistanceCheck(false) {}
 
     float fFrequency;
     float fUnk04;
     float fRange;
-    bool unk0C;
+    bool bIgnoreDistanceCheck;
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -3033,7 +3033,7 @@ BSContainer::ForEachResult RangeVisitor::RadioManager_lambda_2b1b7881_operator_c
             if (sptransRef)
                 bhasData = sptransRef->GetTransmitterData(radioData);
         }
-        if (bhasData && !radioData.unk0C) {
+        if (bhasData && !radioData.bIgnoreDistanceCheck) {
             float ffrequency = radioData.fFrequency;
             if (ffrequency >= BGSAudio::QPipboyRadioMinFrequency() && !(ffrequency > BGSAudio::QPipboyRadioMaxFrequency())) {
                 bool binRange = false;
@@ -3077,12 +3077,12 @@ public:
 };
 
 struct RADIO_DATA {
-    RADIO_DATA() : fFrequency(0), fUnk04(0), unk08(0), unk0C(false) {}
+    RADIO_DATA() : fFrequency(0), fUnk04(0), fMaxWeakSignalRange(0), bIgnoreDistanceCheck(false) {}
 
     float fFrequency;
     float fUnk04;
-    uint32_t unk08;
-    bool unk0C;
+    uint32_t fMaxWeakSignalRange;
+    bool bIgnoreDistanceCheck;
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -3704,7 +3704,7 @@ inline void FreeGameMemory(void* apMemory)
 class TeleportPath
 {
 public:
-    uint64_t unk00;
+    uint64_t Spaces_pBuffer;
     float ComputeLength();
 };
 

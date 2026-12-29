@@ -603,7 +603,7 @@ public:
     virtual ~bhkICharOrientationController();
     virtual void SetSizeImpl(); virtual void UpdateSupportQueryLocationsImpl(); virtual void AddToClosestSupportImpl(); virtual void AdjustCastBasedOnSupportImpl(); virtual void AdjustMovingBumpedObjectImpl();
     virtual void ApplyRotationForBumpedCharacterImpl(); virtual void IsContactPointTooHighImpl(); virtual void CalculatePitchAndRollImpl(); virtual void ResetSupportImpl(); virtual void IsReleasableImpl();
-    virtual void UpdateSupportedImpl(); virtual void vf60();
+    virtual void UpdateSupportedImpl(); virtual void SetWorldImpl();
     virtual void UpdateNoSimImpl();
 };
 

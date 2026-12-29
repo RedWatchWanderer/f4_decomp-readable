@@ -785,9 +785,9 @@ class BSNavmeshInfo {
 public:
     uint64_t unk00;           // 0x00
     uint64_t unk08;           // 0x08
-    uint64_t unk10;           // 0x10
-    uint64_t unk18;           // 0x18
-    uint64_t unk20;           // 0x20
+    uint64_t pConnectedDoorsA;           // 0x10
+    uint64_t pAdjacentMeshesA;           // 0x18
+    uint64_t AdjacentDynamicMeshesA_pBuffer;           // 0x20
     uint64_t unk28;           // 0x28
     uint64_t unk30;           // 0x30
     uint64_t unk38;           // 0x38
@@ -816,8 +816,8 @@ public:
 class CombatCoverEdgeSegment {
 public:
     uint64_t unk00;           // 0x00
-    uint64_t unk08;           // 0x08
-    uint64_t unk10;           // 0x10
+    uint64_t fOffsetArray;           // 0x08
+    uint64_t fLOSOffsetArray;           // 0x10
 };
 
 class CombatObject {
@@ -851,8 +851,8 @@ public:
     uint64_t unk20;                    // 0x20
     uint16_t unk28;                    // 0x28
     uint8_t ucActorLowCoverHeight;     // 0x2A
-    uint8_t unk2B;                     // 0x2B
-    uint8_t unk2C;                     // 0x2C
+    uint8_t ucActorLowNarrowCoverHeight;                     // 0x2B
+    uint8_t ucActorMidCoverHeight;                     // 0x2C
     uint8_t ucActorHighCoverHeight;    // 0x2D
     uint16_t unk2E;                    // 0x2E
     uint64_t unk30;                    // 0x30
@@ -860,10 +860,10 @@ public:
     uint64_t unk40;                    // 0x40
     uint64_t unk48;                    // 0x48
     uint64_t unk50;                    // 0x50
-    uint64_t unk58;                    // 0x58
+    uint64_t SecondaryThreatArray_pBuffer;                    // 0x58
     uint64_t unk60;                    // 0x60
     uint64_t unk68;                    // 0x68
-    uint64_t unk70;                    // 0x70
+    uint64_t spAimController_m_pObject;                    // 0x70
 };
 
 class CombatCoverSearchArray {

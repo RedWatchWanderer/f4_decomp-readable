@@ -571,7 +571,7 @@ public:
     uint16_t f08;                   // 0x08
     uint16_t m_sizeHint;            // 0x0a allocation size kept by the owner
     uint32_t f0c;                   // 0x0c
-    uint64_t f10;                   // 0x10
+    uint64_t m_streamReader_m_pntr;                   // 0x10
     uint64_t f18;                   // 0x18
 };
 

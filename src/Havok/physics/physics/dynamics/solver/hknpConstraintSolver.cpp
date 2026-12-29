@@ -49,28 +49,28 @@ struct hknpCsUint8Writer;
 struct hknpCsJacRange
 {
     uint8_t unknown000[0x10];
-    hknpCsJacRange* unknown010;
-    uint8_t unknown018[0x8];
-    uint8_t unknown020;
+    hknpCsJacRange* m_next;
+    uint8_t deleteThisReferencedObject[0x8];
+    uint8_t m_solverId;
 };
 
 struct hknpConstraintSolver
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual hknpCsJacRange* allocateTemps(hknpCsJacRange* jacRange, hknpCsUint8Writer** writers);
 };
 
 hknpCsJacRange* hknpConstraintSolver_allocateTemps(hknpConstraintSolver* object, hknpCsJacRange* jacRange, hknpCsUint8Writer** writers)
 {
-    uint8_t value = jacRange->unknown020;
+    uint8_t value = jacRange->m_solverId;
     hknpCsJacRange* next = jacRange;
     do
     {
-        next = next->unknown010;
-    } while (next != NULL && next->unknown020 == value);
+        next = next->m_next;
+    } while (next != NULL && next->m_solverId == value);
     return next;
 }
 }   // namespace ns_hknpConstraintSolver_allocateTemps
@@ -88,9 +88,9 @@ struct hknpIdxRange;
 struct hknpCsJacRange
 {
     uint8_t unknown000[0x10];
-    const hknpCsJacRange* unknown010;
+    const hknpCsJacRange* m_next;
     uint8_t unknown018[0x8];
-    uint8_t unknown020;
+    uint8_t m_solverId;
 };
 
 struct hknpConstraintSolver
@@ -100,12 +100,12 @@ struct hknpConstraintSolver
 
 const hknpCsJacRange* hknpConstraintSolver_solveJacobians(hknpConstraintSolver* object, const hknpSimulationThreadContext& tl, const hknpSolverStepInfo& stepInfo, const hknpSolverStep& solverStep, const hknpCsJacRange* jacRange, hknpSolverVelocity* solverVelA, hknpSolverVelocity* solverVelB, const hknpIdxRange& motionEntryA, const hknpIdxRange& motionEntryB)
 {
-    uint8_t type = jacRange->unknown020;
+    uint8_t type = jacRange->m_solverId;
     const hknpCsJacRange* current = jacRange;
     do
     {
-        current = current->unknown010;
-    } while (current != nullptr && current->unknown020 == type);
+        current = current->m_next;
+    } while (current != nullptr && current->m_solverId == type);
     return current;
 }
 }   // namespace ns_hknpConstraintSolver_solveJacobians

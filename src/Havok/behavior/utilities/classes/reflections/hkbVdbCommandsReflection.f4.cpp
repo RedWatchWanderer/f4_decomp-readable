@@ -366,7 +366,7 @@ struct hkObjArray {
 class __declspec(novtable) hkbBehaviorGraphInternalStateInfo : public hkReferencedObject {
 public:
     virtual ~hkbBehaviorGraphInternalStateInfo();
-    uint64_t unk10;                                   // +0x10
+    uint64_t m_characterId;                                   // +0x10
     hkRefPtr<hkReferencedObject> m_unk18;             // +0x18
     hkObjArray<hkRefPtr<hkReferencedObject> > m_unk20; // +0x20
     hkPodArray<uint16_t> m_unk30;                     // +0x30
@@ -524,7 +524,7 @@ struct hkObjArray {
 class __declspec(novtable) hkbSetBehaviorCommand : public hkReferencedObject {
 public:
     virtual ~hkbSetBehaviorCommand();
-    uint64_t unk10;                                   // +0x10
+    uint64_t m_characterId;                                   // +0x10
     hkRefPtr<hkReferencedObject> m_unk18;             // +0x18
     hkRefPtr<hkReferencedObject> m_unk20;             // +0x20
     hkObjArray<hkRefPtr<hkReferencedObject> > m_unk28; // +0x28

@@ -51,11 +51,11 @@ public:
 class BSPathingCell {
 public:
     virtual ~BSPathingCell();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
+    virtual void GetType();
+    virtual void Write();
+    virtual void Read();
+    virtual void FixupNumericID();
+    virtual void IsEqual();
     virtual void GetHeightQuery(BSTSmartPointer<IHeightQuery>& arspQuery) const;
     volatile long uiRefCount;   // 08
 };

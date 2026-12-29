@@ -440,7 +440,7 @@ public:
     virtual void v00();
     virtual void v08();
     virtual void v10();
-    virtual void v18();
+    virtual void addGeometryInstance();
     virtual hkResult setGeometryPickable(hkBool isPickable, unsigned __int64 id, int tag);
 };
 
@@ -479,9 +479,9 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
+    virtual void addGeometryInstance();
+    virtual void setGeometryPickable();
+    virtual void setGeometryVisibility();
     virtual hkResult setGeometryColor(unsigned int color, unsigned __int64 id, int tag);
 };
 
@@ -533,11 +533,11 @@ public:
     virtual void v00();
     virtual void v08();
     virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
-    virtual void v38();
+    virtual void addGeometryInstance();
+    virtual void setGeometryPickable();
+    virtual void setGeometryVisibility();
+    virtual void setGeometryColor();
+    virtual void setGeometryTransparency();
     virtual void v40();
     virtual hkResult updateGeometry(hkTransformf const& transform, unsigned __int64 id, int tag);
 };
@@ -588,11 +588,11 @@ public:
     virtual void v00();
     virtual void v08();
     virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
-    virtual void v38();
+    virtual void addGeometryInstance();
+    virtual void setGeometryPickable();
+    virtual void setGeometryVisibility();
+    virtual void setGeometryColor();
+    virtual void setGeometryTransparency();
     virtual hkResult updateGeometry(hkMatrix4f const& transform, unsigned __int64 id, int tag);
 };
 
@@ -681,9 +681,9 @@ public:
 class hkDebugDisplayHandler
 {
 public:
-    virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();
-    virtual void vf04(); virtual void vf05(); virtual void vf06(); virtual void vf07();
-    virtual void vf08(); virtual void vf09(); virtual void vf10();
+    virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void addGeometryInstance();
+    virtual void setGeometryPickable(); virtual void setGeometryVisibility(); virtual void setGeometryColor(); virtual void setGeometryTransparency();
+    virtual void vf08(); virtual void vf09(); virtual void updateGeometries();
     virtual hkResult skinGeometry(unsigned __int64* ids, int numIds, const hkMatrix4f* poseModel, int numPoseModel, const hkMatrix4f& worldFromModel, int tag);
 };
 
@@ -762,17 +762,17 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void addGeometryInstance();
+    virtual void setGeometryPickable();
+    virtual void setGeometryVisibility();
+    virtual void setGeometryColor();
+    virtual void setGeometryTransparency();
     virtual void Unk08();
     virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
+    virtual void updateGeometries();
+    virtual void skinGeometry();
+    virtual void addTextureSearchPath();
+    virtual void clearTextureSearchPaths();
     virtual hkResult removeGeometry(unsigned __int64 id, int tag, unsigned __int64 shapeIdHint);
 };
 
@@ -917,19 +917,19 @@ public:
     virtual void v00();
     virtual void v08();
     virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
-    virtual void v38();
+    virtual void addGeometryInstance();
+    virtual void setGeometryPickable();
+    virtual void setGeometryVisibility();
+    virtual void setGeometryColor();
+    virtual void setGeometryTransparency();
     virtual void v40();
     virtual void v48();
-    virtual void v50();
-    virtual void v58();
-    virtual void v60();
-    virtual void v68();
-    virtual void v70();
-    virtual void v78();
+    virtual void updateGeometries();
+    virtual void skinGeometry();
+    virtual void addTextureSearchPath();
+    virtual void clearTextureSearchPaths();
+    virtual void removeGeometry();
+    virtual void updateCamera();
     virtual hkResult displayPoint(hkVector4f const& position, unsigned int color, int id, int tag);
 };
 
@@ -979,20 +979,20 @@ public:
     virtual void v00();
     virtual void v08();
     virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
-    virtual void v38();
+    virtual void addGeometryInstance();
+    virtual void setGeometryPickable();
+    virtual void setGeometryVisibility();
+    virtual void setGeometryColor();
+    virtual void setGeometryTransparency();
     virtual void v40();
     virtual void v48();
-    virtual void v50();
-    virtual void v58();
-    virtual void v60();
-    virtual void v68();
-    virtual void v70();
-    virtual void v78();
-    virtual void v80();
+    virtual void updateGeometries();
+    virtual void skinGeometry();
+    virtual void addTextureSearchPath();
+    virtual void clearTextureSearchPaths();
+    virtual void removeGeometry();
+    virtual void updateCamera();
+    virtual void displayPoint();
     virtual hkResult displayLine(hkVector4f const& start, hkVector4f const& end, unsigned int color, int id, int tag);
 };
 
@@ -1042,21 +1042,21 @@ public:
     virtual void v00();
     virtual void v08();
     virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
-    virtual void v38();
+    virtual void addGeometryInstance();
+    virtual void setGeometryPickable();
+    virtual void setGeometryVisibility();
+    virtual void setGeometryColor();
+    virtual void setGeometryTransparency();
     virtual void v40();
     virtual void v48();
-    virtual void v50();
-    virtual void v58();
-    virtual void v60();
-    virtual void v68();
-    virtual void v70();
-    virtual void v78();
-    virtual void v80();
-    virtual void v88();
+    virtual void updateGeometries();
+    virtual void skinGeometry();
+    virtual void addTextureSearchPath();
+    virtual void clearTextureSearchPaths();
+    virtual void removeGeometry();
+    virtual void updateCamera();
+    virtual void displayPoint();
+    virtual void displayLine();
     virtual hkResult displayTriangle(hkVector4f const& a, hkVector4f const& b, hkVector4f const& c, unsigned int color, int id, int tag);
 };
 
@@ -1596,22 +1596,22 @@ public:
     virtual void v00();
     virtual void v08();
     virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
-    virtual void v38();
+    virtual void addGeometryInstance();
+    virtual void setGeometryPickable();
+    virtual void setGeometryVisibility();
+    virtual void setGeometryColor();
+    virtual void setGeometryTransparency();
     virtual void v40();
     virtual void v48();
-    virtual void v50();
-    virtual void v58();
-    virtual void v60();
-    virtual void v68();
-    virtual void v70();
-    virtual void v78();
-    virtual void v80();
-    virtual void v88();
-    virtual void v90();
+    virtual void updateGeometries();
+    virtual void skinGeometry();
+    virtual void addTextureSearchPath();
+    virtual void clearTextureSearchPaths();
+    virtual void removeGeometry();
+    virtual void updateCamera();
+    virtual void displayPoint();
+    virtual void displayLine();
+    virtual void displayTriangle();
     virtual hkResult displayText(char const* text, unsigned int color, int id, int tag);
 };
 
@@ -1661,23 +1661,23 @@ public:
     virtual void v00();
     virtual void v08();
     virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
-    virtual void v38();
+    virtual void addGeometryInstance();
+    virtual void setGeometryPickable();
+    virtual void setGeometryVisibility();
+    virtual void setGeometryColor();
+    virtual void setGeometryTransparency();
     virtual void v40();
     virtual void v48();
-    virtual void v50();
-    virtual void v58();
-    virtual void v60();
-    virtual void v68();
-    virtual void v70();
-    virtual void v78();
-    virtual void v80();
-    virtual void v88();
-    virtual void v90();
-    virtual void v98();
+    virtual void updateGeometries();
+    virtual void skinGeometry();
+    virtual void addTextureSearchPath();
+    virtual void clearTextureSearchPaths();
+    virtual void removeGeometry();
+    virtual void updateCamera();
+    virtual void displayPoint();
+    virtual void displayLine();
+    virtual void displayTriangle();
+    virtual void displayText();
     virtual hkResult display3dText(char const* text, hkVector4f const& pos, unsigned int color, int id, int tag);
 };
 
@@ -2373,7 +2373,7 @@ namespace ns_hkArray_hkDebugDisplayHandler_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };
@@ -2565,7 +2565,7 @@ namespace ns_hkArray_clearAndDeallocate_hkDebugDisplayHandler {
 struct hkMemoryAllocator {
     virtual void V0() = 0;
     virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
+    virtual void blockFree() = 0;
     virtual void V3() = 0;
     virtual void bufFree(void* p, int numBytes) = 0;
 };

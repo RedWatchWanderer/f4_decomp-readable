@@ -1028,9 +1028,9 @@ struct QueryTarget {
 struct hknpShapeTagCodec {
     virtual void vf00();
     virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void overrideInitialFilterData();
     virtual void decode(uint16_t shapeTag, int context, const void* body, const hknpShape* rootShape,
         const hknpShape* parentShape, uint32_t shapeKey, const hknpShape* shape, hknpQueryFilterData* filterData);
 };
@@ -3233,11 +3233,11 @@ public:
 
     virtual void* Destroy(unsigned int mode);
     virtual void Unk01();
-    virtual void Unk02(const void* hit);
-    virtual bool Unk03() const;
-    virtual int Unk04() const;
-    virtual const void* Unk05() const;
-    virtual void Unk06();
+    virtual void reset(const void* hit);
+    virtual bool addHit() const;
+    virtual int hasHit() const;
+    virtual const void* getNumHits() const;
+    virtual void getHits();
 
     uint32_t flags;
     __m128 distanceLimit;
@@ -3255,11 +3255,11 @@ public:
 
     virtual void* Destroy(unsigned int mode);
     virtual void Unk01();
-    virtual void Unk02(const void* hit);
-    virtual bool Unk03() const;
-    virtual int Unk04() const;
-    virtual const void* Unk05() const;
-    virtual void Unk06();
+    virtual void reset(const void* hit);
+    virtual bool addHit() const;
+    virtual int hasHit() const;
+    virtual const void* getNumHits() const;
+    virtual void getHits();
 
     hknpCollisionQueryCollector* childCollector;
 };
@@ -3614,8 +3614,8 @@ class hknpShape
 public:
     virtual ~hknpShape();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual int getType() const;
 
     hkUint32 m_memSizeAndRefCount;
@@ -3683,8 +3683,8 @@ public:
 
     virtual ~hknpCollisionFilter();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual bool isCollisionEnabled(int queryType, bool queryAndTargetSwapped, const FilterInput& a, const FilterInput& b) const;
     virtual bool isCollisionEnabled(int queryType, const FilterInput& a, const FilterInput& b) const;
 };
@@ -3818,8 +3818,8 @@ class hknpShape
 public:
     virtual ~hknpShape();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual int getType() const;
 
     hkUint32 m_memSizeAndRefCount;
@@ -3887,8 +3887,8 @@ public:
 
     virtual ~hknpCollisionFilter();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual bool isCollisionEnabled(int queryType, bool queryAndTargetSwapped, const FilterInput& a, const FilterInput& b) const;
     virtual bool isCollisionEnabled(int queryType, const FilterInput& a, const FilterInput& b) const;
 };
@@ -4029,8 +4029,8 @@ class hknpShape
 public:
     virtual ~hknpShape();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual int getType() const;
 
     hkUint32 m_memSizeAndRefCount;
@@ -4098,8 +4098,8 @@ public:
 
     virtual ~hknpCollisionFilter();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual bool isCollisionEnabled(int queryType, bool queryAndTargetSwapped, const FilterInput& a, const FilterInput& b) const;
     virtual bool isCollisionEnabled(int queryType, const FilterInput& a, const FilterInput& b) const;
 };
